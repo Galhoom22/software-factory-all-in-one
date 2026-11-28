@@ -42,7 +42,7 @@ Paths relative to `software-factory-all-in-one/templates/` unless noted. These s
 | ✅ | Judgment pointer | `docs/JUDGMENT.md` | **90** | Points at factory `07-judgment` |
 | ✅ | Actors pack | `docs/actors/**` | **85** | Current-actor screens/flow skeletons |
 | ✅ | Decision-log folder | `docs/decision-logs/README.md` | **75** | Optional overflow; main log is DECISIONS |
-| ✅ | Learning-from-mistakes | `docs/learning-from-mistakes/**` | **92** | README + sample lessons (queue, AI mutate, CI lockfile, Laravel serve/Compose env) |
+| ✅ | Learning-from-mistakes | `docs/learning-from-mistakes/**` | **92** | README + sample lessons (queue, AI mutate, CI lockfile, Laravel serve/Compose env, Docker image drift); every lesson carries a Prevention |
 | ✅ | Jira / tracker pack | `docs/jira/**` | **82** | Generic current-actor SPRINTS + README (product fills keys) |
 
 **Shared-docs average: ~89%**

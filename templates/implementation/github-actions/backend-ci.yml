@@ -56,6 +56,27 @@ jobs:
         if: hashFiles('docs/api-clients/inventory.json') != ''
         run: node scripts/check-api-clients.mjs
 
+  # The tests job installs the runtime with setup actions, so it cannot see a Dockerfile that drifts
+  # from the lockfile, a missing system binary, or secrets copied into the image. Steps skip until docker/Dockerfile exists.
+  # hashFiles() works only in step conditions (not in a job-level `if`), so each step checks it.
+  docker-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build local image
+        if: hashFiles('docker/Dockerfile') != ''
+        run: docker build -f docker/Dockerfile -t app:ci .
+
+      # Copy templates/implementation/docker/smoke-image.sh to docker/: no baked .env/tests/dev deps,
+      # `composer check-platform-reqs --no-dev`, and the riskiest runtime binary as the runtime user.
+      - name: Image smoke
+        if: hashFiles('docker/Dockerfile') != ''
+        run: docker run --rm app:ci sh docker/smoke-image.sh
+
       # Uncomment when Forge staging hook exists (secret: FORGE_DEPLOY_HOOK_STAGING).
       # deploy-staging must be a separate job with: needs: [tests], if: push to main.
 

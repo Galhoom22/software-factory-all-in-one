@@ -569,6 +569,55 @@ if (
 ) {
   fail("workflowHardeningIssues self-test failed");
 }
+// hashFiles() is unavailable in a job-level `if` (no workspace yet): GitHub rejects the whole workflow.
+// Reads nesting, not a fixed indent: job ids are the first level under `jobs:`, job keys the first level
+// under an id; step conditions sit deeper (inside `- ` list items) and are allowed.
+function jobLevelHashFiles(yaml) {
+  const issues = [];
+  const lines = yaml.split(/\r?\n/);
+  const indentOf = (line) => line.length - line.trimStart().length;
+  let inJobs = false;
+  let idIndent = -1;
+  let keyIndent = -1;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line.trim() || /^\s*#/.test(line)) continue;
+    const indent = indentOf(line);
+    if (indent === 0) {
+      inJobs = /^jobs\s*:/.test(line);
+      idIndent = keyIndent = -1;
+      continue;
+    }
+    if (!inJobs) continue;
+    if (idIndent < 0 || indent <= idIndent) {
+      idIndent = indent;
+      keyIndent = -1;
+      continue;
+    }
+    if (keyIndent < 0 && !line.trimStart().startsWith("-")) keyIndent = indent;
+    if (indent !== keyIndent || !/^\s*if\s*:/.test(line)) continue;
+    // The condition may continue on deeper lines (block scalars like `if: >-`).
+    let condition = line;
+    for (let j = i + 1; j < lines.length && (!lines[j].trim() || indentOf(lines[j]) > keyIndent); j++) {
+      if (!/^\s*#/.test(lines[j])) condition += `\n${lines[j]}`;
+    }
+    if (/\bhashFiles\s*\(/.test(condition)) issues.push(`line ${i + 1}: hashFiles() in a job-level "if" (allowed only in step conditions)`);
+  }
+  return issues;
+}
+if (
+  jobLevelHashFiles(["jobs:", "  a:", "    if: hashFiles('x') != ''", "    steps:", "      - if: hashFiles('x') != ''", "        run: echo"].join("\n")).join("|") !==
+    `line 3: hashFiles() in a job-level "if" (allowed only in step conditions)` ||
+  jobLevelHashFiles(["jobs:", " a:", "  runs-on: ubuntu-latest", "  steps:", "  - run: echo ok", "    if: hashFiles('x') != ''"].join("\n")).length !== 0 ||
+  jobLevelHashFiles(["jobs:", " a:", "  if: hashFiles('x') != ''", " b:", "  runs-on: x"].join("\n")).join("|") !==
+    `line 3: hashFiles() in a job-level "if" (allowed only in step conditions)` ||
+  jobLevelHashFiles(["jobs:", "  a:", "    if: >-", "      hashFiles('x') != ''", "    runs-on: x", "    steps:", "      - run: echo"].join("\n")).join("|") !==
+    `line 3: hashFiles() in a job-level "if" (allowed only in step conditions)` ||
+  jobLevelHashFiles(["jobs:", "  a:", "    if: >-", "      github.event_name == 'push'", "    steps:", "      - if: hashFiles('x') != ''", "        run: echo"].join("\n")).length !== 0 ||
+  jobLevelHashFiles(["jobs:", "  a:", "    if: github.event_name == 'push'", "      # hashFiles('x') only in steps", "    runs-on: x"].join("\n")).length !== 0
+) {
+  fail("jobLevelHashFiles self-test failed");
+}
 {
   const workflows = [];
   (function walkYaml(dir) {
@@ -583,6 +632,7 @@ if (
     const rel = path.relative(playbookRoot, file).split(path.sep).join("/");
     for (const a of unpinnedActions(read(file))) fail(`${rel}: "${a}" must be pinned to a full commit SHA with a "# vX.Y.Z" comment`);
     for (const issue of workflowHardeningIssues(read(file))) fail(`${rel}: ${issue} (07-judgment/ci-hardening.md)`);
+    for (const issue of jobLevelHashFiles(read(file))) fail(`${rel}: ${issue}`);
   }
 }
 

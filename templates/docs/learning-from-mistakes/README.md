@@ -6,11 +6,13 @@ Use this folder in the **planning** repo (prototype / docs bugs) and copy the sa
 
 ## When to write
 
-- The owner had to intervene to crack a stuck bug, or
-- A long hunt ended in a surprising root cause worth remembering, or
-- An implementation day Pareto uncovered a trap others will hit (queue-after-commit, CI language pin, silent export field drop, …)
+Automatically, the same session, whenever a mistake surfaces — no owner ask ([`08-IMPLEMENTATION-DAY.md`](../../software-factory-all-in-one/08-IMPLEMENTATION-DAY.md) § Lesson capture):
 
-Skip routine fixes and anything obvious in hindsight.
+- A defect, failed build or check, or wrong assumption was found (by you, CI, a reviewer or a teammate), or
+- The owner had to intervene to crack a stuck bug, or
+- A hunt ended in a root cause or discovery others will hit (queue-after-commit, CI language pin, image drifting from the lockfile, …)
+
+Capture every real root cause. If an entry already covers it, deepen that entry instead of adding a new one. Skip only typos and pure noise.
 
 ## Naming
 
@@ -38,18 +40,22 @@ What fixed it (credit owner guidance if that unblocked it).
 ## Lesson
 
 Transferable rule for next time.
+
+## Prevention
+
+The gate, test, checklist line or template change that now stops it recurring (link it).
 ```
 
 ## Promote to the factory (same session — automatic)
 
-Agents promote **without waiting for the owner** when the **Lesson** would help the **next** product **and** clearly raises template professionalism:
+Agents promote **without waiting for the owner**, the same session, whenever the **Lesson** would help the **next** product:
 
-1. Draft one bullet for the matching section of the factory's `06-LESSONS.md` (forever-generic — no product names, people, or ticket keys), or a tightening of the TESTING / SECURITY / CI templates if that is the better home — in a checkout of the factory repository, not in the vendored copy.
-2. Open that change as a pull request to the factory repository the same session (generic wording), targeting the home chosen in step 1.
-3. Leave the detailed story in this folder; the factory only keeps the rule.
-4. **Do not promote** typos, one-off env glitches, or a rule already present in `06-LESSONS.md`. Depth over volume.
+1. Add one bullet to the matching section of the factory's `06-LESSONS.md` (forever-generic — no product names, people, or ticket keys) **and** put the **Prevention** in its natural home: a gate or self-test in a template script, a CI job in the CI templates, a checklist line in TESTING / SECURITY / DOCKER, or a fixed template. Work in a checkout of the factory repository (or the maintainer's source copy), never in a vendored copy.
+2. Ship it as a pull request to the factory repository the same session; with the maintainer's standing approval it goes on through sync and release.
+3. Leave the detailed story in this folder; the factory keeps the rule and the prevention, not the story.
+4. **Do not promote** typos, or a rule `06-LESSONS.md` already holds — deepen that bullet instead.
 
-Starter examples (generic): [`queue-dispatch-before-commit.md`](queue-dispatch-before-commit.md), [`ci-runtime-mismatched-lockfile.md`](ci-runtime-mismatched-lockfile.md), [`ai-suggestions-must-not-mutate-source.md`](ai-suggestions-must-not-mutate-source.md), [`laravel-serve-strips-compose-env.md`](laravel-serve-strips-compose-env.md).
+Starter examples (generic): [`queue-dispatch-before-commit.md`](queue-dispatch-before-commit.md), [`ci-runtime-mismatched-lockfile.md`](ci-runtime-mismatched-lockfile.md), [`ai-suggestions-must-not-mutate-source.md`](ai-suggestions-must-not-mutate-source.md), [`laravel-serve-strips-compose-env.md`](laravel-serve-strips-compose-env.md), [`docker-image-drift-from-lockfile.md`](docker-image-drift-from-lockfile.md).
 
 ## Recall
 
