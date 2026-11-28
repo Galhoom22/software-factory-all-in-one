@@ -4,6 +4,29 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-11-28
+
+Every mistake becomes a lesson **with an enforced prevention**, captured automatically in any session; and the local Docker image is built and smoked in CI so it cannot drift from the lockfile. Seeded repositories that were green stay green.
+
+### Added
+
+- `templates/implementation/github-actions/backend-ci.yml` job `docker-image` (its steps skip until `docker/Dockerfile` exists): builds the image and runs `docker/smoke-image.sh`.
+- `scripts/check-structure.mjs` fails on `hashFiles()` in a job-level `if` (GitHub rejects such a workflow; it is allowed only in step conditions). Self-tested, and proven on a planted probe workflow.
+- `templates/implementation/docker/smoke-image.sh`: fails when `.env`, `tests/` or dev dependencies are inside the image or `composer check-platform-reqs --no-dev` fails; slot for the riskiest runtime binary. Verified on a real image, both passing and with a planted `.env`.
+- `templates/docs/learning-from-mistakes/docker-image-drift-from-lockfile.md` and a `06-LESSONS.md` bullet: green CI does not mean the image builds.
+- `templates/docs/DOCKER.md` rules + checklist: Dockerfile-specific ignore file name (`docker/Dockerfile.dockerignore`), image mirrors the lockfile, anonymous volumes for dependencies under a bind mount with `-V`, writable home for non-root runtime users, `--user root` for one-off writers of host files plus writable dirs on native Linux (UID mismatch); `templates/docs/backend/DOCKER.md` per-extension line.
+
+### Changed
+
+- Lesson capture (`08-IMPLEMENTATION-DAY.md` § Lesson capture and closeout step 9, `templates/docs/learning-from-mistakes/README.md`, `templates/docs/OWNER_STANDING.md`, `templates/AGENTS.template.md`, `06-LESSONS.md`): triggers on **every** mistake in **any** session (not only day closeout), lands in the factory rather than being proposed, and each lesson carries a **Prevention** (gate, test, checklist or template fix). The learning-from-mistakes template gains a `## Prevention` section.
+- `templates/docs/DOCKER.md` no longer tells you to interpolate `${APP_KEY}` with `--env-file`: Compose reads `.env` next to the compose file, and a blank real env var beats the mounted `.env`. Do not set app secrets in Compose.
+
+### Migration (vendored copies)
+
+1. From a fresh clone of the v1.6.0 release: `node scripts/seed.mjs --update <your-planning-repo>`.
+2. `--update` replaces only the vendored kit, not your product files. Update the lesson-capture wording by hand where you kept the template text, without overwriting product-specific content: `AGENTS.md` (the learning-from-mistakes line, now from `templates/AGENTS.template.md`), `docs/OWNER_STANDING.md` § Automatic factory improvement (first bullet), and `docs/learning-from-mistakes/README.md` (§ When to write, the `## Prevention` template section, § Promote to the factory).
+3. Implementation repos with a `docker/Dockerfile`: copy `templates/implementation/docker/smoke-image.sh` to `docker/` and add the `docker-image` job; rename `docker/.dockerignore` to `docker/Dockerfile.dockerignore` if you build with `-f docker/Dockerfile`; drop `APP_KEY: ${APP_KEY}` only from services that mount the app `.env` (otherwise that mapping is the key's only source — give it another before removing it).
+
 ## [1.5.0] - 2026-11-28
 
 API client packs are runnable on import: import → local environment → Send works, auth flow included, with a gate that enforces it. Seeded repositories that were green stay green.
@@ -241,7 +264,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v1.6.0
 [1.5.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v1.5.0
 [1.4.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v1.4.1
 [1.4.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v1.4.0

@@ -118,7 +118,7 @@ In the same commit as every change:
 
 1. Search the repository for the feature, screen ID, route, number, or term that changed, and update every document that mentions it.
 2. For prototype work, also update the screen index, the user flows, the Screen Index paragraph in `project-ui/README.md`, and the current actor’s `docs/actors/.../screens.md` / `flow.md`; `npm test` fails if a prototype index entry is missing.
-3. Owner-reported UI defects: fix in the same turn and append `project-ui/DESIGN-ERRORS.md`. Non-obvious engineering lessons go under `docs/learning-from-mistakes/`.
+3. Owner-reported UI defects: fix in the same turn and append `project-ui/DESIGN-ERRORS.md`. Every mistake found (defect, failed build or check, wrong assumption, teammate or reviewer report) is captured the same session under `docs/learning-from-mistakes/`, and its generic lesson plus prevention goes to the factory ([`08-IMPLEMENTATION-DAY.md`](software-factory-all-in-one/08-IMPLEMENTATION-DAY.md) § Lesson capture).
 4. Fix any outdated statement you notice, or tell the user if it needs their decision.
 5. Reread every summary line that counts or lists things and correct it.
 

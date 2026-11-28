@@ -56,7 +56,7 @@ Workflows are **how agents and owners run work**, not just file names. Each row 
 | ✅ | Optional AI PR reviewer (CodeRabbit Free templates) | `08`, `CODERABBIT` templates | **92** | CLI/IDE gate; no paid trials unless asked; does not waive human bar |
 | ✅ | Pareto 20% + handoff | `08`, prompts | **97** | Teachable depth **file-anchored** (paths/structure/connections) + operational handoff |
 | ✅ | Context window hygiene | `07-judgment/context-window`, `08`, `05`, lessons | **90** | Pointers over blobs; fresh-chat checkpoint; SF-09 |
-| ✅ | Automatic lesson capture | `08`, `06-LESSONS`, learning-from-mistakes templates | **93** | Quality bar; propose upstream when reusable |
+| ✅ | Automatic lesson capture | `08`, `06-LESSONS`, learning-from-mistakes templates | **95** | Every mistake, any session; lesson + enforced prevention land in the factory the same session |
 
 ---
 
