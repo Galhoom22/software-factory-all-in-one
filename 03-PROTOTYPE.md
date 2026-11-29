@@ -28,7 +28,7 @@ Install design skills with **one role each**, and write the precedence in the ru
 
 | Skill | Role |
 |-------|------|
-| Impeccable | Owns `PRODUCT.md` and `DESIGN.md`; plans (`shape`), reviews (`critique`, `audit`, `harden`, `polish`), and its `detect` command runs in CI. |
+| Impeccable | Owns `PRODUCT.md` and `DESIGN.md`; plans (`shape`), reviews (`critique`, `audit`, `harden`, `polish`), and its `detect` command runs in CI. Its `foundations` command (4.12+) audits the pre-release items in [`09-CI-CD.md`](09-CI-CD.md) § Foundations before the first production release. |
 | Taste skill (`design-taste-frontend`, 2.x) | Optional, for public marketing pages only: its copy-tell and layout rules are already distilled into `ANTI-SLOP.md` and `PRE-DELIVERY-UX.md`. Never let its dealt palettes, fonts or effects override `DESIGN.md`, and never run it on operable product screens. |
 | UI UX Pro Max | Optional one-time research for palette and type, merged into `DESIGN.md` and never kept separately. Its UX rules (accessibility, forms, navigation, charts) are already distilled into `PRE-DELIVERY-UX.md`. Treat its search results as suggestions that the product's docs overrule. |
 
@@ -106,7 +106,7 @@ npm test
 npm run lint
 npm run build
 npx tsc --noEmit
-npx -y impeccable@4.8.0 detect .
+npx -y impeccable@4.12.0 detect .
 ```
 
 After a batch of screens, on a production build (never the dev server: it is slower and shows a dev badge):

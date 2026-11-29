@@ -4,6 +4,23 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.7.0] - 2026-11-29
+
+**Cognitive load, comp fidelity and release foundations.** Distilled from Impeccable 4.12.0 (Apache-2.0) in original prose.
+
+### Added
+
+- `templates/project-ui/PRE-DELIVERY-UX.md`:
+  - **Cognitive load:** one primary action per view, no more than about four things weighed at once, decision context kept on screen, plain terms, consistent actions.
+  - **Frames and sanity:** compare the build against an approved comp side by side at the comp's width instead of trusting that a recreation matches.
+- `09-CI-CD.md` § Foundations before the first production release: not-found page, app icons, share image, error tracking, reversible migrations, no giant files, a README that runs, real packages.
+
+### Changed
+
+- `03-PROTOTYPE.md`: the Impeccable detector example pins `impeccable@4.12.0`, and the Impeccable row names its `foundations` command.
+- `templates/.github/workflows/ci.yml`: the commented detector step pins `impeccable@4.12.0`.
+- `company/ux-ui-designer/README.md`: source added.
+
 ## [2.6.0] - 2026-11-29
 
 **Forms, navigation and the WCAG 2.2 gaps.** The pre-delivery checklist now covers how forms fail and recover, how navigation keeps state, how data and charts stay readable, and the WCAG 2.2 criteria teams most often miss. Distilled from UI UX Pro Max (MIT) in original prose.
@@ -438,7 +455,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.6.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.7.0...HEAD
+[2.7.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.7.0
 [2.6.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.6.0
 [2.5.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.5.1
 [2.5.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.5.0

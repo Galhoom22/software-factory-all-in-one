@@ -41,6 +41,14 @@ Visual authority stays with: `PRODUCT.md` · `DESIGN.md` · Impeccable (if used)
 - [ ] Help and contact links keep the same order on every page
 - [ ] A destination that is unavailable says why instead of disappearing
 
+### Cognitive load
+
+- [ ] One primary action per view; at most two or three secondary ones, everything else visibly quieter
+- [ ] No step asks the user to weigh more than about four things at once; longer choice lists are grouped with a recommended default
+- [ ] What a decision needs is on the same screen, not remembered from an earlier step or gathered from other tabs and dialogs
+- [ ] Domain terms are plain or defined where they appear
+- [ ] The same kind of action looks and behaves the same everywhere
+
 ### Data, tables and charts
 
 - [ ] Numbers, dates and money are formatted for the active locale; data columns use tabular figures
@@ -66,6 +74,7 @@ Visual authority stays with: `PRODUCT.md` · `DESIGN.md` · Impeccable (if used)
 - [ ] Screenshot in a real browser at 1440, 1024, 768 and 390 wide, and walk 320 for sideways overflow, colliding text and small tap targets
 - [ ] Every visual slot draws at every width; a refused effect shows its still fallback
 - [ ] Rebuild assets if styles changed; check the page in the browser (not from memory)
+- [ ] When an approved comp exists, screenshot the build at the comp's width and compare them side by side; agents routinely believe a recreation matches when it does not
 - [ ] Owner-reported design defect: fix + log in `DESIGN-ERRORS.md`
 - [ ] Screen index / actor `screens.md` updated when a specimen was added or renamed
 
