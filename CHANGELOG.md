@@ -4,6 +4,16 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-11-29
+
+The image-drift lesson now sits where the mistake is made: when an agent adds a package, and when it writes backend CI.
+
+### Changed
+
+- `07-judgment/packages.md` § Verification checklist: **Runtime image** row. Every extension, system binary or font a new package needs (transitive ones included, e.g. `ext-sockets` for a headless-browser client) goes into the container image in the same PR, proven by CI's image build and smoke.
+- `09-CI-CD.md` § Backend: a repo that ships a container image runs a separate `docker-image` build-and-smoke job, because the test job's setup action has extensions the image may lack.
+- `06-LESSONS.md` § Green CI does not mean the image builds links the new checklist row.
+
 ## [2.1.0] - 2026-11-29
 
 **The reader is the AI agent** (SF-27). The kit now says outright that it is written for AI agents, not people: a person, technical or not, works through their agent, which reads the factory, acts, and explains the result in the person's words. Seeded repositories that were green stay green.
@@ -320,7 +330,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.1.1...HEAD
+[2.1.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.1.1
 [2.1.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.1.0
 [2.0.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.0.0
 [1.6.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v1.6.0

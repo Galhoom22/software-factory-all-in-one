@@ -62,6 +62,7 @@ Agents: run the same scripts locally before every push; watch the Actions run af
 ### Backend (typical Laravel)
 
 - Checkout → setup PHP (**version from `composer.lock` / platform pins**, not memorized “latest”) → `composer install` → app key for testing → format check (e.g. Pint `--test`) → `php artisan test` (or Pest).
+- **When the repo ships a container image** (a `Dockerfile` or Compose file): a separate `docker-image` job builds it from the PR and smokes it (no `.env`, tests or dev dependencies inside; `composer check-platform-reqs --no-dev`; the riskiest binary working as the runtime user). The test job's setup action has extensions the image may lack, so a green test job never proves the image builds. Template: `docker-image` in [`templates/implementation/github-actions/backend-ci.yml`](templates/implementation/github-actions/backend-ci.yml).
 - Prefer the same DB driver the test suite already uses in CI (often SQLite `:memory:` via `phpunit.xml`) so PRs stay fast. Use Compose Postgres in CI only when tests require it (pgvector features need Postgres or a documented fallback).
 - Optional later: static analysis, `composer audit`.
 - Format locally before push — a red Pint/prettier gate is a closeout failure, not a surprise.
