@@ -867,6 +867,19 @@ function unreachableDocs(root) {
   }
 }
 
+// --- Agent reader (SF-27): the principle has one home and every agent entry point links it ---
+{
+  const home = "EXCELLENCE.md#who-reads-this-factory";
+  const missingReaderLinks = (files) => Object.entries(files).filter(([, text]) => !text.includes(home)).map(([f]) => f);
+  if (!read(path.join(playbookRoot, "EXCELLENCE.md")).split(/\r?\n/).includes("### Who reads this factory")) {
+    fail('EXCELLENCE.md must keep the "### Who reads this factory" section (SF-27)');
+  }
+  const entryPoints = ["AGENTS.md", "ARCHITECTURE.md", "README.md", "00-USAGE.md", "templates/AGENTS.template.md"];
+  const texts = Object.fromEntries(entryPoints.map((f) => [f, read(path.join(playbookRoot, f))]));
+  for (const f of missingReaderLinks(texts)) fail(`${f} must link ${home} — agents land there and must learn they are the kit's reader (SF-27)`);
+  if (missingReaderLinks({ ok: `[x](${home})`, bad: "[x](EXCELLENCE.md)" }).join() !== "bad") fail("agent-reader probe self-test failed");
+}
+
 // --- seed.mjs KIT_TOP must list exactly the kit's top-level entries (what --in-place moves) ---
 {
   const seedSrc = read(path.join(playbookRoot, "scripts", "seed.mjs"));

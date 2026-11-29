@@ -2,7 +2,7 @@
 
 ## Aspiration (honest)
 
-This factory aims to become the **most professional, reusable planning → implementation method** for human + AI software teams — a bar so clear and so hard to copy that later templates look thin beside it.
+This factory aims to become the **most professional, reusable planning → implementation method** for software that people build through their AI agents — a bar so clear and so hard to copy that later templates look thin beside it.
 
 That is a **trajectory**, not a claim that today’s files are already “#1 in history.” **One prompt cannot finish it.** Every future edit is one ratchet click toward that bar — or it should not land.
 
@@ -22,7 +22,7 @@ Agents already supply **speed**. They do **not** automatically supply **judgment
 | Templates | Skeletons a new planning product can copy |
 | Adjacent ship craft | Brand/logo, imagery, motion/video, SEO/GEO — **when they serve shipping software**, not as a random media library |
 
-If it helps a human+AI team **plan or build software** (including AI products and software-backed businesses), it belongs here in a forever-generic form. If it only serves one product’s gossip or tracker URLs, it belongs in that product’s `docs/OWNER_STANDING.md` — not in method/`templates/`.
+If it helps an AI agent **plan or build software** for the people it serves (including AI products and software-backed businesses), it belongs here in a forever-generic form. If it only serves one product’s gossip or tracker URLs, it belongs in that product’s `docs/OWNER_STANDING.md` — not in method/`templates/`.
 
 ### Who it must serve
 
@@ -33,6 +33,14 @@ The same factory must work for:
 3. **Anything in between** — prototypes, tools, APIs, studios — as long as software is being built.
 
 Do **not** fork a “vibe” factory and a “serious” factory. One method; rigor scales with risk.
+
+### Who reads this factory
+
+**The reader is the AI agent, not the person** (hard — [SF-27](DECISIONS.md#sf-27-the-reader-is-the-ai-agent)). People, technical or not, never have to open the kit: they talk to their agent, and the agent reads the factory, turns it into decisions and finished work, and explains to the person what matters. Any agent, even a weak model, should come out of the factory working like an organised company: it knows which route to take, which rule wins, what done means and what to ask.
+
+- **For authors** (any agent or person adding to the kit): write every document as instructions to an agent. Lead with when to use it, give the action and the exact path, state the bar it must meet, say each thing once and link the rest ([`ARCHITECTURE.md`](ARCHITECTURE.md) § 4–5). Prose that only persuades or decorates a human page is dead weight for the agent.
+- **For the agent serving a person:** read the factory and the product docs yourself, then act. Never hand the person a kit path to read, or a decision the factory already makes. Explain what you did, why, and what you need, in the person's words, defining any term you must use. Ask only questions whose answer changes the work, each with a recommended default. Pitch it to the person in front of you, technical or not.
+- **Human-facing pages are the exception:** the GitHub landing in [`README.md`](README.md) and the start in [`00-USAGE.md`](00-USAGE.md) tell a person how to hand the kit to an agent, and stop there.
 
 ### How agents use this purpose
 

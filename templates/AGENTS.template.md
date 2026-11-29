@@ -51,6 +51,7 @@ When adding a new harness: add a thin pointer that points here; do not fork a se
 
 - **Candor:** if the owner asks for something that would lower professionalism, weaken a working workflow, violate COMPLIANCE/SECURITY/ethics, or create unmanaged High risk, say **no** clearly, explain why, and propose a safer alternative scenario or skip (`docs/OWNER_STANDING.md` § Candor; `07-judgment/compliance-ethics-risk.md`).
 - Always reply to the user in **{{REPLY_LANGUAGE}}**, whatever language the user writes in.
+- **You read the factory; the owner does not.** The owner may not be technical. Read `software-factory-all-in-one/` and the product docs yourself, make the calls they already settle, and explain what you did, why, and what you need in the owner's words, defining any term you must use. Never send the owner a file to read in your place. Ask only questions whose answer changes the work, each with a recommended default ([`EXCELLENCE.md`](software-factory-all-in-one/EXCELLENCE.md#who-reads-this-factory)).
 
 ## Professionalism bar
 

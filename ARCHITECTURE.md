@@ -52,6 +52,7 @@ Never read the whole kit. Pick the one route that matches the task, read its **a
 7. **Generic at three layers.** Identifiers are gated in CI, defaults are placeholders, history stays clean ([SF-14](DECISIONS.md#sf-14-forever-generic-public-contributions-upstream)).
 8. **Tooling is check-only.** Gates are zero-dependency Node scripts with self-tests; nothing rewrites documents automatically ([SF-15](DECISIONS.md#sf-15-gates-are-zero-dependency-check-only-and-probe-tested)).
 9. **Reachable from the entry point.** Every kit document is reached by links from `AGENTS.md` or `README.md` through the route, router, index or card that owns it; a file no link leads to does not exist for an agent ([SF-26](DECISIONS.md#sf-26-best-home-placement-and-reachability)).
+10. **Written for the agent reader.** Every document is instructions to an AI agent: when to use it, the action, the exact path, the bar. Only the [`README.md`](README.md) landing and [`00-USAGE.md`](00-USAGE.md) speak to a person, and only to hand the kit to an agent ([`EXCELLENCE.md`](EXCELLENCE.md#who-reads-this-factory), [SF-27](DECISIONS.md#sf-27-the-reader-is-the-ai-agent)).
 
 ## 5. Adding something
 
@@ -64,7 +65,7 @@ Every addition goes to its **single best home**: the place an agent on the match
 5. **It is on-demand craft for one stack, pattern, locale, role or harness** → a pack in that library (table below), listed in its index.
 6. **Every product must carry it** → a template file in product coordinates.
 
-Then pass the **weak-agent test** before committing: the § 1 route row for the task reaches it in at most three links; its trigger or first lines say when to use it; it says each thing once and links the rest. `check-structure` fails any document no link reaches.
+Then pass the **weak-agent test** before committing: the § 1 route row for the task reaches it in at most three links; its trigger or first lines say when to use it; it is written as instructions to an agent (§ 4 rule 10); it says each thing once and links the rest. `check-structure` fails any document no link reaches.
 
 | To add | Touch | Proven by |
 |--------|-------|-----------|

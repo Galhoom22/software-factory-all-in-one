@@ -226,3 +226,12 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** Every addition goes to its single best home, chosen with the placement ladder in [`ARCHITECTURE.md`](ARCHITECTURE.md) § 5 (existing owner → lesson with Prevention → method stage → judgment guide with a router trigger → library pack → template), and must pass the weak-agent test (reached from the § 1 route in at most three links, says when to use it, says each thing once). `check-structure` fails any kit document not reachable by links from `AGENTS.md` or `README.md`, with a self-probe; `templates/` (product coordinates, proven by `check-seed`) and the harness-loaded root `CLAUDE.md` are exempt.
 - **Consequences:** ✅ Any agent, strong or weak, finds what was added along the route it already takes; orphaned files fail CI instead of rotting. ❌ Every new document needs a link from its owner before it can land.
 - **Related:** SF-07, SF-14, SF-15, SF-24, SF-25.
+
+### SF-27 The reader is the AI agent
+
+- **Date:** 2026-11-29
+- **Status:** Accepted
+- **Context:** People use the factory through their AI agent; they do not read it. Nothing said so, and parts of the kit addressed "teams" or a human reader, so authors wrote persuasion for people and agents could hand a person a kit path instead of doing the work. A non-technical owner then gets jargon or homework instead of results.
+- **Decision:** [`EXCELLENCE.md`](EXCELLENCE.md) § Who reads this factory is the single home of the rule: the kit is written for AI agents; the agent reads it, acts, and explains in the person's words, technical or not, asking only questions that change the work, each with a recommended default. Only the `README.md` landing and `00-USAGE.md` address a person, and only to hand the kit to an agent. `ARCHITECTURE.md` § 4 rule 10 and the § 5 weak-agent test hold authors to it; the kit `AGENTS.md`, `ARCHITECTURE.md`, `README.md`, `00-USAGE.md` and `templates/AGENTS.template.md` link it, enforced by `check-structure` with a self-probe.
+- **Consequences:** ✅ Any agent, even a weak one, knows it is the reader and owes the person decisions and plain explanations, not file paths. ❌ Human-oriented prose outside the two entry pages is a defect to rewrite as agent instructions.
+- **Related:** SF-07, SF-24, SF-26.
