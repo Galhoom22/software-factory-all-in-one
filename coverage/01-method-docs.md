@@ -48,7 +48,7 @@ Legend: ✅ / ⚠️ / ❌ · % per [`README.md`](README.md) rubric. Paths are u
 | ✅ | Threat modeling | `07-judgment/threat-modeling.md` + FEATURE module + `08` gate 12 | **88** | Four questions; STRIDE per touched boundary; abuse-case tests; depth by risk | — |
 | ✅ | CI workflow hardening | `07-judgment/ci-hardening.md` + `09` + structure gate | **90** | Trigger trust, `${{ }}` injection, least privilege, pins/lockfile, OIDC, runners | Gate enforces the mechanical subset on kit + template workflows |
 | ✅ | Incident response / postmortems | `07-judgment/incident-response.md` + DEPLOYMENT template link | **85** | Mitigate first; blameless; fishbone → 5 whys; typed actions; skeleton | Grows with the first product incident lessons |
-| ✅ | Test and staging servers | `07-judgment/test-environments.md` + `09` Phase B + DevOps role | **80** | Host choice from stack needs, ARM proof, PSL-aware TLS names, cookie-auth topology, bring-up checklist | Grows with the first staging and production bring-ups |
+| ✅ | Test and staging servers | `07-judgment/test-environments.md` + `09` Phase B + DevOps role | **85** | Host choice from stack needs, ARM proof, PSL-aware TLS names, cookie-auth topology, bring-up checklist, cloud account and host operations (least privilege, budgets, IMDSv2, SSH exposure, backups, patching, limits) | Grows with the first staging and production bring-ups |
 | ✅ | Payments / providers | `07-judgment/payments.md` | **88** | Webhook-first, idempotency, current APIs | Pair with SECURITY/COMPLIANCE templates |
 | ✅ | Booking / reservations | `07-judgment/booking.md` | **88** | Holds, recheck, idempotency, inventory; pair payments |
 | ✅ | Context window hygiene | `07-judgment/context-window.md` | **90** | Pointers; fresh chat; SF-09 | — |

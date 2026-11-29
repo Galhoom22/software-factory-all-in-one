@@ -35,7 +35,7 @@ Choices made in the signup and create-instance wizards are hard to undo; settle 
 - **MFA:** use a standard TOTP authenticator (any app that reads `otpauth://` QR codes), not a vendor-only app, and store the recovery codes with the owner.
 - **OS image:** the standard LTS image of a mainstream distribution, not a "minimal" variant that strips tools the bring-up needs. Match the image to the shape's CPU (an `aarch64` image for an ARM shape).
 - **Out of capacity:** free ARM shapes are often exhausted in one availability domain. Retry in another (`AD-1`, `AD-2`, `AD-3`), or later; do not change region for it.
-- **Network:** the instance sits in a **public** subnet whose route table sends `0.0.0.0/0` to an **internet gateway**, and its network interface really has a public IPv4. Some wizards leave the public-IP toggle off until the network exists, so verify it on the instance page. Note whether the address is ephemeral (can change) or reserved, and keep DNS pointing at it.
+- **Network:** the instance sits in a **public** subnet whose route table sends `0.0.0.0/0` to an **internet gateway**, and its network interface really has a public IPv4. Some wizards leave the public-IP toggle off until the network exists, so verify it on the instance page. Know the address type: on major providers an **ephemeral** public IP survives a stop but is deleted when the instance is terminated, while a **reserved** one lives until you delete it. Reserve one when DNS or allow-lists must not change.
 
 ### Prove the CPU architecture
 
@@ -79,9 +79,25 @@ Find these before the first integration day: an integration that works locally p
 10. **Development mail catchers stay on `127.0.0.1`;** reach them through an SSH tunnel.
 11. **Write the update procedure** (pull, rebuild with renewed dependency volumes, migrate) into the product's `docs/DEPLOYMENT.md`.
 
+## 6. Operate the cloud account and host safely
+
+A test host is still a public machine on an account that can spend money. Each item below is a provider's own recommendation; the names are from Oracle Cloud Infrastructure (OCI), and every major provider has the equivalent.
+
+| Area | Do | Why |
+|------|----|-----|
+| **Identity** | Never work as the account's root or tenancy administrator day to day. Create a named user in a group with least-privilege policies, turn on MFA for every human user, and keep the administrator group as small as possible. | A leaked daily credential should not own the whole account. |
+| **Organisation** | Put each environment's resources in its own container (an OCI *compartment*, an AWS account, a GCP project, an Azure resource group), for example a sandbox for tests. | Policies, budgets and clean-up then apply to one environment, not everything. |
+| **Cost guard** | Create a budget with alerts on actual **and** forecast spend at a low threshold, even on a free tier. OCI evaluates budget alerts once every 24 hours, so a budget is a tripwire, not a hard stop. | Free-tier mistakes (a paid shape, an extra volume, a load balancer) surface as a bill a month later. |
+| **Instance metadata** | Allow metadata service **v2 only** once nothing on the instance uses v1. | v1 is the classic path for stealing instance credentials through server-side request forgery. |
+| **Network rules** | Prefer per-instance rule groups (OCI network security groups) over subnet-wide security lists where the provider recommends them. | Rules follow the instance, and the subnet stays closed by default. |
+| **SSH exposure** | Our recommendation: do not leave port 22 open to `0.0.0.0/0`. Allow only the operators' addresses, or use the provider's bastion or session service (OCI Bastion gives time-limited SSH sessions from allow-listed IPs and is free). Keys only, never passwords. | Port 22 open to the internet is scanned within minutes. |
+| **Backups** | Assign a backup policy to the boot volume (or put data on a separate volume with its own policy) and dump the database to object storage. Policy backups expire; manual ones are kept until deleted. Restore once to prove it. | A free VM can be reclaimed or broken; an untested backup is a hope. |
+| **Patching** | Schedule OS security updates (the distribution's automatic security updates or the provider's patch service, such as OCI OS Management Hub) with a reboot window, and rebuild images when base images change. | Providers recommend applying updates periodically; a forgotten test box becomes the weakest host you own. |
+| **Limits** | Read the service limits and note each one's scope (per availability domain, region or account) before "out of capacity" or "limit exceeded" stops a bring-up. On OCI Always Free, a VM counts as idle and may be reclaimed when, over 7 days, its 95th-percentile CPU, its network use and (ARM shapes) its memory use all stay under 20%. | Plan for the limit instead of discovering it. |
+
 ## Day workflow hook
 
-When a day's must-finish includes standing up or changing a test host: run § 1 and § 4 at planning time, § 5 during the work, and report each smoke result as evidence. A host that is up but unsmoked is not done.
+When a day's must-finish includes standing up or changing a test host: run § 1 and § 4 at planning time, § 5 during the work, § 6 before the host is shared with anyone, and report each smoke result as evidence. A host that is up but unsmoked is not done.
 
 ## Anti-patterns
 
@@ -95,6 +111,8 @@ When a day's must-finish includes standing up or changing a test host: run § 1 
 | A free shared wildcard-DNS name for HTTPS | A name on the Public Suffix List, or the product's own domain |
 | Run the default seeder on a public test host | Seed reference data only |
 | A classic or admin token in the server's git config | Read-only deploy key per repository (or a fine-grained, one-repository, read-only, expiring token) |
+| Do everything as the cloud account's administrator | A named least-privilege user with MFA; administrators kept few (§ 6) |
+| "It's the free tier, nothing can cost money" | A budget with alerts at a low threshold (§ 6) |
 
 ## Sources (checked 2026-11-29)
 
@@ -102,3 +120,4 @@ When a day's must-finish includes standing up or changing a test host: run § 1 
 - Docker — [Compose merge rules](https://docs.docker.com/reference/compose-file/merge/) (port lists append; `!reset`, `!override`) · [Install Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/).
 - Let's Encrypt — [Rate limits](https://letsencrypt.org/docs/rate-limits/) (per registered domain, via the Public Suffix List) · [Short-lived and IP certificates GA](https://letsencrypt.org/2026/01/15/6day-and-ip-general-availability).
 - [Public Suffix List](https://publicsuffix.org/list/public_suffix_list.dat) · [Caddy install](https://caddyserver.com/docs/install).
+- Oracle Cloud Infrastructure documentation ([home](https://docs.oracle.com/en-us/iaas/Content/home.htm)): [tenancy administrators and compartments](https://docs.oracle.com/en-us/iaas/Content/Security/Reference/iam_security_topic-IAM_Tenancy_and_Compartments.htm) · [securing compute](https://docs.oracle.com/en-us/iaas/Content/Security/Reference/compute_security.htm) (least privilege, IMDSv2, updates) · [budgets](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm) · [instance metadata](https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/gettingmetadata.htm) · [security rules: NSGs vs security lists](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securityrules.htm) · [Bastion](https://docs.oracle.com/en-us/iaas/Content/Bastion/Concepts/bastionoverview.htm) · [public IPs](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingpublicIPs.htm) · [volume backup policies](https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/schedulingvolumebackups.htm) · [OS Management Hub updates](https://docs.oracle.com/en-us/iaas/osmh/doc/updates.htm) · [service limits](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/servicelimits.htm) · [Always Free resources](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm).
