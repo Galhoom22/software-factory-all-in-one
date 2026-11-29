@@ -52,3 +52,14 @@ Defaults for agents under this pack. Grounded in [Laravel 13.x docs](https://lar
 
 - Use the **Laravel AI SDK** as the integration surface when on 13.x — keep calls on the backend, queued, with PII stripped per product COMPLIANCE/SECURITY.
 - Never put provider secrets in the frontend.
+
+## 9. Hosting on Laravel Cloud (when it fits)
+
+Laravel Cloud is the Laravel team's managed platform: no server to run, zero-downtime deploys on push, managed Postgres / MySQL, Redis or Valkey key-value stores, object storage buckets, an Octane toggle, and credentials injected into the environment for every attached resource. Whether a product uses it is a product decision recorded in its `docs/DEPLOYMENT.md`; this section is how to judge the fit. Facts checked 2026-11-29 on the [official docs](https://laravel.com/cloud/docs/intro); re-check pricing and limits before relying on them.
+
+- **It is not a free host.** The entry Starter plan is paid monthly and includes a matching amount of usage credit. Set the organisation's **spending limit** on day one: it alerts at 50, 80, 90 and 100 % and can pause compute at the limit.
+- **Hibernation changes how async work runs.** Scale-to-zero is on by default on the entry plan. A sleeping environment wakes for HTTP requests and for **scheduled tasks**, but **queued jobs do not wake it**. Put queues on Cloud's managed queues (dedicated workers that scale with pending jobs) or turn hibernation off for an app whose jobs are dispatched without a request; test a job end to end after the environment has slept.
+- **System packages are the deal-breaker to check first.** Build commands run without root, so `apt-get` is not available; software beyond the base image and the supported PHP extensions arrives only as platform-enabled add-ons. An app that shells out to a headless browser (PDF export), a custom binary or a PHP extension outside the supported list must confirm it runs on the base image before choosing Cloud; otherwise use a container host or a server you manage. Do the same for required database extensions (for example `pgvector`): confirm on a real Cloud database, not from marketing pages.
+- **Preview environments per pull request** (isolated, with their own queues, scaled to zero when idle, deleted when the PR closes) are the cheapest honest way to let the frontend integrate against every backend change.
+- **Configuration and secrets** are environment variables set in the dashboard or with the `cloud` CLI; keep them out of the repository like any other host.
+- **Know the exit.** The app stays a standard Laravel app; keep the Docker or server path in `docs/DEPLOYMENT.md` working so moving off Cloud (or onto it) is a deploy, not a rewrite.
