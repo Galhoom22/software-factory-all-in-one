@@ -4,6 +4,26 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-11-29
+
+**The reader is the AI agent** (SF-27). The kit now says outright that it is written for AI agents, not people: a person, technical or not, works through their agent, which reads the factory, acts, and explains the result in the person's words. Seeded repositories that were green stay green.
+
+### Added
+
+- `EXCELLENCE.md` § Who reads this factory: the single home of the rule. Authors write every document as instructions to an agent; the agent serving a person makes the calls the factory already settles, never hands the person a kit path to read, explains in their words and asks only questions that change the work, each with a recommended default; only the `README.md` landing and `00-USAGE.md` address a person.
+- `ARCHITECTURE.md` § 4 rule 10 (written for the agent reader) and the § 5 weak-agent test hold authors to it.
+- `scripts/check-structure.mjs`: the section must exist and `AGENTS.md`, `ARCHITECTURE.md`, `README.md`, `00-USAGE.md` and `templates/AGENTS.template.md` must link it (self-probe; proven red when the template link is removed).
+
+### Changed
+
+- Kit `AGENTS.md` opens by telling the agent it is the kit's reader. `templates/AGENTS.template.md` § Communication: you read the factory, the owner does not; the owner may not be technical.
+- `README.md` § Who this is for and `00-USAGE.md` tell a person they never have to read the kit; `EXCELLENCE.md` speaks of software people build through their AI agents, not "human + AI teams".
+
+### Migration (vendored copies)
+
+1. From a fresh clone of the v2.1.0 release: `node scripts/seed.mjs --update <your-planning-repo>`.
+2. Add the "You read the factory; the owner does not" bullet from `templates/AGENTS.template.md` § Communication to your `AGENTS.md`.
+
 ## [2.0.0] - 2026-11-29
 
 **One file per library pack**, a **company of role playbooks** the agent picks up by itself, every new test proven to fail without its fix, required checks that fail closed, and a hard cap on the human review queue. Every design-pattern, architecture-pattern, system-design and language pack is now a single `README.md`, so an agent learns a pattern or a locale in one read; about 10,000 lines of text that repeated in every pack (identical `implementation.md` / `trade-offs.md`, including code sketches that did nothing) are gone, and what they shared lives once in each library README. Major because the pack shape changed (SF-25); otherwise seeded repositories that were green stay green.
@@ -300,7 +320,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.1.0
 [2.0.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.0.0
 [1.6.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v1.6.0
 [1.5.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v1.5.0

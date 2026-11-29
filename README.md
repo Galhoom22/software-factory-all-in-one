@@ -48,7 +48,7 @@ If you searched for **software-factory**, **software factory all in one**, or **
 
 | For | Not for |
 |-----|---------|
-| Teams that plan with AI coding agents (Cursor, Codex, Claude, Gemini, …) and want evidence-based Done | A hosted SaaS "factory" you log into |
+| Anyone, technical or not, building software through an AI coding agent (Cursor, Codex, Claude, Gemini, …) who wants evidence-based Done. **The agent reads the kit; you talk to the agent** ([`EXCELLENCE.md`](EXCELLENCE.md#who-reads-this-factory)) | A manual for people to study, or a hosted SaaS "factory" you log into |
 | Building a new product's **planning** repository from scratch | Dropping application code into this public kit |
 | Raising professionalism (security, delivery, SEO+GEO on product public pages, patterns, …) | Keyword-stuffed doorway pages or fake authority |
 
@@ -140,7 +140,7 @@ Never put real product names, people, or tracker keys **back into this public ki
 09-CI-CD.md               CI/CD phases for honest Done
 EXCELLENCE.md             North star + upgrade ratchet
 ARCHITECTURE.md           Task routes (load only what you need), which instruction wins, owners
-DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-26)
+DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-27)
 CHANGELOG.md              What changed, and how to update a vendored copy
 AGENTS.md · CLAUDE.md     Rules for agents working on the kit itself
 llms.txt                  Optional map for AI systems that read it (not a Google Search requirement)

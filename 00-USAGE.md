@@ -4,6 +4,8 @@
 
 You do **not** need to learn the internal folder layout, pick templates by hand, or tell the agent “start planning.” The requirements file **is** the instruction to begin.
 
+**You never have to read this kit.** It is written for your AI agent, which reads it, does the work and explains in plain words what it did and what it needs from you, whether you are technical or not. Talk to your agent; this page is the only one written for you ([`EXCELLENCE.md`](EXCELLENCE.md#who-reads-this-factory)).
+
 
 ## Why bother (speed × quality)
 
