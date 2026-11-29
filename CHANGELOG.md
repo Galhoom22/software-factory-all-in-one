@@ -4,6 +4,22 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-11-29
+
+**Operate the cloud account and host safely.** `07-judgment/test-environments.md` gains § 6, distilled from the Oracle Cloud Infrastructure documentation and written so it maps onto any major provider.
+
+### Added
+
+- `07-judgment/test-environments.md` § 6, a table of provider-recommended operations:
+  - **Account:** no daily work as the root or tenancy administrator (a named least-privilege user with MFA, few administrators); one container per environment (compartment, account, project, resource group); a budget with actual and forecast alerts as a tripwire (alerts are evaluated daily).
+  - **Host:** instance metadata v2 only; per-instance network rule groups over subnet lists; SSH limited to operator addresses or a bastion service, keys only; boot-volume backup policies plus a database dump and one proven restore; scheduled OS security updates.
+  - **Limits:** service limits read by scope, and the exact Always Free idle-reclaim thresholds.
+- Two anti-patterns (working as the account administrator; "free tier cannot cost money"); the Day workflow hook runs § 6 before a host is shared.
+
+### Changed
+
+- § 2: ephemeral public IPs survive a stop but are deleted on terminate; reserve one when DNS or allow-lists must not change. The atlas row is 85.
+
 ## [2.2.0] - 2026-11-29
 
 **Test and staging servers.** A new judgment guide captures what a first free-host bring-up teaches, so the next product avoids the late surprises.
@@ -348,7 +364,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.2.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.3.0
 [2.2.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.2.0
 [2.1.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.1.1
 [2.1.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.1.0
