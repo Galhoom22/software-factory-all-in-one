@@ -97,4 +97,4 @@ jobs:
       #     npm run build
       # - name: UI anti-pattern check (project-ui)
       #   working-directory: project-ui
-      #   run: npx -y impeccable@4.8.0 detect .
+      #   run: npx -y impeccable@4.12.0 detect .

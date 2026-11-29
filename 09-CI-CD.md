@@ -100,6 +100,21 @@ Production: manual “Deploy production” workflow + environment approval
 - API contract changes: deploy **backend** production before frontend.
 - Rollback: revert on `main`, let CI redeploy staging, then run production deploy again (or host release history in an emergency, then fix `main` immediately).
 
+## Foundations before the first production release
+
+Phase A CI, secret scanning, Dependabot, SEO and legal pages have their own homes. Before the first production deploy (Phase C), also confirm the items teams most often ship without:
+
+- **Not-found page:** the framework's own 404 says what happened and links home, in the product's voice.
+- **App icons:** a favicon and a large app icon exist as real image files; ask for the logo, never invent a brand mark.
+- **Share image:** public pages set a 1200×630 preview image in the framework's metadata, not only `twitter:card`.
+- **Error tracking:** the SDK is initialised at the app's entry and reads its key from the environment; the owner creates the account.
+- **Reversible migrations:** every migration has a down step the tool can run.
+- **No giant files:** no hand-written source file passes about 1,000 lines; split along its existing seams without changing behaviour.
+- **README runs:** the install and run commands work on a clean clone, and every script they name exists.
+- **Real packages:** each dependency exists on its registry and is the one you meant ([`packages`](07-judgment/packages.md)).
+
+With Impeccable 4.12+ installed, `impeccable foundations` checks most of these offline; verify the rest by hand and never satisfy a check with a stub.
+
 ## Day closeout — where CI/CD sits
 
 Full pipeline: [`08-IMPLEMENTATION-DAY.md`](08-IMPLEMENTATION-DAY.md).

@@ -49,3 +49,4 @@ Make the product easy to understand, accessible to everyone, and consistent from
 - Steve Krug, *Don't Make Me Think* (3rd ed., 2014).
 - Taste Skill 2.5.1 (MIT), copy-tell, layout and performance-budget references, checked 2026-11-29 — distilled in original prose, not vendored.
 - UI UX Pro Max (MIT), UX guideline set and pre-delivery checklist, checked 2026-11-29 — distilled in original prose, not vendored.
+- Impeccable 4.12.0 (Apache-2.0), critique rubric, comp-fidelity and product-foundations references, checked 2026-11-29 — distilled in original prose.
