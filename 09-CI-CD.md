@@ -13,7 +13,7 @@ The template must work on **day one of a new product**, when there is no server 
 | Phase | When it turns on | What the day closeout must do | What it must not do |
 |-------|------------------|-------------------------------|---------------------|
 | **A — CI only** | First implementation PR (default) | Local proof → PR → **CI green** → AI PR reviewer if used → merge → verify on `main` (+ CI on `main`) → tracker → day page | Fail or block Done because staging/production is missing; call a deploy hook that does not exist |
-| **B — Staging CD** | Host is up **and** staging deploy hook secret exists **and** a `deploy-staging` (or equivalent) job is in the workflow | Everything in A, then wait for staging deploy from green `main` → smoke from DEPLOYMENT guide → Sentry glance if live | Deploy from a laptop; treat an empty Sentry inbox as a Done gate before any live release |
+| **B — Staging CD** | Host is up (choose and bring it up with [`07-judgment/test-environments.md`](07-judgment/test-environments.md)) **and** staging deploy hook secret exists **and** a `deploy-staging` (or equivalent) job is in the workflow | Everything in A, then wait for staging deploy from green `main` → smoke from DEPLOYMENT guide → Sentry glance if live | Deploy from a laptop; treat an empty Sentry inbox as a Done gate before any live release |
 | **C — Production CD** | GitHub `production` environment + production hook + owner approval path exist | Same as B for daily closeout; **production** only via manual `workflow_dispatch` + reviewers when the owner releases | Auto-deploy production on every day merge |
 
 **How the agent detects the phase (automatic):**
