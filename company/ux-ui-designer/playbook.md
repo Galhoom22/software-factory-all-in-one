@@ -31,6 +31,8 @@
 | Hide important actions behind hover or gesture only | Give every action a visible, keyboard-reachable control |
 | Pressure users (countdowns, pre-ticked upsells, confirm-shaming) | Make the honest choice the easy one |
 | Translate by swapping strings after layout | Design with the longest language and right-to-left from the start |
+| Write copy that fits any product ("powerful", "seamless", invented figures, a stat strip, three polished testimonials) | Take every claim from the product docs; scan against the copy tells in `project-ui/ANTI-SLOP.md` |
+| Judge the screen from code or memory | Screenshot it in a real browser at every supported width before calling it done |
 
 ## Questions that open the work
 

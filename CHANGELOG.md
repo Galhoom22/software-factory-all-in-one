@@ -4,6 +4,21 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-11-29
+
+**Copy and layout taste, distilled.** The project-ui templates now name the copy habits that make a page read as model-written, each with its replacement, and the prototype checklist adds real-browser widths and a speed budget for public pages. Distilled from Taste Skill 2.5.1 (MIT) in original prose.
+
+### Added
+
+- `templates/project-ui/ANTI-SLOP.md`: a **Copy tells** table (each model-written habit with the move that replaces it, plus the over-correction warning) and five visual tells: captions under pictures, carousels and timed tabs, effects on non-technical subjects, uneven content edges, visual slots that never draw.
+- `templates/project-ui/PRE-DELIVERY-UX.md`: real-browser screenshots at 1440, 1024, 768 and 390 plus a 320 overflow walk, and a **Speed and weight** block for public pages (image sizing and loading, fonts, layout shift, composite-only motion).
+- `03-PROTOTYPE.md` § Landing Page: first-screen and heading/button copy rules, one idea per section, equal content edges.
+- `company/ux-ui-designer/`: two anti-patterns (generic copy, judging from memory) and the source.
+
+### Changed
+
+- `03-PROTOTYPE.md` § Design Skills: the Taste skill row now names its current single skill and limits it to public marketing pages, under `DESIGN.md`.
+
 ## [2.4.0] - 2026-11-29
 
 **Google Cloud, AWS and Laravel Cloud.** The test-environments guide now covers the three largest clouds side by side, and the Laravel pack says when Laravel Cloud fits. Distilled from each provider's official documentation.
@@ -397,7 +412,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.4.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.5.0...HEAD
+[2.5.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.5.0
 [2.4.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.4.0
 [2.3.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.3.0
 [2.2.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.2.0

@@ -47,3 +47,4 @@ Make the product easy to understand, accessible to everyone, and consistent from
 - Don Norman, *The Design of Everyday Things* (revised ed., 2013) — affordances, feedback, mapping, error tolerance.
 - W3C, *Web Content Accessibility Guidelines (WCAG) 2.2* and WAI-ARIA Authoring Practices.
 - Steve Krug, *Don't Make Me Think* (3rd ed., 2014).
+- Taste Skill 2.5.1 (MIT), copy-tell, layout and performance-budget references, checked 2026-11-29 — distilled in original prose, not vendored.
