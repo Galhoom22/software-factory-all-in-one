@@ -65,6 +65,8 @@ Every addition goes to its **single best home**: the place an agent on the match
 5. **It is on-demand craft for one stack, pattern, locale, role or harness** → a pack in that library (table below), listed in its index.
 6. **Every product must carry it** → a template file in product coordinates.
 
+**Added value only.** Before the ladder, check that the addition makes the kit more professional than it already is. Material mined from an outside source (a skill, repository, course or article) enters only where it fills a real gap in the home that owns the subject, in original prose with the source cited, never vendored wholesale. If nothing in the source clears that bar, add nothing and say why; an empty result is a valid outcome.
+
 Then pass the **weak-agent test** before committing: the § 1 route row for the task reaches it in at most three links; its trigger or first lines say when to use it; it is written as instructions to an agent (§ 4 rule 10); it says each thing once and links the rest. `check-structure` fails any document no link reaches.
 
 | To add | Touch | Proven by |

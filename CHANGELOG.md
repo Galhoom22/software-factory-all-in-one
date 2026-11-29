@@ -4,6 +4,14 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.5.1] - 2026-11-29
+
+**Added value only.** The placement ladder now opens with the bar every addition must clear.
+
+### Changed
+
+- `ARCHITECTURE.md` § 5: an addition must make the kit more professional; material mined from an outside source enters only where it fills a real gap, in original prose with the source cited, and a source with nothing worth adding adds nothing.
+
 ## [2.5.0] - 2026-11-29
 
 **Copy and layout taste, distilled.** The project-ui templates now name the copy habits that make a page read as model-written, each with its replacement, and the prototype checklist adds real-browser widths and a speed budget for public pages. Distilled from Taste Skill 2.5.1 (MIT) in original prose.
@@ -412,7 +420,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.5.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.5.1...HEAD
+[2.5.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.5.1
 [2.5.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.5.0
 [2.4.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.4.0
 [2.3.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.3.0
