@@ -58,6 +58,7 @@ Before recommending or installing:
 | **Cost** — install + upgrade burden < DIY + maintenance | Skip |
 | **Scope** — does not drag an unwanted architecture | Skip or ADR |
 | **Pin** — version line recorded where the product pins deps (SRS / lockfile) | Do not leave “latest” vague in docs |
+| **Runtime image** — every language extension, system binary or font the package needs (including transitive ones, e.g. `ext-sockets` for a headless-browser client) is added to the container image in the **same PR**, and CI's image build + smoke passes | Not done: a teammate's `docker compose up --build` breaks while CI stays green ([`06-LESSONS.md`](../06-LESSONS.md) § Green CI does not mean the image builds) |
 
 ## Advice shape
 
