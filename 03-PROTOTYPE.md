@@ -29,7 +29,7 @@ Install design skills with **one role each**, and write the precedence in the ru
 | Skill | Role |
 |-------|------|
 | Impeccable | Owns `PRODUCT.md` and `DESIGN.md`; plans (`shape`), reviews (`critique`, `audit`, `harden`, `polish`), and its `detect` command runs in CI. |
-| Taste skill (minimalist-ui, redesign-existing-projects) | Visual direction and an audit checklist for generic patterns. |
+| Taste skill (`design-taste-frontend`, 2.x) | Optional, for public marketing pages only: its copy-tell and layout rules are already distilled into `ANTI-SLOP.md` and `PRE-DELIVERY-UX.md`. Never let its dealt palettes, fonts or effects override `DESIGN.md`, and never run it on operable product screens. |
 | UI UX Pro Max | One-time research (palette, type, UX rules), merged into `DESIGN.md`, never kept separately. |
 
 Pin the Impeccable version in CI (and prefer the same pin locally). Vendor design skills in `.cursor/skills/` with their licenses in `THIRD_PARTY_NOTICES.md`, and mark `.cursor/**` as `linguist-vendored`. When a new skill or guideline site comes up, take only the rules that fill a real gap and put them in the rules file; do not install every skill. Peer study feeds **screen/flow/state completeness**, not trade-dress clones ([`07-judgment/competitor-recon.md`](07-judgment/competitor-recon.md)). Distill UX/anti-slop rules into `PRE-DELIVERY-UX.md` and `ANTI-SLOP.md` (**checklist only** — never let an external pack override `DESIGN.md`). Keep a living `DESIGN-ERRORS.md`: fix owner-reported visual defects in the same turn, then append. Motion/taste packs (for example Emil Kowalski's animation skills) may stay **global** on the machine: distill frequency/purpose/easing gates into the product Motion rule, keep CSS-only constraints, and never vendor skills that push animation libraries the product forbids. A false positive from `impeccable detect` (for example a deliberately chosen font) goes in `.impeccable/config.json` with a reason.
@@ -129,6 +129,8 @@ Then Lighthouse on a few screens (accessibility and SEO). The crawl's expected r
 ### Landing Page
 
 - Sections in the order a visitor decides: what it is, how it works, the core value, privacy and trust, pricing, questions, a final call to action, and a footer with grouped links (product, legal, company).
+- The first screen holds the hero alone: the heading names what the product is and who it is for, with one hard fact and the one main action. Every heading carries a noun; every button is a verb and an object ("Start a free trial", not "Get started").
+- One idea per section, each one or two screens tall at the desktop viewport, its heading first; every block sits on the same left and right content edges.
 - Each section shows a **real screenshot** of the prototype, captured by script in every interface language and theme, never a mock illustration.
 - Pricing switches between billing periods with the product's documented default selected (do not invent a different default in the prototype), shows the full amount for the period with its per-month price, the full terms, and only the main payment methods. Every plan and pack button opens checkout with that choice already made (one URL parameter), and the checkout keeps it across the language switch.
 - Never fabricated reviews, metrics, or logos; a reviews section waits for real reviews (`notes.md`).
