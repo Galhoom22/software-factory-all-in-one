@@ -15,7 +15,7 @@ Start at [`ARCHITECTURE.md`](ARCHITECTURE.md) § 1 and follow one route. Open a 
 
 1. **Forever generic** ([SF-14](DECISIONS.md#sf-14-forever-generic-public-contributions-upstream)): no product names, people, tracker keys, private URLs, secrets or real personal data; defaults are `{{PLACEHOLDERS}}`, never one product's choices.
 2. **Cite only decisions defined in** [`DECISIONS.md`](DECISIONS.md) (`SF-NN`).
-3. **One home per fact** ([`ARCHITECTURE.md`](ARCHITECTURE.md) § 4): deepen the existing home; never add a parallel document or restate a rule you can link.
+3. **One home per fact, the best home** ([`ARCHITECTURE.md`](ARCHITECTURE.md) § 4–5): place every addition with the § 5 ladder, deepen the existing home, link it from the owner an agent already opens, and never add a parallel document or restate a rule you can link.
 4. **Never paste or write back a tool's compressed or elided view of a file.** Edit with exact replacements and review net deletions before committing.
 5. **Templates use product coordinates** ([`ARCHITECTURE.md`](ARCHITECTURE.md) § 4).
 6. **Candor** ([SF-07](DECISIONS.md#sf-07-candor)): refuse a change that would lower professionalism and propose a better one.

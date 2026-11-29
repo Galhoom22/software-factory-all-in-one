@@ -7,9 +7,40 @@
 | **Also known as** | Event-driven choreography |
 | **WAF pillars (source map)** | Operational Excellence, Performance Efficiency |
 
-## Summary
+Open only after [`07-judgment/architecture-patterns.md`](../../07-judgment/architecture-patterns.md) names this pack. How to apply any pack (steps, tests, trade-offs, review checklist) is in [the library README](../README.md#applying-a-pack).
 
-Let services react to events to complete a business flow without a central orchestrator. Open this folder only after [`07-judgment/architecture-patterns.md`](../../07-judgment/architecture-patterns.md) names it. Prefer the simpler alternatives and platform features listed in applicability before inventing new infrastructure. Cloud-agnostic: Azure docs inspired the catalog; implementations use your pinned stack.
+## Problem and forces
+
+A central orchestrator becomes a bottleneck and knows every step of every flow.
+
+Forces typically include reliability under partial failure, operable complexity, cost of idle capacity, and security boundaries for untrusted clients or partners.
+
+## Naive approach and why it fails
+
+- One workflow engine hard-codes every transition and owns all callbacks.
+
+## Solution
+
+Services publish domain events; peers subscribe and act; overall progress emerges from reactions.
+
+## Analogy
+
+Street musicians each cue the next song from what they hear — no conductor on a podium.
+
+## Structure
+
+| Participant | Role |
+|-------------|------|
+| Client / producer | Initiates work or reads |
+| Pattern components | See Mermaid — names vary by pattern |
+| Downstream dependency | Service, store, bus, or legacy system |
+
+```mermaid
+flowchart LR
+  Client -->|request or event| Pattern
+  Pattern -->|controlled effect| Downstream
+  Pattern -.->|signals / metrics| Ops[Ops observability]
+```
 
 ## Use when
 
@@ -23,15 +54,23 @@ Let services react to events to complete a business flow without a central orche
 - Saga orchestration is clearer for compensations
 - Team cannot observe the distributed flow
 
-## File map
+## Simpler alternative first
 
-| File | Contents |
-|------|----------|
-| [`problem-solution.md`](problem-solution.md) | Problem, forces, naive fail, solution, analogy, Mermaid |
-| [`applicability.md`](applicability.md) | Signals, anti-signals, simpler alternative, framework-native |
-| [`implementation.md`](implementation.md) | Steps, pseudocode, sketches, tests, refactor paths |
-| [`trade-offs.md`](trade-offs.md) | Pros, cons, costs, misuse, checklist |
-| [`relations.md`](relations.md) | Confused-with, combines-with, alternatives |
+1. In-process method calls in a modular monolith
+2. Orchestrated Saga / workflow engine
+
+## Platform-native first
+
+| Platform | Prefer this first |
+|----------|-------------------|
+| Laravel / PHP | Laravel events; message bus; domain events outbox — see `technologies/laravel/`, `technologies/php/` |
+| Node / JavaScript | Laravel events; message bus; domain events outbox — see `technologies/javascript/`, `technologies/nextjs/` when SSR/BFF |
+| Cloud / edge | Managed queues, gateways, identity, and health probes before bespoke clusters |
+
+## Relations
+
+- **Confused with:** Publisher-Subscriber (transport) · Saga (consistency pattern) · Scheduler Agent Supervisor
+- **Combines with:** **Publisher-Subscriber** · **Compensating Transaction** · **Idempotent Consumer**
 
 ## Sources
 

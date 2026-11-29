@@ -7,9 +7,24 @@
 | **Intent** | Choose weak, eventual, or strong consistency based on user-visible correctness needs. |
 | **WAF pillars (lens)** | Reliability, Security |
 
-## Summary
+Open only after [`07-judgment/system-design.md`](../../07-judgment/system-design.md) names this pack. How to apply any pack (steps, tests, trade-offs, review checklist) is in [the library README](../README.md#applying-a-pack).
 
-Choose weak, eventual, or strong consistency based on user-visible correctness needs. Open this folder only after [`07-judgment/system-design.md`](../../07-judgment/system-design.md) names it. Prefer simpler baselines; record an Architecture Decision Record when consequential. Forever-generic — do not paste interview toy brands into products.
+## Problem and forces
+
+Defaulting to strong consistency kills latency/availability; defaulting to eventual corrupts money/inventory.
+
+## Naive approach and why it fails
+
+- Eventual for everything
+- Serializable for everything
+
+## Solution
+
+Map each read path: money/inventory → strong or carefully fenced; feeds/counters → eventual OK with repair. State read-your-writes where needed.
+
+## Analogy
+
+Bank ledger vs like-count on a post — different correctness bars.
 
 ## Use when
 
@@ -20,15 +35,22 @@ Choose weak, eventual, or strong consistency based on user-visible correctness n
 
 - Hiding lag from product language
 
-## File map
+## Simpler alternative first
 
-| File | Contents |
-|------|----------|
-| [`problem-solution.md`](problem-solution.md) | Problem, forces, naive fail, solution, analogy, Mermaid |
-| [`applicability.md`](applicability.md) | Signals, anti-signals, simpler alternative |
-| [`implementation.md`](implementation.md) | Steps, sketches, tests, refactor paths |
-| [`trade-offs.md`](trade-offs.md) | Pros, cons, costs, misuse, checklist |
-| [`relations.md`](relations.md) | Confused-with, combines-with, siblings |
+1. Single primary + sync replica for reads that must be fresh
+
+## Platform-native first
+
+| Stack | Prefer first |
+|-------|----------------|
+| Laravel / PHP | Queues, cache, HTTP client, Sanctum/Socialite, health routes — see `technologies/laravel/` |
+| Node / Next | Platform queues, Redis, edge/CDN, Auth.js — see `technologies/javascript/`, `technologies/nextjs/` |
+| Cloud | Managed LB, CDN, DB multi-AZ, object storage before bespoke clusters |
+
+## Relations
+
+- **Confused with:** cap-and-tradeoffs
+- **Combines with:** **relational-and-nosql** · **caching** · **activity-feed**
 
 ## Sources
 

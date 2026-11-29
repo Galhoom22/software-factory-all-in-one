@@ -7,6 +7,8 @@
  *   C. GitHub "Use this template" + `seed.mjs --in-place` (kit at the root, default folder name)
  *   D. `seed.mjs --update` of the vendored kit, and refusal to re-seed over existing files
  *   E. refusal (writing nothing) when a file sits where the seed needs a folder
+ *   F. templates/implementation/scripts/prove-test.mjs: PROVEN, FAILED (vacuous test), broken command
+ *      (MISCONFIGURED, never PROVEN), dirty-tree and untracked-file refusal, restore
  * Each seeded repo also passes the template CI's required-docs list and a product-coordinate
  * content-integrity check (tables + links as the product will see them).
  * Exit 0 = every scenario passes.
@@ -61,6 +63,52 @@ function seededGates(repo, label) {
   check(`${label}: product-coordinate integrity`, node(KIT, "scripts/check-content-integrity.mjs", "--root", repo, "--product"));
 }
 
+// F: templates/implementation/scripts/prove-test.mjs on a disposable git repository.
+function proveTestScenarios(repo) {
+  const prove = path.join(KIT, "templates", "implementation", "scripts", "prove-test.mjs");
+  const git = (...a) => spawnSync("git", ["-c", "user.name=seed", "-c", "user.email=seed@example.com", ...a], { cwd: repo, encoding: "utf8" });
+  const write = (f, s) => {
+    fs.mkdirSync(path.dirname(path.join(repo, f)), { recursive: true });
+    fs.writeFileSync(path.join(repo, f), s);
+  };
+  const commit = (msg) => {
+    git("add", "-A");
+    git("commit", "-q", "-m", msg);
+    return git("rev-parse", "HEAD").stdout.trim();
+  };
+  fs.mkdirSync(repo, { recursive: true });
+  git("init", "-q");
+  git("config", "core.autocrlf", "false");
+  const fixed = "export const sum = (a, b) => a + b;\n";
+  write("src/sum.mjs", "export const sum = (a, b) => a - b;\n");
+  const bug = commit("bug");
+  write("src/sum.mjs", fixed);
+  write("tests/sum.test.mjs", 'import { sum } from "../src/sum.mjs";\nif (sum(2, 2) !== 4) process.exit(1);\n');
+  const withFix = commit("fix + test");
+  const proven = node(repo, prove, bug, "--", process.execPath, "tests/sum.test.mjs");
+  check("F: prove-test PROVEN when the test fails without the fix", fact(proven.status === 0 && /status=PROVEN/.test(proven.stdout), proven.stdout));
+  check("F: prove-test restores the fix afterwards", fact(fs.readFileSync(path.join(repo, "src/sum.mjs"), "utf8") === fixed && git("status", "--porcelain").stdout === "", "working tree not restored"));
+
+  write("src/note.mjs", "export const note = 1;\n");
+  write("tests/always.test.mjs", "process.exit(0);\n");
+  commit("vacuous test");
+  const vacuous = node(repo, prove, withFix, "--", process.execPath, "tests/always.test.mjs");
+  check("F: prove-test FAILED when the test passes without the fix", fact(vacuous.status === 1 && /test-passed-without-fix/.test(vacuous.stdout), vacuous.stdout));
+
+  // A missing or broken test command also exits non-zero; it must never read as PROVEN.
+  const missing = node(repo, prove, bug, "--", process.execPath, "tests/no-such.test.mjs");
+  check("F: prove-test MISCONFIGURED when the test command fails even with the fix", fact(missing.status === 2 && /test-fails-with-fix/.test(missing.stdout), missing.stdout));
+
+  write("scratch.txt", "untracked work\n");
+  const untracked = node(repo, prove, bug, "--", process.execPath, "tests/sum.test.mjs");
+  check("F: prove-test refuses untracked files", fact(untracked.status === 2 && /working-tree-not-clean/.test(untracked.stdout) && fs.existsSync(path.join(repo, "scratch.txt")), untracked.stdout));
+  fs.rmSync(path.join(repo, "scratch.txt"));
+
+  write("src/sum.mjs", "// uncommitted\n");
+  const dirty = node(repo, prove, bug, "--", process.execPath, "tests/sum.test.mjs");
+  check("F: prove-test refuses a dirty working tree", fact(dirty.status === 2 && /working-tree-not-clean/.test(dirty.stdout) && fs.readFileSync(path.join(repo, "src/sum.mjs"), "utf8") === "// uncommitted\n", dirty.stdout));
+}
+
 try {
   const fresh = path.join(tmp, "acme-planning");
   check("A: seed into a new directory", node(KIT, "scripts/seed.mjs", fresh));
@@ -92,6 +140,8 @@ try {
 
   check("C: --in-place inside a repo created from the template", node(tpl, "scripts/seed.mjs", "--in-place"));
   seededGates(tpl, "C in-place");
+
+  proveTestScenarios(path.join(tmp, "prove-test-repo"));
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });
 }

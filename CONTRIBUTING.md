@@ -34,7 +34,7 @@ Run this before inventing or "improving" a practice. The dimensions it must rais
 1. **North star** — does the change move at least one excellence dimension up without moving another down?
 2. **Atlas first** — consult [`coverage/`](coverage/README.md) (✅ / ⚠️ / ❌ + %); deepen the existing home when it is strong.
 3. **Candor** — if the change would lower professionalism, refuse and propose a safer alternative ([SF-07](DECISIONS.md#sf-07-candor)).
-4. **Smallest complete** — the least new surface that fully works; no parallel constitutions; one home per fact ([`ARCHITECTURE.md`](ARCHITECTURE.md) § 4).
+4. **Smallest complete, best home** — the least new surface that fully works; no parallel constitutions; one home per fact, chosen with the placement ladder and weak-agent test in [`ARCHITECTURE.md`](ARCHITECTURE.md) § 5.
 5. **Wire it** — method, prompts, lessons, day loop or CI as needed, so agents actually use it.
 6. **Measure** — update the atlas row or % in the same change, and add a line under `## [Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md) (with migration steps when vendored copies must act).
 7. **Always-Current** — finish the freshness closeout in [`07-judgment/playbook-freshness.md`](07-judgment/playbook-freshness.md) and re-verify official docs for every pack you touched.

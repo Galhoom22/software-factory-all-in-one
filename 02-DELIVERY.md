@@ -8,6 +8,8 @@ Do not build “an MVP first, then the real product.” Do not omit, stub, or we
 
 Deferred features and other actors wait their turn. That is **sequencing**, not permission to half-finish the current actor.
 
+When you need to learn whether something is worth building, run an **experiment** (interviews, a clickable prototype, a concierge or "Wizard of Oz" test) with an end date and a question it answers; do not ship a cut-down product and call it learning. Building to learn and building to earn are different jobs (Melissa Perri, *Escaping the Build Trap*). The prototype step exists for the first.
+
 ## The only loop
 
 1. **Plan** in the planning repository: pick one actor.

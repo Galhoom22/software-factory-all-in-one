@@ -7,9 +7,40 @@
 | **Also known as** | Async request-response |
 | **WAF pillars (source map)** | Performance Efficiency |
 
-## Summary
+Open only after [`07-judgment/architecture-patterns.md`](../../07-judgment/architecture-patterns.md) names this pack. How to apply any pack (steps, tests, trade-offs, review checklist) is in [the library README](../README.md#applying-a-pack).
 
-Accept work quickly, process asynchronously, and give the client a clear way to learn the result. Open this folder only after [`07-judgment/architecture-patterns.md`](../../07-judgment/architecture-patterns.md) names it. Prefer the simpler alternatives and platform features listed in applicability before inventing new infrastructure. Cloud-agnostic: Azure docs inspired the catalog; implementations use your pinned stack.
+## Problem and forces
+
+Long backend work blocks HTTP until timeout; clients retry and duplicate work.
+
+Forces typically include reliability under partial failure, operable complexity, cost of idle capacity, and security boundaries for untrusted clients or partners.
+
+## Naive approach and why it fails
+
+- Keep the request open for minutes; increase timeouts everywhere.
+
+## Solution
+
+Return 202 + correlation id (or poll/webhook URL); process on a queue; publish completion.
+
+## Analogy
+
+A dry-cleaner ticket: you leave clothes, get a claim number, return later for the finished item.
+
+## Structure
+
+| Participant | Role |
+|-------------|------|
+| Client / producer | Initiates work or reads |
+| Pattern components | See Mermaid — names vary by pattern |
+| Downstream dependency | Service, store, bus, or legacy system |
+
+```mermaid
+flowchart LR
+  Client -->|request or event| Pattern
+  Pattern -->|controlled effect| Downstream
+  Pattern -.->|signals / metrics| Ops[Ops observability]
+```
 
 ## Use when
 
@@ -23,15 +54,23 @@ Accept work quickly, process asynchronously, and give the client a clear way to 
 - Client can wait on a stream/WebSocket already in place
 - Fire-and-forget with no need for a result
 
-## File map
+## Simpler alternative first
 
-| File | Contents |
-|------|----------|
-| [`problem-solution.md`](problem-solution.md) | Problem, forces, naive fail, solution, analogy, Mermaid |
-| [`applicability.md`](applicability.md) | Signals, anti-signals, simpler alternative, framework-native |
-| [`implementation.md`](implementation.md) | Steps, pseudocode, sketches, tests, refactor paths |
-| [`trade-offs.md`](trade-offs.md) | Pros, cons, costs, misuse, checklist |
-| [`relations.md`](relations.md) | Confused-with, combines-with, alternatives |
+1. Sync endpoint
+2. Queue job + email when done without a status API
+
+## Platform-native first
+
+| Platform | Prefer this first |
+|----------|-------------------|
+| Laravel / PHP | Laravel queues + job status table; Node Bull/SQS + status route — see `technologies/laravel/`, `technologies/php/` |
+| Node / JavaScript | Laravel queues + job status table; Node Bull/SQS + status route — see `technologies/javascript/`, `technologies/nextjs/` when SSR/BFF |
+| Cloud / edge | Managed queues, gateways, identity, and health probes before bespoke clusters |
+
+## Relations
+
+- **Confused with:** Publisher-Subscriber (broadcast) · Queue-Based Load Leveling (buffer only)
+- **Combines with:** **Competing Consumers** · **Idempotent Consumer** · **Claim Check**
 
 ## Sources
 

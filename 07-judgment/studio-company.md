@@ -80,9 +80,22 @@ Keep Jira/Notion/GitHub as the studio’s work SoT unless a new DECISIONS row sa
 
 Seats answer **who**. The **line** (intake → triage → plan → build → independent review → human decision → Done) lives in [`software-factory.md`](software-factory.md) (SF-12). Use both: company org + factory stages on every implementation day.
 
+## Role playbooks (selector for `company/`)
+
+A seat says who is accountable; a role playbook says **how a senior in that job works**. When an ask belongs to a company job (product, analysis, design, architecture, frontend, backend, DevOps, QA, security, growth, support, finance & legal), open [`company/README.md`](../company/README.md), pick **one** role (two when the ask genuinely spans them), and work its card and playbook (SF-24).
+
+1. **Match by the decision, not the noun.** "Make the pricing page" is growth for the copy and finance-legal for the numbers; "the pricing page is slow" is frontend.
+2. **The card bounds the role.** Do what its *Decides* column allows; bring *Proposes* items to the owner with a recommendation; never cross *Never decides*.
+3. **Ask the playbook's questions that change the work;** state a default for the rest instead of stalling.
+4. **One agent may play several roles in sequence** (for example analyst → designer on a planning day), handing off to itself with written outputs, never by memory.
+5. **Roles add rigor, never authority.** Product `AGENTS.md`, requirements, SECURITY / COMPLIANCE and Candor still win; finance-legal output stays a draft until a qualified professional reviews anything binding.
+6. **Do not open roles for mechanical edits** (a typo, a renamed variable) — the pipeline and judgment router are enough.
+
 ## Related homes
 
 - Template org chart: [`templates/docs/STUDIO_ORG.md`](../templates/docs/STUDIO_ORG.md)
+
+- Role playbooks: [`company/`](../company/README.md)
 
 - Day loop: [`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md)
 

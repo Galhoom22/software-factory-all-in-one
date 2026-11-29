@@ -18,6 +18,7 @@
 4. SPA cookie-auth feature tests use the stateful/session harness the product actually ships — not bearer-only assumptions.
 5. Coverage % is a signal, not a merge goal.
 6. Depth follows `software-factory-all-in-one/04-FEATURE_SDLC.md` profiles; never weaken security tests for “Lightweight.”
+7. A new behavior is the reason for a test, not a new class. Test through the public seam (route, use case, port) so a refactor changes no tests; do not add tests for extracted private helpers. Fake only the boundary you own: wrap a third-party SDK in an adapter, fake the adapter in feature tests, and cover the adapter with its own integration test.
 
 ## 2. Tooling
 

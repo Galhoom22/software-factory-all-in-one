@@ -10,9 +10,25 @@
 
 Agent guidance for this locale. Kit documentation language remains English (SF-21).
 
-## File map
+## UI / UX
 
-ui-ux.md · frontend.md · backend-api.md · data-and-search.md · pitfalls.md
+English instruction prose only.
+
+## Frontend
+
+English instruction prose only.
+
+## Backend / API
+
+English instruction prose only.
+
+## Data and search
+
+English instruction prose only.
+
+## Pitfalls
+
+English instruction prose only.
 
 ## Sources
 

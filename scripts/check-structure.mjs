@@ -5,6 +5,7 @@
  * when they touch a pack (see 07-judgment/playbook-freshness.md).
  */
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -688,223 +689,181 @@ if (!HIDDEN_CHAR.test(`a${chr(0x200b)}b`) || !HIDDEN_CHAR.test(chr(0x202e)) || H
 }
 
 
-// --- Design-pattern packs: dirs ↔ index table ↔ six files ↔ Checked dates ---
+// --- On-demand library packs: one README.md per pack ↔ index ↔ required sections ↔ Checked dates (SF-25) ---
+// Each pack is a single file so an agent reads one pattern or locale in one open; extra files fail.
+const packLibraries = [
+  {
+    lib: "design-patterns",
+    sections: ["## Use when", "## Avoid when", "## Problem and solution", "## Applicability", "## Implementation", "## Trade-offs", "## Relations", "## Sources"],
+  },
+  {
+    lib: "architecture-patterns",
+    sections: ["## Problem and forces", "## Naive approach and why it fails", "## Solution", "## Use when", "## Avoid when", "## Simpler alternative first", "## Relations", "## Sources"],
+  },
+  {
+    lib: "system-design",
+    sections: ["## Problem and forces", "## Naive approach and why it fails", "## Solution", "## Use when", "## Avoid when", "## Simpler alternative first", "## Relations", "## Sources"],
+  },
+  {
+    lib: "languages",
+    sections: ["## UI / UX", "## Frontend", "## Backend / API", "## Data and search", "## Pitfalls", "## Sources"],
+    englishOutsideCode: true,
+  },
+];
+/** Problems with one pack folder; empty when it is well-formed. */
+function packIssues(dir, { sections, englishOutsideCode }) {
+  const issues = [];
+  const extra = fs.readdirSync(dir).filter((f) => f !== "README.md");
+  if (extra.length) issues.push(`must be one README.md (found ${extra.join(", ")})`);
+  if (!exists(path.join(dir, "README.md"))) return [...issues, "missing README.md"];
+  const text = read(path.join(dir, "README.md"));
+  const lines = text.split(/\r?\n/);
+  for (const s of sections) if (!lines.includes(s)) issues.push(`README.md lacks "${s}"`);
+  const sources = text.slice(text.indexOf("## Sources"));
+  if (!/\b20\d{2}-\d{2}-\d{2}\b/.test(sources)) issues.push("README.md has no YYYY-MM-DD Checked dates in Sources");
+  // Instructions stay English (SF-21); a locale's own characters may appear only as `code` examples.
+  if (englishOutsideCode && /[؀-ۿ]/.test(text.replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, ""))) {
+    issues.push("README.md must stay English-only outside code spans (SF-21)");
+  }
+  return issues;
+}
+for (const spec of packLibraries) {
+  const libRoot = path.join(playbookRoot, spec.lib);
+  if (!exists(libRoot)) continue;
+  const index = read(path.join(libRoot, "README.md"));
+  const dirs = fs
+    .readdirSync(libRoot, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
+    .sort();
+  for (const slug of dirs) {
+    if (slug !== "_pack-template" && !index.includes("[`" + slug + "/`](" + slug + "/README.md)")) {
+      fail(`${spec.lib}/${slug}/ exists but is not listed in ${spec.lib}/README.md index`);
+    }
+    // The template is checked for shape too, so new packs copied from it start well-formed.
+    const issues = packIssues(path.join(libRoot, slug), spec).filter((i) => slug !== "_pack-template" || !/Checked dates/.test(i));
+    for (const issue of issues) fail(`${spec.lib}/${slug}/ ${issue}`);
+  }
+  for (const m of index.matchAll(/\|\s*\[`([a-z0-9-]+)\/`\]\(\1\/README\.md\)/g)) {
+    if (!exists(path.join(libRoot, m[1]))) fail(`${spec.lib}/README.md lists ${m[1]}/ but the folder is missing`);
+  }
+  note(`${spec.lib} packs scanned: ${dirs.filter((d) => d !== "_pack-template").length}`);
+}
+// Probe (SF-15): a broken fixture must fail the same checks.
 {
-  const dpRoot = path.join(playbookRoot, "design-patterns");
-  if (exists(dpRoot)) {
-    const skip = new Set(["_pack-template"]);
-    const required = [
-      "README.md",
-      "problem-solution.md",
-      "applicability.md",
-      "implementation.md",
-      "trade-offs.md",
-      "relations.md",
-    ];
-    const index = read(path.join(dpRoot, "README.md"));
-    const dirs = fs
-      .readdirSync(dpRoot, { withFileTypes: true })
-      .filter((d) => d.isDirectory() && !skip.has(d.name))
-      .map((d) => d.name)
-      .sort();
-    for (const slug of dirs) {
-      const listed =
-        index.includes("[`" + slug + "/`](" + slug + "/README.md)") ||
-        index.includes("design-patterns/" + slug + "/");
-      if (!listed) {
-        fail("design-patterns/" + slug + "/ exists but is not listed in design-patterns/README.md index");
-      }
-      for (const f of required) {
-        if (!exists(path.join(dpRoot, slug, f))) fail(`design-patterns/${slug}/ missing ${f}`);
-      }
-      const card = read(path.join(dpRoot, slug, "README.md"));
-      if (!/Checked/i.test(card)) fail(`design-patterns/${slug}/README.md has no Checked dates in Sources`);
-      if (![...card.matchAll(/\b(20\d{2}-\d{2}-\d{2})\b/g)].length) {
-        fail(`design-patterns/${slug}/README.md has no YYYY-MM-DD Checked dates`);
-      }
-    }
-    for (const m of index.matchAll(/\|\s*\[`([a-z0-9-]+)\/`\]\(\1\/README\.md\)/g)) {
-      const slug = m[1];
-      if (!exists(path.join(dpRoot, slug))) fail(`design-patterns/README.md lists ${slug}/ but directory is missing`);
-    }
-    // Probe: a broken fixture must fail the same checks (SF-15).
-    {
-      const probeDir = path.join(dpRoot, "_structure-probe-missing-file");
-      fs.mkdirSync(probeDir, { recursive: true });
-      fs.writeFileSync(path.join(probeDir, "README.md"), "# probe\n");
-      let probed = false;
-      try {
-        if (!exists(path.join(probeDir, "problem-solution.md"))) probed = true;
-      } finally {
-        fs.rmSync(probeDir, { recursive: true, force: true });
-      }
-      if (!probed) fail("design-patterns structure probe self-test failed");
-    }
-    note(`design-pattern packs scanned: ${dirs.length} (${dirs.join(", ")})`);
+  const probeDir = fs.mkdtempSync(path.join(os.tmpdir(), "pack-probe-"));
+  try {
+    fs.writeFileSync(path.join(probeDir, "README.md"), "# probe\n\n## UI / UX\n\nفي\n\n## Sources\n\nnone\n");
+    fs.writeFileSync(path.join(probeDir, "extra.md"), "# split file\n");
+    const issues = packIssues(probeDir, packLibraries[3]);
+    const expected = ["must be one README.md (found extra.md)", 'README.md lacks "## Frontend"', "README.md has no YYYY-MM-DD Checked dates in Sources", "README.md must stay English-only outside code spans (SF-21)"];
+    if (!expected.every((e) => issues.includes(e))) fail(`pack structure probe self-test failed: ${issues.join(" | ")}`);
+    fs.writeFileSync(path.join(probeDir, "README.md"), "# probe\n\nexample `في`\n");
+    if (packIssues(probeDir, { sections: [], englishOutsideCode: true }).some((i) => /English-only/.test(i))) fail("pack probe: Arabic inside a code span must be allowed");
+  } finally {
+    fs.rmSync(probeDir, { recursive: true, force: true });
   }
 }
 
-
-// --- Architecture-pattern packs: dirs ↔ index ↔ six files ↔ Checked dates ---
+// --- Company role playbooks: dirs ↔ roles table ↔ two files ↔ required sections ↔ English-only ---
 {
-  const apRoot = path.join(playbookRoot, "architecture-patterns");
-  if (exists(apRoot)) {
-    const skip = new Set(["_pack-template"]);
-    const required = [
-      "README.md",
-      "problem-solution.md",
-      "applicability.md",
-      "implementation.md",
-      "trade-offs.md",
-      "relations.md",
-    ];
-    const index = read(path.join(apRoot, "README.md"));
+  const companyRoot = path.join(playbookRoot, "company");
+  if (exists(companyRoot)) {
+    const required = {
+      "README.md": ["## Mission", "## Open when", "## Decides / does not decide", "## Outputs", "## Hand-offs", "## Kit homes", "## Sources"],
+      "playbook.md": ["## Method", "## Quality bar", "## Anti-patterns", "## Questions that open the work"],
+    };
+    const roleIssues = (dir) => {
+      const issues = [];
+      for (const [file, sections] of Object.entries(required)) {
+        const p = path.join(dir, file);
+        if (!exists(p)) {
+          issues.push(`missing ${file}`);
+          continue;
+        }
+        const text = read(p);
+        for (const s of sections) if (!text.split(/\r?\n/).includes(s)) issues.push(`${file} lacks "${s}"`);
+        if (/[؀-ۿ]/.test(text)) issues.push(`${file} must stay English-only (SF-21)`);
+      }
+      return issues;
+    };
+    const index = read(path.join(companyRoot, "README.md"));
     const dirs = fs
-      .readdirSync(apRoot, { withFileTypes: true })
-      .filter((d) => d.isDirectory() && !skip.has(d.name))
+      .readdirSync(companyRoot, { withFileTypes: true })
+      .filter((d) => d.isDirectory() && d.name !== "_pack-template")
       .map((d) => d.name)
       .sort();
     for (const slug of dirs) {
-      const listed =
-        index.includes("[`" + slug + "/`](" + slug + "/README.md)") ||
-        index.includes("architecture-patterns/" + slug + "/");
-      if (!listed) {
-        fail("architecture-patterns/" + slug + "/ exists but is not listed in architecture-patterns/README.md index");
-      }
-      for (const f of required) {
-        if (!exists(path.join(apRoot, slug, f))) fail(`architecture-patterns/${slug}/ missing ${f}`);
-      }
-      const card = read(path.join(apRoot, slug, "README.md"));
-      if (!/Checked/i.test(card)) fail(`architecture-patterns/${slug}/README.md has no Checked dates in Sources`);
-      if (![...card.matchAll(/\b(20\d{2}-\d{2}-\d{2})\b/g)].length) {
-        fail(`architecture-patterns/${slug}/README.md has no YYYY-MM-DD Checked dates`);
-      }
+      if (!index.includes("[`" + slug + "/`](" + slug + "/README.md)")) fail(`company/${slug}/ exists but is not in the company/README.md roles table`);
+      for (const issue of roleIssues(path.join(companyRoot, slug))) fail(`company/${slug}/ ${issue}`);
     }
-    for (const m of index.matchAll(/\|\s*\[`([a-z0-9-]+)\/`\]\(\1\/README\.md\)/g)) {
-      const slug = m[1];
-      if (!exists(path.join(apRoot, slug))) fail(`architecture-patterns/README.md lists ${slug}/ but directory is missing`);
+    for (const m of index.matchAll(/\[`([a-z0-9-]+)\/`\]\(\1\/README\.md\)/g)) {
+      if (!exists(path.join(companyRoot, m[1]))) fail(`company/README.md lists ${m[1]}/ but the folder is missing`);
     }
     {
-      const probeDir = path.join(apRoot, "_structure-probe-missing-file");
+      const probeDir = path.join(companyRoot, "_structure-probe-missing-section");
       fs.mkdirSync(probeDir, { recursive: true });
-      fs.writeFileSync(path.join(probeDir, "README.md"), "# probe\n");
       let probed = false;
       try {
-        if (!exists(path.join(probeDir, "problem-solution.md"))) probed = true;
+        fs.writeFileSync(path.join(probeDir, "README.md"), "# probe\n\n## Mission\n");
+        const issues = roleIssues(probeDir);
+        probed = issues.includes('README.md lacks "## Open when"') && issues.includes("missing playbook.md");
       } finally {
         fs.rmSync(probeDir, { recursive: true, force: true });
       }
-      if (!probed) fail("architecture-patterns structure probe self-test failed");
+      if (!probed) fail("company structure probe self-test failed");
     }
-    note(`architecture-pattern packs scanned: ${dirs.length}`);
+    note(`company roles scanned: ${dirs.length}`);
   }
 }
 
-
-// --- System-design packs: dirs ↔ index ↔ six files ↔ Checked dates ---
-{
-  const sdRoot = path.join(playbookRoot, "system-design");
-  if (exists(sdRoot)) {
-    const skip = new Set(["_pack-template"]);
-    const required = [
-      "README.md",
-      "problem-solution.md",
-      "applicability.md",
-      "implementation.md",
-      "trade-offs.md",
-      "relations.md",
-    ];
-    const index = read(path.join(sdRoot, "README.md"));
-    const dirs = fs
-      .readdirSync(sdRoot, { withFileTypes: true })
-      .filter((d) => d.isDirectory() && !skip.has(d.name))
-      .map((d) => d.name)
-      .sort();
-    for (const slug of dirs) {
-      const listed =
-        index.includes("[`" + slug + "/`](" + slug + "/README.md)") ||
-        index.includes("system-design/" + slug + "/");
-      if (!listed) {
-        fail("system-design/" + slug + "/ exists but is not listed in system-design/README.md index");
-      }
-      for (const f of required) {
-        if (!exists(path.join(sdRoot, slug, f))) fail(`system-design/${slug}/ missing ${f}`);
-      }
-      const card = read(path.join(sdRoot, slug, "README.md"));
-      if (!/Checked/i.test(card)) fail(`system-design/${slug}/README.md has no Checked dates in Sources`);
-      if (![...card.matchAll(/\b(20\d{2}-\d{2}-\d{2})\b/g)].length) {
-        fail(`system-design/${slug}/README.md has no YYYY-MM-DD Checked dates`);
-      }
+// --- Reachability (SF-26): every kit document is reachable by links from AGENTS.md or README.md ---
+// An agent only finds what a link leads it to; an unlinked file is dead weight even for a strong model.
+// templates/ links in product coordinates (proven by check-seed); CLAUDE.md is auto-loaded by its harness.
+function unreachableDocs(root) {
+  const docs = new Set();
+  (function walk(dir) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.name.startsWith(".") || e.name === "node_modules") continue;
+      const p = path.join(dir, e.name);
+      const rel = path.relative(root, p).split(path.sep).join("/");
+      if (e.isDirectory()) {
+        if (rel !== "templates") walk(p);
+      } else if (e.name.endsWith(".md") && rel !== "CLAUDE.md") docs.add(rel);
     }
-    for (const m of index.matchAll(/\|\s*\[`([a-z0-9-]+)\/`\]\(\1\/README\.md\)/g)) {
-      const slug = m[1];
-      if (!exists(path.join(sdRoot, slug))) fail(`system-design/README.md lists ${slug}/ but directory is missing`);
+  })(root);
+  const reached = new Set();
+  const queue = ["AGENTS.md", "README.md"];
+  while (queue.length) {
+    const doc = queue.shift();
+    if (reached.has(doc) || !docs.has(doc)) continue;
+    reached.add(doc);
+    for (const m of read(path.join(root, doc)).matchAll(/\]\(([^)\s#]+)(?:#[^)]*)?\)/g)) {
+      if (/^[a-z][a-z0-9+.-]*:/i.test(m[1])) continue;
+      let target = path.posix.normalize(path.posix.join(path.posix.dirname(doc), decodeURI(m[1])));
+      if (target.endsWith("/")) target += "README.md";
+      else if (!target.endsWith(".md")) target += "/README.md";
+      queue.push(target);
     }
-    {
-      const probeDir = path.join(sdRoot, "_structure-probe-missing-file");
-      fs.mkdirSync(probeDir, { recursive: true });
-      fs.writeFileSync(path.join(probeDir, "README.md"), "# probe\n");
-      let probed = false;
-      try {
-        if (!exists(path.join(probeDir, "problem-solution.md"))) probed = true;
-      } finally {
-        fs.rmSync(probeDir, { recursive: true, force: true });
-      }
-      if (!probed) fail("system-design structure probe self-test failed");
-    }
-    note(`system-design packs scanned: ${dirs.length}`);
   }
+  return [...docs].filter((d) => !reached.has(d)).sort();
 }
-
-
-// --- Language (locale) packs: dirs ↔ index ↔ six files ↔ Checked dates ---
 {
-  const langRoot = path.join(playbookRoot, "languages");
-  if (exists(langRoot)) {
-    const skip = new Set(["_pack-template"]);
-    const required = ["README.md","ui-ux.md","frontend.md","backend-api.md","data-and-search.md","pitfalls.md"];
-    const index = read(path.join(langRoot, "README.md"));
-    const dirs = fs
-      .readdirSync(langRoot, { withFileTypes: true })
-      .filter((d) => d.isDirectory() && !skip.has(d.name))
-      .map((d) => d.name)
-      .sort();
-    for (const slug of dirs) {
-      const listed =
-        index.includes("[`" + slug + "/`](" + slug + "/README.md)") ||
-        index.includes("languages/" + slug + "/");
-      if (!listed) {
-        fail("languages/" + slug + "/ exists but is not listed in languages/README.md index");
-      }
-      for (const f of required) {
-        if (!exists(path.join(langRoot, slug, f))) fail(`languages/${slug}/ missing ${f}`);
-      }
-      const card = read(path.join(langRoot, slug, "README.md"));
-      if (!/Checked/i.test(card)) fail(`languages/${slug}/README.md has no Checked dates in Sources`);
-      if (![...card.matchAll(/\b(20\d{2}-\d{2}-\d{2})\b/g)].length) {
-        fail(`languages/${slug}/README.md has no YYYY-MM-DD Checked dates`);
-      }
-      if (/[\u0600-\u06FF]/.test(card)) {
-        fail(`languages/${slug}/README.md must stay English-only (SF-21); found Arabic script`);
-      }
-    }
-    for (const m of index.matchAll(/\|\s*\[`([a-z0-9-]+)\/`\]\(\1\/README\.md\)/g)) {
-      const slug = m[1];
-      if (!exists(path.join(langRoot, slug))) fail(`languages/README.md lists ${slug}/ but directory is missing`);
-    }
-    {
-      const probeDir = path.join(langRoot, "_structure-probe-missing-file");
-      fs.mkdirSync(probeDir, { recursive: true });
-      fs.writeFileSync(path.join(probeDir, "README.md"), "# probe\n");
-      let probed = false;
-      try {
-        if (!exists(path.join(probeDir, "ui-ux.md"))) probed = true;
-      } finally {
-        fs.rmSync(probeDir, { recursive: true, force: true });
-      }
-      if (!probed) fail("languages structure probe self-test failed");
-    }
-    note(`language packs scanned: ${dirs.length}`);
+  for (const doc of unreachableDocs(playbookRoot)) {
+    fail(`${doc} is not reachable by links from AGENTS.md or README.md — link it from the index, router or card that owns it (ARCHITECTURE.md § 5)`);
+  }
+  const probeRoot = fs.mkdtempSync(path.join(os.tmpdir(), "reach-probe-"));
+  try {
+    fs.mkdirSync(path.join(probeRoot, "lib", "pack"), { recursive: true });
+    fs.writeFileSync(path.join(probeRoot, "AGENTS.md"), "[lib](lib/)\n");
+    fs.writeFileSync(path.join(probeRoot, "README.md"), "# probe\n");
+    fs.writeFileSync(path.join(probeRoot, "lib", "README.md"), "[pack](pack/README.md#top)\n");
+    fs.writeFileSync(path.join(probeRoot, "lib", "pack", "README.md"), "[web](https://example.com/x.md)\n");
+    fs.writeFileSync(path.join(probeRoot, "lib", "pack", "orphan.md"), "# nobody links me\n");
+    const found = unreachableDocs(probeRoot).join(",");
+    if (found !== "lib/pack/orphan.md") fail(`reachability probe self-test failed: got "${found}"`);
+  } finally {
+    fs.rmSync(probeRoot, { recursive: true, force: true });
   }
 }
 

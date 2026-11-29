@@ -15,7 +15,7 @@ Sibling: in-process GoF shapes → [`design-patterns.md`](design-patterns.md). B
 | Match **problem → pattern**, not technology fashion | FEATURE design · ADR |
 | Distributed fallacies are real — patterns compensate, they do not delete physics | ARCHITECTURE · reliability notes |
 | Platform primitives often *are* the pattern (queues, gateways, health probes, IdP) | Ponytail / technologies packs |
-| Compose patterns deliberately (Retry+Breaker, Queue+Consumers, Gateway trio) | relations.md in packs |
+| Compose patterns deliberately (Retry+Breaker, Queue+Consumers, Gateway trio) | § Relations in each pack |
 | **Chosen: none (baseline)** is valid — especially modular monoliths | Architecture Decision Record |
 | Open at most **1–3** library folders after this selector | Day design |
 
@@ -24,6 +24,9 @@ Sibling: in-process GoF shapes → [`design-patterns.md`](design-patterns.md). B
 | Do not | Why |
 |--------|-----|
 | Microservices + every catalog pattern “for scale” without load | Complexity without benefit |
+| Splitting a service before the modular monolith hurts | Every call becomes a remote call that can fail or be slow, data consistency becomes eventual, and tracing, deploys and on-call multiply. Start modular, split one bounded context when a measured pain (deploy coupling, scaling, team ownership) justifies it, and only once deployment, monitoring and request-id propagation are automated ([`incident-response.md`](incident-response.md) § Before the incident) |
+| One technology per team “because services allow it” | Fragments code sharing, logging and people moving between teams; pin a small house stack unless a decision record justifies an exception |
+| Mandating a migration | People move to a better path, not to a decree; make the new path easier (strangler slice) and keep the old one working until it is empty |
 | Copy Azure portal samples as product architecture | Forever-generic; product pins its cloud |
 | Skip simpler queue/gateway/IdP features | Ponytail |
 | Open the whole `architecture-patterns/` tree | Selector first |
@@ -164,3 +167,5 @@ Evidence:       Feature flag routes; legacy DTO never imported in domain
 ## Day workflow hook
 
 When the day introduces **consequential distributed topology** (new queue topology, gateway, multi-region, saga, strangler slice): complete the Architecture Decision Record. Surprising misuse → `docs/learning-from-mistakes/` + generic lesson in [`06-LESSONS.md`](../06-LESSONS.md) when professionalism rises.
+
+Monolith-first and the cost of services are distilled (ideas only) from Martin Fowler, [*Microservices*](https://martinfowler.com/articles/microservices.html) (2014), and Matt Ranney, *What I Wish I Had Known Before Scaling Uber to 1000 Services* (2016).

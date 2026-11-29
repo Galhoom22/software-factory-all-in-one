@@ -62,6 +62,23 @@ Related: GoF object patterns live in [`design-patterns/`](../design-patterns/REA
 
 **Count:** 44 packs.
 
+## Applying a pack
+
+Each pack is **one file**: problem and forces, the naive approach and why it fails, the solution (structure diagram when it helps), use / avoid signals, the simpler alternative to try first, platform-native options, relations and sources. What every pattern shares lives here once.
+
+1. **Write the pain in one sentence** and reject the pack's *simpler alternative first* explicitly; "Chosen: none (baseline)" is a valid outcome.
+2. **Name the participants** (callers, broker or store, workers, supervisors) and who owns each seam.
+3. **List the failure modes** the pattern must handle: timeout, duplicate, poison message, partial success, stale data.
+4. **Observe the boundary**: metrics, logs with a request id, and traces where the pattern adds a hop ([`07-judgment/incident-response.md`](../07-judgment/incident-response.md) § Before the incident).
+5. **Prove it at the risk boundary**: simulate the failure the pattern claims to fix (timeout, duplicate, spike, legacy mismatch), assert the degraded behavior is intentional (fail fast, buffered lag, compensation) rather than silent data loss, and load-test lightly when isolation or limits matter.
+6. **Record the Architecture Decision Record** from the selector, including the exit path: collapse back to the baseline when traffic or topology no longer justifies the pattern.
+
+**Costs every pattern adds:** more moving parts and operational surface, indirection that makes traces harder, failure injection to test it, and a new degraded mode that needs an alert. **Common misuse:** choosing by fashion instead of problem match, skipping platform features, combining patterns with no owner for the seam.
+
+**Review checklist:** problem sentence matches the pack's intent · simpler alternative rejected with a reason · failure modes listed and tested · confused-with patterns considered · ADR recorded for a consequential change · no private product facts in the kit.
+
+For in-process shapes see [`design-patterns/`](../design-patterns/README.md) via [`07-judgment/design-patterns.md`](../07-judgment/design-patterns.md); for high-stakes boundaries see [`07-judgment/enterprise-system-design.md`](../07-judgment/enterprise-system-design.md).
+
 ## Criticism (why this library must not inflate systems)
 
 - Patterns are **compensation for distributed fallacies**, not a badge of seniority.

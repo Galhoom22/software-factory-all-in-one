@@ -7,9 +7,41 @@
 | **Also known as** | Sidekick container |
 | **WAF pillars (source map)** | Security, Operational Excellence |
 
-## Summary
+Open only after [`07-judgment/architecture-patterns.md`](../../07-judgment/architecture-patterns.md) names this pack. How to apply any pack (steps, tests, trade-offs, review checklist) is in [the library README](../README.md#applying-a-pack).
 
-Attach a helper process beside the main app for cross-cutting duties. Open this folder only after [`07-judgment/architecture-patterns.md`](../../07-judgment/architecture-patterns.md) names it. Prefer the simpler alternatives and platform features listed in applicability before inventing new infrastructure. Cloud-agnostic: Azure docs inspired the catalog; implementations use your pinned stack.
+## Problem and forces
+
+Cross-cutting features pollute app code or cannot be updated independently.
+
+Forces typically include reliability under partial failure, operable complexity, cost of idle capacity, and security boundaries for untrusted clients or partners.
+
+## Naive approach and why it fails
+
+- Bake everything into the app binary
+- Remote calls for every log line
+
+## Solution
+
+Colocate sidecar sharing fate/network; app talks via localhost; ship sidecar updates separately when safe.
+
+## Analogy
+
+A motorcycle sidecar: same trip, separate seat and toolkit.
+
+## Structure
+
+| Participant | Role |
+|-------------|------|
+| Client / producer | Initiates work or reads |
+| Pattern components | See Mermaid — names vary by pattern |
+| Downstream dependency | Service, store, bus, or legacy system |
+
+```mermaid
+flowchart LR
+  Client -->|request or event| Pattern
+  Pattern -->|controlled effect| Downstream
+  Pattern -.->|signals / metrics| Ops[Ops observability]
+```
 
 ## Use when
 
@@ -22,15 +54,23 @@ Attach a helper process beside the main app for cross-cutting duties. Open this 
 - Library middleware is enough
 - Sidecar resource cost dominates
 
-## File map
+## Simpler alternative first
 
-| File | Contents |
-|------|----------|
-| [`problem-solution.md`](problem-solution.md) | Problem, forces, naive fail, solution, analogy, Mermaid |
-| [`applicability.md`](applicability.md) | Signals, anti-signals, simpler alternative, framework-native |
-| [`implementation.md`](implementation.md) | Steps, pseudocode, sketches, tests, refactor paths |
-| [`trade-offs.md`](trade-offs.md) | Pros, cons, costs, misuse, checklist |
-| [`relations.md`](relations.md) | Confused-with, combines-with, alternatives |
+1. Shared library
+2. Ambassador as library
+
+## Platform-native first
+
+| Platform | Prefer this first |
+|----------|-------------------|
+| Laravel / PHP | k8s sidecars; service mesh; Compose side services — see `technologies/laravel/`, `technologies/php/` |
+| Node / JavaScript | k8s sidecars; service mesh; Compose side services — see `technologies/javascript/`, `technologies/nextjs/` when SSR/BFF |
+| Cloud / edge | Managed queues, gateways, identity, and health probes before bespoke clusters |
+
+## Relations
+
+- **Confused with:** Ambassador · Gateway Offloading
+- **Combines with:** **Ambassador** · **Health Endpoint Monitoring**
 
 ## Sources
 

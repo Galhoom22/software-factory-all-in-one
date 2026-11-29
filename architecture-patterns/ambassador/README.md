@@ -7,9 +7,40 @@
 | **Also known as** | Client proxy / sidekick |
 | **WAF pillars (source map)** | Reliability, Security |
 
-## Summary
+Open only after [`07-judgment/architecture-patterns.md`](../../07-judgment/architecture-patterns.md) names this pack. How to apply any pack (steps, tests, trade-offs, review checklist) is in [the library README](../README.md#applying-a-pack).
 
-Put network and cross-cutting client concerns in a helper beside the consumer. Open this folder only after [`07-judgment/architecture-patterns.md`](../../07-judgment/architecture-patterns.md) names it. Prefer the simpler alternatives and platform features listed in applicability before inventing new infrastructure. Cloud-agnostic: Azure docs inspired the catalog; implementations use your pinned stack.
+## Problem and forces
+
+Every service duplicates retries, TLS, logging, and auth headers when calling peers.
+
+Forces typically include reliability under partial failure, operable complexity, cost of idle capacity, and security boundaries for untrusted clients or partners.
+
+## Naive approach and why it fails
+
+- Copy HTTP client boilerplate into each service; drift and missed security headers.
+
+## Solution
+
+An ambassador process or library owns outbound calls; the consumer talks locally to the helper.
+
+## Analogy
+
+A press secretary takes questions for a speaker so the speaker never dials reporters one by one.
+
+## Structure
+
+| Participant | Role |
+|-------------|------|
+| Client / producer | Initiates work or reads |
+| Pattern components | See Mermaid — names vary by pattern |
+| Downstream dependency | Service, store, bus, or legacy system |
+
+```mermaid
+flowchart LR
+  Client -->|request or event| Pattern
+  Pattern -->|controlled effect| Downstream
+  Pattern -.->|signals / metrics| Ops[Ops observability]
+```
 
 ## Use when
 
@@ -23,15 +54,23 @@ Put network and cross-cutting client concerns in a helper beside the consumer. O
 - You need request routing for many backends — prefer Gateway Routing
 - Sidecar already covers the same concerns in your mesh
 
-## File map
+## Simpler alternative first
 
-| File | Contents |
-|------|----------|
-| [`problem-solution.md`](problem-solution.md) | Problem, forces, naive fail, solution, analogy, Mermaid |
-| [`applicability.md`](applicability.md) | Signals, anti-signals, simpler alternative, framework-native |
-| [`implementation.md`](implementation.md) | Steps, pseudocode, sketches, tests, refactor paths |
-| [`trade-offs.md`](trade-offs.md) | Pros, cons, costs, misuse, checklist |
-| [`relations.md`](relations.md) | Confused-with, combines-with, alternatives |
+1. Shared HTTP client module
+2. Service-mesh sidecar without a custom ambassador
+
+## Platform-native first
+
+| Platform | Prefer this first |
+|----------|-------------------|
+| Laravel / PHP | Laravel HTTP client middleware; Node fetch wrappers; mesh sidecars — see `technologies/laravel/`, `technologies/php/` |
+| Node / JavaScript | Laravel HTTP client middleware; Node fetch wrappers; mesh sidecars — see `technologies/javascript/`, `technologies/nextjs/` when SSR/BFF |
+| Cloud / edge | Managed queues, gateways, identity, and health probes before bespoke clusters |
+
+## Relations
+
+- **Confused with:** Sidecar (colocated companion with broader duties) · Gatekeeper (ingress sanitize)
+- **Combines with:** **Retry** · **Circuit Breaker** · **Rate Limiting**
 
 ## Sources
 

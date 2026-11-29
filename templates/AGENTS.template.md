@@ -63,6 +63,10 @@ When adding a new harness: add a thin pointer that points here; do not fork a se
 - Scope bans live in [`docs/SCOPE_REJECTIONS.md`](docs/SCOPE_REJECTIONS.md) as stable `REJ-xx` IDs.
 - Absorb outside methods as judgment only ([`docs/JUDGMENT.md`](docs/JUDGMENT.md) / factory `07-judgment/`) — never install a second constitution or competing design authority.
 
+## Company roles
+
+When an ask belongs to a company job (product manager, business analyst, UX/UI designer, software architect, frontend, backend, DevOps, QA, security, growth, customer success, finance & legal), open that role in [`software-factory-all-in-one/company/`](software-factory-all-in-one/company/README.md) without being told — selected through `software-factory-all-in-one/07-judgment/studio-company.md` § Role playbooks — and work its card and playbook: stay inside what the role decides, ask the questions that change the work, and land its outputs in this repository. This file and the product docs still win; finance & legal output is a draft for a qualified professional.
+
 ## Efficiency (ponytail)
 
 Lazy means efficient, not careless. Before writing anything new: skip if unneeded, reuse what exists, prefer stdlib / platform / installed deps, prefer one clear line over a new abstraction, then write the minimum that works. No unrequested abstractions or dependencies. Shortest **correct** diff after you understand the real flow. Never lazy about security, accessibility, or what the user explicitly asked for.

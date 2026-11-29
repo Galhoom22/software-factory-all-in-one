@@ -29,6 +29,8 @@ Absorb patterns (do **not** vendor frameworks as AGENTS):
 
 - [Factory.com — Software Factory product](https://factory.com/product/software-factory) (model routing, full-SDLC stages, quality gates + human judgment, outcome metrics, trust/control)
 
+- [addyosmani/factory](https://github.com/addyosmani/factory) (MIT; review-queue back-pressure, consequence-based tiers, default-deny charter, constraint tuning, guardrail vs boundary) — verification craft from it lives in [`verification-engineering.md`](verification-engineering.md)
+
 Log borrows in product `docs/REFERENCES.md`. Optional vendor CLIs (Mastra Studio, Warp, Paperclip) are **experiments** — never replace Jira/Notion/GitHub or factory day closeout unless a DECISIONS row says so.
 
 ## Factory stages → this factory
@@ -66,6 +68,26 @@ Stages are stable; **depth is proportional** (SF-08). Skip honestly when the wor
 
 8. **Orchestrator does not replace the Board.** Humans keep product judgment, SECURITY/COMPLIANCE, and merge/release policy.
 
+9. **Back-pressure is a number.** The binding constraint is not how many agents can run but how many decisions wait on a human. Set a written cap on items awaiting human review (for example 3); at the cap, agents stop starting new work and say so. Producing faster than anyone reads is not throughput. The same holds for work in progress: a board without explicit WIP limits and pull is only a picture of the queue. Keep about one item in progress per seat (two when one is blocked), finish before starting, and let the next stage pull. Less work in progress shortens lead time and leaves the slack that improvement needs (David J. Anderson, *Kanban*, 2010).
+
+10. **Autonomy tracks consequence, not difficulty.** Grant freedom by who gets hurt when it is wrong: a large migration on an unlaunched product can run wide; a 50-line change to a live auth or payment path gets a short loop and a full human read. Write the risk tier and the load-bearing paths (auth, money, migrations, CI workflows, agent rules) **in each repository**, not in habits — moving between a sandbox and a production repo in one day otherwise carries the "green means merge" reflex across (tier-bleed).
+
+11. **Silence means stop.** If the written scope or rules do not cover a case, the agent stops and asks; it never infers permission. Agents never edit their own constraints (rules, gates, protected-path lists) unless a human asks in that session.
+
+12. **Discovery and repair are separate runs.** Triage classifies without coding; a monitoring sweep files findings without fixing them (cap the number filed, say how many were dropped, search for duplicates first). A bad classification then costs one human read, not a wide wrong diff.
+
+13. **Hooks are a guardrail; branch protection is the boundary.** Local hooks that block `merge` / force-push catch common shell paths only; hosted tools and APIs route around them. The enforced "no agent merges without review" lives in repository rules (branch protection / rulesets) with no agent bypass. Account-level agent setup (cloud environment, network allowlist, scheduled-run prompts) cannot be committed: record it in a versioned doc so it is reproducible.
+
+## Constraint tuning (tighten fast, loosen on evidence)
+
+Constraints set once become a permanent tax or a permanent hole. Review them on a cadence (monthly, and after any escaped defect):
+
+- **Tighten immediately** when a defect escaped past a check you trusted — name the check and what it missed (that is also a lesson with a Prevention, [`06-LESSONS.md`](../06-LESSONS.md)).
+- **A repeated reviewer catch becomes a deterministic check.** If review flags the same class of problem again and again, write the lint rule, test or CI step; a gate cannot be talked out of its verdict.
+- **Loosen only on a named run of evidence** ("23 dependency bumps over 6 weeks, zero escapes, zero human fixes") recorded in DECISIONS — never on anecdote or throughput pressure.
+- **Never loosen:** the human merge decision, load-bearing-path protection, the existing-test rule, and author ≠ judge.
+- End each review with the honest question: is the line producing work worth the review attention it consumes? If green PRs pile up unread, produce less.
+
 ## Five factory components (Mastra shape → ours)
 
 | Component | Ours |
@@ -84,6 +106,7 @@ Stages are stable; **depth is proportional** (SF-08). Skip honestly when the wor
 | Builder self-approves Done without CI/independent review | Capture; factory without a line |
 | Skip triage into a High-risk money/PII change | Silent wrong build |
 | Infinite revision loops | Cost + context overflow |
+| Keep producing PRs while the human review queue is over its cap | Unread green diffs get merged on trust |
 | Parallel agents on the same Story/day | Breaks atomic checkout |
 | Claim “factory Done” when FEATURE Outcome is unmet | PR ≠ outcome |
 
@@ -132,6 +155,8 @@ Lines, tokens, and “PRs opened” do not prove the factory works. Prefer produ
 | **Cost / merged PR** | Model+tool spend ÷ PRs that actually merged with green CI |
 
 Use these in day/weekly review only when numbers exist. Do **not** invent fake case-study numbers in this factory.
+
+These are delivery metrics. They say the line runs well, not that the product is right: features shipped and story points are **outputs**. Product success is the **outcome** a feature was meant to move (activation, retention, task success), tracked as a rate or cohort over time — a total that only ever grows ("users signed up") is a vanity metric (Melissa Perri, *Escaping the Build Trap*). Feature outcomes live in [`04-FEATURE_SDLC.md`](../04-FEATURE_SDLC.md) (Outcome Achieved); the [`company/product-manager/`](../company/product-manager/README.md) playbook owns them.
 
 ### 4. Trust before autonomy
 

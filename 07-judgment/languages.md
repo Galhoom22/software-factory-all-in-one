@@ -34,7 +34,7 @@ Absorb **locale / human-language craft** when a product ships (or adds) a UI or 
 | You need to … | Pack | Do not confuse with |
 |---------------|------|---------------------|
 | Shipping **Arabic (Modern Standard)** UI or data | Arabic (Modern Standard) (`arabic/`) | English pack (baseline LTR) |
-| Arabic **search / normalize / NLP** (display vs index, diacritics, morphology) | `arabic/` especially `data-and-search.md` + `backend-api.md` | DIY character hacks; Latin transliteration encodings in product storage |
+| Arabic **search / normalize / NLP** (display vs index, diacritics, morphology) | `arabic/` especially § Data and search + § Backend / API | DIY character hacks; Latin transliteration encodings in product storage |
 | Shipping **English** UI or data | English (`english/`) | Kit documentation language (always English) |
 | Shipping **German** UI or data | German (`german/`) | english pack |
 | Shipping **French** UI or data | French (`french/`) | spanish pack |

@@ -7,9 +7,24 @@
 | **Intent** | Separate making one unit fast from making the system handle more load by adding resources. |
 | **WAF pillars (lens)** | Performance Efficiency, Cost Optimization |
 
-## Summary
+Open only after [`07-judgment/system-design.md`](../../07-judgment/system-design.md) names this pack. How to apply any pack (steps, tests, trade-offs, review checklist) is in [the library README](../README.md#applying-a-pack).
 
-Separate making one unit fast from making the system handle more load by adding resources. Open this folder only after [`07-judgment/system-design.md`](../../07-judgment/system-design.md) names it. Prefer simpler baselines; record an Architecture Decision Record when consequential. Forever-generic — do not paste interview toy brands into products.
+## Problem and forces
+
+People optimize a single request path when the real pain is concurrent growth — or scale out before fixing algorithmic waste.
+
+## Naive approach and why it fails
+
+- Always add servers
+- Always micro-optimize hot loops first without measuring
+
+## Solution
+
+Performance = work per request/resource. Scalability = ability to grow capacity. Fix O(n²) and N+1 before horizontal sprawl; scale out when a single node is correctly busy.
+
+## Analogy
+
+A faster car (performance) vs more lanes (scalability).
 
 ## Use when
 
@@ -21,15 +36,23 @@ Separate making one unit fast from making the system handle more load by adding 
 - Premature sharding
 - Ignoring Big-O on hot paths
 
-## File map
+## Simpler alternative first
 
-| File | Contents |
-|------|----------|
-| [`problem-solution.md`](problem-solution.md) | Problem, forces, naive fail, solution, analogy, Mermaid |
-| [`applicability.md`](applicability.md) | Signals, anti-signals, simpler alternative |
-| [`implementation.md`](implementation.md) | Steps, sketches, tests, refactor paths |
-| [`trade-offs.md`](trade-offs.md) | Pros, cons, costs, misuse, checklist |
-| [`relations.md`](relations.md) | Confused-with, combines-with, siblings |
+1. Profile first
+2. DSA judgment on hot paths
+
+## Platform-native first
+
+| Stack | Prefer first |
+|-------|----------------|
+| Laravel / PHP | Queues, cache, HTTP client, Sanctum/Socialite, health routes — see `technologies/laravel/` |
+| Node / Next | Platform queues, Redis, edge/CDN, Auth.js — see `technologies/javascript/`, `technologies/nextjs/` |
+| Cloud | Managed LB, CDN, DB multi-AZ, object storage before bespoke clusters |
+
+## Relations
+
+- **Confused with:** Latency vs throughput
+- **Combines with:** **design-method** · **caching** · **load-balancer**
 
 ## Sources
 

@@ -7,9 +7,41 @@
 | **Also known as** | Load shedding |
 | **WAF pillars (source map)** | Reliability, Security, Cost Optimization, Performance Efficiency |
 
-## Summary
+Open only after [`07-judgment/architecture-patterns.md`](../../07-judgment/architecture-patterns.md) names this pack. How to apply any pack (steps, tests, trade-offs, review checklist) is in [the library README](../README.md#applying-a-pack).
 
-Deliberately limit resource consumption so the system stays within safe capacity. Open this folder only after [`07-judgment/architecture-patterns.md`](../../07-judgment/architecture-patterns.md) names it. Prefer the simpler alternatives and platform features listed in applicability before inventing new infrastructure. Cloud-agnostic: Azure docs inspired the catalog; implementations use your pinned stack.
+## Problem and forces
+
+Uncontrolled load causes total outage instead of graceful degradation.
+
+Forces typically include reliability under partial failure, operable complexity, cost of idle capacity, and security boundaries for untrusted clients or partners.
+
+## Naive approach and why it fails
+
+- Accept all work
+- Only scale reactively
+
+## Solution
+
+Reject/slow excess (shed load); protect critical paths; communicate limits.
+
+## Analogy
+
+A nightclub capacity count — when full, the door stops entry so exits stay safe.
+
+## Structure
+
+| Participant | Role |
+|-------------|------|
+| Client / producer | Initiates work or reads |
+| Pattern components | See Mermaid — names vary by pattern |
+| Downstream dependency | Service, store, bus, or legacy system |
+
+```mermaid
+flowchart LR
+  Client -->|request or event| Pattern
+  Pattern -->|controlled effect| Downstream
+  Pattern -.->|signals / metrics| Ops[Ops observability]
+```
 
 ## Use when
 
@@ -22,15 +54,23 @@ Deliberately limit resource consumption so the system stays within safe capacity
 - Idle systems
 - Throttling without user-visible strategy
 
-## File map
+## Simpler alternative first
 
-| File | Contents |
-|------|----------|
-| [`problem-solution.md`](problem-solution.md) | Problem, forces, naive fail, solution, analogy, Mermaid |
-| [`applicability.md`](applicability.md) | Signals, anti-signals, simpler alternative, framework-native |
-| [`implementation.md`](implementation.md) | Steps, pseudocode, sketches, tests, refactor paths |
-| [`trade-offs.md`](trade-offs.md) | Pros, cons, costs, misuse, checklist |
-| [`relations.md`](relations.md) | Confused-with, combines-with, alternatives |
+1. Rate Limiting at edge
+2. Queue-Based Load Leveling
+
+## Platform-native first
+
+| Platform | Prefer this first |
+|----------|-------------------|
+| Laravel / PHP | Concurrency limits; gateway quotas; Laravel middleware — see `technologies/laravel/`, `technologies/php/` |
+| Node / JavaScript | Concurrency limits; gateway quotas; Laravel middleware — see `technologies/javascript/`, `technologies/nextjs/` when SSR/BFF |
+| Cloud / edge | Managed queues, gateways, identity, and health probes before bespoke clusters |
+
+## Relations
+
+- **Confused with:** Rate Limiting · Circuit Breaker
+- **Combines with:** **Bulkhead** · **Priority Queue** · **Queue-Based Load Leveling**
 
 ## Sources
 

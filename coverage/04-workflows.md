@@ -68,7 +68,7 @@ Workflows are **how agents and owners run work**, not just file names. Each row 
 | ✅ | Owner “add to the factory” → upstream pull request | OWNER_STANDING, `08`, `CONTRIBUTING.md` | **95** | Vendored copy read-only; generic change proposed upstream the same session |
 | ✅ | Coverage atlas consult-before-add | `coverage/` (this folder), prompts, lessons | **100** | Status + % + upgrade vs add |
 | ✅ | Excellence north star / ratchet | `EXCELLENCE.md`, coverage protocol step 0 | **92** | Every edit raises a dimension; trajectory not one-shot (SF-11) |
-| ✅ | Studio as a company | `07-judgment/studio-company`, `STUDIO_ORG`, `08` | **90** | Seats, goals, checkout; Paperclip judgment only (SF-12) |
+| ✅ | Studio as a company | `07-judgment/studio-company`, `STUDIO_ORG`, `08`, `company/` | **90** | Seats, goals, checkout; Paperclip judgment only (SF-12); 12 role playbooks with decision rights and hand-offs (SF-24) |
 | ✅ | Competitor recon / clean-room | `07-judgment/competitor-recon`, `01-STEPS` 0.2, REFERENCES | **88** | Patterns only; evidence reviews; SF-13 |
 | ✅ | Software Factory + multi-agent | `07-judgment/software-factory`, `STUDIO_ORG`, `08`, `09` | **93** | Line + seats; independent review; outcome metrics; SF-12 |
 | ✅ | Standing preference → factory | OWNER_STANDING template | **92** | Lasting workflow prefs update method + sync |

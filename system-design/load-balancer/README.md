@@ -7,9 +7,24 @@
 | **Intent** | Spread traffic across instances; terminate TLS; health-check backends (L4/L7). |
 | **WAF pillars (lens)** | Reliability, Performance Efficiency, Security |
 
-## Summary
+Open only after [`07-judgment/system-design.md`](../../07-judgment/system-design.md) names this pack. How to apply any pack (steps, tests, trade-offs, review checklist) is in [the library README](../README.md#applying-a-pack).
 
-Spread traffic across instances; terminate TLS; health-check backends (L4/L7). Open this folder only after [`07-judgment/system-design.md`](../../07-judgment/system-design.md) names it. Prefer simpler baselines; record an Architecture Decision Record when consequential. Forever-generic — do not paste interview toy brands into products.
+## Problem and forces
+
+Clients hitting one app host create hot spots and single points of failure.
+
+## Naive approach and why it fails
+
+- DNS round-robin only
+- No health checks
+
+## Solution
+
+Put L4 or L7 LB in front; configure health checks; scale horizontally; offload TLS when appropriate. Know sticky sessions are a smell for stateless apps.
+
+## Analogy
+
+Airport security lines opening more lanes when queues grow.
 
 ## Use when
 
@@ -20,15 +35,22 @@ Spread traffic across instances; terminate TLS; health-check backends (L4/L7). O
 
 - LB as a substitute for fixing statefulness
 
-## File map
+## Simpler alternative first
 
-| File | Contents |
-|------|----------|
-| [`problem-solution.md`](problem-solution.md) | Problem, forces, naive fail, solution, analogy, Mermaid |
-| [`applicability.md`](applicability.md) | Signals, anti-signals, simpler alternative |
-| [`implementation.md`](implementation.md) | Steps, sketches, tests, refactor paths |
-| [`trade-offs.md`](trade-offs.md) | Pros, cons, costs, misuse, checklist |
-| [`relations.md`](relations.md) | Confused-with, combines-with, siblings |
+1. Platform managed LB
+
+## Platform-native first
+
+| Stack | Prefer first |
+|-------|----------------|
+| Laravel / PHP | Queues, cache, HTTP client, Sanctum/Socialite, health routes — see `technologies/laravel/` |
+| Node / Next | Platform queues, Redis, edge/CDN, Auth.js — see `technologies/javascript/`, `technologies/nextjs/` |
+| Cloud | Managed LB, CDN, DB multi-AZ, object storage before bespoke clusters |
+
+## Relations
+
+- **Confused with:** reverse-proxy · dns
+- **Combines with:** **availability-patterns** · **application-layer** · **reverse-proxy**
 
 ## Sources
 
