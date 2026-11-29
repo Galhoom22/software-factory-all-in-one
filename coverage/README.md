@@ -97,7 +97,7 @@ Last full audit: **2026-11-23**. Domain files hold the line-by-line detail.
 | Threat modeling (per boundary) | `07-judgment/threat-modeling` + FEATURE module + `08` gate 12 | ✅ ~88% |
 | CI workflow hardening | `07-judgment/ci-hardening` + `09` + structure gate | ✅ ~90% |
 | Incident response / postmortems | `07-judgment/incident-response` + DEPLOYMENT template | ✅ ~85% |
-| Test and staging servers | `07-judgment/test-environments` + `09` Phase B | ✅ ~85% |
+| Test and staging servers | `07-judgment/test-environments` + `09` Phase B | ✅ ~88% |
 | C# language pack | `technologies/csharp` + `csharp-14` | ✅ ~88% |
 | .NET platform pack | `technologies/dotnet` + `dotnet-10` | ✅ ~88% |
 | CI / CD / Forge phases | `04-workflows` + `09-CI-CD` + impl GA templates | ✅ ~92% |

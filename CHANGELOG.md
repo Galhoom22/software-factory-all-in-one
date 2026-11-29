@@ -4,6 +4,39 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-11-29
+
+**Google Cloud, AWS and Laravel Cloud.** The test-environments guide now covers the three largest clouds side by side, and the Laravel pack says when Laravel Cloud fits. Distilled from each provider's official documentation.
+
+### Added
+
+- `07-judgment/test-environments.md` § 1, provider notes:
+  - OCI Always Free ARM, home region only;
+  - Google Cloud's always-free `e2-micro` exists only in three US regions;
+  - Cloud Run's default request-based billing cuts CPU after the response, so background workers stall;
+  - AWS accounts since 15 July 2025 get credits and a six-month free plan, a trial rather than an always-free host;
+  - framework-native platforms are judged in the stack's pack.
+- § 6 rows, written provider-neutrally with OCI, Google Cloud and AWS names:
+  - **Machine identity:** OIDC federation to an AWS IAM role or Google Workload Identity Federation, trust scoped to one repository and branch, one identity per pipeline, no Editor role on default identities.
+  - **Public IPv4:** AWS bills every address hourly, idle Elastic IPs included.
+  - **Secrets:** provider secret managers with pinned versions, and a `0600` env file as the VM floor.
+- `technologies/laravel/best-practices.md` § 9, judging Laravel Cloud:
+  - a paid entry plan, so set the spending limit;
+  - hibernation wakes for requests and scheduled tasks but not queued jobs;
+  - build commands run without root, so check headless browsers, binaries and database extensions first;
+  - preview environments per pull request for frontend integration;
+  - keep the exit path working.
+  - Six dated official references.
+
+### Changed
+
+- § 6 identity row: no root access keys, several MFA devices, and a daily administrator in AWS IAM Identity Center.
+- § 6 cost row: alerts only notify; the hard-stop options are AWS budget actions and Google spend caps, and Google's scripted "disable billing" stops every service in the project.
+- § 6 metadata row: AWS can make IMDSv2 the account default.
+- § 6 network row: Google's `default` network allows SSH, RDP and ICMP from anywhere, so delete those rules or use a custom-mode network.
+- § 6 SSH row: AWS Session Manager and Google IAP (`35.235.240.0/20`) next to OCI Bastion.
+- The atlas row is 88.
+
 ## [2.3.0] - 2026-11-29
 
 **Operate the cloud account and host safely.** `07-judgment/test-environments.md` gains § 6, distilled from the Oracle Cloud Infrastructure documentation and written so it maps onto any major provider.
@@ -364,7 +397,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.3.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.4.0...HEAD
+[2.4.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.4.0
 [2.3.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.3.0
 [2.2.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.2.0
 [2.1.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.1.1

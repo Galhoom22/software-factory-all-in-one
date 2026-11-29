@@ -16,7 +16,7 @@
 | File | Purpose |
 |------|---------|
 | [`official-refs.md`](official-refs.md) | Curated 13.x doc links |
-| [`best-practices.md`](best-practices.md) | Modern Laravel defaults |
+| [`best-practices.md`](best-practices.md) | Modern Laravel defaults; § 9 judging Laravel Cloud hosting |
 | [`quality.md`](quality.md) | Clean Code + modular monolith + patterns |
 | [`laravel-13/`](laravel-13/README.md) | Version slice: use / stop / mistakes |
 

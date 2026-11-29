@@ -21,5 +21,11 @@ Re-verify on [laravel.com/docs](https://laravel.com/docs) when bumping. Prefer t
 | Pint | https://laravel.com/docs/13.x/pint | 2026-11-21 |
 | AI SDK | https://laravel.com/docs/13.x/ai-sdk | 2026-11-21 |
 | Deployment | https://laravel.com/docs/13.x/deployment | 2026-11-21 |
+| Laravel Cloud — docs home | https://laravel.com/cloud/docs/intro | 2026-11-29 |
+| Laravel Cloud — plans and pricing (spending limit) | https://laravel.com/cloud/docs/pricing | 2026-11-29 |
+| Laravel Cloud — managed queues (jobs do not wake a sleeping environment) | https://laravel.com/cloud/docs/queues | 2026-11-29 |
+| Laravel Cloud — preview environments | https://laravel.com/cloud/docs/preview-environments | 2026-11-29 |
+| Laravel Cloud — environments (build commands without root, PHP extensions) | https://laravel.com/cloud/docs/environments | 2026-11-29 |
+| Laravel Cloud — base images | https://laravel.com/cloud/docs/base-images | 2026-11-29 |
 
 Note: `https://laravel.com/framework/docs` resolves to the same docs site.
