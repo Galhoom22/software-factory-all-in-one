@@ -12,6 +12,18 @@ Absorb **incident practice** as judgment for products that run in production: re
 
 Without a practice, incidents are fixed in a hurry, explained from memory, blamed on a person, and forgotten. The same alert gap and the same missing rollback step cause the next one. Postmortems written weeks later invent timestamps; action items like "improve monitoring" never close.
 
+## Before the incident (observability readiness)
+
+You can only mitigate what you can see. Before the first production release (CD Phase C), and whenever a new service or partner joins the request path:
+
+1. **Every alert is actionable.** It names a user-facing symptom and has an owner and a first step (link the runbook). An alert nobody acts on trains people to ignore the real one.
+2. **Symptoms first, causes second.** Per service: request **R**ate, **E**rror rate, **D**uration (RED). Per resource (database, queue, disk, worker pool): **U**tilisation, **S**aturation, **E**rrors (USE).
+3. **Watch tail latency, not the average.** Track p95 / p99. A request that fans out to several calls is at least as slow as its slowest one.
+4. **Structured logs with a request id** that travels across every hop (and into queued jobs and partner calls), plus safe metadata only — no secrets or personal data. Rate-limit noisy logs; a log flood can make an outage worse.
+5. **Trace when a request crosses a process boundary** (queue, second service, partner API). Retrofitting propagation later is the hardest part, so pass the id from day one even before a tracing backend exists.
+6. **Performance is known, even if not yet good.** Record a baseline for the main journeys so a regression is visible and a rollback can be triggered when a release deviates from it.
+7. **Some failures only exist in production.** Prefer releases that can be stopped (feature flag, canary or staged rollout, fast rollback) over relying on pre-production tests alone.
+
 ## During the incident (respond)
 
 1. **Declare** — one owner (incident lead) and one channel. Severity by user impact, not by how hard the bug is.
@@ -97,4 +109,5 @@ What went well · what went wrong · where we got lucky.
 ## Sources (checked 2026-11-28)
 
 - Google SRE book — [Postmortem Culture: Learning from Failure](https://sre.google/sre-book/postmortem-culture/) (blameless culture; postmortem triggers).
+- Cindy Sridharan, *Distributed Systems Observability* (O'Reilly, 2018: actionable alerts, RED/USE, logs/metrics/traces, testing in production); Matt Ranney, *What I Wish I Had Known Before Scaling Uber to 1000 Services* (2016: fan-out tail latency, context propagation, logging floods, "known, not good" performance) — ideas only.
 - Distilled from the MIT-licensed community collection [github/awesome-copilot](https://github.com/github/awesome-copilot) (`incident-postmortem` skill) — ideas only, original prose.

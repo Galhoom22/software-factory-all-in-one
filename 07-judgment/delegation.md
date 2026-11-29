@@ -52,7 +52,7 @@ Run before dispatch and again before land:
 4. **Pins** — Model/effort only if the harness supports them; prefer live model lists over invented names.
 5. **Dispatch** — Prefer harness Task/subagent or an optional installed delegate skill; do not invent a second agent OS in-repo.
 6. **Wait** — Completion = process/session done + inspectable tree (and structured result if the tool provides one).
-7. **Review** — Re-run gates yourself; read diff vs brief; check test edits for weakened asserts; migrations/renames get specialized checks.
+7. **Review** — Re-run gates yourself; read diff vs brief; check test edits for weakened asserts; prove each new test fails without the fix ([`verification-engineering.md`](verification-engineering.md) § Checks the judge runs); migrations/renames get specialized checks.
 8. **Land** — Orchestrator commits with a clear message; or discard after inspection if premises were wrong.
 9. **Rework** — Delta brief in the same session when possible; same review bar.
 10. **Evidence** — Note implementer + brief scope + gate proof in the day summary (or N/A).

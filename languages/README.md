@@ -2,7 +2,7 @@
 
 On-demand **human-language / locale** guidance for AI agents building multilingual products. Each pack teaches UI/UX, frontend, backend/API, and data/search rules for that locale.
 
-**Critical:** every file in this folder is **English only** (SF-21). Packs describe how to handle Arabic, German, … — they are not written *in* those languages. Future locale packs keep the same rule.
+**Critical:** every pack is **English only** (SF-21). Packs describe how to handle Arabic, German, … — they are not written *in* those languages; a locale's own characters appear only as `code` examples (for example a letter fold). Each pack is one `README.md` with § UI / UX, § Frontend, § Backend / API, § Data and search and § Pitfalls (SF-25). Future locale packs keep the same rules.
 
 ## How to load
 

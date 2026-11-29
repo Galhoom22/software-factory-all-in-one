@@ -137,6 +137,9 @@ Time-box spikes; record the decision when the box ends. Approach, affected compo
 - [ ] Significant trade-offs recorded
 - [ ] Avoids unjustified complexity
 - [ ] Hot paths name expected `n` and an acceptable complexity class (or document why bounded/tiny)
+- [ ] Standard+: names the **three decisions it is least confident about** (where a reviewer should push back before code buries them) and what is **deliberately not being done**
+- [ ] Multi-slice features: slice 0 is a thin end-to-end tracer (mostly stubbed) that proves the shape; each later slice replaces one stub with real behavior
+- [ ] Migrations: the behavioral oracle is named and built first ([`07-judgment/verification-engineering.md`](07-judgment/verification-engineering.md) § Migrations)
 
 ### 5. Implementation
 
@@ -177,6 +180,7 @@ Choose test types that the risk justifies (unit, integration, contract, E2E, reg
 - [ ] Relevant regression tests pass
 - [ ] Failed required tests are fixed or explicitly block completion
 - [ ] No required verification is falsely marked Passed
+- [ ] New tests for a fix are proven to fail without it; edits to existing tests are justified and human-read
 
 ### 8. Review & CI
 

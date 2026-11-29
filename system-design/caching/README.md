@@ -7,9 +7,24 @@
 | **Intent** | Place caches (client, CDN, server, DB, app) to cut latency and origin load — with invalidation plans. |
 | **WAF pillars (lens)** | Performance Efficiency, Cost Optimization |
 
-## Summary
+Open only after [`07-judgment/system-design.md`](../../07-judgment/system-design.md) names this pack. How to apply any pack (steps, tests, trade-offs, review checklist) is in [the library README](../README.md#applying-a-pack).
 
-Place caches (client, CDN, server, DB, app) to cut latency and origin load — with invalidation plans. Open this folder only after [`07-judgment/system-design.md`](../../07-judgment/system-design.md) names it. Prefer simpler baselines; record an Architecture Decision Record when consequential. Forever-generic — do not paste interview toy brands into products.
+## Problem and forces
+
+Uncached hot reads melt the DB; poorly invalidated caches serve lies.
+
+## Naive approach and why it fails
+
+- Cache everything forever
+- No TTL/invalidation story
+
+## Solution
+
+Choose layer by data volatility. Prefer cache-aside for app data; CDN for static. Document stampede control. Link architecture-patterns cache-aside / materialized-view when relevant.
+
+## Analogy
+
+Sticky notes on your monitor for facts you reuse — rewrite when the source changes.
 
 ## Use when
 
@@ -20,15 +35,22 @@ Place caches (client, CDN, server, DB, app) to cut latency and origin load — w
 
 - Caching money balances without fencing
 
-## File map
+## Simpler alternative first
 
-| File | Contents |
-|------|----------|
-| [`problem-solution.md`](problem-solution.md) | Problem, forces, naive fail, solution, analogy, Mermaid |
-| [`applicability.md`](applicability.md) | Signals, anti-signals, simpler alternative |
-| [`implementation.md`](implementation.md) | Steps, sketches, tests, refactor paths |
-| [`trade-offs.md`](trade-offs.md) | Pros, cons, costs, misuse, checklist |
-| [`relations.md`](relations.md) | Confused-with, combines-with, siblings |
+1. DB indexes + query fix first
+
+## Platform-native first
+
+| Stack | Prefer first |
+|-------|----------------|
+| Laravel / PHP | Queues, cache, HTTP client, Sanctum/Socialite, health routes — see `technologies/laravel/` |
+| Node / Next | Platform queues, Redis, edge/CDN, Auth.js — see `technologies/javascript/`, `technologies/nextjs/` |
+| Cloud | Managed LB, CDN, DB multi-AZ, object storage before bespoke clusters |
+
+## Relations
+
+- **Confused with:** cdn · consistency-models
+- **Combines with:** **latency-vs-throughput** · **relational-and-nosql** · **distributed-cache**
 
 ## Sources
 

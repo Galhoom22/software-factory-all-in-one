@@ -7,27 +7,50 @@
 | **Also known as** | Alternate names, or "—". |
 | **WAF pillars (source map)** | Reliability / Security / … |
 
-## Summary
+Open only after [`07-judgment/architecture-patterns.md`](../../07-judgment/architecture-patterns.md) names this pack. How to apply any pack (steps, tests, trade-offs, review checklist) is in [the library README](../README.md#applying-a-pack).
 
-Three lines max. Point agents at `07-judgment/architecture-patterns.md` first.
+## Problem and forces
+
+The concrete pain in a running system, and the forces that pull against each other. Original prose; generic examples only.
+
+## Naive approach and why it fails
+
+- What teams try first, and the failure it causes.
+
+## Solution
+
+How the pattern removes the pain, in a few sentences.
+
+## Analogy
+
+One original, non-technical analogy.
+
+## Structure
+
+A participant table and, when it helps, one Mermaid diagram.
 
 ## Use when
 
-- Concrete situation
+- Signals that this pattern fits.
 
 ## Avoid when
 
-- Concrete anti-signal
+- Anti-signals.
 
-## File map
+## Simpler alternative first
 
-| File | Contents |
-|------|----------|
-| `problem-solution.md` | Problem, forces, naive fail, solution, analogy, Mermaid |
-| `applicability.md` | Signals, anti-signals, simpler alternative, framework-native |
-| `implementation.md` | Steps, pseudocode, TS + PHP sketches, tests, refactor paths |
-| `trade-offs.md` | Pros, cons, costs, misuse, checklist |
-| `relations.md` | Confused-with, combines-with, alternatives |
+1. The baseline to try before this pattern.
+
+## Platform-native first
+
+| Platform | Prefer this first |
+|----------|-------------------|
+| {{STACK}} | The framework or cloud feature that already implements it |
+
+## Relations
+
+- **Confused with:** patterns readers mix it up with
+- **Combines with:** patterns it usually pairs with
 
 ## Sources
 

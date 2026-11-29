@@ -7,9 +7,44 @@
 | **Also known as** | Load leveling |
 | **WAF pillars (source map)** | Reliability, Cost Optimization, Performance Efficiency |
 
-## Summary
+Open only after [`07-judgment/architecture-patterns.md`](../../07-judgment/architecture-patterns.md) names this pack. How to apply any pack (steps, tests, trade-offs, review checklist) is in [the library README](../README.md#applying-a-pack).
 
-Buffer work on a queue so consumers process at a steady rate under spikes. Open this folder only after [`07-judgment/architecture-patterns.md`](../../07-judgment/architecture-patterns.md) names it. Prefer the simpler alternatives and platform features listed in applicability before inventing new infrastructure. Cloud-agnostic: Azure docs inspired the catalog; implementations use your pinned stack.
+## Problem and forces
+
+Ingress spikes (uploads, webhooks, report requests) exceed what processors can finish in real time. Synchronous handling times out or autoscales wastefully.
+
+Forces: acceptable lag; poison messages; duplicate delivery; cost of always-on peak capacity.
+
+## Naive approach and why it fails
+
+- Autoscale application servers on every spike with heavy inline work — cost and cold starts.
+- Drop or timeout requests under load — user-visible failure for work that could wait.
+
+## Solution
+
+Accept work quickly onto a durable queue; process at a steady consumer rate (scale consumers independently). Return 202/accepted with a status URL when the user must track progress (Asynchronous Request-Reply). Pair with Competing Consumers for throughput and Idempotent Consumer for at-least-once buses.
+
+## Analogy
+
+A ticket window takes coats into a cloakroom faster than attendants hang them — the queue is the cloakroom rail; attendants work at a sustainable pace.
+
+## Structure
+
+| Participant | Role |
+|-------------|------|
+| Producer / API | Enqueues; responds fast |
+| Queue | Absorbs spikes |
+| Consumers | Drain at controlled rate |
+
+```mermaid
+flowchart LR
+  Spike[Spike ingress] --> API
+  API --> Q[(Queue)]
+  Q --> W1[Worker]
+  Q --> W2[Worker]
+  W1 --> Downstream
+  W2 --> Downstream
+```
 
 ## Use when
 
@@ -22,15 +57,23 @@ Buffer work on a queue so consumers process at a steady rate under spikes. Open 
 - Need sync answers with no lag
 - Queue without lag SLOs/alerts
 
-## File map
+## Simpler alternative first
 
-| File | Contents |
-|------|----------|
-| [`problem-solution.md`](problem-solution.md) | Problem, forces, naive fail, solution, analogy, Mermaid |
-| [`applicability.md`](applicability.md) | Signals, anti-signals, simpler alternative, framework-native |
-| [`implementation.md`](implementation.md) | Steps, pseudocode, sketches, tests, refactor paths |
-| [`trade-offs.md`](trade-offs.md) | Pros, cons, costs, misuse, checklist |
-| [`relations.md`](relations.md) | Confused-with, combines-with, alternatives |
+1. Rate Limiting at edge
+2. Fast autoscale if cold-start allows
+
+## Platform-native first
+
+| Platform | Prefer this first |
+|----------|-------------------|
+| Laravel / PHP | Any durable queue; Laravel queues; SQS — see `technologies/laravel/`, `technologies/php/` |
+| Node / JavaScript | Any durable queue; Laravel queues; SQS — see `technologies/javascript/`, `technologies/nextjs/` when SSR/BFF |
+| Cloud / edge | Managed queues, gateways, identity, and health probes before bespoke clusters |
+
+## Relations
+
+- **Confused with:** Throttling · Competing Consumers
+- **Combines with:** **Competing Consumers** · **Priority Queue** · **Circuit Breaker**
 
 ## Sources
 

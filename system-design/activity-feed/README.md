@@ -7,9 +7,24 @@
 | **Intent** | Design a personalized feed (timeline) with fan-out, ranking, and search considerations. |
 | **WAF pillars (lens)** | Performance Efficiency, Reliability, Cost Optimization |
 
-## Summary
+Open only after [`07-judgment/system-design.md`](../../07-judgment/system-design.md) names this pack. How to apply any pack (steps, tests, trade-offs, review checklist) is in [the library README](../README.md#applying-a-pack).
 
-Design a personalized feed (timeline) with fan-out, ranking, and search considerations. Open this folder only after [`07-judgment/system-design.md`](../../07-judgment/system-design.md) names it. Prefer simpler baselines; record an Architecture Decision Record when consequential. Forever-generic — do not paste interview toy brands into products.
+## Problem and forces
+
+Users post; followers need a timely feed; celebrity fan-out explodes write amplification.
+
+## Naive approach and why it fails
+
+- On every read, query all followees' posts
+- Fan-out to millions sync
+
+## Solution
+
+Hybrid fan-out: push for normal users, pull for celebrities; timeline cache; eventual consistency OK; search as separate index. Back-of-envelope follow graph size.
+
+## Analogy
+
+Newspaper delivery for most homes; celebrities print on demand at the kiosk.
 
 ## Use when
 
@@ -20,15 +35,22 @@ Design a personalized feed (timeline) with fan-out, ranking, and search consider
 
 - Strong consistency across all followers
 
-## File map
+## Simpler alternative first
 
-| File | Contents |
-|------|----------|
-| [`problem-solution.md`](problem-solution.md) | Problem, forces, naive fail, solution, analogy, Mermaid |
-| [`applicability.md`](applicability.md) | Signals, anti-signals, simpler alternative |
-| [`implementation.md`](implementation.md) | Steps, sketches, tests, refactor paths |
-| [`trade-offs.md`](trade-offs.md) | Pros, cons, costs, misuse, checklist |
-| [`relations.md`](relations.md) | Confused-with, combines-with, siblings |
+1. Pull model until scale
+
+## Platform-native first
+
+| Stack | Prefer first |
+|-------|----------------|
+| Laravel / PHP | Queues, cache, HTTP client, Sanctum/Socialite, health routes — see `technologies/laravel/` |
+| Node / Next | Platform queues, Redis, edge/CDN, Auth.js — see `technologies/javascript/`, `technologies/nextjs/` |
+| Cloud | Managed LB, CDN, DB multi-AZ, object storage before bespoke clusters |
+
+## Relations
+
+- **Confused with:** social-graph · asynchronism
+- **Combines with:** **caching** · **consistency-models** · **communication**
 
 ## Sources
 

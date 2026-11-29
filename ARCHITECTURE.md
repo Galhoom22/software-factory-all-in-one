@@ -12,6 +12,7 @@ Never read the whole kit. Pick the one route that matches the task, read its **a
 | Implement a feature, fix a bug or refactor (implementation repository) | [`08-IMPLEMENTATION-DAY`](08-IMPLEMENTATION-DAY.md) (pipeline, closeout, reply shape) | [`04-FEATURE_SDLC`](04-FEATURE_SDLC.md) for feature decomposition · router rows for the concerns the change touches (API, security, integration, AI, payments, …) · `technologies/<pinned-stack>/` · when adding a consequential abstraction: [`design-patterns`](07-judgment/design-patterns.md) selector then at most 1–3 [`design-patterns/<candidate>/`](design-patterns/README.md) folders · when changing distributed topology: [`architecture-patterns`](07-judgment/architecture-patterns.md) selector then at most 1–3 [`architecture-patterns/<candidate>/`](architecture-patterns/README.md) folders · when sketching large-scale design: [`system-design`](07-judgment/system-design.md) selector then at most 1–3 [`system-design/<candidate>/`](system-design/README.md) folders · when shipping locales: [`languages`](07-judgment/languages.md) selector then matching [`languages/<locale>/`](languages/README.md) packs · [`09-CI-CD`](09-CI-CD.md) for pipeline work · [`06-LESSONS`](06-LESSONS.md) when the change resembles a past mistake | Other stacks' packs · planning-only docs (`01`, `03`) · `coverage/` · the whole `design-patterns/` / `architecture-patterns/` / `system-design/` trees |
 | Security- or money-sensitive change | Product `docs/SECURITY.md` and `docs/COMPLIANCE.md` · [`compliance-ethics-risk`](07-judgment/compliance-ethics-risk.md) | [`payments`](07-judgment/payments.md) · [`booking`](07-judgment/booking.md) · [`integration-engineering`](07-judgment/integration-engineering.md) · [`ai-engineering`](07-judgment/ai-engineering.md) · [`enterprise-system-design`](07-judgment/enterprise-system-design.md) | Guides whose trigger does not apply |
 | Set up or change CI/CD | [`09-CI-CD`](09-CI-CD.md) | [`templates/implementation/github-actions/`](templates/implementation/github-actions/README.md) · [`api-readiness`](07-judgment/api-readiness.md) | Method docs for planning |
+| Do the work of a company role (product, analysis, UX/UI, architecture, frontend, backend, DevOps, QA, security, growth, support, finance & legal) | [`studio-company`](07-judgment/studio-company.md) § Role playbooks → the one matching [`company/<role>/`](company/README.md) card + playbook | A second role when the ask spans two · the kit homes the card links | Every other role folder |
 | Drive a specific agent or IDE | The product's `AGENTS.md` · [`agents/<harness>/`](agents/README.md) | — | Every other harness pack |
 | Change the factory itself | [`CONTRIBUTING`](CONTRIBUTING.md) → this file → [`coverage/README`](coverage/README.md) | [`EXCELLENCE`](EXCELLENCE.md) · [`DECISIONS`](DECISIONS.md) · the index of the area you touch | Areas you are not changing |
 
@@ -29,10 +30,11 @@ Never read the whole kit. Pick the one route that matches the task, read its **a
 | Method `00`–`09` | The delivery process and the slots where gates plug in | Lists of every guide or pack; vendor tools as mandatory steps | [`README`](README.md) map |
 | [`07-judgment/`](07-judgment/README.md) | One guide per specialist concern and its trigger | Second constitutions; product facts | Router table (the only list of guides) |
 | [`technologies/`](technologies/README.md) | Craft for one stack and version line | Which stack a product uses; product version pins | Pack table + shared protocol |
-| [`design-patterns/`](design-patterns/README.md) | On-demand GoF pattern packs (problem, applicability, implementation, trade-offs, relations) | Selection logic (lives in judgment); product architecture | Index table |
+| [`design-patterns/`](design-patterns/README.md) | On-demand GoF pattern packs, one file each (problem, applicability, implementation, trade-offs, relations) | Selection logic (lives in judgment); product architecture | Index table |
 | [`languages/`](languages/README.md) | On-demand human-language / locale craft (UI/UX, FE, API, data) — English instructions only | Selection logic (lives in judgment); product i18n | Index table |
 | [`system-design/`](system-design/README.md) | On-demand large-scale system design packs (fundamentals + exercises; primer-inspired, original prose) | Selection logic (lives in judgment); capacity/topology sketches | Index table |
 | [`architecture-patterns/`](architecture-patterns/README.md) | On-demand cloud/distributed architecture packs (Azure catalog–inspired, original prose) | Selection logic (lives in judgment); product cloud topology | Index table |
+| [`company/`](company/README.md) | On-demand role playbooks: how a senior in each company job works (card + playbook) — English, original prose | Selection logic (lives in `studio-company`); product facts; binding legal or tax advice | Roles table |
 | [`agents/`](agents/README.md) | How to drive one harness well | Rules (the product's `AGENTS.md` owns those) | Pack table + shared quality bar |
 | [`templates/`](templates/README.md) | The product seed | Kit-relative links; one product's defaults; private workflow | `seed.mjs` mapping |
 | [`coverage/`](coverage/README.md) | Self-assessment; the only home of percentages | Rules | Scorecard |
@@ -49,17 +51,30 @@ Never read the whole kit. Pick the one route that matches the task, read its **a
 6. **Vendored copies are read-only.** Products change the kit only upstream, through a pull request.
 7. **Generic at three layers.** Identifiers are gated in CI, defaults are placeholders, history stays clean ([SF-14](DECISIONS.md#sf-14-forever-generic-public-contributions-upstream)).
 8. **Tooling is check-only.** Gates are zero-dependency Node scripts with self-tests; nothing rewrites documents automatically ([SF-15](DECISIONS.md#sf-15-gates-are-zero-dependency-check-only-and-probe-tested)).
+9. **Reachable from the entry point.** Every kit document is reached by links from `AGENTS.md` or `README.md` through the route, router, index or card that owns it; a file no link leads to does not exist for an agent ([SF-26](DECISIONS.md#sf-26-best-home-placement-and-reachability)).
 
 ## 5. Adding something
+
+Every addition goes to its **single best home**: the place an agent on the matching § 1 route already opens, so even a weak model finds it without searching. Walk this ladder top to bottom and stop at the first match ([SF-26](DECISIONS.md#sf-26-best-home-placement-and-reachability)):
+
+1. **It sharpens a fact that already has an owner** (§ 3) → edit that owner in place. This is the usual answer; never start a second document on the same subject.
+2. **It came from a mistake** → a lesson in [`06-LESSONS.md`](06-LESSONS.md) with its Prevention, plus the enforced fix (a gate, test or template) in the home that owns it.
+3. **It is a step every product or day must take** → the method doc (`00`–`09`) that owns that stage, as a gate slot that links the router.
+4. **It is a specialist concern that applies only sometimes** → a guide in [`07-judgment/`](07-judgment/README.md) with one router row whose trigger says when to open it.
+5. **It is on-demand craft for one stack, pattern, locale, role or harness** → a pack in that library (table below), listed in its index.
+6. **Every product must carry it** → a template file in product coordinates.
+
+Then pass the **weak-agent test** before committing: the § 1 route row for the task reaches it in at most three links; its trigger or first lines say when to use it; it says each thing once and links the rest. `check-structure` fails any document no link reaches.
 
 | To add | Touch | Proven by |
 |--------|-------|-----------|
 | A judgment guide | The guide + one router row (+ an atlas row) | `check-structure` (router ↔ files) |
 | A technology pack or a new major version | Copy [`technologies/_pack-template/`](technologies/_pack-template/README.md), or add a `<slug>-<version>/` slice next to the old one; one pack-table row | `check-structure` (pack shape, dated official refs) |
-| A design-pattern pack | Copy [`design-patterns/_pack-template/`](design-patterns/_pack-template/README.md); one index-table row; original prose only | `check-structure` (six files, Sources Checked dates, index ↔ folders) |
-| A language (locale) pack | Copy [`languages/_pack-template/`](languages/_pack-template/README.md); one index-table row; English-only prose | `check-structure` (six files, Sources Checked dates, index ↔ folders, no Arabic script in README) |
-| A system-design pack | Copy [`system-design/_pack-template/`](system-design/_pack-template/README.md); one index-table row; original prose only | `check-structure` (six files, Sources Checked dates, index ↔ folders) |
-| An architecture-pattern pack | Copy [`architecture-patterns/_pack-template/`](architecture-patterns/_pack-template/README.md); one index-table row; original prose only | `check-structure` (six files, Sources Checked dates, index ↔ folders) |
+| A design-pattern pack | Copy [`design-patterns/_pack-template/`](design-patterns/_pack-template/README.md); one index-table row; original prose only | `check-structure` (one `README.md` per pack, required sections, Sources Checked dates, index ↔ folders — SF-25) |
+| A language (locale) pack | Copy [`languages/_pack-template/`](languages/_pack-template/README.md); one index-table row; English-only prose | `check-structure` (one `README.md` per pack, required sections, Sources Checked dates, index ↔ folders, locale script only inside `code` examples) |
+| A system-design pack | Copy [`system-design/_pack-template/`](system-design/_pack-template/README.md); one index-table row; original prose only | `check-structure` (one `README.md` per pack, required sections, Sources Checked dates, index ↔ folders) |
+| An architecture-pattern pack | Copy [`architecture-patterns/_pack-template/`](architecture-patterns/_pack-template/README.md); one index-table row; original prose only | `check-structure` (one `README.md` per pack, required sections, Sources Checked dates, index ↔ folders) |
+| A company role | Copy [`company/_pack-template/`](company/_pack-template/README.md); one roles-table row; English, original prose | `check-structure` (two files, required sections, roles table ↔ folders, English-only) |
 | An agent harness | One `agents/<slug>/README.md` from [`agents/_pack-template/`](agents/_pack-template/README.md) | `check-structure` |
 | A method doc | The next free number (`10-…`); never renumber existing docs | `check-content-integrity` |
 | A template file | Write it in product coordinates; add it to the template CI list only if every product must have it | `check-seed` |
@@ -73,7 +88,7 @@ Never read the whole kit. Pick the one route that matches the task, read its **a
 |--------|--------|---------|
 | [`check-forever-generic.mjs`](scripts/check-forever-generic.mjs) | No mailboxes, secret-shaped tokens, private page URLs or user paths | Kit CI, maintainer sync |
 | [`check-content-integrity.mjs`](scripts/check-content-integrity.mjs) | No tool artifacts written back; tables render on GitHub; links and anchors resolve | Kit CI, maintainer sync, seeded repos (`--product`) |
-| [`check-structure.mjs`](scripts/check-structure.mjs) | Packs well-formed; router lists every guide; README facts match the tree; cited decisions and decision ranges match the log; every gate is wired into CI and named in each gate list; equal-weight atlas rollups equal the mean of their rows; every workflow action is pinned to a commit SHA (container actions to an image digest); `KIT_TOP` exact; CHANGELOG release format | Kit CI, seeded repos |
+| [`check-structure.mjs`](scripts/check-structure.mjs) | Packs well-formed; every kit document reachable by links from `AGENTS.md` or `README.md`; router lists every guide; README facts match the tree; cited decisions and decision ranges match the log; every gate is wired into CI and named in each gate list; equal-weight atlas rollups equal the mean of their rows; every workflow action is pinned to a commit SHA (container actions to an image digest); `KIT_TOP` exact; CHANGELOG release format | Kit CI, seeded repos |
 | [`check-requirements-activation.mjs`](scripts/check-requirements-activation.mjs) | The requirements-driven activation path is wired | Kit CI, seeded repos |
 | [`check-seed.mjs`](scripts/check-seed.mjs) | A seeded repository passes its own gates — fresh, activated, in place, updated | Kit CI, maintainer sync |
 

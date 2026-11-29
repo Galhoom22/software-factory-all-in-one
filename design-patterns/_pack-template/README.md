@@ -22,15 +22,71 @@ Three lines max. Point agents at the judgment selector first.
 - Concrete anti-signal 2
 - Concrete anti-signal 3
 
-## File map
+## Problem and solution
 
-| File | Contents |
-|------|----------|
-| `problem-solution.md` | Problem, forces, naive fail, solution, analogy, Mermaid |
-| `applicability.md` | Signals, anti-signals, simpler alternative, framework-native |
-| `implementation.md` | Steps, pseudocode, TS + PHP sketches, tests, refactor paths |
-| `trade-offs.md` | Pros, cons, costs, misuse, checklist |
-| `relations.md` | Confused-with, combines-with, alternatives |
+### Problem and forces
+
+### Naive approach and why it fails
+
+### Solution
+
+### Analogy (original — never reuse vendor analogies)
+
+### Structure
+
+Participants table + original ```mermaid classDiagram```.
+
+## Applicability
+
+### Signals
+
+### Anti-signals
+
+(≥ 3 concrete)
+
+### Simpler alternative first
+
+### Framework-native equivalents
+
+(Verify on official docs / Context7 before claiming.)
+
+## Implementation
+
+### Steps
+
+### Pseudocode
+
+### TypeScript sketch (illustration, ≤ ~40 lines)
+
+### PHP sketch (illustration, ≤ ~40 lines)
+
+### Testing at the risk boundary
+
+### Refactor toward / away
+
+## Trade-offs
+
+### Pros
+
+### Cons
+
+### Costs
+
+### Common misuse
+
+### Review checklist
+
+(5–7 items)
+
+## Relations
+
+### Confused with
+
+(one deciding question each)
+
+### Combines with
+
+### Alternatives
 
 ## Sources
 

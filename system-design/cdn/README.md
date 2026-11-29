@@ -7,9 +7,24 @@
 | **Intent** | Serve static (and some dynamic) content from edge caches closer to users. |
 | **WAF pillars (lens)** | Performance Efficiency, Cost Optimization |
 
-## Summary
+Open only after [`07-judgment/system-design.md`](../../07-judgment/system-design.md) names this pack. How to apply any pack (steps, tests, trade-offs, review checklist) is in [the library README](../README.md#applying-a-pack).
 
-Serve static (and some dynamic) content from edge caches closer to users. Open this folder only after [`07-judgment/system-design.md`](../../07-judgment/system-design.md) names it. Prefer simpler baselines; record an Architecture Decision Record when consequential. Forever-generic — do not paste interview toy brands into products.
+## Problem and forces
+
+Origin servers burn bandwidth and latency on immutable assets.
+
+## Naive approach and why it fails
+
+- Serve /static from app pods only
+- No cache headers
+
+## Solution
+
+Push or pull CDN in front of object storage/origin; set cache-control; invalidate on deploy; keep secrets off the CDN.
+
+## Analogy
+
+Neighborhood newsstands instead of one distant printing press for every paper.
 
 ## Use when
 
@@ -20,15 +35,23 @@ Serve static (and some dynamic) content from edge caches closer to users. Open t
 
 - Personalized private HTML on shared CDN without care
 
-## File map
+## Simpler alternative first
 
-| File | Contents |
-|------|----------|
-| [`problem-solution.md`](problem-solution.md) | Problem, forces, naive fail, solution, analogy, Mermaid |
-| [`applicability.md`](applicability.md) | Signals, anti-signals, simpler alternative |
-| [`implementation.md`](implementation.md) | Steps, sketches, tests, refactor paths |
-| [`trade-offs.md`](trade-offs.md) | Pros, cons, costs, misuse, checklist |
-| [`relations.md`](relations.md) | Confused-with, combines-with, siblings |
+1. Object storage + CDN
+2. architecture-patterns static-content-hosting
+
+## Platform-native first
+
+| Stack | Prefer first |
+|-------|----------------|
+| Laravel / PHP | Queues, cache, HTTP client, Sanctum/Socialite, health routes — see `technologies/laravel/` |
+| Node / Next | Platform queues, Redis, edge/CDN, Auth.js — see `technologies/javascript/`, `technologies/nextjs/` |
+| Cloud | Managed LB, CDN, DB multi-AZ, object storage before bespoke clusters |
+
+## Relations
+
+- **Confused with:** caching (app/data cache) · reverse-proxy
+- **Combines with:** **dns** · **caching** · **security-basics**
 
 ## Sources
 

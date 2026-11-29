@@ -4,6 +4,42 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-11-29
+
+**One file per library pack**, a **company of role playbooks** the agent picks up by itself, every new test proven to fail without its fix, required checks that fail closed, and a hard cap on the human review queue. Every design-pattern, architecture-pattern, system-design and language pack is now a single `README.md`, so an agent learns a pattern or a locale in one read; about 10,000 lines of text that repeated in every pack (identical `implementation.md` / `trade-offs.md`, including code sketches that did nothing) are gone, and what they shared lives once in each library README. Major because the pack shape changed (SF-25); otherwise seeded repositories that were green stay green.
+
+### Changed
+
+- `design-patterns/` (22 packs) and `languages/` (5 packs): each pack's six files merged into one `README.md`, content kept verbatim under fixed sections (design patterns: § Use when, § Avoid when, § Problem and solution, § Applicability, § Implementation, § Trade-offs, § Relations, § Sources; languages: § UI / UX, § Frontend, § Backend / API, § Data and search, § Pitfalls, § Sources). Locale characters in examples are now `code` spans.
+- `architecture-patterns/` (44 packs) and `system-design/` (24 packs): one `README.md` each with the pattern-specific content (problem and forces, naive approach, solution, analogy, structure, use / avoid, simpler alternative first, platform-native first, relations, sources). The cross-pack method — steps, risk-boundary tests, costs, misuse and the review checklist — is written once in each library README § Applying a pack.
+- All four `_pack-template/` folders are single-file templates.
+- `scripts/check-structure.mjs`: one shared pack gate replaces four copies — exactly one `README.md` per pack, required sections, Checked dates in Sources, index ↔ folders, English outside code spans for locales — with a self-probe on a broken fixture (the old probes only checked that a file they never wrote was missing).
+- `ARCHITECTURE.md` § 3 and § 5, `languages/README.md`, `07-judgment/languages.md` and `07-judgment/architecture-patterns.md` point at sections instead of sub-files.
+
+### Added
+
+- `company/` (SF-24): twelve role playbooks — product manager, business analyst, UX/UI designer, software architect, frontend, backend, DevOps, QA, security, growth, customer success, finance & legal. Each role has a `README.md` card (mission, open-when, decides / proposes / never decides, outputs in product coordinates, hand-offs, kit homes, sources) and a `playbook.md` (method, quality bar, anti-patterns, questions that open the work), plus `_pack-template/`. Selected by the ask through `07-judgment/studio-company.md` § Role playbooks; routed from `07-judgment/README.md`, `ARCHITECTURE.md` § 1, `templates/AGENTS.template.md` § Company roles and `templates/docs/STUDIO_ORG.md`. `scripts/check-structure.mjs` enforces roles table ↔ folders, the required sections and English-only, with a self-probe. Finance & legal output is a draft for qualified professional review.
+- Best-home placement (SF-26): `ARCHITECTURE.md` § 5 opens with a placement ladder (existing owner → lesson with Prevention → method stage → judgment guide with a router trigger → library pack → template) and a weak-agent test, so any agent adding to the kit puts each thing where agents on the matching route already look; `AGENTS.md` hard rule 3 and `CONTRIBUTING.md` step 4 point there. `scripts/check-structure.mjs` fails any kit document not reachable by links from `AGENTS.md` or `README.md` (self-probe on a planted orphan). It found the twelve role playbooks unreachable; every role card now links its `playbook.md`.
+- `templates/implementation/scripts/prove-test.mjs`: negative-test proof. Runs the focused test with the fix (it must pass, so a missing or broken command can never read as proof), reverses the non-test part of `<base>...HEAD`, requires the test to **fail**, and restores the tree (also on error or Ctrl+C, which yields no verdict); refuses a dirty tree, untracked files included. Cross-platform (quotes arguments for the Windows shell). Exercised by `scripts/check-seed.mjs` scenario F: PROVEN, FAILED for a vacuous test, MISCONFIGURED for a broken command, dirty-tree and untracked-file refusal, restore.
+- `07-judgment/verification-engineering.md`: verification budget; § Checks the judge runs that no gate makes (prove the test, existing tests are load-bearing, read the diff cold, scope + criterion literally, reject when uncertain, a critic lens for load-bearing changes, fixed verdict block); § Fail closed (a required check that cannot run is red, quote the verdict, a green scheduled run is not a done task, never silently truncate); § Migrations: name the oracle first. Two checklist items.
+- `07-judgment/software-factory.md`: rules 9–13 (review-queue back-pressure, autonomy tracks consequence + tier-bleed, silence means stop, discovery and repair are separate runs, hooks are a guardrail while branch protection is the boundary) and § Constraint tuning (tighten fast, repeated reviewer catch → deterministic check, loosen only on a named run of evidence, never-loosen list).
+- `04-FEATURE_SDLC.md`: design gate asks for the three least-confident decisions, what is deliberately not done, a tracer slice 0 and a migration oracle; verification gate requires new tests proven to fail without the fix.
+- `06-LESSONS.md`: three lessons with preventions; `07-judgment/delegation.md` review step links the proof.
+
+- `07-judgment/human-code-review.md`: review axes for essential vs accidental complexity (state, options, knowledge duplication), error handling that surfaces failures, and tests at the public seam; two checklist items.
+- `07-judgment/incident-response.md` § Before the incident (observability readiness): actionable alerts, RED / USE, tail latency and fan-out, structured logs with a propagated request id, tracing across process boundaries, a known performance baseline, stoppable releases.
+- `07-judgment/architecture-patterns.md`: forbid rows for splitting services before the modular monolith hurts, one stack per team, and mandated migrations. `07-judgment/ci-hardening.md`: toolchain trust (official installers or pinned digests). `07-judgment/software-factory.md`: WIP limits and pull; delivery outputs vs product outcomes and vanity metrics.
+- `02-DELIVERY.md`: experiments to learn are not cut-down products. `templates/docs/backend/TESTING.md` principle 7: a new behavior is the reason for a test; fake only the boundary you own.
+
+Distilled (judgment only) from [addyosmani/factory](https://github.com/addyosmani/factory) (MIT; its installer, routines and labels are not vendored) and from classic engineering works cited in each guide (Moseley & Marks, Armstrong, Cooper, Beck, Sridharan, Fowler, Ranney, Anderson, Perri, Thompson).
+
+### Migration (vendored copies)
+
+1. From a fresh clone of the v2.0.0 release: `node scripts/seed.mjs --update <your-planning-repo>`.
+2. If your docs link to a pack sub-file (for example `…/circuit-breaker/implementation.md` or `…/arabic/data-and-search.md`), point the link at the pack's `README.md` (sections: `#implementation`, `#data-and-search`, …). If you added your own multi-file pack to a vendored copy (not recommended — packs belong upstream), merge it into one `README.md` with the library's sections from `_pack-template/`.
+3. Add the **Company roles** section from `templates/AGENTS.template.md` to your `AGENTS.md` so agents open `software-factory-all-in-one/company/` by themselves; optionally the role-playbooks sentence in `docs/STUDIO_ORG.md` and principle 7 in `docs/backend/TESTING.md`.
+4. Optional, implementation repos: copy `templates/implementation/scripts/prove-test.mjs` to `scripts/` and run it at review time (`node scripts/prove-test.mjs <base-sha> -- <focused test command>`).
+
 ## [1.6.0] - 2026-11-28
 
 Every mistake becomes a lesson **with an enforced prevention**, captured automatically in any session; and the local Docker image is built and smoked in CI so it cannot drift from the lockfile. Seeded repositories that were green stay green.
@@ -264,7 +300,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.0.0
 [1.6.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v1.6.0
 [1.5.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v1.5.0
 [1.4.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v1.4.1

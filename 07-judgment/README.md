@@ -17,7 +17,7 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 | Studying competitors or claiming parity | [`competitor-recon.md`](competitor-recon.md) | 01-STEPS Phase 0 |
 | Writing architecture docs or a lasting decision | [`sad-adr.md`](sad-adr.md) | Product DECISIONS · SRS |
 | Planning an AI feature (RAG, agents, evals) | [`ai-system-design.md`](ai-system-design.md) | Product docs/AI.md · SRS |
-| Setting up team seats, goals or task checkout | [`studio-company.md`](studio-company.md) | Product STUDIO_ORG · 08 seats |
+| Setting up team seats, goals or task checkout; **or** an ask that is a company job (product, analysis, UX/UI, architecture, frontend, backend, DevOps, QA, security, growth, support, finance & legal) | [`studio-company.md`](studio-company.md) → [`company/`](../company/README.md) role playbook | Product STUDIO_ORG · 08 seats · 01 planning |
 | Moving work through intake → review → done with several agents | [`software-factory.md`](software-factory.md) | 08 pipeline · STUDIO_ORG |
 | Absorbing an outside agent-skills pack or workflow | [`agent-skills.md`](agent-skills.md) | The rule below |
 | Designing or changing an HTTP API | [`api-design.md`](api-design.md) | API_CONTRACT · 08 API gate |

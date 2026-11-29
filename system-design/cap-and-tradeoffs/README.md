@@ -7,9 +7,24 @@
 | **Intent** | Under partition, choose availability or consistency deliberately — and know what your store actually guarantees. |
 | **WAF pillars (lens)** | Reliability, Performance Efficiency |
 
-## Summary
+Open only after [`07-judgment/system-design.md`](../../07-judgment/system-design.md) names this pack. How to apply any pack (steps, tests, trade-offs, review checklist) is in [the library README](../README.md#applying-a-pack).
 
-Under partition, choose availability or consistency deliberately — and know what your store actually guarantees. Open this folder only after [`07-judgment/system-design.md`](../../07-judgment/system-design.md) names it. Prefer simpler baselines; record an Architecture Decision Record when consequential. Forever-generic — do not paste interview toy brands into products.
+## Problem and forces
+
+Marketing claims of 'always consistent and always available' across regions hide partitions and lag.
+
+## Naive approach and why it fails
+
+- Ignore partitions
+- Strong consistency everywhere including multi-region reads
+
+## Solution
+
+Name the partition scenario. Prefer CP or AP for that surface. Document client-visible lag for AP/eventual systems. Pair with consistency-models pack.
+
+## Analogy
+
+Two island warehouses during a storm: either wait for agreement (consistency) or sell with possible mismatch (availability).
 
 ## Use when
 
@@ -21,15 +36,22 @@ Under partition, choose availability or consistency deliberately — and know wh
 
 - Single-AZ monolith with no partition story
 
-## File map
+## Simpler alternative first
 
-| File | Contents |
-|------|----------|
-| [`problem-solution.md`](problem-solution.md) | Problem, forces, naive fail, solution, analogy, Mermaid |
-| [`applicability.md`](applicability.md) | Signals, anti-signals, simpler alternative |
-| [`implementation.md`](implementation.md) | Steps, sketches, tests, refactor paths |
-| [`trade-offs.md`](trade-offs.md) | Pros, cons, costs, misuse, checklist |
-| [`relations.md`](relations.md) | Confused-with, combines-with, siblings |
+1. One primary region + async DR
+
+## Platform-native first
+
+| Stack | Prefer first |
+|-------|----------------|
+| Laravel / PHP | Queues, cache, HTTP client, Sanctum/Socialite, health routes — see `technologies/laravel/` |
+| Node / Next | Platform queues, Redis, edge/CDN, Auth.js — see `technologies/javascript/`, `technologies/nextjs/` |
+| Cloud | Managed LB, CDN, DB multi-AZ, object storage before bespoke clusters |
+
+## Relations
+
+- **Confused with:** consistency-models (patterns of lag) · availability-patterns (failover mechanics)
+- **Combines with:** **consistency-models** · **availability-patterns** · **multi-region-scale**
 
 ## Sources
 

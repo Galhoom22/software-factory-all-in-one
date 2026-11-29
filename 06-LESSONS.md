@@ -187,6 +187,9 @@ Hard-won while shipping a real Laravel (or similar) modular API beside a plannin
 
 - **Embedding models are not interchangeable.** Matching dimensions does not make vector spaces comparable. Stamp the embedding model on each row, ignore stale rows in similarity search, and re-embed on model change — do not treat an env flip as a free migration.
 - **Click through the flows yourself.** The agent's checks passed while a sign-in button led to the wrong page and an approved version had no button to view it.
+- **A test that passes without the fix proves nothing.** Remove the fix and rerun the new test before trusting it; agents also "fix" red suites by rewriting existing assertions, so edits to pre-existing tests get a human read. **Prevention:** `templates/implementation/scripts/prove-test.mjs` + the judge checks in `07-judgment/verification-engineering.md`.
+- **A check that could not run must not read as a pass.** Building the negative-test proof, the Windows shell split the node path at its space, so the test command never started, exited non-zero, and every test looked "proven"; review then found the same false pass for a missing test script and for a run stopped with Ctrl+C. **Prevention:** a "must fail" check first proves the command passes when it should (prove-test runs the test with the fix before removing it, and treats an interrupted run as no result); the seed smoke test covers the vacuous test, the broken command and untracked files.
+- **Cap the review queue.** Agents generate faster than one person can read; at the written cap of PRs awaiting review, stop producing ([`07-judgment/software-factory.md`](07-judgment/software-factory.md) rule 9).
 
 ## Windows
 

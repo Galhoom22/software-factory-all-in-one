@@ -30,6 +30,7 @@
 architecture-patterns/: On-demand cloud/distributed architecture packs (open via 07-judgment/architecture-patterns.md; SF-20)
 system-design/: On-demand large-scale system design packs (open via 07-judgment/system-design.md; SF-22)
 languages/: On-demand locale craft (ar/en/de/fr/es starter); open via 07-judgment/languages.md; English instructions only (SF-23)
+- [company/](company/README.md): role playbooks (PM, analyst, UX/UI, architect, FE, BE, DevOps, QA, security, growth, support, finance & legal) — open one via [07-judgment/studio-company.md](07-judgment/studio-company.md) § Role playbooks (SF-24)
 - [technologies/](technologies/README.md): stack packs
 - [agents/](agents/README.md): harness packs
 - [coverage/](coverage/README.md): honest craft atlas

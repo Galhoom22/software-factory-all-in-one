@@ -21,6 +21,9 @@ Run these on the day’s diff (touched files only — Ponytail: no drive-by rewr
 | **Modern syntax (pinned line)** | Uses current idioms of the **product-pinned** language/framework line (SRS §2); pack `use-these` / official docs / Context7 checked when non-trivial | Deprecated APIs, old syntax while the pack/line moved on, copy-paste from outdated tutorials |
 | **Framework best practices** | Follows house architecture + `technologies/<slug>/best-practices.md` + `quality.md` for the day’s stack | Fighting the framework; inventing parallel patterns; ignoring pack `stop-using` |
 | **Correctness & edges** | Happy path + honest edges at trust boundaries | Tests green but validation/authz/error paths weak |
+| **Essential, not accidental, complexity** | Every new piece of state, flag, layer or option is needed by the user's problem; derived data is recomputed unless storing it is a stated performance choice; in order: tests pass → reveals intent → no duplicated **knowledge** → fewest elements | Cached copies that can drift from their source, mutable state shared across calls, options for hypothetical futures, two abstractions for one concept, "deduplicating" code that only looks alike but means different things |
+| **Error handling** | A function that cannot do its job fails loudly where it knows that, with context, and the error reaches a level that can put the system back in a safe state (retry, roll back, reject the request) | Empty `catch`; catch-log-continue on half-written state; returning a default or `null` on failure; floats or local time where money and instants need exact types (silent wrong values are worse than crashes) |
+| **Tests at the right seam** | Tests drive behavior through the public surface (HTTP route, use case, port); a pure refactor changes no test; mocks stand in for ports at the boundary | A test per private method; mocks of internals or of a third-party SDK directly (wrap it, and integration-test the wrapper); assertions on call order instead of outcomes |
 | **Security / privacy** | No secrets, no real PII, trust-boundary checks intact | Logging PII, skipping authz “for speed” |
 | **Diff hygiene** | Only what the task needs; no unrelated churn | Drive-by renames, formatting wars outside scope |
 
@@ -46,6 +49,8 @@ Before merge / before marking must-finish Done on code days:
 - [ ] Pack best-practices / quality applied (or N/A — no pack for this stack yet)
 - [ ] No secrets / real PII; trust boundaries still validated
 - [ ] Diff scoped to the task
+- [ ] No accidental state or speculative options; failures surface instead of being swallowed
+- [ ] Tests target behavior at a public seam, so the next refactor will not break them
 - [ ] AI PR reviewer (for example CodeRabbit) run per day pipeline when the product uses one; blocking items fixed
 
 ## Day workflow hook
@@ -62,3 +67,4 @@ Candor: refuse “ship ugly; AI understands it” — rewrite for human readabil
 - Clean Code / engineering standards (project `.cursor/rules/clean-code.mdc`, factory clean-code rules)
 - [`technologies/`](../technologies/README.md) packs · [`context7-docs.md`](context7-docs.md) · [`agent-skills.md`](agent-skills.md) five-axis review
 - Method: [`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md) · CodeRabbit templates
+- Sources distilled (ideas only): Moseley & Marks, *Out of the Tar Pit* (2006: state as the main source of complexity; essential vs accidental); Corey Haines, *Understanding the Four Rules of Simple Design*; Joe Armstrong, *The Do's and Don'ts of Error Handling* (2018); Ian Cooper, *TDD, Where Did It All Go Wrong* (2013); Kent Beck, *Test-Driven Development: By Example*

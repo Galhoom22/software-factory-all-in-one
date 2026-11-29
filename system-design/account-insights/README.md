@@ -7,9 +7,24 @@
 | **Intent** | Design a system that ingests external account transactions and categorizes them for user insights. |
 | **WAF pillars (lens)** | Security, Reliability, Performance Efficiency |
 
-## Summary
+Open only after [`07-judgment/system-design.md`](../../07-judgment/system-design.md) names this pack. How to apply any pack (steps, tests, trade-offs, review checklist) is in [the library README](../README.md#applying-a-pack).
 
-Design a system that ingests external account transactions and categorizes them for user insights. Open this folder only after [`07-judgment/system-design.md`](../../07-judgment/system-design.md) names it. Prefer simpler baselines; record an Architecture Decision Record when consequential. Forever-generic — do not paste interview toy brands into products.
+## Problem and forces
+
+Users connect institutions; data arrives async; categorization and budgets need freshness without blocking UX.
+
+## Naive approach and why it fails
+
+- Sync scrape on every page load
+- Store bank passwords in app DB
+
+## Solution
+
+OAuth/partner APIs; encrypted tokens; webhook/queue ingest; categorize async; read models for dashboards; never store raw credentials; strong authz per user.
+
+## Analogy
+
+Accountant who receives statements by mail and files them — not one who asks for your bank password daily.
 
 ## Use when
 
@@ -20,15 +35,22 @@ Design a system that ingests external account transactions and categorizes them 
 
 - Skipping compliance/threat model
 
-## File map
+## Simpler alternative first
 
-| File | Contents |
-|------|----------|
-| [`problem-solution.md`](problem-solution.md) | Problem, forces, naive fail, solution, analogy, Mermaid |
-| [`applicability.md`](applicability.md) | Signals, anti-signals, simpler alternative |
-| [`implementation.md`](implementation.md) | Steps, sketches, tests, refactor paths |
-| [`trade-offs.md`](trade-offs.md) | Pros, cons, costs, misuse, checklist |
-| [`relations.md`](relations.md) | Confused-with, combines-with, siblings |
+1. Manual CSV upload first
+
+## Platform-native first
+
+| Stack | Prefer first |
+|-------|----------------|
+| Laravel / PHP | Queues, cache, HTTP client, Sanctum/Socialite, health routes — see `technologies/laravel/` |
+| Node / Next | Platform queues, Redis, edge/CDN, Auth.js — see `technologies/javascript/`, `technologies/nextjs/` |
+| Cloud | Managed LB, CDN, DB multi-AZ, object storage before bespoke clusters |
+
+## Relations
+
+- **Confused with:** activity-feed
+- **Combines with:** **asynchronism** · **security-basics** · **caching**
 
 ## Sources
 

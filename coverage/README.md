@@ -120,7 +120,7 @@ Last full audit: **2026-11-23**. Domain files hold the line-by-line detail.
 | Booking / reservations | `07-judgment/booking` + `08` (SF-10) | ✅ ~88% |
 | Excellence north star / ratchet | `EXCELLENCE.md` + this atlas (SF-11) | ✅ ~94% |
 | Factory purpose / speed×quality single reference | `EXCELLENCE.md` § Why + `README` + `00-USAGE` (SF-11) | ✅ ~95% |
-| Studio as a company / org seats | `07-judgment/studio-company` + `STUDIO_ORG` template (SF-12) | ✅ ~90% |
+| Studio as a company / org seats / role playbooks | `07-judgment/studio-company` + `STUDIO_ORG` template + `company/` (SF-12, SF-24) | ✅ ~90% |
 | Competitor recon / clean-room | `07-judgment/competitor-recon` + template (SF-13) | ✅ ~88% |
 | Software Factory + multi-agent | `07-judgment/software-factory` + `STUDIO_ORG` + `08` (SF-12) | ✅ ~93% |
 | Proportional day pipeline | `08` § Proportional + `09` phases + FEATURE profiles (SF-08) | ✅ ~90% |

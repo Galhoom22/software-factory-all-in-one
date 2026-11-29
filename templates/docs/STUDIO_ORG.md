@@ -22,7 +22,7 @@ Every implementation day and Story must stay traceable to this goal (goal ancest
 | Frontend engineer | {{FE_NAME}} (+ FE day agent) | Board | UI Stories to production quality | FE calendar day / Story |
 | Reviewer | CI + a non-builder reviewer (human, separate agent session or AI PR reviewer) | Board | Merge evidence; not product ownership | PR review only |
 
-Add rows when the studio grows (design, QA, ops). Each new seat needs a **manager**, a **job**, and **checkout scope** — no anonymous agent tabs.
+Add rows when the studio grows (design, QA, ops). Each new seat needs a **manager**, a **job**, and **checkout scope** — no anonymous agent tabs. How each job is done well (decision rights, outputs, hand-offs, method) lives in the role playbooks under [`software-factory-all-in-one/company/`](../software-factory-all-in-one/company/README.md); one person or agent may hold several roles.
 
 ## Operating rules (always)
 

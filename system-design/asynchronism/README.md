@@ -7,9 +7,24 @@
 | **Intent** | Decouple producers from consumers with queues/tasks so spikes and slow work do not block users. |
 | **WAF pillars (lens)** | Reliability, Performance Efficiency, Cost Optimization |
 
-## Summary
+Open only after [`07-judgment/system-design.md`](../../07-judgment/system-design.md) names this pack. How to apply any pack (steps, tests, trade-offs, review checklist) is in [the library README](../README.md#applying-a-pack).
 
-Decouple producers from consumers with queues/tasks so spikes and slow work do not block users. Open this folder only after [`07-judgment/system-design.md`](../../07-judgment/system-design.md) names it. Prefer simpler baselines; record an Architecture Decision Record when consequential. Forever-generic — do not paste interview toy brands into products.
+## Problem and forces
+
+Sync pipelines timeout under load; users wait on email/PDF/AI.
+
+## Naive approach and why it fails
+
+- Everything sync
+- Fire-and-forget with no durability
+
+## Solution
+
+Queue durable work; return quickly; process with workers; make consumers idempotent. Prefer platform queues. Pair architecture-patterns queue-based-load-leveling / competing-consumers.
+
+## Analogy
+
+Coat check: drop the bag, get a ticket, pick up later.
 
 ## Use when
 
@@ -19,15 +34,22 @@ Decouple producers from consumers with queues/tasks so spikes and slow work do n
 
 - Queue for every DB write
 
-## File map
+## Simpler alternative first
 
-| File | Contents |
-|------|----------|
-| [`problem-solution.md`](problem-solution.md) | Problem, forces, naive fail, solution, analogy, Mermaid |
-| [`applicability.md`](applicability.md) | Signals, anti-signals, simpler alternative |
-| [`implementation.md`](implementation.md) | Steps, sketches, tests, refactor paths |
-| [`trade-offs.md`](trade-offs.md) | Pros, cons, costs, misuse, checklist |
-| [`relations.md`](relations.md) | Confused-with, combines-with, siblings |
+1. Sync until p95 forces otherwise
+
+## Platform-native first
+
+| Stack | Prefer first |
+|-------|----------------|
+| Laravel / PHP | Queues, cache, HTTP client, Sanctum/Socialite, health routes — see `technologies/laravel/` |
+| Node / Next | Platform queues, Redis, edge/CDN, Auth.js — see `technologies/javascript/`, `technologies/nextjs/` |
+| Cloud | Managed LB, CDN, DB multi-AZ, object storage before bespoke clusters |
+
+## Relations
+
+- **Confused with:** communication (protocols) · latency-vs-throughput
+- **Combines with:** **design-method** · **activity-feed** · **web-crawler**
 
 ## Sources
 

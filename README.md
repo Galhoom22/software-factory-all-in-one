@@ -140,7 +140,7 @@ Never put real product names, people, or tracker keys **back into this public ki
 09-CI-CD.md               CI/CD phases for honest Done
 EXCELLENCE.md             North star + upgrade ratchet
 ARCHITECTURE.md           Task routes (load only what you need), which instruction wins, owners
-DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-23)
+DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-26)
 CHANGELOG.md              What changed, and how to update a vendored copy
 AGENTS.md · CLAUDE.md     Rules for agents working on the kit itself
 llms.txt                  Optional map for AI systems that read it (not a Google Search requirement)
@@ -151,6 +151,7 @@ architecture-patterns/    On-demand cloud/distributed packs (open via 07-judgmen
 system-design/            On-demand large-scale design packs (open via 07-judgment/system-design.md only)
 languages/               On-demand locale craft packs (open via 07-judgment/languages.md only; English instructions)
 design-patterns/          On-demand GoF packs (open via 07-judgment/design-patterns.md only)
+company/                  On-demand role playbooks: PM, analyst, UX/UI, architect, FE, BE, DevOps, QA, security, growth, support, finance & legal
 templates/                Skeleton of a new planning repository
 examples/                 Sample requirements entry file
 scripts/                  Self-checks (activation, freshness, forever-generic)
@@ -211,6 +212,10 @@ On-demand under [`languages/`](languages/README.md). Open folders only after [`0
 ### System design (large-scale)
 
 On-demand under [`system-design/`](system-design/README.md). Open folders only after [`07-judgment/system-design.md`](07-judgment/system-design.md) names a candidate (SF-22).
+
+### Company roles (how each job is done well)
+
+On-demand under [`company/`](company/README.md): one folder per company role — product manager, business analyst, UX/UI designer, software architect, frontend, backend, DevOps, QA, security, growth, customer success, finance & legal. When an ask belongs to a role, the agent opens that role's card and playbook through [`07-judgment/studio-company.md`](07-judgment/studio-company.md) § Role playbooks (SF-24) and works as a senior in that job would. Finance & legal output is a draft for professional review, never legal advice.
 
 ### Architecture patterns (distributed / cloud)
 

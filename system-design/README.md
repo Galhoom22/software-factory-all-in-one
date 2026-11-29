@@ -42,6 +42,20 @@ Siblings: [`architecture-patterns/`](../architecture-patterns/README.md) (named 
 
 **Count:** 24 packs (16 concept · 8 exercise).
 
+## Applying a pack
+
+Each pack is **one file**: problem and forces, the naive approach and why it fails, the solution, use / avoid signals, the simpler alternative to try first, platform-native options, relations and sources. What every pack shares lives here once.
+
+1. **Write the pain in one sentence** and reject the simpler alternative explicitly; "Chosen: none (baseline)" is often right.
+2. **Run back-of-the-envelope numbers** when load matters: requests per second at peak, storage per year, bandwidth; write "N/A" with a reason otherwise.
+3. **Sketch components and trust boundaries**, then name failure modes and the consistency each read and write expects.
+4. **Observe the new seams** (metrics, request-id logs, traces) and **prove the pain is addressed**: load, lag, partition or abuse tests; degraded modes intentional, not silent loss. Exercises walk [`design-method/`](design-method/README.md) with numbers.
+5. **Record the Architecture Decision Record**, with the exit path when load or topology no longer justifies the complexity.
+
+**Costs:** extra tiers to operate, consistency lag traded for availability, harder traces. **Common misuse:** over-designing from interview habit, copying primer brand examples into products, skipping the modular monolith baseline, opening the whole tree.
+
+**Review checklist:** problem sentence matches the pack · simpler alternative rejected · numbers or an explicit N/A · confused-with considered · ADR when consequential · no private product facts in the kit.
+
 ## Criticism
 
 - Interview diagrams are **not** a license to microservices a modular monolith.

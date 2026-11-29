@@ -199,3 +199,30 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** Ship `languages/` as an **on-demand** library (one folder per human language / locale family). Starter set: Arabic (`ar`), English (`en`), German (`de`), French (`fr`), Spanish (`es`). Agents open packs **only** through [`07-judgment/languages.md`](07-judgment/languages.md). **All pack prose is English** (SF-21) — guidance *about* the locale, never kit docs *in* that language. Add further locales with `_pack-template/` when a product earns them. Never paste packs into products.
 - **Consequences:** ✅ Consistent multilingual craft. ❌ Maintain packs + structure gate (including English-only README check).
 - **Related:** SF-21, [`languages/README.md`](languages/README.md), [`07-judgment/languages.md`](07-judgment/languages.md).
+
+### SF-24 On-demand company role playbooks
+
+- **Date:** 2026-11-29
+- **Status:** Accepted
+- **Context:** Owners ask agents for work that belongs to a company job (prioritise a backlog, write use cases, design a flow, threat-model a feature, plan a launch, draft a refund policy). Without a role playbook, agents answer as generic coders: they skip the questions a senior in that job asks, cross decision boundaries (marketing waiving security, support promising features) and leave outputs in chat.
+- **Decision:** Ship `company/` as an **on-demand** library: one folder per role with a `README.md` card (mission, open-when, decides / proposes / never decides, outputs in product coordinates, hand-offs, kit homes, sources) and a `playbook.md` (method, quality bar, anti-patterns, questions that open the work). Starter set: product manager, business analyst, UX/UI designer, software architect, frontend, backend, DevOps, QA, security, growth, customer success, finance & legal. Agents open roles **only** through [`07-judgment/studio-company.md`](07-judgment/studio-company.md) § Role playbooks, one role (two at most) per ask. Cards **link** existing judgment guides and templates instead of restating them. A role adds rigor, never authority; finance & legal output is a draft for qualified professional review.
+- **Consequences:** ✅ Agents act like seniors in each job and hand off with written outputs. ❌ Twelve playbooks to keep current + a structure gate (roles table ↔ folders, required sections, English-only).
+- **Related:** SF-12, SF-21, [`company/README.md`](company/README.md), [`07-judgment/studio-company.md`](07-judgment/studio-company.md).
+
+### SF-25 One file per library pack
+
+- **Date:** 2026-11-29
+- **Status:** Accepted
+- **Context:** Library packs (design patterns, architecture patterns, system design, languages) were split into six files each. An agent needed six reads to learn one pattern or locale, and in the architecture and system-design catalogs `implementation.md` and `trade-offs.md` were the same text in every pack with only the name changed (including code sketches that did nothing): about 78 % of their lines repeated across packs, so the reader paid for noise and could mistake it for pattern-specific advice.
+- **Decision:** Every pack is **one `README.md`** with fixed sections per library (SF-18, SF-20, SF-22, SF-23 keep their selectors and rules; this changes only the pack shape). Pack-specific content is kept verbatim. Text that was identical across packs moves **once** into the library README (§ Applying a pack). `check-structure` enforces one file per pack, the required sections and Checked dates, with a self-probe; locale script is allowed only inside `code` examples. Technology and harness packs keep their shapes (their files are distinct and referenced by name).
+- **Consequences:** ✅ One read per pattern or locale; ~10,000 fewer lines of repeated text; boilerplate can no longer pose as advice. ❌ Breaking for vendored copies that added their own multi-file packs or link to pack sub-files (MAJOR release with migration steps).
+- **Related:** SF-15, SF-18, SF-20, SF-22, SF-23.
+
+### SF-26 Best-home placement and reachability
+
+- **Date:** 2026-11-29
+- **Status:** Accepted
+- **Context:** The kit is only as useful as what an agent actually reaches. A weaker model follows links from its entry point and does not search, so knowledge in the wrong place, or in a file no link leads to, is lost to it. A link-graph probe found all twelve company role playbooks unreachable: the cards never linked `playbook.md`, so an agent stopped at the card and missed the method, quality bar and questions.
+- **Decision:** Every addition goes to its single best home, chosen with the placement ladder in [`ARCHITECTURE.md`](ARCHITECTURE.md) § 5 (existing owner → lesson with Prevention → method stage → judgment guide with a router trigger → library pack → template), and must pass the weak-agent test (reached from the § 1 route in at most three links, says when to use it, says each thing once). `check-structure` fails any kit document not reachable by links from `AGENTS.md` or `README.md`, with a self-probe; `templates/` (product coordinates, proven by `check-seed`) and the harness-loaded root `CLAUDE.md` are exempt.
+- **Consequences:** ✅ Any agent, strong or weak, finds what was added along the route it already takes; orphaned files fail CI instead of rotting. ❌ Every new document needs a link from its owner before it can land.
+- **Related:** SF-07, SF-14, SF-15, SF-24, SF-25.

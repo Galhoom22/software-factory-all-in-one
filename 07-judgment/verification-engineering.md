@@ -49,6 +49,30 @@ Use the cheapest layer that answers the criterion; escalate for risk:
 
 Fast layers should run while building so the agent can self-correct. Slow layers run before claiming Done / before merge.
 
+**Budget the verification.** Fast checks while shaping the change; the full suite at the PR boundary and after the last material fix; mutation, deep security or broad E2E only where the risk warrants them (or on a separate cadence). A two-minute doc fix and an auth migration do not pay the same verification cost; a reviewer re-running an eight-minute suite on ten tiny PRs is 80 minutes of nothing learned.
+
+## Checks the judge runs that no gate makes
+
+1. **Prove the test tests something.** Remove the fix, keep the new test, run it: it must **fail**. A test that passes without the fix is worse than no test, because it tells the reviewer something was proven. Template: [`templates/implementation/scripts/prove-test.mjs`](../templates/implementation/scripts/prove-test.mjs) (`node scripts/prove-test.mjs <base-sha> -- <focused test command>` on a clean, committed branch; it first requires the test to pass with the fix, so a broken command cannot pose as proof, and restores the tree itself). When test and fix cannot be separated, say so and accept with reservations — never claim the proof.
+2. **Existing tests are load-bearing.** Agents rewrite assertions to match broken behavior. Any edit to a **pre-existing** test file (`git diff --stat <base>...HEAD -- <test paths>`) needs a stated reason and a human read of that hunk, even when CI is green; new test files are fine.
+3. **Read the diff cold.** The judge reads the diff, the criteria and the repository — not the builder's summary — and re-runs the gates itself. A result that differs from the one the builder pasted is an automatic rejection.
+4. **Check scope and the criterion literally.** Files beyond the plan, unrelated cleanup or a dependency nobody approved is a finding; "is the stated criterion now true?" is the question, not "does this look better?". A criterion too vague to check is a planning failure: say so.
+5. **Reject when uncertain.** A rejection costs one more pass; a false accept spends trust the reviewer has not earned and makes the next diff read less carefully. Green CI is necessary, never sufficient.
+6. **A second, different lens for load-bearing changes.** Reviewers with different failure modes catch different defects, so add a critic that argues the case *against* the change — unstated assumptions, one-caller abstractions, behavior change the suite never covered, orphaned code, blast radius, "would a stranger understand this in six months?". The critic does not re-run gates or argue style, and says "no objection" in one line when that is true.
+
+Report the judge's result as a short fixed block (verdict accepted / accepted-with-reservations / rejected · gates as produced · test proves fix yes/no · existing tests modified · scope · criterion met · must-fix list) so it cannot be paraphrased into a softer one.
+
+## Fail closed
+
+- **A required check that cannot run is red, not skipped.** A missing test script, absent tool or unset command must fail the gate (`MISCONFIGURED`), never pass quietly. Optional skips stay visible in the output for the human to judge. Example: a CI step guarded until a file exists is fine only while that file is genuinely optional; once the product ships it, the guard goes.
+- **Quote the verdict, never paraphrase it.** Copy the gate's own final line (or the CI run link) into the PR or day summary; do not report a result that contradicts it.
+- **A green run is not a done task.** Scheduled or cloud agent runs report "exited without an infrastructure error", not "the task worked". Each unattended run leaves its own record of what it checked, what it found clean and why it stopped — silence must be distinguishable from "did not run".
+- **Never silently truncate.** A sweep or triage that capped its input says how many items it skipped.
+
+## Migrations: name the oracle first
+
+A migration can compile, typecheck, pass every existing test and still behave differently, because the tests never covered what changed. Before migrating, answer **what proves old and new behave the same?** Then slice in this order: (1) build on the current stack, (2) typecheck, (3) pin current behavior with characterization / golden-master tests, (4) only then migrate, wide and fast, against that oracle. If no oracle can be named, the migration is not ready. Build the verification budget first; it is what buys the autonomy.
+
 ## Day workflow hook
 
 1. **Start** — for each must-finish item, know the success criterion (Story AC, feature file, or explicit day checkbox).
@@ -86,6 +110,8 @@ Fast layers should run while building so the agent can self-correct. Slow layers
 - [ ] Each critical criterion has an evidence link (or honest Failed / N/A)
 - [ ] Deterministic CI (and required local checks) green on the commit
 - [ ] Independent review plane ran (human bar on code days + a non-builder reviewer)
+- [ ] New tests proven to fail without the fix (or reservation stated); edits to existing tests read by a human
+- [ ] No required check skipped; verdict quoted, not paraphrased
 - [ ] Running-environment proof when the surface requires it
 - [ ] Residual gaps named; Outcome left to validation when appropriate
 
@@ -93,4 +119,4 @@ Fast layers should run while building so the agent can self-correct. Slow layers
 
 - Method: `04` · `08` · `09` · agent-skills “evidence over hope”
 - Factory: [`software-factory.md`](software-factory.md) · studio seats
-- Sources distilled (not dependencies): LightSprint / Simulithic explainers; independent-assurance / harness literature on evidence-bound completion
+- Sources distilled (not dependencies): LightSprint / Simulithic explainers; independent-assurance / harness literature on evidence-bound completion; [addyosmani/factory](https://github.com/addyosmani/factory) (MIT — negative-test proof, fail-closed gates, cold verifier, critic lens, migration oracle; judgment only, its installer and routines are not vendored)
