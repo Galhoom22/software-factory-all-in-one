@@ -38,7 +38,7 @@ Own the delivery pipeline, environments and operations. The failure this role pr
 ## Kit homes
 
 - Method: [`09-CI-CD.md`](../../09-CI-CD.md) (phases A/B/C) · [`08-IMPLEMENTATION-DAY.md`](../../08-IMPLEMENTATION-DAY.md) closeout
-- Judgment: [`ci-hardening.md`](../../07-judgment/ci-hardening.md) · [`incident-response.md`](../../07-judgment/incident-response.md) (observability readiness, postmortems) · [`api-readiness.md`](../../07-judgment/api-readiness.md) · [`packages.md`](../../07-judgment/packages.md)
+- Judgment: [`test-environments.md`](../../07-judgment/test-environments.md) (choosing and bringing up test or staging hosts) · [`ci-hardening.md`](../../07-judgment/ci-hardening.md) · [`incident-response.md`](../../07-judgment/incident-response.md) (observability readiness, postmortems) · [`api-readiness.md`](../../07-judgment/api-readiness.md) · [`packages.md`](../../07-judgment/packages.md)
 - Templates: [`implementation/github-actions/`](../../templates/implementation/github-actions/README.md) · [`implementation/docker/`](../../templates/implementation/docker/) · [`docs/DEPLOYMENT.md`](../../templates/docs/DEPLOYMENT.md) · [`docs/DOCKER.md`](../../templates/docs/DOCKER.md)
 
 ## Sources

@@ -32,6 +32,7 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 | A new or changed trust boundary (auth, roles, uploads, webhooks, personal data, AI tools) | [`threat-modeling.md`](threat-modeling.md) | 04 Threat modeling module · product SECURITY |
 | Adding or editing a CI workflow (`.github/workflows/`, reusable workflows, actions) | [`ci-hardening.md`](ci-hardening.md) | 09-CI-CD principles · structure gate |
 | A production incident, near-miss, or the first production environment | [`incident-response.md`](incident-response.md) | Product DEPLOYMENT rollback · 06-LESSONS |
+| Standing up a test, integration or staging server (especially a free host), or putting an app behind HTTPS on a new machine | [`test-environments.md`](test-environments.md) | 09 Phase B · product DEPLOYMENT · DOCKER |
 | Hot paths: loops over growing data, search or ranking, batch jobs | [`dsa-performance.md`](dsa-performance.md) | 04 Performance module · 08 |
 | Adding an abstraction or a named design pattern | [`design-patterns.md`](design-patterns.md) | 04 design · review |
 | Choosing a distributed / cloud architecture pattern | [`architecture-patterns.md`](architecture-patterns.md) | ARCHITECTURE · ADR · day design |

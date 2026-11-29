@@ -4,6 +4,24 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-11-29
+
+**Test and staging servers.** A new judgment guide captures what a first free-host bring-up teaches, so the next product avoids the late surprises.
+
+### Added
+
+- `07-judgment/test-environments.md`, routed from `07-judgment/README.md`:
+  - **§ 1** choose a host from the stack's processes and memory, with free-tier disqualifiers (sleeps when idle, no worker, database expiry, too little memory, trial only);
+  - **§ 2** provision the machine (personal vs company account, home region chosen on purpose because it cannot change, standard TOTP MFA, standard LTS image matching the CPU, another availability domain on "out of capacity", public subnet routed to an internet gateway with a real public IPv4) and prove the CPU architecture (`linux/arm64` images, distribution browser packages, multi-arch `buildx` when one image serves both, first build plus binary smoke);
+  - **§ 3** certificate-safe names (shared wildcard-DNS services off the Public Suffix List share one rate limit; IP certificates need the short-lived profile);
+  - **§ 4** cookie-based SPA auth topology (shared registrable domain, one-origin path routing for tests, credentialed CORS with named origins for split subdomains, trusted proxies);
+  - **§ 5** an eleven-step bring-up checklist (SSH key permissions with `chmod 400` and the Windows `icacls` fix, two firewalls (cloud rules plus the OS `iptables` reject rules, persisted), official engine install with the `docker` group, read-only deploy keys or fine-grained one-repository expiring tokens, a server-only Compose override with `!override` / `!reset` proven by `docker compose config`, env precedence, ACLs, no default seeded users on public hosts, per-process smoke, mail catcher on loopback, written update procedure).
+- `06-LESSONS.md`: cookie auth that works on localhost proves nothing about the server.
+
+### Changed
+
+- `09-CI-CD.md` Phase B and the DevOps role card link the guide; the coverage atlas gains a row; README guide counts are 35.
+
 ## [2.1.1] - 2026-11-29
 
 The image-drift lesson now sits where the mistake is made: when an agent adds a package, and when it writes backend CI.
@@ -330,7 +348,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.1.1...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.2.0
 [2.1.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.1.1
 [2.1.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.1.0
 [2.0.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.0.0
