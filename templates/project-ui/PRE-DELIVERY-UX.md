@@ -11,7 +11,41 @@ Visual authority stays with: `PRODUCT.md` · `DESIGN.md` · Impeccable (if used)
 - [ ] Text contrast meets WCAG 2.2 AA for the surface
 - [ ] Keyboard focus is visible — never `outline: none` without a replacement
 - [ ] Meaning is not carried by color alone
-- [ ] Clickable targets ≈ 44px with a suitable cursor
+- [ ] Clickable targets ≈ 44px with a suitable cursor (WCAG 2.2 floor: 24×24 CSS px or the spacing exception)
+- [ ] Meaningful icons and control borders reach 3:1 against what is next to them
+- [ ] Sticky headers, banners and overlays never hide the focused control
+- [ ] Every drag action has a single-click and a keyboard alternative
+- [ ] Sign-in allows password managers and paste (one-time codes included); no puzzle-only step
+- [ ] Icon-only controls have an accessible name and announce pressed / expanded / selected state; decorative icons next to text are hidden from assistive tech
+- [ ] Dialogs move focus in on open, keep Tab inside, close on Escape and return focus to the opener
+- [ ] Dark theme contrast is checked on its own, never assumed from the light theme
+
+### Forms and feedback
+
+- [ ] A failed submit keeps every value the user typed; nothing is cleared
+- [ ] A field is not flagged before the user has typed in it and left it; empty required fields are reported on submit
+- [ ] Each error sits below its field, says the cause and the fix, and is linked with `aria-describedby`; it clears as soon as the value is valid
+- [ ] With several errors, focus moves to a summary at the top whose items link to the fields
+- [ ] Submit stays enabled and says what to fix; it is disabled only while the request is in flight
+- [ ] Input is forgiving: spaces, hyphens and brackets in numbers and codes are accepted, names keep accents and apostrophes
+- [ ] Leaving or closing with unsaved edits asks first, and never when nothing changed
+- [ ] Information already given in the same flow is not asked for again
+- [ ] Error and must-act messages stay until fixed; auto-dismissing toasts are only for confirmations and never take focus
+
+### Navigation and state
+
+- [ ] Every key screen has its own URL, so a link, notification or refresh lands on it
+- [ ] Back returns to the previous screen with its scroll, filters and typed input intact
+- [ ] The current location is marked in the navigation, which stays in the same place on every page
+- [ ] After a route change, focus moves to the main content
+- [ ] Help and contact links keep the same order on every page
+- [ ] A destination that is unavailable says why instead of disappearing
+
+### Data, tables and charts
+
+- [ ] Numbers, dates and money are formatted for the active locale; data columns use tabular figures
+- [ ] Every chart has a text summary and a table alternative; series differ by more than color
+- [ ] Charts have a loading, an empty and an error-with-retry state, never a blank axis frame
 
 ### Copy and direction
 
@@ -32,6 +66,8 @@ Visual authority stays with: `PRODUCT.md` · `DESIGN.md` · Impeccable (if used)
 - [ ] Screenshot in a real browser at 1440, 1024, 768 and 390 wide, and walk 320 for sideways overflow, colliding text and small tap targets
 - [ ] Every visual slot draws at every width; a refused effect shows its still fallback
 - [ ] Rebuild assets if styles changed; check the page in the browser (not from memory)
+- [ ] Owner-reported design defect: fix + log in `DESIGN-ERRORS.md`
+- [ ] Screen index / actor `screens.md` updated when a specimen was added or renamed
 
 ### Speed and weight (public pages)
 
@@ -40,5 +76,3 @@ Visual authority stays with: `PRODUCT.md` · `DESIGN.md` · Impeccable (if used)
 - [ ] Images served at no more than about 2× their shown width, in AVIF or WebP
 - [ ] At most two font families and four font files; only used weights; `font-display: swap`
 - [ ] Animate only transform and opacity; no scroll listeners or layout reads in move handlers
-- [ ] Owner-reported design defect: fix + log in `DESIGN-ERRORS.md`
-- [ ] Screen index / actor `screens.md` updated when a specimen was added or renamed

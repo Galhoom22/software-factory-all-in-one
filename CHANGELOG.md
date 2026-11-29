@@ -4,6 +4,24 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-11-29
+
+**Forms, navigation and the WCAG 2.2 gaps.** The pre-delivery checklist now covers how forms fail and recover, how navigation keeps state, how data and charts stay readable, and the WCAG 2.2 criteria teams most often miss. Distilled from UI UX Pro Max (MIT) in original prose.
+
+### Added
+
+- `templates/project-ui/PRE-DELIVERY-UX.md`:
+  - **Accessibility and focus:** the 24×24 CSS px target floor, 3:1 non-text contrast, focus not hidden by sticky UI, drag alternatives, paste-friendly sign-in, icon semantics, dialog focus, a separate dark-theme contrast check.
+  - **Forms and feedback:** keep input after a failed submit, no premature validation, linked inline errors plus an error summary, submit not pre-disabled, forgiving formats, an unsaved-changes guard, no repeat entry, persistent errors.
+  - **Navigation and state:** a URL per key screen, back restores state, current location marked, focus on route change, consistent help, unavailable destinations explained.
+  - **Data, tables and charts:** locale formatting and tabular figures, text and table alternatives, loading, empty and error states.
+
+### Changed
+
+- `03-PROTOTYPE.md` § Design Skills: the UI UX Pro Max row points to the distilled checklist and says its search results never overrule product docs.
+- `templates/project-ui/PRE-DELIVERY-UX.md`: the defect-log and screen-index lines are back under **Frames and sanity**, where the 2.5.0 speed block had displaced them.
+- `company/ux-ui-designer/README.md`: source added.
+
 ## [2.5.1] - 2026-11-29
 
 **Added value only.** The placement ladder now opens with the bar every addition must clear.
@@ -420,7 +438,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.5.1...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.6.0...HEAD
+[2.6.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.6.0
 [2.5.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.5.1
 [2.5.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.5.0
 [2.4.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.4.0
