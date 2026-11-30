@@ -4,6 +4,20 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.13.0] - 2026-11-30
+
+**Payment gateways chosen by market** (SF-33).
+
+### Added
+
+- `07-judgment/payment-gateways.md`: how the agent advises on a gateway (the seven questions that decide it, one recommendation with its reason and an alternative, recorded in the product's decision log); decision rules (the merchant's entity country first, the market's own payment method before more cards, one gateway across launch markets, a merchant of record for worldwide digital sales, licensed providers only, one narrow payment port); a market map for Egypt, Saudi Arabia, the United Arab Emirates, Kuwait, Qatar, Bahrain, Oman, the rest of the Arab world, Europe and the United Kingdom (including the iDEAL to Wero migration), the United States and Canada, India (UPI and the e-mandate rules), East and Southeast Asia, Australia, Latin America, Africa, Turkey and Pakistan; common mistakes; best practices; and a checklist. Provider facts carry a **Last checked** date and must be verified on official pages before use.
+- `check-structure`: keeps the guide's date line, deciding sections and verify rule, and its link from `payments.md`.
+- `DECISIONS.md`: SF-33.
+
+### Changed
+
+- `07-judgment/README.md` router, `ARCHITECTURE.md`, `04-FEATURE_SDLC.md`, `07-judgment/payments.md`, the finance & legal role card and the coverage atlas link the new guide. Judgment guides: 36 → 37.
+
 ## [2.12.0] - 2026-11-30
 
 **Motivation lives in the conversation; artifacts stay professional** (SF-32).
@@ -553,7 +567,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.12.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.13.0...HEAD
+[2.13.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.13.0
 [2.12.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.12.0
 [2.11.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.11.0
 [2.10.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.10.0
