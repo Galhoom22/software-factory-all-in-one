@@ -952,6 +952,16 @@ function unreachableDocs(root) {
   if (!read(path.join(playbookRoot, "07-judgment", "payments.md")).includes("(payment-gateways.md)")) fail("07-judgment/payments.md must link payment-gateways.md (SF-33)");
 }
 
+// --- Deploys are verified, not assumed (09-CI-CD § Principles 8): templates serialize and check the serving commit ---
+{
+  const ci = read(path.join(playbookRoot, "09-CI-CD.md"));
+  if (!ci.includes("8. **A deploy is done when the new version is serving")) fail("09-CI-CD.md must keep principle 8 (a deploy is done when the new version is serving)");
+  const prod = read(path.join(playbookRoot, "templates", "implementation", "github-actions", "deploy-production.yml"));
+  if (!/cancel-in-progress: false/.test(prod) || !/EXPECTED_SHA/.test(prod)) fail("templates/implementation/github-actions/deploy-production.yml must serialize deploys and verify the serving commit");
+  if (!read(path.join(playbookRoot, "07-judgment", "languages.md")).split(/\r?\n/).includes("## Translation workflow (more than one shipped locale)")) fail("07-judgment/languages.md must keep § Translation workflow");
+  if (!read(path.join(playbookRoot, "07-judgment", "human-code-review.md")).split(/\r?\n/).includes("## Instructing an AI reviewer")) fail("07-judgment/human-code-review.md must keep § Instructing an AI reviewer");
+}
+
 // --- seed.mjs KIT_TOP must list exactly the kit's top-level entries (what --in-place moves) ---
 {
   const seedSrc = read(path.join(playbookRoot, "scripts", "seed.mjs"));

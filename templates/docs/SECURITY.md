@@ -90,7 +90,7 @@ Upload parsing for AI ingest also follows §6 (content type by bytes, size caps 
 
 | ID | Rule | Owner |
 |----|------|-------|
-| CR-01 | HTTPS everywhere with HSTS. | Both |
+| CR-01 | HTTPS everywhere with HSTS. Start production with a short `max-age` (minutes), raise it in steps to at least one year with `includeSubDomains` once every subdomain serves HTTPS, and add `preload` only after that has run cleanly, because leaving the preload list takes months. | Both |
 | CR-02 | Secrets come from environment configuration; `.env` is never committed; CI scans for secrets. | Both |
 
 ## 9. Supply Chain and Dependencies (SC)

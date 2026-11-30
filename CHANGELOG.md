@@ -4,6 +4,25 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.14.0] - 2026-11-30
+
+**Deploys verified by the serving commit, quieter AI review, bounded request schemas, and a translation workflow.** Lessons from a large open-source monorepo's CI, API and review setup, kept generic.
+
+### Added
+
+- `09-CI-CD.md` § Principles 8: a deploy is done when the new version is serving. Deploys are serialized per environment without cancelling a running one, required configuration is checked before touching the host, and the running build must be the commit just deployed with no service rolled back or paused, because hosts and orchestrators can report success after an automatic rollback or as soon as a deploy is queued.
+- `09-CI-CD.md` § Principles 9: dependency updates grouped by what must move together, noisy packages weekly, runtime versions read from the project's own pin file, and auto-merge only for update types a required check exercises.
+- `07-judgment/human-code-review.md` § Instructing an AI reviewer: problems only and silence as approval, severity order, precise missing-test and outdated-test rules with what not to flag, and a light test-quality check.
+- `07-judgment/api-design.md` wire conventions: **Bounded inputs**, with one test that walks every route schema and fails on an unbounded field (ReDoS and oversized payloads).
+- `07-judgment/languages.md` § Translation workflow: one source locale, other catalogs only through the translation path, CI checks every catalog's keys, placeholders and build, and messages stay whole.
+- `technologies/typescript/best-practices.md`: detect unused files, exports and dependencies in CI.
+- `check-structure`: keeps principle 8, the verified deploy template, the translation workflow and the AI reviewer section.
+
+### Changed
+
+- `templates/implementation/github-actions/deploy-production.yml` and `ci-with-staging-deploy.yml`: `concurrency` without cancelling, a guard that stops when the branch has moved past this run's commit, bounded hook and health requests, and a step that waits up to five minutes for the health endpoint to return the deployed commit. Products adopting the template add a `PRODUCTION_HEALTH_URL` (or `STAGING_HEALTH_URL`) repository variable and a health response that includes the build's commit.
+- `templates/docs/SECURITY.md` CR-01: roll out HSTS with a short `max-age` first, raise it to at least a year with `includeSubDomains`, and add `preload` last.
+
 ## [2.13.0] - 2026-11-30
 
 **Payment gateways chosen by market** (SF-33).
@@ -567,7 +586,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.13.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.14.0...HEAD
+[2.14.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.14.0
 [2.13.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.13.0
 [2.12.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.12.0
 [2.11.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.11.0
