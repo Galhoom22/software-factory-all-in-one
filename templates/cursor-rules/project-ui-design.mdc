@@ -35,7 +35,7 @@ Enforced in CI by `project-ui/scripts/check-ui.mjs` and the other quality gates 
 - **Languages:** every screen exists in {{UI_LANGUAGES}}, with a visible language switch when there is more than one.
 - **RTL:** if any language is right-to-left, use logical utilities (`ms-`, `me-`, `ps-`, `pe-`, `start-`, `end-`, `text-start`), never left/right.
 - **Accessibility:** WCAG 2.2 AA: 4.5:1 text contrast, visible focus, keyboard navigation, labels on inputs.
-- **UI only:** mock data lives in `project-ui/src/mocks/`, shaped exactly like `docs/API_CONTRACT.md`.
+- **UI and UX only, no logic:** mock data lives in `project-ui/src/mocks/`, shaped exactly like `docs/API_CONTRACT.md`.
 - **Production-realistic data:** fictional but real-looking, with long and short values and enough items to exercise lists.
 - **Long content:** every screen survives dozens of items and long unbroken values at 320px without horizontal scroll.
 - **Simplicity:** fewest files and dependencies.

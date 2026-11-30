@@ -10,6 +10,8 @@ A non-functional prototype of {{PRODUCT}}, built with **{{FRONTEND}}** (the prod
 
 **Not allowed:** backend, API routes, server actions, fetch calls, databases, auth, storing user input (including browser storage), real AI calls, analytics, trackers, or real personal data. All sample data is clearly fictional.
 
+**UI and UX only; strictly no logic.** This folder shows what the system looks like and how it moves, so the team can decide and plan from it. Look, copy, design and navigation are 100% production: every button, link and menu goes where the product will go. No business logic (pricing, eligibility, matching, permissions, calculations) and nothing unrelated to the UI: each rule's outcome is a mock state, never code that computes it. It is never treated as the real project ([`02-DELIVERY.md`](../software-factory-all-in-one/02-DELIVERY.md), [`03-PROTOTYPE.md`](../software-factory-all-in-one/03-PROTOTYPE.md)).
+
 Every screen must pass [`docs/COMPLIANCE.md`](../docs/COMPLIANCE.md) and the [Every Page Checklist](../docs/SECURITY.md#14-every-page-checklist-uiux).
 
 ## Run Locally

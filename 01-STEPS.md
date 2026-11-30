@@ -183,3 +183,9 @@ Run these after every large batch of work (prompts in [`05-PROMPTS.md`](05-PROMP
 
 - Once FE/BE repos are building against a daily must-finish checklist, follow [`08-IMPLEMENTATION-DAY.md`](08-IMPLEMENTATION-DAY.md) and [`09-CI-CD.md`](09-CI-CD.md): owner starts the day → agent finishes every checkbox without mid-day continue cues → automatic closeout (PR → **CI green** → AI PR reviewer if used → merge → verify → **CD when configured** → tracker → day page) → final reply = Pareto 20% then new-chat handoff. Copy FE/BE workflow skeletons from [`templates/implementation/github-actions/`](templates/implementation/github-actions/) before the first implementation PR.
 - Seed the product’s `docs/OWNER_STANDING.md` from [`templates/docs/OWNER_STANDING.md`](templates/docs/OWNER_STANDING.md). When lasting day-loop preferences change, update standing in the same session and propose the generic version upstream to the factory as a pull request (the vendored copy stays read-only).
+
+### 24. Close the actor, then the next one, then production
+
+- **Output:** the actor integration-tested end to end on a test server; then the next actor back in this repository from step 15, until every actor is done; then production and its working life.
+- **How:** follow [`02-DELIVERY.md`](02-DELIVERY.md) § The only loop, § Going to production and § After production. Every later fix or feature re-enters the same loop.
+- **Done:** every actor has passed its integration test, production is live with owner approval, and post-production verification has a dated record.

@@ -895,6 +895,31 @@ function unreachableDocs(root) {
   }
 }
 
+// --- Advise, adapt, run to the end (SF-30): one home, linked from both agent rulebooks ---
+{
+  const home = "EXCELLENCE.md#advise-adapt-and-run-each-ask-to-the-end";
+  if (!read(path.join(playbookRoot, "EXCELLENCE.md")).split(/\r?\n/).includes("### Advise, adapt, and run each ask to the end")) {
+    fail('EXCELLENCE.md must keep the "### Advise, adapt, and run each ask to the end" section (SF-30)');
+  }
+  for (const f of ["AGENTS.md", "templates/AGENTS.template.md"]) {
+    if (!read(path.join(playbookRoot, f)).includes(home)) fail(`${f} must link ${home} (SF-30)`);
+  }
+}
+
+// --- Progress the person can feel (SF-31): the section and the product milestone table ---
+{
+  if (!read(path.join(playbookRoot, "EXCELLENCE.md")).split(/\r?\n/).includes("### Progress the person can feel")) {
+    fail('EXCELLENCE.md must keep the "### Progress the person can feel" section (SF-31)');
+  }
+  const delivery = read(path.join(playbookRoot, "templates", "docs", "DELIVERY.md"));
+  if (!delivery.includes("## 5. Progress") || !delivery.includes("| Production live |")) {
+    fail('templates/docs/DELIVERY.md must keep "## 5. Progress" with its milestone table (SF-31)');
+  }
+  if (!read(path.join(playbookRoot, "templates", "AGENTS.template.md")).includes("EXCELLENCE.md#progress-the-person-can-feel")) {
+    fail("templates/AGENTS.template.md must link EXCELLENCE.md#progress-the-person-can-feel (SF-31)");
+  }
+}
+
 // --- seed.mjs KIT_TOP must list exactly the kit's top-level entries (what --in-place moves) ---
 {
   const seedSrc = read(path.join(playbookRoot, "scripts", "seed.mjs"));
