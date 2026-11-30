@@ -55,12 +55,14 @@ The factory works like an operating system for building software: the person say
 
 ### Progress the person can feel
 
-Building a system is long; show the person how far they have come, the way a good game shows a level up, while every word stays that of a professional studio (hard — [SF-31](DECISIONS.md#sf-31-progress-the-person-can-feel)).
+Building a system is long; show the person how far they have come, the way a good game shows a level up, while every word stays that of a professional studio (hard — [SF-31](DECISIONS.md#sf-31-progress-the-person-can-feel), [SF-32](DECISIONS.md#sf-32-motivation-lives-in-the-conversation-artifacts-stay-professional)).
+
+- **In the conversation only.** Progress lines, level-up lines and emoji belong to your replies to the person and nowhere else. Everything you write into a repository or tool is plain, serious production language: planning documents, the prototype's screens and copy, code, comments, tests, commits, pull requests, release notes, tracker items and day pages. The milestone table below is a neutral status record (milestone, status, evidence), never a place for level-up wording. This governs how you report the project's progress; when the product's own requirements call for game-like features (levels, streaks, badges for its users), those are product content and are designed like any other screen.
 
 - **Milestones are the levels.** The product's progress is the milestone table in its `docs/DELIVERY.md` § Progress. It has one row for agreed requirements, three per actor (UI approved, implemented, integration-tested), and one for production live. Mark a milestone reached only when its Done evidence exists; progress is never estimated or rounded up.
 - **Show progress in every report** as one line (until the product has its table, for example while working on the factory itself, say that progress is not tracked yet): the level reached, what is next, and the share of milestones done, for example `Progress: 4 of 11 milestones (36%) · Actor 1 integration-tested · next: Actor 2 UI`.
 - **Mark a level up** when a milestone is reached, with one short line that names it and what it unlocks: `🎯 Level up: Actor 1 is live on the test server. Actor 2's UI is next.`
-- **Emoji sparingly:** at most one per message, only to mark a milestone or the next step. Never use them in code, commits or error messages, and in documents only where that document's own style rule calls for them (for example the product README's heading wayfinding, [`01-STEPS.md`](01-STEPS.md) step 2).
+- **Emoji sparingly:** at most one per reply to the person, only to mark a milestone or the next step. Never in any repository file, commit, pull request or tracker item as motivation; the only emoji in documents are markers that a document's own format defines, such as the product README's heading wayfinding ([`01-STEPS.md`](01-STEPS.md) step 2) or a decision log's consequence markers.
 - **Never:** points, XP, badges, streaks, leaderboards, countdowns, exaggerated praise, guilt about pace, or anything that makes the work feel like a toy. The reward is real progress, stated precisely.
 
 ### First contact: the tour

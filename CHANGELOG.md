@@ -4,6 +4,20 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.12.0] - 2026-11-30
+
+**Motivation lives in the conversation; artifacts stay professional** (SF-32).
+
+### Added
+
+- `EXCELLENCE.md` § Progress the person can feel: progress lines, level-up lines and emoji appear only in the agent's replies to the person. Everything written into a repository or tool stays plain production language: planning documents, prototype screens and copy, code, comments, tests, commits, pull requests, release notes, tracker items and day pages. The `docs/DELIVERY.md` progress table is a neutral status record.
+- `check-structure`: fails when level-up output (`Level up:`) appears in any text file under `templates/`, with a self-probe. Navigation emoji and game-like features a product's own requirements call for stay allowed.
+- `DECISIONS.md`: SF-32, which supersedes SF-31's emoji clause.
+
+### Changed
+
+- `templates/AGENTS.template.md`: "Show progress, in your replies only."
+
 ## [2.11.0] - 2026-11-30
 
 **Most important actor first, a UI-only prototype built in one run, planning kept separate, the full lifecycle through production, an agent that advises at the person's level and runs each ask to the end, and progress the person can feel** (SF-29, SF-30, SF-31).
@@ -539,7 +553,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.11.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.12.0...HEAD
+[2.12.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.12.0
 [2.11.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.11.0
 [2.10.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.10.0
 [2.9.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.9.0
