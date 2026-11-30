@@ -45,6 +45,10 @@
 | Auth | Password and session rules from SECURITY |
 | Concurrent writes | Two simultaneous requests on a counter, stock, balance or "only one" rule leave the correct state (atomic update, lock, version check or unique constraint) |
 | Migrations | Every migration runs on a clean database in CI and is backward compatible with the release still running (`software-factory-all-in-one/07-judgment/database-engineering.md`) |
+| Browser origin (cookie SPA) | A preflight from the SPA origin gets that exact origin back with credentials allowed, and headers the SPA reads (for example `Content-Disposition` on downloads) are exposed; an unlisted origin is never echoed |
+| Side effects | Emails, notifications, jobs and webhooks are asserted with their **expected count** (usually exactly one per event; zero or several when the rule says so), never "at least once", so a duplicated listener fails |
+| Locales | Each shipped non-default locale returns at least one framework message (failed login, password reset) in that language; the default locale returns its expected text |
+| Contract variants | Every request variant of a union or discriminator the contract accepts (each `target.kind`, each `type`) has a test that succeeds; each error variant has a test that returns its contract error |
 
 ## 4. Per-feature matrix
 

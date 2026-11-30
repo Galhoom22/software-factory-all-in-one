@@ -72,6 +72,7 @@ Impl CI sketch: regenerate + `check-api-clients` in [`templates/implementation/g
 
 - Folders match contract sections.
 - Fictional example bodies only (`@example.test`).
+- Example bodies use the contract's current field names: when a contract type changes (a field renamed or merged), update the inventory's examples in the same change, and where the generator can, check each example against the request schema so a stale field fails the build. Schemas allow extra properties by default, so check examples strictly (no unknown fields) for every type the contract closes.
 - Fresh `Idempotency-Key` per intentional money/job action.
 - After contract change: regenerate → re-import or refresh → smoke one path.
 

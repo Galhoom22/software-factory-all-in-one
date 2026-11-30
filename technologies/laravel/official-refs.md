@@ -17,6 +17,9 @@ Re-verify on [laravel.com/docs](https://laravel.com/docs) when bumping. Prefer t
 | Eloquent | https://laravel.com/docs/13.x/eloquent | 2026-11-21 |
 | Queues | https://laravel.com/docs/13.x/queues | 2026-11-21 |
 | Sanctum | https://laravel.com/docs/13.x/sanctum | 2026-11-21 |
+| CORS (`config:publish cors`) | https://laravel.com/docs/13.x/routing#cors | 2026-11-30 |
+| Email verification (listener auto-registered) | https://laravel.com/docs/13.x/verification | 2026-11-30 |
+| Localization (`lang:publish`) | https://laravel.com/docs/13.x/localization | 2026-11-30 |
 | HTTP tests | https://laravel.com/docs/13.x/http-tests | 2026-11-21 |
 | Pint | https://laravel.com/docs/13.x/pint | 2026-11-21 |
 | AI SDK | https://laravel.com/docs/13.x/ai-sdk | 2026-11-21 |
