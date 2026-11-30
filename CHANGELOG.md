@@ -4,6 +4,22 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-11-30
+
+**Database engineering and API wire conventions.** Gaps found by comparing a stack-agnostic backend-engineering notes collection (topic map from the roadmap.sh backend, SQL, PostgreSQL, API design, API security and performance roadmaps) with the kit; distilled in original prose against primary sources (RFCs, OWASP, PostgreSQL and MySQL docs). Topics the kit already owns (CI hardening, system design, architecture patterns, threat modeling, DSA) were left as they are.
+
+### Added
+
+- `07-judgment/database-engineering.md`: constraints as invariants, expand/contract migrations with lock checks and batched backfills, default isolation per engine and lost-update fixes, deadlock and serialization retries, index and plan evidence, connection-pool arithmetic. Router and atlas rows.
+- `07-judgment/api-design.md` § Wire conventions: RFC 9457 Problem Details, keyset pagination with a maximum page size, `ETag` / `If-Match` against lost updates, `no-store` for personal data, `429` with `Retry-After`, `202` for long work, `Deprecation` (RFC 9745) and `Sunset` (RFC 8594), credentials never in query strings, writable-field allowlists (OWASP API3:2023); sources section.
+- `templates/docs/backend/TESTING.md`: concurrent-write and migration rows in the safety net; a pre-launch load-test bar.
+
+### Changed
+
+- `company/security-engineer/playbook.md`: OWASP minimum Argon2id and bcrypt settings, mass assignment, server-side request forgery.
+- `company/devops-engineer/playbook.md`: graceful shutdown on `SIGTERM`, with a quality-bar line.
+- `company/backend-engineer/`: links the database guide from the role card and the query step.
+
 ## [2.7.0] - 2026-11-29
 
 **Cognitive load, comp fidelity and release foundations.** Distilled from Impeccable 4.12.0 (Apache-2.0) in original prose.
@@ -455,7 +471,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.7.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.8.0...HEAD
+[2.8.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.8.0
 [2.7.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.7.0
 [2.6.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.6.0
 [2.5.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.5.1
