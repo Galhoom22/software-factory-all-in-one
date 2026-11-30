@@ -1,12 +1,44 @@
 # Optional pattern: append a deploy-staging job to backend-ci.yml / frontend-ci.yml
-# only after FORGE_DEPLOY_HOOK_STAGING (or host equivalent) exists in repo secrets.
+# only after FORGE_DEPLOY_HOOK_STAGING (or host equivalent) exists in repo secrets
+# and STAGING_HEALTH_URL (a health endpoint that returns the deployed commit SHA) is a repo variable.
+# Done is the new commit serving, not the hook returning (09-CI-CD § Principles 8).
+# The host hook must deploy the branch head. The enclosing workflow must not cancel
+# in-progress runs on pushes to main (no workflow-level `cancel-in-progress: true` for main),
+# or a newer push can stop this job after the hook fired; otherwise move the job to its own workflow.
 #
 #   deploy-staging:
 #     needs: [tests]   # or [checks] on frontend
 #     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 #     runs-on: ubuntu-latest
+#     concurrency:
+#       group: deploy-staging
+#       cancel-in-progress: false
 #     steps:
+#       # A newer commit on main gets its own run and deploy; this one stands down.
+#       - name: Skip when main has moved on
+#         id: head
+#         env:
+#           GH_TOKEN: ${{ github.token }}
+#           EXPECTED_SHA: ${{ github.sha }}
+#         run: |
+#           head_sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+#           if [ "$head_sha" = "$EXPECTED_SHA" ]; then echo "current=true" >> "$GITHUB_OUTPUT"; else echo "current=false" >> "$GITHUB_OUTPUT"; fi
 #       - name: Trigger staging deploy hook
-#         run: curl -fsS -X POST "$HOOK"
+#         if: steps.head.outputs.current == 'true'
+#         run: curl -fsS --max-time 30 -X POST "$HOOK"
 #         env:
 #           HOOK: ${{ secrets.FORGE_DEPLOY_HOOK_STAGING }}
+#       - name: Verify the new version is serving
+#         if: steps.head.outputs.current == 'true'
+#         timeout-minutes: 6
+#         env:
+#           HEALTH_URL: ${{ vars.STAGING_HEALTH_URL }}
+#           EXPECTED_SHA: ${{ github.sha }}
+#         run: |
+#           deadline=$((SECONDS + 300))
+#           while [ "$SECONDS" -lt "$deadline" ]; do
+#             curl -fsS --max-time 10 "$HEALTH_URL" | grep -q "$EXPECTED_SHA" && exit 0
+#             sleep 10
+#           done
+#           echo "::error::$EXPECTED_SHA is not serving after 5 minutes"
+#           exit 1

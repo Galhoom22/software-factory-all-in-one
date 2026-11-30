@@ -20,6 +20,7 @@ Absorb **locale / human-language craft** when a product ships (or adds) a UI or 
 | Treat English UI rules as universal | Breaks RTL, accents, formality |
 | Paste packs into products | SF-23 |
 | Silent auto-translate of user content | Product rules / COMPLIANCE |
+| Hand-edit a translated catalog inside a feature pull request | Overwrites the translation path; § Translation workflow |
 
 ## Selection procedure
 
@@ -50,6 +51,13 @@ Absorb **locale / human-language craft** when a product ships (or adds) a UI or 
 | es-ES vs es-419 | Which market vocabulary? |
 | fr-FR vs fr-CA | Same |
 | Sie/du or vous/tú | Formality locked in DESIGN? |
+
+## Translation workflow (more than one shipped locale)
+
+1. **One source locale.** Feature work edits only the source catalog. Other locales change through one translation path (a translation platform, or a named translator who owns them), never by hand inside feature pull requests, so a translator's work is not overwritten and every string gets the same review.
+2. **CI checks every catalog against the source.** It fails on keys that no longer exist in the source, on placeholder names that differ from the source message, on messages that do not compile (ICU), and on plural branches missing for the target locale's own plural rules (Arabic needs six categories where English needs two), and the build must succeed for each shipped locale. A key that is new in the source and not yet translated is reported as pending, not failed: it falls back visibly to the source language, never to the raw key, until the translation path delivers it.
+3. **CI flags pull requests that edit a non-source catalog** unless they come from the translation path.
+4. **Strings are whole messages with context for the translator:** never concatenate sentence fragments, and pass numbers, dates and names as placeholders so each locale can order and format them.
 
 ## Day workflow hook
 

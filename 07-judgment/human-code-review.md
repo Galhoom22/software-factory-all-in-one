@@ -39,6 +39,18 @@ Performance/DSA stays the existing hot-path check ([`dsa-performance.md`](dsa-pe
 
 None replaces another. When the product uses an AI PR reviewer (for example CodeRabbit Free CLI), it is the closeout review assist ([`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md)). A green CodeRabbit run does **not** waive unreadable or outdated code the agent can see.
 
+## Instructing an AI reviewer
+
+An AI reviewer is worth its noise only when every comment asks for an action. Write its instructions (for example `.coderabbit.yaml` path instructions, `.github/copilot-instructions.md`, or `.github/instructions/*.instructions.md` with `applyTo` globs) so that it:
+
+1. **Comments only on problems.** No overview, change list, file table or praise; silence means approval. Each comment is one to three sentences and names the line and the fix.
+2. **Orders findings by severity:** security and correctness first, then missing tests for new behaviour, then outdated tests, then pull-request hygiene (title, linked issue, screenshots for UI changes).
+3. **Flags missing tests precisely.** Only when functional code changed (a fix, a feature, a new route, validation or transformation) and no test changed with it, naming the scenarios to add. It does not flag documentation, configuration, formatting, type-only or comment changes, nor areas the repository does not test.
+4. **Flags outdated tests:** assertions on behaviour the change replaced, fixtures that no longer match the data shape, test names that no longer describe what they check.
+5. **Checks test quality lightly:** a happy path plus at least one error or edge case, meaningful names, and no mock of the thing under test. Style preferences never block a pull request with adequate coverage.
+
+Keep the instructions in the repository, next to the code they govern, and update them in the same change as the testing rules they repeat.
+
 ## Professional bar (checklist)
 
 Before merge / before marking must-finish Done on code days:

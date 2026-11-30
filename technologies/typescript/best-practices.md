@@ -44,6 +44,7 @@ Defaults for agents writing **TypeScript** under this pack. Grounded in the [Han
 
 ## 7. Tooling habits
 
+- Find unused files, exports and dependencies in CI with a dedicated tool (for example [Knip](https://knip.dev/)), configured per workspace: dead code is review debt, and an unused dependency is supply-chain surface for nothing.
 - Pin `typescript` in the product lockfile. Re-check official docs / Context7 before non-trivial TS work.
 - ESLint + typescript-eslint: if the tool still needs the **TS 6 programmatic API**, install side-by-side per the [TS 7 announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) (`@typescript/typescript6` / aliases) — do not break the lint pipeline for a silent major bump.
 - Vue / Svelte / Astro / MDX / Angular template embeddings may still need **TS 6** for editor plugins until TS 7 exposes a stable API — call that out honestly in the product.

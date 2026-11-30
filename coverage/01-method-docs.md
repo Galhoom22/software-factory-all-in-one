@@ -18,7 +18,7 @@ Legend: ✅ / ⚠️ / ❌ · % per [`README.md`](README.md) rubric. Paths are u
 | ✅ | Process lessons | `06-LESSONS.md` | **92** | Scope, payments, docs, tracker, design, BE API, Playwright, agents, Windows | Grows via automatic capture; avoid duplicates |
 | ✅ | Judgment pack index | `07-judgment/README.md` | **95** | Absorb outside methods; never second constitution | — |
 | ✅ | Implementation day pipeline | `08-IMPLEMENTATION-DAY.md` | **97** | Run-through, closeout, optional AI PR reviewer, **file-anchored Pareto**, handoff, lesson capture |
-| ✅ | CI/CD progressive phases | `09-CI-CD.md` | **94** | Phase A/B/C, planning + impl CI, CD rules, agent checklist | Host-specific secrets stay in product DEPLOYMENT |
+| ✅ | CI/CD progressive phases | `09-CI-CD.md` | **95** | Phase A/B/C, planning + impl CI, CD rules (deploys verified by the serving commit, grouped dependency updates), agent checklist | Host-specific secrets stay in product DEPLOYMENT |
 
 **Domain average (method core): ~93%**
 
@@ -39,7 +39,7 @@ Legend: ✅ / ⚠️ / ❌ · % per [`README.md`](README.md) rubric. Paths are u
 | ✅ | Requirements-driven stack selection | `07-judgment/stack-selection.md` | **90** | Advise from requirements; no universal stack; pin via ADR/SRS | Wired into `00-USAGE` + `technologies/` |
 | ✅ | Packages over reinvention | `07-judgment/packages.md` | **90** | Non-trivial → verified package; trivial → house/stdlib | Wired into standing + engineering-standards |
 | ✅ | Design patterns | `07-judgment/design-patterns.md` | **85** | Problem → naive → enhance; composition first | Not a pattern catalog dump |
-| ✅ | Human code review (senior bar) | `07-judgment/human-code-review.md` | **92** | Readability; modern pinned-line syntax; pack best practices; CodeRabbit assists |
+| ✅ | Human code review (senior bar) | `07-judgment/human-code-review.md` | **93** | Readability; modern pinned-line syntax; pack best practices; CodeRabbit assists; instructions that keep an AI reviewer to actionable findings |
 | ✅ | Context7 / current library docs | `07-judgment/context7-docs.md` | **93** | This-session Context7/official for pinned lines; day evidence |
 | ✅ | Verification engineering | `07-judgment/verification-engineering.md` | **94** | Criteria→evidence; author≠judge; layers; risk-matched |
 | ✅ | Integration engineering | `07-judgment/integration-engineering.md` | **93** | Any partner: interfaces, contract, adapter, idempotency, fallback |

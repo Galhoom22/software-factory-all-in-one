@@ -1,6 +1,8 @@
 # Copy to: <fe-or-be-repo>/.github/workflows/deploy-production.yml
 # Requires a GitHub Environment named "production" with required reviewers.
 # Secret: FORGE_DEPLOY_HOOK_PRODUCTION (or host equivalent) — never commit the URL.
+# Variable: PRODUCTION_HEALTH_URL — a health endpoint whose response includes the deployed commit SHA.
+# The host deploy hook must deploy the head of the branch this workflow runs on (Forge's default).
 name: Deploy production
 
 on:
@@ -9,12 +11,48 @@ on:
 permissions:
   contents: read
 
+# One production deploy at a time; never cancel one that is running (09-CI-CD § Principles 8).
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     environment: production
     steps:
+      # The hook deploys the branch head; if it moved after this run started, the check below would wait for the wrong commit.
+      - name: Confirm this run's commit is still the branch head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          head_sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$BRANCH" --jq .sha)
+          if [ "$head_sha" != "$EXPECTED_SHA" ]; then
+            echo "::error::$BRANCH moved to $head_sha after this run started; run the workflow again to deploy the current head."
+            exit 1
+          fi
+
       - name: Trigger host deploy hook
-        run: curl -fsS -X POST "$HOOK"
+        run: curl -fsS --max-time 30 -X POST "$HOOK"
         env:
           HOOK: ${{ secrets.FORGE_DEPLOY_HOOK_PRODUCTION }}
+
+      # A deploy hook returns when the deploy is queued; Done is the new commit answering the health check.
+      - name: Verify the new version is serving
+        timeout-minutes: 6
+        env:
+          HEALTH_URL: ${{ vars.PRODUCTION_HEALTH_URL }}
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          deadline=$((SECONDS + 300))
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            if curl -fsS --max-time 10 "$HEALTH_URL" | grep -q "$EXPECTED_SHA"; then
+              echo "Serving $EXPECTED_SHA"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::$EXPECTED_SHA is not serving after 5 minutes"
+          exit 1
