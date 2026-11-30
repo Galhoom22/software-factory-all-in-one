@@ -2,6 +2,8 @@
 
 Absorb **payment-provider agent guidance** (MCP servers, agent skills, sandbox tooling, modern Checkout / PaymentIntent / SetupIntent patterns, webhook-first entitlement) as judgment mapped onto this factory. Do **not** dump a full payment-product catalog, Connect/Issuing/Treasury trees, or agentic-commerce directories into planning.
 
+Which gateway to use in which market, and the local payment methods each market expects, live in [`payment-gateways.md`](payment-gateways.md). This file covers how money code behaves once a gateway is chosen.
+
 Upstream reading (human only, optional): the chosen provider’s **Agents / AI** docs, security guide, webhooks, testing, and go-live checklist (example shape: Stripe `docs.stripe.com/agents`, security guide, webhooks, sandboxes). Prefer the **behaviors** below; keep product names and live account URLs out of this file.
 
 ## Adopt (map onto existing docs)

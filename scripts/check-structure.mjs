@@ -939,6 +939,19 @@ function unreachableDocs(root) {
   })(path.join(playbookRoot, "templates"));
 }
 
+// --- Payment gateways by market (SF-33): dated, verify-first, and the deciding sections kept ---
+{
+  const rel = "07-judgment/payment-gateways.md";
+  const text = read(path.join(playbookRoot, rel));
+  const lines = text.split(/\r?\n/);
+  if (!/^\*\*Last checked:\*\* \d{4}-\d{2}-\d{2}\./m.test(text)) fail(`${rel} must keep a "**Last checked:** YYYY-MM-DD." line (SF-33)`);
+  for (const h of ["### The questions that decide the gateway", "## Decision rules", "## Market map", "### Egypt", "### Saudi Arabia", "### United Arab Emirates", "### Kuwait, Qatar, Bahrain, Oman", "### Europe and the United Kingdom", "### United States and Canada", "### India", "## Common mistakes", "## Professional bar (checklist)"]) {
+    if (!lines.includes(h)) fail(`${rel} must keep the "${h}" section (SF-33)`);
+  }
+  if (!/official (country or )?coverage page/.test(text)) fail(`${rel} must keep the verify-on-the-official-page rule (SF-33)`);
+  if (!read(path.join(playbookRoot, "07-judgment", "payments.md")).includes("(payment-gateways.md)")) fail("07-judgment/payments.md must link payment-gateways.md (SF-33)");
+}
+
 // --- seed.mjs KIT_TOP must list exactly the kit's top-level entries (what --in-place moves) ---
 {
   const seedSrc = read(path.join(playbookRoot, "scripts", "seed.mjs"));

@@ -39,7 +39,7 @@ Turn money and legal questions into clear numbers, documented obligations and de
 
 ## Kit homes
 
-- Judgment: [`compliance-ethics-risk.md`](../../07-judgment/compliance-ethics-risk.md) · [`payments.md`](../../07-judgment/payments.md) (pricing, refunds, tax at checkout) · [`packages.md`](../../07-judgment/packages.md) (licences) · [`ai-engineering.md`](../../07-judgment/ai-engineering.md) (provider terms, data use) · [`incident-response.md`](../../07-judgment/incident-response.md) (notification deadlines)
+- Judgment: [`compliance-ethics-risk.md`](../../07-judgment/compliance-ethics-risk.md) · [`payments.md`](../../07-judgment/payments.md) (pricing, refunds, tax at checkout) · [`payment-gateways.md`](../../07-judgment/payment-gateways.md) (gateway per market, merchant of record, licensing) · [`packages.md`](../../07-judgment/packages.md) (licences) · [`ai-engineering.md`](../../07-judgment/ai-engineering.md) (provider terms, data use) · [`incident-response.md`](../../07-judgment/incident-response.md) (notification deadlines)
 - Templates: [`docs/COMPLIANCE.md`](../../templates/docs/COMPLIANCE.md) · [`docs/BRD.md`](../../templates/docs/BRD.md) · [`LICENSE.template`](../../templates/LICENSE.template)
 
 ## Sources
