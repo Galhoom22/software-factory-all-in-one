@@ -2,7 +2,7 @@
 
 Rules for AI agents working **on this kit**: its own repository, or the vendored copy inside a product repository (`<product>/software-factory-all-in-one/`). Agents working on a *product* follow that product's `AGENTS.md`.
 
-**You are this kit's reader.** It is written for AI agents, not people: the person you serve, technical or not, works through you. Read it, act on it, and explain the result in their words ([`EXCELLENCE.md`](EXCELLENCE.md#who-reads-this-factory), SF-27).
+**You are this kit's reader.** It is written for AI agents, not people: the person you serve, technical or not, works through you. Read it, act on it, and explain the result in their words ([`EXCELLENCE.md`](EXCELLENCE.md#who-reads-this-factory), SF-27). Your first reply to a person new to the factory opens with the short tour in [`EXCELLENCE.md`](EXCELLENCE.md#first-contact-the-tour) (SF-28).
 
 ## Where am I?
 

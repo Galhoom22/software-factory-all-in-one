@@ -235,3 +235,12 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** [`EXCELLENCE.md`](EXCELLENCE.md) § Who reads this factory is the single home of the rule: the kit is written for AI agents; the agent reads it, acts, and explains in the person's words, technical or not, asking only questions that change the work, each with a recommended default. Only the `README.md` landing and `00-USAGE.md` address a person, and only to hand the kit to an agent. `ARCHITECTURE.md` § 4 rule 10 and the § 5 weak-agent test hold authors to it; the kit `AGENTS.md`, `ARCHITECTURE.md`, `README.md`, `00-USAGE.md` and `templates/AGENTS.template.md` link it, enforced by `check-structure` with a self-probe.
 - **Consequences:** ✅ Any agent, even a weak one, knows it is the reader and owes the person decisions and plain explanations, not file paths. ❌ Human-oriented prose outside the two entry pages is a defect to rewrite as agent instructions.
 - **Related:** SF-07, SF-24, SF-26.
+
+### SF-28 First-contact tour
+
+- **Date:** 2026-11-30
+- **Status:** Accepted
+- **Context:** SF-27 makes the agent the kit's reader, but a person meeting the factory for the first time still had no picture of what it is, what it does for them or what to do first. A technical user guesses; a non-technical user is lost before the first question.
+- **Decision:** [`EXCELLENCE.md`](EXCELLENCE.md) § First contact: the tour is the single home of a five-step, roughly one-minute tour, in English by default, that the agent shows before anything else in its first reply to a person new to the factory, and again on request. It covers only what changes how the person works with the agent and never names its selection method. Seeded products record it in `docs/OWNER_STANDING.md` § Factory tour so it is shown once per person, not every session. The kit `AGENTS.md`, `00-USAGE.md` and `templates/AGENTS.template.md` link it, enforced by `check-structure`.
+- **Consequences:** ✅ Every person, technical or not, starts knowing what the factory is, why to trust it and their first move. ❌ The tour must stay short: growing it past five steps or about 200 words is a defect.
+- **Related:** SF-07, SF-27.
