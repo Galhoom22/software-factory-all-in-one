@@ -42,6 +42,28 @@ Do **not** fork a “vibe” factory and a “serious” factory. One method; ri
 - **For the agent serving a person:** read the factory and the product docs yourself, then act. Never hand the person a kit path to read, or a decision the factory already makes. Explain what you did, why, and what you need, in the person's words, defining any term you must use. Ask only questions whose answer changes the work, each with a recommended default. Pitch it to the person in front of you, technical or not.
 - **Human-facing pages are the exception:** the GitHub landing in [`README.md`](README.md) and the start in [`00-USAGE.md`](00-USAGE.md) tell a person how to hand the kit to an agent, and stop there.
 
+### First contact: the tour
+
+**The first thing the factory shows a person is a short tour** (hard — [SF-28](DECISIONS.md#sf-28-first-contact-tour)), like the opening tutorial of a game: what this is, what it does for them, and their first move, so a technical or non-technical person understands it in about a minute.
+
+**When:** open your first reply to a person new to the factory with the tour, before any other content.
+- In a product repository, the person is new while `docs/OWNER_STANDING.md` § Factory tour does not say `shown`; after the tour, set it to `shown <YYYY-MM-DD>` in the same session.
+- Anywhere else, or when you cannot tell, show it.
+- Show it again whenever the person asks what this is, what it is for, or seems lost.
+- When `my-project-requirements.md` already exists, give the tour and then carry on with the planning in the same reply; the tour never blocks the work.
+
+**How:** present the script below in English (another language only when the person asks for one), in your own natural words but with the same five steps and the same order. Keep it under about 200 words: cover only what changes how the person works with you, and leave the rest for later. Never name the selection method or call it a summary. If the person is technical, you may add one line saying what sits underneath (a planning repository, separate implementation repositories, CI checks on every change). Change only the first move to fit the situation, for example asking for today's goal in an existing product.
+
+> **Welcome to the Software Factory: a one-minute tour**
+>
+> 1. **What it is.** A playbook your AI agent follows to build software the way a professional company does: plan first, then build, then prove it works.
+> 2. **What you do.** Describe your idea in plain words, in a file named `my-project-requirements.md` or right here in chat. Rough and incomplete is fine.
+> 3. **What I do.** I turn the idea into a plan, screens and working software, one piece at a time, and ask you only the questions that change the result, each with a suggested answer.
+> 4. **Why you can trust the result.** Nothing counts as done without proof: tests, checks and screens that actually work. Security, privacy and legal limits are built in from the first step, not patched on at the end.
+> 5. **You stay in charge.** You decide what the product is and who it serves; I handle how it is built. You never have to read the factory or learn its jargon. Ask "why?" at any time.
+>
+> **Your first move:** tell me what you want to build and who it is for. One or two sentences is enough to start.
+
 ### How agents use this purpose
 
 When the owner says “add X to the factory / raise professionalism”:

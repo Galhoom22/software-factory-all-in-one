@@ -4,6 +4,21 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.9.0] - 2026-11-30
+
+**First-contact tour** (SF-28). The first thing the factory shows a person new to it is a five-step, one-minute tour: what it is, what they do, what the agent does, why the result can be trusted, and that they stay in charge, ending with their first move.
+
+### Added
+
+- `EXCELLENCE.md` § First contact: the tour: when to show it (first reply to a new person, before anything else; again on request; never blocking requirements-driven planning), how (English by default, under about 200 words, one optional technical line), and the script.
+- `templates/docs/OWNER_STANDING.md` § Factory tour: the status line that makes a seeded product show the tour once per person.
+- `check-structure`: the tour section keeps five steps, the status section exists, and `AGENTS.md`, `00-USAGE.md` and `templates/AGENTS.template.md` link the tour.
+- `DECISIONS.md`: SF-28.
+
+### Changed
+
+- `AGENTS.md`, `templates/AGENTS.template.md`, `00-USAGE.md`: link the tour.
+
 ## [2.8.0] - 2026-11-30
 
 **Database engineering and API wire conventions.** Gaps found by comparing a stack-agnostic backend-engineering notes collection (topic map from the roadmap.sh backend, SQL, PostgreSQL, API design, API security and performance roadmaps) with the kit; distilled in original prose against primary sources (RFCs, OWASP, PostgreSQL and MySQL docs). Topics the kit already owns (CI hardening, system design, architecture patterns, threat modeling, DSA) were left as they are.
@@ -471,7 +486,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.8.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.9.0...HEAD
+[2.9.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.9.0
 [2.8.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.8.0
 [2.7.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.7.0
 [2.6.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.6.0

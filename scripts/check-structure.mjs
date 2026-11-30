@@ -880,6 +880,21 @@ function unreachableDocs(root) {
   if (missingReaderLinks({ ok: `[x](${home})`, bad: "[x](EXCELLENCE.md)" }).join() !== "bad") fail("agent-reader probe self-test failed");
 }
 
+// --- First-contact tour (SF-28): one home, linked from every place an agent meets a new person ---
+{
+  const home = "EXCELLENCE.md#first-contact-the-tour";
+  const lines = read(path.join(playbookRoot, "EXCELLENCE.md")).split(/\r?\n/);
+  if (!lines.includes("### First contact: the tour")) fail('EXCELLENCE.md must keep the "### First contact: the tour" section (SF-28)');
+  const tourSteps = lines.filter((l) => /^> [1-5]\. \*\*/.test(l)).length;
+  if (tourSteps !== 5) fail(`EXCELLENCE.md tour must keep exactly five numbered steps (found ${tourSteps}) (SF-28)`);
+  for (const f of ["AGENTS.md", "00-USAGE.md", "templates/AGENTS.template.md"]) {
+    if (!read(path.join(playbookRoot, f)).includes(home)) fail(`${f} must link ${home} — new people must get the tour first (SF-28)`);
+  }
+  if (!read(path.join(playbookRoot, "templates", "docs", "OWNER_STANDING.md")).split(/\r?\n/).includes("## Factory tour")) {
+    fail('templates/docs/OWNER_STANDING.md must keep the "## Factory tour" status section (SF-28)');
+  }
+}
+
 // --- seed.mjs KIT_TOP must list exactly the kit's top-level entries (what --in-place moves) ---
 {
   const seedSrc = read(path.join(playbookRoot, "scripts", "seed.mjs"));

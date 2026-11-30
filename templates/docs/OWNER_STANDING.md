@@ -15,6 +15,10 @@
 
 ---
 
+## Factory tour
+
+- Status: not shown yet <!-- the agent sets this to "shown YYYY-MM-DD" after the first-contact tour (software-factory-all-in-one/EXCELLENCE.md § First contact: the tour) -->
+
 ## Language and communication
 
 - Always reply to the human in **English**, even when they write in another language.
