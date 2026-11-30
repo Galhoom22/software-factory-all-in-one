@@ -920,6 +920,25 @@ function unreachableDocs(root) {
   }
 }
 
+// --- Motivation stays in the conversation (SF-32): no level-up output in any product template text file ---
+{
+  const motivation = /Level up:/;
+  if (!motivation.test("Level up: x") || motivation.test("mark each milestone with one short level-up line")) {
+    fail("motivation probe self-test failed");
+  }
+  const binary = /\.(png|jpe?g|gif|webp|ico|svgz|woff2?|ttf|otf|eot|pdf|zip|gz|mp4|webm)$/i;
+  (function walkTemplates(dir) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) walkTemplates(p);
+      else if (!binary.test(ent.name)) {
+        const at = read(p).split(/\r?\n/).findIndex((l) => motivation.test(l));
+        if (at !== -1) fail(`${path.relative(playbookRoot, p).split(path.sep).join("/")}:${at + 1}: level-up output belongs in agent replies, never in product files (SF-32)`);
+      }
+    }
+  })(path.join(playbookRoot, "templates"));
+}
+
 // --- seed.mjs KIT_TOP must list exactly the kit's top-level entries (what --in-place moves) ---
 {
   const seedSrc = read(path.join(playbookRoot, "scripts", "seed.mjs"));
