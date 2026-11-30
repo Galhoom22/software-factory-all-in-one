@@ -61,7 +61,7 @@ Free VMs are often ARM64 (`aarch64`). For each image in the stack, confirm a `li
 Cookie-based SPA authentication (for example Laravel Sanctum) has rules that `localhost` hides, because `localhost:3000` and `localhost:8000` are the same site:
 
 - **The SPA and the API must share a registrable domain.** When the SPA reads the CSRF cookie with `document.cookie`, it can only read cookies of its own domain, so a frontend running on a developer's machine **cannot** sign in to a remote API.
-- **Simplest test topology: one origin.** The proxy routes the API's path prefixes (for example `/api/*`, the CSRF-cookie route, the health route) to the API and everything else to the frontend. Cookies stay host-only, no CORS is needed, and the frontend's API base URL is the same origin. Check that no frontend route collides with an API prefix first.
+- **Simplest test topology: one origin.** The proxy routes the API's path prefixes (for example `/api/*`, the CSRF-cookie route, the health route) to the API and everything else to the frontend. Cookies stay host-only, no CORS is needed, and the frontend's API base URL is the same origin. Check that no frontend route collides with an API prefix first. When the frontend runs on a hosting platform's shared domain (for example `*.vercel.app` or `*.netlify.app`, both public suffixes, so no cookie can span them and the API), get the same one-origin shape from the platform's rewrites: the frontend host proxies the API prefixes to the test API, and the API lists the platform hostname as a stateful domain. CORS settings alone never fix this.
 - **Split subdomains (the usual production shape)** need all of: explicit CORS with credentials allowed and the frontend origin **named** (framework defaults often send `*` with credentials off, which browsers reject for credentialed requests), a session cookie domain set to the shared parent, `Secure` cookies, and the frontend host in the stateful-domains list.
 - Behind a proxy or CDN, configure trusted proxies so the app knows the request arrived over HTTPS.
 
@@ -126,7 +126,7 @@ When a day's must-finish includes standing up or changing a test host: run § 1 
 | Do everything as the cloud account's administrator | A named least-privilege user with MFA; administrators kept few (§ 6) |
 | "It's the free tier, nothing can cost money" | A budget with alerts at a low threshold (§ 6) |
 
-## Sources (checked 2026-11-29)
+## Sources (checked 2026-11-30)
 
 - Laravel 13 — [Sanctum SPA authentication](https://laravel.com/docs/13.x/sanctum) (shared top-level domain, `supports_credentials`, session cookie domain, `XSRF-TOKEN`).
 - Docker — [Compose merge rules](https://docs.docker.com/reference/compose-file/merge/) (port lists append; `!reset`, `!override`) · [Install Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/).

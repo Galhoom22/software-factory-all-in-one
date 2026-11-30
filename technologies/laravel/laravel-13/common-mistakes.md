@@ -18,6 +18,11 @@
 | Returning Eloquent models as JSON for FE contract | Extra attrs, N+1, shape drift | API Resource / contract DTO |
 | Sanctum SPA tested as API token only | Login “doesn’t stick” | Stateful SPA test helpers |
 | Policy returns 403 that confirms existence | IDOR oracle | Product rule: foreign → 404 JSON |
+| No published `config/cors.php` for a cookie SPA | Framework default sends `Access-Control-Allow-Origin: *` with credentials off; the browser blocks Sanctum cookies | `php artisan config:publish cors`: name the SPA origin(s) from env, `supports_credentials: true`; test a preflight from that origin |
+| Download name unreadable in the SPA | `Content-Disposition` is not a CORS-safelisted response header | `'exposed_headers' => ['Content-Disposition']` |
+| `Event::listen(Registered::class, SendEmailVerificationNotification::class)` in a provider | The framework already wires it (11+), so every user gets two verification emails | Delete the line; check `php artisan event:list`; assert the notification `assertSentToTimes(…, 1)` |
+| A locale folder without `auth.php` / `passwords.php` (and any other framework file the app's errors use) | `__('auth.failed')` silently falls back to English for that locale | Add every framework translation file per shipped locale; test one auth error per locale |
+| Returning `__($status)` from `Password::reset()` as is | `passwords.user` tells a stranger the email has no account | Map `Password::InvalidUser` to the invalid-token message |
 
 ## Queues / data
 

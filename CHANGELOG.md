@@ -4,6 +4,25 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.10.0] - 2026-11-30
+
+**What the first browser integration taught.** Wiring a real single-page-app origin to a green cookie-auth API found six gaps that server-side tests had missed. Each one now has a generic prevention.
+
+### Added
+
+- `templates/docs/backend/TESTING.md` safety net:
+  - **Browser origin:** a credentialed preflight from the SPA origin, with exposed headers, and an unlisted origin never echoed back.
+  - **Side effects:** emails, notifications and jobs asserted with their expected count, never "at least once".
+  - **Locales:** one framework message in each non-default locale, in that language.
+  - **Contract variants:** a passing test for every accepted request variant, and the contract error for each error variant.
+- `technologies/laravel/laravel-13/common-mistakes.md`: an unpublished `config/cors.php`, an unexposed `Content-Disposition`, a hand-registered `Registered` listener that sends two emails, locale folders missing framework files, and `Password::reset()` statuses that reveal unknown emails. Official refs for CORS, email verification and localization were checked 2026-11-30.
+- `06-LESSONS.md`: the first real browser integration finds what server-side tests cannot.
+
+### Changed
+
+- `07-judgment/test-environments.md`: a frontend on a platform's shared domain (`*.vercel.app`, `*.netlify.app`) gets one origin through the platform's rewrites. CORS alone never fixes it.
+- `07-judgment/api-clients.md`: example bodies follow the contract's current field names, and are checked against the request schema where the generator can.
+
 ## [2.9.0] - 2026-11-30
 
 **First-contact tour** (SF-28). The first thing the factory shows a person new to it is a five-step, one-minute tour: what it is, what they do, what the agent does, why the result can be trusted, and that they stay in charge, ending with their first move.
@@ -486,7 +505,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.9.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.10.0...HEAD
+[2.10.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.10.0
 [2.9.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.9.0
 [2.8.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.8.0
 [2.7.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.7.0
