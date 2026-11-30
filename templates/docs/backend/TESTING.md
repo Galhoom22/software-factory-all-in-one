@@ -43,6 +43,8 @@
 | AI output | Fabrication guards (length / identity / numerics) + consent gate; suggestions do not mutate source records |
 | Authz | Second-user foreign ID → `404 not_found` JSON (not 403) |
 | Auth | Password and session rules from SECURITY |
+| Concurrent writes | Two simultaneous requests on a counter, stock, balance or "only one" rule leave the correct state (atomic update, lock, version check or unique constraint) |
+| Migrations | Every migration runs on a clean database in CI and is backward compatible with the release still running (`software-factory-all-in-one/07-judgment/database-engineering.md`) |
 
 ## 4. Per-feature matrix
 
@@ -53,6 +55,8 @@
 ## 5. Deferred tooling
 
 Mutation testing, load suites in CI, browser E2E in the backend repo — unless needed.
+
+**Load test before launch, not in every PR.** Before the first production release, and again after a large schema, cache or dependency change, run a load test of the critical endpoints on a staging environment with production-sized fictional data: ramp to the expected peak, hold it, and record p95 / p99 latency, error rate and database pool saturation against the SRS performance targets. Keep the script in the repository so the run can be repeated.
 
 ## 6. CI
 

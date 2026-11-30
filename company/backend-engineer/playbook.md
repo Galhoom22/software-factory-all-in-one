@@ -8,7 +8,7 @@
 4. **Make every write safe to repeat.** Accept an idempotency key or a natural unique key for anything that charges, sends, books or creates; a retry must return the first result, not a second side effect.
 5. **Use transactions for one consistent change,** and dispatch jobs, emails and webhooks **after** the commit, never inside it.
 6. **Treat every external call as unreliable:** timeout, bounded retry with backoff only for safe operations, circuit breaking for repeated failure, and a recorded external reference; verify incoming webhooks by signature and deduplicate by event ID.
-7. **Look at the queries.** Index what you filter and sort by, avoid N+1 loads, paginate every list, and check the plan of anything on a hot path.
+7. **Look at the queries and the schema change.** Index what you filter and sort by, avoid N+1 loads, paginate every list, check the plan of anything on a hot path, guard read-modify-write races, and ship migrations expand-first ([`database-engineering.md`](../../07-judgment/database-engineering.md)).
 8. **Log for the next incident:** structured, with a request ID, no secrets or personal data; map unexpected errors to a generic response and keep the detail in logs.
 
 ## Quality bar

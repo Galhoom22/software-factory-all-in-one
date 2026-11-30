@@ -38,7 +38,7 @@ Own the rules of the business in code: who may do what, what a valid state is, w
 ## Kit homes
 
 - Method: [`08-IMPLEMENTATION-DAY.md`](../../08-IMPLEMENTATION-DAY.md) · [`04-FEATURE_SDLC.md`](../../04-FEATURE_SDLC.md)
-- Judgment: [`api-design.md`](../../07-judgment/api-design.md) · [`api-readiness.md`](../../07-judgment/api-readiness.md) · [`api-clients.md`](../../07-judgment/api-clients.md) · [`integration-engineering.md`](../../07-judgment/integration-engineering.md) · [`payments.md`](../../07-judgment/payments.md) · [`booking.md`](../../07-judgment/booking.md) · [`ai-engineering.md`](../../07-judgment/ai-engineering.md) · [`dsa-performance.md`](../../07-judgment/dsa-performance.md) · [`enterprise-system-design.md`](../../07-judgment/enterprise-system-design.md)
+- Judgment: [`api-design.md`](../../07-judgment/api-design.md) · [`api-readiness.md`](../../07-judgment/api-readiness.md) · [`api-clients.md`](../../07-judgment/api-clients.md) · [`integration-engineering.md`](../../07-judgment/integration-engineering.md) · [`payments.md`](../../07-judgment/payments.md) · [`booking.md`](../../07-judgment/booking.md) · [`ai-engineering.md`](../../07-judgment/ai-engineering.md) · [`dsa-performance.md`](../../07-judgment/dsa-performance.md) · [`database-engineering.md`](../../07-judgment/database-engineering.md) · [`enterprise-system-design.md`](../../07-judgment/enterprise-system-design.md)
 - Templates: [`docs/backend/TESTING.md`](../../templates/docs/backend/TESTING.md) · [`docs/API_CONTRACT.md`](../../templates/docs/API_CONTRACT.md) · the pinned [`technologies/`](../../technologies/README.md) pack
 
 ## Sources

@@ -31,6 +31,22 @@ APIs that are “correct” in code but hostile to consumers: RPC verbs in paths
 | **Authn ≠ authz** | Authentication proves identity; authorization proves permission — every mutating route has an owner check | SECURITY + BE TESTING |
 | **Protocol choice via ADR** | REST vs GraphQL vs gRPC is a **stack/ADR** decision from requirements — not fashion mid-Story | [`stack-selection.md`](stack-selection.md) + DECISIONS |
 
+### Wire conventions (defaults when the contract has no house rule)
+
+Pin each choice once in the contract's conventions section, then apply it to every endpoint. A product that already has its own shape keeps it; these are the defaults to propose when it has none.
+
+| Concern | Default | Why |
+|---------|---------|-----|
+| **Error body** | `application/problem+json` per RFC 9457 (which obsoletes RFC 7807): `type`, `title`, `status`, `detail`, plus the contract's stable `code` and, for validation, an `errors` array of `{ field, code, message }` | One shape every client parses; field errors map straight to form fields |
+| **Lists** | Every list is paginated with a server-enforced maximum page size. Large or frequently appended collections use **keyset (cursor) pagination**: an opaque `next` cursor over a stable, unique sort key (for example `(created_at, id)`). Offset pagination only for small, slow-changing lists. Return a total count only when it is cheap and a screen needs it | Offset pages get slow and skip or repeat rows while data changes |
+| **Lost updates** | Mutable resources a person edits return an `ETag`; updates send `If-Match` and get `412 Precondition Failed` when someone else changed it first. Pairs with the version check in [`database-engineering.md`](database-engineering.md) | Two tabs or two staff silently overwrite each other otherwise |
+| **Caching** | Responses with personal data send `Cache-Control: no-store` (or `private` when a browser cache is intended); public, cacheable GETs send a validator (`ETag` or `Last-Modified`) so clients get `304 Not Modified` | Shared caches must never hold one user's data for another |
+| **Throttling** | `429 Too Many Requests` with `Retry-After`, and a stable error `code` the client can show calmly | Clients back off instead of hammering |
+| **Long-running work** | `202 Accepted` with a status resource the client polls, or a webhook ([`asynchronous-request-reply`](../architecture-patterns/asynchronous-request-reply/README.md)) | No request held open past the gateway timeout |
+| **Retirement** | A deprecated endpoint sends `Deprecation` (RFC 9745) and `Sunset` (RFC 8594, not earlier than the deprecation date) plus a `Link` to the migration note, and the contract records the dates | Consumers learn about the removal from the response, not from the outage |
+| **Credentials** | Tokens and API keys travel in headers or cookies, never in the query string | Query strings land in logs, history and referrers |
+| **Writable fields** | Each create or update names the fields a client may set; the handler binds only those (OWASP API3:2023, broken object property level authorization) | A client cannot set `role`, `owner_id` or `price` by adding them to the body |
+
 ### OpenAPI / Swagger (optional)
 
 OpenAPI may be **generated from** or kept as a **view of** the planning contract for interactive try-outs. It is **never** a second source of truth. Dual-editing contract + OpenAPI by hand is forbidden (drift).
@@ -58,7 +74,8 @@ Before Done on a Story that changes the HTTP surface:
 
 - [ ] Consumers + tasks named (or N/A — internal-only, no new surface)
 - [ ] Paths are resource-oriented; methods match safe/idempotent semantics
-- [ ] Error table covers the new failure modes with stable `code`s
+- [ ] Error table covers the new failure modes with stable `code`s, in the contract's one error shape
+- [ ] New lists are paginated with a maximum page size; editable resources guard lost updates; only allowlisted fields are writable
 - [ ] Authn/authz and owner scoping proven in tests
 - [ ] Contract updated **first**; sibling notified (cross-surface judgment)
 - [ ] Examples/mocks fictional; no real PII
@@ -79,3 +96,9 @@ When must-finish adds/changes endpoints or contract shapes:
 - Method: [`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md) (API readiness gate includes this design bar)
 - Templates: `templates/docs/API_CONTRACT.md`, `templates/docs/SECURITY.md`, BE `TESTING.md`
 - Lessons: prefer one transferable bullet over course dumps in [`06-LESSONS.md`](../06-LESSONS.md)
+
+## Sources (checked 2026-11-30)
+
+- RFC 9110 *HTTP Semantics* (conditional requests, `412`, `304`); RFC 9457 *Problem Details for HTTP APIs*; RFC 9745 *The Deprecation HTTP Response Header Field*; RFC 8594 *The Sunset HTTP Header Field*; RFC 6585 (`429`).
+- OWASP [API Security Top 10 (2023)](https://owasp.org/API-Security/editions/2023/en/0x11-t10/) — API3 broken object property level authorization.
+- roadmap.sh [API Design](https://roadmap.sh/api-design) roadmap — topic map only.
