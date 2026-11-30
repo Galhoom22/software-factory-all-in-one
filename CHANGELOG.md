@@ -4,6 +4,40 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.11.0] - 2026-11-30
+
+**Most important actor first, a UI-only prototype built in one run, planning kept separate, the full lifecycle through production, an agent that advises at the person's level and runs each ask to the end, and progress the person can feel** (SF-29, SF-30, SF-31).
+
+### Added
+
+- `02-DELIVERY.md`:
+  - **Choose the first actor:** the one the system cannot work without, named to the person with its reason and a recommended default.
+  - **Design the actor's UI in one run:** blocking questions are asked before the run; the agent builds every screen and state through the full UX bar without stopping for partial approvals, then hands the whole actor over once.
+  - **Repositories: planning is always separate:** 2 repositories for one application, 3 for a separate frontend and backend.
+  - **The whole lifecycle:** each actor is integration-tested end to end on a test server before the next actor starts (loop step 5). **Going to production** happens once every actor has passed: choose and record the production host (never the test server by default), finish the foundations, and release with owner approval. **After production:** verify, operate, measure outcomes, and send every fix or new feature back through the same loop.
+- `01-STEPS.md` step 24: close the actor, then the next one, then production.
+- `EXCELLENCE.md` § Advise, adapt, and run each ask to the end (SF-30). The factory works like an operating system for building software:
+  - At every step the agent recommends, gives the reason and one alternative, then follows the person's choice. It refuses only what Candor refuses: a red line, a weakened working workflow, or lower professionalism.
+  - A newcomer gets a clear recommendation in plain words; a technical person gets a discussion of the trade-offs.
+  - Questions that change the work are asked up front. Each ask is carried out completely, without partial check-ins, and reported once.
+  - The kit `AGENTS.md` and the product AGENTS template link it, and `check-structure` enforces it.
+- `EXCELLENCE.md` § Progress the person can feel (SF-31): light, professional gamification.
+  - Milestones are the levels: requirements agreed, three per actor, and production live. They are kept in the product's new `docs/DELIVERY.md` § 5 Progress table and count only with evidence.
+  - Every report carries one progress line; each milestone gets one short level-up line.
+  - At most one emoji per message. No points, XP, badges or streaks.
+  - The tour now tells the person they always see how far along they are.
+- Template `scripts/check-delivery.mjs`: the product `docs/DELIVERY.md` must keep the new rules, the vendored `02-DELIVERY.md` must keep the five sections (including Going to production and After production), and `project-ui/README.md` must state UI and UX only.
+- `DECISIONS.md`: SF-29, SF-30, SF-31.
+
+### Changed
+
+- `03-PROTOTYPE.md`: the prototype is **UI and UX only, with strictly no logic**. Look, copy, design and navigation are 100% production, so every button, link and menu goes where the product will, and every flow can be walked. Interaction a screen visibly does stays, including client-side form validation. A business rule's outcome is a mock state, never code that computes it. The prototype is never treated as the real project, and work continues until it matches production. Calls to a real API are forbidden; Track B's local mock server is the one allowed endpoint.
+- The loop in `02-DELIVERY.md` and in the templates `docs/DELIVERY.md`, `project-ui/README.md`, `AGENTS.template.md` and `cursor-rules/project-ui-design.mdc` now carries these rules. A backend-only product runs the same one-run loop on its API explorer.
+
+### Upgrading
+
+- `seed.mjs --update` replaces only the vendored kit, so an existing product keeps its own `scripts/check-delivery.mjs` and stays green. To adopt the new gate, copy the template script and add the new rules to `docs/DELIVERY.md` and `project-ui/README.md` in the same change.
+
 ## [2.10.0] - 2026-11-30
 
 **What the first browser integration taught.** Wiring a real single-page-app origin to a green cookie-auth API found six gaps that server-side tests had missed. Each one now has a generic prevention.
@@ -505,7 +539,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.10.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.11.0...HEAD
+[2.11.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.11.0
 [2.10.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.10.0
 [2.9.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.9.0
 [2.8.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.8.0

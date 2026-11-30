@@ -36,7 +36,12 @@ for (const phrase of [
   "The only loop",
   "Production bar",
   "pick the next actor",
+  "most important actor",
+  "UI and UX only",
+  "without stopping",
   "Implement elsewhere",
+  "Integration-test",
+  "After production",
 ]) {
   if (!delivery.includes(phrase)) fail(`docs/DELIVERY.md must contain: ${phrase}`);
 }
@@ -120,5 +125,19 @@ if (!playbook.includes("There is no MVP delivery mode")) {
   fail("software-factory-all-in-one/02-DELIVERY.md must state there is no MVP delivery mode");
 }
 if (!playbook.includes("actor")) fail("software-factory-all-in-one/02-DELIVERY.md must describe the actor loop");
+for (const heading of [
+  "## Choose the first actor",
+  "## Design the actor's UI in one run",
+  "## Repositories: planning is always separate",
+  "## Going to production",
+  "## After production",
+]) {
+  if (!playbook.includes(heading)) fail(`software-factory-all-in-one/02-DELIVERY.md must keep "${heading}" (SF-29)`);
+}
+
+const prototypeReadme = "project-ui/README.md";
+if (existsSync(join(root, prototypeReadme)) && !read(prototypeReadme).includes("UI and UX only")) {
+  fail(`${prototypeReadme} must state the prototype is UI and UX only, with no logic (SF-29)`);
+}
 
 console.log("check-delivery: ok");

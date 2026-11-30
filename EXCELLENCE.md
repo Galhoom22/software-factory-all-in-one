@@ -42,6 +42,27 @@ Do **not** fork a “vibe” factory and a “serious” factory. One method; ri
 - **For the agent serving a person:** read the factory and the product docs yourself, then act. Never hand the person a kit path to read, or a decision the factory already makes. Explain what you did, why, and what you need, in the person's words, defining any term you must use. Ask only questions whose answer changes the work, each with a recommended default. Pitch it to the person in front of you, technical or not.
 - **Human-facing pages are the exception:** the GitHub landing in [`README.md`](README.md) and the start in [`00-USAGE.md`](00-USAGE.md) tell a person how to hand the kit to an agent, and stop there.
 
+### Advise, adapt, and run each ask to the end
+
+The factory works like an operating system for building software: the person says what they want, and the agent carries it out from start to finish (hard — [SF-30](DECISIONS.md#sf-30-advise-adapt-and-run-each-ask-to-the-end)).
+
+- **Advise at every step; never impose.** At each decision, say what you recommend, why, and the main alternative in one or two lines; then follow the person's choice. The exception is what Candor refuses: an ask that crosses a red line (compliance, security, ethics, an unmanaged High risk), weakens a working workflow, or lowers professionalism. Say no, explain why, and offer a safer option ([SF-07](DECISIONS.md#sf-07-candor)).
+- **Adapt to the person.** Read their words and choices to tell how technical they are, and ask once if you cannot tell.
+  - **New to the field:** lead with a clear recommendation in plain words ("We should do X instead of Y, because …"), choose the safe default yourself where the factory already settles it, and keep the choice to yes or no plus one alternative.
+  - **Technical:** discuss the trade-offs with them, name the options and what each costs, accept a well-reasoned different choice, and record it in the product's `docs/DECISIONS.md`.
+- **Run each ask to the end.** When the person asks for something ("build the UI for this actor", "fix this", "release it"), do all of it, every part and every check, without coming back for partial approvals or permission for steps the factory already defines. Ask the questions that change the work **before** you start, each with a recommended default; stop midway only for a red line or a blocker nobody could have foreseen.
+- **Report once, then listen.** When the whole ask is done and verified, tell the person what was done, how to see it, and what is theirs to decide; their changes start the next run, and their approval closes this one.
+
+### Progress the person can feel
+
+Building a system is long; show the person how far they have come, the way a good game shows a level up, while every word stays that of a professional studio (hard — [SF-31](DECISIONS.md#sf-31-progress-the-person-can-feel)).
+
+- **Milestones are the levels.** The product's progress is the milestone table in its `docs/DELIVERY.md` § Progress. It has one row for agreed requirements, three per actor (UI approved, implemented, integration-tested), and one for production live. Mark a milestone reached only when its Done evidence exists; progress is never estimated or rounded up.
+- **Show progress in every report** as one line (until the product has its table, for example while working on the factory itself, say that progress is not tracked yet): the level reached, what is next, and the share of milestones done, for example `Progress: 4 of 11 milestones (36%) · Actor 1 integration-tested · next: Actor 2 UI`.
+- **Mark a level up** when a milestone is reached, with one short line that names it and what it unlocks: `🎯 Level up: Actor 1 is live on the test server. Actor 2's UI is next.`
+- **Emoji sparingly:** at most one per message, only to mark a milestone or the next step. Never use them in code, commits or error messages, and in documents only where that document's own style rule calls for them (for example the product README's heading wayfinding, [`01-STEPS.md`](01-STEPS.md) step 2).
+- **Never:** points, XP, badges, streaks, leaderboards, countdowns, exaggerated praise, guilt about pace, or anything that makes the work feel like a toy. The reward is real progress, stated precisely.
+
 ### First contact: the tour
 
 **The first thing the factory shows a person is a short tour** (hard — [SF-28](DECISIONS.md#sf-28-first-contact-tour)), like the opening tutorial of a game: what this is, what it does for them, and their first move, so a technical or non-technical person understands it in about a minute.
@@ -58,7 +79,7 @@ Do **not** fork a “vibe” factory and a “serious” factory. One method; ri
 >
 > 1. **What it is.** A playbook your AI agent follows to build software the way a professional company does: plan first, then build, then prove it works.
 > 2. **What you do.** Describe your idea in plain words, in a file named `my-project-requirements.md` or right here in chat. Rough and incomplete is fine.
-> 3. **What I do.** I turn the idea into a plan, screens and working software, one piece at a time, and ask you only the questions that change the result, each with a suggested answer.
+> 3. **What I do.** I turn the idea into a plan, screens and working software, one piece at a time, and ask you only the questions that change the result, each with a suggested answer. You always see how far along we are.
 > 4. **Why you can trust the result.** Nothing counts as done without proof: tests, checks and screens that actually work. Security, privacy and legal limits are built in from the first step, not patched on at the end.
 > 5. **You stay in charge.** You decide what the product is and who it serves; I handle how it is built. You never have to read the factory or learn its jargon. Ask "why?" at any time.
 >

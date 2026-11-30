@@ -244,3 +244,30 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** [`EXCELLENCE.md`](EXCELLENCE.md) § First contact: the tour is the single home of a five-step, roughly one-minute tour, in English by default, that the agent shows before anything else in its first reply to a person new to the factory, and again on request. It covers only what changes how the person works with the agent and never names its selection method. Seeded products record it in `docs/OWNER_STANDING.md` § Factory tour so it is shown once per person, not every session. The kit `AGENTS.md`, `00-USAGE.md` and `templates/AGENTS.template.md` link it, enforced by `check-structure`.
 - **Consequences:** ✅ Every person, technical or not, starts knowing what the factory is, why to trust it and their first move. ❌ The tour must stay short: growing it past five steps or about 200 words is a defect.
 - **Related:** SF-07, SF-27.
+
+### SF-29 Most important actor first, UI-only prototype in one run, planning kept separate
+
+- **Date:** 2026-11-30
+- **Status:** Accepted
+- **Context:** The actor loop (SF-02) said "pick one actor" but not which one, so an agent could start with a minor actor whose screens depend on another actor's data. Agents also stopped after every screen to ask for approval, which fragments the owner's review, and prototypes drifted toward real logic that belongs in implementation. How many repositories implementation needs was implicit.
+- **Decision:** [`02-DELIVERY.md`](02-DELIVERY.md) owns five rules. First, start with the most important actor, the one the system cannot work without, and name it with its reason. Second, ask every blocking question before the design run, then build that actor's whole UI in one run without partial approvals and hand it over once. Third, `project-ui/` is UI and UX only: production look, copy and full navigation (every button goes where the product will), no business logic, and never treated as the real project; the agent keeps working until it matches production ([`03-PROTOTYPE.md`](03-PROTOTYPE.md)). Fourth, planning always stays separate from implementation: 2 repositories for one application, 3 for a separate frontend and backend. Fifth, each actor is integration-tested on a test server before the next starts; production follows only when every actor has passed, on a host chosen for production; after production the system is verified, operated and measured, and every change re-enters the same loop. The product `docs/DELIVERY.md`, `project-ui/README.md` and `AGENTS.md` templates carry the rules, and the template `check-delivery.mjs` fails when they are removed.
+- **Consequences:** ✅ Every product starts where the system starts, the owner reviews a whole actor at once, and the prototype stays a picture to plan from. ❌ A design run can be long. Progress notes are allowed, but stopping early is only for a red line or a question that truly could not have been asked before the run.
+- **Related:** SF-02, SF-07, SF-28.
+
+### SF-30 Advise, adapt, and run each ask to the end
+
+- **Date:** 2026-11-30
+- **Status:** Accepted
+- **Context:** SF-27 made the agent the kit's reader, but did not say how it should advise. Agents either imposed the factory's choice as the only right one, or kept returning to the person for small approvals, and spoke the same way to a beginner and to an engineer. The owner wants the factory to behave like an operating system: say what you want, and it gets done.
+- **Decision:** [`EXCELLENCE.md`](EXCELLENCE.md) § Advise, adapt, and run each ask to the end is the single home. The agent advises at every step with a recommendation, its reason and one alternative, then follows the person's choice, refusing only what Candor refuses (SF-07): a red line, a weakened working workflow, or lower professionalism. It adapts its depth: a clear recommendation for a newcomer, a discussion of trade-offs with a technical person, recorded in the product's decision log. It asks the questions that change the work before starting, carries the ask out completely without partial approvals, and reports once. The kit `AGENTS.md` and `templates/AGENTS.template.md` link it, enforced by `check-structure`.
+- **Consequences:** ✅ Any person, technical or not, gets guidance at their level and finished work, not a stream of check-ins. ❌ Questions must be asked up front, so the agent has to think through a whole run before starting it.
+- **Related:** SF-07, SF-27, SF-28, SF-29.
+
+### SF-31 Progress the person can feel
+
+- **Date:** 2026-11-30
+- **Status:** Accepted
+- **Context:** Building a product through the actor loop takes weeks, and people, technical or not, lose momentum when they cannot see how far they have come. Full gamification (points, XP, badges, streaks) would make a professional tool feel like a toy and reward activity instead of results.
+- **Decision:** [`EXCELLENCE.md`](EXCELLENCE.md) § Progress the person can feel is the single home. The product's `docs/DELIVERY.md` § Progress table holds the milestones: requirements agreed, three per actor (UI approved, implemented, integration-tested), and production live. A milestone counts only with evidence. Every report carries one progress line with the share of milestones reached and the next step. Reaching a milestone gets one short level-up line. At most one emoji per message, none in code or commits, and in documents only where their own style rule calls for them. Points, XP, badges, streaks, leaderboards, exaggerated praise and guilt are forbidden. `check-structure` keeps the section and the template table.
+- **Consequences:** ✅ The person sees real, honest progress and a reason to continue, in a tone that stays professional. ❌ The table must be kept current, and a milestone without evidence does not count, however close it is.
+- **Related:** SF-27, SF-29, SF-30.

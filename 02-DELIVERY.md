@@ -12,11 +12,51 @@ When you need to learn whether something is worth building, run an **experiment*
 
 ## The only loop
 
-1. **Plan** in the planning repository: pick one actor.
-2. **Discuss** business and product until rules are written.
-3. **Design production-ready:** every screen, state, email, and rule for that actor at the **same bar as production** (millimetre-accurate).
-4. **Implement** that actor in the backend and frontend repositories until done and correct.
-5. **Return** to the planning repository for the next actor. Repeat.
+1. **Plan** in the planning repository: pick one actor, the most important one first (below).
+2. **Discuss** business and product until rules are written. Ask every blocking question for this actor **now**, each with a recommended default, so the design run below never has to stop.
+3. **Design production-ready in `project-ui/`, UI and UX only:** every screen, state, email, and rule for that actor at the **same bar as production** (millimetre-accurate), clickable and navigable end to end, with no logic behind it ([`03-PROTOTYPE.md`](03-PROTOTYPE.md) § Rules for Both Tracks). Run it to the end in one go (below), then hand the whole actor's UI to the person for review.
+4. **Implement** that actor, once the person approves its UI, in the implementation repositories (below) until done and correct, built from that approved UI.
+5. **Integration-test** that actor end to end on a test server: frontend and backend (or the one application) deployed together and walked through every flow of the actor with fictional data ([`07-judgment/test-environments.md`](07-judgment/test-environments.md), [`07-judgment/api-readiness.md`](07-judgment/api-readiness.md)). The test server is for testing only; it does not decide where production runs.
+6. **Return** to the planning repository for the next actor. Repeat until every actor is done, then go to production (below).
+
+Before step 1 the person has seen the first-contact tour and the planning phases have turned their requirements into agreed rules ([`01-STEPS.md`](01-STEPS.md)); the loop starts once the system's shape is agreed.
+
+## Choose the first actor
+
+Start with the **most important actor**: the one the system cannot work without, whose data and actions every other actor depends on (for example the person who creates what the others act on). When two actors seem equal, take the one closer to the product's reason to exist and to its first paying or core user. Name it to the person in one plain line with the reason and a recommended default ("We start with X because nothing else works until X can …; OK?"), record it as the current actor in `requirements.md` and `docs/DECISIONS.md`, then move straight to its UI. Every other actor waits its turn.
+
+## Design the actor's UI in one run
+
+Once the actor and its blocking questions are settled, build **all** of that actor's UI without returning to the person after each screen or small piece: every screen and state, every interface language and theme, and every link between screens (each button and menu goes where the product will go), through the full screen workflow ([`03-PROTOTYPE.md`](03-PROTOTYPE.md) § Screen Workflow) and the pre-delivery UX checklist ([`PRE-DELIVERY-UX.md`](templates/project-ui/PRE-DELIVERY-UX.md)), until its UI and UX are exactly what will ship. A backend-only product runs the same loop on its API explorer and its checks instead ([`03-PROTOTYPE.md`](03-PROTOTYPE.md) § Track B). Progress notes are fine; requests for partial approval are not. Stop early only for a red line (compliance, security, an unmanaged High risk) or a question that truly blocks the work and could not have been asked in step 2. When the actor's UI is complete and its checks pass, tell the person once: what was built, how to open and walk it, and what to decide. Their approval opens implementation; their changes go back into the same run.
+
+## Repositories: planning is always separate
+
+The planning repository holds the plan, its planning and CI scripts, and `project-ui/` (the only application-like code allowed there, UI and UX only); it never holds the real application. Implementation lives in separate repositories:
+
+| Product shape | Repositories |
+|---------------|--------------|
+| One application (frontend and backend together, or a single app) | **2**: planning + the application |
+| Separate frontend and backend | **3**: planning + frontend + backend |
+| More services (mobile, workers, infrastructure) | Planning + one per deployable that has its own owner and release cycle |
+
+Choose the shape from the requirements and record it in `docs/DECISIONS.md` before the first implementation repository is created ([`01-STEPS.md`](01-STEPS.md) step 22).
+
+## Going to production
+
+Go live once **every** actor has passed the loop: built, integration-tested on the test server, and verified 100% against its rules. Then:
+
+1. **Choose the production host** from the product's needs and record it in `docs/DECISIONS.md` ([`07-judgment/stack-selection.md`](07-judgment/stack-selection.md)); never promote the test server by default.
+2. **Finish the foundations** teams most often ship without ([`09-CI-CD.md`](09-CI-CD.md) § Foundations before the first production release) and turn on production delivery (§ Progressive activation, Phase C).
+3. **Release with the owner's approval** through the production workflow, then smoke-test production with fictional data (§ API readiness by environment).
+
+## After production
+
+Going live starts the system's working life; it does not end the loop.
+
+- **Verify** in the first days: production smoke, error tracking, the alerts and runbooks, and a backup restore ([`07-judgment/incident-response.md`](07-judgment/incident-response.md) § Before the incident).
+- **Operate:** incidents are mitigated first and then reviewed blamelessly; every lesson gets its prevention ([`06-LESSONS.md`](06-LESSONS.md)).
+- **Measure:** check each released feature's expected outcome against what is observed ([`04-FEATURE_SDLC.md`](04-FEATURE_SDLC.md) § 9 Release & operations; Done, Released and Outcome Achieved are separate milestones).
+- **Keep improving through the same loop:** every fix, change or new feature starts here in planning, is implemented, is integration-tested on the test server, and ships to production as a small reversible release. A change that affects what a person sees or does gets its UI in `project-ui/` and the person's approval first; a change with no UI impact (a backend fix, a performance or security patch) goes straight to implementation with its tests, recorded in planning. An urgent production fix follows [`07-judgment/incident-response.md`](07-judgment/incident-response.md) and is written back here afterwards.
 
 ## Production bar
 
