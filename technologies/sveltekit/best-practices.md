@@ -10,7 +10,7 @@ Defaults for agents writing **SvelteKit 3 / Svelte 5** under this pack. Version 
 
 ## 2. Data loading ([Loading data](https://svelte.dev/docs/kit/load))
 
-- Use a **server** `load` (`+page.server.js`) when you need a database, the filesystem or private environment variables; use a **universal** `load` (`+page.js`) to call an external API that needs no private credentials.
+- Use a **server** `load` (`+page.server.js`) when you need a database, the filesystem or private environment variables; use a **universal** `load` (`+page.js`) to call an external API that needs no private credentials and allows browser requests from your origin (CORS), because universal loads also run in the browser ([Loading data](https://svelte.dev/docs/kit/load)).
 - Avoid request waterfalls: start independent requests in parallel and do not await data you do not need for the first render ([Performance](https://svelte.dev/docs/kit/performance)).
 
 ## 3. Forms ([Form actions](https://svelte.dev/docs/kit/form-actions))

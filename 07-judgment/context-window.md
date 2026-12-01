@@ -6,7 +6,7 @@ Context window overflow is **silent**. When tool outputs, logs, or chat history 
 
 This judgment absorbs (do **not** vendor frameworks into the product):
 
-- **Memory Pointer Pattern** — store large tool payloads outside the LLM context; pass a short reference (path / key / SHA) and a summary, and load the data just in time through tools ([Anthropic — Effective context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)).
+- **Memory Pointer Pattern** — store large tool payloads outside the LLM context; pass a short reference (path / key / SHA) and a summary, and load the data just in time through tools ([Anthropic — Effective context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents), checked 2026-12-01).
 
 - **Context engineering** — decide what enters the window and when; compact or hand off rather than hoping a larger window fixes pollution ([Anthropic — Effective context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)).
 

@@ -11,13 +11,13 @@ Defaults for agents writing **FastAPI** services under this pack, with the [`pyt
 
 - Split the app into modules with **`APIRouter`** and `include_router` ([Bigger applications](https://fastapi.tiangolo.com/tutorial/bigger-applications/)).
 - Share request-scoped logic (authentication, database sessions, pagination) through **dependencies** declared with `Annotated[T, Depends(...)]` ([Dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/)).
-- Validate input with Pydantic models and declare an **output model** (`response_model` or the return type): FastAPI limits and filters the response to it, which the docs call particularly important for security ([Response model](https://fastapi.tiangolo.com/tutorial/response-model/)).
+- Validate input with Pydantic models and declare an **output model** (`response_model` or the return type): FastAPI limits and filters the response to it, which the docs call particularly important for security ([Response model](https://fastapi.tiangolo.com/tutorial/response-model/)). A route that returns a `Response` such as `JSONResponse` directly skips that filtering, so filter those yourself ([Return a response directly](https://fastapi.tiangolo.com/advanced/response-directly/)).
 
 ## 3. Security ([OAuth2 with JWT](https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/))
 
 - Store only password **hashes**, made with `pwdlib` and the recommended **Argon2** algorithm; never plaintext.
 - Sign tokens with **PyJWT**, keep the signing key secret, and give tokens an expiry.
-- Configure CORS with explicit origins: the `"*"` wildcard excludes everything involving credentials, such as cookies and `Authorization` headers ([CORS](https://fastapi.tiangolo.com/tutorial/cors/)).
+- Configure CORS with explicit origins ([CORS](https://fastapi.tiangolo.com/tutorial/cors/)). Never combine `allow_origins=["*"]` with `allow_credentials=True`: Starlette then echoes the requesting origin, so any site can read credentialed responses ([Starlette CORS middleware](https://github.com/encode/starlette/blob/1.6.0/starlette/middleware/cors.py)).
 - Set request-body and form-parsing size limits, configurable since 0.164 and 0.165 ([release notes](https://fastapi.tiangolo.com/release-notes/)).
 - Disable the docs UIs in environments that must not expose them by setting `openapi_url=None` (same page).
 

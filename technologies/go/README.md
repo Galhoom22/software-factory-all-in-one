@@ -1,6 +1,6 @@
 # Go — technology pack
 
-**Pinned slice for new work in this pack:** **Go 1.27** (current **go1.27.4**, 2026-11-02 — [go.dev/VERSION](https://go.dev/VERSION?m=text); go1.27.0 released 2026-08-19 — [release history](https://go.dev/doc/devel/release)). Each major Go release is supported until there are two newer major releases. Docs checked **2026-12-01**.  
+**Pinned slice for new work in this pack:** **Go 1.27** (current **go1.27.4**, released 2026-11-10; go1.27.0 released 2026-08-19 — [release history](https://go.dev/doc/devel/release)). Each major Go release is supported until there are two newer major releases. Docs checked **2026-12-01**.  
 **Official home:** [go.dev/doc](https://go.dev/doc/) · [Effective Go](https://go.dev/doc/effective_go) · [Go Code Review Comments](https://go.dev/wiki/CodeReviewComments) · [Go 1.27 release notes](https://go.dev/doc/go1.27) · [Security best practices](https://go.dev/doc/security/best-practices)
 
 **Context7:** not connected in the session that created this pack; resolve "Go" on first use and record the ID upstream.

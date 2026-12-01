@@ -3,8 +3,8 @@
 | Prefer | Why / source |
 |--------|--------------|
 | A background service worker that persists state in storage | It is stopped after 30 s idle; globals are lost ([Lifecycle](https://developer.chrome.com/docs/extensions/develop/concepts/service-workers/lifecycle)) |
-| `background` with both `scripts` and `service_worker` for cross-browser builds | Chrome uses `service_worker`, Firefox `scripts`, Safari either ([MDN: background](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/background)) |
-| The `browser.*` namespace with promises | Standard across Firefox, Safari and Chrome 148+ ([MDN: cross-browser](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Build_a_cross_browser_extension)) |
+| `background` with both `scripts` and `service_worker` for cross-browser builds | Chrome uses `service_worker`, Firefox `scripts`, Safari either; needs Chrome 121+ and Firefox 121+, otherwise ship separate manifests ([MDN: background](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/background)) |
+| The `browser.*` namespace with promises | Standard across Firefox, Safari and Chrome 148+ (152+ with a `devtools_page`) ([MDN: cross-browser](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Build_a_cross_browser_extension), [browser namespace](https://developer.chrome.com/docs/extensions/develop/concepts/browser-namespace)) |
 | `declarativeNetRequest` | Replaces the blocking `webRequest` API ([What is MV3](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3)) |
 | All code bundled in the package | Remotely hosted code is not allowed ([Remotely hosted code](https://developer.chrome.com/docs/extensions/develop/migrate/remote-hosted-code)) |
 | Minimal `permissions`; `optional_permissions` and `optional_host_permissions` requested in context | Fewer warnings, less risk ([Declare permissions](https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions), [Stay secure](https://developer.chrome.com/docs/extensions/develop/security-privacy/stay-secure)) |

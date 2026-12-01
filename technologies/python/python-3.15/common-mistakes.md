@@ -9,6 +9,6 @@
 | `random` for security tokens | Predictable tokens | `secrets` ([Security considerations](https://docs.python.org/3/library/security_warnings.html)) |
 | Unpickling data from users or the network | Arbitrary code execution | A data-only format (same page) |
 | Extracting a user-supplied ZIP without limits | Disk exhaustion from a crafted archive | Check sizes before extracting (same page) |
-| Running a script from an untrusted directory without isolated mode | A local file shadows a standard module | `python -I`, or `-P` / `PYTHONSAFEPATH` (same page) |
+| Running a script from an untrusted directory without isolated mode | A local file shadows a standard module | `python -I`; `-P` / `PYTHONSAFEPATH` only drop the script's directory, so `PYTHONPATH` and the user site must also be trusted (same page) |
 | Installing into the system interpreter | Broken system tools and unreproducible builds | A virtual environment ([venv](https://docs.python.org/3/library/venv.html)) |
 | Formatting log messages eagerly with f-strings | Work done even when the level is disabled | `logger.info("user %s", user_id)` — formatting is deferred ([Logging HOWTO](https://docs.python.org/3/howto/logging.html)) |

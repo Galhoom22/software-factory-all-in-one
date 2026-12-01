@@ -9,7 +9,7 @@ Source: [`07-judgment/code-quality.md`](../../07-judgment/code-quality.md).
 | Rule | Extension shape |
 |------|-----------------|
 | Names reveal intent | Message types named for the action (`summarisePage`), not `msg` |
-| Functions do one thing | One listener per message type; validation at its top |
+| Functions do one thing | One `onMessage` dispatcher that routes by message type, with validation at its top ([Messaging](https://developer.chrome.com/docs/extensions/develop/concepts/messaging)) |
 | Trust boundaries are explicit | Pages are hostile, content scripts are less trusted, the service worker holds privileges ([Messaging](https://developer.chrome.com/docs/extensions/develop/concepts/messaging)) |
 | State survives termination | State in storage, never only in service-worker globals ([Lifecycle](https://developer.chrome.com/docs/extensions/develop/concepts/service-workers/lifecycle)) |
 | Errors are part of the design | Rejected promises handled; a missing permission is a normal state |

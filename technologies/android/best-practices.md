@@ -38,7 +38,7 @@ Source: [Compose performance best practices](https://developer.android.com/devel
 Source: [Security best practices](https://developer.android.com/guide/practices/security).
 
 - Keep private data in internal storage; mark components and content providers `android:exported="false"` unless other apps must use them.
-- Use HTTPS wherever the server supports it.
+- Use HTTPS for all production traffic; an endpoint that only offers HTTP is fixed or replaced before the app uses it, because cleartext lets anyone on the network read or change the data.
 - Never commit API keys to source control; keep them out of the codebase with a Gradle secrets plugin, use separate keys per environment, and store keys on the device with the Android Keystore. A key compiled into the app can be recovered by decompiling it, so treat it as public and protect the API server side.
 - Do not log personal data, and limit logging in production builds; on-device logs are shared.
 

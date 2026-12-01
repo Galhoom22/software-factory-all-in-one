@@ -29,7 +29,7 @@ Source: [Performance best practices](https://docs.flutter.dev/perf/best-practice
 Source: [Accessibility](https://docs.flutter.dev/ui/accessibility).
 
 - Test with TalkBack and VoiceOver; customise what assistive technologies announce with the `Semantics` widget ([Assistive technologies](https://docs.flutter.dev/ui/accessibility/assistive-technologies)).
-- Contrast of at least **4.5:1** between text or controls and the background, tap targets of at least **48 × 48** pixels, and layouts that survive large text scales.
+- Contrast of at least **4.5:1** between text or controls and the background, tap targets of at least **48 × 48** logical pixels, and layouts that survive large text scales.
 
 ## 4. Testing
 

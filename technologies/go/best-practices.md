@@ -6,7 +6,7 @@ Defaults for agents writing **Go** under this pack. Grounded in [Effective Go](h
 
 - Commit **`go.mod` and `go.sum`** with the code; add dependencies with `go get` ([Managing dependencies](https://go.dev/doc/modules/managing-dependencies)).
 - Put packages that other modules must not import under **`internal/`**, so their API can change freely ([Organising a Go module](https://go.dev/doc/modules/layout)).
-- Format with `gofmt`, run `go vet`, and test with `go test -race`.
+- Format with `gofmt`; from each module root run `go vet ./...` and `go test -race ./...`, since without `./...` only the current package is checked ([cmd/go](https://pkg.go.dev/cmd/go)).
 
 ## 2. Naming and style
 

@@ -9,6 +9,7 @@ Re-verify on [v2.tauri.app](https://v2.tauri.app/) when bumping. Prefer these ov
 | Security overview and trust boundaries | https://v2.tauri.app/security/ | 2026-12-01 |
 | Capabilities | https://v2.tauri.app/security/capabilities/ | 2026-12-01 |
 | Permissions | https://v2.tauri.app/security/permissions/ | 2026-12-01 |
+| Command scopes | https://v2.tauri.app/security/scope/ | 2026-12-01 |
 | Content Security Policy | https://v2.tauri.app/security/csp/ | 2026-12-01 |
 | Application lifecycle threats | https://v2.tauri.app/security/lifecycle/ | 2026-12-01 |
 | Inter-process communication | https://v2.tauri.app/concept/inter-process-communication/ | 2026-12-01 |

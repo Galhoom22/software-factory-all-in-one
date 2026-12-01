@@ -13,5 +13,5 @@ Prefer on Node.js **26.x** unless the product pins an older LTS line.
 | `node example.ts` for erasable TypeScript, with `tsc --noEmit` in CI | Type stripping needs no flags; Node.js does not type-check ([Running TypeScript natively](https://nodejs.org/en/learn/typescript/run-natively)) |
 | `node:test` | Built-in test runner with mocking ([Test runner](https://nodejs.org/api/test.html)) |
 | `--env-file` for local configuration | No dependency for `.env` loading ([Command-line options](https://nodejs.org/api/cli.html)) |
-| `npm ci`, lockfiles, `--ignore-scripts`, `npm audit` in CI | Supply-chain defence ([Security best practices](https://nodejs.org/en/learn/getting-started/security-best-practices)) |
-| `crypto.timingSafeEqual` for secret comparison | Prevents timing attacks (same page) |
+| `npm ci`, lockfiles, `--ignore-scripts` (then `npm rebuild <package>@<version>` for reviewed native builds), `npm audit` in CI | Supply-chain defence ([Security best practices](https://nodejs.org/en/learn/getting-started/security-best-practices)) |
+| `crypto.timingSafeEqual` for secret comparison | Constant-time comparison of equal-length inputs; it throws on different lengths and does not make the surrounding code timing-safe ([crypto](https://nodejs.org/api/crypto.html)) |

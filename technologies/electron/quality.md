@@ -11,7 +11,7 @@ Source: [`07-judgment/code-quality.md`](../../07-judgment/code-quality.md).
 | Names reveal intent | IPC channels named for the action (`orders:export`), not `message` or `data` |
 | Functions do one thing | One IPC handler per action; validation at its top |
 | Trust boundaries are explicit | Renderer input is untrusted; the main process validates sender and arguments ([Security](https://www.electronjs.org/docs/latest/tutorial/security)) |
-| Errors are part of the design | Handlers return or throw typed errors the renderer shows; no silent failures |
+| Errors are part of the design | Handlers return a serialisable result with an error field the renderer shows, because a thrown error reaches the renderer as its message only ([ipcMain](https://www.electronjs.org/docs/latest/api/ipc-main)); no silent failures |
 
 ## 2. Architecture
 

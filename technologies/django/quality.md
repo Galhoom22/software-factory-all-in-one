@@ -19,7 +19,7 @@ Source: [`07-judgment/code-quality.md`](../../07-judgment/code-quality.md).
 |--------|-------|
 | Small apps per domain area with clear dependencies | One app holding every model |
 | Settings split by environment, secrets from the environment | Secrets in `settings.py` |
-| Database work in the database (bulk methods, `update()`) | Loops that save one row at a time |
+| Database work in the database (bulk methods, `update()`) where skipping `save()` overrides and signals is safe | Loops that save one row at a time |
 | The built-in security middleware and checks | Custom replacements for CSRF, escaping or host validation |
 
 ## 3. Design patterns (judgment only)

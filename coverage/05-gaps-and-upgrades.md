@@ -41,8 +41,8 @@ Prioritize by **leverage × risk**. Re-score the matching atlas row when you dee
 | P2 | Trae / Lingma deepen from official docs | **36–38** | **70** | Owner pastes official URLs → fill packs | ❌ Open |
 | P1 | TypeScript pack | **88** | **88** | `technologies/typescript/` from typescriptlang.org | ✅ Done 2026-11-28 |
 | P1 | Mobile surface: native packs landed 2026-12-01 (Swift, SwiftUI, Android with Compose); store release pipelines (signing, TestFlight, Play Console) still open | **55–58** | **70** | Release-pipeline judgment when the first mobile product ships | ⚠️ Partial |
-| P2 | Browser extension MV3 | **5** | **70** | Judgment + Chromium/Firefox pack | ❌ Open |
-| P2 | Electron or Tauri pack | **15** | **70** | Hybrid desktop craft | ❌ Open |
+| P2 | Browser extensions: WebExtensions (MV3) pack landed 2026-12-01; per-store submission checklists and an extension test harness still open | **62** | **70** | Store checklists from each store's official policy | ⚠️ Open |
+| P2 | Hybrid desktop: Electron and Tauri packs landed 2026-12-01; installer, signing and notarisation pipeline still open | **62** | **70** | Release-pipeline judgment from the official signing docs | ⚠️ Open |
 | P2 | TestSprite rails depth | **78** | **88** | When a product ships TestSprite for real: fold lessons into templates + `06-LESSONS` | ⚠️ Open |
 | P1 | Security depth beyond red lines (threat model, CI workflow security, incidents, outside-skill vetting) | was 30–55 | **85–90** | `07-judgment/threat-modeling`, `ci-hardening`, `incident-response`, `agent-skills` § Vetting + structure gate | ✅ Done 2026-11-28 |
 | P2 | Observability (Sentry-class) method in templates | **60** | **85** | Short shared `docs/` stub or DEPLOYMENT subsection: DSN empty in git, no PII, glance-after-deploy — keep host names out | ⚠️ Open |

@@ -4,12 +4,12 @@ Defaults for agents writing **Django** under this pack, with the [`python/`](../
 
 ## 1. Deployment gate ([Deployment checklist](https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/))
 
-- Run **`manage.py check --deploy`** against production settings in CI.
+- Run **`manage.py check --deploy --fail-level WARNING`** against production settings in CI; the default fail level is `ERROR`, so deployment warnings would pass ([django-admin](https://docs.djangoproject.com/en/6.1/ref/django-admin/)).
 - Never serve production with `manage.py runserver`.
 - Keep **`SECRET_KEY`** secret and out of source control; set **`DEBUG = False`**; set **`ALLOWED_HOSTS`**.
 - Configure `CACHES`, `DATABASES`, `MAILERS`, `STATIC_ROOT` / `STATIC_URL` and `MEDIA_ROOT` / `MEDIA_URL` per environment.
 - Serve over **HTTPS** with `CSRF_COOKIE_SECURE` and `SESSION_COOKIE_SECURE` on.
-- Consider persistent connections (`CONN_MAX_AGE`), cached templates and the session backend for performance; configure `LOGGING` and error reporting.
+- Consider persistent connections (`CONN_MAX_AGE`) under WSGI only, since they should be disabled in async mode where the backend's connection pooling is used instead ([Asynchronous support](https://docs.djangoproject.com/en/6.1/topics/async/)); consider cached templates and the session backend for performance; configure `LOGGING` and error reporting.
 
 ## 2. Security ([Security in Django](https://docs.djangoproject.com/en/6.1/topics/security/))
 
@@ -22,7 +22,7 @@ Defaults for agents writing **Django** under this pack, with the [`python/`](../
 
 - Profile first, then apply standard database techniques (indexes).
 - Fetch related objects efficiently with `select_related()` and `prefetch_related()`, or the `FETCH_PEERS` fetch mode in 6.1.
-- Do work in the database: `update()`, `delete()`, aggregates and bulk methods instead of Python loops; use `exists()` and `count()` only when you do not need the objects.
+- Do work in the database: `update()`, `delete()`, aggregates and bulk methods instead of Python loops, when skipping the model's `save()` / `delete()` overrides and signals is safe ([QuerySet API](https://docs.djangoproject.com/en/6.1/ref/models/querysets/)); use `exists()` and `count()` only when you do not need the objects.
 - Retrieve only what you need with `values()`, `values_list()`, `only()` and `defer()`; use `iterator()` for large result sets.
 
 ## 4. Async and background work
