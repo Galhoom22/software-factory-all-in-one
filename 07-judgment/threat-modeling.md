@@ -4,7 +4,7 @@ Absorb **threat modeling** as a short design step, not a document genre. It answ
 
 **When this applies:** a new or changed trust boundary — authentication or sessions, authorization rules, uploads, webhooks, payments, personal data, admin surfaces, AI tools with side effects, a new external partner, or a new public endpoint. A copy change or a refactor that keeps every boundary: **N/A**.
 
-**Pairs with:** product `docs/SECURITY.md` (red lines and Every Page Checklist) · [`enterprise-system-design.md`](enterprise-system-design.md) (six boundary questions on consequential writes) · [`ai-system-design.md`](ai-system-design.md) (untrusted text) · [`integration-engineering.md`](integration-engineering.md) · [`ci-hardening.md`](ci-hardening.md) (the pipeline is a boundary too).
+**Pairs with:** product `docs/SECURITY.md` (red lines and Every Page Checklist) · [`enterprise-system-design.md`](enterprise-system-design.md) (six boundary questions on consequential writes) · [`ai-system-design.md`](ai-system-design.md) (untrusted text) · [`integration-engineering.md`](integration-engineering.md) · [`ci-hardening.md`](ci-hardening.md) (the pipeline is a boundary too) · [`data-protection.md`](data-protection.md) (leak-prevention controls and the breach playbook; every "information disclosure" threat found here becomes a control or a register entry there).
 
 ---
 

@@ -11,6 +11,21 @@ CI runs `node scripts/check-forever-generic.mjs` on every push and pull request.
 
 Names of private products, people or organisations cannot be listed in a public denylist; maintainers block them with a private one before publishing (see § Maintainers).
 
+## Sources and evidence (SF-37)
+
+Nothing enters the kit on memory or on a guess. Every fact you add (a version, an API, a default, a law, a figure, a best practice, a common mistake) must be correct, and a source must prove it.
+
+A source counts only when it passes all three tests:
+
+1. **Trusted.** Use the highest tier that covers the fact:
+   - **Tier 1, primary:** the official documentation, specification, release notes or source repository of the technology; a standards body (W3C, WHATWG, IETF, ISO, Ecma); the official text of a law, or its regulator or government publisher.
+   - **Tier 2, recognised publisher:** an established statistics or research publisher, or a peer-reviewed paper, only for facts that no tier 1 source covers.
+   - **Never evidence:** personal or company blogs on third-party platforms, forums and Q&A sites, social media, video, tutorials and content farms, AI-generated answers, and search-engine summaries. They may point you to a source; they never stand as one.
+2. **Relevant.** It states the exact claim, for the version, platform or country the text is about, not a neighbouring one.
+3. **Current.** It is the latest edition: not marked deprecated, archived, legacy or superseded, and not the page of an older version line. When a trusted source is outdated, find its current replacement; if none confirms the fact, leave the fact out.
+
+Read the source in the same session, then cite it next to the claim or in the file's `## Sources` or `official-refs.md` with a `YYYY-MM-DD` check date. When sources disagree, the higher tier wins; when a fact cannot be confirmed, leave it out or write it as an open question. `check-structure` rejects links to hosts on the never-evidence list ([`scripts/untrusted-source-hosts.json`](scripts/untrusted-source-hosts.json)); review checks the rest.
+
 ## What belongs here
 
 - Reusable method docs, judgment guides, technology and agent packs, templates and self-checks

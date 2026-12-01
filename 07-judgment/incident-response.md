@@ -30,7 +30,7 @@ You can only mitigate what you can see. Before the first production release (CD 
 2. **Mitigate before diagnosing** — roll back the last deploy, turn off the flag, fail over, or rate-limit. Restoring service beats finding the root cause first.
 3. **Keep a timeline as you go** — UTC time, what was seen or done, by whom, link to evidence (alert, log query, deploy id). Memory written later is not evidence.
 4. **Protect data** — stop writes that corrupt; never "fix" production data by hand without a backup and a second person.
-5. **Security incident?** — preserve logs, rotate exposed secrets, follow product `docs/SECURITY.md` and any legal notice duty in `docs/COMPLIANCE.md` (deadlines can be hours, not days).
+5. **Security incident or data breach?** — switch to the breach playbook in [`data-protection.md`](data-protection.md) § 3: confirm and start the legal clock, contain, preserve evidence before cleaning up, assess the risk to people, notify within each market's deadline (GDPR: 72 hours to the authority), recover, learn. Product duties live in `docs/SECURITY.md` § Data Protection and Breach Response and `docs/COMPLIANCE.md`.
 6. **Communicate** — honest status to affected users when impact is visible; no speculation about cause.
 
 ## When a postmortem is required

@@ -4,6 +4,49 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.16.0] - 2026-12-01
+
+**Every fact sourced, trusted and current** (SF-37), **data protection by design with a breach playbook and a full risk register** (SF-38), and **nineteen new technology packs** across mobile, desktop, browser extensions, back end and web front end.
+
+### Added
+
+- `CONTRIBUTING.md` § Sources and evidence (SF-37): every fact added to the kit is proved by a trusted (tier 1 primary, tier 2 recognised publisher), relevant and current source read in the same session and cited with a check date; blogs on third-party platforms, forums, social media, tutorials and AI answers are never evidence. `AGENTS.md` hard rule 7, an `EXCELLENCE.md` dimension and the technology pack template carry it.
+- `check-structure`: fails a kit Markdown link to a host in `scripts/untrusted-source-hosts.json`, with a self-test.
+- `DECISIONS.md`: SF-37.
+- `07-judgment/data-protection.md` (SF-38): leak prevention by design (inventory and minimisation, encryption with separate keys, secrets, object-level and tenant authorisation, configuration, supply chain, log hygiene, detection, tested offline or immutable backups) and a breach playbook (confirm and start the clock, contain, preserve evidence, assess risk to people, notify per market — GDPR 72 hours and the individual-notice exceptions — recover, learn) with a register of every breach. Sourced from NIST SP 800-61 Rev. 3, NIST CSF 2.0, EDPB Guidelines 9/2022, the OWASP Top 10:2025 and cheat sheets, and CISA. Router row added; `incident-response.md` and `threat-modeling.md` link it.
+- `07-judgment/compliance-ethics-risk.md` § The product risk register (SF-38): risk appetite, ten categories including positive risk, one likelihood × impact scale, owner-only acceptance of High risk, and an owner, proof and review date per risk, aligned with CSF 2.0 GOVERN.
+- `templates/docs/SECURITY.md` § 15 Data Protection and Breach Response (DP-01 to DP-09) and a pre-launch checklist line; the old § 15–16 become § 16–17. `templates/docs/BRD.md` § 11 Risks is now a register. Products seeded earlier add both by hand.
+- `DECISIONS.md`: SF-38. Judgment guides 40 → 41.
+- `technologies/swift/` (Swift 6.4 slice): Swift 6 language mode, approachable concurrency (`-default-isolation MainActor`, `nonisolated(nonsending)`, `@concurrent`), typed throws, the API Design Guidelines and Swift Testing, from swift.org and Apple documentation.
+- `technologies/swiftui/` (27 SDK slice): Observation data flow, `NavigationStack` / `NavigationSplitView`, the June 2026 SwiftUI additions, HIG typography and right-to-left, accessibility, privacy manifests and App Review readiness.
+- `technologies/android/` (Compose 1.13 slice): Google's architecture recommendations with their recommendation levels, Compose state, effects, performance and stability, target API 36 behaviours on Android 16, R8 and profiles, security, and the AGP pin that satisfies both compileSdk 37.1 and Kotlin 2.4.21.
+- `technologies/dart/` (3.14 slice): Effective Dart with its DO / DON'T / PREFER / AVOID levels, the core, recommended and `flutter_lints` sets, class modifiers and patterns, and the SDK-constraint gating of dot shorthands, private named parameters and primary constructors.
+- `technologies/flutter/` (3.50 slice): the Flutter team's architecture recommendations with their levels, performance and accessibility baselines, testing, security updates on stable only, the move to `material_ui` / `cupertino_ui`, and the 3.44–3.50 deprecations with their replacements.
+- `technologies/react-native/` (0.88 slice, Expo SDK 58): framework-first start, New Architecture and Strict TypeScript API, performance and `FlatList` tuning, secure storage, deep links and PKCE, SSL-pinning expiry, accessibility props, and the 0.87 removals and 0.88 deprecations. Read from the official docs source repository where reactnative.dev did not load.
+- `technologies/electron/` (45 slice): the official 20-item security checklist, process model and validated IPC through `contextBridge`, fuses, the performance checklist, signing, notarisation and updates, and the 45.0 breaking changes (asynchronous `safeStorage`).
+- `technologies/tauri/` (2 slice): the frontend–core trust boundary, explicit capabilities and permissions, the isolation pattern, CSP, async commands, development-server and supply-chain threats, signed updates, and the v1 allowlist migration. Read from the official docs source repository where v2.tauri.app did not load.
+- `technologies/webextensions/` (Manifest V3 slice): service-worker lifecycle limits, no remotely hosted code, `declarativeNetRequest`, minimal and optional permissions, CSP, content-script message trust, the cross-browser `background` and `browser.*` rules for Chrome, Firefox and Safari, and Chrome Web Store policy.
+- `technologies/python/` (3.15 slice): `pyproject.toml`, virtual environments, PEP 8, typing with deferred annotations, asyncio debug mode, logging, the standard library's security considerations, 3.15 lazy imports and UTF-8 default, and 3.14 template strings.
+- `technologies/go/` (1.27 slice): Effective Go and the Code Review Comments, wrapped errors, `context`, consumer-side interfaces, goroutine lifetimes, `govulncheck`, fuzzing and the race detector, generic methods and `encoding/json/v2`.
+- `technologies/nodejs/` (26 LTS slice): the LTS-only production rule and the annual cycle from Node.js 27, the event loop, the official threat list and its mitigations, the permission model's limits, type stripping, `node:test`, and the 26.0.0 removals and deprecations.
+- `technologies/java/` (25 LTS slice): Oracle's LTS roadmap, final-only features from JDK 16 to 25, the Secure Coding Guidelines for Java SE, and notes on JDK 26 and 27.
+- `technologies/django/` (6.1 slice): the official deployment checklist, security topics including user uploads, ORM optimisation and fetch modes, async limits, the Tasks framework's production caveat, and the 6.1 email deprecations.
+- `technologies/fastapi/` (0.165 slice): `async def` versus threadpooled `def`, dependencies with `Annotated`, output models as a security filter, Argon2 hashing and expiring JWTs, CORS credentials, request size limits, and the 0.x breaking changes.
+- `technologies/spring-boot/` (4.2 slice): Java 17–27 and Spring Framework 7.1 requirements, Actuator exposure and value sanitising, the development-only generated user, constructor injection, virtual threads and test slices.
+- `technologies/angular/` (22 slice): the official style guide, signals and `computed()`, zoneless change detection as the default since v21, `@for` with `track`, Signal Forms, sanitisation with CSP and Trusted Types, and the 12-month major cycle with 24 months of support.
+- `technologies/sveltekit/` (SvelteKit 3 with Svelte 5): runes and `$effect` as an escape hatch, server versus universal `load`, form actions with progressive enhancement, `$app/env/private` and `.server` modules, CSRF `trustedOrigins` and CSP, adapters, and the v3 migration (configuration in Vite, `#lib`, `$app/state`).
+- `technologies/aspnet-core/` (10 slice): the official performance rules (no sync-over-async, `IHttpClientFactory`, request-scoped `HttpContext`), built-in Minimal API validation, Problem Details, secrets outside the app, HTTPS, rate limiting and OpenAPI 3.1. The .NET pack points web work to it.
+
+### Changed
+
+- Coverage: iOS native 8 → 55 %, Android native 20 → 58 %, cross-platform mobile 16 → 55 %, hybrid desktop 26 → 62 %, browser extensions 12 → 62 %, web apps 85 → 88 %, HTTP APIs 88 → 92 %, CLI and developer tools 36 → 50 %, ML 40 → 45 %, industry-surface breadth ~27 → ~38 %, studio default ~83 → ~86 %; technology packs 19 → 38. The Kotlin pack points Android work to the new pack.
+
+- `06-LESSONS.md`: an AI reviewer's green check is not "no findings" (automated merges count its inline comments and hold while any remain), and gates that match URLs match them case-insensitively.
+
+### Fixed
+
+- `07-judgment/context-window.md` cites the primary source for the memory-pointer pattern instead of a third-party blog post.
+
 ## [2.15.0] - 2026-12-01
 
 **Business domains classified early and loaded on demand** (SF-34), **every launch market checked for fit, law and ethics with a plain warning** (SF-35), and **one always-on, stack-neutral code-quality bar** (SF-36).
@@ -613,7 +656,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.15.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.16.0...HEAD
+[2.16.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.16.0
 [2.15.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.15.0
 [2.14.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.14.0
 [2.13.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.13.0

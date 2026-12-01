@@ -1,0 +1,25 @@
+# Android (Jetpack Compose) — official references
+
+Re-verify on [developer.android.com](https://developer.android.com/) when bumping. Prefer these over blogs and tutorials (SF-37).
+
+| Topic | Official URL | Checked |
+|-------|--------------|---------|
+| Guide to app architecture | https://developer.android.com/topic/architecture | 2026-12-01 |
+| Architecture recommendations | https://developer.android.com/topic/architecture/recommendations | 2026-12-01 |
+| Compose November '26 release (1.13, BOM 2026.11.01) | https://developer.android.com/blog/posts/jetpack-compose-november-2026-release | 2026-12-01 |
+| Compose Bill of Materials | https://developer.android.com/develop/ui/compose/bom | 2026-12-01 |
+| State and Jetpack Compose | https://developer.android.com/develop/ui/compose/state | 2026-12-01 |
+| Side-effects in Compose | https://developer.android.com/develop/ui/compose/side-effects | 2026-12-01 |
+| Compose performance best practices | https://developer.android.com/develop/ui/compose/performance/bestpractices | 2026-12-01 |
+| Stability in Compose | https://developer.android.com/develop/ui/compose/performance/stability | 2026-12-01 |
+| Behavior changes: apps targeting Android 16 | https://developer.android.com/about/versions/16/behavior-changes-16 | 2026-12-01 |
+| Behavior changes: apps targeting Android 15 | https://developer.android.com/about/versions/15/behavior-changes-15 | 2026-12-01 |
+| Google Play target API requirement | https://developer.android.com/google/play/requirements/target-sdk | 2026-12-01 |
+| Android Gradle Plugin release notes | https://developer.android.com/build/releases/gradle-plugin | 2026-12-01 |
+| Minimum AGP per API level | https://developer.android.com/build/releases/about-agp | 2026-12-01 |
+| Kotlin Gradle plugin compatibility (AGP range) | https://kotlinlang.org/docs/gradle-configure-project.html | 2026-12-01 |
+| Security best practices | https://developer.android.com/guide/practices/security | 2026-12-01 |
+| Common modularization patterns | https://developer.android.com/topic/modularization/patterns | 2026-12-01 |
+
+**Pinned at check:** Compose **1.13** (BOM **2026.11.01**, Material 3 **1.5.0**), AGP **9.3.1** with Kotlin **2.4.21** (AGP 9.5 is newer but outside Kotlin 2.4's supported range), Play target API **36**.  
+**Context7 library ID:** not yet verified — resolve on first use and record it here upstream.

@@ -656,6 +656,34 @@ if (!HIDDEN_CHAR.test(`a${chr(0x200b)}b`) || !HIDDEN_CHAR.test(chr(0x202e)) || H
   }
 })(playbookRoot);
 
+// --- SF-37: kit Markdown never cites a never-evidence host (blogs, forums, social, tutorials) as a source ---
+{
+  const { hosts } = JSON.parse(read(path.join(playbookRoot, "scripts", "untrusted-source-hosts.json")));
+  const untrustedHost = (url) => {
+    let host;
+    try { host = new URL(url).hostname.toLowerCase(); } catch { return null; }
+    return hosts.find((h) => host === h || host.endsWith(`.${h}`)) ?? null;
+  };
+  const linksIn = (line) => [...line.matchAll(/https?:\/\/[^\s)<>\]"'`]+/gi)].map((m) => m[0]); // schemes are case-insensitive
+  if (untrustedHost("https://dev.to/x") !== "dev.to" || untrustedHost("https://blog.medium.com/a") !== "medium.com" || untrustedHost("https://developer.android.com/x") || untrustedHost("https://notx.com/a")) fail("untrustedHost self-test failed");
+  if (linksIn("see HTTPS://DEV.TO/x and Http://Medium.com/y").map(untrustedHost).join(",") !== "dev.to,medium.com") fail("linksIn self-test failed (uppercase schemes must be caught)");
+  (function walkLinks(dir) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (ent.name === ".git" || ent.name === "node_modules") continue;
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) walkLinks(p);
+      else if (/\.mdc?$/i.test(ent.name)) {
+        read(p).split(/\r?\n/).forEach((line, i) => {
+          for (const url of linksIn(line)) {
+            const h = untrustedHost(url);
+            if (h) fail(`${path.relative(playbookRoot, p).split(path.sep).join("/")}:${i + 1}: cites ${h}, which is never evidence (SF-37); cite the primary source`);
+          }
+        });
+      }
+    }
+  })(playbookRoot);
+}
+
 // --- CHANGELOG: [Unreleased] first; releases "## [X.Y.Z] - YYYY-MM-DD", newest first, non-empty, with link references ---
 {
   const cl = read(path.join(playbookRoot, "CHANGELOG.md")).replace(/\r\n/g, "\n");

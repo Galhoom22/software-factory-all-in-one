@@ -64,7 +64,7 @@ Last full audit: **2026-11-23**. Domain files hold the line-by-line detail.
 | [`04-workflows.md`](04-workflows.md) | Operating workflows (activation, day loop, sync, closeout…) | 22 | **90%** | ✅ |
 | [`05-gaps-and-upgrades.md`](05-gaps-and-upgrades.md) | Honest weak spots + upgrade backlog | — | — | ⚠️ |
 | [`06-technologies.md`](06-technologies.md) | Per-stack packs under `technologies/` | ~28 | **89%** | ✅ |
-| [`07-software-surfaces.md`](07-software-surfaces.md) | Industry surfaces (web/mobile/desktop/games/…) + language map | 21 | **~27%** breadth | ⚠️ |
+| [`07-software-surfaces.md`](07-software-surfaces.md) | Industry surfaces (web/mobile/desktop/games/…) + language map | 21 | **~38%** breadth | ⚠️ |
 | [`08-ai-agents.md`](08-ai-agents.md) | AI agent / IDE harnesses (Cursor, Codex, Claude, Gemini, CN tools, …) | ~20 | **~53%** breadth | ⚠️ |
 
 ### Overall factory professionalism
@@ -72,10 +72,10 @@ Last full audit: **2026-11-23**. Domain files hold the line-by-line detail.
 | Metric | Value |
 |--------|-------|
 | **Weighted overall coverage** (domains 01–06 craft homes) | **~89%** |
-| **Industry-surface breadth** ([`07`](07-software-surfaces.md), equal-weight surfaces) | **~27%** |
+| **Industry-surface breadth** ([`07`](07-software-surfaces.md), equal-weight surfaces) | **~38%** |
 | **AI-agent harness breadth** ([`08`](08-ai-agents.md), equal-weight harnesses) | **~53%** |
 | **Studio-default harness strength** (Cursor + Codex + Claude Code) | **~92%** |
-| **Studio-default strength** (web app + HTTP API + admin web) | **~83%** |
+| **Studio-default strength** (web app + HTTP API + admin web) | **~86%** |
 | **Strongest areas** | Actor-loop delivery, implementation day pipeline, CI/CD progressive phases, agent discovery, requirements activation, lessons capture, web/API stack packs |
 | **Weakest areas** | Mobile native/cross-platform, games, extensions, OS/embedded, full `project-ui` scaffold in templates, observability method depth |
 | **Atlas itself** | ✅ **100%** present (this folder) — keep it honest when practices change |
@@ -97,6 +97,8 @@ Last full audit: **2026-11-23**. Domain files hold the line-by-line detail.
 | Threat modeling (per boundary) | `07-judgment/threat-modeling` + FEATURE module + `08` gate 12 | ✅ ~88% |
 | CI workflow hardening | `07-judgment/ci-hardening` + `09` + structure gate | ✅ ~90% |
 | Incident response / postmortems | `07-judgment/incident-response` + DEPLOYMENT template | ✅ ~85% |
+| Data protection and breach response | `07-judgment/data-protection` + SECURITY template § 15 | ✅ ~88% |
+| Risk management (all categories) | `07-judgment/compliance-ethics-risk` + BRD § Risks | ✅ ~85% |
 | Test and staging servers | `07-judgment/test-environments` + `09` Phase B | ✅ ~88% |
 | C# language pack | `technologies/csharp` + `csharp-14` | ✅ ~88% |
 | .NET platform pack | `technologies/dotnet` + `dotnet-10` | ✅ ~88% |

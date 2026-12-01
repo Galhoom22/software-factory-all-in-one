@@ -8,7 +8,7 @@
 ## When to open this pack
 
 - Choosing **TFM**, SDK/CLI workflow, hosting, DI, configuration, logging, packaging, and support-track decisions for a .NET product.
-- Separating **platform** (this pack) from **C# language** ([`../csharp/`](../csharp/README.md)) and from a future ASP.NET Core / EF Core pack when the owner asks.
+- Separating **platform** (this pack) from **C# language** ([`../csharp/`](../csharp/README.md)) and from the [`aspnet-core/`](../aspnet-core/README.md) pack (EF Core still has no pack).
 
 ## Files
 

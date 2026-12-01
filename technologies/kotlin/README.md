@@ -24,7 +24,7 @@
 
 - This pack is **Kotlin language + stdlib + Kotlin Gradle plugin** professionalism grounded in kotlinlang.org.
 - **Language version and compiler version are separate pins.** Pin the Kotlin Gradle plugin / compiler version (prefer current stable **2.4.x**) and leave `languageVersion` / `apiVersion` at the default unless an ADR needs an older API surface for library consumers.
-- Android specifics (Android Gradle Plugin, Compose, Play Console) belong to Android's official docs and a future Android/Compose pack; this pack only notes the Kotlin-side range (AGP **8.5.2–9.3.1** for Kotlin 2.4.20+; see the KGP compatibility table).
+- Android specifics (Android Gradle Plugin, Compose, Play Console) live in the [`android/`](../android/README.md) pack; this pack only notes the Kotlin-side range (AGP **8.5.2–9.3.1** for Kotlin 2.4.20+; see the KGP compatibility table).
 - Do **not** silently rewrite a product to Kotlin — stack choice stays [`stack-selection.md`](../../07-judgment/stack-selection.md) + product ADR.
 - Prefer **Stable** components ([components stability](https://kotlinlang.org/docs/components-stability.html)); Experimental / Alpha features (collection literals, explicit context arguments, Swift export) need an ADR and a removal plan.
 

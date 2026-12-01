@@ -56,11 +56,30 @@ software-factory-all-in-one/technologies/
   csharp/                   ← C# 14 (.NET 10) pack
   dotnet/                    ← .NET 10 LTS platform pack
   rust/                      ← Rust 1.100 + edition 2024 pack
+  swift/                     ← Swift 6.4 language pack
+  swiftui/                   ← SwiftUI (27 SDKs) + Apple app delivery pack
+  android/                   ← Android with Jetpack Compose 1.13 pack
+  dart/                      ← Dart 3.14 language pack
+  flutter/                   ← Flutter 3.50 pack
+  react-native/              ← React Native 0.88 (+ Expo SDK 58) pack
+  electron/                  ← Electron 45 pack
+  tauri/                     ← Tauri 2 pack
+  webextensions/             ← Browser extensions (Manifest V3) pack
+  python/                    ← Python 3.15 language pack
+  go/                        ← Go 1.27 language pack
+  nodejs/                    ← Node.js 26 LTS runtime pack
+  java/                      ← Java 25 LTS language pack
+  django/                    ← Django 6.1 pack
+  fastapi/                   ← FastAPI 0.165 pack
+  spring-boot/               ← Spring Boot 4.2 pack
+  angular/                   ← Angular 22 pack
+  sveltekit/                 ← SvelteKit 3 + Svelte 5 pack
+  aspnet-core/               ← ASP.NET Core 10 pack
 ```
 
 | Folder naming | Rule |
 |---------------|------|
-| Top-level slug | Lowercase (`php`, `laravel`, `tailwindcss`, `alpinejs`, `livewire`, `filament`, `javascript`, `html`, `css`, `inertiajs`, `vue`, `react`, `symfony`, `nextjs`, `postgresql`) |
+| Top-level slug | Lowercase (`php`, `laravel`, `tailwindcss`, `alpinejs`, `livewire`, `filament`, `javascript`, `html`, `css`, `inertiajs`, `vue`, `react`, `symfony`, `nextjs`, `swift`, `swiftui`, `android`, `dart`, `flutter`, `react-native`, `electron`, `tauri`, `webextensions`, `python`, `go`, `nodejs`, `java`, `django`, `fastapi`, `spring-boot`, `angular`, `sveltekit`, `aspnet-core`, `postgresql`) |
 | Version slice | Exact line (`php-8.6`, `laravel-13`, `tailwindcss-v4`, `alpinejs-v3`, `livewire-4`, `filament-5`, `javascript-es2026`, `html-living`, `css-2026`, `inertiajs-v3`, `vue-3`, `react-19`, `symfony-8`, `nextjs-16`) |
 | Required files | See [`_pack-template/README.md`](_pack-template/README.md) — always include `quality.md` |
 
@@ -121,3 +140,22 @@ When the owner says they will **use / work on / build with** a technology (e.g. 
 | [`csharp/`](csharp/README.md) | [`csharp-14/`](csharp/csharp-14/README.md) | [`quality.md`](csharp/quality.md) | ✅ |
 | [`dotnet/`](dotnet/README.md) | [`dotnet-10/`](dotnet/dotnet-10/README.md) | [`quality.md`](dotnet/quality.md) | ✅ |
 | [`rust/`](rust/README.md) | [`rust-1.100/`](rust/rust-1.100/README.md) | [`quality.md`](rust/quality.md) | ✅ |
+| [`swift/`](swift/README.md) | [`swift-6.4/`](swift/swift-6.4/README.md) | [`quality.md`](swift/quality.md) | ✅ |
+| [`swiftui/`](swiftui/README.md) | [`swiftui-27/`](swiftui/swiftui-27/README.md) | [`quality.md`](swiftui/quality.md) | ✅ |
+| [`android/`](android/README.md) | [`android-compose-1.13/`](android/android-compose-1.13/README.md) | [`quality.md`](android/quality.md) | ✅ |
+| [`dart/`](dart/README.md) | [`dart-3.14/`](dart/dart-3.14/README.md) | [`quality.md`](dart/quality.md) | ✅ |
+| [`flutter/`](flutter/README.md) | [`flutter-3.50/`](flutter/flutter-3.50/README.md) | [`quality.md`](flutter/quality.md) | ✅ |
+| [`react-native/`](react-native/README.md) | [`react-native-0.88/`](react-native/react-native-0.88/README.md) | [`quality.md`](react-native/quality.md) | ✅ |
+| [`electron/`](electron/README.md) | [`electron-45/`](electron/electron-45/README.md) | [`quality.md`](electron/quality.md) | ✅ |
+| [`tauri/`](tauri/README.md) | [`tauri-2/`](tauri/tauri-2/README.md) | [`quality.md`](tauri/quality.md) | ✅ |
+| [`webextensions/`](webextensions/README.md) | [`webextensions-mv3/`](webextensions/webextensions-mv3/README.md) | [`quality.md`](webextensions/quality.md) | ✅ |
+| [`python/`](python/README.md) | [`python-3.15/`](python/python-3.15/README.md) | [`quality.md`](python/quality.md) | ✅ |
+| [`go/`](go/README.md) | [`go-1.27/`](go/go-1.27/README.md) | [`quality.md`](go/quality.md) | ✅ |
+| [`nodejs/`](nodejs/README.md) | [`nodejs-26/`](nodejs/nodejs-26/README.md) | [`quality.md`](nodejs/quality.md) | ✅ |
+| [`java/`](java/README.md) | [`java-25/`](java/java-25/README.md) | [`quality.md`](java/quality.md) | ✅ |
+| [`django/`](django/README.md) | [`django-6.1/`](django/django-6.1/README.md) | [`quality.md`](django/quality.md) | ✅ |
+| [`fastapi/`](fastapi/README.md) | [`fastapi-0.165/`](fastapi/fastapi-0.165/README.md) | [`quality.md`](fastapi/quality.md) | ✅ |
+| [`spring-boot/`](spring-boot/README.md) | [`spring-boot-4.2/`](spring-boot/spring-boot-4.2/README.md) | [`quality.md`](spring-boot/quality.md) | ✅ |
+| [`angular/`](angular/README.md) | [`angular-22/`](angular/angular-22/README.md) | [`quality.md`](angular/quality.md) | ✅ |
+| [`sveltekit/`](sveltekit/README.md) | [`sveltekit-3/`](sveltekit/sveltekit-3/README.md) | [`quality.md`](sveltekit/quality.md) | ✅ |
+| [`aspnet-core/`](aspnet-core/README.md) | [`aspnet-core-10/`](aspnet-core/aspnet-core-10/README.md) | [`quality.md`](aspnet-core/quality.md) | ✅ |
