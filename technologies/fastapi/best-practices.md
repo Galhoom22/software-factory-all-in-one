@@ -1,0 +1,32 @@
+# FastAPI — best practices (modern baseline)
+
+Defaults for agents writing **FastAPI** services under this pack, with the [`python/`](../python/README.md) pack. Version notes live in [`fastapi-0.165/`](fastapi-0.165/README.md).
+
+## 1. `async def` or `def` ([Concurrency and async](https://fastapi.tiangolo.com/async/))
+
+- Use `async def` for a path operation that awaits async libraries; use plain `def` when it calls blocking libraries. FastAPI runs plain `def` path operations — and plain `def` dependencies — in an external threadpool so they do not block the server.
+- Never call blocking I/O inside `async def`; it blocks the event loop for every request. When unsure, use plain `def`.
+
+## 2. Structure
+
+- Split the app into modules with **`APIRouter`** and `include_router` ([Bigger applications](https://fastapi.tiangolo.com/tutorial/bigger-applications/)).
+- Share request-scoped logic (authentication, database sessions, pagination) through **dependencies** declared with `Annotated[T, Depends(...)]` ([Dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/)).
+- Validate input with Pydantic models and declare an **output model** (`response_model` or the return type): FastAPI limits and filters the response to it, which the docs call particularly important for security ([Response model](https://fastapi.tiangolo.com/tutorial/response-model/)).
+
+## 3. Security ([OAuth2 with JWT](https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/))
+
+- Store only password **hashes**, made with `pwdlib` and the recommended **Argon2** algorithm; never plaintext.
+- Sign tokens with **PyJWT**, keep the signing key secret, and give tokens an expiry.
+- Configure CORS with explicit origins: the `"*"` wildcard excludes everything involving credentials, such as cookies and `Authorization` headers ([CORS](https://fastapi.tiangolo.com/tutorial/cors/)).
+- Set request-body and form-parsing size limits, configurable since 0.164 and 0.165 ([release notes](https://fastapi.tiangolo.com/release-notes/)).
+- Disable the docs UIs in environments that must not expose them by setting `openapi_url=None` (same page).
+
+## 4. Settings and data
+
+- Load configuration with **`pydantic-settings`** (`BaseSettings`) from environment variables ([Settings](https://fastapi.tiangolo.com/advanced/settings/)).
+- The official SQL tutorial uses **SQLModel** (built on SQLAlchemy and Pydantic) with a session provided by a dependency ([SQL databases](https://fastapi.tiangolo.com/tutorial/sql-databases/)).
+
+## 5. Testing and deployment
+
+- Test with **`TestClient`** and pytest ([Testing](https://fastapi.tiangolo.com/tutorial/testing/)).
+- Plan deployment around HTTPS termination, running on start-up, restarts, replication across processes, memory use and pre-start steps such as migrations ([Deployment concepts](https://fastapi.tiangolo.com/deployment/concepts/)).
