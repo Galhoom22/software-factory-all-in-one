@@ -24,7 +24,7 @@ Defaults for agents writing **Spring Boot** services under this pack, with the [
 
 ## 5. Threads ([Task execution and scheduling](https://docs.spring.io/spring-boot/reference/features/task-execution-and-scheduling.html))
 
-- On Java 21+, `spring.threads.virtual.enabled=true` switches the auto-configured task executor and scheduler to virtual threads.
+- On Java 21+, `spring.threads.virtual.enabled=true` switches the auto-configured task executor and scheduler to virtual threads. A non-web app whose remaining threads are virtual can exit after start-up, so set `spring.main.keep-alive=true` when it must keep running ([SpringApplication](https://docs.spring.io/spring-boot/reference/features/spring-application.html)).
 
 ## 6. Testing ([Testing](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html))
 

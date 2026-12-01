@@ -17,5 +17,5 @@ Re-verify on [developer.apple.com](https://developer.apple.com/documentation/swi
 | Xcode 27.2 release notes | https://developer.apple.com/documentation/xcode-release-notes/xcode-27_2-release-notes | 2026-12-01 |
 | Human Interface Guidelines | https://developer.apple.com/design/human-interface-guidelines | 2026-12-01 |
 
-**Pinned at check:** Xcode **27.2** with the **27.2** SDKs and Swift 6.4; App Store minimum **Xcode 26 / 26 SDKs**.  
+**Pinned at check:** Xcode **27.2** with the **27.2** SDKs and Swift 6.4; App Store minimum **Xcode 26 / 26 SDKs** for iOS, iPadOS, tvOS, visionOS and watchOS uploads.  
 **Context7 library ID:** not yet verified — resolve on first use and record it here upstream.

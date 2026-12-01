@@ -71,7 +71,7 @@ This document defines **why** the product exists: the business problem, objectiv
 
 ## 11. Risks
 
-Method: factory `07-judgment/compliance-ethics-risk.md` § The product risk register. Score = likelihood (1–5) × impact (1–5); High ≥ 15, Medium 6–14, Low ≤ 5. Accepting a High risk needs a dated owner decision in DECISIONS.
+Method: factory [`07-judgment/compliance-ethics-risk.md`](../software-factory-all-in-one/07-judgment/compliance-ethics-risk.md#the-product-risk-register-every-product-kept-current) § The product risk register. Default scale when the product has none of its own: score = likelihood (1–5) × impact (1–5); High ≥ 15, Medium 6–14, Low ≤ 5. Accepting a High risk needs a dated owner decision in DECISIONS.
 
 **Risk appetite:** {{WHAT_THIS_PRODUCT_WILL_NOT_ACCEPT}}
 

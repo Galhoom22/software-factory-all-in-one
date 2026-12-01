@@ -23,7 +23,7 @@
 ## Product vs pack
 
 - **SDK and deployment target are separate pins.** The SDK sets which APIs you can call; the minimum deployment target sets which devices run the app. Observation needs iOS 17 / macOS 14 or later ([migration article](https://developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro)); the new navigation types need iOS 16 / macOS 13 or later ([Migrating to new navigation types](https://developer.apple.com/documentation/swiftui/migrating-to-new-navigation-types)). APIs newer than the deployment target need `if #available`.
-- App Store Connect requires uploads built with Xcode 26 or later and the 26 SDKs (since 2026-04-28), and iOS / iPadOS apps that target iOS 13 or later (since 2026-09-09) ([Upcoming requirements](https://developer.apple.com/news/upcoming-requirements/)). Re-read that page before every release.
+- App Store Connect requires iOS, iPadOS, tvOS, visionOS and watchOS uploads built with Xcode 26 or later and the 26 SDKs (since 2026-04-28; macOS apps have a lower minimum — [Upload builds](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/)), and iOS / iPadOS apps that target iOS 13 or later (since 2026-09-09) ([Upcoming requirements](https://developer.apple.com/news/upcoming-requirements/)). Re-read that page before every release.
 - UIKit and AppKit stay valid where the product needs them; this pack does not mandate rewriting them.
 
 ## Related

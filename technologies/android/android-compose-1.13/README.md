@@ -5,7 +5,7 @@
 **Play minimum:** target API **36** for new apps and updates since 2026-08-31 ([target API requirement](https://developer.android.com/google/play/requirements/target-sdk))  
 **Checked:** 2026-12-01
 
-**Also note:** pin library versions through the BOM only; the BOM maps to stable versions of the Compose libraries ([Compose BOM](https://developer.android.com/develop/ui/compose/bom)). When the next Compose line ships, add a new slice instead of editing this one in place.
+**Also note:** take every Compose library version from the BOM, which maps to stable versions of the Compose libraries ([Compose BOM](https://developer.android.com/develop/ui/compose/bom)); dependencies the BOM does not cover, such as `lifecycle-runtime-compose` and Navigation 3, still need explicit version pins (in the version catalog). When the next Compose line ships, add a new slice instead of editing this one in place.
 
 ## Files
 

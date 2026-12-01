@@ -5,7 +5,7 @@ Defaults for agents writing **Java** under this pack. Feature status comes from 
 ## 1. Release line
 
 - Build products on the **LTS** line (Java 25 today) unless an ADR accepts upgrading every six months ([support roadmap](https://www.oracle.com/java/technologies/java-se-support-roadmap.html)).
-- Use only **final** features in production code; preview and incubator features need `--enable-preview` and can change.
+- Use only **final** features in production code; preview features need `--enable-preview`, incubator modules need `--add-modules`, and both can change.
 
 ## 2. Modern language (final features)
 

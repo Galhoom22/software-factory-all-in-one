@@ -21,7 +21,7 @@
 
 ## Product vs pack
 
-- Pin the interpreter version in `pyproject.toml` (`requires-python`) and in CI; a branch receives bugfixes and then security fixes for a limited period shown on the [versions page](https://devguide.python.org/versions/).
+- Pin the interpreter in your environment tooling and CI, and declare the supported range with `requires-python` in `pyproject.toml`, which states compatibility but does not choose the interpreter ([core metadata](https://packaging.python.org/en/latest/specifications/core-metadata/)); a branch receives bugfixes and then security fixes for a limited period shown on the [versions page](https://devguide.python.org/versions/).
 - Stack choice stays [`stack-selection.md`](../../07-judgment/stack-selection.md) + product ADR.
 
 ## Related

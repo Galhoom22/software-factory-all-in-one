@@ -661,12 +661,13 @@ if (!HIDDEN_CHAR.test(`a${chr(0x200b)}b`) || !HIDDEN_CHAR.test(chr(0x202e)) || H
   const { hosts } = JSON.parse(read(path.join(playbookRoot, "scripts", "untrusted-source-hosts.json")));
   const untrustedHost = (url) => {
     let host;
-    try { host = new URL(url).hostname.toLowerCase(); } catch { return null; }
+    try { host = new URL(url).hostname.toLowerCase().replace(/\.$/, ""); } catch { return null; } // "medium.com." is the same host
     return hosts.find((h) => host === h || host.endsWith(`.${h}`)) ?? null;
   };
   const linksIn = (line) => [...line.matchAll(/https?:\/\/[^\s)<>\]"'`]+/gi)].map((m) => m[0]); // schemes are case-insensitive
   if (untrustedHost("https://dev.to/x") !== "dev.to" || untrustedHost("https://blog.medium.com/a") !== "medium.com" || untrustedHost("https://developer.android.com/x") || untrustedHost("https://notx.com/a")) fail("untrustedHost self-test failed");
   if (linksIn("see HTTPS://DEV.TO/x and Http://Medium.com/y").map(untrustedHost).join(",") !== "dev.to,medium.com") fail("linksIn self-test failed (uppercase schemes must be caught)");
+  if (untrustedHost("https://medium.com./a") !== "medium.com" || untrustedHost("https://blog.medium.com./a") !== "medium.com" || untrustedHost("https://notx.com./a")) fail("untrustedHost self-test failed (a terminal DNS dot must be caught)");
   (function walkLinks(dir) {
     for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
       if (ent.name === ".git" || ent.name === "node_modules") continue;

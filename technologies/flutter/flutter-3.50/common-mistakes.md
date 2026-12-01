@@ -26,4 +26,4 @@
 | Staying on old Flutter or old pinned dependencies | Missed security fixes; updates ship only for the current stable | Upgrade regularly; re-check pins ([Security](https://docs.flutter.dev/security)) |
 | Migrating to built-in Kotlin in a project that does not apply the Kotlin Gradle Plugin | A migration the project does not need | Only projects that already use KGP migrate ([built-in Kotlin migration](https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin)) |
 | Forgetting the platform store rules | Rejected uploads | Follow [`android/`](../../android/README.md) and [`swiftui/`](../../swiftui/README.md) for target API, Xcode and privacy manifests |
-| Text and controls below 4.5:1 contrast or tap targets under 48 × 48 | Unusable for many people | Meet the accessibility baseline ([Accessibility](https://docs.flutter.dev/ui/accessibility)) |
+| Text and controls below 4.5:1 contrast or tap targets under 48 × 48 logical pixels | Unusable for many people | Meet the accessibility baseline ([Accessibility](https://docs.flutter.dev/ui/accessibility)) |

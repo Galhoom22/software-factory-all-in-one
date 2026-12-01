@@ -11,7 +11,7 @@ Source: [`07-judgment/code-quality.md`](../../07-judgment/code-quality.md).
 | Names reveal intent | Routes and components named for the domain |
 | Functions do one thing | Small components; data in `load`; mutations in form actions |
 | One source of truth | `$state` owned by one component; `$derived` for the rest; no state-syncing effects |
-| Secrets never reach the client | `$app/env/private` and `.server` modules only ([Server-only modules](https://svelte.dev/docs/kit/server-only-modules)) |
+| Secrets never reach the client | `$app/env/private` and `.server` modules only, and no private value in data a server `load` or action returns, because it is serialized to the browser ([Server-only modules](https://svelte.dev/docs/kit/server-only-modules), [Loading data](https://svelte.dev/docs/kit/load)) |
 | Errors are part of the design | `fail(...)` for validation; `handleError` for the rest |
 
 ## 2. Architecture

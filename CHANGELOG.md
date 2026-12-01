@@ -13,7 +13,7 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 - `CONTRIBUTING.md` § Sources and evidence (SF-37): every fact added to the kit is proved by a trusted (tier 1 primary, tier 2 recognised publisher), relevant and current source read in the same session and cited with a check date; blogs on third-party platforms, forums, social media, tutorials and AI answers are never evidence. `AGENTS.md` hard rule 7, an `EXCELLENCE.md` dimension and the technology pack template carry it.
 - `check-structure`: fails a kit Markdown link to a host in `scripts/untrusted-source-hosts.json`, with a self-test.
 - `DECISIONS.md`: SF-37.
-- `07-judgment/data-protection.md` (SF-38): leak prevention by design (inventory and minimisation, encryption with separate keys, secrets, object-level and tenant authorisation, configuration, supply chain, log hygiene, detection, tested offline or immutable backups) and a breach playbook (confirm and start the clock, contain, preserve evidence, assess risk to people, notify per market — GDPR 72 hours and the individual-notice exceptions — recover, learn) with a register of every breach. Sourced from NIST SP 800-61 Rev. 3, NIST CSF 2.0, EDPB Guidelines 9/2022, the OWASP Top 10:2025 and cheat sheets, and CISA. Router row added; `incident-response.md` and `threat-modeling.md` link it.
+- `07-judgment/data-protection.md` (SF-38): leak prevention by design (inventory and minimisation, encryption with separate keys, secrets, object-level and tenant authorisation, configuration, supply chain, log hygiene, detection, tested offline or immutable backups) and a breach playbook (confirm and start the clock, preserve evidence in minutes, contain, assess risk to people, notify per market — GDPR 72 hours and the individual-notice exceptions — recover, learn) with a register of every breach. Sourced from NIST SP 800-61 Rev. 3, NIST CSF 2.0, EDPB Guidelines 9/2022, the OWASP Top 10:2025 and cheat sheets, and CISA. Router row added; `incident-response.md` and `threat-modeling.md` link it.
 - `07-judgment/compliance-ethics-risk.md` § The product risk register (SF-38): risk appetite, ten categories including positive risk, one likelihood × impact scale, owner-only acceptance of High risk, and an owner, proof and review date per risk, aligned with CSF 2.0 GOVERN.
 - `templates/docs/SECURITY.md` § 15 Data Protection and Breach Response (DP-01 to DP-09) and a pre-launch checklist line; the old § 15–16 become § 16–17. `templates/docs/BRD.md` § 11 Risks is now a register. Products seeded earlier add both by hand.
 - `DECISIONS.md`: SF-38. Judgment guides 40 → 41.
@@ -41,11 +41,12 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 - Coverage: iOS native 8 → 55 %, Android native 20 → 58 %, cross-platform mobile 16 → 55 %, hybrid desktop 26 → 62 %, browser extensions 12 → 62 %, web apps 85 → 88 %, HTTP APIs 88 → 92 %, CLI and developer tools 36 → 50 %, ML 40 → 45 %, industry-surface breadth ~27 → ~38 %, studio default ~83 → ~86 %; technology packs 19 → 38. The Kotlin pack points Android work to the new pack.
 
-- `06-LESSONS.md`: an AI reviewer's green check is not "no findings" (automated merges count its inline comments and hold while any remain), and gates that match URLs match them case-insensitively.
+- `06-LESSONS.md`: an AI reviewer's green check is not "no findings" (automated merges count its inline comments and the findings its review summaries list, and hold while any remain), holds them while the review was skipped, and gates that match URLs match them case-insensitively and ignore a terminal DNS dot.
 
 ### Fixed
 
 - `07-judgment/context-window.md` cites the primary source for the memory-pointer pattern instead of a third-party blog post.
+- The new technology packs, before release: over 100 AI-review findings, each checked against the official page and fixed, mostly missing conditions on advice that is only safe in some cases (zoneless migration, server-side XSRF, `UseRateLimiter`, `check --deploy --fail-level WARNING`, bulk writes skipping `save()`, direct `Response` objects skipping FastAPI's output filter, Starlette's credentialed wildcard CORS, `./...` for Go checks, `-P` versus `-I`, scoped values and executors, records and JPA entities, SvelteKit 3 `#lib` and `src/env`, Chrome's `devtools_page` namespace gap).
 
 ## [2.15.0] - 2026-12-01
 

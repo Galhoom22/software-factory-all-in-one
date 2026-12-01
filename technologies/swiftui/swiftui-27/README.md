@@ -2,7 +2,7 @@
 
 **SDKs:** iOS, iPadOS, macOS, watchOS, tvOS and visionOS **27.2**, shipped in Xcode **27.2** with Swift 6.4 — [release notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_2-release-notes)  
 **What changed:** [SwiftUI updates](https://developer.apple.com/documentation/updates/swiftui) (June 2026 and September 2026 entries)  
-**Store minimum at check:** Xcode 26 and the 26 SDKs — [Upcoming requirements](https://developer.apple.com/news/upcoming-requirements/)  
+**Store minimum at check:** Xcode 26 and the 26 SDKs for iOS, iPadOS, tvOS, visionOS and watchOS uploads — [Upcoming requirements](https://developer.apple.com/news/upcoming-requirements/)  
 **Checked:** 2026-12-01
 
 **Also note:** several June 2026 changes apply only when the project is built with Xcode 27 or later (for example `@State` using the `State()` macro and `ContentBuilder`). When the next SDK line ships, add a new slice instead of editing this one in place.

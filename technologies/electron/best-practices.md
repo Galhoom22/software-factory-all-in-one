@@ -16,7 +16,7 @@ The [security checklist](https://www.electronjs.org/docs/latest/tutorial/securit
 8. Disable or limit navigation and the creation of new windows; never pass untrusted content to `shell.openExternal`.
 9. **Validate the sender of every IPC message.**
 10. Prefer a custom protocol over `file://`.
-11. Review which **fuses** you can turn off (for example `runAsNode`) and turn on cookie encryption ([Fuses](https://www.electronjs.org/docs/latest/tutorial/fuses)).
+11. Review which **fuses** you can turn off (for example `runAsNode`, but only after moving any `child_process.fork` use to a utility process, because `fork` throws with that fuse off) and turn on cookie encryption ([Fuses](https://www.electronjs.org/docs/latest/tutorial/fuses)).
 12. **Never expose Electron APIs, especially IPC, to untrusted web content:** a preload script exposes narrow functions through `contextBridge`, never `ipcRenderer` itself or its event callbacks, because the event object gives access to the whole IPC system.
 13. Use a current version of Electron; only the latest three stable majors are supported ([support policy](https://www.electronjs.org/docs/latest/tutorial/electron-timelines)).
 

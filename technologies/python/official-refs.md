@@ -16,5 +16,5 @@ Re-verify on [docs.python.org](https://docs.python.org/3/) when bumping. Prefer 
 | Logging HOWTO | https://docs.python.org/3/howto/logging.html | 2026-12-01 |
 | Security considerations (standard library) | https://docs.python.org/3/library/security_warnings.html | 2026-12-01 |
 
-**Pinned at check:** **3.15.2**; 3.15 in bugfix status (3.13 and 3.14 also in bugfix).  
+**Pinned at check:** **3.15.2**; 3.15 in bugfix status (3.14 also in bugfix; 3.13 in security).  
 **Context7 library ID:** not yet verified — resolve on first use and record it here upstream.

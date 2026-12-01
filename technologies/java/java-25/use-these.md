@@ -4,7 +4,7 @@ Prefer on JDK **25** unless the product ADR pins another line. Each row names th
 
 | Prefer | Final in | Why / source |
 |--------|----------|--------------|
-| Records for data carriers | 16 | Concise, immutable value types ([JEP 395](https://openjdk.org/jeps/395)) |
+| Records for data carriers | 16 | Concise, shallowly immutable value types; copy mutable components such as lists defensively ([JEP 395](https://openjdk.org/jeps/395)) |
 | Sealed interfaces and classes | 17 | Closed hierarchies the compiler can check ([JEP 409](https://openjdk.org/jeps/409)) |
 | Pattern matching for `switch` and record patterns | 21 | Exhaustive, readable branching ([JDK 21](https://openjdk.org/projects/jdk/21/)) |
 | Sequenced collections (`getFirst`, `getLast`, `reversed`) | 21 | One API for ordered collections (same page) |

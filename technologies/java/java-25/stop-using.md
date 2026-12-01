@@ -6,10 +6,10 @@ Sources: [Secure Coding Guidelines for Java SE](https://www.oracle.com/java/tech
 
 | Stop using | Use instead |
 |------------|-------------|
-| Hand-written value classes with getters, `equals` and `hashCode` | Records |
+| Hand-written value classes with getters, `equals` and `hashCode` | Records, except where a framework needs a class: a record cannot be a Jakarta Persistence entity ([Jakarta Persistence 3.2](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2)) |
 | `instanceof` chains and visitor hierarchies for closed types | Sealed types with pattern-matching `switch` |
-| `ThreadLocal` for immutable request context | Scoped values |
-| Large platform-thread pools for blocking I/O | Virtual threads |
+| `ThreadLocal` for immutable request context | Scoped values within one dynamic scope; a task submitted to an ordinary executor does not see the binding, so pass or rebind the value there ([ScopedValue](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ScopedValue.html)) |
+| Large platform-thread pools for blocking I/O | Virtual threads, plus a `Semaphore` where the pool also limited concurrency ([Virtual threads](https://docs.oracle.com/en/java/javase/25/core/virtual-threads.html)) |
 | String-concatenated SQL | Parameterised statements (Guideline 3-2) |
 | Deserialising untrusted data without a filter | Serial filters, or a data-only format (Guideline 8-6) |
 | Sensitive data in exception messages or logs | Purged messages (Guidelines 2-1, 2-2) |
