@@ -12,7 +12,7 @@ When you need to learn whether something is worth building, run an **experiment*
 
 ## The only loop
 
-1. **Plan** in the planning repository: pick one actor, the most important one first (below).
+1. **Plan** in the planning repository: pick one actor, the most important one first, and gather its **complete** scope as one confirmed task list, never split into phases (both below).
 2. **Discuss** business and product until rules are written. Ask every blocking question for this actor **now**, each with a recommended default, so the design run below never has to stop.
 3. **Design production-ready in `project-ui/`, UI and UX only:** every screen, state, email, and rule for that actor at the **same bar as production** (millimetre-accurate), clickable and navigable end to end, with no logic behind it ([`03-PROTOTYPE.md`](03-PROTOTYPE.md) § Rules for Both Tracks). Run it to the end in one go (below), then hand the whole actor's UI to the person for review.
 4. **Implement** that actor, once the person approves its UI, in the implementation repositories (below) until done and correct, built from that approved UI.
@@ -23,7 +23,17 @@ Before step 1 the person has seen the first-contact tour and the planning phases
 
 ## Choose the first actor
 
-Start with the **most important actor**: the one the system cannot work without, whose data and actions every other actor depends on (for example the person who creates what the others act on). When two actors seem equal, take the one closer to the product's reason to exist and to its first paying or core user. Name it to the person in one plain line with the reason and a recommended default ("We start with X because nothing else works until X can …; OK?"), record it as the current actor in `requirements.md` and `docs/DECISIONS.md`, then move straight to its UI. Every other actor waits its turn.
+Start with the **most important actor**: the one the system cannot work without, whose data and actions every other actor depends on (for example the person who creates what the others act on). When two actors seem equal, take the one closer to the product's reason to exist and to its first paying or core user. Name it to the person in one plain line with the reason and a recommended default ("We start with X because nothing else works until X can …; OK?"), record it as the current actor in `requirements.md` and `docs/DECISIONS.md`, then gather its complete scope (next section) and move to its UI. Every other actor waits its turn.
+
+## An actor is one complete scope, never phases
+
+An actor is finished only when **everything** it will ever do in the product is finished. Its work is never split into "phase 1", "phase 2" or a roadmap of later releases; a product that did so believed its first actor was done while three later phases of the same actor were still unplanned (SF-39).
+
+- **Gather the whole scope first.** Before the design run, read every place the requirements mention this actor: current scope, roadmap, phases, "later", "future" and notes. Sort each item: it belongs to **this actor** (it joins this actor's scope now), to **another actor** (it waits in that actor's scope), or to **nobody yet** (an idea the person rejects or parks in `notes.md` with a dated decision). A roadmap phase or a "later" list never holds work for the actor in focus.
+- **Present the full task list and get it confirmed.** Show the person every task for the actor from start to end: screens and states, emails, rules, integrations, settings and data rights. Group the tasks, give the count, and ask once whether anything is missing. The confirmed list is the actor's definition of done.
+- **Track it as one scope.** Create every task on the confirmed list up front in the tracker (Jira or similar), under the actor. Never add a "phase 2" epic, release or label for the same actor. A time plan ("finish in one month") is set against the whole list, so its end date means the actor is finished from start to end.
+- **100% before the next actor.** The next actor's turn starts only when every task on the list is designed, implemented, integration-tested and verified. Never call or report an actor done while any of its tasks sits in a later phase, a backlog or a roadmap.
+- **A need found later** joins the same actor's list as a task, with a recorded decision; it never opens a phase of that actor.
 
 ## Design the actor's UI in one run
 
