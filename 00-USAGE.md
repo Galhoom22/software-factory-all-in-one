@@ -59,8 +59,8 @@ The agent must automatically:
 1. Read the whole file.
 2. Inspect this factory (`00-USAGE`, `01-STEPS`, `02-DELIVERY`, templates, …).
 3. Apply the **80/20** rule: smallest complete planning set for this project’s complexity.
-4. **Classify the business domains** ([`07-judgment/business-domains.md`](07-judgment/business-domains.md)): sub-domains marked Core, Supporting or Generic, and the matching industry verticals; open only those packs and carry their rules, best practices and common mistakes into the plan.
-5. **Check every launch market** ([`07-judgment/markets.md`](07-judgment/markets.md)): market fit, the law (each capability Allowed, Licensed, Restricted or Prohibited) and ethics, with the target audience written down; warn the person plainly and early when the idea does not fit a market or is not allowed there, and propose what would work.
+4. **Classify the business domains** ([`07-judgment/business-domains.md`](07-judgment/business-domains.md)), so the plan carries the rules and common mistakes of your industry.
+5. **Check every launch market** ([`07-judgment/markets.md`](07-judgment/markets.md)) for fit, law and ethics, and tell you plainly and early if the idea does not fit a market or is not allowed there, with what would work instead.
 6. **Advise and pin the stack** from requirements ([`07-judgment/stack-selection.md`](07-judgment/stack-selection.md)): constraints that bite → 2–3 options → one recommendation → specify language/frameworks/FE↔BE join/packages → architecture + earned patterns → ADR + SRS pin. Never claim one stack fits every product.
 7. Fill placeholders, instantiate templates, and run [`01-STEPS.md`](01-STEPS.md) in order (adapted to what the product needs).
 8. Produce a usable planning workspace (formal `requirements.md`, shared docs, agent rules, CI, prototype when UI exists, CI/CD phase A by default — see [`09-CI-CD.md`](09-CI-CD.md)).

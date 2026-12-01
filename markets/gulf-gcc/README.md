@@ -54,7 +54,8 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 
 | Activity | Class | Note |
 |----------|-------|------|
-| Gambling, betting, lotteries with stakes | Prohibited (UAE: only through its federal commercial-gaming licensing regime) | No-go for consumer apps except a confirmed UAE licence route. |
+| Gambling, betting, lotteries with stakes (outside the UAE) | Prohibited | No-go for consumer apps. |
+| Commercial gaming in the UAE | Licensed | Only through the federal commercial-gaming licensing regime; blocked until the licence is confirmed. |
 | Alcohol sales or promotion | Prohibited in Saudi Arabia and Kuwait; licensed elsewhere | Age and licence checks where licensed. |
 | Dating, romantic matchmaking | Restricted, high legal and ethical risk | Extramarital and same-sex relations are criminalised in several countries; user safety risk is severe. |
 | LGBT content and communities | Prohibited in several countries | Users can face prosecution; assess the risk to users. |

@@ -10,7 +10,7 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 
 ## Market snapshot
 
-- About 96 million internet users, roughly 82 % of the population, and more cellular connections than people (DataReportal, *Digital 2025: Egypt*). Usage is overwhelmingly on phones.
+- About 96 million internet users, roughly 82 % of the population, and cellular connections equal to about 99 % of the population (DataReportal, *Digital 2025: Egypt*). Usage is overwhelmingly on phones.
 - A young population, the largest Arabic-speaking market, concentrated in Greater Cairo, Alexandria and the Delta; quality of connectivity and logistics drops outside the large cities.
 - The Egyptian pound (EGP) has been devalued repeatedly since 2022; prices in foreign currency feel expensive and change, and price sensitivity is high across most consumer segments.
 - A large informal economy and many people without a bank card, alongside fast growth of mobile wallets and the national instant-payment network.
@@ -55,7 +55,7 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 | Activity | Class | Note |
 |----------|-------|------|
 | Gambling and betting with stakes | Prohibited | Do not build for Egyptian users. |
-| Crypto-asset trading, issuing or promotion | Prohibited without a central-bank licence | Treat as No-go unless a licensed route is confirmed. |
+| Crypto-asset trading, issuing or promotion | Licensed | Banned without a central-bank licence: the plan stays blocked until the licence or licensed route is confirmed in writing; building it without one is a crime. |
 | Payments, wallets, stored value | Licensed | Through a licensed bank or payment provider. |
 | Lending, buy-now-pay-later, microfinance | Licensed | Financial Regulatory Authority licence or licensed partner. |
 | Ride-hailing and delivery with drivers | Licensed | Transport law licence; driver vetting. |

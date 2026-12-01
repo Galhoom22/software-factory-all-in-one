@@ -54,9 +54,9 @@ test("trial is over one millisecond after it ends", () => {
 
 ## Review checklist
 
-- [ ] A test fails without the change and passes with it.
+- [ ] New behaviour and bug fixes: a test fails without the change and passes with it; refactors keep existing tests green.
 - [ ] Tests assert behaviour through public interfaces.
-- [ ] No test depends on real time, network, order or shared state.
+- [ ] No test depends on real time, order or shared state; unit tests use no network (integration tests may reach their own database and sandbox services).
 - [ ] High-risk paths have edge-case tests.
 
 ## Relations

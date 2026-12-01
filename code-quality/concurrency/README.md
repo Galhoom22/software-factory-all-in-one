@@ -54,7 +54,7 @@ if (updated.rowCount === 0) throw new SoldOutError(id);
 
 - [ ] No read-check-write sequence on shared data outside an atomic operation.
 - [ ] Retried operations are idempotent.
-- [ ] Events leave through an outbox or after commit.
+- [ ] Events that consumers depend on leave through an outbox (or an equivalent durable mechanism); after-commit publishing alone is only for events that may be lost.
 - [ ] Every started async operation is awaited, handled or explicitly queued.
 
 ## Relations

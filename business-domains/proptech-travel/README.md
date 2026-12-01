@@ -23,7 +23,7 @@ Open only after [`07-judgment/business-domains.md`](../../07-judgment/business-d
 - **Property and unit** — the bookable thing (a room type, a specific room, an apartment, a seat on a tour); know whether you sell **specific units** or **counts of a type**.
 - **Availability calendar** — per unit (or unit type) per night or time slot: available count, closed flags, minimum stay, arrival and departure restrictions.
 - **Rate plan** — price per night or slot, currency, occupancy rules, inclusions, cancellation policy, validity, and the channels it is sold on.
-- **Reservation** — guest, unit or type, dates as **local dates of the property** (check-in, check-out), occupancy, price breakdown and policy **snapshot**, source channel and the channel's reference, status.
+- **Reservation** — guest, unit or type, dates as **local dates of the property** (check-in, check-out) for nightly stays, or the booked **slot** (a slot reference or a zoned start time) for timed inventory such as tours, occupancy, price breakdown and policy **snapshot**, source channel and the channel's reference, status.
 - **Hold** — a temporary claim on availability during checkout, with an expiry.
 - **Channel mapping** — which internal unit and rate plan corresponds to which outside listing; sync status and last successful push.
 - **Lease** (long-term) — parties, term, rent schedule, deposit, renewals, notices.

@@ -45,8 +45,8 @@ console.log("payment failed " + JSON.stringify(req.body));
 
 // after
 logger.warn("payment.declined", {
-  requestId: ctx.requestId, orderId: order.id, provider: "card", reason: result.reason,
-});                                                // no card data, no personal data
+  requestId: ctx.requestId, orderId: order.id, provider: "card", reason: toDeclineCode(result.reason),
+});                                                // allow-listed code only: no card data, no personal data
 const config = AppConfig.parse(process.env);        // typed, validated at startup; throws on missing values
 ```
 
