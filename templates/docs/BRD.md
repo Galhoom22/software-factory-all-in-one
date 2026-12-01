@@ -71,7 +71,11 @@ This document defines **why** the product exists: the business problem, objectiv
 
 ## 11. Risks
 
-| Risk | Mitigation |
-|------|------------|
-| {{RISK}} | {{MITIGATION}} |
+Method: factory `07-judgment/compliance-ethics-risk.md` § The product risk register. Score = likelihood (1–5) × impact (1–5); High ≥ 15, Medium 6–14, Low ≤ 5. Accepting a High risk needs a dated owner decision in DECISIONS.
+
+**Risk appetite:** {{WHAT_THIS_PRODUCT_WILL_NOT_ACCEPT}}
+
+| ID | Category | Risk (cause → event → consequence) | L | I | Score | Treatment | Owner | Proof | Review | Status |
+|----|----------|-------------------------------------|---|---|-------|-----------|-------|-------|--------|--------|
+| R-01 | {{CATEGORY}} | {{RISK}} | {{L}} | {{I}} | {{SCORE}} | {{AVOID_REDUCE_SHARE_ACCEPT}} | {{OWNER}} | {{PROOF}} | {{YYYY-MM-DD}} | {{OPEN_OR_CLOSED}} |
 

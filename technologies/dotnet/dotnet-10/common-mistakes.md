@@ -28,6 +28,6 @@
 
 | Mistake | What goes wrong | Fix |
 |---------|-----------------|-----|
-| Treating this pack as ASP.NET expertise | Wrong middleware/Minimal API shapes | ASP.NET Learn / future aspnetcore pack |
+| Treating this pack as ASP.NET expertise | Wrong middleware/Minimal API shapes | The [`aspnet-core/`](../../aspnet-core/README.md) pack |
 | Ignoring C# pack | Pre-nullable language habits | Open [`../../csharp/`](../../csharp/README.md) |
 | Assuming the product is .NET without an ADR | Wrong stack | Product SRS; stack-selection ADR first |

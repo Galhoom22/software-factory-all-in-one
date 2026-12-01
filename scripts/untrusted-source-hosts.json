@@ -1,0 +1,31 @@
+{
+  "$comment": "SF-37 never-evidence hosts. check-structure fails a kit Markdown link to any of these hosts or their subdomains. They may lead you to a source; they never stand as one. Cite the primary page instead (CONTRIBUTING.md § Sources and evidence).",
+  "hosts": [
+    "medium.com",
+    "dev.to",
+    "hashnode.dev",
+    "substack.com",
+    "stackoverflow.com",
+    "stackexchange.com",
+    "superuser.com",
+    "serverfault.com",
+    "reddit.com",
+    "quora.com",
+    "youtube.com",
+    "youtu.be",
+    "x.com",
+    "twitter.com",
+    "facebook.com",
+    "instagram.com",
+    "tiktok.com",
+    "linkedin.com",
+    "geeksforgeeks.org",
+    "w3schools.com",
+    "tutorialspoint.com",
+    "javatpoint.com",
+    "programiz.com",
+    "baeldung.com",
+    "freecodecamp.org",
+    "alternativeto.net"
+  ]
+}

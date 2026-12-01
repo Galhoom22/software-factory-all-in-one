@@ -106,6 +106,7 @@ Score a change against these — not against marketing adjectives:
 | **Speed × quality** | One reference makes agents fast **and** high-quality; chat memory alone is not enough |
 | **Safety rails** | SECURITY / COMPLIANCE / ethics / candor hold; High risk is named and treated |
 | **Evidence** | Done needs proof (tests, CI, contract); no checklist theater |
+| **Sourced** | Every fact in the kit traces to a trusted, relevant and current source with a check date; memory, blogs and forums never count ([`CONTRIBUTING.md`](CONTRIBUTING.md#sources-and-evidence-sf-37), SF-37) |
 | **Proportional rigor** | Small products stay light; rigor grows with money/PII/API/public/booking (SF-08) |
 | **Agent-operable** | Context hygiene, handoffs, memory pointers; rules fit an LLM session (SF-09) |
 | **Forever-generic** | No product names, people, or tracker URLs in method/`templates/` |

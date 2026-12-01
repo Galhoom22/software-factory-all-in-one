@@ -49,6 +49,38 @@ Paths under `software-factory-all-in-one/technologies/`.
 | ✅ | .NET 10 version slice | `technologies/dotnet/dotnet-10/` | **88** | LTS TFM; SDK/CLI/host/DI; .NET 11 STS noted |
 | ✅ | Rust pack hub | `technologies/rust/` | **88** | doc.rust-lang.org/stable; Context7 `/rust-lang/rust` |
 | ✅ | Rust 1.100 + edition 2024 slice | `technologies/rust/rust-1.100/` | **88** | use / stop / mistakes; stable 1.100.0; edition 2024 |
+| ✅ | Swift pack hub | `technologies/swift/` | **88** | swift.org docs + API Design Guidelines; DocC JSON read path noted |
+| ✅ | Swift 6.4 slice | `technologies/swift/swift-6.4/` | **88** | use / stop / mistakes; stable 6.4.3; Swift 6 mode, approachable concurrency |
+| ✅ | SwiftUI pack hub | `technologies/swiftui/` | **88** | Observation, navigation, HIG, privacy manifest, App Review readiness |
+| ✅ | SwiftUI 27 SDK slice | `technologies/swiftui/swiftui-27/` | **88** | use / stop / mistakes; Xcode 27.2; June 2026 SwiftUI updates |
+| ✅ | Android pack hub | `technologies/android/` | **88** | Google's architecture recommendations, Compose, security, Play target API |
+| ✅ | Android Compose 1.13 slice | `technologies/android/android-compose-1.13/` | **88** | use / stop / mistakes; BOM 2026.11.01; target API 36 behaviours |
+| ✅ | Dart pack hub | `technologies/dart/` | **88** | Effective Dart with its DO/DON'T levels, lint sets, class modifiers |
+| ✅ | Dart 3.14 slice | `technologies/dart/dart-3.14/` | **88** | use / stop / mistakes; primary constructors, dot shorthands, SDK-constraint gating |
+| ✅ | Flutter pack hub | `technologies/flutter/` | **88** | Flutter team's architecture recommendations with levels, performance, accessibility |
+| ✅ | Flutter 3.50 slice | `technologies/flutter/flutter-3.50/` | **88** | use / stop / mistakes; `material_ui` / `cupertino_ui` migration, 3.44–3.50 deprecations |
+| ✅ | React Native pack hub | `technologies/react-native/` | **88** | Framework-first (Expo), New Architecture, performance, security, accessibility |
+| ✅ | React Native 0.88 slice | `technologies/react-native/react-native-0.88/` | **88** | use / stop / mistakes; 0.87 removals, 0.88 deprecations, Expo SDK 58 |
+| ✅ | Electron pack hub | `technologies/electron/` | **88** | The 20-item security checklist, process model, IPC, performance, signing and updates |
+| ✅ | Electron 45 slice | `technologies/electron/electron-45/` | **88** | use / stop / mistakes; 45.0 breaking changes, `safeStorage` async move |
+| ✅ | Tauri pack hub | `technologies/tauri/` | **88** | Trust boundary, capabilities and permissions, isolation pattern, CSP, signed updates |
+| ✅ | Tauri 2 slice | `technologies/tauri/tauri-2/` | **88** | use / stop / mistakes; v1 allowlist migration, async commands |
+| ✅ | Browser extensions pack hub | `technologies/webextensions/` | **88** | MV3 service workers, Chrome security guidance, cross-browser manifest, store policy |
+| ✅ | Manifest V3 slice | `technologies/webextensions/webextensions-mv3/` | **88** | use / stop / mistakes; MV2 removal, Chrome 148–153 changes |
+| ✅ | Python pack hub | `technologies/python/` | **88** | pyproject, PEP 8, typing, asyncio debug, standard-library security notes |
+| ✅ | Python 3.15 slice | `technologies/python/python-3.15/` | **88** | use / stop / mistakes; lazy imports, UTF-8 default, 3.14 t-strings |
+| ✅ | Go pack hub | `technologies/go/` | **88** | Effective Go, Code Review Comments, errors, context, govulncheck |
+| ✅ | Go 1.27 slice | `technologies/go/go-1.27/` | **88** | use / stop / mistakes; generic methods, json/v2, goroutine leak profile |
+| ✅ | Node.js pack hub | `technologies/nodejs/` | **88** | LTS policy, event loop, official threat list, permission model limits |
+| ✅ | Node.js 26 slice | `technologies/nodejs/nodejs-26/` | **88** | use / stop / mistakes; Temporal, 26.0.0 removals and deprecations |
+| ✅ | Java pack hub | `technologies/java/` | **88** | LTS roadmap, final-only features, Oracle secure-coding guidelines |
+| ✅ | Java 25 LTS slice | `technologies/java/java-25/` | **88** | use / stop / mistakes; JDK 21 and 25 finals, JDK 26–27 notes |
+| ✅ | Django pack hub + 6.1 slice | `technologies/django/` | **88** | Deployment checklist, security, ORM optimisation, async, Tasks; 6.1 fetch modes and email deprecations |
+| ✅ | FastAPI pack hub + 0.165 slice | `technologies/fastapi/` | **88** | async vs def threadpool, dependencies, output models, Argon2 + JWT, size limits, 0.x breaking changes |
+| ✅ | Spring Boot pack hub + 4.2 slice | `technologies/spring-boot/` | **88** | Java 17–27, Actuator exposure and sanitising, generated-user warning, virtual threads, test slices |
+| ✅ | Angular pack hub + 22 slice | `technologies/angular/` | **88** | Style guide, signals, zoneless default, control flow with track, Signal Forms, sanitisation, CSP and Trusted Types |
+| ✅ | SvelteKit pack hub + 3 slice | `technologies/sveltekit/` | **88** | Svelte 5 runes, server vs universal load, form actions, `$app/env/private`, CSRF and CSP, v3 migration |
+| ✅ | ASP.NET Core pack hub + 10 slice | `technologies/aspnet-core/` | **88** | Performance rules, Minimal API validation, Problem Details, secrets, HTTPS, rate limiting, OpenAPI 3.1 |
 | ❌ | Other stacks | — | **0** | Add on demand (owner pastes official docs URL → fill pack same session) |
 
 **Domain average (started packs only): ~89%.**
@@ -62,7 +94,7 @@ Paths under `software-factory-all-in-one/technologies/`.
 | Asks if TALL / VILT / PHP world is covered | Open `php-laravel-compositions.md`; deepen packs or fill listed gaps |
 | Pastes MDN JavaScript / ECMAScript docs | Deepen `javascript/` — do not fork a second JS bible |
 | Pastes TypeScript docs (typescriptlang.org/docs) | Deepen `typescript/` — do not fork a second TS bible |
-| Pastes Kotlin docs (kotlinlang.org/docs) | Deepen `kotlin/` — do not fork a second Kotlin bible; Compose / Ktor / Android get their own packs |
+| Pastes Kotlin docs (kotlinlang.org/docs) | Deepen `kotlin/` — do not fork a second Kotlin bible; Android and Compose live in `android/`; Ktor gets its own pack |
 | Pastes MDN HTML / WHATWG HTML docs | Deepen `html/` — do not fork a second HTML bible |
 | Pastes MDN CSS / W3C CSS Snapshot docs | Deepen `css/` (keep Tailwind pack for utilities) — do not fork a second CSS bible |
 | Pastes Inertia.js docs URL | Deepen `inertiajs/` — do not fork a second Inertia bible |
@@ -72,6 +104,11 @@ Paths under `software-factory-all-in-one/technologies/`.
 | Pastes Symfony docs URL | Deepen `symfony/` — do not fork a second Symfony bible |
 | Pastes Rust docs (doc.rust-lang.org/stable) | Deepen `rust/` — do not fork a second Rust bible |
 | Pastes C# / .NET Learn docs | Deepen `csharp/` / `dotnet/` — do not fork second bibles |
+| Pastes swift.org or Apple developer docs | Deepen `swift/` (language) or `swiftui/` (UI and Apple delivery) — do not fork second bibles |
+| Pastes developer.android.com docs | Deepen `android/` (keep `kotlin/` for the language) — do not fork a second Android bible |
+| Pastes dart.dev, docs.flutter.dev, reactnative.dev or docs.expo.dev docs | Deepen `dart/`, `flutter/` or `react-native/` — do not fork second bibles |
+| Pastes electronjs.org, v2.tauri.app, developer.chrome.com/docs/extensions or MDN WebExtensions docs | Deepen `electron/`, `tauri/` or `webextensions/` — do not fork second bibles |
+| Pastes docs.python.org, go.dev, nodejs.org or openjdk.org docs | Deepen `python/`, `go/`, `nodejs/` or `java/` — do not fork second bibles |
 | Add Laravel / Next.js | Create `technologies/<slug>/` from README template; pin official version |
 | Product still on older PHP / CSS / JS engines | Keep SRS pin; use pack as upgrade guide, not silent bump |
 

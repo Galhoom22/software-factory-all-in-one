@@ -21,6 +21,7 @@ Start at [`ARCHITECTURE.md`](ARCHITECTURE.md) § 1 and follow one route. Open a 
 4. **Never paste or write back a tool's compressed or elided view of a file.** Edit with exact replacements and review net deletions before committing.
 5. **Templates use product coordinates** ([`ARCHITECTURE.md`](ARCHITECTURE.md) § 4).
 6. **Candor** ([SF-07](DECISIONS.md#sf-07-candor)): refuse a change that would lower professionalism and propose a better one.
+7. **Sourced or left out** ([SF-37](DECISIONS.md#sf-37-nothing-enters-the-kit-without-a-trusted-relevant-and-current-source)): every fact you add is proved by a trusted, relevant and current source you read this session, cited with a check date ([`CONTRIBUTING.md`](CONTRIBUTING.md#sources-and-evidence-sf-37)). Never cite memory, a blog, a forum or an AI answer.
 
 ## Before you finish
 
