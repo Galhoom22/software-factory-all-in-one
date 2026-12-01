@@ -11,7 +11,7 @@ Sources: [Effective Dart: Usage](https://dart.dev/effective-dart/usage), [Effect
 | `late` fields you need to test for initialisation | A nullable field, or initialise in the initialiser list |
 | `.length == 0` | `isEmpty` / `isNotEmpty` |
 | `List.from()` when the type does not change | `toList()` |
-| `cast()` to filter a mixed collection | `whereType()` only when dropping mismatched elements is intended; use a correctly typed collection, or `cast().toList()` when every element must be checked up front, because `cast()` alone throws only when an invalid element is accessed ([Iterable.cast](https://api.dart.dev/dart-core/Iterable/cast.html)) |
+| `cast()` to filter a mixed collection | `whereType()` only when dropping mismatched elements is intended; use a correctly typed collection, or `cast<T>().toList()` / `List<T>.from(...)` with the intended type `T` when every element must be checked up front, because `cast()` alone throws only when an invalid element is accessed ([Iterable.cast](https://api.dart.dev/dart-core/Iterable/cast.html)) |
 | `Iterable.forEach()` with a function literal | A `for`-in loop |
 | A lambda that only forwards its arguments | A tear-off |
 | `catch (e)` with no `on` clause that swallows the error | `on SpecificException catch (e)`, and `rethrow` |
