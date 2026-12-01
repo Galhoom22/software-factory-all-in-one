@@ -105,6 +105,9 @@ Last full audit: **2026-11-23**. Domain files hold the line-by-line detail.
 | DSA / Big-O on hot paths | `07-judgment/dsa-performance` + day pipeline | ✅ ~90% |
 | Payments / webhooks | `07-judgment/payments` + SECURITY/COMPLIANCE templates | ✅ ~88% |
 | Playwright E2E | `07-judgment/playwright-e2e` + FE TESTING + CI | ✅ ~88% |
+| Business domain classification / industry vertical rules | `07-judgment/business-domains` + `business-domains/` (SF-34) | ✅ ~80% |
+| Market fit, target audience, laws by country, "will this work there?" | `07-judgment/markets` + `markets/` (SF-35) | ✅ ~78% |
+| Clean code / SOLID / code-quality bar | `07-judgment/code-quality` + `code-quality/` (SF-36) | ✅ ~86% |
 | Design patterns | `07-judgment/design-patterns` | ✅ ~85% |
 | AI system design / golden set | `07-judgment/ai-system-design` + `docs/AI.md` | ✅ ~88% |
 | Enterprise system design (boundaries) | `07-judgment/enterprise-system-design` + day high-stakes | ✅ ~90% |

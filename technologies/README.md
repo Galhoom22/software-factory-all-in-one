@@ -15,7 +15,7 @@
 | Need | How the library meets it |
 |------|--------------------------|
 | Latest standards / modern syntax | Version slice `use-these.md` + `stop-using.md`; **automatic** re-check of official docs before coding |
-| Clean Code | Each pack’s `quality.md` + always-on `clean-code` rules |
+| Clean Code | Each pack’s `quality.md` (the stack form) + the always-on, stack-neutral [`07-judgment/code-quality.md`](../07-judgment/code-quality.md) and its [`code-quality/`](../code-quality/README.md) packs |
 | Clean / modular architecture | `quality.md` + product `ARCHITECTURE.md` (framework pack when present) |
 | Good design patterns | Link to [`07-judgment/design-patterns.md`](../07-judgment/design-patterns.md) — problem→naive→enhance; no pattern-for-show |
 | Auto search without owner ask | **Hard rule below** — Context7 / official vendor pages every non-trivial coding session on that stack |

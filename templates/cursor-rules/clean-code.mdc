@@ -52,3 +52,7 @@ If a SOLID move needs a new interface, package, or pattern and the task does not
 - Prefer a short, complete diff over a redesign narrative.
 - If two designs are equal size, pick the one that is clearer and safer on edge cases.
 - Say in one line if you skipped a heavier pattern or refactor on purpose (YAGNI / Ponytail).
+
+## Full reference
+
+This file is the short always-on form. The complete, stack-neutral bar (core rules, the pre-write and self-review checklists) is `software-factory-all-in-one/07-judgment/code-quality.md`; open the matching `software-factory-all-in-one/code-quality/<topic>/` pack (naming, functions, error handling, SOLID, separation of concerns, object-oriented design, testability, concurrency, secure coding, …) when its rule is in play.

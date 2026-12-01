@@ -11,8 +11,11 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 | **Always on** — any change you are about to call done | [`verification-engineering.md`](verification-engineering.md) | 08 closeout · 04 § Verification |
 | **Always on** — long sessions, large outputs, handoffs, a fresh chat | [`context-window.md`](context-window.md) | 08 context hygiene |
 | **Always on** — an ask that could lower professionalism, break law or ethics, or add unmanaged High risk | [`compliance-ethics-risk.md`](compliance-ethics-risk.md) | Candor · product COMPLIANCE |
+| **Always on** — writing or changing code in any language (clean code, SOLID, separation of concerns, object-oriented design, testability, maintainability, scalability, concurrency, secure coding) | [`code-quality.md`](code-quality.md) → the [`code-quality/`](../code-quality/README.md) packs its rules name | 08 build and review · technologies `quality.md` |
 | Code was written or changed | [`human-code-review.md`](human-code-review.md) | 08 review |
 | Non-trivial library or framework API on the pinned stack | [`context7-docs.md`](context7-docs.md) | 08 build · technology packs |
+| Planning a product from `my-project-requirements.md` (classify its business domains before the SRS), **or** a change touches an invariant of the product's recorded domain (a balance, stock, a health record, a tenant boundary) | [`business-domains.md`](business-domains.md) → at most 1–3 [`business-domains/`](../business-domains/README.md) packs | 00-USAGE step 3 · 01-STEPS step 1 · product DECISIONS |
+| The requirements name a launch market, country or audience, a market is added, **or** a change adds data collection, messaging, payments, AI decisions, user content or an age group | [`markets.md`](markets.md) (market-fit, legal and ethics checks; warns when an idea does not fit or is not allowed) → at most 1–3 [`markets/`](../markets/README.md) packs | 00-USAGE step 3 · 01-STEPS steps 1 and 8 · product BRD, COMPLIANCE, DECISIONS |
 | Choosing or changing a stack | [`stack-selection.md`](stack-selection.md) | 00-USAGE step 3 · 01-STEPS |
 | Studying competitors or claiming parity | [`competitor-recon.md`](competitor-recon.md) | 01-STEPS Phase 0 |
 | Writing architecture docs or a lasting decision | [`sad-adr.md`](sad-adr.md) | Product DECISIONS · SRS |
