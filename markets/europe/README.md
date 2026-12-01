@@ -103,10 +103,10 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 - [ ] Verdict, audience segments and capability classes recorded per launch country.
 - [ ] Records of processing, lawful bases, impact assessments and processor agreements in place.
 - [ ] Consent manager blocks non-essential tracking until consent; refusal is one click.
-- [ ] Consumer information, VAT-inclusive prices, withdrawal and refund flows meet EU and UK rules.
+- [ ] Consumer information, VAT-inclusive prices, withdrawal and refund flows meet the consumer rules of each launch market (EU, UK or Swiss, as applicable).
 - [ ] Accessibility verified on consumer flows.
 - [ ] Hosting region and international transfer mechanisms documented.
-- [ ] Every AI use case classified under the AI Act; transparency notices for chatbots and generated content.
+- [ ] Where the EU AI Act applies (EU users or EU market), every AI use case classified under it; elsewhere the local AI rules checked; transparency notices for chatbots and generated content.
 - [ ] Licences or licensed partners for payments, credit, crypto or gambling where used.
 
 ## Kit homes

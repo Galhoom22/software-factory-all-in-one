@@ -4,7 +4,7 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
-## [2.15.0] - 2026-11-30
+## [2.15.0] - 2026-12-01
 
 **Business domains classified early and loaded on demand** (SF-34), **every launch market checked for fit, law and ethics with a plain warning** (SF-35), and **one always-on, stack-neutral code-quality bar** (SF-36).
 
@@ -28,7 +28,7 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 - `00-USAGE.md` step 3 and `01-STEPS.md` step 1: classify the business domains and check every launch market before the stack and the features; `01-STEPS.md` step 8 starts legal research from the market packs.
 - `templates/requirements.md` § 1: a **Domain** line (verticals, Core, Supporting, Generic) and a **Market** line (markets, verdicts, audience). Products seeded earlier can add both by hand; nothing breaks without them.
 - `07-judgment/compliance-ethics-risk.md`: Markets first now classifies each capability per market and links `markets.md`.
-- `08-IMPLEMENTATION-DAY.md`, `07-judgment/human-code-review.md` and `technologies/README.md` apply and cite the code-quality bar; `technologies/README.md` no longer points to clean-code rules outside the kit. `templates/cursor-rules/clean-code.mdc` links the full reference; seeded products pick it up with `seed.mjs --update`.
+- `08-IMPLEMENTATION-DAY.md`, `07-judgment/human-code-review.md` and `technologies/README.md` apply and cite the code-quality bar; `technologies/README.md` no longer points to clean-code rules outside the kit. `templates/cursor-rules/clean-code.mdc` links the full reference; `seed.mjs --update` does not touch product files, so seeded products add that link to their `.cursor/rules/clean-code.mdc` by hand.
 - `ARCHITECTURE.md` routes, areas and the § 5 table, the `07-judgment/README.md` router, `README.md`, `llms.txt`, `scripts/seed.mjs` (`KIT_TOP`) and the coverage atlas list the new guides and libraries. Judgment guides: 37 → 40.
 
 ## [2.14.0] - 2026-11-30

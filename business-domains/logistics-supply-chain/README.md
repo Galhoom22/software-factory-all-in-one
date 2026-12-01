@@ -33,7 +33,7 @@ Open only after [`07-judgment/business-domains.md`](../../07-judgment/business-d
 
 1. **Shipment state machine** — for example `created → assigned → picked_up → in_transit → out_for_delivery → delivered`, with `failed_attempt`, `returned` and `cancelled`. Transitions are guarded (no `delivered` before `picked_up`); each one stores actor, time and location.
 2. **Assignment** — a job is assigned to one driver at a time; offers expire; accepting is an atomic compare-and-set on the job's state.
-3. **Out-of-order events** — order by device timestamp and sequence, drop duplicates by event ID, and never move a state backwards because a late event arrived.
+3. **Out-of-order events** — order by a monotonic sequence number within each device session (device clocks jump), keep the device time only as a reported value, write down the cross-device policy (usually server receive time, with no claim of a global order), drop duplicates by event ID, and never move a state backwards because a late event arrived.
 4. **Geofencing** — arrival and departure are derived with hysteresis (a radius plus a dwell time) so GPS jitter does not flap the state.
 5. **Proof of delivery** — required evidence is defined per shipment type; delivery without it is not `delivered`.
 6. **Warehouse moves** — every pick and put-away scans both the item and the bin; stock moves only through movement records that sum to the bin's quantity.

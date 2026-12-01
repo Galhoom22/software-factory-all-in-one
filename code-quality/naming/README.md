@@ -43,8 +43,8 @@ Code is read far more often than it is written. Every unclear name costs each fu
 function proc(d: any[], f: boolean) { return d.filter(x => f ? x.s === 1 : true); }
 
 // after
-function activeSubscriptions(subscriptions: Subscription[], onlyActive: boolean): Subscription[] {
-  return onlyActive ? subscriptions.filter(s => s.status === "active") : subscriptions;
+function activeSubscriptions(subscriptions: Subscription[]): Subscription[] {
+  return subscriptions.filter(s => s.status === "active"); // no flag: callers that want all pass the list on
 }
 ```
 

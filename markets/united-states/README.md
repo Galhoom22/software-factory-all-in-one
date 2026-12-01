@@ -48,7 +48,7 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 | Biometrics | State biometric laws (some with private rights of action) | Written notice and consent before collecting face or fingerprint templates; retention schedules. | States, private lawsuits |
 | Auto-renewal | State automatic-renewal laws | Clear terms before purchase, affirmative consent, reminders, online cancellation as easy as sign-up. | State attorneys general |
 | Accessibility | Americans with Disabilities Act (web guidance from the Department of Justice) and Section 508 for federal buyers | Accessible websites and apps; WCAG as the practical benchmark. | Department of Justice, courts |
-| Sales tax | State sales-tax laws with economic-nexus thresholds | Collect and remit sales tax in states where sales pass the threshold; digital goods taxed differently by state. | State revenue departments |
+| Sales tax | State sales-tax laws: physical-presence nexus and economic-nexus thresholds | Register, collect and remit in every state where you have a physical presence (an office, staff, stock) and in states where sales pass the threshold; digital goods taxed differently by state. | State revenue departments |
 | Sanctions and export | OFAC sanctions; export controls on encryption | Block sanctioned countries and persons; check encryption export classification for distributed software. | Treasury (OFAC), Commerce (BIS) |
 | AI | State AI and automated-decision laws, FTC enforcement on AI claims, sector rules | Disclose AI use where required, avoid discriminatory automated decisions, substantiate AI claims. Check current state laws. | FTC, states |
 | User content | Section 230; DMCA notice-and-takedown | Broad protection for hosting user content, but a registered agent and a takedown process are needed for copyright safe harbour. | Courts, Copyright Office |
@@ -58,7 +58,8 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 | Activity | Class | Note |
 |----------|-------|------|
 | Online gambling and sports betting | Licensed per state; prohibited in many states | Geolocation and age verification; sweepstakes rules differ by state. |
-| Money transmission, wallets, stored value | Licensed | State licences or a licensed partner; federal registration. |
+| Money transmission, wallets, open-loop stored value | Licensed | State licences or a licensed partner; federal registration. |
+| Closed-loop gift cards and credit (redeemable only for the issuer's own goods) | Restricted | Often outside money-transmission licensing, but gift-card, escheat and federal prepaid rules apply; confirm per state. |
 | Lending and credit decisions | Licensed / Restricted | State lending licences; fair-lending and credit-reporting rules. |
 | Crypto-assets | Licensed / Restricted | State licences and federal securities and commodities rules. |
 | Telehealth and prescribing | Licensed | Clinicians licensed in the patient's state; controlled-substance rules. |
@@ -70,7 +71,7 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 
 ## Infrastructure and delivery
 
-- Fast networks; iOS holds a large share of phones, so both platforms are required for consumer apps.
+- Fast networks; iOS holds a large share of phones, so a native consumer app usually needs both platforms. Pick web, one platform or both from the target audience and requirements.
 - Cloud regions in many states; residency is rarely required except by government and some regulated buyers (government security authorisation programmes).
 - Address and ZIP-code validation, time zones from Eastern to Hawaii, and state-specific rules in checkout.
 

@@ -63,7 +63,7 @@ Open only after [`07-judgment/business-domains.md`](../../07-judgment/business-d
 | Recalculate a past order from current prices | Snapshot every charged amount on the order |
 | Mark an order paid from the browser redirect | Mark paid only from a verified provider webhook ([`payments.md`](../../07-judgment/payments.md)) |
 | Keep stock as one number for all locations | Stock per variant per location, with reserved and available |
-| Let a refund exceed the captured amount | Sum refunds per order inside the refund transaction |
+| Let a refund exceed the captured amount | Lock the order (or atomically reserve the refundable amount) before summing its refunds, and test two concurrent partial refunds |
 | Show "only 2 left" or countdowns that are not true | Real stock and real deadlines only |
 
 ## Best practices

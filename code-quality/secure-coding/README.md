@@ -48,8 +48,8 @@ res.json(rows[0]);
 
 // after
 const id = InvoiceId.parse(req.params.id);                        // validate
-const invoice = await invoices.findForTenant(id, req.user.tenantId); // parameterised, object-level scope
-if (!invoice) throw new NotFoundError();                          // same response for missing and forbidden
+const invoice = await invoices.findForTenant(id, req.user.tenantId); // parameterised, tenant scope
+if (!invoice || !canRead(req.user, invoice)) throw new NotFoundError(); // object-level check; same response for missing and forbidden
 res.json(toInvoiceResponse(invoice));                             // allow-listed fields only
 ```
 

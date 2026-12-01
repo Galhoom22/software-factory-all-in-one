@@ -46,7 +46,8 @@ markPaid(order);
 
 // after
 try {
-  await payments.charge(order.id, order.total);
+  // stable key: a retry after a failed markPaid returns the first charge instead of charging again
+  await payments.charge(order.id, order.total, { idempotencyKey: `order-${order.id}-charge` });
 } catch (error) {
   if (error instanceof CardDeclinedError) return { status: "declined", reason: error.reason };
   throw new PaymentFailedError(`charge failed for order ${order.id}`, { cause: error });

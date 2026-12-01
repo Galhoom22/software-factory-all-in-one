@@ -56,7 +56,7 @@ Open a pack when its rule is in play for the change (a new module → SOLID and 
 - [ ] No duplication of meaning; no unused code, parameter, option or abstraction.
 - [ ] No query or remote call inside a loop over growing data; every list is bounded or paginated.
 - [ ] Shared state changes are atomic or serialised; retries are idempotent.
-- [ ] A test fails without the change and passes with it; edge cases covered by risk.
+- [ ] New behaviour and bug fixes: a test fails without the change and passes with it; refactors: tests of the existing behaviour pass before and after; edge cases covered by risk.
 - [ ] The diff matches the codebase's style, structure and conventions; the formatter and linter pass.
 - [ ] A newcomer could explain the change from the code and its tests alone.
 
