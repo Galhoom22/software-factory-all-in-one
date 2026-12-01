@@ -8,5 +8,5 @@ Sources: [release notes](https://fastapi.tiangolo.com/release-notes/), [OAuth2 w
 | Extra keyword arguments on `Path`, `Query`, `Header`, `Cookie`, `Body`, `Form`, `File` (removed; now a `TypeError`) | The documented parameters |
 | Plaintext or fast-hash password storage | `pwdlib` with Argon2 |
 | `allow_origins=["*"]` for an API that uses cookies or `Authorization` headers | An explicit list of origins |
-| Blocking I/O inside `async def` | Plain `def`, which FastAPI runs in a threadpool |
+| Blocking I/O inside `async def` | A plain `def` path operation or dependency, which FastAPI runs in a threadpool; a helper called from `async def` still blocks, so use an async library there ([Async](https://fastapi.tiangolo.com/async/)) |
 | Returning ORM objects or dicts with every field | An output model |

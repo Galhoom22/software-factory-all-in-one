@@ -9,15 +9,15 @@ Defaults for agents writing **Tauri 2** apps under this pack, with the [`rust/`]
 
 ## 2. Capabilities and permissions
 
-- **Capabilities** grant or deny **permissions** to specific windows and webviews ([Capabilities](https://v2.tauri.app/security/capabilities/)). Grant each window only what it needs.
+- **Capabilities** grant or deny **permissions** to specific windows and webviews ([Capabilities](https://v2.tauri.app/security/capabilities/)). Grant each window only what it needs. Capabilities alone do **not** restrict your own commands: every command registered with `invoke_handler` is allowed in all windows and webviews by default, so declare application commands with `AppManifest::commands` in the build script and grant them per window through permissions.
 - A window or webview in more than one capability merges the permissions of all of them; keep the mapping deliberate.
 - Every capability file in the `capabilities` directory is enabled by default; once you list capabilities explicitly in `tauri.conf.json`, only those are used. Prefer the explicit list.
-- Permissions enable or deny commands and define scopes; use deny scopes to fence off paths and resources ([Permissions](https://v2.tauri.app/security/permissions/)).
+- Permissions enable or deny commands and define scopes; use deny scopes to fence off paths and resources ([Permissions](https://v2.tauri.app/security/permissions/)). A scope does not enforce itself in your own commands: the command reads its scope and enforces it, and that check is audited so it cannot be bypassed ([Command scopes](https://v2.tauri.app/security/scope/)).
 
 ## 3. Commands
 
 - Commands take arguments that implement `serde::Deserialize` and return values that implement `serde::Serialize`; return a `Result` so the frontend's promise rejects on failure ([Calling Rust](https://v2.tauri.app/develop/calling-rust/)).
-- Prefer **async commands** for heavy work: commands without `async` run on the main thread and can freeze the UI. Async commands cannot take borrowed arguments; take owned types such as `String`.
+- Prefer **async commands** for heavy work: commands without `async` run on the main thread and can freeze the UI. Async commands cannot take borrowed arguments unless they return a `Result`; otherwise take owned types such as `String` ([Calling Rust](https://v2.tauri.app/develop/calling-rust/)). Inside an async command, run blocking I/O or CPU work with `tauri::async_runtime::spawn_blocking` so it does not hold the async executor ([spawn_blocking](https://docs.rs/tauri/latest/tauri/async_runtime/fn.spawn_blocking.html)).
 - Validate every argument in the command; the frontend is the less trusted side.
 
 ## 4. Content Security Policy

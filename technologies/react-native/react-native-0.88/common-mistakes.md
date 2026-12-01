@@ -4,8 +4,8 @@
 |---------|-----------------|-----|
 | Judging performance in development mode | The JavaScript thread is much slower in dev mode, so numbers mislead | Profile release builds ([Performance](https://reactnative.dev/docs/performance)) |
 | `console.log` left in production | A JavaScript-thread bottleneck | Strip logs from bundled builds (same page) |
-| JavaScript-driven animations | Dropped frames when the JavaScript thread is busy | `useNativeDriver: true` (same page) |
-| Heavy, un-memoised list items and inline `renderItem` functions | Slow scrolling and blank areas | Light memoised items, `keyExtractor`, `getItemLayout` ([FlatList configuration](https://reactnative.dev/docs/optimizing-flatlist-configuration)) |
+| JavaScript-driven animations | Dropped frames when the JavaScript thread is busy | `useNativeDriver: true` for non-layout properties ([Animations](https://reactnative.dev/docs/animations)) |
+| Heavy, un-memoised list items and inline `renderItem` functions | Slow scrolling and blank areas | Light memoised items, `keyExtractor`, and `getItemLayout` only when item sizes are known ahead ([FlatList configuration](https://reactnative.dev/docs/optimizing-flatlist-configuration)) |
 | A secret API key in the app | Anyone can read it from the bundle | Keep secrets on the server ([Security](https://reactnative.dev/docs/security)) |
 | Persisting the whole state tree to Async Storage | Tokens and form data stored unencrypted | Persist only non-sensitive slices; tokens in secure storage (same page) |
 | OAuth without PKCE in an app | Another app can claim the redirect URL scheme | Native OAuth flow with PKCE (same page) |

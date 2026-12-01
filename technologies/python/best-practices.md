@@ -36,4 +36,4 @@ Defaults for agents writing **Python** under this pack. Version notes live in [`
 - `http.server` is not for production; it implements only basic security checks.
 - Read the security notes for `subprocess`, `ssl`, `xml`, `zipfile` (malicious archives can exhaust disk space) and `tempfile` (`mktemp` is deprecated because of race conditions) before using them.
 - Logging configuration uses `eval()`: never load it from untrusted input.
-- Run tools in isolated mode (`-I`), or with `-P` / `PYTHONSAFEPATH`, so the script's directory cannot shadow standard modules.
+- Run tools in isolated mode (`-I`) so the script's directory cannot shadow standard modules; `-P` / `PYTHONSAFEPATH` only drop that directory and still honour `PYTHONPATH` and the user site. Both also hide sibling modules, so install a multi-file tool as a package first ([Command line](https://docs.python.org/3/using/cmdline.html)).

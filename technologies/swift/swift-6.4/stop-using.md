@@ -7,13 +7,13 @@ Sources: [Concurrency](https://docs.swift.org/swift-book/documentation/the-swift
 | Stop using | Use instead |
 |------------|-------------|
 | Nested completion handlers for new async APIs | `async` functions; wrap a legacy callback API once with a checked continuation |
-| `DispatchQueue` and locks to protect state shared between tasks | An `actor`, or main-actor isolation for UI state |
+| `DispatchQueue` and locks to protect state shared between tasks | An `actor`, or main-actor isolation for UI state; where access must stay synchronous, a scoped `Mutex` ([Mutex](https://developer.apple.com/documentation/synchronization/mutex)) |
 | Mutable `var` globals and statics | `let`, actor isolation (`@MainActor`), or a type that owns the state |
 | `nonisolated(unsafe)` without a lock or queue that really guards every access | Fix the isolation; the escape is only for state guarded outside the compiler's view |
 | `@unchecked Sendable` to silence an error | Make the type sendable (value semantics, immutability, actor) |
 | `@preconcurrency` as a permanent setting | A staged step while a dependency migrates, with a note to remove it |
 | `Task.detached` as the default way to start work | `Task { }` (inherits actor, priority and task-local values) or structured concurrency |
 | `XCTestCase` subclasses for new tests | Swift Testing suites (`struct` with `@Test` functions) |
-| `XCTestExpectation` and `wait(for:)` | `await` directly, or `confirmation` for delivered events |
+| `XCTestExpectation` and `wait(for:)` | `await` directly; `confirmation` only when its body spans the event delivery, otherwise a continuation or an awaited operation that covers it |
 | The unsafe-flagged `RawSpan` loading functions | The safe loading API of SE-0525 |
 | Parentheses around optional opaque or existential types, `(some P)?` | `some P?` (SE-0521) |

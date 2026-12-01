@@ -12,7 +12,7 @@ Sources: [What is MV3](https://developer.chrome.com/docs/extensions/develop/migr
 | The blocking `webRequest` API for filtering | `declarativeNetRequest` |
 | `'unsafe-eval'` or extra script sources in the extension-page CSP | Chrome's minimum policy or stricter |
 | `document.write()` and `innerHTML` with dynamic content | DOM APIs that set text, or sanitised content |
-| HTTP requests | HTTPS only |
+| HTTP requests | HTTPS only; a reviewed, narrowly scoped `http://localhost` permission only for a local companion app ([Match patterns](https://developer.chrome.com/docs/extensions/develop/concepts/match-patterns)) |
 | Broad host permissions requested at install "just in case" | Optional host permissions requested when needed |
 | Callback-only `chrome.*` code in new extensions | Promise-based `browser.*` (or `chrome.*` promises) |
 | `chrome.alarms.create()` names longer than 1,024 bytes | Short names; Chrome 150+ throws a `TypeError` |

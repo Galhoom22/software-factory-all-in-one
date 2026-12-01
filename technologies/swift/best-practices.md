@@ -42,6 +42,6 @@ Defaults for agents writing **Swift** under this pack. Grounded in the [API Desi
 ## 6. Testing
 
 - Write new tests with **Swift Testing**: `@Test` functions in `struct` suites, `#expect` for checks and `#require` to stop the test when a precondition fails ([Migrating a test from XCTest](https://developer.apple.com/documentation/testing/migratingfromxctest)).
-- Await async code directly in tests; use `confirmation` for events that are delivered asynchronously, instead of expectations and waits.
-- Swift Testing runs a suite's tests **in parallel** by default; tests that share state get the `.serialized` trait or, better, stop sharing state.
+- Await async code directly in tests. A `confirmation` does not block or wait: the event must be confirmed before its body returns, so use it only when that body spans the delivery of the event; when a callback can arrive later, await an operation that covers the delivery or bridge it with a continuation ([Migrating a test from XCTest](https://developer.apple.com/documentation/testing/migratingfromxctest)).
+- Swift Testing runs tests **in parallel** by default. `.serialized` serialises only the tests and sub-suites inside the suite it marks, not that suite relative to other suites, so tests that share state must sit in one serialised suite, stop sharing the state, or run with parallelisation disabled (`swift test --no-parallel`) ([Parallelization](https://developer.apple.com/documentation/testing/parallelization)).
 - Since Swift 6.4, `XCTAssert` inside Swift Testing tests and `#expect` inside XCTests report correctly, so migration can be gradual ([Swift 6.4 Released](https://www.swift.org/blog/swift-6.4-released/)).

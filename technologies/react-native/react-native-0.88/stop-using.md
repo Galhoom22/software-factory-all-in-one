@@ -8,7 +8,7 @@ Sources: [React Native 0.87](https://reactnative.dev/blog/2026/08/11/react-nativ
 
 | Stop using | Use instead |
 |------------|-------------|
-| Deep imports into `react-native/Libraries/` or `src/private/` | Imports from the `react-native` root |
+| Deep imports into `react-native/Libraries/` or `src/private/` | Imports from the `react-native` root; the `react-native-legacy-deep-imports` condition only restores the old types while you migrate ([0.87 release](https://reactnative.dev/blog/2026/08/11/react-native-0.87)) |
 | `*Properties` type aliases (for example `ViewProperties`) | The `*Props` types |
 | `InteractionManager` | `requestIdleCallback` |
 | `Modal`'s `animated` prop | [`animationType`](https://reactnative.dev/docs/modal) |

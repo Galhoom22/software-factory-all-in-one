@@ -11,5 +11,5 @@ Prefer on Electron **45.x** unless the product ADR pins older.
 | A Content Security Policy on every page | Limits injected scripts (Security item 7) |
 | `UtilityProcess` for heavy Node.js work | Keeps the main process responsive ([Process model](https://www.electronjs.org/docs/latest/tutorial/process-model)) |
 | The asynchronous `safeStorage` methods (for example `decryptStringAsync`) | The synchronous ones are deprecated in 45 and removed in 46; data from `encryptString` decrypts with `decryptStringAsync` ([Breaking changes](https://www.electronjs.org/docs/latest/breaking-changes)) |
-| Fuses set at package time (`runAsNode` off, cookie encryption on) | Removes features attackers use ([Fuses](https://www.electronjs.org/docs/latest/tutorial/fuses)) |
+| Fuses set at package time: cookie encryption on, and `runAsNode` off once nothing uses `child_process.fork` (with that fuse off, `fork` throws — move the work to a utility process first) | Removes features attackers use ([Fuses](https://www.electronjs.org/docs/latest/tutorial/fuses)) |
 | Signing on every platform, notarisation on macOS, an update server | Trusted installs and updates ([Code signing](https://www.electronjs.org/docs/latest/tutorial/code-signing), [Updating applications](https://www.electronjs.org/docs/latest/tutorial/updates)) |

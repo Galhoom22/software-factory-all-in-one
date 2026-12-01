@@ -2,7 +2,7 @@
 
 > ⚠️ **Planning only.** This repository is for product planning only. It is **not** the implementation repository.
 
-> 🛡️ **Baseline, not a guarantee.** These rules come from the official sources in section 16, checked {{MONTH YEAR}}. A security review and a penetration test are still required before launch.
+> 🛡️ **Baseline, not a guarantee.** These rules come from the official sources in section 17, checked {{MONTH YEAR}}. A security review and a penetration test are still required before launch.
 
 | Field | Value |
 |-------|-------|
@@ -157,17 +157,17 @@ The prototype has no backend, so server rules do not apply to it, but it must no
 
 Method and sources: factory [`07-judgment/data-protection.md`](../software-factory-all-in-one/07-judgment/data-protection.md).
 
-| ID | Rule |
-|----|------|
-| DP-01 | A data inventory lists every personal or sensitive field: purpose, where it is stored (including logs, backups, analytics and vendors), who can read it, and its retention period. Nothing is collected without a purpose. |
-| DP-02 | Personal and sensitive data is encrypted in transit and at rest; keys are stored separately from the data and rotated. |
-| DP-03 | Every read, write and export checks object-level and tenant authorisation; admin and console access uses multi-factor authentication. |
-| DP-04 | Backups are encrypted and offline or immutable, and a restore is tested before launch and on a schedule. |
-| DP-05 | Breach roles and contacts: incident lead {{INCIDENT_LEAD}}, deputy {{DEPUTY}}, regulator and user communication {{COMMS_OWNER}}, legal adviser {{LEGAL_CONTACT}} — kept outside the product's own systems. |
-| DP-06 | Breach-notice duties per launch market: {{MARKET}} — notify {{AUTHORITY}} within {{DEADLINE}}; tell affected people when {{CONDITION}}. Taken from the official text and reviewed by a qualified lawyer. |
-| DP-07 | Every processor contract requires notice to us without undue delay when the processor becomes aware of a breach. |
-| DP-08 | A breach playbook (confirm and start the clock → contain → preserve evidence → assess risk to people → notify → recover → learn) has been exercised at least once. |
-| DP-09 | Every breach is recorded in the private breach register — facts, effects, decisions with times, notifications, remedial actions — whether or not it was notified. |
+| ID | Rule | Owner |
+|----|------|-------|
+| DP-01 | A data inventory lists every personal or sensitive field: purpose, where it is stored (including logs, backups, analytics and vendors), who can read it, and its retention period. Nothing is collected without a purpose. | Both |
+| DP-02 | Personal and sensitive data is encrypted in transit and at rest; keys are stored separately from the data and rotated. | BE |
+| DP-03 | Every read, write and export checks object-level and tenant authorisation; admin and console access uses multi-factor authentication. | BE |
+| DP-04 | Backups are encrypted and offline or immutable, and a restore is tested before launch and on a schedule. | BE |
+| DP-05 | Breach roles and contacts: incident lead {{INCIDENT_LEAD}}, deputy {{DEPUTY}}, regulator and user communication {{COMMS_OWNER}}, legal adviser {{LEGAL_CONTACT}} — kept outside the product's own systems. | Both |
+| DP-06 | Breach-notice duties per launch market: {{MARKET}} — notify {{AUTHORITY}} within {{DEADLINE}}; tell affected people when {{CONDITION}}. Taken from the official text and reviewed by a qualified lawyer. | Both |
+| DP-07 | Every processor contract requires notice to us without undue delay when the processor becomes aware of a breach. | Both |
+| DP-08 | A breach playbook (confirm and start the clock → preserve evidence → contain → assess risk to people → notify → recover → learn) has been exercised at least once. | Both |
+| DP-09 | Every breach is recorded in the private breach register — facts, effects, decisions with times, notifications, remedial actions — whether or not it was notified. | Both |
 
 ## 16. Pre-Launch Security Checklist
 

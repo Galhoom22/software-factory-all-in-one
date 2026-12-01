@@ -17,6 +17,7 @@ Re-verify on [swift.org](https://www.swift.org/documentation/) when bumping. Pre
 | `nonisolated(nonsending)` by default | https://docs.swift.org/compiler/documentation/diagnostics/nonisolated-nonsending-by-default | 2026-12-01 |
 | Swift Testing | https://developer.apple.com/documentation/testing | 2026-12-01 |
 | Migrating a test from XCTest | https://developer.apple.com/documentation/testing/migratingfromxctest | 2026-12-01 |
+| Running tests serially or in parallel | https://developer.apple.com/documentation/testing/parallelization | 2026-12-01 |
 | Xcode 27.2 release notes (bundled Swift and SDKs) | https://developer.apple.com/documentation/xcode-release-notes/xcode-27_2-release-notes | 2026-12-01 |
 | App Store upload requirements | https://developer.apple.com/news/upcoming-requirements/ | 2026-12-01 |
 

@@ -8,7 +8,7 @@ Sources: [26.0.0 release notes](https://nodejs.org/en/blog/release/v26.0.0), [De
 
 | Stop using | Use instead |
 |------------|-------------|
-| `http.Server.prototype.writeHeader()` | `writeHead()` |
+| `http.ServerResponse.prototype.writeHeader()` | `ServerResponse.prototype.writeHead()` |
 | The legacy `_stream_wrap`, `_stream_readable`, `_stream_writable`, `_stream_duplex`, `_stream_transform`, `_stream_passthrough` modules | `node:stream` |
 | `--experimental-transform-types` | Erasable TypeScript syntax with type stripping, or a build step |
 | Short GCM authentication tags without `authTagLength` (DEP0182, end-of-life) | An explicit `authTagLength` |

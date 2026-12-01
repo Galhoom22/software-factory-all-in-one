@@ -16,5 +16,5 @@ Re-verify on [go.dev](https://go.dev/doc/) when bumping. Prefer these over blogs
 | Working with errors (wrapping, `errors.Is` / `As`) | https://go.dev/blog/go1.13-errors | 2026-12-01 |
 | Package `context` | https://pkg.go.dev/context | 2026-12-01 |
 
-**Pinned at check:** **go1.27.4** (2026-11-02).  
+**Pinned at check:** **go1.27.4** (released 2026-11-10).  
 **Context7 library ID:** not yet verified — resolve on first use and record it here upstream.

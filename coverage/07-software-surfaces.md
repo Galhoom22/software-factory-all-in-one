@@ -96,7 +96,7 @@ Order is **studio leverage**, not academic completeness. Re-rank when a real pro
 | 5 | EF Core and .NET MAUI packs; ASP.NET Core pack landed 2026-12-01 | .NET data and cross-platform | learn.microsoft.com |
 | 6 | Games judgment only if a game product is real | Games | Engine vendor docs — do not invent |
 
-Agents may **propose** the next gap (“we’re at 8% on iOS native — want Swift pack next?”) when the owner asks about readiness or a new product surface. Do not spam proposals mid implementation day unless the owner asked.
+Agents may **propose** the next gap (“we’re at 55% on iOS native — want the signing and TestFlight pipeline next?”) when the owner asks about readiness or a new product surface. Do not spam proposals mid implementation day unless the owner asked.
 
 ---
 

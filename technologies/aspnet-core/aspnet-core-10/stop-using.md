@@ -11,4 +11,4 @@ Sources: [Performance best practices](https://learn.microsoft.com/en-us/aspnet/c
 | The developer exception page outside Development | `UseExceptionHandler` with Problem Details |
 | Passwords or keys in `appsettings.json` or source code | A secret store |
 | Secret Manager as a production store | It is unencrypted and for development only |
-| A hand-rolled validation layer for Minimal APIs on 10 | The built-in validation |
+| A hand-rolled validation layer for Minimal APIs on 10 | The built-in validation (`AddValidation`), after moving every rule the old layer enforced into attributes or `IValidatableObject` ([What's new in 10](https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-10.0?view=aspnetcore-10.0)) |

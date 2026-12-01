@@ -6,7 +6,7 @@ Sources: [Breaking changes](https://docs.flutter.dev/release/breaking-changes) (
 
 | Stop using | Use instead |
 |------------|-------------|
-| `package:flutter/material.dart` and `package:flutter/cupertino.dart` (deprecated in 3.50) | `package:material_ui` and `package:cupertino_ui` |
+| `package:flutter/material.dart` and `package:flutter/cupertino.dart` (deprecated in 3.50) | `package:material_ui` and `package:cupertino_ui`; keep the SDK import only where a dependency still exposes, accepts or returns SDK types such as `ColorScheme` or `TextTheme` in its public API — the compatibility bridge cannot resolve that type mismatch — and record the exception until the dependency migrates ([migration guide](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui)) |
 | Importing `flutter_localizations` alongside `material_ui` / `cupertino_ui` without resolving the clash | It still exports deprecated `GlobalMaterialLocalizations` / `GlobalCupertinoLocalizations`; resolve the ambiguous import as the migration guide shows |
 | `describeEnum` ([removed in 3.47](https://docs.flutter.dev/release/breaking-changes/remove-describeEnum)) | The `name` getter on `Enum` |
 | `onReorder` on reorderable lists ([deprecated in 3.44](https://docs.flutter.dev/release/breaking-changes/deprecate-onreorder-callback)) | `onReorderItem`, with a more intuitive `newIndex` |

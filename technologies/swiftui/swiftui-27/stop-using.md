@@ -8,7 +8,7 @@ Sources: [Migrating to the Observable macro](https://developer.apple.com/documen
 |------------|-------------|
 | `ObservableObject` + `@Published` | `@Observable`; `@ObservationIgnored` for untracked properties |
 | `@StateObject` | `@State` holding the observable instance |
-| `@ObservedObject` for a passed-in model | A plain property (or `@Bindable` when bindings are needed) |
+| `@ObservedObject` for a passed-in model that has migrated to `@Observable` | A plain property (or `@Bindable` when bindings are needed); keep `@ObservedObject` for models that still conform to `ObservableObject` during an incremental migration, or the view stops tracking their `@Published` changes |
 | `.environmentObject(_:)` + `@EnvironmentObject` | `.environment(_:)` + `@Environment(Model.self)` |
 | `NavigationView` (deprecated) with `.navigationViewStyle(.stack)` | `NavigationStack` |
 | Multi-column `NavigationView` | `NavigationSplitView` |

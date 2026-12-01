@@ -13,7 +13,7 @@ Prefer on React Native **0.88.x** / Expo SDK **58** unless the product ADR pins 
 | Unprefixed `backgroundSize`, `backgroundPosition`, `backgroundRepeat` | The `experimental_` names are deprecated aliases (same post) |
 | `fontVariationSettings` for variable fonts | New in 0.88 (same post) |
 | React Native DevTools | The standalone `react-devtools` WebSocket connection was removed in 0.87 ([0.87 release](https://reactnative.dev/blog/2026/08/11/react-native-0.87)) |
-| `FlatList` with `keyExtractor`, `getItemLayout`, memoised items | Smooth long lists ([FlatList configuration](https://reactnative.dev/docs/optimizing-flatlist-configuration)) |
-| `useNativeDriver: true` for animations | Frames independent of the JavaScript thread ([Performance](https://reactnative.dev/docs/performance)) |
+| `FlatList` with `keyExtractor`, memoised items, and `getItemLayout` when item sizes are known ahead | Smooth long lists ([FlatList configuration](https://reactnative.dev/docs/optimizing-flatlist-configuration)) |
+| `useNativeDriver: true` for `transform` and `opacity` animations | Frames independent of the JavaScript thread ([Performance](https://reactnative.dev/docs/performance)) |
 | Keychain / Keystore wrappers for tokens; PKCE for OAuth | Secure storage and authentication ([Security](https://reactnative.dev/docs/security)) |
 | `role`, `accessibilityLabel`, `accessibilityState` | Accessible components ([Accessibility](https://reactnative.dev/docs/accessibility)) |

@@ -22,7 +22,7 @@
 
 | Mistake | What goes wrong | Fix |
 |---------|-----------------|-----|
-| Swift Testing tests that share global state | Flaky results, because suites run in parallel by default | Remove the shared state, or mark the suite `.serialized` ([Migrating a test from XCTest](https://developer.apple.com/documentation/testing/migratingfromxctest)) |
+| Swift Testing tests that share global state | Flaky results, because suites run in parallel by default | Remove the shared state; or put every test that shares it in one `.serialized` suite (marking separate suites does not stop them running at the same time); or disable parallelisation for the run ([Parallelization](https://developer.apple.com/documentation/testing/parallelization)) |
 | `#expect` where the rest of the test needs the value | The test continues with a nil or invalid value and fails confusingly | `try #require(…)` to stop at the precondition |
 | A `confirmation` with no lower bound on its expected count | The library cannot tell when the condition is met | Give the range a lower bound ([Migrating a test from XCTest](https://developer.apple.com/documentation/testing/migratingfromxctest)) |
 

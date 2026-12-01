@@ -19,7 +19,7 @@ Source: [`07-judgment/code-quality.md`](../../07-judgment/code-quality.md) and [
 | Prefer | Avoid |
 |--------|-------|
 | Packages with a small public API in `lib/` and internals in `lib/src/` | Importing another package's `src` |
-| Immutable value types (`final` fields, primary constructors, records) | Mutable shared state passed around |
+| Immutable value types (`final` fields, primary constructors with `final` parameters — `var` ones declare mutable fields — and records) | Mutable shared state passed around |
 | The `lints` / `flutter_lints` set as the first review | Ignoring analyzer warnings |
 
 ## 3. Design patterns (judgment only)

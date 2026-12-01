@@ -7,7 +7,7 @@
 
 ## When to open this pack
 
-- Writing or reviewing **Java** code: back-end services (with [`spring-boot/`](../spring-boot/README.md)), libraries, Android code bases still in Java.
+- Writing or reviewing **Java** code: back-end services (with [`spring-boot/`](../spring-boot/README.md)), libraries, Android code bases still in Java (check `minSdk` and desugaring first: newer APIs such as `SequencedCollection` need API level 35 — [SequencedCollection](https://developer.android.com/reference/java/util/SequencedCollection)).
 - Choosing a Java line: LTS for products, a newer feature release only with an ADR and an upgrade plan.
 
 ## Files
@@ -22,7 +22,7 @@
 ## Product vs pack
 
 - Oracle's roadmap marks 25 as LTS and 26, 27 and 28 as non-LTS; non-LTS releases are superseded by the next feature release, so a product on them must upgrade every six months ([support roadmap](https://www.oracle.com/java/technologies/java-se-support-roadmap.html)).
-- Features marked **preview** or **incubator** in a JEP are not final; using them needs `--enable-preview` and an ADR.
+- Features marked **preview** or **incubator** in a JEP are not final and need an ADR; preview features need `--enable-preview`, and incubator modules need `--add-modules` (for example `jdk.incubator.vector`) at compile and run time ([jdk.incubator.vector](https://docs.oracle.com/en/java/javase/25/docs/api/jdk.incubator.vector/module-summary.html)).
 - Framework packs (for example [`spring-boot/`](../spring-boot/README.md)) state their supported Java range; satisfy both.
 
 ## Related

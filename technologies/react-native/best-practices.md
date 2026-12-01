@@ -13,7 +13,7 @@ Defaults for agents writing **React Native** under this pack, with the [`react/`
 
 - Measure performance in release builds; development mode slows the JavaScript thread a lot.
 - Remove `console.log` calls from bundled apps; they can bottleneck the JavaScript thread.
-- Run animations on the native side with `useNativeDriver: true`, so frames do not depend on the JavaScript thread.
+- Run animations on the native side with `useNativeDriver: true`, so frames do not depend on the JavaScript thread; it covers non-layout properties such as `transform` and `opacity` only, so animate layout another way ([Animations](https://reactnative.dev/docs/animations)).
 - Long lists use `FlatList` tuned per [Optimising FlatList configuration](https://reactnative.dev/docs/optimizing-flatlist-configuration): basic, light item components wrapped in `memo()`, cached optimised images, `getItemLayout` when item sizes are known, `keyExtractor`, no anonymous `renderItem` function, and tuned `windowSize`, `maxToRenderPerBatch` and `initialNumToRender`.
 
 ## 3. Security ([Security](https://reactnative.dev/docs/security))
