@@ -153,14 +153,31 @@ Run this for every new or changed page, in the prototype and the real frontend.
 
 The prototype has no backend, so server rules do not apply to it, but it must not model an unsafe pattern the real frontend could copy. Its UI guard enforces the banned patterns.
 
-## 15. Pre-Launch Security Checklist
+## 15. Data Protection and Breach Response (DP)
+
+Method and sources: factory [`07-judgment/data-protection.md`](../software-factory-all-in-one/07-judgment/data-protection.md).
+
+| ID | Rule |
+|----|------|
+| DP-01 | A data inventory lists every personal or sensitive field: purpose, where it is stored (including logs, backups, analytics and vendors), who can read it, and its retention period. Nothing is collected without a purpose. |
+| DP-02 | Personal and sensitive data is encrypted in transit and at rest; keys are stored separately from the data and rotated. |
+| DP-03 | Every read, write and export checks object-level and tenant authorisation; admin and console access uses multi-factor authentication. |
+| DP-04 | Backups are encrypted and offline or immutable, and a restore is tested before launch and on a schedule. |
+| DP-05 | Breach roles and contacts: incident lead {{INCIDENT_LEAD}}, deputy {{DEPUTY}}, regulator and user communication {{COMMS_OWNER}}, legal adviser {{LEGAL_CONTACT}} — kept outside the product's own systems. |
+| DP-06 | Breach-notice duties per launch market: {{MARKET}} — notify {{AUTHORITY}} within {{DEADLINE}}; tell affected people when {{CONDITION}}. Taken from the official text and reviewed by a qualified lawyer. |
+| DP-07 | Every processor contract requires notice to us without undue delay when the processor becomes aware of a breach. |
+| DP-08 | A breach playbook (confirm and start the clock → contain → preserve evidence → assess risk to people → notify → recover → learn) has been exercised at least once. |
+| DP-09 | Every breach is recorded in the private breach register — facts, effects, decisions with times, notifications, remedial actions — whether or not it was notified. |
+
+## 16. Pre-Launch Security Checklist
 
 - [ ] Every rule above reviewed against the implementation.
 - [ ] Verified against OWASP ASVS Level 1 at least.
 - [ ] Independent penetration test; critical and high findings fixed.
 - [ ] If payments are in scope: live webhook endpoints registered; signature + idempotency proven; secret keys rotated; no card data on product servers (WH-01–WH-07).
+- [ ] Data protection and breach readiness (DP-01–DP-09) met, and the breach playbook exercised.
 
-## 16. Sources
+## 17. Sources
 
 | Source | Version | Link |
 |--------|---------|------|
@@ -169,3 +186,5 @@ The prototype has no backend, so server rules do not apply to it, but it must no
 | OWASP API Security Top 10 | {{VERSION}} | [owasp.org/API-Security](https://owasp.org/API-Security/) |
 | NIST SP 800-63B | {{VERSION}} | [pages.nist.gov/800-63-4/sp800-63b](https://pages.nist.gov/800-63-4/sp800-63b/) |
 | OWASP Top 10 for LLM Applications | {{VERSION}} | [owasp.org/www-project-top-10-for-large-language-model-applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) |
+| NIST SP 800-61 Rev. 3 (incident response) | April 2025 | [csrc.nist.gov/pubs/sp/800/61/r3/final](https://csrc.nist.gov/pubs/sp/800/61/r3/final) |
+| EDPB Guidelines 9/2022 (personal data breach notification) | 2.0 | [edpb.europa.eu](https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-92022-personal-data-breach-notification-under_en) |

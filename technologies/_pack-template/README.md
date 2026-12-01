@@ -20,3 +20,5 @@ Copy this folder to `technologies/<slug>/`, replace placeholders, pin the curren
 ## Agent rule
 
 Before writing code in this stack: read this pack **and** re-check official docs / Context7 for the pinned line (automatic — owner need not ask). Product SRS still owns the product’s version pin.
+
+When you fill this pack, every rule, default and mistake cites the official page it came from, read this session, for the pinned line (SF-37, [`CONTRIBUTING.md`](../../CONTRIBUTING.md#sources-and-evidence-sf-37)). If no current official page confirms a claim, leave it out.

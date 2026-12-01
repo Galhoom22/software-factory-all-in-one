@@ -66,6 +66,34 @@ When the owner proposes a feature, shortcut, vendor, or workflow change that cou
 
 **Day / FEATURE placement:** high-stakes paths (auth, money, PII, irreversible delete, AI on personal data, cross-border transfer) already pause for owner decisions — treat unnamed high risks the same way.
 
+### The product risk register (every product, kept current)
+
+The quick loop above is for one ask. The product also keeps a **risk register** in its BRD § Risks, because NIST's Cybersecurity Framework 2.0 expects risk decisions to rest on an established strategy: risk management objectives agreed by stakeholders, risk appetite and tolerance stated, response options defined, communication lines that include suppliers and third parties, and a **standardised method for calculating, documenting, categorising and prioritising risks** (GOVERN, outcomes GV.RM-01 to GV.RM-07); results are shared through risk registers and progress reports, and oversight reviews them to adjust the strategy (GV.OV) ([NIST CSF 2.0](https://doi.org/10.6028/NIST.CSWP.29)).
+
+1. **Set appetite first.** One line per area saying what the product will not accept (for example "no unencrypted personal data at rest", "no single point of failure for payments"). It turns "is this risky?" into "is this inside our appetite?" (GV.RM-02).
+2. **Cover every category,** not only security. Walk this list at kickoff, at each actor's design review, and before launch:
+
+| Category | Typical risks |
+|----------|---------------|
+| Security and data protection | A data leak, account takeover, ransomware, insider misuse — controls in [`data-protection.md`](data-protection.md) and [`threat-modeling.md`](threat-modeling.md) |
+| Privacy and legal / compliance | Processing without a lawful basis, a missed breach-notice deadline, a feature prohibited in a launch market ([`markets.md`](markets.md)) |
+| Operational and availability | Outage, lost data, no tested restore, one person who knows the system ([`incident-response.md`](incident-response.md)) |
+| Third party and supply chain | A vendor, processor, payment provider or package fails, changes terms or is compromised (GV.SC) |
+| Financial | Running costs, chargebacks, fraud, refunds, currency exposure ([`payments.md`](payments.md)) |
+| AI and model | Wrong or harmful output, data leaving through prompts, a provider retiring a model ([`ai-engineering.md`](ai-engineering.md)) |
+| Delivery and project | Scope creep, a key dependency late, the team too small for the plan |
+| Market and business | Nobody needs it, a competitor, the wrong market fit |
+| Reputational and ethical | A feature that misleads or harms people, even when legal |
+| Opportunity (positive risk) | A chance that is worth taking deliberately (GV.RM-07) |
+
+3. **Write each risk as cause → event → consequence** ("because backups are only online, ransomware could encrypt them, so we lose all customer data").
+4. **Score it with one method** for the whole product: likelihood (1 Rare – 5 Almost certain) × impact (1 Negligible – 5 Severe) = score 1–25; **High** at 15 or more, **Medium** 6–14, **Low** 5 or less. Assess with a structured method such as NIST's ([SP 800-30 Rev. 1](https://csrc.nist.gov/pubs/sp/800/30/r1/final), the current edition) rather than gut feel; a product that already has a scale keeps it.
+5. **Treat it:** avoid, reduce, share or transfer, or accept — acceptance of a High risk is the owner's explicit, dated decision in DECISIONS, never the agent's.
+6. **Give every risk an owner, a proof and a review date.** The proof is what shows the treatment works (a test, a gate, a drill, a contract clause).
+7. **Review** the register at every actor milestone and after every incident; close risks only with evidence.
+
+The register lives in the product's private planning repository. It never holds secrets, exploit details for open issues or real personal data.
+
 ## Candor reply shape (compliance / ethics / risk)
 
 When the owner asks for something that fails these lenses:

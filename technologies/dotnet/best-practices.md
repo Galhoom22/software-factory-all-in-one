@@ -32,7 +32,7 @@ Defaults for agents building on the **.NET platform** under this pack. Grounded 
 
 ## 5. App stacks (pointers)
 
-- **Web:** ASP.NET Core — open Learn ASP.NET Core / a future `aspnetcore/` pack; do not invent middleware from memory.
+- **Web:** ASP.NET Core — open the [`aspnet-core/`](../aspnet-core/README.md) pack; do not invent middleware from memory.
 - **Data:** EF Core — official EF docs; do not invent migrations from blogs.
 - **Cloud-native:** Aspire / containers — only when the product chooses them; Prefer official Aspire docs.
 
