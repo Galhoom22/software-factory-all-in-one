@@ -4,7 +4,7 @@
 
 > 💡 Idea: {{ONE_LINE}}
 
-<!-- Write every point as one line starting with User:, System:, Rule:, Product:, or Phase:. One fact per line. -->
+<!-- Write every point as one line starting with User:, System:, Rule:, Product:, Actor:, or Idea:. One fact per line. -->
 
 ---
 
@@ -48,16 +48,16 @@
 
 ## 7. Current Actor Scope
 
-> **Delivery:** There is no MVP delivery mode. This section is the actor in focus, designed to production quality (`docs/DELIVERY.md`). Deferred items wait their turn; they do not justify an incomplete current actor.
+> **Delivery:** There is no MVP delivery mode. This section is the actor in focus, designed to production quality (`docs/DELIVERY.md`). It holds the actor's **complete** scope, everything it will ever do in the product, as one confirmed task list; no part of it waits in a phase (software-factory-all-in-one/02-DELIVERY.md § An actor is one complete scope, never phases).
 
 ### Mandatory Requirements
 
-- User: Everything this actor must be able to do in production.
+- User: Everything this actor will ever be able to do in the product, not only at launch.
 
-## 8. Deferred Scope (Later Actors and Phases)
+## 8. Later Actors
 
-- Phase: Each feature or actor deliberately waiting its turn.
-- Rule: Any feature that does not directly serve the current actor’s core value is postponed until its turn.
+- Actor: Each later actor, in the order of their turns, with its own complete scope when its turn comes.
+- Rule: Work moves to the next actor only when every task of the current actor is designed, implemented, integration-tested, and verified.
 
 ## 9. Product Differentiators
 
@@ -73,11 +73,9 @@
 - Principle: Collect only the data the product needs.
 - Principle: Every page and feature follows `docs/SECURITY.md` and `docs/COMPLIANCE.md`.
 
-## 12. Future Roadmap
+## 12. Ideas Not Yet Assigned
 
-### Phase 2 — {{NAME}}
-
-- Feature: Each planned feature after the current actor.
+- Idea: Each idea that no actor owns yet. Before the next actor's turn, the person gives every idea to an actor (it joins that actor's scope) or rejects it; never group ideas into phases.
 
 ## 13. Product Metrics
 
