@@ -13,7 +13,7 @@ Defaults for agents writing **Angular** under this pack, with the [`typescript/`
 ## 2. Reactivity ([Signals](https://angular.dev/guide/signals), [Zoneless](https://angular.dev/guide/zoneless))
 
 - Hold state in **signals**; derive values with `computed()`, which is lazily evaluated and memoised, so expensive derivations such as filtering arrays are safe there.
-- **Zoneless change detection is the default from v21**; check that `provideZoneChangeDetection` does not override it. Before removing `zone.js` from an existing app, migrate code that waits on `NgZone.onStable`, `onMicrotaskEmpty`, `onUnstable` or `isStable`, which stop emitting without zones ([Zoneless](https://angular.dev/guide/zoneless)).
+- **Zoneless change detection is the default from v21**; check that `provideZoneChangeDetection` does not override it. Before removing `zone.js` from an existing app, migrate code that waits on `NgZone.onStable`, `onMicrotaskEmpty` or `onUnstable`, which stop emitting without zones, and code that tests `NgZone.isStable`, which is then always `true` ([Zoneless](https://angular.dev/guide/zoneless)).
 - Build forms with **Signal Forms** for type-safe fields and automatic two-way binding ([Signal Forms](https://angular.dev/guide/forms/signals/overview)).
 
 ## 3. Templates ([Control flow](https://angular.dev/guide/templates/control-flow))

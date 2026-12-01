@@ -16,7 +16,7 @@ Defaults for agents writing **Node.js** services under this pack. Version notes 
 ## 3. Security ([Security best practices](https://nodejs.org/en/learn/getting-started/security-best-practices))
 
 - **HTTP denial of service:** put a reverse proxy in front, configure server timeouts, and limit open sockets per host and in total.
-- **Malicious third-party modules:** install with `npm ci` so the lockfile is enforced, use lockfiles that pin every direct and transitive dependency, pin exact immutable versions, disable install scripts (`--ignore-scripts`) and run the reviewed ones a native package needs explicitly, for example `npm rebuild <package>` ([npm scripts](https://docs.npmjs.com/cli/v11/using-npm/scripts/)), and automate vulnerability checks such as `npm audit` in CI.
+- **Malicious third-party modules:** install with `npm ci` so the lockfile is enforced, use lockfiles that pin every direct and transitive dependency, pin exact immutable versions, disable install scripts (`--ignore-scripts`) and run the reviewed ones a native package needs explicitly, for example `npm rebuild <package>@<version>`, so only the reviewed copy runs its scripts ([npm rebuild](https://docs.npmjs.com/cli/v11/commands/npm-rebuild/), [npm scripts](https://docs.npmjs.com/cli/v11/using-npm/scripts/)), and automate vulnerability checks such as `npm audit` in CI.
 - **Prototype pollution:** create lookup objects with `Object.create(null)` and never merge untrusted JSON into shared objects; freeze prototypes where it helps.
 - **Timing attacks:** compare secrets with `crypto.timingSafeEqual`.
 - **Leaking files when publishing:** review `npm publish --dry-run` and keep ignore files or a `files` allow-list.

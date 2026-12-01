@@ -7,7 +7,7 @@ Sources: [Concurrency](https://docs.swift.org/swift-book/documentation/the-swift
 | Stop using | Use instead |
 |------------|-------------|
 | Nested completion handlers for new async APIs | `async` functions; wrap a legacy callback API once with a checked continuation |
-| `DispatchQueue` and locks to protect state shared between tasks | An `actor`, or main-actor isolation for UI state; where access must stay synchronous, a scoped `Mutex` ([Mutex](https://developer.apple.com/documentation/synchronization/mutex)) |
+| `DispatchQueue` and locks to protect state shared between tasks | An `actor`, or main-actor isolation for UI state; where access must stay synchronous, a scoped `Mutex` (iOS, iPadOS, tvOS 18 and macOS 15 or later — [Mutex](https://developer.apple.com/documentation/synchronization/mutex)), or an existing lock on older deployment targets |
 | Mutable `var` globals and statics | `let`, actor isolation (`@MainActor`), or a type that owns the state |
 | `nonisolated(unsafe)` without a lock or queue that really guards every access | Fix the isolation; the escape is only for state guarded outside the compiler's view |
 | `@unchecked Sendable` to silence an error | Make the type sendable (value semantics, immutability, actor) |

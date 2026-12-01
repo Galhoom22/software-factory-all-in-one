@@ -8,7 +8,7 @@ Sources: [What's new in 3.15](https://docs.python.org/3/whatsnew/3.15.html) (Rem
 
 | Stop using | Use instead |
 |------------|-------------|
-| `collections.abc.ByteString` (deprecated since 3.12, dropped from `collections.abc.__all__` in 3.15, removal scheduled for 3.17) | `bytes \| bytearray` when behaviour must stay the same; `collections.abc.Buffer` only when the consumer accepts every buffer type, including `memoryview` ([collections.abc](https://docs.python.org/3/library/collections.abc.html)) |
+| `collections.abc.ByteString` (deprecated since 3.12, dropped from `collections.abc.__all__` in 3.15, removal scheduled for 3.17) | `bytes \| bytearray` when behaviour must stay the same, after checking for custom classes that subclass or register with `ByteString`; `collections.abc.Buffer` only when the consumer accepts every buffer type, including `memoryview` ([collections.abc](https://docs.python.org/3/library/collections.abc.html)) |
 | AST node constructors called without a required argument or with an unknown keyword (now a `TypeError`, after a `DeprecationWarning` since 3.13) | Pass every required field by its name |
 | Instantiating abstract AST nodes such as `ast.AST` or `ast.expr` (deprecated in 3.15; an error in 3.20) | Concrete node classes |
 | `glob.glob0()` / `glob.glob1()` (undocumented, removed) | `glob.glob()` |
