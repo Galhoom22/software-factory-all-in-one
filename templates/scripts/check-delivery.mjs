@@ -94,6 +94,17 @@ if (!/no MVP delivery mode/i.test(governing) || !/actor/i.test(governing)) {
   fail("requirements.md governing rules must require actor-loop delivery (no MVP mode)");
 }
 
+/** An actor is one complete scope (SF-39): requirements never split work into numbered phases. */
+const phaseNumber = String.raw`(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|[ivx]+)\b`;
+const phaseLine = new RegExp(String.raw`^(?:#{1,6}\s.*\bphase\s+${phaseNumber}|\s*(?:[-*]\s*)?phase\s*:|\s*(?:[-*]\s*)?phase\s+${phaseNumber}\b)`, "i");
+const phased = (text) => text.split(/\r?\n/).filter((line) => phaseLine.test(line));
+const phaseProbe = "### Phase 2 — Intelligence\n- Phase: Job search\n### Phase Two — Exports\nPhase: billing extras\n- Phase 2 — Billing exports\nPhase 2 — Billing exports\n## 8. Later Actors\n> no part of it waits in a phase";
+if (phased(phaseProbe).length !== 6) fail("check-delivery self-test failed (phase detection)");
+const phaseLines = phased(governing);
+if (phaseLines.length) {
+  fail(`requirements.md splits work into phases; give each item to an actor's complete scope instead (SF-39): ${phaseLines.slice(0, 3).join(" | ")}`);
+}
+
 /** Agent-facing files must not teach MVP-as-excuse. */
 const agentFacing = [
   "AGENTS.md",
@@ -127,6 +138,7 @@ if (!playbook.includes("There is no MVP delivery mode")) {
 if (!playbook.includes("actor")) fail("software-factory-all-in-one/02-DELIVERY.md must describe the actor loop");
 for (const heading of [
   "## Choose the first actor",
+  "## An actor is one complete scope, never phases",
   "## Design the actor's UI in one run",
   "## Repositories: planning is always separate",
   "## Going to production",

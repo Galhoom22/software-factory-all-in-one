@@ -21,7 +21,7 @@ Planning repository for **{{PRODUCT}}**: {{ONE_LINE}}.
 
 - One line per current-actor feature (requirements.md §7).
 
-**Deferred (later actors / phases):** one line listing requirements.md §8.
+**Later actors:** one line listing requirements.md §8, in the order of their turns.
 
 ## Documents
 
@@ -74,12 +74,14 @@ Planning repository for **{{PRODUCT}}**: {{ONE_LINE}}.
 
 {{FRONTEND}} frontend, {{BACKEND}} backend. Exact versions and official references live only in [SRS §2](docs/SRS.md#2-technology-stack).
 
-## Roadmap
+## Actors
 
-| Phase | Focus |
-|-------|-------|
-| 1 (Current actor) | requirements.md §7 |
-| 2 | requirements.md §12 |
+One actor at a time, each finished from start to end before the next; no actor is split into phases.
+
+| Actor | Scope | Status |
+|-------|-------|--------|
+| {{CURRENT_ACTOR}} | requirements.md §7 | In progress |
+| {{NEXT_ACTOR}} | requirements.md §8 | Waiting its turn |
 
 ## License
 

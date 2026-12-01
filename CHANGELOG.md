@@ -6,10 +6,11 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [2.16.0] - 2026-12-01
 
-**Every fact sourced, trusted and current** (SF-37), **data protection by design with a breach playbook and a full risk register** (SF-38), and **nineteen new technology packs** across mobile, desktop, browser extensions, back end and web front end.
+**An actor is one complete scope, never phases** (SF-39), **every fact sourced, trusted and current** (SF-37), **data protection by design with a breach playbook and a full risk register** (SF-38), and **nineteen new technology packs** across mobile, desktop, browser extensions, back end and web front end.
 
 ### Added
 
+- `02-DELIVERY.md` § An actor is one complete scope, never phases (SF-39): before an actor's design run the agent gathers everything the actor will ever do from every part of the requirements, presents it as one task list with a count for the person to confirm, and tracks all of it up front with no phase epics, releases or labels; the next actor starts only at 100%. The requirements template replaces "Deferred Scope (Later Actors and Phases)" and "Future Roadmap — Phase 2" with **Later Actors** and **Ideas Not Yet Assigned**, the README template's roadmap becomes an actors table, the Jira pack template requires the complete list up front, and the template `check-delivery` fails a requirements file that splits work into phases (with a self-test). `DECISIONS.md`: SF-39; `06-LESSONS.md`: an actor split into phases looks finished when it is not.
 - `CONTRIBUTING.md` § Sources and evidence (SF-37): every fact added to the kit is proved by a trusted (tier 1 primary, tier 2 recognised publisher), relevant and current source read in the same session and cited with a check date; blogs on third-party platforms, forums, social media, tutorials and AI answers are never evidence. `AGENTS.md` hard rule 7, an `EXCELLENCE.md` dimension and the technology pack template carry it.
 - `check-structure`: fails a kit Markdown link to a host in `scripts/untrusted-source-hosts.json`, with a self-test.
 - `DECISIONS.md`: SF-37.
@@ -41,7 +42,7 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 - Coverage: iOS native 8 → 55 %, Android native 20 → 58 %, cross-platform mobile 16 → 55 %, hybrid desktop 26 → 62 %, browser extensions 12 → 62 %, web apps 85 → 88 %, HTTP APIs 88 → 92 %, CLI and developer tools 36 → 50 %, ML 40 → 45 %, industry-surface breadth ~27 → ~38 %, studio default ~83 → ~86 %; technology packs 19 → 38. The Kotlin pack points Android work to the new pack.
 
-- `06-LESSONS.md`: an AI reviewer's green check is not "no findings" (automated merges count its inline comments and the findings its review summaries list, and hold while any remain), holds them while the review was skipped, and gates that match URLs match them case-insensitively and ignore a terminal DNS dot.
+- `06-LESSONS.md`: an AI reviewer's green check is not "no findings" (automated merges count its inline comments and the findings its review summaries list, and hold while any remain), holds them while the review was skipped or rate-limited, and gates that match URLs match them case-insensitively and ignore a terminal DNS dot.
 
 ### Fixed
 
