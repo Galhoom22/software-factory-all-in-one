@@ -709,6 +709,29 @@ const packLibraries = [
     sections: ["## UI / UX", "## Frontend", "## Backend / API", "## Data and search", "## Pitfalls", "## Sources"],
     englishOutsideCode: true,
   },
+  {
+    lib: "business-domains",
+    sections: [
+      "## Typical classification", "## Core entities", "## Critical workflows and invariants", "## Compliance and security traps",
+      "## Scaling and concurrency bottlenecks", "## Never do / must do", "## Best practices", "## Common mistakes",
+      "## Production readiness checklist", "## Architecture defaults", "## Kit homes", "## Sources",
+    ],
+    englishOutsideCode: true,
+  },
+  {
+    lib: "markets",
+    sections: [
+      "## Market snapshot", "## Target audience", "## Language, culture and design", "## Payments and pricing", "## Laws by area",
+      "## Restricted and licensed activities", "## Infrastructure and delivery", "## Ideas that fail here", "## Best practices",
+      "## Common mistakes", "## Launch readiness checklist", "## Kit homes", "## Sources",
+    ],
+    englishOutsideCode: true,
+  },
+  {
+    lib: "code-quality",
+    sections: ["## Principle", "## Why it matters", "## Best practices", "## Common mistakes", "## Example", "## Review checklist", "## Relations", "## Sources"],
+    englishOutsideCode: true,
+  },
 ];
 /** Problems with one pack folder; empty when it is well-formed. */
 function packIssues(dir, { sections, englishOutsideCode }) {
@@ -950,6 +973,44 @@ function unreachableDocs(root) {
   }
   if (!/official (country or )?coverage page/.test(text)) fail(`${rel} must keep the verify-on-the-official-page rule (SF-33)`);
   if (!read(path.join(playbookRoot, "07-judgment", "payments.md")).includes("(payment-gateways.md)")) fail("07-judgment/payments.md must link payment-gateways.md (SF-33)");
+}
+
+// --- Business domains (SF-34): classification is an early planning step, recorded in the product's requirements ---
+{
+  const guideLink = "07-judgment/business-domains.md";
+  for (const rel of ["00-USAGE.md", "01-STEPS.md", "ARCHITECTURE.md"]) {
+    if (!read(path.join(playbookRoot, rel)).includes(guideLink)) fail(`${rel} must link ${guideLink} (SF-34)`);
+  }
+  if (!read(path.join(playbookRoot, "templates", "requirements.md")).includes(`- Domain:`)) fail("templates/requirements.md must keep the § 1 Domain line (SF-34)");
+}
+
+// --- Markets, audiences and the law (SF-35): dated, three mandatory checks, the warning shape, and the wiring ---
+{
+  const rel = "07-judgment/markets.md";
+  const text = read(path.join(playbookRoot, rel));
+  const lines = text.split(/\r?\n/);
+  if (!/^\*\*Last checked:\*\* \d{4}-\d{2}-\d{2}\./m.test(text)) fail(`${rel} must keep a "**Last checked:** YYYY-MM-DD." line (SF-35)`);
+  for (const h of ["## 1. Market-fit check (mandatory per launch market)", "## 2. Legal check (mandatory per launch market)", "## 3. Ethics check (always, even where the law allows it)", "## How to warn the person", "## Any market without a pack"]) {
+    if (!lines.includes(h)) fail(`${rel} must keep the "${h}" section (SF-35)`);
+  }
+  if (!/\*\*Prohibited\*\*/.test(text) || !/never designs a way around it/.test(text)) fail(`${rel} must keep the Prohibited class and the no-workaround rule (SF-35)`);
+  for (const owner of ["00-USAGE.md", "01-STEPS.md", "ARCHITECTURE.md", "07-judgment/compliance-ethics-risk.md"]) {
+    if (!read(path.join(playbookRoot, owner)).includes("markets.md")) fail(`${owner} must link ${rel} (SF-35)`);
+  }
+  if (!read(path.join(playbookRoot, "templates", "requirements.md")).includes(`- Market:`)) fail("templates/requirements.md must keep the § 1 Market line (SF-35)");
+}
+
+// --- Code quality (SF-36): always on in the router, the self-review checklist kept, linked where code is written and reviewed ---
+{
+  const rel = "07-judgment/code-quality.md";
+  const lines = read(path.join(playbookRoot, rel)).split(/\r?\n/);
+  for (const h of ["## The core bar (every change)", "## Before you write (non-trivial change)", "## Before you call it done (self-review)"]) {
+    if (!lines.includes(h)) fail(`${rel} must keep the "${h}" section (SF-36)`);
+  }
+  if (!/^\| \*\*Always on\*\*[^\n]*\(code-quality\.md\)/m.test(judgmentIndex)) fail("07-judgment/README.md must route code-quality.md as an Always on row (SF-36)");
+  for (const owner of ["08-IMPLEMENTATION-DAY.md", "07-judgment/human-code-review.md", "technologies/README.md", "ARCHITECTURE.md"]) {
+    if (!read(path.join(playbookRoot, owner)).includes("code-quality.md")) fail(`${owner} must link ${rel} (SF-36)`);
+  }
 }
 
 // --- Deploys are verified, not assumed (09-CI-CD § Principles 8): templates serialize and check the serving commit ---

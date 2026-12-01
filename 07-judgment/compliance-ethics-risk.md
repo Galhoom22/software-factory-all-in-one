@@ -47,7 +47,7 @@ Do **not** treat “we passed a checklist” as “no residual risk.” Do **not
 
 | Practice | Pass when |
 |----------|-----------|
-| **Markets first** | Product COMPLIANCE lists launch markets (e.g. each launch country or region, EU/UK, global baseline) and maps laws → UI/API obligations |
+| **Markets first** | Product COMPLIANCE lists launch markets (e.g. each launch country or region, EU/UK, global baseline) and maps laws → UI/API obligations; each capability is classified Allowed, Licensed, Restricted or Prohibited per market with [`markets.md`](markets.md), and any Prohibited row is a No-go that is never designed around |
 | **Privacy by design** | Collect only what the product needs; lawful basis / consent where required; retention + deletion; transfer mechanisms documented |
 | **Secure / compliant SDLC** | Secrets out of git; dependency and vulnerability awareness; change evidence via CI/PR; no “ship now, patch forever” for known critical issues without a plan |
 | **Payments / marketing / a11y / AI** | Hosted checkout only when charging; honest marketing; WCAG bar from COMPLIANCE; AI consent + no fabrication rules enforced |
@@ -89,4 +89,4 @@ When the owner asks for something that fails these lenses:
 
 - Templates: `templates/docs/COMPLIANCE.md`, `templates/docs/SECURITY.md`, `templates/docs/OWNER_STANDING.md` § Candor
 - Method: [`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md), [`04-FEATURE_SDLC.md`](../04-FEATURE_SDLC.md)
-- Sibling: [`payments.md`](payments.md), [`booking.md`](booking.md), [`api-readiness.md`](api-readiness.md), Candor (SF-07)
+- Sibling: [`markets.md`](markets.md) (market fit, laws per country, ethics check, the plain warning), [`payments.md`](payments.md), [`booking.md`](booking.md), [`api-readiness.md`](api-readiness.md), Candor (SF-07)

@@ -11,6 +11,8 @@
 ## 1. Product Overview
 
 - Idea: What the product does, in a few lines, following the user's path through it.
+- Domain: Verticals {{VERTICALS}} · Core: {{CORE_SUBDOMAIN}} (why it differentiates) · Supporting: {{SUPPORTING_SUBDOMAINS}} · Generic: {{GENERIC_SUBDOMAINS}} (adopted, not built) — classified with [`business-domains.md`](software-factory-all-in-one/07-judgment/business-domains.md).
+- Market: {{MARKETS}} · Verdict per market: Go / Adapt (changes) / No-go (reason) · Audience: {{AUDIENCE_SEGMENTS}} — checked with [`markets.md`](software-factory-all-in-one/07-judgment/markets.md); laws and licences live in `docs/COMPLIANCE.md`.
 
 ## 2. The Problem We Solve
 

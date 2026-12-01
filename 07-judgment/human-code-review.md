@@ -17,7 +17,7 @@ Run these on the day’s diff (touched files only — Ponytail: no drive-by rewr
 | Axis | Pass when | Fail looks like |
 |------|-----------|-----------------|
 | **Human readability** | Names reveal intent; small functions; early returns; structure readable without a decoder ring | Cryptic abbreviations, deep nesting, comment-as-excuse, “clever” density |
-| **Clean Code bar** | Matches project Clean Code / Principal Engineer rules (campsite: leave touched code clearer) | SOLID/pattern theater on a three-line fix; noise comments |
+| **Clean Code bar** | Meets [`code-quality.md`](code-quality.md) § Before you call it done and the project's Clean Code / Principal Engineer rules (campsite: leave touched code clearer); findings cite the [`code-quality/`](../code-quality/README.md) pack rule | SOLID/pattern theater on a three-line fix; noise comments |
 | **Modern syntax (pinned line)** | Uses current idioms of the **product-pinned** language/framework line (SRS §2); pack `use-these` / official docs / Context7 checked when non-trivial | Deprecated APIs, old syntax while the pack/line moved on, copy-paste from outdated tutorials |
 | **Framework best practices** | Follows house architecture + `technologies/<slug>/best-practices.md` + `quality.md` for the day’s stack | Fighting the framework; inventing parallel patterns; ignoring pack `stop-using` |
 | **Correctness & edges** | Happy path + honest edges at trust boundaries | Tests green but validation/authz/error paths weak |
@@ -76,7 +76,7 @@ Candor: refuse “ship ugly; AI understands it” — rewrite for human readabil
 
 ## Related homes
 
-- Clean Code / engineering standards (project `.cursor/rules/clean-code.mdc`, factory clean-code rules)
+- Clean Code / engineering standards: [`code-quality.md`](code-quality.md) and its [`code-quality/`](../code-quality/README.md) packs (stack-neutral), project `.cursor/rules/clean-code.mdc`, `technologies/<slug>/quality.md` (stack form)
 - [`technologies/`](../technologies/README.md) packs · [`context7-docs.md`](context7-docs.md) · [`agent-skills.md`](agent-skills.md) five-axis review
 - Method: [`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md) · CodeRabbit templates
 - Sources distilled (ideas only): Moseley & Marks, *Out of the Tar Pit* (2006: state as the main source of complexity; essential vs accidental); Corey Haines, *Understanding the Four Rules of Simple Design*; Joe Armstrong, *The Do's and Don'ts of Error Handling* (2018); Ian Cooper, *TDD, Where Did It All Go Wrong* (2013); Kent Beck, *Test-Driven Development: By Example*

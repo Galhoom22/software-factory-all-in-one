@@ -4,6 +4,33 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.15.0] - 2026-11-30
+
+**Business domains classified early and loaded on demand** (SF-34), **every launch market checked for fit, law and ethics with a plain warning** (SF-35), and **one always-on, stack-neutral code-quality bar** (SF-36).
+
+### Added
+
+- `07-judgment/code-quality.md` (always on): a priority order (correct, secure, readable, simple, changeable, fast enough) mapped to ISO/IEC 25010, sixteen core rules each linking a pack, a before-you-write procedure, a self-review checklist, a forbid table and an honest limit on what a bar can prove.
+- `code-quality/`: sixteen single-file packs (naming; functions; comments, documentation and formatting; error handling; SOLID; separation of concerns; cohesion, coupling, DRY, KISS, YAGNI; object-oriented design; immutability and state; testability and tests; code smells and refactoring; maintainability; scalability and performance; concurrency; secure coding; logging, observability and configuration) and a `_pack-template/`. Each pack holds the principle, why it matters, best practices, common mistakes with fixes, a before/after example, a review checklist, relations and dated sources.
+- `check-structure`: the `code-quality/` pack shape, and for `code-quality.md` its sections, its Always on router row and its links from `08-IMPLEMENTATION-DAY.md`, `human-code-review.md`, `technologies/README.md` and `ARCHITECTURE.md`.
+- `DECISIONS.md`: SF-36.
+- `07-judgment/markets.md`: the market selector. Three mandatory checks per launch market: market fit (Go, Adapt or No-go), legal (each capability Allowed, Licensed, Restricted or Prohibited; Prohibited is never designed around) and ethics; target-audience segments; a fixed plain warning shape; a method for markets without a pack; a record block for `requirements.md`, BRD, COMPLIANCE and DECISIONS; worked scenarios. Dated with **Last checked**.
+- `markets/`: an on-demand library with four packs (Egypt, the Gulf countries, the United States, Europe including the UK and Switzerland) and a `_pack-template/`. Each pack holds a dated snapshot, target audience, language and culture, payments and pricing, laws by area with their authorities, restricted and licensed activities, infrastructure, ideas that fail there, best practices, common mistakes, a launch readiness checklist and sources.
+- `check-structure`: the `markets/` pack shape, and for `markets.md` the date line, the three checks, the warning shape, the no-workaround rule and its links from `00-USAGE.md`, `01-STEPS.md`, `ARCHITECTURE.md` and `compliance-ethics-risk.md`, plus the template's Market line.
+- `DECISIONS.md`: SF-35.
+- `07-judgment/business-domains.md`: the selector. Two axes: strategic classification of each sub-domain (Core, Supporting, Generic) with its build-vs-buy and engineering-depth rules, and industry verticals matched from requirement keywords. A mandatory planning procedure, a record block for the product's `requirements.md` and DECISIONS, confusion pairs and worked scenarios.
+- `business-domains/`: an on-demand library with nine packs (fintech and banking, e-commerce and retail, health and medical, logistics and supply chain, ERP and enterprise, education technology, telecom and media, property and travel, business SaaS) and a `_pack-template/`. Each pack holds the typical classification, core entities, critical workflows and invariants, compliance and security traps, scaling and concurrency bottlenecks, never do / must do, best practices, common mistakes with their cost and prevention, a production readiness checklist, architecture defaults, kit homes and dated sources.
+- `check-structure`: the pack shape for `business-domains/` (one file, required sections, dated sources, index ↔ folders, English-only), and the links from `00-USAGE.md`, `01-STEPS.md` and `ARCHITECTURE.md` plus the template's Domain line.
+- `DECISIONS.md`: SF-34.
+
+### Changed
+
+- `00-USAGE.md` step 3 and `01-STEPS.md` step 1: classify the business domains and check every launch market before the stack and the features; `01-STEPS.md` step 8 starts legal research from the market packs.
+- `templates/requirements.md` § 1: a **Domain** line (verticals, Core, Supporting, Generic) and a **Market** line (markets, verdicts, audience). Products seeded earlier can add both by hand; nothing breaks without them.
+- `07-judgment/compliance-ethics-risk.md`: Markets first now classifies each capability per market and links `markets.md`.
+- `08-IMPLEMENTATION-DAY.md`, `07-judgment/human-code-review.md` and `technologies/README.md` apply and cite the code-quality bar; `technologies/README.md` no longer points to clean-code rules outside the kit. `templates/cursor-rules/clean-code.mdc` links the full reference; seeded products pick it up with `seed.mjs --update`.
+- `ARCHITECTURE.md` routes, areas and the § 5 table, the `07-judgment/README.md` router, `README.md`, `llms.txt`, `scripts/seed.mjs` (`KIT_TOP`) and the coverage atlas list the new guides and libraries. Judgment guides: 37 → 40.
+
 ## [2.14.0] - 2026-11-30
 
 **Deploys verified by the serving commit, quieter AI review, bounded request schemas, and a translation workflow.** Lessons from a large open-source monorepo's CI, API and review setup, kept generic.
@@ -586,7 +613,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.14.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.15.0...HEAD
+[2.15.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.15.0
 [2.14.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.14.0
 [2.13.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.13.0
 [2.12.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.12.0
