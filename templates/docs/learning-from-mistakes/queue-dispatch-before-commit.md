@@ -17,3 +17,11 @@ Keep creates inside the transaction; **dispatch only after commit** (framework `
 ## Lesson
 
 Any “insert then queue work that loads that insert” flow needs after-commit dispatch. Applies to embeddings, imports, AI suggestion sets, and mail that references new records.
+
+## Prevention
+
+Jobs that load a row created in the same request are dispatched after commit (the framework's after-commit option on the job or the queue connection). Kit lesson: `06-LESSONS.md` ("Dispatch queue work after the DB commit").
+
+## Automated verification
+
+A feature test runs the create action inside a transaction with the queue on the synchronous driver and asserts the job finds its row and leaves the `queued` state; it fails if dispatch moves back inside the transaction.
