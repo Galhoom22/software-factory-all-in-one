@@ -60,6 +60,7 @@ A feature is ready for implementation when:
 
 - [ ] Its acceptance criteria are specific and testable.
 - [ ] Every FR it needs is in the SRS with an Owner.
+- [ ] It names the existing features it sits next to, and its rules repeat none of theirs.
 - [ ] Every endpoint it needs is in the API contract and approved by both developers.
 - [ ] Every screen and state it needs exists in the prototype.
 - [ ] Its COMPLIANCE and SECURITY items are named.
