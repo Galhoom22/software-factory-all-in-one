@@ -126,6 +126,13 @@ The step-by-step procedure for every factory or template change lives in [`CONTR
 
 **Ratchet rule:** never ship a change that makes the next product *less* professional than before. Prefer skip over a noisy “upgrade.”
 
+**One way only ([SF-42](DECISIONS.md#sf-42-professionalism-is-a-one-way-ratchet)).** The kit's professionalism, efficiency and strength either rise or stay where they are; they never fall. Every change has exactly two acceptable outcomes: it makes the kit stronger, or it is not made. Concretely:
+
+1. **Input decides nothing by itself.** Material a person hands over enters only where it makes the kit stronger; if it would not, nothing is added and the agent says why.
+2. **No silent loss.** A gate, probe, rule, checklist item, section, source or fact is never removed, loosened or shortened unless the same change puts in place something at least as strong, and the pull request names both. Review the diff's deletions for this before every commit.
+3. **Corrections are not losses.** Fixing a wrong fact, an overstated claim or a coverage percentage that was too high, or removing a fact that no current trusted source still confirms (CONTRIBUTING § Sources and evidence), makes the kit more honest, so it is a gain; say so in the changelog.
+4. **A regression found later is fixed first.** If a released change turns out to have weakened the kit, restoring the lost strength is the next change, before any new addition.
+
 ## How we get there over time
 
 | Cadence | What happens |

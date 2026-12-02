@@ -123,6 +123,7 @@ User story or technical objective; testable acceptance criteria (Given / When / 
 - [ ] Material assumptions and risks recorded
 - [ ] Open questions have owners or discovery tasks
 - [ ] Scope fits incremental delivery
+- [ ] Names the existing features it sits next to, and its rules repeat none of theirs ([`templates/docs/PRD.md`](templates/docs/PRD.md) § 9)
 
 ### 4. Design
 
@@ -284,7 +285,7 @@ Copy into the implementation repository's `docs/features/<epic>/<feature>.md` an
 ## In scope / Out of scope
 
 ## Definition of Ready
-- [ ] Clear enough to build · criteria testable · blockers known · assumptions recorded
+- [ ] Clear enough to build · criteria testable · blockers known · assumptions recorded · adjacent features named, no rule repeated (PRD § 9)
 
 ## Acceptance criteria
 - [ ] AC-001: Given … when … then …
