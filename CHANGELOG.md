@@ -4,6 +4,28 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.17.0] - 2026-12-02
+
+**Freelance client projects** (SF-40), **everything inside the hosting platform's policies** (SF-41) and **professionalism as a one-way ratchet** (SF-42).
+
+### Added
+
+- `07-judgment/freelance.md` (SF-40): the workflow from a freelance listing to a delivery faster than the client asked — anonymised intake, a kit check that fills each gap in its best home, a bid-or-not table, the proposal structure, delivery at the kit's engineering bar with synthetic data only, and a harvest step that updates the packs and releases the kit after every listing. Router row and an `ARCHITECTURE.md` § 1 route added. Judgment guides 41 → 42.
+- `freelance/` library with two indexes and templates: `platforms/` (first pack: an Arabic-language marketplace — how a project runs, fees from the freelancer's side, the rules that suspend accounts, proposal practices, a pre-send checklist; its fees and account rules need a check on the official pages, which could not be read in full; those, other facts the official pages do not state, and patterns observed on a single listing are marked not verified) and `projects/` (first pack: integrating an existing medical system with Saudi Arabia's national health-insurance exchange — the real work behind the wording, questions that change the price, a step plan with effort, building blocks such as one mutual-TLS gateway client, a durable message log, idempotent resend and a polling worker, best practices, common mistakes and an acceptance checklist, from the exchange's official FHIR implementation guide). `check-structure` enforces both pack shapes; `seed.mjs` `KIT_TOP` gains `freelance`.
+- `CONTRIBUTING.md` § Hosting-platform policies (SF-41): seven things the kit never contains — content without the right to publish it, personal data, secrets, misleading name or logo use, harmful tooling or scraping against a service's terms, platform abuse, and unlawful, deceptive or abusive content — each tied to GitHub's current policy pages. The kit's `AGENTS.md` hard rule 8 and the pull request template carry it.
+- `EXCELLENCE.md` § Ratchet protocol (SF-42): professionalism only rises or stays the same — nothing is removed or loosened unless the same change replaces it with something at least as strong; corrections count as gains; a regression found later is restored first. Kit `AGENTS.md` hard rule 9 and a pull request template item carry it.
+- `06-LESSONS.md`: a new feature's rules repeated a check that already existed. `templates/docs/PRD.md` § 9 Definition of Ready gains the prevention: a feature names the existing features it sits next to, and its rules repeat none of theirs. Products seeded earlier add the line by hand.
+- `DECISIONS.md`: SF-40, SF-41, SF-42.
+
+### Changed
+
+- `ARCHITECTURE.md` § 5 states what `check-structure` proves for pack sources exactly: a `YYYY-MM-DD` date in the Sources section, not a date on every row.
+- `check-structure`'s English-only checks now catch Arabic script in every Arabic block of the Basic Multilingual Plane (base, supplement, extended-A and -B, and both presentation-form blocks), with a self-test; before, presentation-form text slipped through.
+
+### Fixed
+
+- The new freelance packs, before release, from two rounds of AI review checked against the official implementation guide: claims answered with errors are corrected and resubmitted rather than cancelled, a retry may return `queued` or the latest stored response, working days are compared with the client's calendar days, the test-data rule cites the page that states it, single-listing observations are marked as such, direct-client work skips the platform steps, and pack updates happen only in the kit's own repository.
+
 ## [2.16.0] - 2026-12-01
 
 **An actor is one complete scope, never phases** (SF-39), **every fact sourced, trusted and current** (SF-37), **data protection by design with a breach playbook and a full risk register** (SF-38), and **nineteen new technology packs** across mobile, desktop, browser extensions, back end and web front end.
@@ -658,7 +680,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.16.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.17.0...HEAD
+[2.17.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.17.0
 [2.16.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.16.0
 [2.15.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.15.0
 [2.14.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.14.0
