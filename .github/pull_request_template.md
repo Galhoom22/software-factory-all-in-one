@@ -5,6 +5,7 @@
 ## Forever-generic checklist
 
 - [ ] No product names, people, tracker keys, day-page URLs, secrets, or real personal data
+- [ ] Inside GitHub's policies (`CONTRIBUTING.md` § Hosting-platform policies, SF-41): we have the right to publish every line, no personal data or secrets, no misleading name or logo use, no harmful tooling, no platform abuse
 - [ ] Deepens an existing home when coverage is already strong (see `coverage/`)
 - [ ] Raises professionalism (clarity, correctness, safety) — not vanity
 - [ ] Ran every gate CI runs: `check-forever-generic.mjs`, `check-content-integrity.mjs`, `check-structure.mjs`, `check-requirements-activation.mjs`, `check-seed.mjs` (commands in `CONTRIBUTING.md`)

@@ -22,6 +22,7 @@ Start at [`ARCHITECTURE.md`](ARCHITECTURE.md) § 1 and follow one route. Open a 
 5. **Templates use product coordinates** ([`ARCHITECTURE.md`](ARCHITECTURE.md) § 4).
 6. **Candor** ([SF-07](DECISIONS.md#sf-07-candor)): refuse a change that would lower professionalism and propose a better one.
 7. **Sourced or left out** ([SF-37](DECISIONS.md#sf-37-nothing-enters-the-kit-without-a-trusted-relevant-and-current-source)): every fact you add is proved by a trusted, relevant and current source you read this session, cited with a check date ([`CONTRIBUTING.md`](CONTRIBUTING.md#sources-and-evidence-sf-37)). Never cite memory, a blog, a forum or an AI answer.
+8. **Inside GitHub's policies** ([SF-41](DECISIONS.md#sf-41-everything-in-the-kit-stays-inside-the-hosting-platforms-policies)): nothing you add infringes a copyright or trademark, exposes personal data or secrets, enables harm or abuses the platform ([`CONTRIBUTING.md`](CONTRIBUTING.md#hosting-platform-policies-sf-41)). If it is near the line, leave it out and say why.
 
 ## Before you finish
 
