@@ -761,7 +761,29 @@ const packLibraries = [
     sections: ["## Principle", "## Why it matters", "## Best practices", "## Common mistakes", "## Example", "## Review checklist", "## Relations", "## Sources"],
     englishOutsideCode: true,
   },
+  {
+    lib: "freelance/platforms",
+    sections: [
+      "## Platform snapshot", "## How a project runs", "## Money and fees", "## Rules that get accounts suspended",
+      "## Winning a proposal here", "## Common mistakes", "## Checklist before sending a proposal", "## Sources",
+    ],
+    englishOutsideCode: true,
+  },
+  {
+    lib: "freelance/projects",
+    sections: [
+      "## What clients ask for", "## Listings seen", "## What the client actually needs", "## Questions to ask before quoting",
+      "## Estimate and plan", "## Ready building blocks", "## Best practices", "## Common mistakes", "## Acceptance checklist",
+      "## Proposal angle", "## Kit homes", "## Sources",
+    ],
+    englishOutsideCode: true,
+  },
 ];
+// Arabic script in every BMP Arabic block: base, supplement, extended-B and -A, and both presentation-form blocks.
+const ARABIC_SCRIPT = /[\u0600-\u06FF\u0750-\u077F\u0870-\u089F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFC]/;
+if (!ARABIC_SCRIPT.test("\uFEB3\uFEFC\uFEE1") || !ARABIC_SCRIPT.test("\u0633") || !ARABIC_SCRIPT.test("\u0870") || ARABIC_SCRIPT.test("plain English")) {
+  fail("ARABIC_SCRIPT self-test failed");
+}
 /** Problems with one pack folder; empty when it is well-formed. */
 function packIssues(dir, { sections, englishOutsideCode }) {
   const issues = [];
@@ -774,7 +796,7 @@ function packIssues(dir, { sections, englishOutsideCode }) {
   const sources = text.slice(text.indexOf("## Sources"));
   if (!/\b20\d{2}-\d{2}-\d{2}\b/.test(sources)) issues.push("README.md has no YYYY-MM-DD Checked dates in Sources");
   // Instructions stay English (SF-21); a locale's own characters may appear only as `code` examples.
-  if (englishOutsideCode && /[؀-ۿ]/.test(text.replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, ""))) {
+  if (englishOutsideCode && ARABIC_SCRIPT.test(text.replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, ""))) {
     issues.push("README.md must stay English-only outside code spans (SF-21)");
   }
   return issues;
@@ -835,7 +857,7 @@ for (const spec of packLibraries) {
         }
         const text = read(p);
         for (const s of sections) if (!text.split(/\r?\n/).includes(s)) issues.push(`${file} lacks "${s}"`);
-        if (/[؀-ۿ]/.test(text)) issues.push(`${file} must stay English-only (SF-21)`);
+        if (ARABIC_SCRIPT.test(text)) issues.push(`${file} must stay English-only (SF-21)`);
       }
       return issues;
     };
