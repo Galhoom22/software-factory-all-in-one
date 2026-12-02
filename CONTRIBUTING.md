@@ -26,6 +26,20 @@ A source counts only when it passes all three tests:
 
 Read the source in the same session, then cite it next to the claim or in the file's `## Sources` or `official-refs.md` with a `YYYY-MM-DD` check date. When sources disagree, the higher tier wins; when a fact cannot be confirmed, leave it out or write it as an open question. `check-structure` rejects links to hosts on the never-evidence list ([`scripts/untrusted-source-hosts.json`](scripts/untrusted-source-hosts.json)); review checks the rest.
 
+## Hosting-platform policies (SF-41)
+
+The kit lives on GitHub and is public, so everything it contains must also stay inside GitHub's policies. Breaking them can get content removed, a repository disabled or an account suspended, which would stop the kit for every product that uses it. Before you add anything, check it against the current policy pages ([Acceptable Use Policies](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies), [Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), [DMCA takedown policy](https://docs.github.com/en/site-policy/content-removal-policies/dmca-takedown-policy), [trademark policy](https://docs.github.com/en/site-policy/content-removal-policies/github-trademark-policy); checked 2026-12-02). The kit never contains:
+
+1. **Content you have no right to publish.** Text, images or code copied from a book, course, paid document, website or another repository whose licence does not allow it. Write original prose, quote briefly with the source named, and link instead of copying (Terms of Service § D.3 and § D.6, DMCA policy).
+2. **Personal data.** Anyone's private email, phone number, address, identity or bank number, medical data or credentials, or any detail that identifies a private person, even if it is public elsewhere (doxxing and privacy policy). This includes clients, freelancers and users in examples; use generic roles and fictional `example` values.
+3. **Secrets.** Tokens, keys, passwords or certificates, real or placeholder-shaped; `check-forever-generic` blocks the known shapes.
+4. **Misleading use of a name or brand.** Naming a technology, platform, standard or national system to describe it is fine; implying affiliation, endorsement or that the kit speaks for it is not, and the kit never uses GitHub's or another owner's logo (impersonation and trademark policies).
+5. **Harmful tooling or instructions.** Malware, exploit code aimed at systems you are not authorised to test, attack infrastructure, ways around licence keys or access controls, or scraping and bulk automation against a service whose terms forbid it (Acceptable Use Policies § 3–5, § 7).
+6. **Abuse of the platform.** Spam, fake engagement (automated stars, follows or reviews), crypto mining or other non-project work in Actions, and bulk activity that strains GitHub's service (Acceptable Use Policies § 4 and § 9). Workflows run only the kit's own checks and releases.
+7. **Unlawful, deceptive or abusive content.** Anything that promotes unlawful activity, defames, deceives in a way that can harm the public (for example false health or security claims), harasses, discriminates, threatens or is sexually obscene.
+
+When a contribution is near any of these lines, leave it out and explain why, or ask the maintainer. A gate cannot judge most of these, so the author checks every item and the reviewer checks again; the checklist is in [`.github/pull_request_template.md`](.github/pull_request_template.md).
+
 ## What belongs here
 
 - Reusable method docs, judgment guides, technology and agent packs, templates and self-checks

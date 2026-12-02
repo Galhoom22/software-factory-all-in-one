@@ -34,6 +34,7 @@ languages/: On-demand locale craft (ar/en/de/fr/es starter); open via 07-judgmen
 - [business-domains/](business-domains/README.md): industry-vertical packs (fintech, e-commerce, health, logistics, ERP, edtech, telecom/media, property/travel, SaaS) — open only via [07-judgment/business-domains.md](07-judgment/business-domains.md) (SF-34)
 - [markets/](markets/README.md): launch-market packs (Egypt, Gulf, United States, Europe): audience, laws by area, restricted activities, ideas that fail — open only via [07-judgment/markets.md](07-judgment/markets.md) (SF-35)
 - [company/](company/README.md): role playbooks (PM, analyst, UX/UI, architect, FE, BE, DevOps, QA, security, growth, support, finance & legal) — open one via [07-judgment/studio-company.md](07-judgment/studio-company.md) § Role playbooks (SF-24)
+- [freelance/](freelance/README.md): freelance marketplace packs and client project-kind packs (plan, estimate, questions, building blocks, acceptance checklist) — open only via [07-judgment/freelance.md](07-judgment/freelance.md) (SF-40)
 - [technologies/](technologies/README.md): stack packs
 - [agents/](agents/README.md): harness packs
 - [coverage/](coverage/README.md): honest craft atlas
