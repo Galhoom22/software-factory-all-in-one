@@ -761,6 +761,23 @@ const packLibraries = [
     sections: ["## Principle", "## Why it matters", "## Best practices", "## Common mistakes", "## Example", "## Review checklist", "## Relations", "## Sources"],
     englishOutsideCode: true,
   },
+  {
+    lib: "freelance/platforms",
+    sections: [
+      "## Platform snapshot", "## How a project runs", "## Money and fees", "## Rules that get accounts suspended",
+      "## Winning a proposal here", "## Common mistakes", "## Checklist before sending a proposal", "## Sources",
+    ],
+    englishOutsideCode: true,
+  },
+  {
+    lib: "freelance/projects",
+    sections: [
+      "## What clients ask for", "## Listings seen", "## What the client actually needs", "## Questions to ask before quoting",
+      "## Estimate and plan", "## Ready building blocks", "## Best practices", "## Common mistakes", "## Acceptance checklist",
+      "## Proposal angle", "## Kit homes", "## Sources",
+    ],
+    englishOutsideCode: true,
+  },
 ];
 /** Problems with one pack folder; empty when it is well-formed. */
 function packIssues(dir, { sections, englishOutsideCode }) {
