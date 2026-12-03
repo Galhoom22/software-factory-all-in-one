@@ -9,7 +9,7 @@
 - [ ] Nothing gets weaker (SF-42): every removed or loosened gate, rule, check, section, source or fact is replaced in this change by something at least as strong, or is a correction (a wrong or overstated claim, or a fact no current trusted source confirms), and is named here
 - [ ] Deepens an existing home when coverage is already strong (see `coverage/`)
 - [ ] Raises professionalism (clarity, correctness, safety) — not vanity
-- [ ] Ran every gate CI runs: `check-forever-generic.mjs`, `check-content-integrity.mjs`, `check-structure.mjs`, `check-requirements-activation.mjs`, `check-seed.mjs` (commands in `CONTRIBUTING.md`)
+- [ ] Ran every gate CI runs: `check-forever-generic.mjs`, `check-content-integrity.mjs`, `check-structure.mjs`, `check-requirements-activation.mjs`, `check-seed.mjs`, `check-lessons.mjs` (commands in `CONTRIBUTING.md`)
 - [ ] Reviewed net deletions in the diff (no tool output or elided view written back)
 - [ ] Updated `coverage/` % or atlas row when coverage changed
 - [ ] Added a `CHANGELOG.md` line under `[Unreleased]` (with migration steps if vendored copies must act)

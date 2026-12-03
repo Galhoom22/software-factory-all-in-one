@@ -43,8 +43,14 @@ Transferable rule for next time.
 
 ## Prevention
 
-The gate, test, checklist line or template change that now stops it recurring (link it).
+The gate, test, checklist line or template change that now stops it recurring (link it), and the kit lesson it feeds as `software-factory-all-in-one/06-LESSONS.md` ("<exact lesson title>").
+
+## Automated verification
+
+The test or CI check that fails if the prevention is removed or broken — name it, and test the failure case, not only the passing one. Write "none possible" with the reason when the cause is outside the repository (a provider outage), and say how the process stays safe meanwhile.
 ```
+
+CI runs `node software-factory-all-in-one/scripts/check-lessons.mjs`: it fails a record without the **Root cause**, **Prevention** or **Automated verification** section, or one whose quoted `06-LESSONS.md` title no longer exists. Documentation alone does not stop a mistake from returning; the verification is what does.
 
 ## Promote to the factory (same session — automatic)
 

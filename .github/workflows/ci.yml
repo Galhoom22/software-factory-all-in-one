@@ -37,6 +37,9 @@ jobs:
       - name: Requirements-activation wiring intact
         run: node scripts/check-requirements-activation.mjs
 
+      - name: Mistake records (root cause, prevention, automated verification, live lesson pointers)
+        run: node scripts/check-lessons.mjs --dir templates/docs/learning-from-mistakes
+
       - name: Seed smoke test (templates pass their own gates once instantiated)
         run: node scripts/check-seed.mjs
 

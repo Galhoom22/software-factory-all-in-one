@@ -34,3 +34,11 @@ Verify with an HTTP path that reads config (or any DB-backed route), not only CL
 ## Lesson
 
 Compose environment and a mounted host `.env` are two audiences. Laravel’s default `serve` reload path privileges the file and silently drops Compose overrides. Prefer `--no-reload` in containers; document both hostnames; smoke DB through HTTP after every Compose recreate.
+
+## Prevention
+
+The Compose `command:` (or image `CMD`) for the API runs `artisan serve --no-reload`, and the DOCKER checklist requires the service-name database host to hold under HTTP ([`../DOCKER.md`](../DOCKER.md) § Checklist). Kit lesson: `software-factory-all-in-one/06-LESSONS.md` ("Laravel `serve` without `--no-reload` drops Compose env").
+
+## Automated verification
+
+After `docker compose up`, a smoke step calls one database-backed HTTP route and fails on a non-2xx answer, so a database host that is correct only on the CLI cannot pass.
