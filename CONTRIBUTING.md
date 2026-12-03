@@ -83,6 +83,7 @@ Run this before inventing or "improving" a practice. The dimensions it must rais
    node scripts/check-structure.mjs
    node scripts/check-requirements-activation.mjs
    node scripts/check-seed.mjs
+   node scripts/check-lessons.mjs --dir templates/docs/learning-from-mistakes
    ```
 
 4. Open a pull request that says **why** the change raises professionalism.

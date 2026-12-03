@@ -62,6 +62,15 @@ jobs:
       - name: Planning entry activation gate
         run: node scripts/check-planning-entry.mjs
 
+      - name: Mistake records gate
+        run: |
+          if [ -f software-factory-all-in-one/scripts/check-lessons.mjs ]; then
+            node software-factory-all-in-one/scripts/check-lessons.mjs
+          else
+            echo "Vendored kit has no check-lessons.mjs — run seed.mjs --update; this gate fails until it runs"
+            exit 1
+          fi
+
       - name: Factory structure gate
         run: |
           if [ -f software-factory-all-in-one/scripts/check-structure.mjs ]; then
@@ -90,7 +99,7 @@ jobs:
       #   working-directory: project-ui
       #   run: |
       #     npm ci
-      #     npm audit --omit=dev --audit-level=high
+      #     npm audit --audit-level=high --include=dev
       #     npm run check:ui
       #     npm test
       #     npm run lint

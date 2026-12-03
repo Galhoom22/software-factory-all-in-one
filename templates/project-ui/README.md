@@ -28,7 +28,7 @@ npm run dev
 |------|---------|------------------|
 | UI guard | `npm run check:ui` | Breaking the rules in `.cursor/rules/project-ui-design.mdc`. |
 | Unit tests | `npm test` | Flows that miss a screen, a Screen Index below that misses a screen, broken traceability, broken Markdown links. |
-| Dependency audit | `npm audit --omit=dev --audit-level=high` | Known vulnerabilities. |
+| Dependency audit | `npm audit --audit-level=high --include=dev` | Known vulnerabilities, development toolchain included. |
 | Lint and types | `npm run lint`, `npm run build` | Code and type errors. |
 
 Before calling a screen done: tick `PRE-DELIVERY-UX.md`, skim `ANTI-SLOP.md`, and keep `DESIGN-ERRORS.md` current when the owner reports a visual defect.
