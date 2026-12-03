@@ -17,3 +17,11 @@ Keep creates inside the transaction; **dispatch only after commit** (framework `
 ## Lesson
 
 Any “insert then queue work that loads that insert” flow needs after-commit dispatch. Applies to embeddings, imports, AI suggestion sets, and mail that references new records.
+
+## Prevention
+
+Jobs that load a row created in the same request are dispatched after commit (the framework's after-commit option on the job or the queue connection). Kit lesson: `06-LESSONS.md` ("Dispatch queue work after the DB commit").
+
+## Automated verification
+
+A feature test uses a real queue connection (for example the database driver), runs the create action inside a transaction, and asserts no job is queued before the commit and the job is queued after it; it fails if dispatch moves back inside the transaction. A faked queue cannot test this: it records a job the moment it is dispatched, after-commit jobs included (Laravel 12.x `QueueFake::push`, checked 2026-12-03). A synchronous-driver test alone is not enough: the job runs in the same process on the transaction's connection, sees the uncommitted row and passes after the regression.
