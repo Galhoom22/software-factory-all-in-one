@@ -54,6 +54,7 @@ function seededGates(repo, label) {
   check(`${label}: scripts/verify-codex-cli.mjs --ci`, node(repo, "scripts/verify-codex-cli.mjs", "--ci"));
   check(`${label}: ${KIT_DIR}/scripts/check-requirements-activation.mjs`, node(repo, `${KIT_DIR}/scripts/check-requirements-activation.mjs`));
   check(`${label}: ${KIT_DIR}/scripts/check-structure.mjs`, node(repo, `${KIT_DIR}/scripts/check-structure.mjs`));
+  check(`${label}: ${KIT_DIR}/scripts/check-lessons.mjs`, node(repo, `${KIT_DIR}/scripts/check-lessons.mjs`));
   const ci = fs.readFileSync(path.join(repo, ".github", "workflows", "ci.yml"), "utf8");
   const list = (ci.match(/for f in ([^;]+); do/) || [null, ""])[1].trim().split(/\s+/).filter(Boolean);
   const missing = list.filter((f) => !fs.existsSync(path.join(repo, f)));

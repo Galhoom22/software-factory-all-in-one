@@ -4,6 +4,20 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.18.0] - 2026-12-02
+
+**Every mistake becomes an enforced, tested lesson**: mistake records need a root cause, a prevention and an automated verification (new `check-lessons` gate), and the prototype dependency audit covers the whole toolchain.
+
+### Added
+
+- `scripts/check-lessons.mjs`: a mistake record in `docs/learning-from-mistakes/` fails unless it has **Root cause**, **Prevention** and **Automated verification** sections, and when it quotes a `06-LESSONS.md` title that no longer exists (with or without a `#section` anchor); with a self-test. It checks headings only: review still confirms each section names a real prevention and a real check. It runs in kit CI (starter records), the product CI template and the seed smoke test. Vendored copies: `seed.mjs --update` refreshes only the kit folder, so add the template's "Mistake records gate" step (`node software-factory-all-in-one/scripts/check-lessons.mjs`) to the product's `.github/workflows/ci.yml`.
+- `06-LESSONS.md`: a mistake record is finished only with its automated check; a prevention shipped in a template must also guard the repository that wrote it; a dependency audit that skips dev dependencies misses the toolchain; and, in the AI-review lesson, zero findings is not a review when the reviewer never started.
+
+### Changed
+
+- The learning-from-mistakes record template gains **Automated verification** (test the failure case; "none possible" only with the reason), and its four starter records that lacked one gain a **Prevention** section too. `08-IMPLEMENTATION-DAY.md` § Lesson capture names both and the gate.
+- The prototype dependency audit covers the full tree: `npm audit --audit-level=high` replaces `--omit=dev` in `03-PROTOTYPE.md`, the planning CI template and the `project-ui` README template. Migration: change the same command in your CI and pull request template.
+
 ## [2.17.0] - 2026-12-02
 
 **Freelance client projects** (SF-40), **everything inside the hosting platform's policies** (SF-41) and **professionalism as a one-way ratchet** (SF-42).
@@ -680,7 +694,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.17.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.18.0...HEAD
+[2.18.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.18.0
 [2.17.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.17.0
 [2.16.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.16.0
 [2.15.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.15.0

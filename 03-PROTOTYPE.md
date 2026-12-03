@@ -102,7 +102,7 @@ Screen IDs are a letter per area and a number (`A01` account, `P03` profile sect
 Before every push (the same as CI):
 
 ```bash
-npm audit --omit=dev --audit-level=high
+npm audit --audit-level=high
 npm run check:ui
 npm test
 npm run lint

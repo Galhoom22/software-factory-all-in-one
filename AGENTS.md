@@ -33,6 +33,7 @@ node scripts/check-content-integrity.mjs
 node scripts/check-structure.mjs
 node scripts/check-requirements-activation.mjs
 node scripts/check-seed.mjs
+node scripts/check-lessons.mjs --dir templates/docs/learning-from-mistakes
 ```
 
 ## Documentation language (SF-21)
