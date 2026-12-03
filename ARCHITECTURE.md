@@ -103,6 +103,7 @@ Then pass the **weak-agent test** before committing: the § 1 route row for the 
 | [`check-structure.mjs`](scripts/check-structure.mjs) | Packs well-formed; every kit document reachable by links from `AGENTS.md` or `README.md`; router lists every guide; README facts match the tree; cited decisions and decision ranges match the log; every gate is wired into CI and named in each gate list; equal-weight atlas rollups equal the mean of their rows; every workflow action is pinned to a commit SHA (container actions to an image digest); `KIT_TOP` exact; CHANGELOG release format | Kit CI, seeded repos |
 | [`check-requirements-activation.mjs`](scripts/check-requirements-activation.mjs) | The requirements-driven activation path is wired | Kit CI, seeded repos |
 | [`check-seed.mjs`](scripts/check-seed.mjs) | A seeded repository passes its own gates — fresh, activated, in place, updated | Kit CI, maintainer sync |
+| [`check-lessons.mjs`](scripts/check-lessons.mjs) | Every mistake record has Root cause, Prevention and Automated verification headings (outside code fences; review checks their contents), and its quoted `06-LESSONS.md` title still exists | Kit CI (starter records), seeded repos |
 
 Run them all with the commands in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 

@@ -17,3 +17,11 @@ Suggestion endpoints create a suggestion set + queued job (`202`). Validators (l
 ## Lesson
 
 Never auto-merge AI output into source-of-truth data. Consent, throttle, anonymize-before-provider, and post-model validation are trust boundaries — not optional polish.
+
+## Prevention
+
+Suggestion actions take the source repository read-only and write only to the suggestion set; applying a suggestion goes through the normal update endpoint. Kit lesson: `06-LESSONS.md` ("AI proposes; humans commit").
+
+## Automated verification
+
+A feature test requests suggestions with a faked model and asserts the source record is byte-for-byte unchanged until the apply endpoint is called; a second test asserts a model output that fails a validator never reaches the suggestion set.

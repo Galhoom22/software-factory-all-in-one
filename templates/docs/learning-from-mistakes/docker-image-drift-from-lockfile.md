@@ -30,3 +30,7 @@ A dependency that needs a language extension or system binary is only done when 
 - `templates/implementation/github-actions/backend-ci.yml` job `docker-image` (build + smoke).
 - `docker/smoke-image.sh` (from `templates/implementation/docker/smoke-image.sh`) fails on: `/app/.env`, `tests/` or dev dependencies inside the image; `composer check-platform-reqs --no-dev`; the browser not rendering as the runtime user.
 - [`../DOCKER.md`](../DOCKER.md) § Rules + Checklist.
+
+## Automated verification
+
+The `docker-image` CI job builds the image and runs `docker/smoke-image.sh`, which exits non-zero on each failure listed under Prevention; make `docker-image` a required status check in the branch rule so a drifting image cannot merge.
