@@ -9,10 +9,10 @@
 <p align="center">
   <a href="https://github.com/Galhoom22/software-factory-all-in-one/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Galhoom22/software-factory-all-in-one?style=flat-square" /></a>
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square" /></a>
-  <a href="coverage/README.md"><img alt="Craft coverage" src="https://img.shields.io/badge/craft_coverage-~89%25-38bdf8?style=flat-square" /></a>
+  <a href="coverage/README.md"><img alt="Craft coverage" src="https://img.shields.io/badge/craft_coverage-~90%25-38bdf8?style=flat-square" /></a>
   <a href="technologies/README.md"><img alt="Technology packs" src="https://img.shields.io/badge/technology_packs-38-f59e0b?style=flat-square" /></a>
   <a href="agents/README.md"><img alt="Agent harnesses" src="https://img.shields.io/badge/agent_harnesses-12-a78bfa?style=flat-square" /></a>
-  <a href="07-judgment/"><img alt="Judgment guides" src="https://img.shields.io/badge/judgment_guides-42-94a3b8?style=flat-square" /></a>
+  <a href="07-judgment/"><img alt="Judgment guides" src="https://img.shields.io/badge/judgment_guides-43-94a3b8?style=flat-square" /></a>
   <a href="https://github.com/Galhoom22/software-factory-all-in-one"><img alt="Public template" src="https://img.shields.io/badge/GitHub-Template-38bdf8?style=flat-square" /></a>
 </p>
 
@@ -29,10 +29,10 @@ This factory gives the agent a **complete operating system for planning and deli
 | **One activation signal** | Drop `my-project-requirements.md` → the agent runs the factory. No template shopping. |
 | **Full planning spine** | Requirements → BRD/PRD/SRS-shaped docs → prototype → FEATURE_SDLC → day pipeline → CI/CD phases |
 | **Actor-loop delivery** | Finish one actor to production quality — **no MVP mode** that leaves screens stubbed |
-| **Judgment, not vibes** | 42 guides (code quality, business domains, markets and laws by country, freelance client projects, payments, payment gateways by country, booking, databases, verification, AI engineering, threat modeling, CI hardening, incidents, …) |
+| **Judgment, not vibes** | 43 guides (code quality, business domains, markets and laws by country, freelance client projects, payments, payment gateways by country, booking, databases, verification, AI engineering, automated PR review failover, threat modeling, CI hardening, incidents, …) |
 | **Stack craft on demand** | 38 technology packs (Laravel, Next.js, React, Swift, Android, Flutter, React Native, Electron, …) with use/stop/mistakes |
 | **Harness drive-craft** | 12 agent/IDE packs (Cursor, Codex, Claude, Gemini, …) under one `AGENTS.md` rulebook |
-| **Honest coverage atlas** | ~**89%** craft-home coverage tracked in [`coverage/`](coverage/README.md) — deepen, don’t duplicate |
+| **Honest coverage atlas** | ~**90%** craft-home coverage tracked in [`coverage/`](coverage/README.md) — deepen, don’t duplicate |
 | **Outcome metrics over token vanity** | Cycle time, cost/merged PR, MTTR when you measure — not “tokens used” ([`07-judgment/software-factory.md`](07-judgment/software-factory.md)) |
 | **Forever generic** | 100% reusable for any product; CI blocks private leakage |
 
@@ -75,10 +75,10 @@ Full walkthrough: [`00-USAGE.md`](00-USAGE.md) · ordered steps: [`01-STEPS.md`]
 | Metric | Value | Where |
 |--------|------:|-------|
 | Method docs (delivery order) | **9** (`00`–`09`; `07` is the judgment folder) | repo root |
-| Judgment guides | **42** | [`07-judgment/`](07-judgment/) |
+| Judgment guides | **43** | [`07-judgment/`](07-judgment/) |
 | Technology packs | **38** | [`technologies/`](technologies/README.md) |
 | AI agent harness packs | **12** | [`agents/`](agents/README.md) |
-| Craft-home coverage (domains 01–06) | **~89%** | [`coverage/`](coverage/README.md) |
+| Craft-home coverage (domains 01–06) | **~90%** | [`coverage/`](coverage/README.md) |
 | Studio-default harness strength | **~92%** | Cursor + Codex + Claude |
 | License | **MIT** | [`LICENSE`](LICENSE) |
 | Forever-generic gate | **CI enforced** | `scripts/check-forever-generic.mjs` |
@@ -135,12 +135,12 @@ Never put real product names, people, or tracker keys **back into this public ki
 04-FEATURE_SDLC.md        Feature depth for implementation repos
 05-PROMPTS.md             Ready agent prompts + audits
 06-LESSONS.md             Transferable planning lessons
-07-judgment/              42 judgment guides (code quality, data protection, business domains, markets, payments, gateways, AI, databases, review, security, …)
+07-judgment/              43 judgment guides (code quality, data protection, business domains, markets, payments, gateways, AI, databases, review, failover, security, …)
 08-IMPLEMENTATION-DAY.md  Owner↔agent day pipeline + closeout
 09-CI-CD.md               CI/CD phases for honest Done
 EXCELLENCE.md             North star + upgrade ratchet
 ARCHITECTURE.md           Task routes (load only what you need), which instruction wins, owners
-DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-42)
+DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-43)
 CHANGELOG.md              What changed, and how to update a vendored copy
 AGENTS.md · CLAUDE.md     Rules for agents working on the kit itself
 llms.txt                  Optional map for AI systems that read it (not a Google Search requirement)
@@ -153,7 +153,7 @@ business-domains/         On-demand industry-vertical packs: fintech, e-commerce
 markets/                  On-demand launch-market packs: Egypt, Gulf (GCC), United States, Europe — audience, laws, restricted activities, what fails (open via 07-judgment/markets.md only)
 languages/               On-demand locale craft packs (open via 07-judgment/languages.md only; English instructions)
 design-patterns/          On-demand GoF packs (open via 07-judgment/design-patterns.md only)
-code-quality/             On-demand clean-code packs: naming, functions, errors, SOLID, separation of concerns, OOD, tests, refactoring, maintainability, scalability, concurrency, secure coding (bar: 07-judgment/code-quality.md, always on)
+code-quality/             On-demand clean-code packs: naming, functions, errors, SOLID, separation of concerns, OOD, tests, refactoring, maintainability, scalability, concurrency, secure coding, logging and configuration (bar: 07-judgment/code-quality.md, always on)
 company/                  On-demand role playbooks: PM, analyst, UX/UI, architect, FE, BE, DevOps, QA, security, growth, support, finance & legal
 freelance/                On-demand freelance packs: one per marketplace and one per kind of client project (open via 07-judgment/freelance.md only)
 templates/                Skeleton of a new planning repository
