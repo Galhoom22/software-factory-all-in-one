@@ -13,7 +13,7 @@ Workflows are **how agents and owners run work**, not just file names. Each row 
 | ✅ | Keep every document current | `AGENTS.template`, `01-STEPS` | **90** | Same-commit doc updates; no stale summaries |
 | ✅ | Factory Always-Current closeout | `07-judgment/playbook-freshness`, `scripts/check-structure.mjs`, CI | **95** | Every factory edit: atlas/% + official Checked dates + structural CI + upstream pull request (SF-14) |
 | ✅ | Small stages + Conventional Commits | `AGENTS.template` | **90** | One stage → check → commit (planning repo cadence) |
-| ✅ | Planning CI gates | `09-CI-CD`, templates `.github/workflows/ci.yml` | **90** | Delivery/agents/scope/activation checks |
+| ✅ | Planning CI gates | `09-CI-CD`, templates `.github/workflows/ci.yml` | **92** | Delivery/agents/scope/content-integrity/activation/lessons/structure checks |
 
 ---
 
@@ -37,9 +37,9 @@ Workflows are **how agents and owners run work**, not just file names. Each row 
 | ✅ | Feature evidence same day | `04-FEATURE_SDLC`, `08` | **93** | Filled template ≠ Done; gates need results |
 | ✅ | DSA check on hot paths | `07-judgment/dsa-performance`, `08` | **90** | Name `n`, class, structure, edges |
 | ✅ | Cross-surface compatibility | `07-judgment/cross-surface-compatibility`, `08`, `SIBLING` template | **90** | Sibling read; owned-seat write; contract-first handoff |
-| ✅ | API readiness across environments | `07-judgment/api-readiness`, `08`, `09`, BE TESTING/DEPLOYMENT | **90** | Contract + design bar + local + CI + phase smoke; FE-handoff honesty |
+| ✅ | API readiness across environments | `07-judgment/api-readiness`, `08`, `09`, BE TESTING/DEPLOYMENT | **90** | Contract + design bar + local + CI + staging/prod smoke by phase; FE-handoff honesty |
 | ✅ | API design craft | `07-judgment/api-design`, contract template, `08` gate 7 | **90** | Consumer-first; HTTP semantics; docs=agreement |
-| ✅ | API client import packs (OpenAPI hub → Postman / Insomnia / Apidog) | `07-judgment/api-clients`, `templates/docs/api-clients/`, `08` API readiness (f) | **92** | Always-current from first route; runnable on import (server owns `Accept`, packs own `Origin`/CSRF); CI drift + route parity + runnable gate; not a second SoT |
+| ✅ | API client import packs (OpenAPI hub → Postman / Insomnia / Apidog) | `07-judgment/api-clients`, `templates/docs/api-clients/`, `08` API readiness (f) | **92** | Always-current from first route; runnable on import (server owns `Accept`, packs own `Origin`/CSRF); CI drift + route parity + runnable gate; Scenario H tested in `check-seed.mjs`; not a second SoT |
 | ✅ | SEO + GEO on public-page days | `07-judgment/seo-geo`, `08`, SEO templates | **88** | Checklist + N/A for private-only days; no ranking vanity Done |
 | ✅ | Candor on degrading asks | OWNER_STANDING + coverage + `08` (SF-07) | **90** | Refuse/advise; never propose bar-lowering changes upstream |
 | ✅ | Enterprise system-design boundary review | `07-judgment/enterprise-system-design`, `08` high-stakes | **90** | Six questions + AI practice level on consequential days |
@@ -54,6 +54,7 @@ Workflows are **how agents and owners run work**, not just file names. Each row 
 | ✅ | AI engineering gate | `07-judgment/ai-engineering`, `08` always-on | **92** | AI paths: seam + eval + admission or N/A |
 | ✅ | Agent delegation gate | `07-judgment/delegation`, `08` always-on | **91** | Separate implementer: brief + land or N/A |
 | ✅ | Optional AI PR reviewer (CodeRabbit Free templates) | `08`, `CODERABBIT` templates | **92** | CLI/IDE gate; no paid trials unless asked; does not waive human bar |
+| ⚠️ | Autonomous CodeRabbit → Claude PR review failover | `07-judgment/review-failover`, `templates/implementation/github-actions/review-failover.yml`, `review-failover.mjs` | **82** | Primary rate-limit/timeout/failure detection, automatic 4-job read-only `code-review@claude-plugins-official` fallback, SHA invalidation, idempotency, fail-closed `BLOCKED` gate (17/17 mocked tests pass; live Claude OAuth & PR smoke run pending) |
 | ✅ | Pareto 20% + handoff | `08`, prompts | **97** | Teachable depth **file-anchored** (paths/structure/connections) + operational handoff |
 | ✅ | Context window hygiene | `07-judgment/context-window`, `08`, `05`, lessons | **90** | Pointers over blobs; fresh-chat checkpoint; SF-09 |
 | ✅ | Automatic lesson capture | `08`, `06-LESSONS`, learning-from-mistakes templates | **95** | Every mistake, any session; lesson + enforced prevention land in the factory the same session |
@@ -74,7 +75,7 @@ Workflows are **how agents and owners run work**, not just file names. Each row 
 | ✅ | Hosting-platform policy check | `CONTRIBUTING` § Hosting-platform policies, kit `AGENTS` rule 8, PR template | **85** | Seven never-contains items tied to GitHub policy pages; author and reviewer check (SF-41); mostly judgment, not a gate |
 | ✅ | Software Factory + multi-agent | `07-judgment/software-factory`, `STUDIO_ORG`, `08`, `09` | **93** | Line + seats; independent review; outcome metrics; SF-12 |
 | ✅ | Standing preference → factory | OWNER_STANDING template | **92** | Lasting workflow prefs update method + sync |
-| ⚠️ | Studio repo-map diagram updates | Product standing / decisions (not in generic templates deeply) | **55** | Practice exists in mature studios; thin in seed templates — see gaps |
+| ✅ | Studio repo-map diagram updates | `templates/docs/STUDIO_ORG.md` § Repository map | **80** | Multi-repo studios maintain one Mermaid diagram per product updated in the same session whenever repos change (no private org URLs in templates) |
 
 ---
 
@@ -94,4 +95,4 @@ Workflows are **how agents and owners run work**, not just file names. Each row 
 
 ## Domain average
 
-**Workflow coverage ≈ 91%** — strongest studio operating system area. Remaining gaps are mostly product-side tooling (Notion page shapes, org atlas) intentionally kept out of the generic factory.
+**Workflow coverage ≈ 91%** — strongest studio operating system area. Remaining gaps are mostly product-side tooling (Notion page shapes) intentionally kept out of the generic factory.

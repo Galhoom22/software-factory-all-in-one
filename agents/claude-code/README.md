@@ -1,6 +1,6 @@
 # Claude Code — agent harness pack
 
-**Pinned slice:** **Claude Code CLI (CLAUDE.md pointer + optional machine defaults)** (checked **2026-11-27**).  
+**Pinned slice:** **Claude Code CLI (CLAUDE.md pointer, official plugins, subscription OAuth & GitHub Actions)** (checked **2026-12-04**).  
 **Official home:** [Claude Code docs](https://code.claude.com/docs/en/overview) (re-verify)
 
 **Region note:** Global (Anthropic availability).
@@ -17,8 +17,12 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 
 | Topic | Official URL | Checked |
 |-------|--------------|---------|
-| Claude Code docs | https://code.claude.com/docs/en/overview | 2026-11-27 |
-| Anthropic docs hub | https://docs.anthropic.com/ | 2026-11-23 |
+| Claude Code docs | https://code.claude.com/docs/en/overview | 2026-12-04 |
+| Authentication & `setup-token` | https://code.claude.com/docs/en/authentication | 2026-12-04 |
+| Headless / programmatic CLI | https://code.claude.com/docs/en/headless | 2026-12-04 |
+| Claude Code GitHub Actions | https://code.claude.com/docs/en/github-actions | 2026-12-04 |
+| Official Code Review plugin | https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-review | 2026-12-04 |
+| Anthropic docs hub | https://docs.anthropic.com/ | 2026-12-04 |
 
 ## How to drive it
 
@@ -30,6 +34,7 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 - Keep project `CLAUDE.md` a thin pointer only.
 - Prefer long-running harness habits: one feature / clean commit / progress outside chat.
 - Use Skills only when they map to factory judgment — do not vendor a second constitution.
+- **Automated PR review failover ([`07-judgment/review-failover.md`](../../07-judgment/review-failover.md)):** invoke the official plugin via its namespaced command `/code-review:code-review` (not bare `/code-review`, which triggers the built-in skill), enforce read-only `--permission-mode dontAsk` + `--disallowedTools` blocking edits/commits/pushes/merges, authenticate subscription CI runs with `CLAUDE_CODE_OAUTH_TOKEN` (`claude setup-token`) while keeping `ANTHROPIC_API_KEY` unset, and **never** pass `--bare` with OAuth (`--bare` ignores `CLAUDE_CODE_OAUTH_TOKEN` and local `/login` sessions).
 - **Machine defaults layer (optional, local):** keep a user-level craft home (rules + skills + MCP inventory) outside the repo, then sync into Claude’s user dirs (`~/.claude/rules/`, `~/.claude/skills/`, user-scope MCP). Project `AGENTS.md` stays the product constitution; machine defaults only supply cross-product craft (least-code bar, English replies, current-docs MCP). Never commit user MCP tokens or product-private paths into this kit.
 
 ## Stop using
