@@ -42,10 +42,11 @@ When adding a new harness: add a thin pointer that points here; do not fork a se
 
 ## Before any edit
 
-1. Confirm the task belongs in this **planning** repo (docs / prototype). Real FE/BE implementation is out of scope here.
-2. Read [`docs/DELIVERY.md`](docs/DELIVERY.md) when the change touches scope, screens, actors, or “later / MVP” framing.
-3. For prototype work: read its PRODUCT.md, DESIGN.md, and `.cursor/rules/project-ui-design.mdc` before editing.
-4. Split into small stages. After each stage, run the relevant checks from `.github/workflows/ci.yml` (at least `node scripts/check-delivery.mjs` for doc/rule changes).
+1. Open the matching task route in [`software-factory-all-in-one/ARCHITECTURE.md`](software-factory-all-in-one/ARCHITECTURE.md#1-load-only-what-the-task-needs) (§ 1) so you load only the factory docs the task needs.
+2. Confirm the task belongs in this **planning** repo (docs / prototype). Real FE/BE implementation is out of scope here.
+3. Read [`docs/DELIVERY.md`](docs/DELIVERY.md) when the change touches scope, screens, actors, or “later / MVP” framing.
+4. For prototype work: read its PRODUCT.md, DESIGN.md, and `.cursor/rules/project-ui-design.mdc` before editing.
+5. Split into small stages. After each stage, run the relevant checks from `.github/workflows/ci.yml` (at least `node scripts/check-delivery.mjs` for doc/rule changes).
 
 ## Communication
 

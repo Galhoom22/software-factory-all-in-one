@@ -21,20 +21,21 @@ Paths relative to `software-factory-all-in-one/templates/` unless noted. These s
 | ✅ | Capability | Path | % | Notes |
 |----|------------|------|---|-------|
 | ✅ | Docs index | `docs/README.md` | **85** | — |
-| ✅ | Agent hard rails (short) | `docs/AGENT_START.md` | **95** | Weak-model onboarding |
+| ✅ | Agent hard rails (short) | `docs/AGENT_START.md` | **95** | Weak-model onboarding + task route pointer |
 | ✅ | Owner standing ledger | `docs/OWNER_STANDING.md` | **92** | Day loop, factory dual-update, generic rule |
 | ✅ | Actor-loop delivery doc | `docs/DELIVERY.md` | **95** | Mirrors method `02` |
 | ✅ | Decision log | `docs/DECISIONS.md` | **90** | ADR-style entries |
+| ✅ | Studio org chart + repo map | `docs/STUDIO_ORG.md` | **85** | Seats, exclusive checkout, factory line, multi-repo Mermaid map policy |
 | ✅ | BRD | `docs/BRD.md` | **88** | Why / market / competitors |
 | ✅ | PRD | `docs/PRD.md` | **90** | Features F-xx, acceptance, DoR |
 | ✅ | SRS | `docs/SRS.md` | **92** | Stack + FR/NFR + owners + traceability |
 | ✅ | API contract | `docs/API_CONTRACT.md` | **92** | Only shared FE↔BE interface; design bar conventions (resources, HTTP semantics, docs currency) |
 | ✅ | Compliance red lines | `docs/COMPLIANCE.md` | **92** | Markets, consent, payments, a11y, ethics + risk sections |
-| ✅ | Security red lines | `docs/SECURITY.md` | **92** | OWASP IDs + Every Page Checklist |
+| ✅ | Security red lines | `docs/SECURITY.md` | **93** | OWASP IDs + Every Page Checklist + DP-01–DP-09 + `LG-03` observability scrubbing |
 | ✅ | AI provider / rules | `docs/AI.md` | **85** | Optional delete if no AI |
 | ✅ | SEO + GEO (shared) | `docs/SEO.md` | **90** | Honest public SEO + GEO craft; day gate wired |
 | ✅ | Docker (shared) | `docs/DOCKER.md` | **88** | Local Compose; prod host separate; Laravel serve/--no-reload trap |
-| ✅ | Deployment (shared) | `docs/DEPLOYMENT.md` | **88** | Hosting choice + DR rules |
+| ✅ | Deployment (shared) | `docs/DEPLOYMENT.md` | **92** | Hosting choice, DR rules, § 10 Observability and Error Tracking |
 | ✅ | CodeRabbit (shared) | `docs/CODERABBIT.md` | **88** | Free vs paid; does not replace CI |
 | ✅ | TestSprite (shared) | `docs/TESTSPRITE.md` | **80** | Agentic E2E/API — thinner than CodeRabbit |
 | ✅ | References borrow register | `docs/REFERENCES.md` | **85** | Taken / rejected / where landed |
@@ -43,7 +44,7 @@ Paths relative to `software-factory-all-in-one/templates/` unless noted. These s
 | ✅ | Actors pack | `docs/actors/**` | **85** | Current-actor screens/flow skeletons |
 | ✅ | Decision-log folder | `docs/decision-logs/README.md` | **75** | Optional overflow; main log is DECISIONS |
 | ✅ | Learning-from-mistakes | `docs/learning-from-mistakes/**` | **92** | README + sample lessons (queue, AI mutate, CI lockfile, Laravel serve/Compose env, Docker image drift); every lesson carries a Prevention |
-| ✅ | Jira / tracker pack | `docs/jira/**` | **82** | Generic current-actor SPRINTS + README (product fills keys) |
+| ✅ | Jira / tracker pack | `docs/jira/**` | **90** | Generic current-actor SPRINTS, README, and implementation-ready Story card checklist |
 
 **Shared-docs average: ~89%**
 

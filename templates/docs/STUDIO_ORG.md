@@ -36,6 +36,13 @@ Add rows when the studio grows (design, QA, ops). Each new seat needs a **manage
 
 5. **Routines** — implementation days follow factory `08-IMPLEMENTATION-DAY.md`; planning follows actor-loop delivery.
 
+## Repository map (multi-repo studios)
+
+When the studio keeps a dedicated multi-repository map (for example a private `repo-map` atlas):
+
+- Add or update one Mermaid diagram per product showing every active repository (planning, frontend, backend, shared services, public kit syncs) and update the map index in the same session whenever a product starts or a repository is created, renamed, transferred, archived, or split.
+- Keep private organization names and URLs in the product's [`DECISIONS.md`](DECISIONS.md) and [`OWNER_STANDING.md`](OWNER_STANDING.md), never in vendored generic factory files.
+
 ## Software Factory line (how work moves)
 
 Method: factory [`07-judgment/software-factory.md`](../software-factory-all-in-one/07-judgment/software-factory.md). Seats above are **who**; stages below are **how**.
