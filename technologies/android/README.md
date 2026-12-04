@@ -30,5 +30,6 @@
 
 - Language: [`kotlin/`](../kotlin/README.md)
 - Mobile delivery and stores: [`09-CI-CD.md`](../../09-CI-CD.md)
+- Mobile release pipeline (Play App Signing, AAB, Play Console tracks): [`07-judgment/mobile-release.md`](../../07-judgment/mobile-release.md)
 - Security red lines: the product's `SECURITY.md` and [`code-quality/secure-coding/`](../../code-quality/secure-coding/README.md)
 - Industry surfaces: [`coverage/07-software-surfaces.md`](../../coverage/07-software-surfaces.md)

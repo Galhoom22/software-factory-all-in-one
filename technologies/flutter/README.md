@@ -30,4 +30,5 @@
 
 - Language: [`dart/`](../dart/README.md)
 - Platform rules: [`android/`](../android/README.md), [`swiftui/`](../swiftui/README.md)
+- Mobile release pipeline (signing, store tracks, cross-platform boundaries): [`07-judgment/mobile-release.md`](../../07-judgment/mobile-release.md)
 - Industry surfaces: [`coverage/07-software-surfaces.md`](../../coverage/07-software-surfaces.md)

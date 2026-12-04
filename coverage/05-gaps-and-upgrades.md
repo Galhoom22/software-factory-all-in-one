@@ -40,7 +40,7 @@ Prioritize by **leverage × risk**. Re-score the matching atlas row when you dee
 | P2 | Antigravity deepen + discovery pointer | **42** | **75** | Official Antigravity docs → pack + thin root pointer | ❌ Open |
 | P2 | Trae / Lingma deepen from official docs | **36–38** | **70** | Owner pastes official URLs → fill packs | ❌ Open |
 | P1 | TypeScript pack | **88** | **88** | `technologies/typescript/` from typescriptlang.org | ✅ Done 2026-11-28 |
-| P1 | Mobile surface: native packs landed 2026-12-01 (Swift, SwiftUI, Android with Compose); store release pipelines (signing, TestFlight, Play Console) still open | **55–58** | **70** | Release-pipeline judgment when the first mobile product ships | ⚠️ Partial |
+| P1 | Mobile surface: native packs landed 2026-12-01 and store release-pipeline judgment (`07-judgment/mobile-release.md`) landed 2026-12-04; UIKit/SwiftData, Room/WorkManager, .NET MAUI/KMP packs and live-ship lessons still open | **70–72** | **85** | Add missing platform/framework packs and fold live store-ship lessons when the first mobile product ships | ⚠️ Partial |
 | P2 | Browser extensions: WebExtensions (MV3) pack landed 2026-12-01; per-store submission checklists and an extension test harness still open | **62** | **70** | Store checklists from each store's official policy | ⚠️ Open |
 | P2 | Hybrid desktop: Electron and Tauri packs landed 2026-12-01; installer, signing and notarisation pipeline still open | **62** | **70** | Release-pipeline judgment from the official signing docs | ⚠️ Open |
 | P2 | TestSprite rails depth | **78** | **88** | When a product ships TestSprite for real: fold lessons into templates + `06-LESSONS` | ⚠️ Open |

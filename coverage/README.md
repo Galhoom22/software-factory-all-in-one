@@ -64,7 +64,7 @@ Last full audit: **2026-11-23**. Domain files hold the line-by-line detail.
 | [`04-workflows.md`](04-workflows.md) | Operating workflows (activation, day loop, sync, closeout…) | 22 | **90%** | ✅ |
 | [`05-gaps-and-upgrades.md`](05-gaps-and-upgrades.md) | Honest weak spots + upgrade backlog | — | — | ⚠️ |
 | [`06-technologies.md`](06-technologies.md) | Per-stack packs under `technologies/` | ~28 | **89%** | ✅ |
-| [`07-software-surfaces.md`](07-software-surfaces.md) | Industry surfaces (web/mobile/desktop/games/…) + language map | 21 | **~38%** breadth | ⚠️ |
+| [`07-software-surfaces.md`](07-software-surfaces.md) | Industry surfaces (web/mobile/desktop/games/…) + language map | 21 | **~40%** breadth | ⚠️ |
 | [`08-ai-agents.md`](08-ai-agents.md) | AI agent / IDE harnesses (Cursor, Codex, Claude, Gemini, CN tools, …) | ~20 | **~53%** breadth | ⚠️ |
 
 ### Overall factory professionalism
@@ -72,7 +72,7 @@ Last full audit: **2026-11-23**. Domain files hold the line-by-line detail.
 | Metric | Value |
 |--------|-------|
 | **Weighted overall coverage** (domains 01–06 craft homes) | **~89%** |
-| **Industry-surface breadth** ([`07`](07-software-surfaces.md), equal-weight surfaces) | **~38%** |
+| **Industry-surface breadth** ([`07`](07-software-surfaces.md), equal-weight surfaces) | **~40%** |
 | **AI-agent harness breadth** ([`08`](08-ai-agents.md), equal-weight harnesses) | **~53%** |
 | **Studio-default harness strength** (Cursor + Codex + Claude Code) | **~92%** |
 | **Studio-default strength** (web app + HTTP API + admin web) | **~86%** |
@@ -153,7 +153,8 @@ Last full audit: **2026-11-23**. Domain files hold the line-by-line detail.
 | Always-Current / factory freshness | `07-judgment/playbook-freshness` + CI script | ✅ ~95% |
 | AI agent harness % (Cursor/Codex/Claude/Trae/…) | `08-ai-agents` + `agents/` | ⚠️ breadth and studio-default: scorecard above |
 | Software industry % (web/mobile/desktop/games/…) | `07-software-surfaces` | ⚠️ breadth and web+API strength: scorecard above |
-| Mobile iOS / Android / cross-platform readiness | `07-software-surfaces` | ❌/⚠️ ~8–20% (Kotlin language pack only) |
+| Mobile store release engineering (iOS / Android / Flutter / RN) | `07-judgment/mobile-release` + `09-CI-CD` + mobile packs | ⚠️ ~80% (verified on official docs; live store ship pending) |
+| Mobile iOS / Android / cross-platform readiness | `07-software-surfaces` | ⚠️ ~70–72% (native/cross-platform packs + release pipeline judgment; UIKit/Room/KMP open) |
 | Desktop / Electron / extensions / games | `07-software-surfaces` | ❌/~⚠️ ~3–18% |
 | Which language maps to which surface | `07-software-surfaces` § Languages | living map |
 | Notion daily task page template | `05-gaps` | ❌ 0% in factory (product standing by design) |

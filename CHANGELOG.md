@@ -4,6 +4,14 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+
+- `07-judgment/mobile-release.md`: mobile release engineering judgment for native iOS, native Android, Flutter and React Native / Expo — covering Apple Bundle ID/signing/certificates/profiles, Xcode build/archive/upload, TestFlight internal/external testing (including App Review on the first build of each version submitted for external testing) and 7-day phased release; Android `applicationId`/Play App Signing/upload-key reset, AAB + `bundletool` local validation, Google Play testing tracks (including the 12-tester, 14-continuous-day closed-testing requirement for personal accounts created after 2023-11-13), manual staged rollouts and Android vitals; cross-platform vs native responsibility boundaries and OTA update policy limits; CI signing and credential security; four-category pre-/post-release quality gates with explicit human approvals; and forward-only mobile failure recovery. Verified directly against 33 Tier-1 official sources (`2026-12-04`). Wired from `07-judgment/README.md`, `09-CI-CD.md`, and `technologies/{swiftui,android,flutter,react-native}/README.md`. No migration required for existing seeded repositories.
+
+### Changed
+
+- Coverage: Mobile — iOS native `55 → 70%`, Mobile — Android native `58 → 72%`, Mobile — cross-platform `55 → 70%`, equal-weight industry-surface breadth `~38% → ~40%`; `07-judgment/mobile-release.md` scored honestly at ⚠️ `80%` pending live store-ship validation; Mobile surface backlog row in `coverage/05-gaps-and-upgrades.md` stays ⚠️ Partial while UIKit/SwiftData, Room/WorkManager and .NET MAUI/KMP packs remain open; judgment guides `42 → 43`.
+
 ### Fixed
 
 - Review findings on v2.18.0: all three `npm audit` commands in the kit pass `--include=dev` so an `NODE_ENV=production` or `omit` setting cannot hide the build toolchain; the CI-runtime lesson compares `node --version` with `.nvmrc` where one exists, because `engine-strict` alone does not; the Docker-drift lesson states that the template's runtime-binary browser check ships commented out and the product must enable it; and the queue-dispatch lesson reads a database queue through the transaction's own connection (or uses a non-transactional queue) and proves the test fails when after-commit dispatch is removed.

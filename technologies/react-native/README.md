@@ -30,4 +30,5 @@
 
 - UI library and language: [`react/`](../react/README.md), [`typescript/`](../typescript/README.md)
 - Platform rules: [`android/`](../android/README.md), [`swiftui/`](../swiftui/README.md)
+- Mobile release pipeline (signing, EAS / native boundaries, store tracks): [`07-judgment/mobile-release.md`](../../07-judgment/mobile-release.md)
 - Industry surfaces: [`coverage/07-software-surfaces.md`](../../coverage/07-software-surfaces.md)

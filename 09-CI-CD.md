@@ -101,6 +101,7 @@ Production: manual “Deploy production” workflow + environment approval
 - Store deploy hook URLs only as GitHub secrets (`FORGE_DEPLOY_HOOK_STAGING`, `FORGE_DEPLOY_HOOK_PRODUCTION` in a `production` environment).
 - API contract changes: deploy **backend** production before frontend.
 - Rollback: revert on `main`, let CI redeploy staging, then run production deploy again (or host release history in an emergency, then fix `main` immediately).
+- **Mobile store releases (iOS / Android / cross-platform):** store binaries follow the same progressive-gate discipline, but signing, store-controlled processing/review, staged rollouts and forward-only rollback constraints live in [`07-judgment/mobile-release.md`](07-judgment/mobile-release.md) — never claim a mobile release is live when the upload command exits.
 
 ## Foundations before the first production release
 

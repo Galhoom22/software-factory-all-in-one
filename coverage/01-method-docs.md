@@ -63,6 +63,7 @@ Legend: ✅ / ⚠️ / ❌ · % per [`README.md`](README.md) rubric. Paths are u
 | ✅ | SAD / ADR | `07-judgment/sad-adr.md` | **90** | DECISIONS.md + C4 in ARCHITECTURE; no second SAD | — |
 | ✅ | Enterprise system design | `07-judgment/enterprise-system-design.md` | **90** | Six questions; practice levels; verification-dominant; output admission |
 | ✅ | AI system design | `07-judgment/ai-system-design.md` | **86** | Golden set, untrusted text, model pins | Product `docs/AI.md` holds provider shortlist |
+| ⚠️ | Mobile release engineering (iOS / Android / cross-platform) | `07-judgment/mobile-release.md` | **80** | iOS signing/TestFlight/phased release, Android Play App Signing/AAB/tracks/staged rollouts, Flutter & RN/Expo native boundaries, signing security, 4-class release gates, forward-only failure recovery | Verified on official docs (`2026-12-04`); not yet battle-tested on a live studio store ship |
 
 **Domain average (judgment): ~88%**
 

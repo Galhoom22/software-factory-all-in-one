@@ -47,6 +47,7 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 | Shipping or changing a product UI/content language (locale) | [`languages.md`](languages.md) | DESIGN · i18n · day design |
 | Building a non-trivial capability that a package might already provide | [`packages.md`](packages.md) | 04 design · product DECISIONS |
 | Browser end-to-end tests in a frontend repository | [`playwright-e2e.md`](playwright-e2e.md) | Frontend TESTING · 09-CI-CD |
+| Preparing, signing, automating or troubleshooting a mobile app release (iOS App Store / TestFlight, Google Play, Flutter or React Native / Expo) | [`mobile-release.md`](mobile-release.md) | 09-CI-CD · technologies/{swiftui,android,flutter,react-native}/ |
 | Public marketing or legal pages (search and AI answers) | [`seo-geo.md`](seo-geo.md) | Product SEO docs · 08 SEO gate |
 | Handing work to a separate implementer agent | [`delegation.md`](delegation.md) | 08 delegation gate |
 | Changing the factory itself (packs, guides, atlas, templates) | [`playbook-freshness.md`](playbook-freshness.md) | CONTRIBUTING · structure gate |
