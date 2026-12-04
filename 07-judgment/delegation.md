@@ -49,6 +49,7 @@ Run before dispatch and again before land:
 1. **Worth it?** Task large/mechanical enough that a second session helps; else inline.
 2. **Checkout** — One active writer on the tree (or an isolated worktree). No dual uncoordinated edits on the same files.
 3. **Brief** — Goal, current state, change list, leave-untouched list, **copied** real gate commands, “do not commit,” structured report contract.
+   Paths and expected values are part of the brief: add a step that checks each path exists before it is used (`git ls-files --error-unmatch` / `test -e`), send temporary output to a scratchpad outside the repository (never a bare filename that may be tracked), compute expected counts and outputs from the real files, and end with `git status --porcelain` printing nothing.
 4. **Pins** — Model/effort only if the harness supports them; prefer live model lists over invented names.
 5. **Dispatch** — Prefer harness Task/subagent or an optional installed delegate skill; do not invent a second agent OS in-repo.
 6. **Wait** — Completion = process/session done + inspectable tree (and structured result if the tool provides one).
