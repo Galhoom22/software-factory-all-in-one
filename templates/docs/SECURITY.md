@@ -136,6 +136,7 @@ Upload parsing for AI ingest also follows §6 (content type by bytes, size caps 
 |----|------|-------|
 | LG-01 | Log security events without personal data. | BE |
 | LG-02 | Users see a short, translated error; details stay in server logs. | Both |
+| LG-03 | Error-tracking and telemetry payloads scrub personal data, cookies, authorization headers, and secrets before leaving the app; DSNs stay empty in git and source maps upload privately ([`DEPLOYMENT.md`](DEPLOYMENT.md) § Observability and Error Tracking). | Both |
 
 ## 14. Every Page Checklist (UI/UX)
 

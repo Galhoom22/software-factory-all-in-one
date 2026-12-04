@@ -8,7 +8,7 @@ Paths under `software-factory-all-in-one/templates/` unless noted.
 
 | ✅ | Capability | Path | % | Notes |
 |----|------------|------|---|-------|
-| ✅ | Single rulebook | `AGENTS.template.md` | **95** | Becomes product `AGENTS.md` |
+| ✅ | Single rulebook | `AGENTS.template.md` | **95** | Becomes product `AGENTS.md`; links `ARCHITECTURE.md` § 1 task routes |
 | ✅ | Agent discovery pack | `agent-discovery/**` | **93** | CLAUDE, GEMINI, llms.txt, Copilot, Windsurf, Gemini settings |
 | ✅ | Agents harness library | `software-factory-all-in-one/agents/**` + `coverage/08-ai-agents` | **88** | Per-harness craft; atlas % (SF-11) |
 | ✅ | Cursor rules | `cursor-rules/*.mdc` | **92** | delivery, ponytail, clean-code, engineering-standards, owner-standing, project-ui-design, requirements-activation |
@@ -23,7 +23,7 @@ Paths under `software-factory-all-in-one/templates/` unless noted.
 
 | ✅ | Capability | Path | % | Notes |
 |----|------------|------|---|-------|
-| ✅ | Planning CI workflow | `.github/workflows/ci.yml` | **90** | Docs + activation + optional project-ui |
+| ✅ | Planning CI workflow | `.github/workflows/ci.yml` | **92** | Docs + content integrity + activation + lessons + structure + checksum-verified gitleaks + optional project-ui |
 | ✅ | PR template | `.github/pull_request_template.md` | **85** | — |
 | ✅ | Issue forms | `.github/ISSUE_TEMPLATE/**` | **85** | Blank issues off via config |
 | ✅ | CODEOWNERS | `.github/CODEOWNERS` | **80** | Placeholder owners |
@@ -42,13 +42,14 @@ Paths under `software-factory-all-in-one/templates/` unless noted.
 | ✅ | Capability | Path | % | Notes |
 |----|------------|------|---|-------|
 | ✅ | Impl Actions README | `implementation/github-actions/README.md` | **90** | Phase A first |
-| ✅ | Backend CI skeleton | `implementation/github-actions/backend-ci.yml` | **89** | PHP/format/tests pattern; read-only token, `persist-credentials: false` |
+| ✅ | Backend CI skeleton | `implementation/github-actions/backend-ci.yml` | **89** | PHP/format/tests + `check-api-clients.mjs` parity gate; read-only token, `persist-credentials: false` |
 | ✅ | Frontend CI skeleton | `implementation/github-actions/frontend-ci.yml` | **89** | Node/lint/test/build (+ Playwright hook); read-only token, `persist-credentials: false` |
 | ✅ | Staging deploy CI | `implementation/github-actions/ci-with-staging-deploy.yml` | **85** | Phase B — only when hooks exist |
+| ✅ | Review failover workflow & orchestrator | `implementation/github-actions/review-failover.yml`, `implementation/scripts/review-failover.mjs` | **92** | CodeRabbit → `code-review@claude-plugins-official` fallback; SHA-pinned `claude-code-action`; fork guards on `pull_request` + `workflow_dispatch`; brace-stack JSON + fail-closed partial findings + `statusOnly` reconcile + clock-skew polling; mocked CLI + HTTP tests + Scenario H `check-api-clients` wired into `check-seed.mjs` |
 | ✅ | Production deploy | `implementation/github-actions/deploy-production.yml` | **85** | Manual `workflow_dispatch` |
 | ✅ | Method for progressive CD | `software-factory-all-in-one/09-CI-CD.md` | **94** | Agents auto-detect phase |
 
-**Impl CI/CD average: ~88%**
+**Impl CI/CD average: ~89%**
 
 ---
 
@@ -59,7 +60,7 @@ These live in the **product planning repo** that owns the factory copy (not copi
 | ✅ | Capability | Typical path (product planning repo) | % | Notes |
 |----|------------|--------------------------------------|---|-------|
 | ✅ | Upstream contributions (vendored copies read-only) | `CONTRIBUTING.md`, `scripts/seed.mjs --update` | **93** | Public OSS; pull requests upstream (SF-14) |
-| ✅ | Jira CSV / card generators | `scripts/generate-jira-*.mjs` (product) | **70** | Product-specific; method in `docs/jira` templates is thinner |
+| ✅ | Jira CSV / card generators | `scripts/generate-jira-*.mjs` (product) | **70** | Product-specific; method + card checklist in `docs/jira` templates |
 | ⚠️ | Coverage % auto-validator | `scripts/check-structure.mjs` (rollup arithmetic only) | **50** | Row %s stay judgment; the equal-weight breadth rollups are recomputed from their rows since both drifted (see `05-gaps`) |
 
 ---

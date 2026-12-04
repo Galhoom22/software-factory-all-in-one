@@ -54,14 +54,14 @@ Owner standing / product calendars stay out of this folder — link from product
 
 ## Scorecard (rollup)
 
-Last full audit: **2026-11-23**. Domain files hold the line-by-line detail.
+Last full audit: **2026-12-04**. Domain files hold the line-by-line detail.
 
 | Domain file | Focus | Rows (approx.) | Domain avg % | Mark |
 |-------------|-------|----------------|--------------|------|
 | [`01-method-docs.md`](01-method-docs.md) | Numbered method `00`–`09` + judgment pack | 20 | **91%** | ✅ |
-| [`02-templates-docs.md`](02-templates-docs.md) | Planning `templates/docs/**` + requirements skeleton | 35 | **88%** | ✅ |
-| [`03-agents-ci-tooling.md`](03-agents-ci-tooling.md) | Agents, harnesses, scripts, GitHub, impl CI/CD YAML | 28 | **87%** | ✅ |
-| [`04-workflows.md`](04-workflows.md) | Operating workflows (activation, day loop, sync, closeout…) | 22 | **90%** | ✅ |
+| [`02-templates-docs.md`](02-templates-docs.md) | Planning `templates/docs/**` + requirements skeleton | 36 | **89%** | ✅ |
+| [`03-agents-ci-tooling.md`](03-agents-ci-tooling.md) | Agents, harnesses, scripts, GitHub, impl CI/CD YAML | 28 | **88%** | ✅ |
+| [`04-workflows.md`](04-workflows.md) | Operating workflows (activation, day loop, sync, closeout…) | 22 | **91%** | ✅ |
 | [`05-gaps-and-upgrades.md`](05-gaps-and-upgrades.md) | Honest weak spots + upgrade backlog | — | — | ⚠️ |
 | [`06-technologies.md`](06-technologies.md) | Per-stack packs under `technologies/` | ~28 | **89%** | ✅ |
 | [`07-software-surfaces.md`](07-software-surfaces.md) | Industry surfaces (web/mobile/desktop/games/…) + language map | 21 | **~38%** breadth | ⚠️ |
@@ -71,15 +71,15 @@ Last full audit: **2026-11-23**. Domain files hold the line-by-line detail.
 
 | Metric | Value |
 |--------|-------|
-| **Weighted overall coverage** (domains 01–06 craft homes) | **~89%** |
+| **Weighted overall coverage** (domains 01–06 craft homes) | **~90%** |
 | **Industry-surface breadth** ([`07`](07-software-surfaces.md), equal-weight surfaces) | **~38%** |
 | **AI-agent harness breadth** ([`08`](08-ai-agents.md), equal-weight harnesses) | **~53%** |
 | **Studio-default harness strength** (Cursor + Codex + Claude Code) | **~92%** |
 | **Studio-default strength** (web app + HTTP API + admin web) | **~86%** |
-| **Strongest areas** | Actor-loop delivery, implementation day pipeline, CI/CD progressive phases, agent discovery, requirements activation, lessons capture, web/API stack packs |
-| **Weakest areas** | Mobile native/cross-platform, games, extensions, OS/embedded, full `project-ui` scaffold in templates, observability method depth |
+| **Strongest areas** | Actor-loop delivery, implementation day pipeline, CI/CD progressive phases, agent discovery, requirements activation, lessons capture, web/API stack packs, PR review failover |
+| **Weakest areas** | Mobile store release pipelines, games, extensions, OS/embedded, full `project-ui` scaffold in templates |
 | **Atlas itself** | ✅ **100%** present (this folder) — keep it honest when practices change |
-| **Two numbers rule** | Never quote ~89% when the owner asked about *mobile/desktop/games coverage* — use [`07`](07-software-surfaces.md) |
+| **Two numbers rule** | Never quote ~90% when the owner asked about *mobile/desktop/games coverage* — use [`07`](07-software-surfaces.md) |
 
 ---
 
@@ -89,6 +89,7 @@ Last full audit: **2026-11-23**. Domain files hold the line-by-line detail.
 |----------------------|------------|----------------|
 | Day run-through / closeout / Pareto | `04-workflows` + `08-IMPLEMENTATION-DAY` | ✅ ~97% |
 | Human code review (senior bar) | `07-judgment/human-code-review` + `08` + optional AI PR reviewer | ✅ ~92% |
+| Autonomous PR review failover (CodeRabbit → Claude) | `07-judgment/review-failover` + impl Actions + `review-failover.mjs` | ✅ ~92% |
 | Context7 / current library docs | `07-judgment/context7-docs` + `08` + technologies | ✅ ~93% |
 | Verification engineering | `07-judgment/verification-engineering` + `08` + FEATURE | ✅ ~94% |
 | Integration engineering | `07-judgment/integration-engineering` + `08` + FEATURE | ✅ ~93% |
@@ -97,6 +98,7 @@ Last full audit: **2026-11-23**. Domain files hold the line-by-line detail.
 | Threat modeling (per boundary) | `07-judgment/threat-modeling` + FEATURE module + `08` gate 12 | ✅ ~88% |
 | CI workflow hardening | `07-judgment/ci-hardening` + `09` + structure gate | ✅ ~90% |
 | Incident response / postmortems | `07-judgment/incident-response` + DEPLOYMENT template | ✅ ~85% |
+| Observability & error tracking | `DEPLOYMENT` § 10 + `SECURITY` `LG-03` + `code-quality/logging-and-configuration` | ✅ ~85% |
 | Data protection and breach response | `07-judgment/data-protection` + SECURITY template § 15 | ✅ ~88% |
 | Risk management (all categories) | `07-judgment/compliance-ethics-risk` + BRD § Risks | ✅ ~85% |
 | Test and staging servers | `07-judgment/test-environments` + `09` Phase B | ✅ ~88% |
@@ -126,7 +128,7 @@ Last full audit: **2026-11-23**. Domain files hold the line-by-line detail.
 | Booking / reservations | `07-judgment/booking` + `08` (SF-10) | ✅ ~88% |
 | Excellence north star / ratchet | `EXCELLENCE.md` + this atlas (SF-11) | ✅ ~94% |
 | Factory purpose / speed×quality single reference | `EXCELLENCE.md` § Why + `README` + `00-USAGE` (SF-11) | ✅ ~95% |
-| Studio as a company / org seats / role playbooks | `07-judgment/studio-company` + `STUDIO_ORG` template + `company/` (SF-12, SF-24) | ✅ ~90% |
+| Studio as a company / org seats / role playbooks / repo map | `07-judgment/studio-company` + `STUDIO_ORG` template + `company/` (SF-12, SF-24) | ✅ ~90% |
 | Competitor recon / clean-room | `07-judgment/competitor-recon` + template (SF-13) | ✅ ~88% |
 | Software Factory + multi-agent | `07-judgment/software-factory` + `STUDIO_ORG` + `08` (SF-12) | ✅ ~93% |
 | Proportional day pipeline | `08` § Proportional + `09` phases + FEATURE profiles (SF-08) | ✅ ~90% |
@@ -153,8 +155,8 @@ Last full audit: **2026-11-23**. Domain files hold the line-by-line detail.
 | Always-Current / factory freshness | `07-judgment/playbook-freshness` + CI script | ✅ ~95% |
 | AI agent harness % (Cursor/Codex/Claude/Trae/…) | `08-ai-agents` + `agents/` | ⚠️ breadth and studio-default: scorecard above |
 | Software industry % (web/mobile/desktop/games/…) | `07-software-surfaces` | ⚠️ breadth and web+API strength: scorecard above |
-| Mobile iOS / Android / cross-platform readiness | `07-software-surfaces` | ❌/⚠️ ~8–20% (Kotlin language pack only) |
-| Desktop / Electron / extensions / games | `07-software-surfaces` | ❌/~⚠️ ~3–18% |
+| Mobile iOS / Android / cross-platform readiness | `07-software-surfaces` | ⚠️ ~55–58% (native & cross-platform packs; store pipelines open) |
+| Desktop / Electron / extensions / games | `07-software-surfaces` | ❌/~⚠️ ~3–62% (Electron/Tauri/MV3 packs; store/signing open) |
 | Which language maps to which surface | `07-software-surfaces` § Languages | living map |
 | Notion daily task page template | `05-gaps` | ❌ 0% in factory (product standing by design) |
 

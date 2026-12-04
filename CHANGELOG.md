@@ -4,9 +4,34 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+
+- Autonomous CodeRabbit → Claude Code PR review failover ([`07-judgment/review-failover.md`](07-judgment/review-failover.md), [SF-43](DECISIONS.md#sf-43-autonomous-coderabbit-to-claude-review-failover-fails-closed-and-binds-every-verdict-to-head-sha)):
+  - Dependency-free orchestrator [`templates/implementation/scripts/review-failover.mjs`](templates/implementation/scripts/review-failover.mjs) with deterministic mocked unit and HTTP CLI tests ([`review-failover.test.mjs`](templates/implementation/scripts/review-failover.test.mjs), Scenario G in `scripts/check-seed.mjs`).
+  - Hardened GitHub Actions failover workflow [`templates/implementation/github-actions/review-failover.yml`](templates/implementation/github-actions/review-failover.yml) wired to `anthropics/claude-code-action@v1` (`8691f69327002595490e21392d8cf8d0308763df`), official Anthropic plugin `code-review@claude-plugins-official` (`/code-review:code-review`), subscription OAuth (`CLAUDE_CODE_OAUTH_TOKEN`), read-only tool enforcement, SHA-bound idempotency, and fail-closed `BLOCKED` merge gating when both providers are unavailable or Claude usage is exhausted.
+- Deepened `agents/claude-code/README.md` with official plugin invocation, `CLAUDE_CODE_OAUTH_TOKEN` (`claude setup-token`), and `--bare` OAuth caveats (checked 2026-12-04).
+- `scripts/check-seed.mjs` Scenario H: tests `templates/implementation/scripts/check-api-clients.mjs` end-to-end (missing `inventory.json`, clean OpenAPI + Postman cookie-session generation, stale drift failure, and unrunnable missing `Origin`/XSRF failure).
+- `templates/docs/DEPLOYMENT.md` § 10 **Observability and Error Tracking** and `templates/docs/SECURITY.md` `LG-03`: environment-only DSNs (empty in git), PII/header/body scrubbing + safe session replay, private CI-only source maps with release SHA tagging, and Phase B+ post-deploy inbox checks.
+- `templates/docs/STUDIO_ORG.md` § **Repository map (multi-repo studios)** and `templates/docs/jira/current-actor/README.md` § **Implementation-ready Story card checklist** (linked from `templates/docs/jira/README.md`).
+- `templates/.github/workflows/ci.yml`: runs `software-factory-all-in-one/scripts/check-content-integrity.mjs --root . --product` in seeded planning repositories (matching `ARCHITECTURE.md` § 6 and `09-CI-CD.md` § Planning repository CI).
+
+### Changed
+
+- `templates/AGENTS.template.md`, `templates/docs/AGENT_START.md`, and `llms.txt`: direct every session to the task routes in `ARCHITECTURE.md` § 1, resolving the v1.0.0 onboarding limitation.
+- `04-FEATURE_SDLC.md` § Bug-fix procedure and `08-IMPLEMENTATION-DAY.md`: document root-cause tracing, caller checks, and negative-test proof before fixing defects; `03-PROTOTYPE.md` clarifies product-owned prototype check scripts.
+- `templates/docs/OWNER_STANDING.md`, `templates/docs/BRD.md`, and `templates/docs/PRD.md`: remove residual template gaps (`check-lessons` gate alignment, risk register completeness, DoR overlap check).
+- `coverage/`: full audit (`2026-12-04`) refreshing domains `02` (`89%`), `03` (`88%`), `04` (`91%`), weighted craft-home coverage (`~89%` → `~90%`), and closing observability, studio repo-map, and Jira genericity backlog items in `coverage/05-gaps-and-upgrades.md`.
+
 ### Fixed
 
-- Review findings on v2.18.0: all three `npm audit` commands in the kit pass `--include=dev` so an `NODE_ENV=production` or `omit` setting cannot hide the build toolchain; the CI-runtime lesson compares `node --version` with `.nvmrc` where one exists, because `engine-strict` alone does not; the Docker-drift lesson states that the template's runtime-binary browser check ships commented out and the product must enable it; and the queue-dispatch lesson reads a database queue through the transaction's own connection (or uses a non-transactional queue) and proves the test fails when after-commit dispatch is removed.
+- Hardened `templates/.github/workflows/ci.yml` (`gitleaks` Linux tarball SHA-256 checksum check matching `v8.30.1`), `templates/implementation/github-actions/backend-ci.yml` (Node `26`), and `review-failover.yml` (30s `fetch` timeout, Node `26`, `same_repo` fork guard on both `pull_request` and `workflow_dispatch`, and `RECOVER_BLOCKED` on `workflow_dispatch` reruns).
+- Hardened `review-failover.mjs` across full PR inspection, parser safety, and idempotency: pinned GitHub API origin+path boundaries (`isSameGitHubApiTarget`), bounded GET retries and timeouts, trusted failover marker author validation, strict single-pass brace-stack + RFC-8259 newline reset JSON scanner, fail-closed `BLOCKED` whenever any declared structured finding fails file/SHA validation, `statusOnly: true` duplicate commit-status reconciliation that preserves detailed PR review comments, live `headSha` drift abort before publication, and `pollExhausted` fallback resilience against runner clock skew (all covered in `review-failover.test.mjs`, 16/16 pass).
+
+## [2.18.1] - 2026-12-04
+
+### Fixed
+
+- Delegation briefs treat their paths and expected values as part of the change: the Brief step in `07-judgment/delegation.md` now verifies input/existing paths exist in the working tree (and Git when tracked) and new output paths are absent from both Git and the working tree while their parent directories exist, sends temporary output to a scratchpad outside the repository, computes expected values from the real files, and checks that `git status --porcelain --untracked-files=all` lists only change-list paths at handoff (reserving an empty status for after the orchestrator lands); new lesson in `06-LESSONS.md` ("A brief is executed literally, so its paths are part of the change").
 
 ## [2.18.0] - 2026-12-02
 
@@ -21,6 +46,10 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 - The learning-from-mistakes record template gains **Automated verification** (test the failure case; "none possible" only with the reason), and its four starter records that lacked one gain a **Prevention** section too. `08-IMPLEMENTATION-DAY.md` § Lesson capture names both and the gate.
 - The prototype dependency audit covers the full tree: `npm audit --audit-level=high` replaces `--omit=dev` in `03-PROTOTYPE.md`, the planning CI template and the `project-ui` README template. Migration: change the same command in your CI and pull request template.
+
+### Fixed
+
+- Review findings on v2.18.0: all three `npm audit` commands in the kit pass `--include=dev` so an `NODE_ENV=production` or `omit` setting cannot hide the build toolchain; the CI-runtime lesson compares `node --version` with `.nvmrc` where one exists, because `engine-strict` alone does not; the Docker-drift lesson states that the template's runtime-binary browser check ships commented out and the product must enable it; and the queue-dispatch lesson reads a database queue through the transaction's own connection (or uses a non-transactional queue) and proves the test fails when after-commit dispatch is removed.
 
 ## [2.17.0] - 2026-12-02
 
@@ -662,7 +691,7 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-23 | SF-11: Always-Current playbook freshness closeout + `check-playbook-freshness.mjs` CI gate. |
 | 2026-11-23 | SF-05: Rust 1.100 + edition 2024 technologies pack from doc.rust-lang.org/stable. |
 | 2026-11-23 | SF-11: software industry surfaces atlas (`07-software-surfaces`) — % per surface + language map; two-numbers rule vs 01–06 professionalism. |
-| 2026-11-21 | SF-12: Software Factory + multi-agent line paired with studio seats.
+| 2026-11-21 | SF-12: Software Factory + multi-agent line paired with studio seats. |
 | 2026-11-23 | SF-10: integration engineering judgment (any partner boundary) in day workflow. |
 | 2026-11-23 | SF-10: AI engineering judgment (det/prob seam, evals, admission) in day workflow. |
 | 2026-11-23 | SF-10: agent delegation judgment (brief → review → land; implementer never commits). |
@@ -678,9 +707,9 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-23 | SF-11: playbook purpose explicit — single reference for agent speed×quality (vibe + professional products). |
 | 2026-11-23 | SF-10: API design judgment (consumer-first REST craft) absorbed from course; design bar in API readiness gate. |
 | 2026-11-23 | SF-10: cross-surface compatibility day gate (sibling read / owned-seat write; monorepo+split+services). |
-| 2026-11-21 | SF-13: competitor recon / clean-room parity (replica-skill judgment).
-| 2026-11-21 | SF-12: studio-as-company (Paperclip judgment) + STUDIO_ORG + optional CLI.
-| 2026-11-21 | SF-11: EXCELLENCE.md north star + ratchet for every future playbook upgrade.
+| 2026-11-21 | SF-13: competitor recon / clean-room parity (replica-skill judgment). |
+| 2026-11-21 | SF-12: studio-as-company (Paperclip judgment) + STUDIO_ORG + optional CLI. |
+| 2026-11-21 | SF-11: EXCELLENCE.md north star + ratchet for every future playbook upgrade. |
 | 2026-11-21 | SF-09: context-window hygiene (memory pointers, handoff, mid-day checkpoint ≠ owner go). |
 | 2026-11-21 | SF-08: proportional day pipeline (flexible rigor; always-on core). |
 | 2026-11-21 | SF-10: booking/reservations judgment + day gate. |
@@ -698,7 +727,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.18.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.18.1...HEAD
+[2.18.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.18.1
 [2.18.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.18.0
 [2.17.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.17.0
 [2.16.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.16.0

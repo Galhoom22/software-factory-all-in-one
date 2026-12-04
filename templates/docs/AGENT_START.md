@@ -23,18 +23,21 @@ Read this file first if you are new to this repository. Then obey `AGENTS.md` in
 2. **There is no MVP delivery mode.** Actor-loop only: `docs/DELIVERY.md`. Finish the **current actor** ({{CURRENT_ACTOR}}) to production quality; do not stub or weaken it. Historical “MVP” wording in old decisions is not permission to ship incomplete work.
 3. Reply in **{{REPLY_LANGUAGE}}** (the language `AGENTS.md` sets).
 4. **Candor:** refuse/advise when an ask would lower professionalism (`OWNER_STANDING` § Candor).
-4. Never commit secrets, `.env` files, or **real** personal data.
-5. Never force-push, rewrite pushed history, or change remotes / repo settings.
-6. Do only what the user asked. Prefer the smallest correct change. (Exception: when `my-project-requirements.md` is present, “what the user asked” includes running the factory from that file.)
-7. Keep every affected document current in the **same** change.
-8. Do **not** weaken Governing Product Rules, `docs/DELIVERY.md`, or accepted decisions without **explicit** user approval.
-9. Keep `software-factory-all-in-one/` generic — no product names, people, or tracker IDs in method docs.
-10. Do **not** create implementation repositories unless the user explicitly authorizes that.
+5. Never commit secrets, `.env` files, or **real** personal data.
+6. Never force-push, rewrite pushed history, or change remotes / repo settings.
+7. Do only what the user asked. Prefer the smallest correct change. (Exception: when `my-project-requirements.md` is present, “what the user asked” includes running the factory from that file.)
+8. Keep every affected document current in the **same** change.
+9. Do **not** weaken Governing Product Rules, `docs/DELIVERY.md`, or accepted decisions without **explicit** user approval.
+10. Keep `software-factory-all-in-one/` generic — no product names, people, or tracker IDs in method docs.
+11. Do **not** create implementation repositories unless the user explicitly authorizes that.
 
 ## Where truth lives
 
+Pick the one matching task row in `software-factory-all-in-one/ARCHITECTURE.md` § 1 first so you load only the documents your task needs.
+
 | Need | Open |
 |------|------|
+| Task routes (minimum docs to load) | `software-factory-all-in-one/ARCHITECTURE.md` (§ 1) |
 | Human entry / activation | `my-project-requirements.md` (when present) |
 | Product rules (formal) | `requirements.md` |
 | How to use the factory | `software-factory-all-in-one/00-USAGE.md` |

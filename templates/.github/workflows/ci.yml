@@ -27,9 +27,11 @@ jobs:
 
       - name: Scan for secrets
         # gitleaks-action needs a paid org license; the CLI itself is free (org private repos).
+        # The SHA-256 comes from the v8.30.1 release's gitleaks_8.30.1_checksums.txt; bump both together.
         run: |
-          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz" \
-            | tar -xz gitleaks
+          curl -sSfLo gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
           ./gitleaks detect --source . --verbose --redact
 
       - name: Required docs exist
@@ -51,6 +53,14 @@ jobs:
 
       - name: Planning-only scope intact
         run: node scripts/check-scope.mjs
+
+      - name: Factory content integrity (tool artifacts, tables, links)
+        run: |
+          if [ -f software-factory-all-in-one/scripts/check-content-integrity.mjs ]; then
+            node software-factory-all-in-one/scripts/check-content-integrity.mjs --root . --product
+          else
+            echo "No vendored software-factory-all-in-one/ — skip content integrity check"
+          fi
 
       - name: Factory requirements-activation wiring
         run: |
