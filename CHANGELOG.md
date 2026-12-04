@@ -4,9 +4,18 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+
+- Autonomous CodeRabbit → Claude Code PR review failover ([`07-judgment/review-failover.md`](07-judgment/review-failover.md), [SF-43](DECISIONS.md#sf-43-autonomous-coderabbit-to-claude-review-failover-fails-closed-and-binds-every-verdict-to-head-sha)):
+  - Dependency-free orchestrator [`templates/implementation/scripts/review-failover.mjs`](templates/implementation/scripts/review-failover.mjs) with deterministic mocked unit and HTTP CLI tests ([`review-failover.test.mjs`](templates/implementation/scripts/review-failover.test.mjs), Scenario G in `scripts/check-seed.mjs`).
+  - Hardened GitHub Actions failover workflow [`templates/implementation/github-actions/review-failover.yml`](templates/implementation/github-actions/review-failover.yml) wired to `anthropics/claude-code-action@v1` (`8691f69327002595490e21392d8cf8d0308763df`), official Anthropic plugin `code-review@claude-plugins-official` (`/code-review:code-review`), subscription OAuth (`CLAUDE_CODE_OAUTH_TOKEN`), read-only tool enforcement, SHA-bound idempotency, and fail-closed `BLOCKED` merge gating when both providers are unavailable or Claude usage is exhausted.
+- Deepened `agents/claude-code/README.md` with official plugin invocation, `CLAUDE_CODE_OAUTH_TOKEN` (`claude setup-token`), and `--bare` OAuth caveats (checked 2026-12-04).
+
+## [2.18.1] - 2026-12-04
+
 ### Fixed
 
-- Review findings on v2.18.0: all three `npm audit` commands in the kit pass `--include=dev` so an `NODE_ENV=production` or `omit` setting cannot hide the build toolchain; the CI-runtime lesson compares `node --version` with `.nvmrc` where one exists, because `engine-strict` alone does not; the Docker-drift lesson states that the template's runtime-binary browser check ships commented out and the product must enable it; and the queue-dispatch lesson reads a database queue through the transaction's own connection (or uses a non-transactional queue) and proves the test fails when after-commit dispatch is removed.
+- Delegation briefs treat their paths and expected values as part of the change: the Brief step in `07-judgment/delegation.md` now verifies input/existing paths exist in the working tree (and Git when tracked) and new output paths are absent from both Git and the working tree while their parent directories exist, sends temporary output to a scratchpad outside the repository, computes expected values from the real files, and checks that `git status --porcelain --untracked-files=all` lists only change-list paths at handoff (reserving an empty status for after the orchestrator lands); new lesson in `06-LESSONS.md` ("A brief is executed literally, so its paths are part of the change").
 
 ## [2.18.0] - 2026-12-02
 
@@ -21,6 +30,10 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 - The learning-from-mistakes record template gains **Automated verification** (test the failure case; "none possible" only with the reason), and its four starter records that lacked one gain a **Prevention** section too. `08-IMPLEMENTATION-DAY.md` § Lesson capture names both and the gate.
 - The prototype dependency audit covers the full tree: `npm audit --audit-level=high` replaces `--omit=dev` in `03-PROTOTYPE.md`, the planning CI template and the `project-ui` README template. Migration: change the same command in your CI and pull request template.
+
+### Fixed
+
+- Review findings on v2.18.0: all three `npm audit` commands in the kit pass `--include=dev` so an `NODE_ENV=production` or `omit` setting cannot hide the build toolchain; the CI-runtime lesson compares `node --version` with `.nvmrc` where one exists, because `engine-strict` alone does not; the Docker-drift lesson states that the template's runtime-binary browser check ships commented out and the product must enable it; and the queue-dispatch lesson reads a database queue through the transaction's own connection (or uses a non-transactional queue) and proves the test fails when after-commit dispatch is removed.
 
 ## [2.17.0] - 2026-12-02
 
@@ -698,7 +711,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.18.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.18.1...HEAD
+[2.18.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.18.1
 [2.18.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.18.0
 [2.17.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.17.0
 [2.16.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.16.0

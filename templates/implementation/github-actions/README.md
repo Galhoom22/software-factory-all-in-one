@@ -7,6 +7,7 @@ Copy into each **frontend** or **backend** implementation repository under `.git
 | When | Copy |
 |------|------|
 | First implementation days (**Phase A**) | `backend-ci.yml` or `frontend-ci.yml` only → rename to `.github/workflows/ci.yml`. No deploy jobs. |
+| Automated AI PR review failover | `review-failover.yml` → `.github/workflows/review-failover.yml` + `../scripts/review-failover.mjs` → `scripts/review-failover.mjs`. Requires the official Claude GitHub App and secret `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`); add `AI Review Failover` as a required branch check when enforcing merge gates. |
 | Host + staging hook exist (**Phase B**) | Add staging job from `ci-with-staging-deploy.yml`. |
 | Production release path ready (**Phase C**) | Add `deploy-production.yml` + GitHub `production` environment with reviewers. |
 

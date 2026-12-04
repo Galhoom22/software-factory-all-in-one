@@ -44,6 +44,10 @@ Closeout: **must-finish 100% → PR → CI green → human code-review bar** (re
 
 Secrets; trust boundary (server authority); cross-user access; PII in AI/logs/URLs; HTML injection; unsigned payment webhooks; API contract drift; out-of-scope features.
 
-## 4. What CodeRabbit does not replace
+## 4. Automated failover (CodeRabbit → Claude Code)
+
+When CodeRabbit hits a rate limit (`Review rate limited`, which often completes the GitHub check as `neutral`), fails, or times out, [`software-factory-all-in-one/templates/implementation/github-actions/review-failover.yml`](../software-factory-all-in-one/templates/implementation/github-actions/review-failover.yml) + [`review-failover.mjs`](../software-factory-all-in-one/templates/implementation/scripts/review-failover.mjs) automatically delegates to Claude Code (`code-review@claude-plugins-official`) as a strict read-only secondary reviewer using `CLAUDE_CODE_OAUTH_TOKEN`. If both reviewers are unavailable or Claude usage is exhausted, the check `AI Review Failover` fails closed as `BLOCKED` and keeps merge protections intact (`software-factory-all-in-one/07-judgment/review-failover.md`).
+
+## 5. What CodeRabbit does not replace
 
 The **human code-review bar** (readability / modern pinned-line syntax / best practices — `software-factory-all-in-one/07-judgment/human-code-review.md`); human judgment on auth, billing, and deletion; CI tests; legal counsel; product decisions.

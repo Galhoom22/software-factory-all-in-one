@@ -9,6 +9,8 @@
  *   E. refusal (writing nothing) when a file sits where the seed needs a folder
  *   F. templates/implementation/scripts/prove-test.mjs: PROVEN, FAILED (vacuous test), broken command
  *      (MISCONFIGURED, never PROVEN), dirty-tree and untracked-file refusal, restore
+ *   G. templates/implementation/scripts/review-failover.mjs: CodeRabbit success/rate-limit/timeout,
+ *      Claude fallback, quota exhaustion BLOCKED, SHA invalidation, idempotency, security invariants
  * Each seeded repo also passes the template CI's required-docs list and a product-coordinate
  * content-integrity check (tables + links as the product will see them).
  * Exit 0 = every scenario passes.
@@ -143,6 +145,7 @@ try {
   seededGates(tpl, "C in-place");
 
   proveTestScenarios(path.join(tmp, "prove-test-repo"));
+  check("G: review-failover.test.mjs", node(KIT, "--test", path.join(KIT, "templates", "implementation", "scripts", "review-failover.test.mjs")));
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });
 }

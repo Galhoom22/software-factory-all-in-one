@@ -45,6 +45,7 @@ Paths under `software-factory-all-in-one/templates/` unless noted.
 | ✅ | Backend CI skeleton | `implementation/github-actions/backend-ci.yml` | **89** | PHP/format/tests pattern; read-only token, `persist-credentials: false` |
 | ✅ | Frontend CI skeleton | `implementation/github-actions/frontend-ci.yml` | **89** | Node/lint/test/build (+ Playwright hook); read-only token, `persist-credentials: false` |
 | ✅ | Staging deploy CI | `implementation/github-actions/ci-with-staging-deploy.yml` | **85** | Phase B — only when hooks exist |
+| ✅ | Review failover workflow & orchestrator | `implementation/github-actions/review-failover.yml`, `implementation/scripts/review-failover.mjs` | **90** | CodeRabbit → `code-review@claude-plugins-official` fallback; SHA-pinned `claude-code-action`; mocked CLI + HTTP tests wired into `check-seed.mjs` |
 | ✅ | Production deploy | `implementation/github-actions/deploy-production.yml` | **85** | Manual `workflow_dispatch` |
 | ✅ | Method for progressive CD | `software-factory-all-in-one/09-CI-CD.md` | **94** | Agents auto-detect phase |
 

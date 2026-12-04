@@ -54,6 +54,7 @@ Workflows are **how agents and owners run work**, not just file names. Each row 
 | ✅ | AI engineering gate | `07-judgment/ai-engineering`, `08` always-on | **92** | AI paths: seam + eval + admission or N/A |
 | ✅ | Agent delegation gate | `07-judgment/delegation`, `08` always-on | **91** | Separate implementer: brief + land or N/A |
 | ✅ | Optional AI PR reviewer (CodeRabbit Free templates) | `08`, `CODERABBIT` templates | **92** | CLI/IDE gate; no paid trials unless asked; does not waive human bar |
+| ✅ | Autonomous CodeRabbit → Claude PR review failover | `07-judgment/review-failover`, `templates/implementation/github-actions/review-failover.yml`, `review-failover.mjs` | **90** | Primary rate-limit/timeout/failure detection, automatic read-only `code-review@claude-plugins-official` fallback, SHA invalidation, idempotency, fail-closed `BLOCKED` gate |
 | ✅ | Pareto 20% + handoff | `08`, prompts | **97** | Teachable depth **file-anchored** (paths/structure/connections) + operational handoff |
 | ✅ | Context window hygiene | `07-judgment/context-window`, `08`, `05`, lessons | **90** | Pointers over blobs; fresh-chat checkpoint; SF-09 |
 | ✅ | Automatic lesson capture | `08`, `06-LESSONS`, learning-from-mistakes templates | **95** | Every mistake, any session; lesson + enforced prevention land in the factory the same session |
