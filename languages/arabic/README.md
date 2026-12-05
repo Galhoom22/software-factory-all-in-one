@@ -184,6 +184,7 @@ PDF/DOCX/CSV must preserve Unicode and, when relevant, direction.
 5. Formality and regional variant (MSA vs named dialect) chosen?
 6. Digits policy (Western vs Eastern) fixed in DESIGN?
 7. No transliteration encoding in product APIs/DB?
+8. If models write Arabic: fictional locale golden eval covers MSA / allowed dialects (factory [`ai-engineering.md`](../../07-judgment/ai-engineering.md) § Locale and dialect golden evals)?
 
 ## Sources
 

@@ -2,7 +2,7 @@
 
 Absorb **AI engineering** as **judgment only**: the craft of building and operating software where some behavior is **probabilistic** (model samples, retrieval ranks, agent plans) while the product still must be **correct, safe, and operable**. Use this whenever must-finish touches prompts, models, RAG, agents/tools, AI jobs, evals, or AI observability — **and** when classical (fully deterministic) features sit next to those paths so the seam stays honest.
 
-**Sources distilled (not dependencies):** Chip Huyen *AI Engineering* / agents practice (eval sets, failure modes); Agentic SDLC “two computers” / deterministic–probabilistic boundary; GenAIOps / eval harness practice (offline golden sets → CI gates → runtime traces → drift); AWS/enterprise RAI guardrails + HITL patterns; production AI observability (journey traces, admission ≠ generation stop). Do **not** vendor a single LLMOps platform, LangChain kit, or rotating model price sheet into the factory.
+**Sources distilled (not dependencies):** Chip Huyen *AI Engineering* / agents practice (eval sets, failure modes); Agentic SDLC “two computers” / deterministic–probabilistic boundary; GenAIOps / eval harness practice (offline golden sets → CI gates → runtime traces → drift); AWS/enterprise RAI guardrails + HITL patterns; production AI observability (journey traces, admission ≠ generation stop). Do **not** vendor a single LLMOps platform, LangChain kit, rotating model price sheet, or a full hackathon demo app into the factory. Useful demo craft (live/record/replay, injectable clocks, locale evals) is summarized below from [amElnagdy/curaloom-hackathon](https://github.com/amElnagdy/curaloom-hackathon).
 
 **When this applies:** must-finish changes model choice, prompts, retrieval, tool-using agents, AI job queues, eval fixtures, guardrails/admission, or AI telemetry. Pure classical CRUD/UI with **no** model path and no AI side effects: **N/A** (classical engineering + verification still apply).
 
@@ -46,6 +46,39 @@ Run before coding and again before Done:
 11. **Cost & routing** — Task-appropriate model; cache stable prefixes when supported; do not max effort on every call.
 12. **Evidence** — Link golden-set run or assert smoke + admission path proof (or honest N/A for pure classical day).
 
+
+## Provider modes, schemas, time, and locale evals
+
+Absorbs forever-generic craft from [amElnagdy/curaloom-hackathon](https://github.com/amElnagdy/curaloom-hackathon) (hackathon AI course coach with live/record/replay demos; checked 2026-12-05). Do **not** vendor the app, its Muse wiring, or fixture dumps.
+
+### One provider layer: live / record / replay
+
+Route every model call through one adapter (by **role**, not scattered SDKs). Support three modes:
+
+| Mode | Behavior |
+|------|----------|
+| **live** | Call the provider |
+| **record** | Call the provider and save each response keyed by a hash of path + body (model, prompt, schema, params) |
+| **replay** | Return the saved response only — **no network**, no key required |
+
+Fail closed on **missing recording** in replay (do not invent a live fallback during a frozen demo or CI walk). A prompt, schema, or model pin change intentionally breaks the hash until fixtures are re-recorded — that is the regression signal. After a demo freeze, treat fixture-breaking prompt/schema edits as a deliberate re-record decision (cost + owner), not a casual tweak. Scrub secrets and real personal data from fixtures before commit.
+
+### One schema, three jobs
+
+Write each agent/output contract once (JSON Schema / TypeBox / Zod — stack choice). Derive: language types, runtime `validate()` before admission, and the provider's **strict structured-output** / `json_schema` response format from the same object. Changing the contract must break replay until re-recorded. Prefer arrays of typed objects over free-form maps when the provider's strict mode forbids open maps.
+
+### Code proposes; the model explains
+
+For consequential layouts (plans, schedules, money, entitlements): **deterministic code** builds the proposal and checks product rules; the model may word an explanation from a **facts brief** that omits scores and PII. Refuse invented numbers/resources; fall back to a template note. One proposal cycle per user state transition — not unbounded model rewrites.
+
+### Injectable clock for time-dependent journeys
+
+When coaches, reminders, quiet hours, or ladders depend on calendar time: all product code reads time from one clock module (`now` / advance). A simulated clock lets demos and tests fire due events in order, exactly once. Ban direct wall-clock reads outside that module on those paths (enforce with a test when the risk warrants it). Pair with a simulated notifier so no real SMS/email leaves a demo build.
+
+### Locale and dialect golden evals
+
+When the product ships a non-English locale (especially Arabic): keep a **fixed fictional** eval set that covers MSA vs allowed dialects, term translation, and any diacritic policy — not only English-shaped cases. Prefer deterministic asserts; if an LLM judge is used, calibrate it, **scope verdict flags** to the item categories they apply to, put reason before score, and keep a **human spot-check** as final over the judge for disputed items. Record results without real learner data. Pair with [`languages/`](../languages/README.md) packs (Arabic § Mixed Arabic–Latin display for rendering).
+
 ## Day workflow hook
 
 1. **Day start** — If must-finish names AI/model/prompt/RAG/agent/eval, open this file + product `docs/AI.md` + [`ai-system-design.md`](ai-system-design.md).
@@ -77,6 +110,9 @@ Run before coding and again before Done:
 | LLM-judge only, no deterministic asserts | Circular, uncalibrated trust |
 | Vendor LangChain/LLMOps as the constitution | Framework-native first; judgment only |
 | Soften classical acceptance because “AI is hard” | Dual-mode: CRUD stays strict |
+| Live-only demos with no replay fixtures | Reviewers need a key; CI cannot prove the walk |
+| Wall-clock coach/reminder logic without an injectable clock | Flaky demos and untestable ladders |
+| LLM judge as sole Arabic/locale quality bar | Uncalibrated; disputed items need a human ruling |
 
 ## Professional bar (checklist)
 
@@ -86,6 +122,8 @@ Run before coding and again before Done:
 - [ ] Fictional golden eval or assert smoke run this change (evidence linked)
 - [ ] Untrusted retrieval/tool text cannot silently gain write authority
 - [ ] Day summary records AI engineering evidence or N/A
+- [ ] If demos/CI need offline AI: live/record/replay + missing-recording fail-closed (or honest N/A)
+- [ ] Time-dependent AI journeys use an injectable clock (or honest N/A)
 
 ## Related homes
 

@@ -53,6 +53,8 @@ Sources that fail these rules are for development with fictional data only.
 ## 7. Provider and model independence
 
 - Prefer the framework AI SDK (or one thin OpenAI-compatible adapter) over a bespoke multi-provider client layer.
+- For demos and CI, prefer one provider layer with **live / record / replay** modes and request-hash fixtures; fail closed on missing recordings (factory [`07-judgment/ai-engineering.md`](../software-factory-all-in-one/07-judgment/ai-engineering.md) § Provider modes).
+- Prefer one schema object for types, runtime validation, and the provider's strict structured-output format.
 - Configure chat and embeddings separately; allow per-task model IDs.
 - Vectors from different embedding models are not interchangeable: stamp the model id on each row and re-embed on change.
 - A fixed fictional evaluation set must pass before a production model lock or swap.

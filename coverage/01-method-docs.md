@@ -50,7 +50,7 @@ Legend: ✅ / ⚠️ / ❌ · % per [`README.md`](README.md) rubric. Paths are u
 | ✅ | Context7 / current library docs | `07-judgment/context7-docs.md` | **93** | This-session Context7/official for pinned lines; day evidence |
 | ✅ | Verification engineering | `07-judgment/verification-engineering.md` | **94** | Criteria→evidence; author≠judge; layers; risk-matched |
 | ✅ | Integration engineering | `07-judgment/integration-engineering.md` | **93** | Any partner: interfaces, contract, adapter, idempotency, fallback |
-| ✅ | AI engineering | `07-judgment/ai-engineering.md` | **92** | Det/prob seam, admission, golden eval, practice level; dual-mode classical+AI |
+| ✅ | AI engineering | `07-judgment/ai-engineering.md` | **94** | Det/prob seam, admission, golden eval, practice level; dual-mode classical+AI; live/record/replay, injectable clock, locale evals |
 | ✅ | Agent delegation | `07-judgment/delegation.md` | **94** | Orchestrator→implementer: brief shape, gates, implementer sweep, multi-task queues, fleet consent; never vendor skill trees |
 | ✅ | Lean always-on agent instructions | `07-judgment/lean-agent-instructions.md` | **90** | Earn-a-place; no bloated AGENTS maps; trigger pointers | — |
 | ✅ | Change sizing / delivery routes | `07-judgment/change-sizing.md` | **90** | Smallest safe route; one capability; human marks Done; goal-blind recon | — |
