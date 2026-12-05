@@ -7,6 +7,7 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 ### Added
 
 - **WebExtensions store submission checklists:** `technologies/webextensions/store-submission.md` — Chrome Web Store, Firefox AMO, Edge Add-ons, Safari App Store / Developer ID notarization gates from official docs (2026-12-05). Surfaces browser-extensions **62 → 70**; gaps row Partial.
+- **Hybrid desktop release judgment:** `07-judgment/desktop-release.md` — Authenticode, macOS notarize/staple, Linux package signing, update verify (Electron + Tauri official docs, 2026-12-05). Surfaces desktop-hybrid **62 → 72**; gaps row Partial.
 
 ### Changed
 

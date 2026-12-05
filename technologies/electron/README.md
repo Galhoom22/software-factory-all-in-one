@@ -23,10 +23,11 @@
 ## Product vs pack
 
 - An Electron app ships a Chromium and a Node.js runtime: every web vulnerability in the renderer can become a desktop vulnerability. Treat the renderer as untrusted.
-- Signing and notarisation, auto-update and installers are release requirements, not extras ([Code signing](https://www.electronjs.org/docs/latest/tutorial/code-signing), [Updating applications](https://www.electronjs.org/docs/latest/tutorial/updates)).
+- Signing and notarisation, auto-update and installers are release requirements, not extras — follow [`07-judgment/desktop-release.md`](../../07-judgment/desktop-release.md) ([Code signing](https://www.electronjs.org/docs/latest/tutorial/code-signing), [Updating applications](https://www.electronjs.org/docs/latest/tutorial/updates)).
 
 ## Related
 
 - Renderer craft: [`typescript/`](../typescript/README.md), [`html/`](../html/README.md), [`css/`](../css/README.md)
 - Alternative shell: [`tauri/`](../tauri/README.md)
+- Release rail: [`07-judgment/desktop-release.md`](../../07-judgment/desktop-release.md)
 - Industry surfaces: [`coverage/07-software-surfaces.md`](../../coverage/07-software-surfaces.md)
