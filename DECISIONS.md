@@ -389,3 +389,13 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Consequences:** ✅ Work keeps moving across reviewer outages without weakening the review bar. ❌ Alternate review evidence must be recorded; "skip review to go faster" stays forbidden ([SF-42](#sf-42-professionalism-is-a-one-way-ratchet)).
 - **Related:** SF-08, SF-12, SF-42, SF-43.
 
+
+### SF-45 Finished branches are deleted when their purpose is done
+
+- **Date:** 2026-12-05
+- **Status:** Accepted
+- **Context:** After a branch's goal lands on the default branch, leaving the feature branch around creates noise and false “active work” signals for every harness.
+- **Decision:** A feature branch exists only while its purpose is unfinished. When that purpose is **fully** done — pull request merged (or superseded/closed because the work landed elsewhere) **and** default-branch CI is green — agents delete the branch immediately (remote + local + worktrees) without being asked and continue on the default branch. Do not delete early. Tags, releases, and files still need an explicit owner ask. Method: [`08-IMPLEMENTATION-DAY.md`](08-IMPLEMENTATION-DAY.md) closeout · [`agents/README.md`](agents/README.md) shared habits · OWNER_STANDING template § Git and remotes.
+- **Consequences:** ✅ Repositories stay default-branch-centric after finished work. ❌ Open-PR and still-needed unmerged branches stay.
+- **Related:** SF-08, SF-12, SF-16, SF-44.
+
