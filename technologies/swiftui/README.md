@@ -31,4 +31,5 @@
 - Language: [`swift/`](../swift/README.md)
 - Accessibility bar: WCAG through the product's SECURITY / design docs, plus Apple's [accessibility fundamentals](https://developer.apple.com/documentation/swiftui/accessibility-fundamentals)
 - Mobile delivery and stores: [`09-CI-CD.md`](../../09-CI-CD.md)
+- Mobile release pipeline (signing, TestFlight, App Store Connect): [`07-judgment/mobile-release.md`](../../07-judgment/mobile-release.md)
 - Industry surfaces: [`coverage/07-software-surfaces.md`](../../coverage/07-software-surfaces.md)

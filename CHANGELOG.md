@@ -4,9 +4,34 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+
+- `07-judgment/mobile-release.md`: mobile release engineering judgment for native iOS, native Android, Flutter and React Native / Expo — covering Apple Bundle ID/signing/certificates/profiles, Xcode build/archive/upload, TestFlight internal/external testing (including App Review on the first build of each version submitted for external testing) and 7-day phased release; Android `applicationId`/Play App Signing/upload-key reset, AAB + `bundletool` local validation, Google Play testing tracks (including the 12-tester, 14-continuous-day closed-testing requirement for personal accounts created after 2023-11-13), manual staged rollouts and Android vitals; cross-platform vs native responsibility boundaries and OTA update policy limits; CI signing and credential security; four-category pre-/post-release quality gates with explicit human approvals; and forward-only mobile failure recovery. Verified directly against 37 Tier-1 official sources (`2026-12-04`). Wired from `07-judgment/README.md`, `09-CI-CD.md`, and `technologies/{swiftui,android,flutter,react-native}/README.md`. No migration required for existing seeded repositories.
+- Autonomous CodeRabbit → Claude Code PR review failover ([`07-judgment/review-failover.md`](07-judgment/review-failover.md), [SF-43](DECISIONS.md#sf-43-autonomous-coderabbit-to-claude-review-failover-fails-closed-and-binds-every-verdict-to-head-sha)):
+  - Dependency-free orchestrator [`templates/implementation/scripts/review-failover.mjs`](templates/implementation/scripts/review-failover.mjs) with deterministic mocked unit and HTTP CLI tests ([`review-failover.test.mjs`](templates/implementation/scripts/review-failover.test.mjs), 26/26 pass, Scenario G in `scripts/check-seed.mjs`).
+  - Privilege-separated GitHub Actions failover workflows [`templates/implementation/github-actions/review-failover.yml`](templates/implementation/github-actions/review-failover.yml) (`prepare` → read-only `evaluate` on `trusted_ref` → read-only `claude_fallback` on `head_sha` with `CLAUDE_CODE_OAUTH_TOKEN` and `pull-requests: read` only → `handoff`, plus `review-failover-publish.yml` (`workflow_run`-triggered trusted publisher on the default branch owning `statuses: write` and PR comments without `CLAUDE_CODE_OAUTH_TOKEN`)), pinned to `anthropics/claude-code-action@v1` (`8691f69327002595490e21392d8cf8d0308763df`), `actions/upload-artifact@v7.0.2`, and `actions/download-artifact@v8.0.2`, running official Anthropic plugin `code-review@claude-plugins-official` (`/code-review:code-review`) with read-only tool enforcement, SHA-bound idempotency, and fail-closed `BLOCKED` merge gating when both providers are unavailable or Claude usage is exhausted.
+- Deepened `agents/claude-code/README.md` with official plugin invocation, `CLAUDE_CODE_OAUTH_TOKEN` (`claude setup-token`), and `--bare` OAuth caveats (checked 2026-12-04).
+- `scripts/check-seed.mjs` Scenario H: tests `templates/implementation/scripts/check-api-clients.mjs` end-to-end (missing `inventory.json`, clean OpenAPI + Postman cookie-session generation, stale drift failure, and unrunnable missing `Origin`/XSRF failure).
+- `templates/docs/DEPLOYMENT.md` § 10 **Observability and Error Tracking** and `templates/docs/SECURITY.md` `LG-03`: environment-only DSNs (empty in git), PII/header/body scrubbing + safe session replay, private CI-only source maps with release SHA tagging, and Phase B+ post-deploy inbox checks.
+- `templates/docs/STUDIO_ORG.md` § **Repository map (multi-repo studios)** and `templates/docs/jira/current-actor/README.md` § **Implementation-ready Story card checklist** (linked from `templates/docs/jira/README.md`, supporting pre-import stable planning IDs and explicit `N/A` for single-surface Stories).
+- `templates/.github/workflows/ci.yml`: runs `software-factory-all-in-one/scripts/check-content-integrity.mjs --root . --product` in seeded planning repositories (matching `ARCHITECTURE.md` § 6 and `09-CI-CD.md` § Planning repository CI) and fails closed if `software-factory-all-in-one/` exists without required gate scripts.
+
+### Changed
+
+- Coverage: Mobile — iOS native `55 → 70%`, Mobile — Android native `58 → 72%`, Mobile — cross-platform `55 → 70%`, equal-weight industry-surface breadth `~38% → ~40%`; `07-judgment/mobile-release.md` scored honestly at ⚠️ `80%` pending live store-ship validation; Mobile surface backlog row in `coverage/05-gaps-and-upgrades.md` stays ⚠️ Partial while UIKit/SwiftData, Room/WorkManager and .NET MAUI/KMP packs remain open; judgment guides `43 → 44`.
+- `templates/AGENTS.template.md`, `templates/docs/AGENT_START.md`, and `llms.txt`: direct every session to the task routes in `ARCHITECTURE.md` § 1, resolving the v1.0.0 onboarding limitation.
+- `04-FEATURE_SDLC.md` § Bug-fix procedure and `08-IMPLEMENTATION-DAY.md`: document root-cause tracing, caller checks, and negative-test proof before fixing defects; `03-PROTOTYPE.md` clarifies product-owned prototype check scripts.
+- `templates/docs/OWNER_STANDING.md`, `templates/docs/BRD.md`, and `templates/docs/PRD.md`: remove residual template gaps (`check-lessons` gate alignment, risk register completeness, DoR overlap check).
+- `coverage/`: full audit (`2026-12-04`) refreshing domains `01` (`91%`), `02` (`89%`), `03` (`88%`), `04` (`91%`, corrected row count `54`), weighted craft-home coverage (`~90%`), scoring autonomous PR review failover honestly at ⚠️ `~82%` pending live Claude OAuth + PR smoke verification, and closing observability, studio repo-map, and Jira genericity backlog items in `coverage/05-gaps-and-upgrades.md`.
+
 ### Fixed
 
+- Review failover keeps a newer verified CodeRabbit completion over an older failure, keeps an empty changes-requested review, republishes a cached pass when the findings changed, and reconciles a former head on that commit's own publish lock, including when publication is blocked, so a newer pending status is not overwritten. `--test-path` lists every changed test and fixture, including default locations. Delegation can restore a tracked file that is absent from the working tree. Prototype bug fixes follow the feature bug-fix steps and lesson capture. A missing error inbox is not a Done blocker before tracking is live. Deleting a repository updates the studio map. Hidden sanitized verdict artifacts are uploaded. Cookie-session packs accept an XSRF pre-request that reads the cookie and sets the header without a literal `pm.request.headers` expression.
+- Review failover refuses a lock SHA that differs from the evaluated SHA, diffs the merge base of the pinned commits, uploads a sanitized Claude verdict instead of the raw transcript, and closes shared-head, marker, and dead-owner lock races (`templates/implementation/scripts/review-failover.mjs`, both failover workflows, 26/26 tests).
 - Review findings on v2.18.0: all three `npm audit` commands in the kit pass `--include=dev` so an `NODE_ENV=production` or `omit` setting cannot hide the build toolchain; the CI-runtime lesson compares `node --version` with `.nvmrc` where one exists, because `engine-strict` alone does not; the Docker-drift lesson states that the template's runtime-binary browser check ships commented out and the product must enable it; and the queue-dispatch lesson reads a database queue through the transaction's own connection (or uses a non-transactional queue) and proves the test fails when after-commit dispatch is removed.
+- Delegation briefs treat their paths and expected values as part of the change: the Brief step in `07-judgment/delegation.md` now verifies input/existing paths exist in the working tree (and Git when tracked) and new output paths are absent from both Git and the working tree while their parent directories exist, sends temporary output to a scratchpad outside the repository, computes expected values from the real files, and checks that `git status --porcelain --untracked-files=all` lists only change-list paths at handoff (reserving an empty status for after the orchestrator lands); new lesson in `06-LESSONS.md` ("A brief is executed literally, so its paths are part of the change").
+- Hardened `templates/.github/workflows/ci.yml` (`gitleaks` Linux tarball SHA-256 checksum check matching `v8.30.1` and fail-closed checks when vendored kit scripts are missing), `templates/implementation/github-actions/backend-ci.yml` (Node `26`), and `review-failover.yml` (split 4-job trusted-base/artifact isolation, canonical positive integer PR validation in `prepare`, explicit Step-1 skip overrides without `--comment` in read-only `claude_fallback`, 30s `fetch` timeout, Node `26`, `same_repo` fork guard on both `pull_request` and `workflow_dispatch`, `RECOVER_BLOCKED` on `workflow_dispatch` reruns, and documented non-Merge-Queue + required-check bypass constraints).
+- Hardened `review-failover.mjs` across full PR inspection, parser safety, and idempotency: verified CodeRabbit check-run `app` and commit-status `creator` publisher checks, queued check timeout fallback to numeric `headCommitMs`, `"No files to review"` routed to `SKIPPED_UNREVIEWED`, pinned GitHub API origin+path boundaries (`isSameGitHubApiTarget`), bounded GET retries and timeouts, trusted failover marker author validation, strict single-pass brace-stack + RFC-8259 newline reset JSON scanner with latest-position preference across mixed fenced/unfenced JSON, execution-only quota/auth regex matching, fail-closed `BLOCKED` whenever any declared structured finding fails file/SHA validation, shared-head non-draft open PR status aggregation, `--defer-publish` + `statusOnly: true` duplicate commit-status reconciliation preserving detailed PR review comments, live `headSha` drift abort before publication, and `pollExhausted` fallback resilience against runner clock skew (all covered in `review-failover.test.mjs`, 20/20 pass).
 
 ## [2.18.0] - 2026-12-02
 
@@ -21,6 +46,9 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 - The learning-from-mistakes record template gains **Automated verification** (test the failure case; "none possible" only with the reason), and its four starter records that lacked one gain a **Prevention** section too. `08-IMPLEMENTATION-DAY.md` § Lesson capture names both and the gate.
 - The prototype dependency audit covers the full tree: `npm audit --audit-level=high` replaces `--omit=dev` in `03-PROTOTYPE.md`, the planning CI template and the `project-ui` README template. Migration: change the same command in your CI and pull request template.
+
+### Fixed
+
 
 ## [2.17.0] - 2026-12-02
 
@@ -662,7 +690,7 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-23 | SF-11: Always-Current playbook freshness closeout + `check-playbook-freshness.mjs` CI gate. |
 | 2026-11-23 | SF-05: Rust 1.100 + edition 2024 technologies pack from doc.rust-lang.org/stable. |
 | 2026-11-23 | SF-11: software industry surfaces atlas (`07-software-surfaces`) — % per surface + language map; two-numbers rule vs 01–06 professionalism. |
-| 2026-11-21 | SF-12: Software Factory + multi-agent line paired with studio seats.
+| 2026-11-21 | SF-12: Software Factory + multi-agent line paired with studio seats. |
 | 2026-11-23 | SF-10: integration engineering judgment (any partner boundary) in day workflow. |
 | 2026-11-23 | SF-10: AI engineering judgment (det/prob seam, evals, admission) in day workflow. |
 | 2026-11-23 | SF-10: agent delegation judgment (brief → review → land; implementer never commits). |
@@ -678,9 +706,9 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-23 | SF-11: playbook purpose explicit — single reference for agent speed×quality (vibe + professional products). |
 | 2026-11-23 | SF-10: API design judgment (consumer-first REST craft) absorbed from course; design bar in API readiness gate. |
 | 2026-11-23 | SF-10: cross-surface compatibility day gate (sibling read / owned-seat write; monorepo+split+services). |
-| 2026-11-21 | SF-13: competitor recon / clean-room parity (replica-skill judgment).
-| 2026-11-21 | SF-12: studio-as-company (Paperclip judgment) + STUDIO_ORG + optional CLI.
-| 2026-11-21 | SF-11: EXCELLENCE.md north star + ratchet for every future playbook upgrade.
+| 2026-11-21 | SF-13: competitor recon / clean-room parity (replica-skill judgment). |
+| 2026-11-21 | SF-12: studio-as-company (Paperclip judgment) + STUDIO_ORG + optional CLI. |
+| 2026-11-21 | SF-11: EXCELLENCE.md north star + ratchet for every future playbook upgrade. |
 | 2026-11-21 | SF-09: context-window hygiene (memory pointers, handoff, mid-day checkpoint ≠ owner go). |
 | 2026-11-21 | SF-08: proportional day pipeline (flexible rigor; always-on core). |
 | 2026-11-21 | SF-10: booking/reservations judgment + day gate. |

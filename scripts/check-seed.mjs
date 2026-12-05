@@ -9,6 +9,10 @@
  *   E. refusal (writing nothing) when a file sits where the seed needs a folder
  *   F. templates/implementation/scripts/prove-test.mjs: PROVEN, FAILED (vacuous test), broken command
  *      (MISCONFIGURED, never PROVEN), dirty-tree and untracked-file refusal, restore
+ *   G. templates/implementation/scripts/review-failover.mjs: CodeRabbit success/rate-limit/timeout,
+ *      Claude fallback, quota exhaustion BLOCKED, SHA invalidation, idempotency, security invariants
+ *   H. templates/implementation/scripts/check-api-clients.mjs: missing inventory, clean cookie-session
+ *      pack parity, stale pack drift failure, runnable-on-import Origin/XSRF failure, and an XSRF header-alias self-check
  * Each seeded repo also passes the template CI's required-docs list and a product-coordinate
  * content-integrity check (tables + links as the product will see them).
  * Exit 0 = every scenario passes.
@@ -110,6 +114,74 @@ function proveTestScenarios(repo) {
   check("F: prove-test refuses a dirty working tree", fact(dirty.status === 2 && /working-tree-not-clean/.test(dirty.stdout) && fs.readFileSync(path.join(repo, "src/sum.mjs"), "utf8") === "// uncommitted\n", dirty.stdout));
 }
 
+// H: templates/implementation/scripts/check-api-clients.mjs against minimal generated OpenAPI + Postman packs.
+function apiClientScenarios(repo) {
+  const write = (f, s) => {
+    fs.mkdirSync(path.dirname(path.join(repo, f)), { recursive: true });
+    fs.writeFileSync(path.join(repo, f), s);
+  };
+  fs.mkdirSync(path.join(repo, "scripts"), { recursive: true });
+  fs.copyFileSync(
+    path.join(KIT, "templates", "implementation", "scripts", "check-api-clients.mjs"),
+    path.join(repo, "scripts", "check-api-clients.mjs"),
+  );
+  check("H: check-api-clients accepts an XSRF header alias", node(repo, "scripts/check-api-clients.mjs", "--self-check"));
+  write(
+    "scripts/generate-api-clients.mjs",
+    `import fs from "node:fs";
+import path from "node:path";
+const root = process.cwd();
+const inv = JSON.parse(fs.readFileSync(path.join(root, "docs/api-clients/inventory.json"), "utf8"));
+fs.mkdirSync(path.join(root, "docs/api-clients/openapi"), { recursive: true });
+fs.mkdirSync(path.join(root, "docs/api-clients/postman"), { recursive: true });
+fs.writeFileSync(path.join(root, "docs/api-clients/openapi/openapi.json"), JSON.stringify({ openapi: "3.1.0", info: { title: "Demo", version: "1.0.0" }, folders: inv.folders }, null, 2));
+const items = (inv.folders || []).map((folder) => ({
+  name: folder.name,
+  item: (folder.requests || []).map((req) => {
+    const header = [{ key: "Content-Type", value: "application/json" }];
+    if (inv.auth === "cookie-session" && !inv.omitOrigin) header.push({ key: "Origin", value: "https://app.example.com" });
+    const event = inv.auth === "cookie-session" && !inv.omitXsrf
+      ? [{ listen: "prerequest", script: { exec: ["const xsrf = pm.cookies.get('XSRF-TOKEN');", "if (xsrf) pm.request.headers.upsert({ key: 'X-XSRF-TOKEN', value: decodeURIComponent(xsrf) });"] } }]
+      : [];
+    return {
+      name: req.name,
+      event,
+      request: { method: req.method, header, url: "http://127.0.0.1:8000" + req.path, body: { mode: "raw", raw: "{}" } },
+    };
+  }),
+}));
+fs.writeFileSync(path.join(root, "docs/api-clients/postman/api.postman_collection.json"), JSON.stringify({ info: { name: "Demo", schema: "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" }, item: items }, null, 2));
+`,
+  );
+
+  const missingInv = node(repo, "scripts/check-api-clients.mjs");
+  check("H: check-api-clients rejects missing inventory.json", fact(missingInv.status === 1 && /missing docs\/api-clients\/inventory\.json/.test(missingInv.stderr), missingInv.stderr));
+
+  const baseInv = { auth: "cookie-session", folders: [{ name: "Items", requests: [{ name: "Create item", method: "POST", path: "/api/v1/items" }] }] };
+  write("docs/api-clients/inventory.json", JSON.stringify(baseInv, null, 2));
+  check("H: generate-api-clients builds seed packs", node(repo, "scripts/generate-api-clients.mjs"));
+  const cleanApi = node(repo, "scripts/check-api-clients.mjs");
+  check("H: check-api-clients passes current cookie-session packs", fact(cleanApi.status === 0 && /packs current/.test(cleanApi.stdout), cleanApi.stdout + cleanApi.stderr));
+
+  // A pre-request script that only comments about XSRF is not runnable and must fail.
+  const postmanPath = path.join(repo, "docs/api-clients/postman/api.postman_collection.json");
+  const collection = JSON.parse(fs.readFileSync(postmanPath, "utf8"));
+  collection.item[0].item[0].event[0].script.exec = ["// read XSRF-TOKEN cookie"];
+  fs.writeFileSync(postmanPath, JSON.stringify(collection, null, 2));
+  const commentOnlyRun = node(repo, "scripts/check-api-clients.mjs");
+  check("H: check-api-clients fails comment-only XSRF scripts", fact(commentOnlyRun.status === 1 && /XSRF pre-request/.test(commentOnlyRun.stderr), commentOnlyRun.stderr));
+  node(repo, "scripts/generate-api-clients.mjs");
+
+  write("docs/api-clients/openapi/openapi.json", "{}");
+  const drifted = node(repo, "scripts/check-api-clients.mjs");
+  check("H: check-api-clients fails on stale pack drift", fact(drifted.status === 1 && /API client packs are stale/.test(drifted.stderr), drifted.stderr));
+
+  write("docs/api-clients/inventory.json", JSON.stringify({ ...baseInv, omitOrigin: true, omitXsrf: true }, null, 2));
+  node(repo, "scripts/generate-api-clients.mjs");
+  const unrunnable = node(repo, "scripts/check-api-clients.mjs");
+  check("H: check-api-clients fails cookie-session missing Origin and XSRF", fact(unrunnable.status === 1 && /Origin, XSRF pre-request/.test(unrunnable.stderr), unrunnable.stderr));
+}
+
 try {
   const fresh = path.join(tmp, "acme-planning");
   check("A: seed into a new directory", node(KIT, "scripts/seed.mjs", fresh));
@@ -143,6 +215,8 @@ try {
   seededGates(tpl, "C in-place");
 
   proveTestScenarios(path.join(tmp, "prove-test-repo"));
+  check("G: review-failover.test.mjs", node(KIT, "--test", path.join(KIT, "templates", "implementation", "scripts", "review-failover.test.mjs")));
+  apiClientScenarios(path.join(tmp, "api-clients-repo"));
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });
 }
