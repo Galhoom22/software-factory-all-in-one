@@ -420,6 +420,15 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Related:** SF-08, SF-09, SF-26, SF-42.
 
 
+### SF-54 Deepen Arabic pack with mixed Arabic–Latin bidi display craft
+
+- **Date:** 2026-12-05
+- **Status:** Accepted
+- **Context:** [amElnagdy/claude-arabic-bidi](https://github.com/amElnagdy/claude-arabic-bidi) (MIT) fixes Claude Code **drawing** of mixed Arabic/English markdown with Unicode isolates. The Arabic language pack already named "bidi isolation" as a pitfall but lacked how-to rules, and Trojan Source scanning could be confused with intentional display isolation.
+- **Decision:** Deepen [`languages/arabic/README.md`](languages/arabic/README.md) § Mixed Arabic–Latin display (bidi); wire [`07-judgment/languages.md`](07-judgment/languages.md), [`07-judgment/agent-skills.md`](07-judgment/agent-skills.md) (display ≠ Trojan Source), and an optional Claude Code plugin row. Do **not** vendor the plugin or commit bidi control characters into kit files.
+- **Consequences:** ✅ Clear bilingual display craft without weakening Trojan Source gates. ❌ Agents must not persist display isolates in APIs/DB or kit SoT.
+- **Related:** SF-21, SF-23, SF-42, SF-49.
+
 ### SF-53 Absorb salt-shaker craft as session-secret rotation (judgment only)
 
 - **Date:** 2026-12-05

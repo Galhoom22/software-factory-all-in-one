@@ -22,6 +22,7 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 | Headless / programmatic CLI | https://code.claude.com/docs/en/headless | 2026-12-04 |
 | Claude Code GitHub Actions | https://code.claude.com/docs/en/github-actions | 2026-12-04 |
 | Official Code Review plugin | https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-review | 2026-12-04 |
+| Optional: Arabic–Latin chat display (`arabic-bidi`) | https://github.com/amElnagdy/claude-arabic-bidi | 2026-12-05 |
 | Anthropic docs hub | https://docs.anthropic.com/ | 2026-12-04 |
 
 ## How to drive it

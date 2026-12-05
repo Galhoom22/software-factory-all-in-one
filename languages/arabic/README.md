@@ -5,7 +5,7 @@
 | **BCP 47** | `ar` |
 | **Direction** | rtl |
 | **Script** | Arabic script (abjad); contextual letter forms; optional Eastern Arabic-Indic digits |
-| **Intent** | Ship Arabic UI and data correctly: RTL layout, MSA copy, collation, display-vs-index normalization, and search without dialect leakage unless the product explicitly chooses it. |
+| **Intent** | Ship Arabic UI and data correctly: RTL layout, mixed Arabic–Latin bidi display, MSA copy, collation, display-vs-index normalization, and search without dialect leakage unless the product explicitly chooses it. |
 
 ## Summary
 
@@ -39,6 +39,25 @@ Treat Arabic as a first-class locale, not an English layout flipped at the end.
 2. Is address/tone (formal vs informal) consistent?
 3. Do strings fit without clipping after translation expansion?
 4. Are digits and optional diacritics consistent with DESIGN?
+
+
+## Mixed Arabic–Latin display (bidi)
+
+When a line mixes Arabic with English words, paths, or code, many UIs and terminals pick direction from the **first strong letter**. A line that starts with Latin (e.g. `React بيستخدم useState…`) is laid out LTR and reads scrambled; even Arabic-first lines can flip tokens (`.env` → `env.`, `init()` → `()init`).
+
+### Rules
+
+1. **Display layer, not storage.** Prefer applying direction at render (CSS `dir` / isolation, or ephemeral Unicode isolates when the host only draws plain text). Do **not** bake RLM/RLI/LRI into API payloads, databases, or kit documentation — kit structure gates reject bidi controls in kit files (Trojan Source defense). Product copy in git stays plain Unicode Arabic + Latin.
+2. **Arabic-reading lines:** force RTL for the line (e.g. RLM + an RLI…PDI wrapper, or equivalent CSS), even when the line opens with an English token.
+3. **Isolate Latin / code runs:** wrap each English word, path, or code-like span in an LTR isolate (LRI…PDI or `unicode-bidi: isolate`) so dots, brackets, and numbers stay with the Latin token.
+4. **Keep markdown / commands clean.** Never inject marks inside fenced or inline code, link URLs, or English-only table cells — operators copy those strings. Keep emphasis delimiters and bracket pairs intact.
+5. **Idempotent.** Strip existing bidi marks before re-applying so a second pass equals the first.
+6. **Judge “Arabic line” by letters, not punctuation.** Arabic commas/question marks alone do not make a line Arabic. In a mostly-Arabic message, any line with an Arabic word may need isolation; a mostly-English message that quotes one Arabic word should stay LTR.
+7. **Know the host.** Terminal emulators differ; GUI chat often renders isolates fully. Prove on the surfaces users actually read.
+
+### Intentional isolates ≠ Trojan Source
+
+Malicious bidi overrides that disguise code are rejected ([`07-judgment/agent-skills.md`](../../07-judgment/agent-skills.md) vet table). **Intentional** display isolation for bilingual UI/chat is the opposite problem: make mixed text readable without changing stored meaning. Cite craft: [amElnagdy/claude-arabic-bidi](https://github.com/amElnagdy/claude-arabic-bidi) (MIT) — optional Claude Code display hook; do **not** vendor the plugin as kit SoT.
 
 ## Frontend
 
@@ -132,7 +151,7 @@ PDF/DOCX/CSV must preserve Unicode and, when relevant, direction.
 
 - Shipping LTR English layout with Arabic text stuffed in
 - Using dialect in UI while requirements demand MSA
-- Breaking mixed Arabic–English sentences without bidi isolation
+- Breaking mixed Arabic–English sentences without bidi isolation (first-strong letter wins; Latin openers scramble the line — see § Mixed Arabic–Latin display)
 - Rejecting `ی/ک` vs `ي/ك` and locking out keyboard variants
 - Normalizing alef/teh-marbuta **into the database** so legal names and MSA spelling are permanently altered
 - Indexing raw text while querying normalized text (or the reverse) — silent empty search
