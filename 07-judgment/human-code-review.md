@@ -77,6 +77,6 @@ Candor: refuse “ship ugly; AI understands it” — rewrite for human readabil
 ## Related homes
 
 - Clean Code / engineering standards: [`code-quality.md`](code-quality.md) and its [`code-quality/`](../code-quality/README.md) packs (stack-neutral), project `.cursor/rules/clean-code.mdc`, `technologies/<slug>/quality.md` (stack form)
-- [`technologies/`](../technologies/README.md) packs · [`context7-docs.md`](context7-docs.md) · [`agent-skills.md`](agent-skills.md) five-axis review · [`review-failover.md`](review-failover.md) automated CodeRabbit → Claude Code failover
+- [`technologies/`](../technologies/README.md) packs · [`context7-docs.md`](context7-docs.md) · [`agent-skills.md`](agent-skills.md) five-axis review · [`review-failover.md`](review-failover.md) automated CodeRabbit → Claude Code failover · [`adversarial-pr-review.md`](adversarial-pr-review.md) two-model debate + babysit loop
 - Method: [`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md) · CodeRabbit templates
 - Sources distilled (ideas only): Moseley & Marks, *Out of the Tar Pit* (2006: state as the main source of complexity; essential vs accidental); Corey Haines, *Understanding the Four Rules of Simple Design*; Joe Armstrong, *The Do's and Don'ts of Error Handling* (2018); Ian Cooper, *TDD, Where Did It All Go Wrong* (2013); Kent Beck, *Test-Driven Development: By Example*
