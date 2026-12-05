@@ -9,7 +9,7 @@
 
 - Building or reviewing a **Tauri 2** app (desktop, and mobile where the product uses it): a Rust core with a web frontend in the system WebView, together with the [`rust/`](../rust/README.md) pack and the frontend's packs.
 - Designing the trust boundary between the frontend and the Rust core: capabilities, permissions and IPC.
-- Shipping signed updates.
+- Shipping signed updates — follow [`07-judgment/desktop-release.md`](../../07-judgment/desktop-release.md).
 
 ## Files
 
@@ -29,4 +29,5 @@
 
 - Core language: [`rust/`](../rust/README.md)
 - Frontend craft: [`typescript/`](../typescript/README.md) and the framework the product pins
+- Release rail: [`07-judgment/desktop-release.md`](../../07-judgment/desktop-release.md)
 - Industry surfaces: [`coverage/07-software-surfaces.md`](../../coverage/07-software-surfaces.md)

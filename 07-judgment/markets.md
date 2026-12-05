@@ -13,6 +13,7 @@ Siblings: payment providers per country → [`payment-gateways.md`](payment-gate
 | The product launches in or targets … | Open |
 |--------------------------------------|------|
 | Egypt | [`egypt/`](../markets/egypt/README.md) |
+| India | [`india/`](../markets/india/README.md) |
 | Saudi Arabia, the United Arab Emirates, Qatar, Kuwait, Bahrain, Oman | [`gulf-gcc/`](../markets/gulf-gcc/README.md) |
 | The United States (any state) | [`united-states/`](../markets/united-states/README.md) |
 | The European Union, the European Economic Area, the United Kingdom, Switzerland | [`europe/`](../markets/europe/README.md) |
