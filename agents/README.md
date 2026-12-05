@@ -30,6 +30,7 @@ A pack grows into more files only when its single README passes about 150 lines 
 2. **One clear goal per session** — a planning stage, or one implementation day's must-finish list.
 3. **Keep large outputs as paths and summaries** ([`context-window.md`](../07-judgment/context-window.md)).
 4. **End with evidence:** checks run, coverage/% touched, and an upstream pull request when you improved the factory.
+5. **Review never stalls ([SF-44](../DECISIONS.md#sf-44-review-never-stalls-failover-keeps-quality)):** if CodeRabbit or any primary AI reviewer is rate-limited or unavailable, fail over immediately to another independent review path of equal rigor (CLI, Claude `/code-review:code-review`, separate agent session, human bar with evidence) — never idle-wait for a quota window. Applies to Claude Code CLI, OpenCode CLI, Cursor, Codex, and every other harness.
 
 ## Shared quality bar (every pack)
 
