@@ -45,9 +45,9 @@ Prioritize by **leverage × risk**. Re-score the matching atlas row when you dee
 | P2 | Hybrid desktop: Electron and Tauri packs landed 2026-12-01; installer, signing and notarisation pipeline still open | **62** | **70** | Release-pipeline judgment from the official signing docs | ⚠️ Open |
 | P2 | TestSprite rails depth | **78** | **88** | When a product ships TestSprite for real: fold lessons into templates + `06-LESSONS` | ⚠️ Open |
 | P1 | Security depth beyond red lines (threat model, CI workflow security, incidents, outside-skill vetting) | was 30–55 | **85–90** | `07-judgment/threat-modeling`, `ci-hardening`, `incident-response`, `agent-skills` § Vetting + structure gate | ✅ Done 2026-11-28 |
-| P2 | Observability (Sentry-class) method in templates | **60** | **85** | Short shared `docs/` stub or DEPLOYMENT subsection: DSN empty in git, no PII, glance-after-deploy — keep host names out | ⚠️ Open |
-| P3 | Studio repo-map practice in seed | **55** | **80** | Generic one-pager under method or templates: “when product repos change, update atlas diagrams” (no org URLs) | ⚠️ Open |
-| P3 | Jira/tracker pack genericity | **82** | **90** | Keep CSV/generator scripts product-side; strengthen `templates/docs/jira` with “implementation-ready card body” checklist only | ⚠️ Open |
+| P2 | Observability (error-tracking) method in templates | **85** | **85** | `templates/docs/DEPLOYMENT.md` § 10 + `templates/docs/SECURITY.md` `LG-03`: empty DSN in git, PII/header scrubbing, private source maps, Phase B+ inbox glance | ✅ Done 2026-12-04 |
+| P3 | Studio repo-map practice in seed | **80** | **80** | `templates/docs/STUDIO_ORG.md` § Repository map: generic multi-repo Mermaid diagram policy (no private org URLs) | ✅ Done 2026-12-04 |
+| P3 | Jira/tracker pack genericity | **90** | **90** | `templates/docs/jira/current-actor/README.md` § Implementation-ready Story card checklist (CSV/sync scripts stay product-side) | ✅ Done 2026-12-04 |
 | P4 | Full prototype starter in templates | **35** | **70** | Optional: publish a *generic* `project-ui` minimal kit **without** product screens — only if copy-from-finished-product friction stays high | ❌ Deferred (Ponytail) |
 | P4 | Auto % validator script | **50** | **50** | `check-structure.mjs` recomputes the two equal-weight breadth rollups (both had drifted from their rows: surfaces ~27% → ~25%, harnesses ~58% → ~53%); row %s and domain averages stay judgment | ✅ Done 2026-11-27 |
 
