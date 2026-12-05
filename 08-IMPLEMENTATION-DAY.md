@@ -85,6 +85,8 @@ Pairs with: [`04-FEATURE_SDLC.md`](04-FEATURE_SDLC.md) (Lightweight / Standard /
 
 Treat this as a **handoff pipeline**: each stage feeds the next. Do not invent mid-day approval gates.
 
+**Keep working until Done (hard rule):** once the day is started, stay on the must-finish list at full quality until every checkbox is finished and closeout runs. Do not stall with repeated “what next?” pauses or permission theater. When a Story needs planning surfaces (product rules + API contract) that are missing but can be derived from already-accepted requirements / scope acceptance criteria, **write those planning surfaces first** (planning repository only; contract-first; no invented endpoints beyond the AC), update the tracker “before you start” notes, then continue into implementation in the same session. Pause only for a true undecidable owner decision (security / compliance / product rules / spend that cannot be derived), an interactive approval the agent cannot complete alone, or a hard blocker. When a session is **quota-aware**, estimate each Story before starting and **do not start** one you cannot finish 100% within remaining budget; if mid-Story budget is about to die, stop cleanly with `main` green and a short stop note — that is the only routine budget stop, not an excuse to idle between finishable Stories.
+
 ## Context window hygiene (hard rule)
 
 Long days and large tool outputs **silently** degrade agents (truncation, lost early instructions, invented “Done”). Treat context as scarce.
