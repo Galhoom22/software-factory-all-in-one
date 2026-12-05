@@ -10,6 +10,14 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.23.0] - 2026-12-05
+
+**BMAD Method craft as judgment:** lean always-on agent instructions, change sizing routes, outcome-led skills — without a second SoT.
+
+### Added
+
+- **BMAD Method craft as judgment ([SF-47](DECISIONS.md#sf-47-absorb-bmad-method-craft-as-lean-instructions--change-sizing-judgment-only)):** `07-judgment/lean-agent-instructions.md` (earn-a-place always-on rules), `07-judgment/change-sizing.md` (smallest safe route, one capability, human marks Done, goal-blind brownfield recon), deepen `agent-skills.md` (outcome-led skill authorship) and `context-window.md` (long-document shard / contents-list guidance). Router, coverage, `08`, AGENTS template wired. Does **not** vendor BMad installer, ticket tree, or personas.
+
 ## [2.22.0] - 2026-12-05
 
 **Finished PR cleanup / clean repo:** when a PR's purpose is fully done, close finished work — only the default branch plus unfinished open work remain.
@@ -764,7 +772,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.22.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.23.0...HEAD
+[2.23.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.23.0
 [2.22.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.22.0
 [2.21.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.21.0
 [2.20.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.20.0

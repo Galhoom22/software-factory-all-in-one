@@ -409,3 +409,13 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Consequences:** ✅ Clean remotes; finished work does not linger. ❌ Do not close active unfinished PRs to "look clean."
 - **Related:** SF-16, SF-42, SF-44, SF-45.
 
+
+### SF-47 Absorb BMAD Method craft as lean instructions + change sizing (judgment only)
+
+- **Date:** 2026-12-05
+- **Status:** Accepted
+- **Context:** [BMad Method](https://github.com/bmad-code-org/BMAD-METHOD) (MIT) ships strong practices for right-sized delivery routes, lean always-on agent instructions, outcome-led skills, and long-document preparation. Installing it as a second SoT would fork the factory.
+- **Decision:** Absorb the useful craft as forever-generic judgment: [`07-judgment/lean-agent-instructions.md`](07-judgment/lean-agent-instructions.md), [`07-judgment/change-sizing.md`](07-judgment/change-sizing.md), deepen [`agent-skills.md`](07-judgment/agent-skills.md) and [`context-window.md`](07-judgment/context-window.md). Do **not** vendor BMad’s installer, ticket tree, named specialist agents, Founder/Creative modules, or facilitation product. Product trackers and this kit remain SoT.
+- **Consequences:** ✅ Professionalism rises on agent instruction hygiene and delivery routing without ceremony lock-in. ❌ Agents must not paste BMad module trees into planning repos.
+- **Related:** SF-08, SF-09, SF-26, SF-42.
+
