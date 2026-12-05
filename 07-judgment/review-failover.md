@@ -4,6 +4,10 @@
 
 Define an automated, fail-closed secondary PR review path when the primary AI reviewer (**CodeRabbit**) hits a rate limit, service failure, cancellation, or confirmed timeout — delegating automatically to **Claude Code + the official Anthropic Code Review plugin (`code-review@claude-plugins-official`)** without manual `/code-review` commands, paid API billing, or weakening merge protections.
 
+## 0. Session agents never idle-wait ([SF-44](../DECISIONS.md#sf-44-review-never-stalls-failover-keeps-quality))
+
+When CodeRabbit (or any primary AI reviewer) is rate-limited, pending without a usable verdict, skipped, failed, timed out, or unavailable: **do not sit for a quota window**. Immediately use this failover (or the next available independent path of equal rigor — CLI review, Claude `/code-review:code-review`, a separate agent session, or the human code-review bar with recorded evidence), fix blocking findings, and continue. Idle-waiting is a professionalism failure; skipping review is also forbidden.
+
 **When this applies:** implementation repositories (or any repository enforcing automated AI PR review) using CodeRabbit as primary reviewer with Claude Code subscription failover.
 
 **Pairs with:** [`09-CI-CD.md`](../09-CI-CD.md) · [`ci-hardening.md`](ci-hardening.md) · [`human-code-review.md`](human-code-review.md) · [`verification-engineering.md`](verification-engineering.md) · [`../templates/implementation/scripts/review-failover.mjs`](../templates/implementation/scripts/review-failover.mjs) · [`../templates/implementation/github-actions/review-failover.yml`](../templates/implementation/github-actions/review-failover.yml) · [`../templates/implementation/github-actions/review-failover-publish.yml`](../templates/implementation/github-actions/review-failover-publish.yml).

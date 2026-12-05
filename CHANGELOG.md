@@ -6,6 +6,7 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Added
 
+- **Review never stalls ([SF-44](DECISIONS.md#sf-44-review-never-stalls-failover-keeps-quality)):** when CodeRabbit or any primary AI reviewer is rate-limited, pending without a usable verdict, skipped, failed, or unavailable, agents fail over immediately to another independent review of equal rigor (automated failover, CLI/IDE, Claude `/code-review:code-review`, separate agent session, or human bar with evidence) and continue — never idle-wait for a quota window. Quality never drops. Wired in `07-judgment/review-failover.md` § 0, `08-IMPLEMENTATION-DAY.md`, `09-CI-CD.md`, `agents/README.md`, Claude Code + Cursor packs, and the OWNER_STANDING template.
 ### Changed
 
 ### Fixed

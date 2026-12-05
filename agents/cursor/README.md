@@ -31,6 +31,7 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 - Trust the project; keep `.cursor/rules` thin pointers to AGENTS.md / AGENT_START.
 - Use MCP only when the task needs it; auth failed servers before relying on them.
 - Day loop: one must-finish list → closeout → Pareto + handoff (implementation repos).
+- **Review never stalls ([SF-44](../../DECISIONS.md#sf-44-review-never-stalls-failover-keeps-quality)):** if CodeRabbit is rate-limited or unavailable, fail over immediately (CLI/IDE, Claude `/code-review:code-review`, separate agent session, or human bar with evidence) — never idle-wait.
 - Prefer @-mentions of real paths over pasting huge files.
 
 ## Stop using
