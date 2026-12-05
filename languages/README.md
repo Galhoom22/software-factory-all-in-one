@@ -15,7 +15,7 @@ On-demand **human-language / locale** guidance for AI agents building multilingu
 
 | Pack | Language | BCP 47 | Dir | Intent |
 |------|----------|--------|-----|--------|
-| [`arabic/`](arabic/README.md) | Arabic (Modern Standard) | `ar` | rtl | Ship Arabic UI and data correctly: RTL layout, MSA copy, collation, and search without dialect leakage unless the product explicitly chooses it. |
+| [`arabic/`](arabic/README.md) | Arabic (Modern Standard) | `ar` | rtl | Ship Arabic UI and data correctly: RTL layout, mixed Arabic–Latin bidi display, MSA copy, collation, and search without dialect leakage unless the product explicitly chooses it. |
 | [`english/`](english/README.md) | English | `en` | ltr | Treat English as the baseline LTR locale and the instruction language of this kit — clear UI copy, consistent locale formats, and no US/UK silent mix. |
 | [`german/`](german/README.md) | German | `de` | ltr | Ship German UI with correct formal address, compound words, noun capitalization, and locale formats (de-DE vs de-AT/de-CH when relevant). |
 | [`french/`](french/README.md) | French | `fr` | ltr | Ship French UI with accents, gender agreement in messages, correct spacing before punctuation, and fr-FR vs fr-CA awareness. |

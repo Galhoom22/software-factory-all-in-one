@@ -10,6 +10,14 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.29.0] - 2026-12-05
+
+**Arabic–Latin bidi display craft:** how mixed lines stay readable without Trojan Source confusion.
+
+### Changed
+
+- **Arabic pack deepen ([SF-54](DECISIONS.md#sf-54-deepen-arabic-pack-with-mixed-arabiclatin-bidi-display-craft)):** `languages/arabic/README.md` § Mixed Arabic–Latin display (bidi) — display-layer isolates, Latin/code isolation, markdown/code cleanliness, idempotent passes; wired from `languages.md` and `agent-skills.md`; optional Claude Code plugin cite. Inspired by [amElnagdy/claude-arabic-bidi](https://github.com/amElnagdy/claude-arabic-bidi); plugin not vendored.
+
 ## [2.28.0] - 2026-12-05
 
 **Session-secret rotation judgment:** rotate auth/cookie/JWT signing secrets with audit and known logout impact.
@@ -820,7 +828,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.28.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.29.0...HEAD
+[2.29.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.29.0
 [2.28.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.28.0
 [2.27.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.27.0
 [2.26.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.26.0
