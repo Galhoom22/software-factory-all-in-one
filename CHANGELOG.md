@@ -10,6 +10,16 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.34.0] - 2026-12-05
+
+**Freelance + payments:** licensed gambling payment integration; high-risk MCC gate.
+
+### Added
+
+- **Project kind `licensed-gambling-payment-integration`:** evidence gate (licence + written provider MCC approval); webhook-first wallet credit; refuse category misrepresentation; anonymised Freelancer harvest.
+- **`payment-gateways.md` decision rule 8** + mistake/checklist: high-risk/restricted categories need written underwriting before integrate.
+- **`freelance.md` bid-or-not row** for regulated merchant category without approval. Indexes: 2 platforms, 5 project kinds. Coverage freelance row **78 → 82**.
+
 ## [2.33.0] - 2026-12-05
 
 **Freelance project kind:** multi-tenant HRMS SaaS (Freelancer harvest).
@@ -861,7 +871,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.33.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.34.0...HEAD
+[2.34.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.34.0
 [2.33.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.33.0
 [2.32.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.32.0
 [2.31.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.31.0

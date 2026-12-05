@@ -71,7 +71,7 @@ Workflows are **how agents and owners run work**, not just file names. Each row 
 | ✅ | Excellence north star / ratchet | `EXCELLENCE.md`, coverage protocol step 0 | **92** | Every edit raises a dimension; trajectory not one-shot (SF-11) |
 | ✅ | Studio as a company | `07-judgment/studio-company`, `STUDIO_ORG`, `08`, `company/` | **90** | Seats, goals, checkout; Paperclip judgment only (SF-12); 12 role playbooks with decision rights and hand-offs (SF-24) |
 | ✅ | Competitor recon / clean-room | `07-judgment/competitor-recon`, `01-STEPS` 0.2, REFERENCES | **88** | Patterns only; evidence reviews; SF-13 |
-| ⚠️ | Freelance listing → bid → delivery → harvest | `07-judgment/freelance`, `freelance/` (2 platforms, 4 project kinds) | **78** | Anonymised intake; kit check; bid-or-not; proposal; delivery bar; every listing updates the packs (SF-40). Breadth grows with each platform and project kind |
+| ⚠️ | Freelance listing → bid → delivery → harvest | `07-judgment/freelance`, `freelance/` (2 platforms, 5 project kinds) | **82** | Anonymised intake; kit check; bid-or-not; proposal; delivery bar; every listing updates the packs (SF-40). Breadth grows with each platform and project kind |
 | ✅ | Hosting-platform policy check | `CONTRIBUTING` § Hosting-platform policies, kit `AGENTS` rule 8, PR template | **85** | Seven never-contains items tied to GitHub policy pages; author and reviewer check (SF-41); mostly judgment, not a gate |
 | ✅ | Software Factory + multi-agent | `07-judgment/software-factory`, `STUDIO_ORG`, `08`, `09` | **93** | Line + seats; independent review; outcome metrics; SF-12 |
 | ✅ | Standing preference → factory | OWNER_STANDING template | **92** | Lasting workflow prefs update method + sync |

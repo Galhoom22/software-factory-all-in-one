@@ -10,9 +10,10 @@ One pack per **kind** of client project. Open only after [`07-judgment/freelance
 | [`nextjs-react-frontend-platform/`](nextjs-react-frontend-platform/README.md) | Build a responsive Next.js / React frontend for a new web platform (home, browse, profiles, forms) | Ship an expandable App Router UI that is API-ready, performance- and SEO-aware, before brand and backend details arrive. |
 | [`software-startup-ops-partner/`](software-startup-ops-partner/README.md) | Ongoing remote ops / PM / light BD for a small software startup ("business partner" retainers) | Bound duties, hours and Milestone-backed pay before acting as an unbounded partner. |
 | [`multi-tenant-hrms-saas/`](multi-tenant-hrms-saas/README.md) | Multi-tenant HRMS SaaS (employees, attendance, leave, payroll, subscriptions) | Scope a tenant-safe milestone first; never bid a full payroll SaaS against a toy fixed budget. |
+| [`licensed-gambling-payment-integration/`](licensed-gambling-payment-integration/README.md) | Payment gateway into a licensed gambling/betting product (deposits, webhooks, ledger credit) | Integrate only after licence + written MCC approval; webhook-first credit; never disguise the merchant category. |
 
-Each row summarises its pack; the dated sources behind it are in that pack's Sources section (NPHIES: its official FHIR implementation guide, `portal.nphies.sa/ig`, checked 2026-12-02; Next.js frontend platform: anonymised Mostaql intake + official Next.js App Router docs, checked 2026-12-05; software-startup ops partner: anonymised Freelancer.com intake + Freelancer fees pack, checked 2026-12-05; multi-tenant HRMS SaaS: anonymised Freelancer.com intake + saas-b2b/erp-enterprise, checked 2026-12-05).
+Each row summarises its pack; the dated sources behind it are in that pack's Sources section (NPHIES: its official FHIR implementation guide, `portal.nphies.sa/ig`, checked 2026-12-02; Next.js frontend platform: anonymised Mostaql intake + official Next.js App Router docs, checked 2026-12-05; software-startup ops partner: anonymised Freelancer.com intake + Freelancer fees pack, checked 2026-12-05; multi-tenant HRMS SaaS: anonymised Freelancer.com intake + saas-b2b/erp-enterprise, checked 2026-12-05; licensed gambling payment integration: anonymised Freelancer.com intake + payments/payment-gateways, checked 2026-12-05).
 
-**Count:** 4 packs. New kinds are added from [`_pack-template/`](_pack-template/README.md).
+**Count:** 5 packs. New kinds are added from [`_pack-template/`](_pack-template/README.md).
 
 

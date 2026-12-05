@@ -30,6 +30,7 @@ Decide and say why, before writing a proposal:
 |-------|---------------|
 | Fit | The person cannot deliver the core skill at the client's bar within the stated duration, even with the kit's material. |
 | Law and ethics | The work breaks the law, the platform's terms or [`compliance-ethics-risk.md`](compliance-ethics-risk.md) (for example scraping behind a login, faking reviews, handling regulated data with no lawful basis). |
+| Regulated merchant category | The listing needs gambling, adult, or another provider-restricted MCC and the client cannot show a licence (where required) **and** written provider approval for that category — or asks to misrepresent the business type ([`payment-gateways.md`](payment-gateways.md) decision rule 8). |
 | Dependencies the client controls | The work needs a licence, certificate, account or access only the client can obtain, and the client says it cannot obtain it. When the listing is silent, ask in the proposal (§ 4 item 3) and make it a written condition instead. |
 | Budget and time | The project-kind pack's estimate exceeds the budget or the duration with no smaller scope the client would accept. |
 | Client signals | A new account with no hiring history and an unclear brief, or a request to move off the platform. |
