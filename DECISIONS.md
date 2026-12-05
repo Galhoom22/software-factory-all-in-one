@@ -420,6 +420,15 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Related:** SF-08, SF-09, SF-26, SF-42.
 
 
+### SF-55 Deepen AI engineering with live/record/replay and locale-eval craft
+
+- **Date:** 2026-12-05
+- **Status:** Accepted
+- **Context:** [amElnagdy/curaloom-hackathon](https://github.com/amElnagdy/curaloom-hackathon) shows strong forever-generic AI demo craft: one provider layer with live/record/replay, request-hash fixtures, schema-as-strict-output, injectable clocks, code-made proposals, and Arabic locale golden evals with human spot-check. The factory already taught det/prob seams and golden sets but lacked these operational patterns.
+- **Decision:** Deepen [`07-judgment/ai-engineering.md`](07-judgment/ai-engineering.md) with those practices; wire AI template, Arabic pack checklist, and verification-engineering. Do **not** vendor the hackathon app, Muse configs, or fixture dumps.
+- **Consequences:** ✅ Offline-replayable AI demos/CI and clearer locale evals. ❌ Agents must not paste CuraLoom domain or Meta-only wiring into the kit.
+- **Related:** SF-42, SF-49, SF-54.
+
 ### SF-54 Deepen Arabic pack with mixed Arabic–Latin bidi display craft
 
 - **Date:** 2026-12-05

@@ -10,6 +10,14 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.30.0] - 2026-12-05
+
+**AI engineering deepen:** live/record/replay provider modes, schema dual-use, injectable clocks, locale evals.
+
+### Changed
+
+- **AI engineering deepen ([SF-55](DECISIONS.md#sf-55-deepen-ai-engineering-with-liverecordreplay-and-locale-eval-craft)):** `07-judgment/ai-engineering.md` — live/record/replay with request-hash fixtures and missing-recording fail-closed; one schema for types/validate/strict output; code-made proposals; injectable clock; locale/dialect golden evals with human spot-check. Wired AI template, Arabic checklist, verification-engineering. Inspired by [amElnagdy/curaloom-hackathon](https://github.com/amElnagdy/curaloom-hackathon); app not vendored.
+
 ## [2.29.0] - 2026-12-05
 
 **Arabic–Latin bidi display craft:** how mixed lines stay readable without Trojan Source confusion.
@@ -828,7 +836,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.29.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.30.0...HEAD
+[2.30.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.30.0
 [2.29.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.29.0
 [2.28.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.28.0
 [2.27.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.27.0

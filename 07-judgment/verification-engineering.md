@@ -83,6 +83,8 @@ A migration can compile, typecheck, pass every existing test and still behave di
 
 ## How this relates to existing homes
 
+Time-dependent reminders/ladders: injectable clock craft lives in [`ai-engineering.md`](ai-engineering.md) § Injectable clock.
+
 | Home | Role |
 |------|------|
 | [`04-FEATURE_SDLC.md`](../04-FEATURE_SDLC.md) | Verification matrix, DoD ≠ Released ≠ Outcome |
