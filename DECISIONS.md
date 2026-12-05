@@ -420,6 +420,15 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Related:** SF-08, SF-09, SF-26, SF-42.
 
 
+### SF-50 Deepen agent-delegation judgment from delegate-skills (judgment only)
+
+- **Date:** 2026-12-05
+- **Status:** Accepted
+- **Context:** Owner handed a local [amElnagdy/delegate-skills](https://github.com/amElnagdy/delegate-skills) checkout again after SF-10 already landed the core brief → review → land loop. A re-read found professionalism-raising gaps still thin in [`07-judgment/delegation.md`](07-judgment/delegation.md): brief shape, implementer sweep, multi-task queues, implementer bar, and fleet-setup consent rules.
+- **Decision:** Deepen `delegation.md` with those forever-generic practices. Do **not** vendor `*-delegate` trees, `relay.mjs`, or require Skills CLI install. Optional local use of upstream remains a harness experiment.
+- **Consequences:** ✅ Stronger orchestrator briefs and review without a second OS. ❌ Agents must still skip CLI catalogs and Windows-only flag tables.
+- **Related:** SF-04, SF-10, SF-47, SF-48, SF-49.
+
 ### SF-49 Delete owner-handed absorb source folders before Done
 
 - **Date:** 2026-12-05

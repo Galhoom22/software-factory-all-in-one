@@ -6,6 +6,8 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Added
 
+- **Agent delegation deepen ([SF-50](DECISIONS.md#sf-50-deepen-agent-delegation-judgment-from-delegate-skills-judgment-only)):** `07-judgment/delegation.md` — brief shape (task / verification_loop / action_safety / report), implementer bar, implementer sweep, multi-task queues + progress file, fleet setup consent (3–5 lanes, approve-before-write). Re-verified from [amElnagdy/delegate-skills](https://github.com/amElnagdy/delegate-skills); still no required install / no vendored `*-delegate` trees.
+
 ### Changed
 
 ### Fixed
