@@ -54,9 +54,16 @@ A faster car (performance) vs more lanes (scalability).
 - **Confused with:** Latency vs throughput
 - **Combines with:** **design-method** · **caching** · **load-balancer**
 
+## Practice rules
+
+- **Scale up first, then out.** Prefer a bigger single box until it hits a hard ceiling or you need high availability; only then add machines behind a load balancer.
+- **Horizontal scale needs stateless app servers.** Put sessions in a shared store (or signed tokens) and files in object storage — never local disk affinity.
+- **Know peak, not average.** Size for peak QPS; a million requests/day is ~12 req/s average and often several× that at peak.
+
 ## Sources
 
 | Source | Checked |
 |--------|---------|
 | https://github.com/donnemartin/system-design-primer (topic inspiration — original prose here) | 2026-11-28 |
 | Azure Well-Architected pillars (lens only) | 2026-11-28 |
+| Topic map: scaling page of Vineer “System Design in five pages” (owner-handed; original prose here) | 2026-12-05 |

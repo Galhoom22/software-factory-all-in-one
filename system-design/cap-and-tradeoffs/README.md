@@ -53,9 +53,15 @@ Two island warehouses during a storm: either wait for agreement (consistency) or
 - **Confused with:** consistency-models (patterns of lag) · availability-patterns (failover mechanics)
 - **Combines with:** **consistency-models** · **availability-patterns** · **multi-region-scale**
 
+## Practice rules
+
+- On partition, pick **CP** (refuse or wait rather than lie) for payments/inventory, or **AP** (answer, possibly stale, catch up later) for feeds/likes/views.
+- **Eventual consistency** means: if writes stop, replicas converge — it is not “always correct right now.”
+
 ## Sources
 
 | Source | Checked |
 |--------|---------|
 | https://github.com/donnemartin/system-design-primer (topic inspiration — original prose here) | 2026-11-28 |
 | Azure Well-Architected pillars (lens only) | 2026-11-28 |
+| Topic map: scaling-data page of Vineer “System Design in five pages” (owner-handed; original prose here) | 2026-12-05 |

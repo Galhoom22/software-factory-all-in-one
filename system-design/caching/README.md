@@ -52,9 +52,18 @@ Sticky notes on your monitor for facts you reuse — rewrite when the source cha
 - **Confused with:** cdn · consistency-models
 - **Combines with:** **latency-vs-throughput** · **relational-and-nosql** · **distributed-cache**
 
+## Practice rules
+
+- **Cache what is read often and changes rarely** (profiles, product pages, config). Do **not** cache balances, stock, or anything that must be exact right now without fencing.
+- **Write path:** prefer **cache-aside** + **invalidate on write** (update store, then delete the key). Write-through keeps cache warm but slows writes; write-back is fast and can lose data if the cache dies before flush ([Azure Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)).
+- **Leave the cache:** TTL for freshness; LRU is a common eviction default; short TTL → fresher, more misses.
+- **Stampede:** when a hot key expires, one refill wins (lock/single-flight) and TTL gets small jitter so keys do not expire together.
+- Track **hit rate**; a cold cache after restart is expected — plan priming or graceful load.
+
 ## Sources
 
 | Source | Checked |
 |--------|---------|
 | https://github.com/donnemartin/system-design-primer (topic inspiration — original prose here) | 2026-11-28 |
 | Azure Well-Architected pillars (lens only) | 2026-11-28 |
+| Topic map: caching page of Vineer “System Design in five pages” (owner-handed; original prose here) | 2026-12-05 |

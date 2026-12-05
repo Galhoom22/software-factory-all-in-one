@@ -52,9 +52,16 @@ Checkout line: one person's wait (latency) vs customers per hour (throughput).
 - **Confused with:** Performance vs scalability
 - **Combines with:** **asynchronism** · **caching** · **cdn**
 
+## Practice rules
+
+- Order-of-magnitude intuition (approximate; re-check current hardware tables before quoting in an ADR): memory ~100 ns; datacenter RTT ~0.5 ms; disk seek ~10 ms; cross-continent RTT ~150 ms. Crossing from memory to disk or continent changes the design.
+- Queues raise **throughput** and often raise **latency** — say both SLOs explicitly.
+
 ## Sources
 
 | Source | Checked |
 |--------|---------|
 | https://github.com/donnemartin/system-design-primer (topic inspiration — original prose here) | 2026-11-28 |
 | Azure Well-Architected pillars (lens only) | 2026-11-28 |
+| Topic map: scaling page of Vineer “System Design in five pages” (owner-handed; original prose here) | 2026-12-05 |
+| Latency numbers topic map via system-design-primer (orders of magnitude; verify before ADR quotes) | 2026-12-05 |

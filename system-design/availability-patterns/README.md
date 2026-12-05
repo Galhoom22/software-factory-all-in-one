@@ -52,9 +52,17 @@ Backup generator that is tested monthly — not a dusty promise.
 - **Confused with:** load-balancer (traffic spread) · cap-and-tradeoffs
 - **Combines with:** **load-balancer** · **health concepts in architecture-patterns**
 
+## Practice rules
+
+- **Fail small:** after repeated dependency failures, open a **circuit breaker** (stop calling for a cool-down) — see [`architecture-patterns/circuit-breaker/`](../../architecture-patterns/circuit-breaker/README.md).
+- **Load shedding / graceful degradation:** drop or simplify low-priority work (analytics) so checkout/auth stay up; serve stale cache or a simplified page when a dependency is down.
+- Rehearse failover; untested HA is hope.
+
 ## Sources
 
 | Source | Checked |
 |--------|---------|
 | https://github.com/donnemartin/system-design-primer (topic inspiration — original prose here) | 2026-11-28 |
 | Azure Well-Architected pillars (lens only) | 2026-11-28 |
+| Topic map: traffic-spikes page of Vineer “System Design in five pages” (owner-handed; original prose here) | 2026-12-05 |
+| https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker | 2026-12-05 |

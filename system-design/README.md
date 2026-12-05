@@ -42,6 +42,19 @@ Siblings: [`architecture-patterns/`](../architecture-patterns/README.md) (named 
 
 **Count:** 24 packs (16 concept · 8 exercise).
 
+
+## Five-page topic map
+
+Owner-handed cheat sheets titled “System Design in five pages” (Vineer / @vineerpasam, 2026-11-28) compress interview basics. **Do not vendor the images.** Open the matching packs instead (selector first):
+
+| Cheat-sheet page | Open these packs (1–3) | Named patterns when needed |
+|------------------|------------------------|----------------------------|
+| Scaling | `performance-vs-scalability/`, `load-balancer/`, `application-layer/`, `availability-patterns/` | — |
+| Caching | `caching/`, `cdn/`, `distributed-cache/` | `architecture-patterns/cache-aside/` |
+| Databases | `relational-and-nosql/` + [`07-judgment/database-engineering.md`](../07-judgment/database-engineering.md) | — |
+| Scaling data | `consistency-models/`, `cap-and-tradeoffs/`, `multi-region-scale/` | `architecture-patterns/sharding/` |
+| Traffic spikes | `asynchronism/`, `availability-patterns/` | `queue-based-load-leveling/`, `idempotent-consumer/`, `retry/`, `rate-limiting/`, `circuit-breaker/` |
+
 ## Applying a pack
 
 Each pack is **one file**: problem and forces, the naive approach and why it fails, the solution, use / avoid signals, the simpler alternative to try first, platform-native options, relations and sources. What every pack shares lives here once.

@@ -52,9 +52,16 @@ Airport security lines opening more lanes when queues grow.
 - **Confused with:** reverse-proxy · dns
 - **Combines with:** **availability-patterns** · **application-layer** · **reverse-proxy**
 
+## Practice rules
+
+- **Algorithms:** round robin is a simple default; least-connections fits when requests vary in cost.
+- **L4 vs L7:** L4 routes by IP/port (fast); L7 can route by path/host (e.g. `/api` vs static).
+- **Health checks** must remove dead backends; sticky sessions fight horizontal scale — prefer shared session state.
+
 ## Sources
 
 | Source | Checked |
 |--------|---------|
 | https://github.com/donnemartin/system-design-primer (topic inspiration — original prose here) | 2026-11-28 |
 | Azure Well-Architected pillars (lens only) | 2026-11-28 |
+| Topic map: scaling page of Vineer “System Design in five pages” (owner-handed; original prose here) | 2026-12-05 |
