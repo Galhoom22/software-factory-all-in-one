@@ -6,11 +6,17 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Added
 
-- **Adversarial PR review ([SF-48](DECISIONS.md#sf-48-absorb-review-skills-debate--babysit-craft-judgment-only)):** `07-judgment/adversarial-pr-review.md` — two-model debate (find → challenge → final call), contested vs agreed findings, P0/P1/P2 by consequence, one review per head SHA, sanitize disposable reviewer checkouts, babysit loop (verify before believe; every thread answered; publish before reply), harvest inline + top-level surfaces. Wired from human-code-review, `08`, `09`, router, coverage. Optional [amElnagdy/review-skills](https://github.com/amElnagdy/review-skills); not a second SoT.
-
 ### Changed
 
 ### Fixed
+
+## [2.24.0] - 2026-12-05
+
+**Adversarial PR review:** two-model debate + babysit loop as forever-generic judgment — without a second review SoT.
+
+### Added
+
+- **Adversarial PR review ([SF-48](DECISIONS.md#sf-48-absorb-review-skills-debate--babysit-craft-judgment-only)):** `07-judgment/adversarial-pr-review.md` — two-model debate (find → challenge → final call), contested vs agreed findings, P0/P1/P2 by consequence, one review per head SHA, sanitize disposable reviewer checkouts, babysit loop (verify before believe; every thread answered; publish before reply), harvest inline + top-level surfaces. Wired from human-code-review, `08`, `09`, router, coverage. Optional [amElnagdy/review-skills](https://github.com/amElnagdy/review-skills); not a second SoT.
 
 ## [2.23.0] - 2026-12-05
 
@@ -774,7 +780,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.23.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.24.0...HEAD
+[2.24.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.24.0
 [2.23.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.23.0
 [2.22.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.22.0
 [2.21.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.21.0
