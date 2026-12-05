@@ -18,6 +18,8 @@ Last audit: **2026-12-05**.
 
 ---
 
+Kit-native progressive disclosure: optional [`mcp/server.mjs`](../mcp/server.mjs) (SF-57) + Load-on-Demand Budget in [`ARCHITECTURE.md`](../ARCHITECTURE.md) (SF-58).
+
 ## Scorecard by harness
 
 ### Global / US-led

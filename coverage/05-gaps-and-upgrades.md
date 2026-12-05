@@ -8,6 +8,8 @@ Scoring of a gap uses the same rubric as [`README.md`](README.md): how covered t
 
 ---
 
+
+Recently closed: kit CLI + MCP + routing manifest / token budgets (v2.38.0, SF-56/57/58).
 ## Intentional exclusions (do not “fix” by dumping product stuff here)
 
 | Topic | Factory % | Why excluded | Where it lives instead |

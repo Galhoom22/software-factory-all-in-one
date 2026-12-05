@@ -420,7 +420,35 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Related:** SF-08, SF-09, SF-26, SF-42.
 
 
+### SF-58 Routing manifest and entry-file token budgets
+
+- **Date:** 2026-12-05
+- **Status:** Accepted
+- **Context:** Dozens of judgment guides and packs invite agents to bulk-read directories and bloat context. Human routing in ARCHITECTURE already existed; machines and CI needed a checkable index and hard ceilings on the entry files agents always open.
+- **Decision:** Maintain `routing-manifest.json` for routable surfaces only (method `00`–`09`, judgment guides, technology/market/domain/company/agent packs, pattern libraries), built by `scripts/build-manifest.mjs` and verified in CI. Enforce token budgets on `AGENTS.md`, `ARCHITECTURE.md`, `00-USAGE.md` and `CLAUDE.md` via `scripts/check-token-budget.mjs`. Agents follow the Load-on-Demand Budget in `ARCHITECTURE.md` (route → few packs → summarize before the next step).
+- **Consequences:** ✅ Progressive disclosure stays enforceable. ❌ Authors must rebuild the manifest when adding a routable pack; entry files cannot grow without raising the budget deliberately.
+- **Related:** SF-09, SF-15, SF-27, SF-56, SF-57.
+
+### SF-57 Local MCP server for on-demand factory routing
+
+- **Date:** 2026-12-05
+- **Status:** Accepted
+- **Context:** Agents that dump whole kit folders waste tokens. A small local MCP surface lets harnesses ask for paths and one guide at a time without a second constitution.
+- **Decision:** Ship a zero-dependency stdio MCP server at `mcp/server.mjs` with tools `factory_route_task`, `factory_get_guide` and `factory_check_gate`. Config snippets live in harness packs. The server is optional; `ARCHITECTURE.md` remains the text router when MCP is off.
+- **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
+- **Related:** SF-03, SF-27, SF-56, SF-58.
+
+### SF-56 Zero-dependency kit CLI preferred over raw seed invocations
+
+- **Date:** 2026-12-05
+- **Status:** Accepted
+- **Context:** Seeding required cloning the kit and remembering `node scripts/seed.mjs` flags. That friction slowed first contact and invited wrong paths.
+- **Decision:** Prefer the zero-dependency CLI (`bin/cli.mjs`, bins `software-factory-all-in-one` and `sfaio`) for `init`, `update` and `doctor`. It wraps `scripts/seed.mjs` — seed remains the single copy engine and stays supported. Package metadata is npm-publish-ready; the GitHub tree is the install source until a maintainer publishes the registry package. npm registry publish is a separate maintenance step, not required for the GitHub release.
+- **Consequences:** ✅ `npx` / GitHub install path. ❌ A third distribution surface (npm) must not drift from CHANGELOG/SemVer when used.
+- **Related:** SF-14, SF-15, SF-16, SF-28.
+
 ### SF-55 Deepen AI engineering with live/record/replay and locale-eval craft
+
 
 - **Date:** 2026-12-05
 - **Status:** Accepted

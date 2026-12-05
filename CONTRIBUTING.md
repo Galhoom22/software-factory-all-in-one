@@ -80,6 +80,9 @@ Run this before inventing or "improving" a practice. The dimensions it must rais
    ```bash
    node scripts/check-forever-generic.mjs
    node scripts/check-content-integrity.mjs
+   node scripts/check-routing-manifest.mjs
+   node scripts/check-token-budget.mjs
+   node scripts/check-cli.mjs
    node scripts/check-structure.mjs
    node scripts/check-requirements-activation.mjs
    node scripts/check-seed.mjs

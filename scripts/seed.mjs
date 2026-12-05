@@ -36,6 +36,7 @@ const KIT_TOP = new Set([
   "05-PROMPTS.md", "06-LESSONS.md", "07-judgment", "08-IMPLEMENTATION-DAY.md", "09-CI-CD.md", "CODE_OF_CONDUCT.md",
   "CONTRIBUTING.md", "EXCELLENCE.md", "LICENSE", "llms.txt", "README.md", "SECURITY.md", "agents", "assets", "architecture-patterns", "business-domains", "code-quality", "company", "coverage", "design-patterns", "freelance", "languages", "markets", "system-design",
   "examples", "scripts", "technologies", "templates",
+  "package.json", "bin", "mcp", "routing-manifest.json",
 ]);
 
 function die(msg) {

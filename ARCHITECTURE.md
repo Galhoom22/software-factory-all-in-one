@@ -6,6 +6,17 @@ How the kit is organised, which document wins when two apply, and how to load on
 
 Never read the whole kit. Pick the one route that matches the task, read its **always** column, and open the rest only when its condition is true. Judgment guides are opened through the trigger table in [`07-judgment/README.md`](07-judgment/README.md) (the router); open only the technology pack for the product's pinned stack and only the harness pack you are driving.
 
+### Load-on-Demand Budget (hard — SF-58)
+
+Agents **never** bulk-read `07-judgment/`, `technologies/`, `markets/`, `company/`, or other pack trees. Prefer [`mcp/server.mjs`](mcp/server.mjs) `factory_route_task` when MCP is configured; otherwise follow this file.
+
+1. **Route (≤ ~1.5k tokens of attention):** read this section's matching row — or call `factory_route_task` — and stop. Do not open the atlas or every pack README.
+2. **Load few files:** open the active method doc (`00`–`09`) plus **at most 2–3** matched packs/guides from the router or `routing-manifest.json`. Stay under a tight per-turn context ceiling; if you need more, unload and re-route.
+3. **Summarize before the next step:** write lasting state into the product planning doc (or handoff), then unload pack context before the next actor or stage.
+
+Machine index: [`routing-manifest.json`](routing-manifest.json) (built by [`scripts/build-manifest.mjs`](scripts/build-manifest.mjs)). Entry-file ceilings: [`scripts/check-token-budget.mjs`](scripts/check-token-budget.mjs).
+
+
 | Task | Always read | Read when it applies | Leave closed |
 |------|-------------|----------------------|--------------|
 | Plan a new product (requirements → plan) | [`00-USAGE`](00-USAGE.md) → [`01-STEPS`](01-STEPS.md) → [`02-DELIVERY`](02-DELIVERY.md) · [`business-domains`](07-judgment/business-domains.md) selector to classify the product's domains, then at most 1–3 [`business-domains/<vertical>/`](business-domains/README.md) packs · [`markets`](07-judgment/markets.md) selector for the market-fit, legal and ethics checks per launch market, then the matching [`markets/<market>/`](markets/README.md) packs | [`03-PROTOTYPE`](03-PROTOTYPE.md) for a UI or API explorer · [`stack-selection`](07-judgment/stack-selection.md) before pinning a stack · router rows whose trigger matches · [`templates/`](templates/README.md) while instantiating | `technologies/` until a stack is pinned · `agents/` except your harness · `04`, `08` (implementation) · `coverage/` |
@@ -101,6 +112,9 @@ Then pass the **weak-agent test** before committing: the § 1 route row for the 
 |--------|--------|---------|
 | [`check-forever-generic.mjs`](scripts/check-forever-generic.mjs) | No mailboxes, secret-shaped tokens, private page URLs or user paths | Kit CI, maintainer sync |
 | [`check-content-integrity.mjs`](scripts/check-content-integrity.mjs) | No tool artifacts written back; tables render on GitHub; links and anchors resolve | Kit CI, maintainer sync, seeded repos (`--product`) |
+| [`check-routing-manifest.mjs`](scripts/check-routing-manifest.mjs) | `routing-manifest.json` matches a fresh build; every indexed path exists (SF-58) | Kit CI |
+| [`check-token-budget.mjs`](scripts/check-token-budget.mjs) | Core entry files stay under Load-on-Demand token ceilings (SF-58) | Kit CI |
+| [`check-cli.mjs`](scripts/check-cli.mjs) | CLI help/init dry-run/doctor and MCP `tools/list` smoke (SF-56 / SF-57) | Kit CI |
 | [`check-structure.mjs`](scripts/check-structure.mjs) | Packs well-formed; every kit document reachable by links from `AGENTS.md` or `README.md`; router lists every guide; README facts match the tree; cited decisions and decision ranges match the log; every gate is wired into CI and named in each gate list; equal-weight atlas rollups equal the mean of their rows; every workflow action is pinned to a commit SHA (container actions to an image digest); `KIT_TOP` exact; CHANGELOG release format | Kit CI, seeded repos |
 | [`check-requirements-activation.mjs`](scripts/check-requirements-activation.mjs) | The requirements-driven activation path is wired | Kit CI, seeded repos |
 | [`check-seed.mjs`](scripts/check-seed.mjs) | A seeded repository passes its own gates — fresh, activated, in place, updated | Kit CI, maintainer sync |

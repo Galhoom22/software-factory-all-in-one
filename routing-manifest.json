@@ -1,0 +1,5847 @@
+{
+  "version": 1,
+  "generated_by": "scripts/build-manifest.mjs",
+  "decision": "SF-58",
+  "entry_count": 267,
+  "entries": [
+    {
+      "path": "00-USAGE.md",
+      "category": "method",
+      "slug": "00",
+      "title": "How to use this Software Factory",
+      "triggers": [
+        "00-usage",
+        "how",
+        "use",
+        "this",
+        "software",
+        "factory",
+        "00",
+        "gate",
+        "stage"
+      ],
+      "token_estimate": 2294,
+      "dependencies": [
+        "EXCELLENCE.md",
+        "ARCHITECTURE.md",
+        "mcp/README.md",
+        "examples/my-project-requirements.example.md",
+        "07-judgment/stack-selection.md",
+        "technologies/README.md",
+        "07-judgment/business-domains.md",
+        "07-judgment/markets.md",
+        "01-STEPS.md",
+        "09-CI-CD.md",
+        "04-FEATURE_SDLC.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "07-judgment/studio-company.md",
+        "07-judgment/software-factory.md",
+        "coverage/README.md"
+      ]
+    },
+    {
+      "path": "01-STEPS.md",
+      "category": "method",
+      "slug": "01",
+      "title": "Steps — From an Idea to a Complete Plan",
+      "triggers": [
+        "01-steps",
+        "steps",
+        "from",
+        "idea",
+        "complete",
+        "plan",
+        "01",
+        "gate",
+        "stage"
+      ],
+      "token_estimate": 6013,
+      "dependencies": [
+        "00-USAGE.md",
+        "05-PROMPTS.md",
+        "06-LESSONS.md",
+        "examples/my-project-requirements.example.md",
+        "templates/docs/REFERENCES.md",
+        "07-judgment/competitor-recon.md",
+        "templates/docs/competitor-recon.md",
+        "03-PROTOTYPE.md",
+        "templates/requirements.md",
+        "02-DELIVERY.md",
+        "templates/docs/SCOPE_REJECTIONS.md",
+        "templates/docs/actors/Actor-01-CurrentActor",
+        "07-judgment/business-domains.md",
+        "07-judgment/markets.md",
+        "templates/README.md",
+        "templates/LICENSE.template",
+        "templates/notes.md",
+        "templates/AGENTS.template.md",
+        "templates/agent-discovery",
+        "templates/cursor-rules",
+        "templates/codex",
+        "templates/.github",
+        "templates/docs/BRD.md",
+        "templates/docs/PRD.md",
+        "templates/docs/SRS.md",
+        "07-judgment/payments.md",
+        "07-judgment/booking.md",
+        "templates/docs/COMPLIANCE.md",
+        "templates/docs/SECURITY.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "templates/docs/API_CONTRACT.md",
+        "templates/docs/DECISIONS.md",
+        "templates/docs/frontend/ARCHITECTURE.md",
+        "templates/docs/decision-logs",
+        "templates/docs/JUDGMENT.md",
+        "07-judgment/sad-adr.md",
+        "templates/docs/AI.md",
+        "templates/docs/frontend",
+        "templates/docs/backend",
+        "templates/docs/DEPLOYMENT.md"
+      ]
+    },
+    {
+      "path": "02-DELIVERY.md",
+      "category": "method",
+      "slug": "02",
+      "title": "Delivery Method — Actor Loop (Planning Repositories)",
+      "triggers": [
+        "02-delivery",
+        "delivery",
+        "method",
+        "actor",
+        "loop",
+        "planning",
+        "repositories",
+        "02",
+        "gate",
+        "stage"
+      ],
+      "token_estimate": 2648,
+      "dependencies": [
+        "03-PROTOTYPE.md",
+        "07-judgment/test-environments.md",
+        "07-judgment/api-readiness.md",
+        "01-STEPS.md",
+        "templates/project-ui/PRE-DELIVERY-UX.md",
+        "07-judgment/stack-selection.md",
+        "09-CI-CD.md",
+        "07-judgment/incident-response.md",
+        "06-LESSONS.md",
+        "04-FEATURE_SDLC.md"
+      ]
+    },
+    {
+      "path": "03-PROTOTYPE.md",
+      "category": "method",
+      "slug": "03",
+      "title": "Prototype — See the Product Before Building It",
+      "triggers": [
+        "03-prototype",
+        "prototype",
+        "see",
+        "the",
+        "product",
+        "before",
+        "building",
+        "03",
+        "gate",
+        "stage"
+      ],
+      "token_estimate": 4137,
+      "dependencies": [
+        "02-DELIVERY.md",
+        "09-CI-CD.md",
+        "07-judgment/competitor-recon.md",
+        "01-STEPS.md"
+      ]
+    },
+    {
+      "path": "04-FEATURE_SDLC.md",
+      "category": "method",
+      "slug": "04",
+      "title": "Feature-Level SDLC — Adaptive Delivery for Implementation",
+      "triggers": [
+        "04-feature_sdlc",
+        "feature",
+        "level",
+        "sdlc",
+        "adaptive",
+        "delivery",
+        "for",
+        "implementation",
+        "04",
+        "gate",
+        "stage"
+      ],
+      "token_estimate": 6898,
+      "dependencies": [
+        "02-DELIVERY.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "07-judgment/software-factory.md",
+        "07-judgment/verification-engineering.md",
+        "templates/docs/PRD.md",
+        "07-judgment/design-patterns.md",
+        "07-judgment/architecture-patterns.md",
+        "07-judgment/dsa-performance.md",
+        "07-judgment/delegation.md",
+        "07-judgment/enterprise-system-design.md",
+        "09-CI-CD.md",
+        "07-judgment/human-code-review.md",
+        "07-judgment/integration-engineering.md",
+        "07-judgment/ai-engineering.md",
+        "07-judgment/cross-surface-compatibility.md",
+        "07-judgment/threat-modeling.md",
+        "07-judgment/ai-system-design.md",
+        "07-judgment/payments.md",
+        "07-judgment/payment-gateways.md",
+        "07-judgment/booking.md",
+        "07-judgment/system-design.md",
+        "system-design/README.md",
+        "07-judgment/languages.md",
+        "languages/README.md"
+      ]
+    },
+    {
+      "path": "05-PROMPTS.md",
+      "category": "method",
+      "slug": "05",
+      "title": "Prompts — What to Ask the Agent at Each Step",
+      "triggers": [
+        "05-prompts",
+        "prompts",
+        "what",
+        "ask",
+        "the",
+        "agent",
+        "each",
+        "step",
+        "05",
+        "gate",
+        "stage"
+      ],
+      "token_estimate": 5284,
+      "dependencies": [
+        "01-STEPS.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "07-judgment/agent-skills.md",
+        "technologies/README.md",
+        "CONTRIBUTING.md",
+        "EXCELLENCE.md",
+        "coverage/README.md",
+        "00-USAGE.md",
+        "07-judgment/context-window.md"
+      ]
+    },
+    {
+      "path": "06-LESSONS.md",
+      "category": "method",
+      "slug": "06",
+      "title": "Lessons — What Went Wrong Once, So It Doesn't Again",
+      "triggers": [
+        "06-lessons",
+        "lessons",
+        "what",
+        "went",
+        "wrong",
+        "once",
+        "doesn",
+        "again",
+        "06",
+        "gate",
+        "stage"
+      ],
+      "token_estimate": 12020,
+      "dependencies": [
+        "08-IMPLEMENTATION-DAY.md",
+        "02-DELIVERY.md",
+        "07-judgment/payments.md",
+        "07-judgment/booking.md",
+        "07-judgment/freelance.md",
+        "freelance/projects/_pack-template/README.md",
+        "07-judgment/api-clients.md",
+        "07-judgment/sad-adr.md",
+        "07-judgment/agent-skills.md",
+        "07-judgment/README.md",
+        "04-FEATURE_SDLC.md",
+        "07-judgment/dsa-performance.md",
+        "07-judgment/ci-hardening.md",
+        "07-judgment/threat-modeling.md",
+        "07-judgment/incident-response.md",
+        "07-judgment/ai-system-design.md",
+        "templates/docs/SEO.md",
+        "07-judgment/seo-geo.md",
+        "09-CI-CD.md",
+        "07-judgment/api-design.md",
+        "07-judgment/cross-surface-compatibility.md",
+        "07-judgment/api-readiness.md",
+        "templates/docs/learning-from-mistakes/laravel-serve-strips-compose-env.md",
+        "templates/docs/DOCKER.md",
+        "templates/docs/learning-from-mistakes/docker-image-drift-from-lockfile.md",
+        "templates/implementation/github-actions/backend-ci.yml",
+        "07-judgment/packages.md",
+        "07-judgment/test-environments.md",
+        "07-judgment/design-patterns.md",
+        "07-judgment/playwright-e2e.md",
+        "templates/docs/learning-from-mistakes/README.md",
+        "03-PROTOTYPE.md",
+        "templates/implementation/github-actions",
+        "07-judgment/competitor-recon.md",
+        "07-judgment/integration-engineering.md",
+        "07-judgment/ai-engineering.md",
+        "07-judgment/delegation.md",
+        "07-judgment/verification-engineering.md",
+        "07-judgment/context7-docs.md",
+        "07-judgment/human-code-review.md"
+      ]
+    },
+    {
+      "path": "07-judgment/adversarial-pr-review.md",
+      "category": "judgment",
+      "slug": "adversarial-pr-review",
+      "title": "Judgment — Adversarial PR review (debate + babysit loop)",
+      "triggers": [
+        "adversarial-pr-review",
+        "judgment",
+        "adversarial",
+        "review",
+        "debate",
+        "babysit",
+        "loop"
+      ],
+      "token_estimate": 1617,
+      "dependencies": [
+        "07-judgment/human-code-review.md",
+        "07-judgment/review-failover.md",
+        "07-judgment/verification-engineering.md",
+        "07-judgment/delegation.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "09-CI-CD.md"
+      ]
+    },
+    {
+      "path": "07-judgment/agent-skills.md",
+      "category": "judgment",
+      "slug": "agent-skills",
+      "title": "Judgment — production agent engineering skills",
+      "triggers": [
+        "agent-skills",
+        "judgment",
+        "production",
+        "agent",
+        "engineering",
+        "skills"
+      ],
+      "token_estimate": 2554,
+      "dependencies": [
+        "07-judgment/ci-hardening.md",
+        "07-judgment/threat-modeling.md",
+        "07-judgment/incident-response.md",
+        "04-FEATURE_SDLC.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "07-judgment/human-code-review.md",
+        "07-judgment/enterprise-system-design.md",
+        "07-judgment/verification-engineering.md",
+        "07-judgment/integration-engineering.md",
+        "07-judgment/ai-engineering.md",
+        "07-judgment/ai-system-design.md",
+        "07-judgment/delegation.md",
+        "07-judgment/software-factory.md",
+        "07-judgment/context7-docs.md",
+        "09-CI-CD.md",
+        "07-judgment/README.md",
+        "languages/arabic/README.md",
+        "07-judgment/lean-agent-instructions.md"
+      ]
+    },
+    {
+      "path": "07-judgment/ai-engineering.md",
+      "category": "judgment",
+      "slug": "ai-engineering",
+      "title": "Judgment — AI engineering (deterministic + probabilistic systems)",
+      "triggers": [
+        "ai-engineering",
+        "judgment",
+        "engineering",
+        "deterministic",
+        "probabilistic",
+        "systems"
+      ],
+      "token_estimate": 3229,
+      "dependencies": [
+        "07-judgment/ai-system-design.md",
+        "07-judgment/enterprise-system-design.md",
+        "07-judgment/verification-engineering.md",
+        "07-judgment/integration-engineering.md",
+        "languages/README.md",
+        "07-judgment/context7-docs.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "04-FEATURE_SDLC.md"
+      ]
+    },
+    {
+      "path": "07-judgment/ai-system-design.md",
+      "category": "judgment",
+      "slug": "ai-system-design",
+      "title": "Judgment — AI system design (production patterns)",
+      "triggers": [
+        "ai-system-design",
+        "judgment",
+        "system",
+        "design",
+        "production",
+        "patterns"
+      ],
+      "token_estimate": 938,
+      "dependencies": [
+        "07-judgment/enterprise-system-design.md",
+        "07-judgment/ai-engineering.md",
+        "08-IMPLEMENTATION-DAY.md"
+      ]
+    },
+    {
+      "path": "07-judgment/api-clients.md",
+      "category": "judgment",
+      "slug": "api-clients",
+      "title": "Judgment — API description + clients (OpenAPI · Swagger · Postman · Insomnia · Apidog)",
+      "triggers": [
+        "api-clients",
+        "judgment",
+        "api",
+        "description",
+        "clients",
+        "openapi",
+        "swagger",
+        "postman",
+        "insomnia",
+        "apidog"
+      ],
+      "token_estimate": 2166,
+      "dependencies": [
+        "templates/docs/api-clients/README.md",
+        "templates/implementation/github-actions/backend-ci.yml",
+        "07-judgment/api-design.md",
+        "07-judgment/api-readiness.md",
+        "07-judgment/verification-engineering.md",
+        "07-judgment/cross-surface-compatibility.md",
+        "08-IMPLEMENTATION-DAY.md"
+      ]
+    },
+    {
+      "path": "07-judgment/api-design.md",
+      "category": "judgment",
+      "slug": "api-design",
+      "title": "Judgment — API design (consumer-first REST craft)",
+      "triggers": [
+        "api-design",
+        "judgment",
+        "api",
+        "design",
+        "consumer",
+        "first",
+        "rest",
+        "craft"
+      ],
+      "token_estimate": 2571,
+      "dependencies": [
+        "07-judgment/api-readiness.md",
+        "07-judgment/cross-surface-compatibility.md",
+        "07-judgment/integration-engineering.md",
+        "07-judgment/stack-selection.md",
+        "07-judgment/database-engineering.md",
+        "architecture-patterns/asynchronous-request-reply/README.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "06-LESSONS.md"
+      ]
+    },
+    {
+      "path": "07-judgment/api-readiness.md",
+      "category": "judgment",
+      "slug": "api-readiness",
+      "title": "Judgment — API readiness across environments",
+      "triggers": [
+        "api-readiness",
+        "judgment",
+        "api",
+        "readiness",
+        "across",
+        "environments"
+      ],
+      "token_estimate": 1159,
+      "dependencies": [
+        "07-judgment/api-design.md",
+        "07-judgment/cross-surface-compatibility.md",
+        "07-judgment/api-clients.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "09-CI-CD.md",
+        "07-judgment/dsa-performance.md"
+      ]
+    },
+    {
+      "path": "07-judgment/architecture-patterns.md",
+      "category": "judgment",
+      "slug": "architecture-patterns",
+      "title": "Judgment — software architecture patterns (distributed / cloud)",
+      "triggers": [
+        "architecture-patterns",
+        "judgment",
+        "software",
+        "architecture",
+        "patterns",
+        "distributed",
+        "cloud"
+      ],
+      "token_estimate": 3206,
+      "dependencies": [
+        "architecture-patterns/README.md",
+        "01-STEPS.md",
+        "07-judgment/system-design.md",
+        "07-judgment/design-patterns.md",
+        "07-judgment/enterprise-system-design.md",
+        "07-judgment/integration-engineering.md",
+        "07-judgment/incident-response.md",
+        "06-LESSONS.md"
+      ]
+    },
+    {
+      "path": "07-judgment/booking.md",
+      "category": "judgment",
+      "slug": "booking",
+      "title": "Judgment — booking and reservations",
+      "triggers": [
+        "booking",
+        "judgment",
+        "and",
+        "reservations"
+      ],
+      "token_estimate": 1774,
+      "dependencies": [
+        "07-judgment/payments.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "07-judgment/api-readiness.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "04-FEATURE_SDLC.md"
+      ]
+    },
+    {
+      "path": "07-judgment/business-domains.md",
+      "category": "judgment",
+      "slug": "business-domains",
+      "title": "Judgment — business domains (what kind of business is this?)",
+      "triggers": [
+        "business-domains",
+        "judgment",
+        "business",
+        "domains",
+        "what",
+        "kind",
+        "this"
+      ],
+      "token_estimate": 3342,
+      "dependencies": [
+        "business-domains/README.md",
+        "01-STEPS.md",
+        "07-judgment/packages.md",
+        "07-judgment/enterprise-system-design.md",
+        "07-judgment/system-design.md",
+        "07-judgment/architecture-patterns.md",
+        "07-judgment/payments.md",
+        "07-judgment/booking.md",
+        "07-judgment/database-engineering.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "07-judgment/markets.md",
+        "07-judgment/integration-engineering.md",
+        "business-domains/fintech-banking/README.md",
+        "business-domains/ecommerce-retail/README.md",
+        "business-domains/healthtech-medical/README.md",
+        "business-domains/logistics-supply-chain/README.md",
+        "business-domains/erp-enterprise/README.md",
+        "business-domains/edtech/README.md",
+        "business-domains/telecom-media/README.md",
+        "business-domains/proptech-travel/README.md",
+        "business-domains/saas-b2b/README.md",
+        "business-domains/_pack-template/README.md",
+        "07-judgment/stack-selection.md",
+        "06-LESSONS.md"
+      ]
+    },
+    {
+      "path": "07-judgment/change-sizing.md",
+      "category": "judgment",
+      "slug": "change-sizing",
+      "title": "Judgment — Change sizing and delivery routes",
+      "triggers": [
+        "change-sizing",
+        "judgment",
+        "change",
+        "sizing",
+        "and",
+        "delivery",
+        "routes"
+      ],
+      "token_estimate": 1072,
+      "dependencies": [
+        "08-IMPLEMENTATION-DAY.md",
+        "07-judgment/verification-engineering.md",
+        "07-judgment/competitor-recon.md",
+        "02-DELIVERY.md",
+        "04-FEATURE_SDLC.md",
+        "07-judgment/software-factory.md"
+      ]
+    },
+    {
+      "path": "07-judgment/ci-hardening.md",
+      "category": "judgment",
+      "slug": "ci-hardening",
+      "title": "Judgment — CI workflow hardening (GitHub Actions)",
+      "triggers": [
+        "ci-hardening",
+        "judgment",
+        "workflow",
+        "hardening",
+        "github",
+        "actions"
+      ],
+      "token_estimate": 2015,
+      "dependencies": [
+        "09-CI-CD.md",
+        "07-judgment/verification-engineering.md",
+        "07-judgment/human-code-review.md"
+      ]
+    },
+    {
+      "path": "07-judgment/cli-tools.md",
+      "category": "judgment",
+      "slug": "cli-tools",
+      "title": "Judgment — CLI tools (exit codes, streams, help, secrets)",
+      "triggers": [
+        "cli-tools",
+        "judgment",
+        "cli",
+        "tools",
+        "exit",
+        "codes",
+        "streams",
+        "help",
+        "secrets"
+      ],
+      "token_estimate": 1116,
+      "dependencies": [
+        "07-judgment/packages.md",
+        "07-judgment/library-publishing.md",
+        "07-judgment/ci-hardening.md",
+        "09-CI-CD.md",
+        "technologies/README.md"
+      ]
+    },
+    {
+      "path": "07-judgment/code-quality.md",
+      "category": "judgment",
+      "slug": "code-quality",
+      "title": "Judgment — code quality (clean code a person reads in one pass)",
+      "triggers": [
+        "code-quality",
+        "judgment",
+        "code",
+        "quality",
+        "clean",
+        "person",
+        "reads",
+        "one",
+        "pass"
+      ],
+      "token_estimate": 2253,
+      "dependencies": [
+        "code-quality/README.md",
+        "07-judgment/design-patterns.md",
+        "07-judgment/human-code-review.md",
+        "07-judgment/diff-guards.md",
+        "07-judgment/dsa-performance.md",
+        "07-judgment/database-engineering.md",
+        "07-judgment/threat-modeling.md",
+        "07-judgment/verification-engineering.md",
+        "07-judgment/packages.md",
+        "code-quality/naming/README.md",
+        "code-quality/functions/README.md",
+        "code-quality/comments-and-documentation/README.md",
+        "code-quality/error-handling/README.md",
+        "code-quality/solid/README.md",
+        "code-quality/separation-of-concerns/README.md",
+        "code-quality/cohesion-and-coupling/README.md",
+        "code-quality/object-oriented-design/README.md",
+        "code-quality/immutability-and-state/README.md",
+        "code-quality/testability-and-tests/README.md",
+        "code-quality/code-smells-and-refactoring/README.md",
+        "code-quality/maintainability/README.md",
+        "code-quality/scalability-and-performance/README.md",
+        "code-quality/concurrency/README.md",
+        "code-quality/secure-coding/README.md",
+        "code-quality/logging-and-configuration/README.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "06-LESSONS.md"
+      ]
+    },
+    {
+      "path": "07-judgment/competitor-recon.md",
+      "category": "judgment",
+      "slug": "competitor-recon",
+      "title": "Judgment — Competitor recon & clean-room parity",
+      "triggers": [
+        "competitor-recon",
+        "judgment",
+        "competitor",
+        "recon",
+        "clean",
+        "room",
+        "parity"
+      ],
+      "token_estimate": 1253,
+      "dependencies": [
+        "templates/docs/competitor-recon.md",
+        "01-STEPS.md",
+        "03-PROTOTYPE.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "EXCELLENCE.md"
+      ]
+    },
+    {
+      "path": "07-judgment/compliance-ethics-risk.md",
+      "category": "judgment",
+      "slug": "compliance-ethics-risk",
+      "title": "Judgment — Compliance, ethics, and risk",
+      "triggers": [
+        "compliance-ethics-risk",
+        "judgment",
+        "compliance",
+        "ethics",
+        "and",
+        "risk"
+      ],
+      "token_estimate": 2785,
+      "dependencies": [
+        "07-judgment/markets.md",
+        "07-judgment/data-protection.md",
+        "07-judgment/threat-modeling.md",
+        "07-judgment/incident-response.md",
+        "07-judgment/payments.md",
+        "07-judgment/ai-engineering.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "04-FEATURE_SDLC.md",
+        "07-judgment/booking.md",
+        "07-judgment/api-readiness.md"
+      ]
+    },
+    {
+      "path": "07-judgment/config-migration.md",
+      "category": "judgment",
+      "slug": "config-migration",
+      "title": "Judgment — application configuration migration",
+      "triggers": [
+        "config-migration",
+        "judgment",
+        "application",
+        "configuration",
+        "migration"
+      ],
+      "token_estimate": 1478,
+      "dependencies": [
+        "07-judgment/database-engineering.md",
+        "07-judgment/test-environments.md",
+        "07-judgment/data-protection.md",
+        "07-judgment/integration-engineering.md",
+        "business-domains/ecommerce-retail/README.md"
+      ]
+    },
+    {
+      "path": "07-judgment/context-window.md",
+      "category": "judgment",
+      "slug": "context-window",
+      "title": "Judgment — Context window hygiene (agents)",
+      "triggers": [
+        "context-window",
+        "judgment",
+        "context",
+        "window",
+        "hygiene",
+        "agents"
+      ],
+      "token_estimate": 1414,
+      "dependencies": [
+        "07-judgment/delegation.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "05-PROMPTS.md",
+        "06-LESSONS.md"
+      ]
+    },
+    {
+      "path": "07-judgment/context7-docs.md",
+      "category": "judgment",
+      "slug": "context7-docs",
+      "title": "Judgment — Context7 / current library docs",
+      "triggers": [
+        "context7-docs",
+        "judgment",
+        "context7",
+        "current",
+        "library",
+        "docs"
+      ],
+      "token_estimate": 1415,
+      "dependencies": [
+        "technologies/README.md",
+        "07-judgment/human-code-review.md",
+        "07-judgment/agent-skills.md",
+        "07-judgment/stack-selection.md",
+        "08-IMPLEMENTATION-DAY.md"
+      ]
+    },
+    {
+      "path": "07-judgment/cross-surface-compatibility.md",
+      "category": "judgment",
+      "slug": "cross-surface-compatibility",
+      "title": "Judgment — cross-surface compatibility (FE ↔ BE ↔ services)",
+      "triggers": [
+        "cross-surface-compatibility",
+        "judgment",
+        "cross",
+        "surface",
+        "compatibility",
+        "services"
+      ],
+      "token_estimate": 1458,
+      "dependencies": [
+        "07-judgment/api-readiness.md",
+        "07-judgment/api-design.md",
+        "07-judgment/software-factory.md",
+        "07-judgment/studio-company.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "04-FEATURE_SDLC.md"
+      ]
+    },
+    {
+      "path": "07-judgment/data-pipelines.md",
+      "category": "judgment",
+      "slug": "data-pipelines",
+      "title": "Judgment — data pipelines (ETL / batch)",
+      "triggers": [
+        "data-pipelines",
+        "judgment",
+        "data",
+        "pipelines",
+        "etl",
+        "batch"
+      ],
+      "token_estimate": 1076,
+      "dependencies": [
+        "07-judgment/api-design.md",
+        "07-judgment/realtime.md",
+        "07-judgment/database-engineering.md",
+        "07-judgment/data-protection.md",
+        "07-judgment/dsa-performance.md",
+        "07-judgment/enterprise-system-design.md",
+        "09-CI-CD.md"
+      ]
+    },
+    {
+      "path": "07-judgment/data-protection.md",
+      "category": "judgment",
+      "slug": "data-protection",
+      "title": "Judgment — data protection: prevent leaks, and respond to a breach correctly",
+      "triggers": [
+        "data-protection",
+        "judgment",
+        "data",
+        "protection",
+        "prevent",
+        "leaks",
+        "and",
+        "respond",
+        "breach",
+        "correctly"
+      ],
+      "token_estimate": 3509,
+      "dependencies": [
+        "07-judgment/threat-modeling.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "07-judgment/incident-response.md",
+        "07-judgment/session-secret-rotation.md",
+        "07-judgment/markets.md"
+      ]
+    },
+    {
+      "path": "07-judgment/database-engineering.md",
+      "category": "judgment",
+      "slug": "database-engineering",
+      "title": "Judgment — database engineering (schema, migrations, transactions, indexes)",
+      "triggers": [
+        "database-engineering",
+        "judgment",
+        "database",
+        "engineering",
+        "schema",
+        "migrations",
+        "transactions",
+        "indexes"
+      ],
+      "token_estimate": 2405,
+      "dependencies": [
+        "07-judgment/dsa-performance.md",
+        "07-judgment/api-design.md",
+        "07-judgment/enterprise-system-design.md",
+        "technologies/README.md",
+        "company/backend-engineer/README.md",
+        "07-judgment/config-migration.md"
+      ]
+    },
+    {
+      "path": "07-judgment/delegation.md",
+      "category": "judgment",
+      "slug": "delegation",
+      "title": "Judgment — agent delegation (orchestrator → implementer)",
+      "triggers": [
+        "delegation",
+        "judgment",
+        "agent",
+        "orchestrator",
+        "implementer"
+      ],
+      "token_estimate": 3253,
+      "dependencies": [
+        "07-judgment/studio-company.md",
+        "07-judgment/software-factory.md",
+        "07-judgment/verification-engineering.md",
+        "07-judgment/context-window.md",
+        "07-judgment/agent-skills.md",
+        "07-judgment/adversarial-pr-review.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "04-FEATURE_SDLC.md",
+        "07-judgment/human-code-review.md"
+      ]
+    },
+    {
+      "path": "07-judgment/design-patterns.md",
+      "category": "judgment",
+      "slug": "design-patterns",
+      "title": "Judgment — object-oriented design patterns",
+      "triggers": [
+        "design-patterns",
+        "judgment",
+        "object",
+        "oriented",
+        "design",
+        "patterns"
+      ],
+      "token_estimate": 3476,
+      "dependencies": [
+        "design-patterns/README.md",
+        "07-judgment/architecture-patterns.md",
+        "01-STEPS.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "06-LESSONS.md"
+      ]
+    },
+    {
+      "path": "07-judgment/desktop-native.md",
+      "category": "judgment",
+      "slug": "desktop-native",
+      "title": "Judgment — native desktop vs hybrid shells",
+      "triggers": [
+        "desktop-native",
+        "judgment",
+        "native",
+        "desktop",
+        "hybrid",
+        "shells"
+      ],
+      "token_estimate": 1092,
+      "dependencies": [
+        "07-judgment/desktop-release.md",
+        "07-judgment/stack-selection.md",
+        "technologies/electron/README.md",
+        "technologies/tauri/README.md",
+        "technologies/README.md",
+        "07-judgment/threat-modeling.md",
+        "07-judgment/ci-hardening.md"
+      ]
+    },
+    {
+      "path": "07-judgment/desktop-release.md",
+      "category": "judgment",
+      "slug": "desktop-release",
+      "title": "Judgment — hybrid desktop release (signing, installers, notarization)",
+      "triggers": [
+        "desktop-release",
+        "judgment",
+        "hybrid",
+        "desktop",
+        "release",
+        "signing",
+        "installers",
+        "notarization"
+      ],
+      "token_estimate": 1878,
+      "dependencies": [
+        "09-CI-CD.md",
+        "07-judgment/ci-hardening.md",
+        "technologies/electron/README.md",
+        "technologies/tauri/README.md",
+        "07-judgment/mobile-release.md"
+      ]
+    },
+    {
+      "path": "07-judgment/diff-guards.md",
+      "category": "judgment",
+      "slug": "diff-guards",
+      "title": "Judgment — reactive diff guards (AI output before it ships)",
+      "triggers": [
+        "diff-guards",
+        "judgment",
+        "reactive",
+        "diff",
+        "guards",
+        "output",
+        "before",
+        "ships"
+      ],
+      "token_estimate": 2147,
+      "dependencies": [
+        "07-judgment/code-quality.md",
+        "07-judgment/human-code-review.md",
+        "07-judgment/verification-engineering.md",
+        "07-judgment/delegation.md",
+        "07-judgment/packages.md",
+        "07-judgment/context7-docs.md",
+        "08-IMPLEMENTATION-DAY.md"
+      ]
+    },
+    {
+      "path": "07-judgment/dsa-performance.md",
+      "category": "judgment",
+      "slug": "dsa-performance",
+      "title": "DSA & algorithmic performance (judgment only)",
+      "triggers": [
+        "dsa-performance",
+        "dsa",
+        "algorithmic",
+        "performance",
+        "judgment",
+        "only"
+      ],
+      "token_estimate": 964,
+      "dependencies": []
+    },
+    {
+      "path": "07-judgment/enterprise-system-design.md",
+      "category": "judgment",
+      "slug": "enterprise-system-design",
+      "title": "Judgment — enterprise system design (boundary / verification craft)",
+      "triggers": [
+        "enterprise-system-design",
+        "judgment",
+        "enterprise",
+        "system",
+        "design",
+        "boundary",
+        "verification",
+        "craft"
+      ],
+      "token_estimate": 2064,
+      "dependencies": [
+        "07-judgment/ai-system-design.md",
+        "07-judgment/ai-engineering.md",
+        "07-judgment/sad-adr.md",
+        "07-judgment/stack-selection.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "07-judgment/agent-skills.md",
+        "07-judgment/api-design.md",
+        "07-judgment/booking.md",
+        "07-judgment/payments.md",
+        "04-FEATURE_SDLC.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md",
+        "07-judgment/design-patterns.md",
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "07-judgment/freelance.md",
+      "category": "judgment",
+      "slug": "freelance",
+      "title": "Freelance client projects — from a listing to a delivery faster than asked",
+      "triggers": [
+        "freelance",
+        "client",
+        "projects",
+        "from",
+        "listing",
+        "delivery",
+        "faster",
+        "than",
+        "asked"
+      ],
+      "token_estimate": 2554,
+      "dependencies": [
+        "freelance/README.md",
+        "freelance/platforms/_pack-template/README.md",
+        "freelance/projects/_pack-template/README.md",
+        "technologies/README.md",
+        "07-judgment/integration-engineering.md",
+        "business-domains/README.md",
+        "markets/README.md",
+        "07-judgment/data-protection.md",
+        "07-judgment/api-design.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "07-judgment/payment-gateways.md",
+        "languages/README.md",
+        "07-judgment/code-quality.md",
+        "07-judgment/verification-engineering.md",
+        "CONTRIBUTING.md"
+      ]
+    },
+    {
+      "path": "07-judgment/human-code-review.md",
+      "category": "judgment",
+      "slug": "human-code-review",
+      "title": "Judgment — human code review (senior / tech-lead bar)",
+      "triggers": [
+        "human-code-review",
+        "judgment",
+        "human",
+        "code",
+        "review",
+        "senior",
+        "tech",
+        "lead",
+        "bar"
+      ],
+      "token_estimate": 2218,
+      "dependencies": [
+        "07-judgment/code-quality.md",
+        "code-quality/README.md",
+        "07-judgment/dsa-performance.md",
+        "07-judgment/sad-adr.md",
+        "07-judgment/enterprise-system-design.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "technologies/README.md",
+        "07-judgment/context7-docs.md",
+        "07-judgment/agent-skills.md",
+        "07-judgment/review-failover.md",
+        "07-judgment/adversarial-pr-review.md",
+        "07-judgment/diff-guards.md"
+      ]
+    },
+    {
+      "path": "07-judgment/incident-response.md",
+      "category": "judgment",
+      "slug": "incident-response",
+      "title": "Judgment — incident response and blameless postmortems",
+      "triggers": [
+        "incident-response",
+        "judgment",
+        "incident",
+        "response",
+        "and",
+        "blameless",
+        "postmortems"
+      ],
+      "token_estimate": 2248,
+      "dependencies": [
+        "09-CI-CD.md",
+        "06-LESSONS.md",
+        "07-judgment/verification-engineering.md",
+        "07-judgment/data-protection.md"
+      ]
+    },
+    {
+      "path": "07-judgment/integration-engineering.md",
+      "category": "judgment",
+      "slug": "integration-engineering",
+      "title": "Judgment — integration engineering (any external connection)",
+      "triggers": [
+        "integration-engineering",
+        "judgment",
+        "integration",
+        "engineering",
+        "any",
+        "external",
+        "connection"
+      ],
+      "token_estimate": 1699,
+      "dependencies": [
+        "07-judgment/payments.md",
+        "07-judgment/booking.md",
+        "07-judgment/ai-system-design.md",
+        "07-judgment/ai-engineering.md",
+        "07-judgment/api-design.md",
+        "07-judgment/cross-surface-compatibility.md",
+        "07-judgment/context7-docs.md",
+        "07-judgment/enterprise-system-design.md",
+        "07-judgment/verification-engineering.md",
+        "07-judgment/packages.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "04-FEATURE_SDLC.md"
+      ]
+    },
+    {
+      "path": "07-judgment/languages.md",
+      "category": "judgment",
+      "slug": "languages",
+      "title": "Judgment — human languages (locale craft)",
+      "triggers": [
+        "languages",
+        "judgment",
+        "human",
+        "locale",
+        "craft"
+      ],
+      "token_estimate": 1168,
+      "dependencies": [
+        "languages/README.md"
+      ]
+    },
+    {
+      "path": "07-judgment/lean-agent-instructions.md",
+      "category": "judgment",
+      "slug": "lean-agent-instructions",
+      "title": "Judgment — Lean always-on agent instructions",
+      "triggers": [
+        "lean-agent-instructions",
+        "judgment",
+        "lean",
+        "always",
+        "agent",
+        "instructions"
+      ],
+      "token_estimate": 1041,
+      "dependencies": [
+        "07-judgment/context-window.md",
+        "07-judgment/agent-skills.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "templates/AGENTS.template.md"
+      ]
+    },
+    {
+      "path": "07-judgment/library-publishing.md",
+      "category": "judgment",
+      "slug": "library-publishing",
+      "title": "Judgment — publishing libraries and SDKs",
+      "triggers": [
+        "library-publishing",
+        "judgment",
+        "publishing",
+        "libraries",
+        "and",
+        "sdks"
+      ],
+      "token_estimate": 1040,
+      "dependencies": [
+        "07-judgment/packages.md",
+        "07-judgment/cli-tools.md",
+        "07-judgment/ci-hardening.md",
+        "09-CI-CD.md",
+        "07-judgment/integration-engineering.md"
+      ]
+    },
+    {
+      "path": "07-judgment/markets.md",
+      "category": "judgment",
+      "slug": "markets",
+      "title": "Judgment — markets, audiences and the law (will this work *there*, and is it allowed?)",
+      "triggers": [
+        "markets",
+        "judgment",
+        "audiences",
+        "and",
+        "the",
+        "law",
+        "will",
+        "this",
+        "work",
+        "there",
+        "allowed"
+      ],
+      "token_estimate": 3013,
+      "dependencies": [
+        "markets/README.md",
+        "01-STEPS.md",
+        "07-judgment/payment-gateways.md",
+        "07-judgment/languages.md",
+        "07-judgment/business-domains.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "markets/egypt/README.md",
+        "markets/india/README.md",
+        "markets/gulf-gcc/README.md",
+        "markets/united-states/README.md",
+        "markets/europe/README.md",
+        "markets/_pack-template/README.md"
+      ]
+    },
+    {
+      "path": "07-judgment/mobile-release.md",
+      "category": "judgment",
+      "slug": "mobile-release",
+      "title": "Judgment — mobile release engineering (iOS, Android and cross-platform)",
+      "triggers": [
+        "mobile-release",
+        "judgment",
+        "mobile",
+        "release",
+        "engineering",
+        "ios",
+        "android",
+        "and",
+        "cross",
+        "platform"
+      ],
+      "token_estimate": 10308,
+      "dependencies": [
+        "09-CI-CD.md",
+        "07-judgment/ci-hardening.md",
+        "07-judgment/incident-response.md",
+        "07-judgment/data-protection.md",
+        "technologies/swiftui/README.md",
+        "technologies/android/README.md",
+        "technologies/flutter/README.md",
+        "technologies/react-native/README.md",
+        "technologies/swiftui/best-practices.md",
+        "technologies/android/best-practices.md",
+        "DECISIONS.md"
+      ]
+    },
+    {
+      "path": "07-judgment/packages.md",
+      "category": "judgment",
+      "slug": "packages",
+      "title": "Judgment — packages over reinvention (when they earn it)",
+      "triggers": [
+        "packages",
+        "judgment",
+        "over",
+        "reinvention",
+        "when",
+        "they",
+        "earn"
+      ],
+      "token_estimate": 1220,
+      "dependencies": [
+        "06-LESSONS.md",
+        "07-judgment/integration-engineering.md",
+        "07-judgment/stack-selection.md",
+        "07-judgment/design-patterns.md",
+        "07-judgment/architecture-patterns.md"
+      ]
+    },
+    {
+      "path": "07-judgment/payment-gateways.md",
+      "category": "judgment",
+      "slug": "payment-gateways",
+      "title": "Judgment: choosing and running payment gateways in any country",
+      "triggers": [
+        "payment-gateways",
+        "judgment",
+        "choosing",
+        "and",
+        "running",
+        "payment",
+        "gateways",
+        "any",
+        "country"
+      ],
+      "token_estimate": 4892,
+      "dependencies": [
+        "07-judgment/payments.md",
+        "07-judgment/integration-engineering.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "07-judgment/stack-selection.md",
+        "company/finance-legal/README.md",
+        "EXCELLENCE.md",
+        "07-judgment/playbook-freshness.md",
+        "07-judgment/booking.md"
+      ]
+    },
+    {
+      "path": "07-judgment/payments.md",
+      "category": "judgment",
+      "slug": "payments",
+      "title": "Judgment — payments, billing, and provider agents",
+      "triggers": [
+        "payments",
+        "judgment",
+        "billing",
+        "and",
+        "provider",
+        "agents"
+      ],
+      "token_estimate": 1165,
+      "dependencies": [
+        "07-judgment/payment-gateways.md",
+        "04-FEATURE_SDLC.md",
+        "08-IMPLEMENTATION-DAY.md"
+      ]
+    },
+    {
+      "path": "07-judgment/playbook-freshness.md",
+      "category": "judgment",
+      "slug": "playbook-freshness",
+      "title": "Factory freshness — always current (hard)",
+      "triggers": [
+        "playbook-freshness",
+        "factory",
+        "freshness",
+        "always",
+        "current",
+        "hard"
+      ],
+      "token_estimate": 1228,
+      "dependencies": [
+        "EXCELLENCE.md",
+        "coverage/README.md",
+        "technologies/README.md",
+        "07-judgment/context7-docs.md",
+        "AGENTS.md",
+        "coverage/07-software-surfaces.md",
+        "scripts/check-structure.mjs"
+      ]
+    },
+    {
+      "path": "07-judgment/playwright-e2e.md",
+      "category": "judgment",
+      "slug": "playwright-e2e",
+      "title": "Judgment — Playwright E2E (browser quality)",
+      "triggers": [
+        "playwright-e2e",
+        "judgment",
+        "playwright",
+        "e2e",
+        "browser",
+        "quality"
+      ],
+      "token_estimate": 898,
+      "dependencies": [
+        "08-IMPLEMENTATION-DAY.md",
+        "06-LESSONS.md"
+      ]
+    },
+    {
+      "path": "07-judgment/README.md",
+      "category": "judgment",
+      "slug": "router",
+      "title": "07 — Judgment only (absorb outside methods)",
+      "triggers": [
+        "readme",
+        "judgment",
+        "only",
+        "absorb",
+        "outside",
+        "methods",
+        "router",
+        "trigger"
+      ],
+      "token_estimate": 3452,
+      "dependencies": [
+        "07-judgment/verification-engineering.md",
+        "07-judgment/context-window.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "07-judgment/code-quality.md",
+        "code-quality/README.md",
+        "07-judgment/diff-guards.md",
+        "07-judgment/human-code-review.md",
+        "07-judgment/adversarial-pr-review.md",
+        "07-judgment/review-failover.md",
+        "07-judgment/context7-docs.md",
+        "07-judgment/business-domains.md",
+        "business-domains/README.md",
+        "07-judgment/markets.md",
+        "markets/README.md",
+        "07-judgment/stack-selection.md",
+        "07-judgment/competitor-recon.md",
+        "07-judgment/sad-adr.md",
+        "07-judgment/ai-system-design.md",
+        "07-judgment/studio-company.md",
+        "company/README.md",
+        "07-judgment/software-factory.md",
+        "07-judgment/lean-agent-instructions.md",
+        "07-judgment/change-sizing.md",
+        "07-judgment/agent-skills.md",
+        "07-judgment/freelance.md",
+        "freelance/platforms/README.md",
+        "freelance/projects/README.md",
+        "07-judgment/api-design.md",
+        "07-judgment/api-readiness.md",
+        "07-judgment/api-clients.md",
+        "07-judgment/cross-surface-compatibility.md",
+        "07-judgment/integration-engineering.md",
+        "07-judgment/ai-engineering.md",
+        "07-judgment/payments.md",
+        "07-judgment/payment-gateways.md",
+        "07-judgment/booking.md",
+        "07-judgment/enterprise-system-design.md",
+        "07-judgment/threat-modeling.md",
+        "07-judgment/ci-hardening.md",
+        "07-judgment/incident-response.md"
+      ]
+    },
+    {
+      "path": "07-judgment/realtime.md",
+      "category": "judgment",
+      "slug": "realtime",
+      "title": "Judgment — realtime (WebSockets, SSE)",
+      "triggers": [
+        "realtime",
+        "judgment",
+        "websockets",
+        "sse"
+      ],
+      "token_estimate": 1100,
+      "dependencies": [
+        "07-judgment/api-design.md",
+        "07-judgment/api-readiness.md",
+        "07-judgment/threat-modeling.md",
+        "07-judgment/enterprise-system-design.md",
+        "07-judgment/cross-surface-compatibility.md",
+        "07-judgment/integration-engineering.md"
+      ]
+    },
+    {
+      "path": "07-judgment/review-failover.md",
+      "category": "judgment",
+      "slug": "review-failover",
+      "title": "Judgment — Autonomous AI PR Review Failover (CodeRabbit → Claude Code)",
+      "triggers": [
+        "review-failover",
+        "judgment",
+        "autonomous",
+        "review",
+        "failover",
+        "coderabbit",
+        "claude",
+        "code"
+      ],
+      "token_estimate": 6028,
+      "dependencies": [
+        "DECISIONS.md",
+        "09-CI-CD.md",
+        "07-judgment/ci-hardening.md",
+        "07-judgment/human-code-review.md",
+        "07-judgment/verification-engineering.md",
+        "templates/implementation/scripts/review-failover.mjs",
+        "templates/implementation/github-actions/review-failover.yml",
+        "templates/implementation/github-actions/review-failover-publish.yml"
+      ]
+    },
+    {
+      "path": "07-judgment/sad-adr.md",
+      "category": "judgment",
+      "slug": "sad-adr",
+      "title": "Judgment — SAD / ADR best practices",
+      "triggers": [
+        "sad-adr",
+        "judgment",
+        "sad",
+        "adr",
+        "best",
+        "practices"
+      ],
+      "token_estimate": 867,
+      "dependencies": [
+        "07-judgment/enterprise-system-design.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "07-judgment/architecture-patterns.md",
+        "07-judgment/system-design.md"
+      ]
+    },
+    {
+      "path": "07-judgment/seo-geo.md",
+      "category": "judgment",
+      "slug": "seo-geo",
+      "title": "Judgment — SEO + GEO (public surfaces)",
+      "triggers": [
+        "seo-geo",
+        "judgment",
+        "seo",
+        "geo",
+        "public",
+        "surfaces"
+      ],
+      "token_estimate": 1522,
+      "dependencies": [
+        "08-IMPLEMENTATION-DAY.md",
+        "06-LESSONS.md",
+        "README.md",
+        "llms.txt"
+      ]
+    },
+    {
+      "path": "07-judgment/session-secret-rotation.md",
+      "category": "judgment",
+      "slug": "session-secret-rotation",
+      "title": "Judgment — session and auth signing-secret rotation",
+      "triggers": [
+        "session-secret-rotation",
+        "judgment",
+        "session",
+        "and",
+        "auth",
+        "signing",
+        "secret",
+        "rotation"
+      ],
+      "token_estimate": 1619,
+      "dependencies": [
+        "07-judgment/data-protection.md",
+        "07-judgment/mobile-release.md",
+        "07-judgment/payments.md",
+        "07-judgment/test-environments.md",
+        "07-judgment/incident-response.md",
+        "07-judgment/threat-modeling.md",
+        "07-judgment/ci-hardening.md",
+        "templates/docs/SECURITY.md"
+      ]
+    },
+    {
+      "path": "07-judgment/software-factory.md",
+      "category": "judgment",
+      "slug": "software-factory",
+      "title": "Judgment — Software Factory + multi-agent line",
+      "triggers": [
+        "software-factory",
+        "judgment",
+        "software",
+        "factory",
+        "multi",
+        "agent",
+        "line"
+      ],
+      "token_estimate": 3775,
+      "dependencies": [
+        "07-judgment/studio-company.md",
+        "07-judgment/delegation.md",
+        "07-judgment/verification-engineering.md",
+        "07-judgment/context-window.md",
+        "06-LESSONS.md",
+        "04-FEATURE_SDLC.md",
+        "09-CI-CD.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "EXCELLENCE.md",
+        "07-judgment/human-code-review.md",
+        "07-judgment/playbook-freshness.md",
+        "07-judgment/ai-engineering.md",
+        "company/product-manager/README.md"
+      ]
+    },
+    {
+      "path": "07-judgment/stack-selection.md",
+      "category": "judgment",
+      "slug": "stack-selection",
+      "title": "Judgment — requirements-driven stack selection",
+      "triggers": [
+        "stack-selection",
+        "judgment",
+        "requirements",
+        "driven",
+        "stack",
+        "selection"
+      ],
+      "token_estimate": 1320,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "technologies/README.md",
+        "technologies/php-laravel-compositions.md",
+        "07-judgment/sad-adr.md",
+        "00-USAGE.md"
+      ]
+    },
+    {
+      "path": "07-judgment/studio-company.md",
+      "category": "judgment",
+      "slug": "studio-company",
+      "title": "Judgment — Studio as a company (org operating model)",
+      "triggers": [
+        "studio-company",
+        "judgment",
+        "studio",
+        "company",
+        "org",
+        "operating",
+        "model"
+      ],
+      "token_estimate": 1591,
+      "dependencies": [
+        "07-judgment/context-window.md",
+        "EXCELLENCE.md",
+        "07-judgment/software-factory.md",
+        "company/README.md",
+        "templates/docs/STUDIO_ORG.md",
+        "08-IMPLEMENTATION-DAY.md"
+      ]
+    },
+    {
+      "path": "07-judgment/system-design.md",
+      "category": "judgment",
+      "slug": "system-design",
+      "title": "Judgment — system design (large-scale)",
+      "triggers": [
+        "system-design",
+        "judgment",
+        "system",
+        "design",
+        "large",
+        "scale"
+      ],
+      "token_estimate": 1905,
+      "dependencies": [
+        "system-design/README.md",
+        "01-STEPS.md",
+        "07-judgment/languages.md",
+        "07-judgment/architecture-patterns.md",
+        "07-judgment/design-patterns.md",
+        "07-judgment/enterprise-system-design.md",
+        "07-judgment/sad-adr.md",
+        "06-LESSONS.md"
+      ]
+    },
+    {
+      "path": "07-judgment/test-environments.md",
+      "category": "judgment",
+      "slug": "test-environments",
+      "title": "Judgment — test and staging servers (free or throwaway hosts)",
+      "triggers": [
+        "test-environments",
+        "judgment",
+        "test",
+        "and",
+        "staging",
+        "servers",
+        "free",
+        "throwaway",
+        "hosts"
+      ],
+      "token_estimate": 5594,
+      "dependencies": [
+        "09-CI-CD.md",
+        "07-judgment/threat-modeling.md",
+        "07-judgment/verification-engineering.md",
+        "technologies/README.md",
+        "technologies/laravel/best-practices.md",
+        "07-judgment/ci-hardening.md"
+      ]
+    },
+    {
+      "path": "07-judgment/threat-modeling.md",
+      "category": "judgment",
+      "slug": "threat-modeling",
+      "title": "Judgment — threat modeling (lightweight, per change)",
+      "triggers": [
+        "threat-modeling",
+        "judgment",
+        "threat",
+        "modeling",
+        "lightweight",
+        "per",
+        "change"
+      ],
+      "token_estimate": 1661,
+      "dependencies": [
+        "04-FEATURE_SDLC.md",
+        "07-judgment/enterprise-system-design.md",
+        "07-judgment/ai-system-design.md",
+        "07-judgment/integration-engineering.md",
+        "07-judgment/ci-hardening.md",
+        "07-judgment/data-protection.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "07-judgment/session-secret-rotation.md"
+      ]
+    },
+    {
+      "path": "07-judgment/verification-engineering.md",
+      "category": "judgment",
+      "slug": "verification-engineering",
+      "title": "Judgment — verification engineering (prove AI-written change)",
+      "triggers": [
+        "verification-engineering",
+        "judgment",
+        "verification",
+        "engineering",
+        "prove",
+        "written",
+        "change"
+      ],
+      "token_estimate": 3202,
+      "dependencies": [
+        "04-FEATURE_SDLC.md",
+        "07-judgment/software-factory.md",
+        "07-judgment/api-readiness.md",
+        "07-judgment/human-code-review.md",
+        "templates/implementation/scripts/prove-test.mjs",
+        "07-judgment/ai-engineering.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "09-CI-CD.md",
+        "07-judgment/enterprise-system-design.md",
+        "07-judgment/diff-guards.md"
+      ]
+    },
+    {
+      "path": "08-IMPLEMENTATION-DAY.md",
+      "category": "method",
+      "slug": "08",
+      "title": "Implementation day pipeline (owner ↔ agent)",
+      "triggers": [
+        "08-implementation-day",
+        "implementation",
+        "day",
+        "pipeline",
+        "owner",
+        "agent",
+        "08",
+        "gate",
+        "stage"
+      ],
+      "token_estimate": 8952,
+      "dependencies": [
+        "09-CI-CD.md",
+        "07-judgment/cross-surface-compatibility.md",
+        "07-judgment/human-code-review.md",
+        "07-judgment/context7-docs.md",
+        "07-judgment/verification-engineering.md",
+        "07-judgment/integration-engineering.md",
+        "07-judgment/ai-engineering.md",
+        "07-judgment/delegation.md",
+        "04-FEATURE_SDLC.md",
+        "07-judgment/change-sizing.md",
+        "07-judgment/context-window.md",
+        "07-judgment/studio-company.md",
+        "07-judgment/software-factory.md",
+        "07-judgment/enterprise-system-design.md",
+        "technologies/README.md",
+        "07-judgment/code-quality.md",
+        "07-judgment/diff-guards.md",
+        "07-judgment/agent-skills.md",
+        "07-judgment/dsa-performance.md",
+        "07-judgment/api-readiness.md",
+        "07-judgment/seo-geo.md",
+        "07-judgment/api-design.md",
+        "07-judgment/api-clients.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "07-judgment/booking.md",
+        "07-judgment/threat-modeling.md",
+        "07-judgment/ci-hardening.md",
+        "07-judgment/design-patterns.md",
+        "07-judgment/architecture-patterns.md",
+        "DECISIONS.md",
+        "07-judgment/review-failover.md",
+        "templates/implementation/github-actions",
+        "07-judgment/adversarial-pr-review.md",
+        "templates/docs/CODERABBIT.md",
+        "05-PROMPTS.md",
+        "CONTRIBUTING.md",
+        "02-DELIVERY.md",
+        "07-judgment/system-design.md",
+        "system-design/README.md",
+        "07-judgment/languages.md"
+      ]
+    },
+    {
+      "path": "09-CI-CD.md",
+      "category": "method",
+      "slug": "09",
+      "title": "CI / CD — quality gates for planning and implementation",
+      "triggers": [
+        "09-ci-cd",
+        "quality",
+        "gates",
+        "for",
+        "planning",
+        "and",
+        "implementation",
+        "09",
+        "gate",
+        "stage"
+      ],
+      "token_estimate": 4383,
+      "dependencies": [
+        "08-IMPLEMENTATION-DAY.md",
+        "07-judgment/test-environments.md",
+        "templates/implementation/github-actions",
+        "templates/.github/workflows/ci.yml",
+        "07-judgment/ci-hardening.md",
+        "07-judgment/adversarial-pr-review.md",
+        "DECISIONS.md",
+        "07-judgment/review-failover.md",
+        "templates/implementation/github-actions/review-failover.yml",
+        "templates/implementation/github-actions/review-failover-publish.yml",
+        "templates/implementation/scripts/review-failover.mjs",
+        "templates/implementation/github-actions/deploy-production.yml",
+        "templates/implementation/github-actions/backend-ci.yml",
+        "07-judgment/playwright-e2e.md",
+        "07-judgment/mobile-release.md",
+        "07-judgment/packages.md",
+        "07-judgment/api-readiness.md"
+      ]
+    },
+    {
+      "path": "agents/chatgpt/README.md",
+      "category": "agents",
+      "slug": "chatgpt",
+      "title": "ChatGPT — agent harness pack",
+      "triggers": [
+        "readme",
+        "chatgpt",
+        "agent",
+        "harness",
+        "pack"
+      ],
+      "token_estimate": 490,
+      "dependencies": [
+        "agents/README.md"
+      ]
+    },
+    {
+      "path": "agents/claude-code/README.md",
+      "category": "agents",
+      "slug": "claude-code",
+      "title": "Claude Code — agent harness pack",
+      "triggers": [
+        "readme",
+        "claude",
+        "code",
+        "agent",
+        "harness",
+        "pack"
+      ],
+      "token_estimate": 1284,
+      "dependencies": [
+        "agents/README.md",
+        "DECISIONS.md",
+        "07-judgment/review-failover.md",
+        "mcp/README.md"
+      ]
+    },
+    {
+      "path": "agents/codebuddy/README.md",
+      "category": "agents",
+      "slug": "codebuddy",
+      "title": "CodeBuddy — agent harness pack",
+      "triggers": [
+        "readme",
+        "codebuddy",
+        "agent",
+        "harness",
+        "pack"
+      ],
+      "token_estimate": 410,
+      "dependencies": [
+        "agents/README.md"
+      ]
+    },
+    {
+      "path": "agents/cursor/README.md",
+      "category": "agents",
+      "slug": "cursor",
+      "title": "Cursor — agent harness pack",
+      "triggers": [
+        "readme",
+        "cursor",
+        "agent",
+        "harness",
+        "pack"
+      ],
+      "token_estimate": 891,
+      "dependencies": [
+        "agents/README.md",
+        "DECISIONS.md",
+        "mcp/README.md"
+      ]
+    },
+    {
+      "path": "agents/deepseek/README.md",
+      "category": "agents",
+      "slug": "deepseek",
+      "title": "DeepSeek — agent harness pack",
+      "triggers": [
+        "readme",
+        "deepseek",
+        "agent",
+        "harness",
+        "pack"
+      ],
+      "token_estimate": 483,
+      "dependencies": [
+        "agents/README.md"
+      ]
+    },
+    {
+      "path": "agents/gemini/README.md",
+      "category": "agents",
+      "slug": "gemini",
+      "title": "Gemini — agent harness pack",
+      "triggers": [
+        "readme",
+        "gemini",
+        "agent",
+        "harness",
+        "pack"
+      ],
+      "token_estimate": 444,
+      "dependencies": [
+        "agents/README.md"
+      ]
+    },
+    {
+      "path": "agents/github-copilot/README.md",
+      "category": "agents",
+      "slug": "github-copilot",
+      "title": "GitHub Copilot — agent harness pack",
+      "triggers": [
+        "readme",
+        "github",
+        "copilot",
+        "agent",
+        "harness",
+        "pack"
+      ],
+      "token_estimate": 443,
+      "dependencies": [
+        "agents/README.md"
+      ]
+    },
+    {
+      "path": "agents/google-antigravity/README.md",
+      "category": "agents",
+      "slug": "google-antigravity",
+      "title": "Google Antigravity — agent harness pack",
+      "triggers": [
+        "readme",
+        "google",
+        "antigravity",
+        "agent",
+        "harness",
+        "pack"
+      ],
+      "token_estimate": 1395,
+      "dependencies": [
+        "agents/README.md"
+      ]
+    },
+    {
+      "path": "agents/openai-codex/README.md",
+      "category": "agents",
+      "slug": "openai-codex",
+      "title": "OpenAI Codex — agent harness pack",
+      "triggers": [
+        "readme",
+        "openai",
+        "codex",
+        "agent",
+        "harness",
+        "pack"
+      ],
+      "token_estimate": 857,
+      "dependencies": [
+        "agents/README.md",
+        "DECISIONS.md",
+        "mcp/README.md"
+      ]
+    },
+    {
+      "path": "agents/tongyi-lingma/README.md",
+      "category": "agents",
+      "slug": "tongyi-lingma",
+      "title": "Tongyi Lingma (Qoder CN) — agent harness pack",
+      "triggers": [
+        "readme",
+        "tongyi",
+        "lingma",
+        "qoder",
+        "agent",
+        "harness",
+        "pack"
+      ],
+      "token_estimate": 1137,
+      "dependencies": [
+        "agents/README.md"
+      ]
+    },
+    {
+      "path": "agents/trae/README.md",
+      "category": "agents",
+      "slug": "trae",
+      "title": "Trae — agent harness pack",
+      "triggers": [
+        "readme",
+        "trae",
+        "agent",
+        "harness",
+        "pack"
+      ],
+      "token_estimate": 987,
+      "dependencies": [
+        "agents/README.md"
+      ]
+    },
+    {
+      "path": "agents/windsurf/README.md",
+      "category": "agents",
+      "slug": "windsurf",
+      "title": "Windsurf — agent harness pack",
+      "triggers": [
+        "readme",
+        "windsurf",
+        "agent",
+        "harness",
+        "pack"
+      ],
+      "token_estimate": 362,
+      "dependencies": [
+        "agents/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/ambassador/README.md",
+      "category": "architecture-patterns",
+      "slug": "ambassador",
+      "title": "Ambassador",
+      "triggers": [
+        "readme",
+        "ambassador"
+      ],
+      "token_estimate": 724,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/anti-corruption-layer/README.md",
+      "category": "architecture-patterns",
+      "slug": "anti-corruption-layer",
+      "title": "Anti-Corruption Layer",
+      "triggers": [
+        "readme",
+        "anti",
+        "corruption",
+        "layer"
+      ],
+      "token_estimate": 709,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/asynchronous-request-reply/README.md",
+      "category": "architecture-patterns",
+      "slug": "asynchronous-request-reply",
+      "title": "Asynchronous Request-Reply",
+      "triggers": [
+        "readme",
+        "asynchronous",
+        "request",
+        "reply"
+      ],
+      "token_estimate": 708,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/backends-for-frontends/README.md",
+      "category": "architecture-patterns",
+      "slug": "backends-for-frontends",
+      "title": "Backends for Frontends",
+      "triggers": [
+        "readme",
+        "backends",
+        "for",
+        "frontends"
+      ],
+      "token_estimate": 715,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/bulkhead/README.md",
+      "category": "architecture-patterns",
+      "slug": "bulkhead",
+      "title": "Bulkhead",
+      "triggers": [
+        "readme",
+        "bulkhead"
+      ],
+      "token_estimate": 699,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/cache-aside/README.md",
+      "category": "architecture-patterns",
+      "slug": "cache-aside",
+      "title": "Cache-Aside",
+      "triggers": [
+        "readme",
+        "cache",
+        "aside"
+      ],
+      "token_estimate": 687,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/choreography/README.md",
+      "category": "architecture-patterns",
+      "slug": "choreography",
+      "title": "Choreography",
+      "triggers": [
+        "readme",
+        "choreography"
+      ],
+      "token_estimate": 714,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/circuit-breaker/README.md",
+      "category": "architecture-patterns",
+      "slug": "circuit-breaker",
+      "title": "Circuit Breaker",
+      "triggers": [
+        "readme",
+        "circuit",
+        "breaker"
+      ],
+      "token_estimate": 876,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/claim-check/README.md",
+      "category": "architecture-patterns",
+      "slug": "claim-check",
+      "title": "Claim Check",
+      "triggers": [
+        "readme",
+        "claim",
+        "check"
+      ],
+      "token_estimate": 676,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/compensating-transaction/README.md",
+      "category": "architecture-patterns",
+      "slug": "compensating-transaction",
+      "title": "Compensating Transaction",
+      "triggers": [
+        "readme",
+        "compensating",
+        "transaction"
+      ],
+      "token_estimate": 692,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/competing-consumers/README.md",
+      "category": "architecture-patterns",
+      "slug": "competing-consumers",
+      "title": "Competing Consumers",
+      "triggers": [
+        "readme",
+        "competing",
+        "consumers"
+      ],
+      "token_estimate": 679,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/compute-resource-consolidation/README.md",
+      "category": "architecture-patterns",
+      "slug": "compute-resource-consolidation",
+      "title": "Compute Resource Consolidation",
+      "triggers": [
+        "readme",
+        "compute",
+        "resource",
+        "consolidation"
+      ],
+      "token_estimate": 691,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/cqrs/README.md",
+      "category": "architecture-patterns",
+      "slug": "cqrs",
+      "title": "CQRS",
+      "triggers": [
+        "readme",
+        "cqrs"
+      ],
+      "token_estimate": 799,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/deployment-stamps/README.md",
+      "category": "architecture-patterns",
+      "slug": "deployment-stamps",
+      "title": "Deployment Stamps",
+      "triggers": [
+        "readme",
+        "deployment",
+        "stamps"
+      ],
+      "token_estimate": 686,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/event-sourcing/README.md",
+      "category": "architecture-patterns",
+      "slug": "event-sourcing",
+      "title": "Event Sourcing",
+      "triggers": [
+        "readme",
+        "event",
+        "sourcing"
+      ],
+      "token_estimate": 680,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/external-configuration-store/README.md",
+      "category": "architecture-patterns",
+      "slug": "external-configuration-store",
+      "title": "External Configuration Store",
+      "triggers": [
+        "readme",
+        "external",
+        "configuration",
+        "store"
+      ],
+      "token_estimate": 668,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/federated-identity/README.md",
+      "category": "architecture-patterns",
+      "slug": "federated-identity",
+      "title": "Federated Identity",
+      "triggers": [
+        "readme",
+        "federated",
+        "identity"
+      ],
+      "token_estimate": 660,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/gatekeeper/README.md",
+      "category": "architecture-patterns",
+      "slug": "gatekeeper",
+      "title": "Gatekeeper",
+      "triggers": [
+        "readme",
+        "gatekeeper"
+      ],
+      "token_estimate": 651,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/gateway-aggregation/README.md",
+      "category": "architecture-patterns",
+      "slug": "gateway-aggregation",
+      "title": "Gateway Aggregation",
+      "triggers": [
+        "readme",
+        "gateway",
+        "aggregation"
+      ],
+      "token_estimate": 647,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/gateway-offloading/README.md",
+      "category": "architecture-patterns",
+      "slug": "gateway-offloading",
+      "title": "Gateway Offloading",
+      "triggers": [
+        "readme",
+        "gateway",
+        "offloading"
+      ],
+      "token_estimate": 653,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/gateway-routing/README.md",
+      "category": "architecture-patterns",
+      "slug": "gateway-routing",
+      "title": "Gateway Routing",
+      "triggers": [
+        "readme",
+        "gateway",
+        "routing"
+      ],
+      "token_estimate": 642,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/geode/README.md",
+      "category": "architecture-patterns",
+      "slug": "geode",
+      "title": "Geode",
+      "triggers": [
+        "readme",
+        "geode"
+      ],
+      "token_estimate": 660,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/health-endpoint-monitoring/README.md",
+      "category": "architecture-patterns",
+      "slug": "health-endpoint-monitoring",
+      "title": "Health Endpoint Monitoring",
+      "triggers": [
+        "readme",
+        "health",
+        "endpoint",
+        "monitoring"
+      ],
+      "token_estimate": 677,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/idempotent-consumer/README.md",
+      "category": "architecture-patterns",
+      "slug": "idempotent-consumer",
+      "title": "Idempotent Consumer",
+      "triggers": [
+        "readme",
+        "idempotent",
+        "consumer"
+      ],
+      "token_estimate": 634,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/index-table/README.md",
+      "category": "architecture-patterns",
+      "slug": "index-table",
+      "title": "Index Table",
+      "triggers": [
+        "readme",
+        "index",
+        "table"
+      ],
+      "token_estimate": 646,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/leader-election/README.md",
+      "category": "architecture-patterns",
+      "slug": "leader-election",
+      "title": "Leader Election",
+      "triggers": [
+        "readme",
+        "leader",
+        "election"
+      ],
+      "token_estimate": 630,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/materialized-view/README.md",
+      "category": "architecture-patterns",
+      "slug": "materialized-view",
+      "title": "Materialized View",
+      "triggers": [
+        "readme",
+        "materialized",
+        "view"
+      ],
+      "token_estimate": 644,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/messaging-bridge/README.md",
+      "category": "architecture-patterns",
+      "slug": "messaging-bridge",
+      "title": "Messaging Bridge",
+      "triggers": [
+        "readme",
+        "messaging",
+        "bridge"
+      ],
+      "token_estimate": 639,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/pipes-and-filters/README.md",
+      "category": "architecture-patterns",
+      "slug": "pipes-and-filters",
+      "title": "Pipes and Filters",
+      "triggers": [
+        "readme",
+        "pipes",
+        "and",
+        "filters"
+      ],
+      "token_estimate": 636,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/priority-queue/README.md",
+      "category": "architecture-patterns",
+      "slug": "priority-queue",
+      "title": "Priority Queue",
+      "triggers": [
+        "readme",
+        "priority",
+        "queue"
+      ],
+      "token_estimate": 614,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/publisher-subscriber/README.md",
+      "category": "architecture-patterns",
+      "slug": "publisher-subscriber",
+      "title": "Publisher-Subscriber",
+      "triggers": [
+        "readme",
+        "publisher",
+        "subscriber"
+      ],
+      "token_estimate": 658,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/quarantine/README.md",
+      "category": "architecture-patterns",
+      "slug": "quarantine",
+      "title": "Quarantine",
+      "triggers": [
+        "readme",
+        "quarantine"
+      ],
+      "token_estimate": 635,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/queue-based-load-leveling/README.md",
+      "category": "architecture-patterns",
+      "slug": "queue-based-load-leveling",
+      "title": "Queue-Based Load Leveling",
+      "triggers": [
+        "readme",
+        "queue",
+        "based",
+        "load",
+        "leveling"
+      ],
+      "token_estimate": 738,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/rate-limiting/README.md",
+      "category": "architecture-patterns",
+      "slug": "rate-limiting",
+      "title": "Rate Limiting",
+      "triggers": [
+        "readme",
+        "rate",
+        "limiting"
+      ],
+      "token_estimate": 630,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/retry/README.md",
+      "category": "architecture-patterns",
+      "slug": "retry",
+      "title": "Retry",
+      "triggers": [
+        "readme",
+        "retry"
+      ],
+      "token_estimate": 635,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/saga/README.md",
+      "category": "architecture-patterns",
+      "slug": "saga",
+      "title": "Saga",
+      "triggers": [
+        "readme",
+        "saga"
+      ],
+      "token_estimate": 882,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/scheduler-agent-supervisor/README.md",
+      "category": "architecture-patterns",
+      "slug": "scheduler-agent-supervisor",
+      "title": "Scheduler Agent Supervisor",
+      "triggers": [
+        "readme",
+        "scheduler",
+        "agent",
+        "supervisor"
+      ],
+      "token_estimate": 646,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/sequential-convoy/README.md",
+      "category": "architecture-patterns",
+      "slug": "sequential-convoy",
+      "title": "Sequential Convoy",
+      "triggers": [
+        "readme",
+        "sequential",
+        "convoy"
+      ],
+      "token_estimate": 628,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/sharding/README.md",
+      "category": "architecture-patterns",
+      "slug": "sharding",
+      "title": "Sharding",
+      "triggers": [
+        "readme",
+        "sharding"
+      ],
+      "token_estimate": 624,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/sidecar/README.md",
+      "category": "architecture-patterns",
+      "slug": "sidecar",
+      "title": "Sidecar",
+      "triggers": [
+        "readme",
+        "sidecar"
+      ],
+      "token_estimate": 627,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/static-content-hosting/README.md",
+      "category": "architecture-patterns",
+      "slug": "static-content-hosting",
+      "title": "Static Content Hosting",
+      "triggers": [
+        "readme",
+        "static",
+        "content",
+        "hosting"
+      ],
+      "token_estimate": 601,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/strangler-fig/README.md",
+      "category": "architecture-patterns",
+      "slug": "strangler-fig",
+      "title": "Strangler Fig",
+      "triggers": [
+        "readme",
+        "strangler",
+        "fig"
+      ],
+      "token_estimate": 763,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/throttling/README.md",
+      "category": "architecture-patterns",
+      "slug": "throttling",
+      "title": "Throttling",
+      "triggers": [
+        "readme",
+        "throttling"
+      ],
+      "token_estimate": 634,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "architecture-patterns/valet-key/README.md",
+      "category": "architecture-patterns",
+      "slug": "valet-key",
+      "title": "Valet Key",
+      "triggers": [
+        "readme",
+        "valet",
+        "key"
+      ],
+      "token_estimate": 641,
+      "dependencies": [
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "category": "root",
+      "slug": "architecture",
+      "title": "Architecture — Software Factory All-in-One",
+      "triggers": [
+        "architecture",
+        "software",
+        "factory",
+        "all",
+        "one",
+        "route",
+        "load-on-demand",
+        "budget"
+      ],
+      "token_estimate": 5887,
+      "dependencies": [
+        "scripts/seed.mjs",
+        "07-judgment/README.md",
+        "mcp/server.mjs",
+        "routing-manifest.json",
+        "scripts/build-manifest.mjs",
+        "scripts/check-token-budget.mjs",
+        "00-USAGE.md",
+        "01-STEPS.md",
+        "02-DELIVERY.md",
+        "07-judgment/business-domains.md",
+        "business-domains/README.md",
+        "07-judgment/markets.md",
+        "markets/README.md",
+        "03-PROTOTYPE.md",
+        "07-judgment/stack-selection.md",
+        "templates/README.md",
+        "04-FEATURE_SDLC.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "07-judgment/code-quality.md",
+        "code-quality/README.md",
+        "07-judgment/design-patterns.md",
+        "design-patterns/README.md",
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/README.md",
+        "07-judgment/system-design.md",
+        "system-design/README.md",
+        "07-judgment/languages.md",
+        "languages/README.md",
+        "09-CI-CD.md",
+        "06-LESSONS.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "07-judgment/payments.md",
+        "07-judgment/payment-gateways.md",
+        "07-judgment/booking.md",
+        "07-judgment/integration-engineering.md",
+        "07-judgment/ai-engineering.md",
+        "07-judgment/enterprise-system-design.md",
+        "templates/implementation/github-actions/README.md",
+        "07-judgment/api-readiness.md",
+        "07-judgment/studio-company.md"
+      ]
+    },
+    {
+      "path": "business-domains/ecommerce-retail/README.md",
+      "category": "business-domains",
+      "slug": "ecommerce-retail",
+      "title": "E-commerce and retail",
+      "triggers": [
+        "readme",
+        "commerce",
+        "and",
+        "retail"
+      ],
+      "token_estimate": 2616,
+      "dependencies": [
+        "07-judgment/business-domains.md",
+        "business-domains/README.md",
+        "07-judgment/payments.md",
+        "07-judgment/system-design.md",
+        "07-judgment/config-migration.md",
+        "07-judgment/payment-gateways.md",
+        "07-judgment/booking.md",
+        "07-judgment/database-engineering.md",
+        "system-design/leaderboard-ranking/README.md",
+        "system-design/caching/README.md"
+      ]
+    },
+    {
+      "path": "business-domains/edtech/README.md",
+      "category": "business-domains",
+      "slug": "edtech",
+      "title": "Education technology",
+      "triggers": [
+        "readme",
+        "education",
+        "technology"
+      ],
+      "token_estimate": 2242,
+      "dependencies": [
+        "07-judgment/business-domains.md",
+        "business-domains/README.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "07-judgment/threat-modeling.md",
+        "07-judgment/languages.md",
+        "business-domains/telecom-media/README.md",
+        "07-judgment/ai-engineering.md"
+      ]
+    },
+    {
+      "path": "business-domains/erp-enterprise/README.md",
+      "category": "business-domains",
+      "slug": "erp-enterprise",
+      "title": "ERP and enterprise systems",
+      "triggers": [
+        "readme",
+        "erp",
+        "and",
+        "enterprise",
+        "systems"
+      ],
+      "token_estimate": 2283,
+      "dependencies": [
+        "07-judgment/business-domains.md",
+        "business-domains/README.md",
+        "07-judgment/packages.md",
+        "07-judgment/enterprise-system-design.md",
+        "07-judgment/database-engineering.md",
+        "business-domains/saas-b2b/README.md",
+        "business-domains/fintech-banking/README.md"
+      ]
+    },
+    {
+      "path": "business-domains/fintech-banking/README.md",
+      "category": "business-domains",
+      "slug": "fintech-banking",
+      "title": "Fintech and banking",
+      "triggers": [
+        "readme",
+        "fintech",
+        "and",
+        "banking"
+      ],
+      "token_estimate": 2919,
+      "dependencies": [
+        "07-judgment/business-domains.md",
+        "business-domains/README.md",
+        "07-judgment/payments.md",
+        "07-judgment/architecture-patterns.md",
+        "07-judgment/integration-engineering.md",
+        "07-judgment/payment-gateways.md",
+        "07-judgment/database-engineering.md",
+        "07-judgment/enterprise-system-design.md",
+        "07-judgment/threat-modeling.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "system-design/account-insights/README.md"
+      ]
+    },
+    {
+      "path": "business-domains/healthtech-medical/README.md",
+      "category": "business-domains",
+      "slug": "healthtech-medical",
+      "title": "Health and medical",
+      "triggers": [
+        "readme",
+        "health",
+        "and",
+        "medical"
+      ],
+      "token_estimate": 2534,
+      "dependencies": [
+        "07-judgment/business-domains.md",
+        "business-domains/README.md",
+        "07-judgment/booking.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "07-judgment/threat-modeling.md",
+        "07-judgment/ai-engineering.md",
+        "business-domains/proptech-travel/README.md"
+      ]
+    },
+    {
+      "path": "business-domains/logistics-supply-chain/README.md",
+      "category": "business-domains",
+      "slug": "logistics-supply-chain",
+      "title": "Logistics and supply chain",
+      "triggers": [
+        "readme",
+        "logistics",
+        "and",
+        "supply",
+        "chain"
+      ],
+      "token_estimate": 2350,
+      "dependencies": [
+        "07-judgment/business-domains.md",
+        "business-domains/README.md",
+        "07-judgment/integration-engineering.md",
+        "system-design/asynchronism/README.md",
+        "system-design/consistency-models/README.md",
+        "system-design/caching/README.md",
+        "07-judgment/database-engineering.md",
+        "business-domains/ecommerce-retail/README.md"
+      ]
+    },
+    {
+      "path": "business-domains/proptech-travel/README.md",
+      "category": "business-domains",
+      "slug": "proptech-travel",
+      "title": "Property and travel",
+      "triggers": [
+        "readme",
+        "property",
+        "and",
+        "travel"
+      ],
+      "token_estimate": 2436,
+      "dependencies": [
+        "07-judgment/business-domains.md",
+        "business-domains/README.md",
+        "07-judgment/booking.md",
+        "07-judgment/integration-engineering.md",
+        "07-judgment/payments.md",
+        "07-judgment/payment-gateways.md",
+        "business-domains/ecommerce-retail/README.md"
+      ]
+    },
+    {
+      "path": "business-domains/saas-b2b/README.md",
+      "category": "business-domains",
+      "slug": "saas-b2b",
+      "title": "Business software as a service",
+      "triggers": [
+        "readme",
+        "business",
+        "software",
+        "service"
+      ],
+      "token_estimate": 2543,
+      "dependencies": [
+        "07-judgment/business-domains.md",
+        "business-domains/README.md",
+        "07-judgment/architecture-patterns.md",
+        "07-judgment/payments.md",
+        "07-judgment/api-design.md",
+        "07-judgment/api-clients.md",
+        "07-judgment/threat-modeling.md",
+        "07-judgment/database-engineering.md",
+        "business-domains/erp-enterprise/README.md",
+        "architecture-patterns/README.md"
+      ]
+    },
+    {
+      "path": "business-domains/telecom-media/README.md",
+      "category": "business-domains",
+      "slug": "telecom-media",
+      "title": "Telecom and media",
+      "triggers": [
+        "readme",
+        "telecom",
+        "and",
+        "media"
+      ],
+      "token_estimate": 2269,
+      "dependencies": [
+        "07-judgment/business-domains.md",
+        "business-domains/README.md",
+        "system-design/activity-feed/README.md",
+        "system-design/cdn/README.md",
+        "system-design/asynchronism/README.md",
+        "system-design/latency-vs-throughput/README.md",
+        "business-domains/saas-b2b/README.md",
+        "business-domains/fintech-banking/README.md"
+      ]
+    },
+    {
+      "path": "code-quality/code-smells-and-refactoring/README.md",
+      "category": "code-quality",
+      "slug": "code-smells-and-refactoring",
+      "title": "Code smells and refactoring",
+      "triggers": [
+        "readme",
+        "code",
+        "smells",
+        "and",
+        "refactoring"
+      ],
+      "token_estimate": 1041,
+      "dependencies": [
+        "07-judgment/code-quality.md",
+        "code-quality/README.md",
+        "code-quality/functions/README.md",
+        "code-quality/object-oriented-design/README.md",
+        "code-quality/cohesion-and-coupling/README.md",
+        "architecture-patterns/strangler-fig/README.md"
+      ]
+    },
+    {
+      "path": "code-quality/cohesion-and-coupling/README.md",
+      "category": "code-quality",
+      "slug": "cohesion-and-coupling",
+      "title": "Cohesion, coupling, DRY, KISS and YAGNI",
+      "triggers": [
+        "readme",
+        "cohesion",
+        "coupling",
+        "dry",
+        "kiss",
+        "and",
+        "yagni"
+      ],
+      "token_estimate": 1034,
+      "dependencies": [
+        "07-judgment/code-quality.md",
+        "code-quality/README.md",
+        "code-quality/separation-of-concerns/README.md",
+        "code-quality/object-oriented-design/README.md",
+        "07-judgment/packages.md"
+      ]
+    },
+    {
+      "path": "code-quality/comments-and-documentation/README.md",
+      "category": "code-quality",
+      "slug": "comments-and-documentation",
+      "title": "Comments, documentation and formatting",
+      "triggers": [
+        "readme",
+        "comments",
+        "documentation",
+        "and",
+        "formatting"
+      ],
+      "token_estimate": 857,
+      "dependencies": [
+        "07-judgment/code-quality.md",
+        "code-quality/README.md",
+        "code-quality/naming/README.md",
+        "code-quality/maintainability/README.md",
+        "07-judgment/sad-adr.md"
+      ]
+    },
+    {
+      "path": "code-quality/concurrency/README.md",
+      "category": "code-quality",
+      "slug": "concurrency",
+      "title": "Concurrency",
+      "triggers": [
+        "readme",
+        "concurrency"
+      ],
+      "token_estimate": 988,
+      "dependencies": [
+        "07-judgment/code-quality.md",
+        "code-quality/README.md",
+        "07-judgment/database-engineering.md",
+        "07-judgment/enterprise-system-design.md",
+        "07-judgment/booking.md",
+        "code-quality/immutability-and-state/README.md"
+      ]
+    },
+    {
+      "path": "code-quality/error-handling/README.md",
+      "category": "code-quality",
+      "slug": "error-handling",
+      "title": "Error handling",
+      "triggers": [
+        "readme",
+        "error",
+        "handling"
+      ],
+      "token_estimate": 1033,
+      "dependencies": [
+        "07-judgment/code-quality.md",
+        "code-quality/README.md",
+        "code-quality/concurrency/README.md",
+        "code-quality/secure-coding/README.md",
+        "code-quality/logging-and-configuration/README.md",
+        "07-judgment/api-design.md"
+      ]
+    },
+    {
+      "path": "code-quality/functions/README.md",
+      "category": "code-quality",
+      "slug": "functions",
+      "title": "Functions",
+      "triggers": [
+        "readme",
+        "functions"
+      ],
+      "token_estimate": 970,
+      "dependencies": [
+        "07-judgment/code-quality.md",
+        "code-quality/README.md",
+        "code-quality/naming/README.md",
+        "code-quality/error-handling/README.md",
+        "code-quality/immutability-and-state/README.md",
+        "code-quality/code-smells-and-refactoring/README.md"
+      ]
+    },
+    {
+      "path": "code-quality/immutability-and-state/README.md",
+      "category": "code-quality",
+      "slug": "immutability-and-state",
+      "title": "Immutability and state",
+      "triggers": [
+        "readme",
+        "immutability",
+        "and",
+        "state"
+      ],
+      "token_estimate": 930,
+      "dependencies": [
+        "07-judgment/code-quality.md",
+        "code-quality/README.md",
+        "code-quality/concurrency/README.md",
+        "code-quality/object-oriented-design/README.md",
+        "code-quality/testability-and-tests/README.md"
+      ]
+    },
+    {
+      "path": "code-quality/logging-and-configuration/README.md",
+      "category": "code-quality",
+      "slug": "logging-and-configuration",
+      "title": "Logging, observability and configuration",
+      "triggers": [
+        "readme",
+        "logging",
+        "observability",
+        "and",
+        "configuration"
+      ],
+      "token_estimate": 983,
+      "dependencies": [
+        "07-judgment/code-quality.md",
+        "code-quality/README.md",
+        "code-quality/error-handling/README.md",
+        "code-quality/secure-coding/README.md",
+        "07-judgment/incident-response.md",
+        "07-judgment/test-environments.md"
+      ]
+    },
+    {
+      "path": "code-quality/maintainability/README.md",
+      "category": "code-quality",
+      "slug": "maintainability",
+      "title": "Maintainability",
+      "triggers": [
+        "readme",
+        "maintainability"
+      ],
+      "token_estimate": 959,
+      "dependencies": [
+        "07-judgment/code-quality.md",
+        "code-quality/README.md",
+        "07-judgment/packages.md",
+        "code-quality/comments-and-documentation/README.md",
+        "code-quality/cohesion-and-coupling/README.md",
+        "07-judgment/sad-adr.md",
+        "technologies/README.md"
+      ]
+    },
+    {
+      "path": "code-quality/naming/README.md",
+      "category": "code-quality",
+      "slug": "naming",
+      "title": "Naming",
+      "triggers": [
+        "readme",
+        "naming"
+      ],
+      "token_estimate": 924,
+      "dependencies": [
+        "07-judgment/code-quality.md",
+        "code-quality/README.md",
+        "code-quality/functions/README.md",
+        "07-judgment/business-domains.md"
+      ]
+    },
+    {
+      "path": "code-quality/object-oriented-design/README.md",
+      "category": "code-quality",
+      "slug": "object-oriented-design",
+      "title": "Object-oriented design",
+      "triggers": [
+        "readme",
+        "object",
+        "oriented",
+        "design"
+      ],
+      "token_estimate": 1069,
+      "dependencies": [
+        "07-judgment/code-quality.md",
+        "code-quality/README.md",
+        "code-quality/solid/README.md",
+        "code-quality/immutability-and-state/README.md",
+        "design-patterns/README.md",
+        "07-judgment/business-domains.md"
+      ]
+    },
+    {
+      "path": "code-quality/scalability-and-performance/README.md",
+      "category": "code-quality",
+      "slug": "scalability-and-performance",
+      "title": "Scalability and performance in code",
+      "triggers": [
+        "readme",
+        "scalability",
+        "and",
+        "performance",
+        "code"
+      ],
+      "token_estimate": 1032,
+      "dependencies": [
+        "07-judgment/code-quality.md",
+        "code-quality/README.md",
+        "07-judgment/dsa-performance.md",
+        "07-judgment/database-engineering.md",
+        "07-judgment/system-design.md",
+        "code-quality/concurrency/README.md"
+      ]
+    },
+    {
+      "path": "code-quality/secure-coding/README.md",
+      "category": "code-quality",
+      "slug": "secure-coding",
+      "title": "Secure coding",
+      "triggers": [
+        "readme",
+        "secure",
+        "coding"
+      ],
+      "token_estimate": 1067,
+      "dependencies": [
+        "07-judgment/code-quality.md",
+        "code-quality/README.md",
+        "07-judgment/threat-modeling.md",
+        "code-quality/error-handling/README.md",
+        "code-quality/logging-and-configuration/README.md",
+        "07-judgment/ai-engineering.md"
+      ]
+    },
+    {
+      "path": "code-quality/separation-of-concerns/README.md",
+      "category": "code-quality",
+      "slug": "separation-of-concerns",
+      "title": "Separation of concerns",
+      "triggers": [
+        "readme",
+        "separation",
+        "concerns"
+      ],
+      "token_estimate": 1144,
+      "dependencies": [
+        "07-judgment/code-quality.md",
+        "code-quality/README.md",
+        "code-quality/solid/README.md",
+        "code-quality/cohesion-and-coupling/README.md",
+        "07-judgment/enterprise-system-design.md",
+        "07-judgment/business-domains.md"
+      ]
+    },
+    {
+      "path": "code-quality/solid/README.md",
+      "category": "code-quality",
+      "slug": "solid",
+      "title": "SOLID principles",
+      "triggers": [
+        "readme",
+        "solid",
+        "principles"
+      ],
+      "token_estimate": 1094,
+      "dependencies": [
+        "07-judgment/code-quality.md",
+        "code-quality/README.md",
+        "code-quality/separation-of-concerns/README.md",
+        "code-quality/object-oriented-design/README.md",
+        "07-judgment/design-patterns.md"
+      ]
+    },
+    {
+      "path": "code-quality/testability-and-tests/README.md",
+      "category": "code-quality",
+      "slug": "testability-and-tests",
+      "title": "Testability and tests",
+      "triggers": [
+        "readme",
+        "testability",
+        "and",
+        "tests"
+      ],
+      "token_estimate": 1048,
+      "dependencies": [
+        "07-judgment/code-quality.md",
+        "code-quality/README.md",
+        "07-judgment/verification-engineering.md",
+        "07-judgment/playwright-e2e.md",
+        "code-quality/immutability-and-state/README.md",
+        "code-quality/solid/README.md"
+      ]
+    },
+    {
+      "path": "company/backend-engineer/README.md",
+      "category": "company",
+      "slug": "backend-engineer",
+      "title": "Backend engineer",
+      "triggers": [
+        "readme",
+        "backend",
+        "engineer"
+      ],
+      "token_estimate": 885,
+      "dependencies": [
+        "company/backend-engineer/playbook.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "04-FEATURE_SDLC.md",
+        "07-judgment/api-design.md",
+        "07-judgment/api-readiness.md",
+        "07-judgment/api-clients.md",
+        "07-judgment/integration-engineering.md",
+        "07-judgment/payments.md",
+        "07-judgment/booking.md",
+        "07-judgment/ai-engineering.md",
+        "07-judgment/dsa-performance.md",
+        "07-judgment/database-engineering.md",
+        "07-judgment/enterprise-system-design.md",
+        "templates/docs/backend/TESTING.md",
+        "templates/docs/API_CONTRACT.md",
+        "technologies/README.md"
+      ]
+    },
+    {
+      "path": "company/business-analyst/README.md",
+      "category": "company",
+      "slug": "business-analyst",
+      "title": "Business / systems analyst",
+      "triggers": [
+        "readme",
+        "business",
+        "systems",
+        "analyst"
+      ],
+      "token_estimate": 770,
+      "dependencies": [
+        "company/business-analyst/playbook.md",
+        "01-STEPS.md",
+        "04-FEATURE_SDLC.md",
+        "07-judgment/api-design.md",
+        "07-judgment/verification-engineering.md",
+        "templates/docs/SRS.md",
+        "templates/docs/PRD.md",
+        "templates/docs/API_CONTRACT.md"
+      ]
+    },
+    {
+      "path": "company/customer-success/README.md",
+      "category": "company",
+      "slug": "customer-success",
+      "title": "Customer support / success",
+      "triggers": [
+        "readme",
+        "customer",
+        "support",
+        "success"
+      ],
+      "token_estimate": 757,
+      "dependencies": [
+        "company/customer-success/playbook.md",
+        "07-judgment/incident-response.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "07-judgment/payments.md",
+        "06-LESSONS.md",
+        "templates/docs/COMPLIANCE.md"
+      ]
+    },
+    {
+      "path": "company/devops-engineer/README.md",
+      "category": "company",
+      "slug": "devops-engineer",
+      "title": "DevOps / cloud engineer",
+      "triggers": [
+        "readme",
+        "devops",
+        "cloud",
+        "engineer"
+      ],
+      "token_estimate": 853,
+      "dependencies": [
+        "company/devops-engineer/playbook.md",
+        "09-CI-CD.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "07-judgment/test-environments.md",
+        "07-judgment/ci-hardening.md",
+        "07-judgment/incident-response.md",
+        "07-judgment/api-readiness.md",
+        "07-judgment/packages.md",
+        "templates/implementation/github-actions/README.md",
+        "templates/implementation/docker",
+        "templates/docs/DEPLOYMENT.md",
+        "templates/docs/DOCKER.md"
+      ]
+    },
+    {
+      "path": "company/finance-legal/README.md",
+      "category": "company",
+      "slug": "finance-legal",
+      "title": "Finance & legal",
+      "triggers": [
+        "readme",
+        "finance",
+        "legal"
+      ],
+      "token_estimate": 978,
+      "dependencies": [
+        "company/finance-legal/playbook.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "07-judgment/payments.md",
+        "07-judgment/payment-gateways.md",
+        "07-judgment/packages.md",
+        "07-judgment/ai-engineering.md",
+        "07-judgment/incident-response.md",
+        "templates/docs/COMPLIANCE.md",
+        "templates/docs/BRD.md",
+        "templates/LICENSE.template"
+      ]
+    },
+    {
+      "path": "company/frontend-engineer/README.md",
+      "category": "company",
+      "slug": "frontend-engineer",
+      "title": "Frontend engineer",
+      "triggers": [
+        "readme",
+        "frontend",
+        "engineer"
+      ],
+      "token_estimate": 782,
+      "dependencies": [
+        "company/frontend-engineer/playbook.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "04-FEATURE_SDLC.md",
+        "07-judgment/cross-surface-compatibility.md",
+        "07-judgment/playwright-e2e.md",
+        "07-judgment/languages.md",
+        "07-judgment/seo-geo.md",
+        "07-judgment/human-code-review.md",
+        "07-judgment/context7-docs.md",
+        "templates/docs/frontend/TESTING.md",
+        "templates/docs/frontend/ARCHITECTURE.md",
+        "technologies/README.md"
+      ]
+    },
+    {
+      "path": "company/growth-marketer/README.md",
+      "category": "company",
+      "slug": "growth-marketer",
+      "title": "Growth / product marketer",
+      "triggers": [
+        "readme",
+        "growth",
+        "product",
+        "marketer"
+      ],
+      "token_estimate": 774,
+      "dependencies": [
+        "company/growth-marketer/playbook.md",
+        "07-judgment/seo-geo.md",
+        "07-judgment/competitor-recon.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "07-judgment/payments.md",
+        "templates/docs/SEO.md",
+        "templates/docs/frontend/SEO.md",
+        "templates/docs/competitor-recon.md"
+      ]
+    },
+    {
+      "path": "company/product-manager/README.md",
+      "category": "company",
+      "slug": "product-manager",
+      "title": "Product manager",
+      "triggers": [
+        "readme",
+        "product",
+        "manager"
+      ],
+      "token_estimate": 786,
+      "dependencies": [
+        "company/product-manager/playbook.md",
+        "01-STEPS.md",
+        "02-DELIVERY.md",
+        "04-FEATURE_SDLC.md",
+        "07-judgment/competitor-recon.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "07-judgment/software-factory.md",
+        "templates/requirements.md",
+        "templates/docs/PRD.md",
+        "templates/docs/BRD.md"
+      ]
+    },
+    {
+      "path": "company/qa-engineer/README.md",
+      "category": "company",
+      "slug": "qa-engineer",
+      "title": "QA / test engineer",
+      "triggers": [
+        "readme",
+        "test",
+        "engineer"
+      ],
+      "token_estimate": 793,
+      "dependencies": [
+        "company/qa-engineer/playbook.md",
+        "07-judgment/verification-engineering.md",
+        "07-judgment/playwright-e2e.md",
+        "07-judgment/api-readiness.md",
+        "07-judgment/cross-surface-compatibility.md",
+        "04-FEATURE_SDLC.md",
+        "templates/docs/frontend/TESTING.md",
+        "templates/docs/backend/TESTING.md",
+        "templates/docs/TESTSPRITE.md",
+        "templates/implementation/scripts/prove-test.mjs"
+      ]
+    },
+    {
+      "path": "company/security-engineer/README.md",
+      "category": "company",
+      "slug": "security-engineer",
+      "title": "Security engineer",
+      "triggers": [
+        "readme",
+        "security",
+        "engineer"
+      ],
+      "token_estimate": 822,
+      "dependencies": [
+        "company/security-engineer/playbook.md",
+        "07-judgment/threat-modeling.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "07-judgment/ci-hardening.md",
+        "07-judgment/api-design.md",
+        "07-judgment/payments.md",
+        "07-judgment/ai-engineering.md",
+        "07-judgment/packages.md",
+        "07-judgment/incident-response.md",
+        "templates/docs/SECURITY.md",
+        "templates/docs/COMPLIANCE.md"
+      ]
+    },
+    {
+      "path": "company/software-architect/README.md",
+      "category": "company",
+      "slug": "software-architect",
+      "title": "Software architect",
+      "triggers": [
+        "readme",
+        "software",
+        "architect"
+      ],
+      "token_estimate": 862,
+      "dependencies": [
+        "company/software-architect/playbook.md",
+        "07-judgment/stack-selection.md",
+        "07-judgment/sad-adr.md",
+        "07-judgment/architecture-patterns.md",
+        "07-judgment/system-design.md",
+        "07-judgment/design-patterns.md",
+        "07-judgment/api-design.md",
+        "07-judgment/enterprise-system-design.md",
+        "07-judgment/dsa-performance.md",
+        "architecture-patterns/README.md",
+        "system-design/README.md",
+        "design-patterns/README.md",
+        "technologies/README.md"
+      ]
+    },
+    {
+      "path": "company/ux-ui-designer/README.md",
+      "category": "company",
+      "slug": "ux-ui-designer",
+      "title": "UX/UI designer",
+      "triggers": [
+        "readme",
+        "designer"
+      ],
+      "token_estimate": 828,
+      "dependencies": [
+        "company/ux-ui-designer/playbook.md",
+        "03-PROTOTYPE.md",
+        "02-DELIVERY.md",
+        "07-judgment/languages.md",
+        "07-judgment/competitor-recon.md",
+        "07-judgment/seo-geo.md",
+        "templates/project-ui"
+      ]
+    },
+    {
+      "path": "design-patterns/abstract-factory/README.md",
+      "category": "design-patterns",
+      "slug": "abstract-factory",
+      "title": "Abstract Factory",
+      "triggers": [
+        "readme",
+        "abstract",
+        "factory"
+      ],
+      "token_estimate": 3459,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "design-patterns/factory-method",
+        "technologies/laravel",
+        "technologies/php",
+        "technologies/javascript",
+        "design-patterns/builder",
+        "design-patterns/singleton"
+      ]
+    },
+    {
+      "path": "design-patterns/adapter/README.md",
+      "category": "design-patterns",
+      "slug": "adapter",
+      "title": "Adapter",
+      "triggers": [
+        "readme",
+        "adapter"
+      ],
+      "token_estimate": 2614,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "design-patterns/facade/README.md",
+        "design-patterns/decorator/README.md",
+        "technologies/laravel/README.md",
+        "technologies/php/README.md",
+        "technologies/javascript/README.md",
+        "design-patterns/proxy/README.md",
+        "design-patterns/bridge/README.md"
+      ]
+    },
+    {
+      "path": "design-patterns/bridge/README.md",
+      "category": "design-patterns",
+      "slug": "bridge",
+      "title": "Bridge",
+      "triggers": [
+        "readme",
+        "bridge"
+      ],
+      "token_estimate": 2418,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "design-patterns/adapter/README.md",
+        "technologies/laravel/README.md",
+        "technologies/php/README.md",
+        "technologies/javascript/README.md",
+        "design-patterns/facade/README.md"
+      ]
+    },
+    {
+      "path": "design-patterns/builder/README.md",
+      "category": "design-patterns",
+      "slug": "builder",
+      "title": "Builder",
+      "triggers": [
+        "readme",
+        "builder"
+      ],
+      "token_estimate": 3195,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "design-patterns/prototype",
+        "technologies/laravel",
+        "technologies/php",
+        "technologies/javascript",
+        "design-patterns/abstract-factory",
+        "design-patterns/factory-method"
+      ]
+    },
+    {
+      "path": "design-patterns/chain-of-responsibility/README.md",
+      "category": "design-patterns",
+      "slug": "chain-of-responsibility",
+      "title": "Chain of Responsibility",
+      "triggers": [
+        "readme",
+        "chain",
+        "responsibility"
+      ],
+      "token_estimate": 2880,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "design-patterns/decorator/README.md",
+        "design-patterns/proxy/README.md"
+      ]
+    },
+    {
+      "path": "design-patterns/command/README.md",
+      "category": "design-patterns",
+      "slug": "command",
+      "title": "Command",
+      "triggers": [
+        "readme",
+        "command"
+      ],
+      "token_estimate": 2725,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "design-patterns/strategy/README.md",
+        "design-patterns/memento/README.md"
+      ]
+    },
+    {
+      "path": "design-patterns/composite/README.md",
+      "category": "design-patterns",
+      "slug": "composite",
+      "title": "Composite",
+      "triggers": [
+        "readme",
+        "composite"
+      ],
+      "token_estimate": 2180,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "design-patterns/decorator/README.md",
+        "technologies/laravel/README.md",
+        "technologies/php/README.md",
+        "technologies/javascript/README.md",
+        "design-patterns/flyweight/README.md"
+      ]
+    },
+    {
+      "path": "design-patterns/decorator/README.md",
+      "category": "design-patterns",
+      "slug": "decorator",
+      "title": "Decorator",
+      "triggers": [
+        "readme",
+        "decorator"
+      ],
+      "token_estimate": 2174,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "design-patterns/adapter/README.md",
+        "design-patterns/proxy/README.md",
+        "technologies/laravel/README.md",
+        "technologies/php/README.md",
+        "technologies/javascript/README.md",
+        "design-patterns/composite/README.md"
+      ]
+    },
+    {
+      "path": "design-patterns/facade/README.md",
+      "category": "design-patterns",
+      "slug": "facade",
+      "title": "Facade",
+      "triggers": [
+        "readme",
+        "facade"
+      ],
+      "token_estimate": 2034,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "design-patterns/adapter/README.md",
+        "design-patterns/bridge/README.md",
+        "technologies/laravel/README.md",
+        "technologies/php/README.md",
+        "technologies/javascript/README.md",
+        "design-patterns/mediator/README.md"
+      ]
+    },
+    {
+      "path": "design-patterns/factory-method/README.md",
+      "category": "design-patterns",
+      "slug": "factory-method",
+      "title": "Factory Method",
+      "triggers": [
+        "readme",
+        "factory",
+        "method"
+      ],
+      "token_estimate": 3428,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "technologies/laravel",
+        "technologies/php",
+        "technologies/javascript",
+        "design-patterns/abstract-factory",
+        "design-patterns/builder"
+      ]
+    },
+    {
+      "path": "design-patterns/flyweight/README.md",
+      "category": "design-patterns",
+      "slug": "flyweight",
+      "title": "Flyweight",
+      "triggers": [
+        "readme",
+        "flyweight"
+      ],
+      "token_estimate": 3595,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "technologies/laravel",
+        "technologies/php",
+        "technologies/javascript",
+        "design-patterns/singleton",
+        "design-patterns/composite",
+        "design-patterns/proxy"
+      ]
+    },
+    {
+      "path": "design-patterns/iterator/README.md",
+      "category": "design-patterns",
+      "slug": "iterator",
+      "title": "Iterator",
+      "triggers": [
+        "readme",
+        "iterator"
+      ],
+      "token_estimate": 2507,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "design-patterns/composite/README.md",
+        "design-patterns/visitor/README.md"
+      ]
+    },
+    {
+      "path": "design-patterns/mediator/README.md",
+      "category": "design-patterns",
+      "slug": "mediator",
+      "title": "Mediator",
+      "triggers": [
+        "readme",
+        "mediator"
+      ],
+      "token_estimate": 2713,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "design-patterns/observer/README.md",
+        "design-patterns/facade/README.md"
+      ]
+    },
+    {
+      "path": "design-patterns/memento/README.md",
+      "category": "design-patterns",
+      "slug": "memento",
+      "title": "Memento",
+      "triggers": [
+        "readme",
+        "memento"
+      ],
+      "token_estimate": 3650,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "technologies/laravel",
+        "technologies/php",
+        "technologies/javascript",
+        "design-patterns/prototype",
+        "design-patterns/state"
+      ]
+    },
+    {
+      "path": "design-patterns/observer/README.md",
+      "category": "design-patterns",
+      "slug": "observer",
+      "title": "Observer",
+      "triggers": [
+        "readme",
+        "observer"
+      ],
+      "token_estimate": 3012,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "technologies/laravel",
+        "technologies/javascript",
+        "design-patterns/mediator/README.md",
+        "design-patterns/chain-of-responsibility/README.md"
+      ]
+    },
+    {
+      "path": "design-patterns/prototype/README.md",
+      "category": "design-patterns",
+      "slug": "prototype",
+      "title": "Prototype",
+      "triggers": [
+        "readme",
+        "prototype"
+      ],
+      "token_estimate": 2772,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "technologies/laravel",
+        "technologies/php",
+        "technologies/javascript",
+        "design-patterns/builder",
+        "design-patterns/factory-method"
+      ]
+    },
+    {
+      "path": "design-patterns/proxy/README.md",
+      "category": "design-patterns",
+      "slug": "proxy",
+      "title": "Proxy",
+      "triggers": [
+        "readme",
+        "proxy"
+      ],
+      "token_estimate": 3440,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "design-patterns/decorator",
+        "design-patterns/adapter",
+        "technologies/laravel",
+        "technologies/php",
+        "technologies/javascript",
+        "design-patterns/facade",
+        "design-patterns/flyweight"
+      ]
+    },
+    {
+      "path": "design-patterns/singleton/README.md",
+      "category": "design-patterns",
+      "slug": "singleton",
+      "title": "Singleton",
+      "triggers": [
+        "readme",
+        "singleton"
+      ],
+      "token_estimate": 3482,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "technologies/laravel",
+        "technologies/php",
+        "technologies/javascript",
+        "design-patterns/abstract-factory",
+        "design-patterns/factory-method",
+        "design-patterns/flyweight"
+      ]
+    },
+    {
+      "path": "design-patterns/state/README.md",
+      "category": "design-patterns",
+      "slug": "state",
+      "title": "State",
+      "triggers": [
+        "readme",
+        "state"
+      ],
+      "token_estimate": 2738,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "technologies/laravel",
+        "technologies/javascript",
+        "design-patterns/strategy/README.md",
+        "design-patterns/template-method/README.md"
+      ]
+    },
+    {
+      "path": "design-patterns/strategy/README.md",
+      "category": "design-patterns",
+      "slug": "strategy",
+      "title": "Strategy",
+      "triggers": [
+        "readme",
+        "strategy"
+      ],
+      "token_estimate": 2680,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "technologies/javascript",
+        "technologies/laravel",
+        "design-patterns/state/README.md",
+        "design-patterns/template-method/README.md",
+        "design-patterns/command/README.md"
+      ]
+    },
+    {
+      "path": "design-patterns/template-method/README.md",
+      "category": "design-patterns",
+      "slug": "template-method",
+      "title": "Template Method",
+      "triggers": [
+        "readme",
+        "template",
+        "method"
+      ],
+      "token_estimate": 2586,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "technologies/laravel",
+        "technologies/javascript",
+        "design-patterns/strategy/README.md",
+        "design-patterns/factory-method/README.md"
+      ]
+    },
+    {
+      "path": "design-patterns/visitor/README.md",
+      "category": "design-patterns",
+      "slug": "visitor",
+      "title": "Visitor",
+      "triggers": [
+        "readme",
+        "visitor"
+      ],
+      "token_estimate": 3605,
+      "dependencies": [
+        "07-judgment/design-patterns.md",
+        "technologies/laravel",
+        "technologies/php",
+        "technologies/javascript",
+        "design-patterns/strategy",
+        "design-patterns/composite"
+      ]
+    },
+    {
+      "path": "freelance/platforms/freelancer/README.md",
+      "category": "freelance-platforms",
+      "slug": "freelancer",
+      "title": "Freelancer.com",
+      "triggers": [
+        "readme",
+        "freelancer.com"
+      ],
+      "token_estimate": 2285,
+      "dependencies": [
+        "07-judgment/freelance.md"
+      ]
+    },
+    {
+      "path": "freelance/platforms/mostaql/README.md",
+      "category": "freelance-platforms",
+      "slug": "mostaql",
+      "title": "Mostaql",
+      "triggers": [
+        "readme",
+        "mostaql"
+      ],
+      "token_estimate": 1949,
+      "dependencies": [
+        "07-judgment/freelance.md"
+      ]
+    },
+    {
+      "path": "freelance/projects/licensed-gambling-payment-integration/README.md",
+      "category": "freelance-projects",
+      "slug": "licensed-gambling-payment-integration",
+      "title": "Licensed gambling payment-gateway integration",
+      "triggers": [
+        "readme",
+        "licensed",
+        "gambling",
+        "payment",
+        "gateway",
+        "integration"
+      ],
+      "token_estimate": 2411,
+      "dependencies": [
+        "07-judgment/freelance.md",
+        "07-judgment/payments.md",
+        "07-judgment/payment-gateways.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "07-judgment/markets.md",
+        "07-judgment/integration-engineering.md",
+        "technologies/README.md",
+        "freelance/platforms/freelancer/README.md"
+      ]
+    },
+    {
+      "path": "freelance/projects/multi-tenant-hrms-saas/README.md",
+      "category": "freelance-projects",
+      "slug": "multi-tenant-hrms-saas",
+      "title": "Multi-tenant HRMS SaaS",
+      "triggers": [
+        "readme",
+        "multi",
+        "tenant",
+        "hrms",
+        "saas"
+      ],
+      "token_estimate": 2496,
+      "dependencies": [
+        "07-judgment/freelance.md",
+        "business-domains/saas-b2b/README.md",
+        "business-domains/erp-enterprise/README.md",
+        "07-judgment/payments.md",
+        "07-judgment/data-protection.md",
+        "freelance/platforms/freelancer/README.md",
+        "technologies/README.md",
+        "07-judgment/api-design.md",
+        "07-judgment/database-engineering.md",
+        "07-judgment/enterprise-system-design.md",
+        "07-judgment/payment-gateways.md",
+        "07-judgment/compliance-ethics-risk.md"
+      ]
+    },
+    {
+      "path": "freelance/projects/nextjs-react-frontend-platform/README.md",
+      "category": "freelance-projects",
+      "slug": "nextjs-react-frontend-platform",
+      "title": "Next.js / React frontend platform UI",
+      "triggers": [
+        "readme",
+        "next.js",
+        "react",
+        "frontend",
+        "platform"
+      ],
+      "token_estimate": 2868,
+      "dependencies": [
+        "07-judgment/freelance.md",
+        "07-judgment/api-design.md",
+        "languages/arabic/README.md",
+        "technologies/nextjs/README.md",
+        "07-judgment/cross-surface-compatibility.md",
+        "07-judgment/seo-geo.md",
+        "freelance/platforms/mostaql/README.md",
+        "07-judgment/code-quality.md",
+        "07-judgment/verification-engineering.md",
+        "03-PROTOTYPE.md"
+      ]
+    },
+    {
+      "path": "freelance/projects/nphies-insurance-integration/README.md",
+      "category": "freelance-projects",
+      "slug": "nphies-insurance-integration",
+      "title": "NPHIES insurance integration",
+      "triggers": [
+        "readme",
+        "nphies",
+        "insurance",
+        "integration"
+      ],
+      "token_estimate": 4110,
+      "dependencies": [
+        "07-judgment/freelance.md",
+        "freelance/platforms/mostaql/README.md",
+        "07-judgment/integration-engineering.md",
+        "business-domains/healthtech-medical/README.md",
+        "markets/gulf-gcc/README.md",
+        "07-judgment/data-protection.md",
+        "technologies/aspnet-core/README.md",
+        "technologies/csharp/README.md"
+      ]
+    },
+    {
+      "path": "freelance/projects/software-startup-ops-partner/README.md",
+      "category": "freelance-projects",
+      "slug": "software-startup-ops-partner",
+      "title": "Software-startup operations / business partner",
+      "triggers": [
+        "readme",
+        "software",
+        "startup",
+        "operations",
+        "business",
+        "partner"
+      ],
+      "token_estimate": 2640,
+      "dependencies": [
+        "07-judgment/freelance.md",
+        "company/finance-legal/README.md",
+        "technologies/README.md",
+        "company/product-manager/README.md",
+        "company/business-analyst/README.md",
+        "company/growth-marketer/README.md",
+        "company/customer-success/README.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "freelance/platforms/freelancer/README.md",
+        "07-judgment/compliance-ethics-risk.md"
+      ]
+    },
+    {
+      "path": "languages/arabic/README.md",
+      "category": "languages",
+      "slug": "arabic",
+      "title": "Arabic (Modern Standard)",
+      "triggers": [
+        "readme",
+        "arabic",
+        "modern",
+        "standard"
+      ],
+      "token_estimate": 3025,
+      "dependencies": [
+        "07-judgment/languages.md",
+        "07-judgment/agent-skills.md",
+        "technologies/README.md",
+        "07-judgment/packages.md",
+        "07-judgment/ai-engineering.md"
+      ]
+    },
+    {
+      "path": "languages/english/README.md",
+      "category": "languages",
+      "slug": "english",
+      "title": "English",
+      "triggers": [
+        "readme",
+        "english"
+      ],
+      "token_estimate": 1010,
+      "dependencies": [
+        "07-judgment/languages.md",
+        "technologies/README.md"
+      ]
+    },
+    {
+      "path": "languages/french/README.md",
+      "category": "languages",
+      "slug": "french",
+      "title": "French",
+      "triggers": [
+        "readme",
+        "french"
+      ],
+      "token_estimate": 903,
+      "dependencies": [
+        "07-judgment/languages.md",
+        "technologies/README.md"
+      ]
+    },
+    {
+      "path": "languages/german/README.md",
+      "category": "languages",
+      "slug": "german",
+      "title": "German",
+      "triggers": [
+        "readme",
+        "german"
+      ],
+      "token_estimate": 968,
+      "dependencies": [
+        "07-judgment/languages.md",
+        "technologies/README.md"
+      ]
+    },
+    {
+      "path": "languages/spanish/README.md",
+      "category": "languages",
+      "slug": "spanish",
+      "title": "Spanish",
+      "triggers": [
+        "readme",
+        "spanish"
+      ],
+      "token_estimate": 853,
+      "dependencies": [
+        "07-judgment/languages.md",
+        "technologies/README.md"
+      ]
+    },
+    {
+      "path": "markets/egypt/README.md",
+      "category": "markets",
+      "slug": "egypt",
+      "title": "Egypt",
+      "triggers": [
+        "readme",
+        "egypt"
+      ],
+      "token_estimate": 3028,
+      "dependencies": [
+        "07-judgment/markets.md",
+        "markets/README.md",
+        "languages/arabic/README.md",
+        "07-judgment/payment-gateways.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "business-domains/README.md"
+      ]
+    },
+    {
+      "path": "markets/europe/README.md",
+      "category": "markets",
+      "slug": "europe",
+      "title": "Europe",
+      "triggers": [
+        "readme",
+        "europe"
+      ],
+      "token_estimate": 3128,
+      "dependencies": [
+        "07-judgment/markets.md",
+        "markets/README.md",
+        "07-judgment/payment-gateways.md",
+        "languages/README.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "07-judgment/ai-engineering.md"
+      ]
+    },
+    {
+      "path": "markets/gulf-gcc/README.md",
+      "category": "markets",
+      "slug": "gulf-gcc",
+      "title": "Gulf (GCC)",
+      "triggers": [
+        "readme",
+        "gulf",
+        "gcc"
+      ],
+      "token_estimate": 3182,
+      "dependencies": [
+        "07-judgment/markets.md",
+        "markets/README.md",
+        "languages/arabic/README.md",
+        "07-judgment/payment-gateways.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "07-judgment/test-environments.md"
+      ]
+    },
+    {
+      "path": "markets/india/README.md",
+      "category": "markets",
+      "slug": "india",
+      "title": "India",
+      "triggers": [
+        "readme",
+        "india"
+      ],
+      "token_estimate": 2455,
+      "dependencies": [
+        "07-judgment/markets.md",
+        "markets/README.md",
+        "07-judgment/payment-gateways.md",
+        "freelance/projects/licensed-gambling-payment-integration/README.md",
+        "07-judgment/data-protection.md",
+        "languages/README.md"
+      ]
+    },
+    {
+      "path": "markets/united-states/README.md",
+      "category": "markets",
+      "slug": "united-states",
+      "title": "United States",
+      "triggers": [
+        "readme",
+        "united",
+        "states"
+      ],
+      "token_estimate": 3093,
+      "dependencies": [
+        "07-judgment/markets.md",
+        "markets/README.md",
+        "07-judgment/payment-gateways.md",
+        "07-judgment/compliance-ethics-risk.md",
+        "07-judgment/seo-geo.md",
+        "business-domains/README.md"
+      ]
+    },
+    {
+      "path": "system-design/account-insights/README.md",
+      "category": "system-design",
+      "slug": "account-insights",
+      "title": "Account insights aggregator",
+      "triggers": [
+        "readme",
+        "account",
+        "insights",
+        "aggregator"
+      ],
+      "token_estimate": 492,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "system-design/activity-feed/README.md",
+      "category": "system-design",
+      "slug": "activity-feed",
+      "title": "Activity feed",
+      "triggers": [
+        "readme",
+        "activity",
+        "feed"
+      ],
+      "token_estimate": 479,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "system-design/application-layer/README.md",
+      "category": "system-design",
+      "slug": "application-layer",
+      "title": "Application layer",
+      "triggers": [
+        "readme",
+        "application",
+        "layer"
+      ],
+      "token_estimate": 488,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "system-design/asynchronism/README.md",
+      "category": "system-design",
+      "slug": "asynchronism",
+      "title": "Asynchronism",
+      "triggers": [
+        "readme",
+        "asynchronism"
+      ],
+      "token_estimate": 697,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "system-design/availability-patterns/README.md",
+      "category": "system-design",
+      "slug": "availability-patterns",
+      "title": "Availability patterns",
+      "triggers": [
+        "readme",
+        "availability",
+        "patterns"
+      ],
+      "token_estimate": 704,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md",
+        "07-judgment/architecture-patterns.md",
+        "architecture-patterns/circuit-breaker/README.md"
+      ]
+    },
+    {
+      "path": "system-design/caching/README.md",
+      "category": "system-design",
+      "slug": "caching",
+      "title": "Caching",
+      "triggers": [
+        "readme",
+        "caching"
+      ],
+      "token_estimate": 730,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "system-design/cap-and-tradeoffs/README.md",
+      "category": "system-design",
+      "slug": "cap-and-tradeoffs",
+      "title": "CAP and consistency trade-offs",
+      "triggers": [
+        "readme",
+        "cap",
+        "and",
+        "consistency",
+        "trade",
+        "offs"
+      ],
+      "token_estimate": 677,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "system-design/cdn/README.md",
+      "category": "system-design",
+      "slug": "cdn",
+      "title": "Content delivery network",
+      "triggers": [
+        "readme",
+        "content",
+        "delivery",
+        "network"
+      ],
+      "token_estimate": 625,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "system-design/communication/README.md",
+      "category": "system-design",
+      "slug": "communication",
+      "title": "Service communication",
+      "triggers": [
+        "readme",
+        "service",
+        "communication"
+      ],
+      "token_estimate": 487,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "system-design/consistency-models/README.md",
+      "category": "system-design",
+      "slug": "consistency-models",
+      "title": "Consistency models",
+      "triggers": [
+        "readme",
+        "consistency",
+        "models"
+      ],
+      "token_estimate": 608,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "system-design/design-method/README.md",
+      "category": "system-design",
+      "slug": "design-method",
+      "title": "System design method",
+      "triggers": [
+        "readme",
+        "system",
+        "design",
+        "method"
+      ],
+      "token_estimate": 573,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "system-design/distributed-cache/README.md",
+      "category": "system-design",
+      "slug": "distributed-cache",
+      "title": "Distributed cache / query cache",
+      "triggers": [
+        "readme",
+        "distributed",
+        "cache",
+        "query"
+      ],
+      "token_estimate": 455,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "system-design/dns/README.md",
+      "category": "system-design",
+      "slug": "dns",
+      "title": "DNS",
+      "triggers": [
+        "readme",
+        "dns"
+      ],
+      "token_estimate": 457,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "system-design/latency-vs-throughput/README.md",
+      "category": "system-design",
+      "slug": "latency-vs-throughput",
+      "title": "Latency vs throughput",
+      "triggers": [
+        "readme",
+        "latency",
+        "throughput"
+      ],
+      "token_estimate": 706,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "system-design/leaderboard-ranking/README.md",
+      "category": "system-design",
+      "slug": "leaderboard-ranking",
+      "title": "Category leaderboard / sales rank",
+      "triggers": [
+        "readme",
+        "category",
+        "leaderboard",
+        "sales",
+        "rank"
+      ],
+      "token_estimate": 454,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "system-design/load-balancer/README.md",
+      "category": "system-design",
+      "slug": "load-balancer",
+      "title": "Load balancer",
+      "triggers": [
+        "readme",
+        "load",
+        "balancer"
+      ],
+      "token_estimate": 602,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "system-design/multi-region-scale/README.md",
+      "category": "system-design",
+      "slug": "multi-region-scale",
+      "title": "Scale to millions of users",
+      "triggers": [
+        "readme",
+        "scale",
+        "millions",
+        "users"
+      ],
+      "token_estimate": 523,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "system-design/performance-vs-scalability/README.md",
+      "category": "system-design",
+      "slug": "performance-vs-scalability",
+      "title": "Performance vs scalability",
+      "triggers": [
+        "readme",
+        "performance",
+        "scalability"
+      ],
+      "token_estimate": 706,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "system-design/relational-and-nosql/README.md",
+      "category": "system-design",
+      "slug": "relational-and-nosql",
+      "title": "Relational and NoSQL data stores",
+      "triggers": [
+        "readme",
+        "relational",
+        "and",
+        "nosql",
+        "data",
+        "stores"
+      ],
+      "token_estimate": 628,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md",
+        "07-judgment/database-engineering.md"
+      ]
+    },
+    {
+      "path": "system-design/reverse-proxy/README.md",
+      "category": "system-design",
+      "slug": "reverse-proxy",
+      "title": "Reverse proxy",
+      "triggers": [
+        "readme",
+        "reverse",
+        "proxy"
+      ],
+      "token_estimate": 464,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "system-design/security-basics/README.md",
+      "category": "system-design",
+      "slug": "security-basics",
+      "title": "Security basics for system design",
+      "triggers": [
+        "readme",
+        "security",
+        "basics",
+        "for",
+        "system",
+        "design"
+      ],
+      "token_estimate": 492,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "system-design/social-graph/README.md",
+      "category": "system-design",
+      "slug": "social-graph",
+      "title": "Social graph",
+      "triggers": [
+        "readme",
+        "social",
+        "graph"
+      ],
+      "token_estimate": 453,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "system-design/url-shortener/README.md",
+      "category": "system-design",
+      "slug": "url-shortener",
+      "title": "URL shortener",
+      "triggers": [
+        "readme",
+        "url",
+        "shortener"
+      ],
+      "token_estimate": 461,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "system-design/web-crawler/README.md",
+      "category": "system-design",
+      "slug": "web-crawler",
+      "title": "Web crawler",
+      "triggers": [
+        "readme",
+        "web",
+        "crawler"
+      ],
+      "token_estimate": 462,
+      "dependencies": [
+        "07-judgment/system-design.md",
+        "system-design/README.md"
+      ]
+    },
+    {
+      "path": "technologies/alpinejs/README.md",
+      "category": "technologies",
+      "slug": "alpinejs",
+      "title": "Alpine.js — technology pack",
+      "triggers": [
+        "readme",
+        "alpine.js",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 356,
+      "dependencies": [
+        "technologies/alpinejs/official-refs.md",
+        "technologies/alpinejs/best-practices.md",
+        "technologies/alpinejs/quality.md",
+        "technologies/alpinejs/alpinejs-v3/README.md",
+        "technologies/tailwindcss/README.md"
+      ]
+    },
+    {
+      "path": "technologies/android-room/README.md",
+      "category": "technologies",
+      "slug": "android-room",
+      "title": "Android Room — technology pack",
+      "triggers": [
+        "readme",
+        "android",
+        "room",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 684,
+      "dependencies": [
+        "technologies/kotlin/README.md",
+        "technologies/android/README.md",
+        "technologies/android-room/official-refs.md",
+        "technologies/android-room/best-practices.md",
+        "technologies/android-room/quality.md",
+        "technologies/android-room/room-3.0/README.md",
+        "technologies/android-workmanager/README.md",
+        "07-judgment/stack-selection.md"
+      ]
+    },
+    {
+      "path": "technologies/android-workmanager/README.md",
+      "category": "technologies",
+      "slug": "android-workmanager",
+      "title": "Android WorkManager — technology pack",
+      "triggers": [
+        "readme",
+        "android",
+        "workmanager",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 736,
+      "dependencies": [
+        "technologies/kotlin/README.md",
+        "technologies/android/README.md",
+        "technologies/android-workmanager/official-refs.md",
+        "technologies/android-workmanager/best-practices.md",
+        "technologies/android-workmanager/quality.md",
+        "technologies/android-workmanager/workmanager-2.12/README.md",
+        "technologies/android-room/README.md",
+        "07-judgment/stack-selection.md"
+      ]
+    },
+    {
+      "path": "technologies/android/README.md",
+      "category": "technologies",
+      "slug": "android",
+      "title": "Android (Jetpack Compose) — technology pack",
+      "triggers": [
+        "readme",
+        "android",
+        "jetpack",
+        "compose",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 948,
+      "dependencies": [
+        "technologies/kotlin/README.md",
+        "technologies/android/official-refs.md",
+        "technologies/android/best-practices.md",
+        "technologies/android/quality.md",
+        "technologies/android/android-compose-1.13/README.md",
+        "technologies/kotlin-multiplatform/README.md",
+        "technologies/android-room/README.md",
+        "technologies/android-workmanager/README.md",
+        "09-CI-CD.md",
+        "code-quality/secure-coding/README.md",
+        "07-judgment/mobile-release.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
+      "path": "technologies/angular/README.md",
+      "category": "technologies",
+      "slug": "angular",
+      "title": "Angular — technology pack",
+      "triggers": [
+        "readme",
+        "angular",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 419,
+      "dependencies": [
+        "technologies/typescript/README.md",
+        "technologies/angular/official-refs.md",
+        "technologies/angular/best-practices.md",
+        "technologies/angular/quality.md",
+        "technologies/angular/angular-22/README.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
+      "path": "technologies/aspnet-core/README.md",
+      "category": "technologies",
+      "slug": "aspnet-core",
+      "title": "ASP.NET Core — technology pack",
+      "triggers": [
+        "readme",
+        "asp.net",
+        "core",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 460,
+      "dependencies": [
+        "technologies/dotnet/README.md",
+        "technologies/csharp/README.md",
+        "technologies/aspnet-core/official-refs.md",
+        "technologies/aspnet-core/best-practices.md",
+        "technologies/aspnet-core/quality.md",
+        "technologies/aspnet-core/aspnet-core-10/README.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
+      "path": "technologies/csharp/README.md",
+      "category": "technologies",
+      "slug": "csharp",
+      "title": "C# — technology pack",
+      "triggers": [
+        "readme",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 617,
+      "dependencies": [
+        "technologies/csharp/official-refs.md",
+        "technologies/csharp/best-practices.md",
+        "technologies/csharp/quality.md",
+        "technologies/csharp/csharp-14/README.md",
+        "technologies/dotnet/README.md",
+        "07-judgment/packages.md",
+        "07-judgment/stack-selection.md"
+      ]
+    },
+    {
+      "path": "technologies/css/README.md",
+      "category": "technologies",
+      "slug": "css",
+      "title": "CSS — technology pack",
+      "triggers": [
+        "readme",
+        "css",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 474,
+      "dependencies": [
+        "technologies/css/official-refs.md",
+        "technologies/css/best-practices.md",
+        "technologies/css/quality.md",
+        "technologies/css/css-2026/README.md",
+        "technologies/tailwindcss/README.md",
+        "technologies/html/README.md",
+        "technologies/javascript/README.md"
+      ]
+    },
+    {
+      "path": "technologies/dart/README.md",
+      "category": "technologies",
+      "slug": "dart",
+      "title": "Dart — technology pack",
+      "triggers": [
+        "readme",
+        "dart",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 590,
+      "dependencies": [
+        "technologies/flutter/README.md",
+        "technologies/dart/official-refs.md",
+        "technologies/dart/best-practices.md",
+        "technologies/dart/quality.md",
+        "technologies/dart/dart-3.14/README.md",
+        "07-judgment/stack-selection.md",
+        "07-judgment/packages.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
+      "path": "technologies/django/README.md",
+      "category": "technologies",
+      "slug": "django",
+      "title": "Django — technology pack",
+      "triggers": [
+        "readme",
+        "django",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 594,
+      "dependencies": [
+        "technologies/python/README.md",
+        "technologies/django/official-refs.md",
+        "technologies/django/best-practices.md",
+        "technologies/django/quality.md",
+        "technologies/django/django-6.1/README.md",
+        "technologies/fastapi/README.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
+      "path": "technologies/dotnet-maui/README.md",
+      "category": "technologies",
+      "slug": "dotnet-maui",
+      "title": ".NET MAUI — technology pack",
+      "triggers": [
+        "readme",
+        ".net",
+        "maui",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 525,
+      "dependencies": [
+        "technologies/dotnet-maui/official-refs.md",
+        "technologies/dotnet-maui/best-practices.md",
+        "technologies/dotnet-maui/quality.md",
+        "technologies/dotnet-maui/maui-10/README.md",
+        "technologies/dotnet/README.md",
+        "technologies/csharp/README.md",
+        "07-judgment/mobile-release.md"
+      ]
+    },
+    {
+      "path": "technologies/dotnet/README.md",
+      "category": "technologies",
+      "slug": "dotnet",
+      "title": ".NET — technology pack",
+      "triggers": [
+        "readme",
+        ".net",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 573,
+      "dependencies": [
+        "technologies/csharp/README.md",
+        "technologies/aspnet-core/README.md",
+        "technologies/dotnet/official-refs.md",
+        "technologies/dotnet/best-practices.md",
+        "technologies/dotnet/quality.md",
+        "technologies/dotnet/dotnet-10/README.md",
+        "07-judgment/packages.md",
+        "07-judgment/stack-selection.md",
+        "07-judgment/context7-docs.md"
+      ]
+    },
+    {
+      "path": "technologies/electron/README.md",
+      "category": "technologies",
+      "slug": "electron",
+      "title": "Electron — technology pack",
+      "triggers": [
+        "readme",
+        "electron",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 671,
+      "dependencies": [
+        "technologies/typescript/README.md",
+        "technologies/react/README.md",
+        "technologies/tauri/README.md",
+        "07-judgment/stack-selection.md",
+        "technologies/electron/official-refs.md",
+        "technologies/electron/best-practices.md",
+        "technologies/electron/quality.md",
+        "technologies/electron/electron-45/README.md",
+        "07-judgment/desktop-release.md",
+        "technologies/html/README.md",
+        "technologies/css/README.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
+      "path": "technologies/fastapi/README.md",
+      "category": "technologies",
+      "slug": "fastapi",
+      "title": "FastAPI — technology pack",
+      "triggers": [
+        "readme",
+        "fastapi",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 434,
+      "dependencies": [
+        "technologies/python/README.md",
+        "technologies/fastapi/official-refs.md",
+        "technologies/fastapi/best-practices.md",
+        "technologies/fastapi/quality.md",
+        "technologies/fastapi/fastapi-0.165/README.md",
+        "technologies/django/README.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
+      "path": "technologies/filament/README.md",
+      "category": "technologies",
+      "slug": "filament",
+      "title": "Filament — technology pack",
+      "triggers": [
+        "readme",
+        "filament",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 423,
+      "dependencies": [
+        "technologies/filament/official-refs.md",
+        "technologies/filament/best-practices.md",
+        "technologies/filament/quality.md",
+        "technologies/filament/filament-5/README.md",
+        "technologies/laravel/README.md",
+        "technologies/livewire/README.md",
+        "technologies/alpinejs/README.md",
+        "technologies/tailwindcss/README.md"
+      ]
+    },
+    {
+      "path": "technologies/flutter/README.md",
+      "category": "technologies",
+      "slug": "flutter",
+      "title": "Flutter — technology pack",
+      "triggers": [
+        "readme",
+        "flutter",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 637,
+      "dependencies": [
+        "technologies/dart/README.md",
+        "technologies/flutter/official-refs.md",
+        "technologies/flutter/best-practices.md",
+        "technologies/flutter/quality.md",
+        "technologies/flutter/flutter-3.50/README.md",
+        "technologies/android/README.md",
+        "technologies/swiftui/README.md",
+        "07-judgment/stack-selection.md",
+        "07-judgment/mobile-release.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
+      "path": "technologies/go/README.md",
+      "category": "technologies",
+      "slug": "go",
+      "title": "Go — technology pack",
+      "triggers": [
+        "readme",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 445,
+      "dependencies": [
+        "technologies/go/official-refs.md",
+        "technologies/go/best-practices.md",
+        "technologies/go/quality.md",
+        "technologies/go/go-1.27/README.md",
+        "07-judgment/stack-selection.md",
+        "07-judgment/packages.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
+      "path": "technologies/html/README.md",
+      "category": "technologies",
+      "slug": "html",
+      "title": "HTML — technology pack",
+      "triggers": [
+        "readme",
+        "html",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 455,
+      "dependencies": [
+        "technologies/html/official-refs.md",
+        "technologies/html/best-practices.md",
+        "technologies/html/quality.md",
+        "technologies/html/html-living/README.md",
+        "technologies/javascript/README.md",
+        "technologies/tailwindcss/README.md",
+        "technologies/nextjs/README.md"
+      ]
+    },
+    {
+      "path": "technologies/inertiajs/README.md",
+      "category": "technologies",
+      "slug": "inertiajs",
+      "title": "Inertia.js — technology pack",
+      "triggers": [
+        "readme",
+        "inertia.js",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 505,
+      "dependencies": [
+        "technologies/inertiajs/official-refs.md",
+        "technologies/inertiajs/best-practices.md",
+        "technologies/inertiajs/quality.md",
+        "technologies/inertiajs/inertiajs-v3/README.md",
+        "technologies/laravel/README.md"
+      ]
+    },
+    {
+      "path": "technologies/java/README.md",
+      "category": "technologies",
+      "slug": "java",
+      "title": "Java — technology pack",
+      "triggers": [
+        "readme",
+        "java",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 687,
+      "dependencies": [
+        "technologies/spring-boot/README.md",
+        "technologies/java/official-refs.md",
+        "technologies/java/best-practices.md",
+        "technologies/java/quality.md",
+        "technologies/java/java-25/README.md",
+        "technologies/kotlin/README.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
+      "path": "technologies/javascript/README.md",
+      "category": "technologies",
+      "slug": "javascript",
+      "title": "JavaScript — technology pack",
+      "triggers": [
+        "readme",
+        "javascript",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 520,
+      "dependencies": [
+        "technologies/typescript/README.md",
+        "technologies/javascript/official-refs.md",
+        "technologies/javascript/best-practices.md",
+        "technologies/javascript/quality.md",
+        "technologies/javascript/javascript-es2026/README.md",
+        "technologies/alpinejs/README.md"
+      ]
+    },
+    {
+      "path": "technologies/kotlin-multiplatform/README.md",
+      "category": "technologies",
+      "slug": "kotlin-multiplatform",
+      "title": "Kotlin Multiplatform — technology pack",
+      "triggers": [
+        "readme",
+        "kotlin",
+        "multiplatform",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 598,
+      "dependencies": [
+        "technologies/kotlin-multiplatform/official-refs.md",
+        "technologies/kotlin-multiplatform/best-practices.md",
+        "technologies/kotlin-multiplatform/quality.md",
+        "technologies/kotlin-multiplatform/kmp-2.2/README.md",
+        "technologies/kotlin/README.md",
+        "technologies/android/README.md",
+        "technologies/swiftui/README.md",
+        "technologies/uikit/README.md",
+        "07-judgment/stack-selection.md"
+      ]
+    },
+    {
+      "path": "technologies/kotlin/README.md",
+      "category": "technologies",
+      "slug": "kotlin",
+      "title": "Kotlin — technology pack",
+      "triggers": [
+        "readme",
+        "kotlin",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 872,
+      "dependencies": [
+        "technologies/kotlin/official-refs.md",
+        "technologies/kotlin/best-practices.md",
+        "technologies/kotlin/quality.md",
+        "technologies/kotlin/kotlin-2.4/README.md",
+        "technologies/android/README.md",
+        "07-judgment/stack-selection.md",
+        "technologies/kotlin-multiplatform/README.md",
+        "07-judgment/packages.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
+      "path": "technologies/laravel/README.md",
+      "category": "technologies",
+      "slug": "laravel",
+      "title": "Laravel — technology pack",
+      "triggers": [
+        "readme",
+        "laravel",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 376,
+      "dependencies": [
+        "technologies/php/README.md",
+        "technologies/laravel/official-refs.md",
+        "technologies/laravel/best-practices.md",
+        "technologies/laravel/quality.md",
+        "technologies/laravel/laravel-13/README.md"
+      ]
+    },
+    {
+      "path": "technologies/livewire/README.md",
+      "category": "technologies",
+      "slug": "livewire",
+      "title": "Livewire — technology pack",
+      "triggers": [
+        "readme",
+        "livewire",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 402,
+      "dependencies": [
+        "technologies/livewire/official-refs.md",
+        "technologies/livewire/best-practices.md",
+        "technologies/livewire/quality.md",
+        "technologies/livewire/livewire-4/README.md",
+        "technologies/laravel/README.md",
+        "technologies/alpinejs/README.md",
+        "technologies/tailwindcss/README.md"
+      ]
+    },
+    {
+      "path": "technologies/nextjs/README.md",
+      "category": "technologies",
+      "slug": "nextjs",
+      "title": "Next.js — technology pack",
+      "triggers": [
+        "readme",
+        "next.js",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 467,
+      "dependencies": [
+        "technologies/nextjs/official-refs.md",
+        "technologies/nextjs/best-practices.md",
+        "technologies/nextjs/quality.md",
+        "technologies/nextjs/nextjs-16/README.md",
+        "technologies/react/README.md"
+      ]
+    },
+    {
+      "path": "technologies/nodejs/README.md",
+      "category": "technologies",
+      "slug": "nodejs",
+      "title": "Node.js — technology pack",
+      "triggers": [
+        "readme",
+        "node.js",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 626,
+      "dependencies": [
+        "technologies/javascript/README.md",
+        "technologies/typescript/README.md",
+        "technologies/nodejs/official-refs.md",
+        "technologies/nodejs/best-practices.md",
+        "technologies/nodejs/quality.md",
+        "technologies/nodejs/nodejs-26/README.md",
+        "technologies/nextjs/README.md",
+        "07-judgment/packages.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
+      "path": "technologies/php/README.md",
+      "category": "technologies",
+      "slug": "php",
+      "title": "PHP — technology pack",
+      "triggers": [
+        "readme",
+        "php",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 340,
+      "dependencies": [
+        "technologies/php/official-refs.md",
+        "technologies/php/best-practices.md",
+        "technologies/php/php-8.6/README.md"
+      ]
+    },
+    {
+      "path": "technologies/python/README.md",
+      "category": "technologies",
+      "slug": "python",
+      "title": "Python — technology pack",
+      "triggers": [
+        "readme",
+        "python",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 558,
+      "dependencies": [
+        "technologies/django/README.md",
+        "technologies/fastapi/README.md",
+        "technologies/python/official-refs.md",
+        "technologies/python/best-practices.md",
+        "technologies/python/quality.md",
+        "technologies/python/python-3.15/README.md",
+        "07-judgment/stack-selection.md",
+        "07-judgment/packages.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
+      "path": "technologies/react-native/README.md",
+      "category": "technologies",
+      "slug": "react-native",
+      "title": "React Native — technology pack",
+      "triggers": [
+        "readme",
+        "react",
+        "native",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 767,
+      "dependencies": [
+        "technologies/react/README.md",
+        "technologies/typescript/README.md",
+        "technologies/react-native/official-refs.md",
+        "technologies/react-native/best-practices.md",
+        "technologies/react-native/quality.md",
+        "technologies/react-native/react-native-0.88/README.md",
+        "technologies/android/README.md",
+        "technologies/swiftui/README.md",
+        "technologies/nextjs/README.md",
+        "07-judgment/mobile-release.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
+      "path": "technologies/react/README.md",
+      "category": "technologies",
+      "slug": "react",
+      "title": "React — technology pack",
+      "triggers": [
+        "readme",
+        "react",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 422,
+      "dependencies": [
+        "technologies/react/official-refs.md",
+        "technologies/react/best-practices.md",
+        "technologies/react/quality.md",
+        "technologies/react/react-19/README.md",
+        "technologies/javascript/README.md",
+        "technologies/nextjs/README.md",
+        "technologies/inertiajs/README.md"
+      ]
+    },
+    {
+      "path": "technologies/rust/README.md",
+      "category": "technologies",
+      "slug": "rust",
+      "title": "Rust — technology pack",
+      "triggers": [
+        "readme",
+        "rust",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 660,
+      "dependencies": [
+        "technologies/rust/official-refs.md",
+        "technologies/rust/best-practices.md",
+        "technologies/rust/quality.md",
+        "technologies/rust/rust-1.100/README.md",
+        "07-judgment/stack-selection.md",
+        "07-judgment/packages.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
+      "path": "technologies/spring-boot/README.md",
+      "category": "technologies",
+      "slug": "spring-boot",
+      "title": "Spring Boot — technology pack",
+      "triggers": [
+        "readme",
+        "spring",
+        "boot",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 558,
+      "dependencies": [
+        "technologies/java/README.md",
+        "technologies/kotlin/README.md",
+        "technologies/spring-boot/official-refs.md",
+        "technologies/spring-boot/best-practices.md",
+        "technologies/spring-boot/quality.md",
+        "technologies/spring-boot/spring-boot-4.2/README.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
+      "path": "technologies/sveltekit/README.md",
+      "category": "technologies",
+      "slug": "sveltekit",
+      "title": "SvelteKit (with Svelte 5) — technology pack",
+      "triggers": [
+        "readme",
+        "sveltekit",
+        "with",
+        "svelte",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 462,
+      "dependencies": [
+        "technologies/typescript/README.md",
+        "technologies/sveltekit/official-refs.md",
+        "technologies/sveltekit/best-practices.md",
+        "technologies/sveltekit/quality.md",
+        "technologies/sveltekit/sveltekit-3/README.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
+      "path": "technologies/swift/README.md",
+      "category": "technologies",
+      "slug": "swift",
+      "title": "Swift — technology pack",
+      "triggers": [
+        "readme",
+        "swift",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 886,
+      "dependencies": [
+        "technologies/swiftui/README.md",
+        "technologies/swift/official-refs.md",
+        "technologies/swift/best-practices.md",
+        "technologies/swift/quality.md",
+        "technologies/swift/swift-6.4/README.md",
+        "07-judgment/stack-selection.md",
+        "07-judgment/packages.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
+      "path": "technologies/swiftdata/README.md",
+      "category": "technologies",
+      "slug": "swiftdata",
+      "title": "SwiftData — technology pack",
+      "triggers": [
+        "readme",
+        "swiftdata",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 434,
+      "dependencies": [
+        "technologies/swiftdata/official-refs.md",
+        "technologies/swiftdata/best-practices.md",
+        "technologies/swiftdata/quality.md",
+        "technologies/swiftdata/swiftdata-1/README.md",
+        "technologies/swiftui/README.md",
+        "technologies/uikit/README.md",
+        "technologies/swift/README.md"
+      ]
+    },
+    {
+      "path": "technologies/swiftui/README.md",
+      "category": "technologies",
+      "slug": "swiftui",
+      "title": "SwiftUI — technology pack",
+      "triggers": [
+        "readme",
+        "swiftui",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 936,
+      "dependencies": [
+        "technologies/swift/README.md",
+        "technologies/swiftui/official-refs.md",
+        "technologies/swiftui/best-practices.md",
+        "technologies/swiftui/quality.md",
+        "technologies/swiftui/swiftui-27/README.md",
+        "technologies/uikit/README.md",
+        "technologies/swiftdata/README.md",
+        "09-CI-CD.md",
+        "07-judgment/mobile-release.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
+      "path": "technologies/symfony/README.md",
+      "category": "technologies",
+      "slug": "symfony",
+      "title": "Symfony — technology pack",
+      "triggers": [
+        "readme",
+        "symfony",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 439,
+      "dependencies": [
+        "technologies/symfony/official-refs.md",
+        "technologies/symfony/best-practices.md",
+        "technologies/symfony/quality.md",
+        "technologies/symfony/symfony-8/README.md",
+        "technologies/php/README.md",
+        "technologies/laravel/README.md"
+      ]
+    },
+    {
+      "path": "technologies/tailwindcss/README.md",
+      "category": "technologies",
+      "slug": "tailwindcss",
+      "title": "Tailwind CSS — technology pack",
+      "triggers": [
+        "readme",
+        "tailwind",
+        "css",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 358,
+      "dependencies": [
+        "technologies/tailwindcss/official-refs.md",
+        "technologies/tailwindcss/best-practices.md",
+        "technologies/tailwindcss/quality.md",
+        "technologies/tailwindcss/tailwindcss-v4/README.md"
+      ]
+    },
+    {
+      "path": "technologies/tauri/README.md",
+      "category": "technologies",
+      "slug": "tauri",
+      "title": "Tauri — technology pack",
+      "triggers": [
+        "readme",
+        "tauri",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 636,
+      "dependencies": [
+        "technologies/rust/README.md",
+        "07-judgment/desktop-release.md",
+        "technologies/tauri/official-refs.md",
+        "technologies/tauri/best-practices.md",
+        "technologies/tauri/quality.md",
+        "technologies/tauri/tauri-2/README.md",
+        "technologies/electron/README.md",
+        "07-judgment/stack-selection.md",
+        "technologies/typescript/README.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
+      "path": "technologies/typescript/README.md",
+      "category": "technologies",
+      "slug": "typescript",
+      "title": "TypeScript — technology pack",
+      "triggers": [
+        "readme",
+        "typescript",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 540,
+      "dependencies": [
+        "technologies/javascript/README.md",
+        "technologies/typescript/official-refs.md",
+        "technologies/typescript/best-practices.md",
+        "technologies/typescript/quality.md",
+        "technologies/typescript/typescript-7.0/README.md",
+        "technologies/react/README.md",
+        "technologies/nextjs/README.md",
+        "technologies/vue/README.md"
+      ]
+    },
+    {
+      "path": "technologies/uikit/README.md",
+      "category": "technologies",
+      "slug": "uikit",
+      "title": "UIKit — technology pack",
+      "triggers": [
+        "readme",
+        "uikit",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 508,
+      "dependencies": [
+        "technologies/uikit/official-refs.md",
+        "technologies/uikit/best-practices.md",
+        "technologies/uikit/quality.md",
+        "technologies/uikit/uikit-ios/README.md",
+        "technologies/swiftui/README.md",
+        "technologies/swift/README.md",
+        "technologies/swiftdata/README.md",
+        "07-judgment/mobile-release.md"
+      ]
+    },
+    {
+      "path": "technologies/vue/README.md",
+      "category": "technologies",
+      "slug": "vue",
+      "title": "Vue.js — technology pack",
+      "triggers": [
+        "readme",
+        "vue.js",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 426,
+      "dependencies": [
+        "technologies/vue/official-refs.md",
+        "technologies/vue/best-practices.md",
+        "technologies/vue/quality.md",
+        "technologies/vue/vue-3/README.md",
+        "technologies/inertiajs/README.md"
+      ]
+    },
+    {
+      "path": "technologies/webextensions/README.md",
+      "category": "technologies",
+      "slug": "webextensions",
+      "title": "Browser extensions (WebExtensions) — technology pack",
+      "triggers": [
+        "readme",
+        "browser",
+        "extensions",
+        "webextensions",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 803,
+      "dependencies": [
+        "technologies/typescript/README.md",
+        "technologies/javascript/README.md",
+        "technologies/webextensions/official-refs.md",
+        "technologies/webextensions/best-practices.md",
+        "technologies/webextensions/store-submission.md",
+        "technologies/webextensions/test-harness.md",
+        "technologies/webextensions/quality.md",
+        "technologies/webextensions/webextensions-mv3/README.md",
+        "technologies/swiftui/README.md",
+        "code-quality/secure-coding/README.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    }
+  ]
+}
