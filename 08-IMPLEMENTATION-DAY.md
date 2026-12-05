@@ -77,7 +77,7 @@ A product’s `docs/OWNER_STANDING.md` may require the **full** implementation d
 | Keep Lightweight FEATURE profile after High-risk money/PII/booking appears | Risk grew; rigor must grow |
 | Invent a parallel “lite day loop” file | One pipeline; proportional depth inside it |
 
-Pairs with: [`04-FEATURE_SDLC.md`](04-FEATURE_SDLC.md) (Lightweight / Standard / Comprehensive), [`09-CI-CD.md`](09-CI-CD.md) (Phase A/B/C), Candor (SF-07).
+Pairs with: [`04-FEATURE_SDLC.md`](04-FEATURE_SDLC.md) (Lightweight / Standard / Comprehensive), [`09-CI-CD.md`](09-CI-CD.md) (Phase A/B/C), Candor (SF-07), [`07-judgment/change-sizing.md`](07-judgment/change-sizing.md) (smallest safe route · one capability · human marks Done).
 
 <a id="lesson-capture"></a>
 

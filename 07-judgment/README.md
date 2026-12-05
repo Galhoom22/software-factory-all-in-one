@@ -23,6 +23,8 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 | Planning an AI feature (RAG, agents, evals) | [`ai-system-design.md`](ai-system-design.md) | Product docs/AI.md · SRS |
 | Setting up team seats, goals or task checkout; **or** an ask that is a company job (product, analysis, UX/UI, architecture, frontend, backend, DevOps, QA, security, growth, support, finance & legal) | [`studio-company.md`](studio-company.md) → [`company/`](../company/README.md) role playbook | Product STUDIO_ORG · 08 seats · 01 planning |
 | Moving work through intake → review → done with several agents | [`software-factory.md`](software-factory.md) | 08 pipeline · STUDIO_ORG |
+| Editing `AGENTS.md`, always-on rules, or harvesting project caveats into agent instructions | [`lean-agent-instructions.md`](lean-agent-instructions.md) | templates/AGENTS · context-window |
+| Choosing how much planning a change needs (quick build vs capability slice vs full depth), sizing stories, or brownfield recon before a change | [`change-sizing.md`](change-sizing.md) | 08 proportional · 02-DELIVERY · 04 FEATURE_SDLC |
 | Absorbing an outside agent-skills pack or workflow | [`agent-skills.md`](agent-skills.md) | The rule below |
 | A freelance listing is handed over (a project on a freelance marketplace), or a client proposal or client delivery is asked for | [`freelance.md`](freelance.md) → the [`freelance/platforms/`](../freelance/platforms/README.md) pack when the work came from a marketplace, and one [`freelance/projects/`](../freelance/projects/README.md) pack | Bid decision · proposal · delivery · harvest into the kit |
 | Designing or changing an HTTP API | [`api-design.md`](api-design.md) | API_CONTRACT · 08 API gate |

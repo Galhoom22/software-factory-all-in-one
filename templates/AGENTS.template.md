@@ -40,6 +40,10 @@ This file is the **single rulebook**. Harness-specific files only help discovery
 
 When adding a new harness: add a thin pointer that points here; do not fork a second rulebook.
 
+## Lean always-on instructions
+
+Keep this file short. Every always-loaded line must change agent behavior; do not paste repo maps or framework tours. Method: `software-factory-all-in-one/07-judgment/lean-agent-instructions.md`.
+
 ## Before any edit
 
 1. Open the matching task route in [`software-factory-all-in-one/ARCHITECTURE.md`](software-factory-all-in-one/ARCHITECTURE.md#1-load-only-what-the-task-needs) (§ 1) so you load only the factory docs the task needs.

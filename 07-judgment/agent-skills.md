@@ -2,7 +2,7 @@
 
 Absorb **senior engineering agent workflows** (define → plan → build → verify → review → ship) as judgment mapped onto this factory. Do **not** install a third-party skills pack as `AGENTS.md`, a second constitution, or an always-on Cursor skill tree that overrides product rules.
 
-Upstream reading (human only, optional): packs such as [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (lifecycle skills + slash commands) and the community collection [github/awesome-copilot](https://github.com/github/awesome-copilot) (agents, instructions, skills, hooks; its CI-hardening, threat-modeling, postmortem and skill-vetting ideas are distilled into [`ci-hardening.md`](ci-hardening.md), [`threat-modeling.md`](threat-modeling.md), [`incident-response.md`](incident-response.md) and the vetting table below). Prefer the **behaviors** below; skip interview-me/idea-refine as required gates unless the owner asks.
+Upstream reading (human only, optional): packs such as [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (lifecycle skills + slash commands) and the community collection [github/awesome-copilot](https://github.com/github/awesome-copilot) (agents, instructions, skills, hooks; its CI-hardening, threat-modeling, postmortem and skill-vetting ideas are distilled into [`ci-hardening.md`](ci-hardening.md), [`threat-modeling.md`](threat-modeling.md), [`incident-response.md`](incident-response.md) and the vetting table below). Prefer the **behaviors** below; skip interview-me/idea-refine as required gates unless the owner asks. Also absorb outcome-led / lean skill craft from BMad Method’s skill-writing standard (judgment only — never install their modules as a second SoT).
 
 ## Adopt (map onto existing docs)
 
@@ -65,6 +65,21 @@ Before claiming an implementation slice Done:
 4. Human code-review bar + five-axis glance (and the AI PR reviewer, if used) done; structural issues have a proposed move?
 5. Evidence linked (tests, CI, golden set for AI) — not “looks fine”?
 6. If High-risk / AI side effects: six questions + practice level answered ([`enterprise-system-design.md`](enterprise-system-design.md))?
+
+
+## Outcome-led skill authorship (when you write or review a skill)
+
+A skill is paid for on every run (tokens and attention). Hold what the model cannot work out itself — little else. Absorbs craft from [BMad Method — Write a Good Skill](https://docs.bmad-method.org/) (checked 2026-12-05); do not vendor their Toolsmith installer.
+
+1. **Write the outcome, not a rigid script.** State stance, outcome, consumer (who acts without having been in the chat), bar, and non-inferables (conventions, wiring, rules with consequences). Let the model find the path.
+2. **Cut what a capable model already knows.** A line stays only if you can name the wrong action it prevents.
+3. **Keep the reason.** A rule with its why generalizes; bare MUST/NEVER gets applied literally. Prefer positive form over stacked prohibitions.
+4. **Description is the trigger.** Short third-person summary + `Use when the user says …` with real phrases; no procedure in the description. `Not for …` only when a sibling skill is stolen.
+5. **Load only what a run needs.** Keep `SKILL.md` lean; put branch-only rules in one-level-deep references loaded at the branch. Measure load per run, not folder size.
+6. **Scripts for one-right-answer work** (parse, count, validate); prose for judgment. Pin versions; no curl-to-shell; pair with the vetting table above.
+7. **Leanness lens:** every paragraph → one steering sentence; flag repetition, uncheckable “once clear” steps, and meta history residue.
+
+Pairs with [`lean-agent-instructions.md`](lean-agent-instructions.md) for always-on repo rules.
 
 ## Day workflow hook
 
