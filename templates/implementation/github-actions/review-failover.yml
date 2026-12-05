@@ -1,0 +1,321 @@
+# Copy to: <impl-repo>/.github/workflows/review-failover.yml + review-failover-publish.yml (together with scripts/review-failover.mjs).
+# Requires:
+#   1. Official Claude GitHub App installed on the repository (https://github.com/apps/claude)
+#   2. Repository secret CLAUDE_CODE_OAUTH_TOKEN created via `claude setup-token` (subscription OAuth; never set ANTHROPIC_API_KEY)
+#   3. Optional branch protection required status check: `AI Review Failover` (SHA-bound GitHub Commit Status)
+#      Note: Require `AI Review Failover` only in repositories accepting same-repo PRs only (fork PRs do not receive OAuth credentials)
+#            and without GitHub Merge Queue enabled (`merge_group` events are not handled by this PR-scoped workflow).
+#
+# Method: software-factory-all-in-one/07-judgment/review-failover.md
+name: AI Review Failover
+
+# Dispatch target for the trusted publisher. pull_request keeps the PR title.
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('dispatch-pr:{0}', inputs.pr_number) || github.event.pull_request.title || github.workflow }}
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, closed, converted_to_draft]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "Pull request number to evaluate or rerun review failover"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    # Restrict OAuth fallback execution to same-repository PRs and canonical positive integer PR numbers.
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.id != null && github.event.pull_request.head.repo.id == github.event.pull_request.base.repo.id)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      same_repo: ${{ steps.resolve.outputs.same_repo }}
+      pr_number: ${{ steps.resolve.outputs.pr_number }}
+      head_sha: ${{ steps.resolve.outputs.head_sha }}
+      base_sha: ${{ steps.resolve.outputs.base_sha }}
+      previous_head_sha: ${{ steps.resolve.outputs.previous_head_sha }}
+      trusted_ref: ${{ steps.resolve.outputs.trusted_ref }}
+    steps:
+      - name: Resolve canonical PR number, head SHA, trusted ref, and same-repo fork guard
+        id: resolve
+        env:
+          EVENT_PR_NUMBER: ${{ github.event.pull_request.number }}
+          EVENT_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          EVENT_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          EVENT_BEFORE_SHA: ${{ github.event.action == 'synchronize' && github.event.before || '' }}
+          EVENT_HEAD_REPO_ID: ${{ github.event.pull_request.head.repo.id }}
+          EVENT_BASE_REPO_ID: ${{ github.event.pull_request.base.repo.id }}
+          EVENT_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          INPUT_PR_NUMBER: ${{ inputs.pr_number }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const out = process.env.GITHUB_OUTPUT;
+            const prNum = (process.env.EVENT_PR_NUMBER || process.env.INPUT_PR_NUMBER || "").trim();
+            if (!/^[1-9][0-9]*$/.test(prNum)) {
+              console.error("Invalid canonical PR number (expected positive integer without leading zeros)");
+              process.exit(2);
+            }
+            (async () => {
+              const apiBase = (process.env.GITHUB_API_URL || "https://api.github.com").replace(/\/+$/, "");
+              const headers = { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: "application/vnd.github+json" };
+              let sha = (process.env.EVENT_HEAD_SHA || "").trim();
+              let baseSha = (process.env.EVENT_BASE_SHA || "").trim();
+              let headRepoId = (process.env.EVENT_HEAD_REPO_ID || "").trim();
+              let baseRepoId = (process.env.EVENT_BASE_REPO_ID || "").trim();
+              let trustedRef = (process.env.EVENT_DEFAULT_BRANCH || "").trim();
+              const beforeSha = (process.env.EVENT_BEFORE_SHA || "").trim();
+              if (!sha || !baseSha || !headRepoId || !baseRepoId) {
+                const res = await fetch(`${apiBase}/repos/${process.env.GITHUB_REPOSITORY}/pulls/${prNum}`, {
+                  signal: AbortSignal.timeout(30_000),
+                  headers,
+                });
+                if (!res.ok) throw new Error(`Failed to fetch PR #${prNum}: ${res.status}`);
+                const pr = await res.json();
+                sha = sha || pr.head?.sha || "";
+                baseSha = baseSha || pr.base?.sha || "";
+                headRepoId = String(pr.head?.repo?.id ?? "");
+                baseRepoId = String(pr.base?.repo?.id ?? "");
+                trustedRef = trustedRef || pr.base?.repo?.default_branch || "";
+              }
+              if (!trustedRef) {
+                const repoRes = await fetch(`${apiBase}/repos/${process.env.GITHUB_REPOSITORY}`, {
+                  signal: AbortSignal.timeout(30_000),
+                  headers,
+                });
+                if (!repoRes.ok) throw new Error(`Failed to fetch repository metadata: ${repoRes.status}`);
+                const repoInfo = await repoRes.json();
+                trustedRef = String(repoInfo.default_branch || "").trim();
+              }
+              const sameRepo = Boolean(headRepoId && baseRepoId && headRepoId === baseRepoId);
+              fs.appendFileSync(out, `same_repo=${sameRepo}\n`);
+              if (!sameRepo) {
+                console.error("Refusing fork pull request: OAuth fallback only runs on same-repository PRs");
+                process.exit(1);
+              }
+              if (!/^[0-9a-f]{40}$/i.test(sha)) { console.error("Invalid head SHA"); process.exit(2); }
+              if (!/^[0-9a-f]{40}$/i.test(baseSha)) { console.error("Invalid base SHA"); process.exit(2); }
+              if (!trustedRef || /^[\s-]/.test(trustedRef)) { console.error("Invalid trusted_ref"); process.exit(2); }
+              const previous = /^[0-9a-f]{40}$/i.test(beforeSha) && !/^0{40}$/i.test(beforeSha) ? beforeSha : "";
+              fs.appendFileSync(out, `pr_number=${prNum}\nhead_sha=${sha}\nbase_sha=${baseSha}\nprevious_head_sha=${previous}\ntrusted_ref=${trustedRef}\n`);
+            })().catch((e) => { console.error(e); process.exit(1); });
+          '
+
+  evaluate:
+    needs: prepare
+    if: needs.prepare.outputs.same_repo == 'true'
+    concurrency:
+      group: ai-review-failover-eval-${{ needs.prepare.outputs.pr_number }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      checks: read
+      statuses: read
+      pull-requests: read
+      issues: read
+    outputs:
+      needs_fallback: ${{ steps.eval.outputs.needs_fallback }}
+      primary_state: ${{ steps.eval.outputs.primary_state }}
+      review_status: ${{ steps.eval.outputs.review_status }}
+      duplicate_event: ${{ steps.eval.outputs.duplicate_event }}
+      should_publish: ${{ steps.eval.outputs.should_publish }}
+    steps:
+      - name: Checkout trusted default branch orchestrator
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.prepare.outputs.trusted_ref }}
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "26"
+
+      - name: Evaluate CodeRabbit primary review (read-only bounded wait)
+        id: eval
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ needs.prepare.outputs.pr_number }}
+          HEAD_SHA: ${{ needs.prepare.outputs.head_sha }}
+          RECOVER_BLOCKED: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
+        run: node scripts/review-failover.mjs --mode evaluate-primary --wait --defer-publish
+
+  claude_fallback:
+    needs: [prepare, evaluate]
+    if: needs.prepare.outputs.same_repo == 'true' && needs.evaluate.outputs.needs_fallback == 'true'
+    concurrency:
+      group: ai-review-failover-claude-${{ needs.prepare.outputs.pr_number }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Strictly read-only PR permissions here; publish job owns statuses: write and PR comments from trusted_ref without CLAUDE_CODE_OAUTH_TOKEN.
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      has_oauth: ${{ steps.auth.outputs.has_oauth }}
+      claude_exit_code: ${{ steps.meta.outputs.claude_exit_code }}
+      has_execution_file: ${{ steps.meta.outputs.has_execution_file }}
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - name: Checkout exact PR head commit (read-only)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.prepare.outputs.head_sha }}
+          persist-credentials: false
+
+      # Settings and hooks from the PR checkout would run with the OAuth token in scope; remove them before Claude runs.
+      - name: Remove PR-controlled Claude settings (prevent hook execution)
+        run: rm -f .claude/settings.json .claude/settings.local.json .mcp.json
+
+      - name: Fetch base and head commits and write the prepared diff
+        env:
+          BASE_SHA: ${{ needs.prepare.outputs.base_sha }}
+          HEAD_SHA: ${{ needs.prepare.outputs.head_sha }}
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "$BASE_SHA" | grep -Eq '^[0-9a-fA-F]{40}$'; then
+            echo "Prepared review requires the base SHA"
+            exit 1
+          fi
+          if ! printf '%s' "$HEAD_SHA" | grep -Eq '^[0-9a-fA-F]{40}$'; then
+            echo "Prepared review requires the head SHA"
+            exit 1
+          fi
+          git -c http.extraheader="AUTHORIZATION: bearer ${TOKEN}" fetch --no-tags --depth=1 origin "$HEAD_SHA"
+          git -c http.extraheader="AUTHORIZATION: bearer ${TOKEN}" fetch --no-tags --depth=1 origin "$BASE_SHA"
+          git diff --no-ext-diff --no-color "$BASE_SHA" "$HEAD_SHA" > "$GITHUB_WORKSPACE/.review-failover-prepared.diff"
+
+      - name: Check Claude OAuth subscription token availability
+        id: auth
+        env:
+          HAS_OAUTH: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+        run: echo "has_oauth=${HAS_OAUTH}" >> "$GITHUB_OUTPUT"
+
+      - name: Run Claude Code secondary review (official Anthropic plugin, read-only)
+        id: claude
+        if: steps.auth.outputs.has_oauth == 'true'
+        # Continue only so the trusted publish job classifies quota exhaustion or errors as BLOCKED and preserves the merge gate.
+        continue-on-error: true
+        uses: anthropics/claude-code-action@8691f69327002595490e21392d8cf8d0308763df # v1.0.294
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Explicit scoped token: omit causes OIDC exchange for a Claude App token with write permissions.
+          github_token: ${{ github.token }}
+          plugin_marketplaces: "https://github.com/anthropics/claude-plugins-official.git"
+          plugins: "code-review@claude-plugins-official"
+          prompt: "/code-review:code-review ${{ github.repository }}/pull/${{ needs.prepare.outputs.pr_number }} (commit SHA ${{ needs.prepare.outputs.head_sha }}; review only the workspace file .review-failover-prepared.diff, the diff from base ${{ needs.prepare.outputs.base_sha }} to that prepared SHA; do not use gh pr diff and do not read the live pull request head; override Step 1 prior-comment/trivial-diff skips and always return final JSON findings or clean verdict)"
+          claude_args: >-
+            --permission-mode dontAsk
+            --max-turns 25
+            --allowedTools 'Read,Glob,Grep,Agent,Bash(gh issue view:*),Bash(gh issue list:*),Bash(gh search:*),Bash(gh pr view:*),Bash(gh pr list:*)'
+            --disallowedTools 'Edit,Write,MultiEdit,NotebookEdit,Bash(git commit:*),Bash(git push:*),Bash(git add:*),Bash(git rm:*),Bash(git reset:*),Bash(git checkout:*),Bash(git rebase:*),Bash(git merge:*),Bash(gh pr merge:*),Bash(gh pr close:*),Bash(gh pr comment:*),Bash(gh pr diff:*)'
+            --append-system-prompt 'PR head SHA is ${{ needs.prepare.outputs.head_sha }}. The prepared diff file is .review-failover-prepared.diff from base ${{ needs.prepare.outputs.base_sha }} to that SHA. gh pr diff is disallowed because it follows the live pull request head; review only that prepared diff file and do not read the live pull request head. Strict read-only independent code review only; never edit source files, commit, push, post PR comments, or merge PRs. Override Step 1 earlier-comment and trivial-change skips: even if Claude previously commented on an older commit SHA on this PR, review SHA ${{ needs.prepare.outputs.head_sha }} completely. End your final reply with either "No issues found. Checked for bugs and CLAUDE.md compliance." or a JSON block {"verdict":"changes_requested","findings":[{"severity":"high","confidence":"high","file":"path/to/file.ext","line":1,"explanation":"...","evidence":"...","reproductionOrValidation":"...","recommendedFix":"..."}]} referencing this exact SHA. For prose findings, cite every finding as path:line.'
+
+      - name: Record Claude execution metadata
+        id: meta
+        if: "!cancelled()"
+        env:
+          EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
+          CLAUDE_OUTCOME: ${{ steps.claude.outcome }}
+        run: |
+          if [ "$CLAUDE_OUTCOME" = "success" ]; then
+            echo "claude_exit_code=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "claude_exit_code=1" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -n "$EXEC_FILE" ] && [ -f "$EXEC_FILE" ]; then
+            echo "has_execution_file=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_execution_file=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload Claude execution output artifact
+        id: upload
+        if: "!cancelled() && steps.meta.outputs.has_execution_file == 'true'"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: claude-review-execution-${{ needs.prepare.outputs.pr_number }}-${{ needs.prepare.outputs.head_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.claude.outputs.execution_file }}
+          retention-days: 1
+          if-no-files-found: error
+
+  # Hands the verdict to the trusted publisher (review-failover-publish.yml):
+  # writes .failover-bundle/{meta.json,execution.json} for `workflow_run` publication.
+  # This workflow never posts statuses from PR-branch code paths.
+  handoff:
+    needs: [prepare, evaluate, claude_fallback]
+    if: "!cancelled() && needs.prepare.outputs.same_repo == 'true' && needs.evaluate.result == 'success' && needs.claude_fallback.result != 'cancelled'"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Download Claude execution output artifact
+        id: download
+        if: needs.evaluate.outputs.needs_fallback == 'true'
+        # Keep going: a missing execution file becomes a fail-closed transfer BLOCKED in the publisher.
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.claude_fallback.outputs.artifact_id }}
+          path: .failover-artifact
+
+      - name: Write failover bundle
+        env:
+          META_PR_NUMBER: ${{ needs.prepare.outputs.pr_number }}
+          META_HEAD_SHA: ${{ needs.prepare.outputs.head_sha }}
+          META_PREVIOUS_HEAD_SHA: ${{ needs.prepare.outputs.previous_head_sha }}
+          META_NEEDS_FALLBACK: ${{ needs.evaluate.outputs.needs_fallback }}
+          META_HAS_OAUTH: ${{ needs.claude_fallback.outputs.has_oauth || 'false' }}
+          META_CLAUDE_EXIT_CODE: ${{ needs.claude_fallback.outputs.claude_exit_code || '1' }}
+        run: |
+          EXEC_FILE=""
+          if [ -d .failover-artifact ]; then
+            EXEC_FILE=$(find .failover-artifact -type f | head -n 1 || true)
+          fi
+          export EXEC_FILE
+          node -e '
+            const fs = require("node:fs");
+            const meta = {
+              pr_number: process.env.META_PR_NUMBER,
+              head_sha: process.env.META_HEAD_SHA,
+              needs_fallback: process.env.META_NEEDS_FALLBACK === "true",
+              has_oauth: process.env.META_HAS_OAUTH === "true",
+              claude_exit_code: Number(process.env.META_CLAUDE_EXIT_CODE || 1),
+            };
+            const previous = String(process.env.META_PREVIOUS_HEAD_SHA || "").trim();
+            if (/^[0-9a-f]{40}$/i.test(previous) && !/^0{40}$/i.test(previous)) meta.previous_head_sha = previous;
+            if (!/^[1-9][0-9]*$/.test(meta.pr_number) || !/^[0-9a-f]{40}$/i.test(meta.head_sha)) {
+              console.error("Refusing to write failover bundle with invalid metadata");
+              process.exit(2);
+            }
+            fs.mkdirSync(".failover-bundle", { recursive: true });
+            fs.writeFileSync(".failover-bundle/meta.json", JSON.stringify(meta));
+            const src = process.env.EXEC_FILE || "";
+            if (meta.needs_fallback && src && fs.existsSync(src)) {
+              fs.copyFileSync(src, ".failover-bundle/execution.json");
+            }
+          '
+
+      - name: Upload failover bundle artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ai-failover-bundle-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .failover-bundle
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: error

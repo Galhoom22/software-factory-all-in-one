@@ -69,20 +69,6 @@ function normalizePath(p) {
     .replace(/\{[^}]+\}/g, "{}");
 }
 
-const before = snapshot();
-const gen = spawnSync(process.execPath, [generate], { cwd: root, encoding: "utf8" });
-if (gen.status !== 0) {
-  console.error(gen.stdout || "", gen.stderr || "");
-  process.exit(gen.status ?? 1);
-}
-const after = snapshot();
-const drifted = Object.keys(before).filter((k) => before[k] !== after[k]);
-if (drifted.length) {
-  console.error("API client packs are stale. Run: node scripts/generate-api-clients.mjs && commit.");
-  console.error("Drifted:", drifted.join(", "));
-  process.exit(1);
-}
-
 // Runnable on import: nothing the client could derive is left for a human to add by hand.
 // Set inventory.auth = "cookie-session" for Sanctum-style SPAs; Bearer products skip the session checks.
 const cookieSession = inventory.auth === "cookie-session";
@@ -108,9 +94,12 @@ for (const name of fs.existsSync(postmanDir) ? fs.readdirSync(postmanDir) : []) 
     if (cookieSession && !raw.includes("/webhooks/")) {
       if (!has("Origin")) problems.push("Origin");
       const unsafe = ["POST", "PUT", "PATCH", "DELETE"].includes(method.toUpperCase());
-      const xsrf = (item.event ?? []).some(
-        (e) => e.listen === "prerequest" && !e.disabled && [].concat(e.script?.exec ?? []).join("\n").includes("XSRF"),
-      );
+      // A comment mentioning XSRF is not runnable: require code that copies the cookie into the header.
+      const xsrf = (item.event ?? []).some((e) => {
+        if (e.listen !== "prerequest" || e.disabled) return false;
+        const script = [].concat(e.script?.exec ?? []).join("\n");
+        return script.includes("X-XSRF-TOKEN") && script.includes("pm.request.headers") && script.includes("cookies.get");
+      });
       if (unsafe && !xsrf) problems.push("XSRF pre-request");
     }
     if (problems.length) notRunnable.push(`${item.name}: ${problems.join(", ")}`);
@@ -121,6 +110,21 @@ if (notRunnable.length) {
   for (const n of notRunnable) console.error(" -", n);
   process.exit(1);
 }
+
+const before = snapshot();
+const gen = spawnSync(process.execPath, [generate], { cwd: root, encoding: "utf8" });
+if (gen.status !== 0) {
+  console.error(gen.stdout || "", gen.stderr || "");
+  process.exit(gen.status ?? 1);
+}
+const after = snapshot();
+const drifted = Object.keys(before).filter((k) => before[k] !== after[k]);
+if (drifted.length) {
+  console.error("API client packs are stale. Run: node scripts/generate-api-clients.mjs && commit.");
+  console.error("Drifted:", drifted.join(", "));
+  process.exit(1);
+}
+
 
 const artisanPath = path.join(root, "artisan");
 if (!fs.existsSync(artisanPath)) {
