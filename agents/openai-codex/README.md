@@ -27,6 +27,8 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 
 ## Use these
 
+- **Review never stalls ([SF-44](../../DECISIONS.md#sf-44-review-never-stalls-failover-keeps-quality)):** if CodeRabbit is rate-limited or unavailable, fail over immediately (CLI/IDE, Claude `/code-review:code-review`, separate agent session, or human bar with evidence) — never idle-wait. Same rule for OpenCode CLI and every other harness.
+
 - Start from repo root; trust project; approve hooks if prompted (`.codex/hooks.json`).
 - Obey SessionStart rails; run verify script when documented.
 - Small stages + Conventional Commits on planning repos.
