@@ -8,8 +8,10 @@ One pack per **kind** of client project. Open only after [`07-judgment/freelance
 |------|-----------------|--------|
 | [`nphies-insurance-integration/`](nphies-insurance-integration/README.md) | Connect an existing medical system to Saudi Arabia's national health-insurance exchange (NPHIES) | Make eligibility, prior authorization, claims and their follow-ups pass the exchange's FHIR rules first time, with codes that payers accept. |
 | [`nextjs-react-frontend-platform/`](nextjs-react-frontend-platform/README.md) | Build a responsive Next.js / React frontend for a new web platform (home, browse, profiles, forms) | Ship an expandable App Router UI that is API-ready, performance- and SEO-aware, before brand and backend details arrive. |
+| [`software-startup-ops-partner/`](software-startup-ops-partner/README.md) | Ongoing remote ops / PM / light BD for a small software startup ("business partner" retainers) | Bound duties, hours and Milestone-backed pay before acting as an unbounded partner. |
 
-Each row summarises its pack; the dated sources behind it are in that pack's Sources section (NPHIES: its official FHIR implementation guide, `portal.nphies.sa/ig`, checked 2026-12-02; Next.js frontend platform: anonymised Mostaql intake + official Next.js App Router docs, checked 2026-12-05).
+Each row summarises its pack; the dated sources behind it are in that pack's Sources section (NPHIES: its official FHIR implementation guide, `portal.nphies.sa/ig`, checked 2026-12-02; Next.js frontend platform: anonymised Mostaql intake + official Next.js App Router docs, checked 2026-12-05; software-startup ops partner: anonymised Freelancer.com intake + Freelancer fees pack, checked 2026-12-05).
 
-**Count:** 2 packs. New kinds are added from [`_pack-template/`](_pack-template/README.md).
+**Count:** 3 packs. New kinds are added from [`_pack-template/`](_pack-template/README.md).
+
 
