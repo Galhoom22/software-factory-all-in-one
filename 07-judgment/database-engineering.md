@@ -81,6 +81,10 @@ When must-finish touches schema, migrations or concurrent writes: open this file
 | Trust a query plan from a seed of ten rows | Check it on production-sized fictional data |
 | Raise the pool size until errors stop | Do the connection arithmetic; add a pooler |
 
+## Related
+
+- Application **settings** between environments (not DDL): [`config-migration.md`](config-migration.md)
+
 ## Sources (checked 2026-11-30)
 
 - PostgreSQL documentation — [Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html), [Explicit Locking](https://www.postgresql.org/docs/current/explicit-locking.html), [`CREATE INDEX` — building indexes concurrently](https://www.postgresql.org/docs/current/sql-createindex.html), [Using `EXPLAIN`](https://www.postgresql.org/docs/current/using-explain.html), [Error codes](https://www.postgresql.org/docs/current/errcodes-appendix.html).
