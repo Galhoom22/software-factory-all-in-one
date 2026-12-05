@@ -419,3 +419,13 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Consequences:** ✅ Professionalism rises on agent instruction hygiene and delivery routing without ceremony lock-in. ❌ Agents must not paste BMad module trees into planning repos.
 - **Related:** SF-08, SF-09, SF-26, SF-42.
 
+
+### SF-48 Absorb review-skills debate + babysit craft (judgment only)
+
+- **Date:** 2026-12-05
+- **Status:** Accepted
+- **Context:** [amElnagdy/review-skills](https://github.com/amElnagdy/review-skills) (MIT) documents a strong two-model debate review and a PR babysit loop (verify, fix, publish, reply, resolve) with checkout sanitization and SHA-bound idempotency. Installing it as required tooling would fork the factory’s review SoT.
+- **Decision:** Absorb the craft as forever-generic judgment in [`07-judgment/adversarial-pr-review.md`](07-judgment/adversarial-pr-review.md), wired from human-code-review, `08`, `09`, and the judgment router. Optional use of the upstream skills is allowed; product CodeRabbit / failover / human bar remain the default closeout path. Do **not** mandate `npx skills add` or delegate-skills as kit dependencies.
+- **Consequences:** ✅ Higher-rigor review option without a second constitution. ❌ Agents must not replace CI or human bar with debate theater alone.
+- **Related:** SF-12, SF-43, SF-44, SF-47.
+

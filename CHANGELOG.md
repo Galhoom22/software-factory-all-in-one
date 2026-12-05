@@ -6,6 +6,8 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Added
 
+- **Adversarial PR review ([SF-48](DECISIONS.md#sf-48-absorb-review-skills-debate--babysit-craft-judgment-only)):** `07-judgment/adversarial-pr-review.md` — two-model debate (find → challenge → final call), contested vs agreed findings, P0/P1/P2 by consequence, one review per head SHA, sanitize disposable reviewer checkouts, babysit loop (verify before believe; every thread answered; publish before reply), harvest inline + top-level surfaces. Wired from human-code-review, `08`, `09`, router, coverage. Optional [amElnagdy/review-skills](https://github.com/amElnagdy/review-skills); not a second SoT.
+
 ### Changed
 
 ### Fixed

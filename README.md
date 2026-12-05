@@ -12,7 +12,7 @@
   <a href="coverage/README.md"><img alt="Craft coverage" src="https://img.shields.io/badge/craft_coverage-~90%25-38bdf8?style=flat-square" /></a>
   <a href="technologies/README.md"><img alt="Technology packs" src="https://img.shields.io/badge/technology_packs-38-f59e0b?style=flat-square" /></a>
   <a href="agents/README.md"><img alt="Agent harnesses" src="https://img.shields.io/badge/agent_harnesses-12-a78bfa?style=flat-square" /></a>
-  <a href="07-judgment/"><img alt="Judgment guides" src="https://img.shields.io/badge/judgment_guides-46-94a3b8?style=flat-square" /></a>
+  <a href="07-judgment/"><img alt="Judgment guides" src="https://img.shields.io/badge/judgment_guides-47-94a3b8?style=flat-square" /></a>
   <a href="https://github.com/Galhoom22/software-factory-all-in-one"><img alt="Public template" src="https://img.shields.io/badge/GitHub-Template-38bdf8?style=flat-square" /></a>
 </p>
 
@@ -29,7 +29,7 @@ This factory gives the agent a **complete operating system for planning and deli
 | **One activation signal** | Drop `my-project-requirements.md` → the agent runs the factory. No template shopping. |
 | **Full planning spine** | Requirements → BRD/PRD/SRS-shaped docs → prototype → FEATURE_SDLC → day pipeline → CI/CD phases |
 | **Actor-loop delivery** | Finish one actor to production quality — **no MVP mode** that leaves screens stubbed |
-| **Judgment, not vibes** | 46 guides (code quality, business domains, markets and laws by country, freelance client projects, payments, payment gateways by country, booking, mobile release engineering, databases, verification, AI engineering, automated PR review failover, threat modeling, CI hardening, incidents, …) |
+| **Judgment, not vibes** | 47 guides (code quality, business domains, markets and laws by country, freelance client projects, payments, payment gateways by country, booking, mobile release engineering, databases, verification, AI engineering, automated PR review failover, threat modeling, CI hardening, incidents, …) |
 | **Stack craft on demand** | 38 technology packs (Laravel, Next.js, React, Swift, Android, Flutter, React Native, Electron, …) with use/stop/mistakes |
 | **Harness drive-craft** | 12 agent/IDE packs (Cursor, Codex, Claude, Gemini, …) under one `AGENTS.md` rulebook |
 | **Honest coverage atlas** | ~**90%** craft-home coverage tracked in [`coverage/`](coverage/README.md) — deepen, don’t duplicate |
@@ -75,7 +75,7 @@ Full walkthrough: [`00-USAGE.md`](00-USAGE.md) · ordered steps: [`01-STEPS.md`]
 | Metric | Value | Where |
 |--------|------:|-------|
 | Method docs (delivery order) | **9** (`00`–`09`; `07` is the judgment folder) | repo root |
-| Judgment guides | **46** | [`07-judgment/`](07-judgment/) |
+| Judgment guides | **47** | [`07-judgment/`](07-judgment/) |
 | Technology packs | **38** | [`technologies/`](technologies/README.md) |
 | AI agent harness packs | **12** | [`agents/`](agents/README.md) |
 | Craft-home coverage (domains 01–06) | **~90%** | [`coverage/`](coverage/README.md) |
@@ -135,12 +135,12 @@ Never put real product names, people, or tracker keys **back into this public ki
 04-FEATURE_SDLC.md        Feature depth for implementation repos
 05-PROMPTS.md             Ready agent prompts + audits
 06-LESSONS.md             Transferable planning lessons
-07-judgment/              46 judgment guides (code quality, data protection, business domains, markets, payments, gateways, AI, databases, review, failover, mobile release, security, …)
+07-judgment/              47 judgment guides (code quality, data protection, business domains, markets, payments, gateways, AI, databases, review, failover, mobile release, security, …)
 08-IMPLEMENTATION-DAY.md  Owner↔agent day pipeline + closeout
 09-CI-CD.md               CI/CD phases for honest Done
 EXCELLENCE.md             North star + upgrade ratchet
 ARCHITECTURE.md           Task routes (load only what you need), which instruction wins, owners
-DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-47)
+DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-48)
 CHANGELOG.md              What changed, and how to update a vendored copy
 AGENTS.md · CLAUDE.md     Rules for agents working on the kit itself
 llms.txt                  Optional map for AI systems that read it (not a Google Search requirement)
