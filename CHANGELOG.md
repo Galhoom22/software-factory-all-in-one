@@ -6,6 +6,16 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Added
 
+### Changed
+
+### Fixed
+
+## [2.19.0] - 2026-12-05
+
+**Mobile store release judgment** plus **autonomous PR review failover** (CodeRabbit → Claude Code), with failover hardening from the PR 97 review cycle.
+
+### Added
+
 - `07-judgment/mobile-release.md`: mobile release engineering judgment for native iOS, native Android, Flutter and React Native / Expo — covering Apple Bundle ID/signing/certificates/profiles, Xcode build/archive/upload, TestFlight internal/external testing (including App Review on the first build of each version submitted for external testing) and 7-day phased release; Android `applicationId`/Play App Signing/upload-key reset, AAB + `bundletool` local validation, Google Play testing tracks (including the 12-tester, 14-continuous-day closed-testing requirement for personal accounts created after 2023-11-13), manual staged rollouts and Android vitals; cross-platform vs native responsibility boundaries and OTA update policy limits; CI signing and credential security; four-category pre-/post-release quality gates with explicit human approvals; and forward-only mobile failure recovery. Verified directly against 37 Tier-1 official sources (`2026-12-04`). Wired from `07-judgment/README.md`, `09-CI-CD.md`, and `technologies/{swiftui,android,flutter,react-native}/README.md`. No migration required for existing seeded repositories.
 - Autonomous CodeRabbit → Claude Code PR review failover ([`07-judgment/review-failover.md`](07-judgment/review-failover.md), [SF-43](DECISIONS.md#sf-43-autonomous-coderabbit-to-claude-review-failover-fails-closed-and-binds-every-verdict-to-head-sha)):
   - Dependency-free orchestrator [`templates/implementation/scripts/review-failover.mjs`](templates/implementation/scripts/review-failover.mjs) with deterministic mocked unit and HTTP CLI tests ([`review-failover.test.mjs`](templates/implementation/scripts/review-failover.test.mjs), 26/26 pass, Scenario G in `scripts/check-seed.mjs`).
@@ -726,7 +736,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.18.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.19.0...HEAD
+[2.19.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.19.0
 [2.18.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.18.0
 [2.17.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.17.0
 [2.16.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.16.0
