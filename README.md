@@ -57,12 +57,16 @@ If you searched for **software-factory**, **software factory all in one**, or **
 ## How it works (60 seconds)
 
 ```text
-1. Seed a new PRIVATE planning repo:  node scripts/seed.mjs ../acme-planning
+1. Seed a new PRIVATE planning repo (preferred CLI):
+     npx github:Galhoom22/software-factory-all-in-one -- init ../acme-planning
+   (still supported: node scripts/seed.mjs ../acme-planning)
 2. Write root my-project-requirements.md  (your product in plain language)
 3. Open your AI coding agent — it detects the file and runs 00-USAGE → 01-STEPS
 4. You review decisions; the agent fills templates/, prototype rails, CI, and agent rules
 5. When planning for an actor is solid, implement in separate FE/BE repos using 08 + 09
 ```
+
+Optional: wire the kit MCP server ([`mcp/README.md`](mcp/README.md)) so the agent calls `factory_route_task` instead of bulk-reading pack folders.
 
 **One principle:** you provide requirements; the agent owns the planning factory. No manual “pick which template.”
 
@@ -84,7 +88,7 @@ Full walkthrough: [`00-USAGE.md`](00-USAGE.md) · ordered steps: [`01-STEPS.md`]
 | Forever-generic gate | **CI enforced** | `scripts/check-forever-generic.mjs` |
 | Content-integrity gate | **CI enforced** | `scripts/check-content-integrity.mjs` |
 
-Industry-surface breadth (mobile/desktop/games/…) is tracked separately (~50%) — we do not pretend equal depth everywhere. See [`coverage/07-software-surfaces.md`](coverage/07-software-surfaces.md).
+Industry-surface breadth (mobile/desktop/games/…) is tracked separately (~51%) — we do not pretend equal depth everywhere. See [`coverage/07-software-surfaces.md`](coverage/07-software-surfaces.md).
 
 ---
 
@@ -98,12 +102,12 @@ Industry-surface breadth (mobile/desktop/games/…) is tracked separately (~50%)
 
 ## Quick start
 
-1. **Seed a private planning repo** — either clone the [latest release](https://github.com/Galhoom22/software-factory-all-in-one/releases/latest) of this kit (`main` may carry unreleased changes) and run `node scripts/seed.mjs ../erp-planning`, or click **Use this template** (private), clone your new repo and run `node scripts/seed.mjs --in-place`.
+1. **Seed a private planning repo (CLI preferred, SF-56)** — `npx github:Galhoom22/software-factory-all-in-one -- init ../erp-planning` (or from a [latest release](https://github.com/Galhoom22/software-factory-all-in-one/releases/latest) clone: `node bin/cli.mjs init ../erp-planning` / still-supported `node scripts/seed.mjs ../erp-planning`). Or **Use this template** (private), clone, then `init --in-place`.
 2. You get the kit vendored read-only in `software-factory-all-in-one/` and [`templates/`](templates/) instantiated at the root (`AGENTS.md`, `docs/`, `.cursor/rules/`, `.codex/`, CI, …). The seed never overwrites existing files, and its CI is green before you write any requirements (proven on every change by `scripts/check-seed.mjs`).
 3. Add **root** `my-project-requirements.md` (start from [`examples/my-project-requirements.example.md`](examples/my-project-requirements.example.md)).
 4. Open Cursor / Codex / Claude Code / your agent and say you want planning started from that file.
 5. Follow agent output; replace `{{PLACEHOLDERS}}` with your product facts in *your* private repo only.
-6. Later, refresh the vendored kit from a newer clone with `node scripts/seed.mjs --update ../erp-planning` (product files are never touched).
+6. Later, refresh the vendored kit with `npx … -- update ../erp-planning` or `node scripts/seed.mjs --update ../erp-planning` (product files are never touched). Run `node bin/cli.mjs doctor ../erp-planning` after seeding to catch leftover placeholders.
 
 Detailed seed steps and placeholder table: [`00-USAGE.md`](00-USAGE.md) and the section below.
 
@@ -140,7 +144,7 @@ Never put real product names, people, or tracker keys **back into this public ki
 09-CI-CD.md               CI/CD phases for honest Done
 EXCELLENCE.md             North star + upgrade ratchet
 ARCHITECTURE.md           Task routes (load only what you need), which instruction wins, owners
-DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-55)
+DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-58)
 CHANGELOG.md              What changed, and how to update a vendored copy
 AGENTS.md · CLAUDE.md     Rules for agents working on the kit itself
 llms.txt                  Optional map for AI systems that read it (not a Google Search requirement)

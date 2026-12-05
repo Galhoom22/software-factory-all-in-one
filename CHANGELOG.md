@@ -10,6 +10,22 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.38.0] - 2026-12-05
+
+**Developer experience:** zero-dependency CLI, local MCP router, routing manifest and entry token budgets.
+
+### Added
+
+- **CLI (`bin/cli.mjs`):** `init` / `update` / `doctor` wrapping `scripts/seed.mjs`; bins `software-factory-all-in-one` and `sfaio`; publish-ready `package.json` (GitHub `npx` path first; npm registry later) (SF-56).
+- **MCP server (`mcp/server.mjs`):** tools `factory_route_task`, `factory_get_guide`, `factory_check_gate` + harness config snippets (SF-57).
+- **Routing manifest + budgets:** `routing-manifest.json` via `scripts/build-manifest.mjs`; `scripts/check-token-budget.mjs`; Load-on-Demand Budget in `ARCHITECTURE.md` (SF-58).
+
+### Changed
+
+- Preferred install path documents the CLI; raw `node scripts/seed.mjs` remains supported.
+
+### Fixed
+
 ## [2.37.0] - 2026-12-05
 
 **System design:** absorb five-page cheat-sheet craft into existing packs.
@@ -910,7 +926,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.37.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.38.0...HEAD
+[2.38.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.38.0
 [2.37.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.37.0
 [2.36.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.36.0
 [2.35.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.35.0

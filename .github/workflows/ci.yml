@@ -34,6 +34,15 @@ jobs:
       - name: Content integrity (no tool artifacts, renderable tables, valid links)
         run: node scripts/check-content-integrity.mjs
 
+      - name: Routing manifest fresh (SF-58)
+        run: node scripts/check-routing-manifest.mjs
+
+      - name: Entry-file token budgets (SF-58)
+        run: node scripts/check-token-budget.mjs
+
+      - name: CLI + MCP smoke (SF-56 / SF-57)
+        run: node scripts/check-cli.mjs
+
       - name: Requirements-activation wiring intact
         run: node scripts/check-requirements-activation.mjs
 

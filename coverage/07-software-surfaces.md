@@ -33,7 +33,7 @@ Last audit: **2026-12-01** (Swift, SwiftUI, Android, Dart, Flutter, React Native
 | **Desktop — native** (Win / macOS / Linux) | ⚠️ | **48** | C# / .NET packs + [`07-judgment/desktop-native.md`](../07-judgment/desktop-native.md) + signing via [`desktop-release.md`](../07-judgment/desktop-release.md) | No WinUI/WPF/AppKit/GTK technology packs yet; live ship lessons open |
 | **Desktop — hybrid** (Electron / Tauri / similar) | ⚠️ | **72** | **Electron** + **Tauri** packs + [`07-judgment/desktop-release.md`](../07-judgment/desktop-release.md) (Windows Authenticode, macOS Developer ID + notarize/staple, Linux package signing, update verify) | No Wails or Neutralino pack; live ship lessons when a product publishes |
 | **Browser extensions** (Chromium / Firefox / Safari) | ⚠️ | **78** | **WebExtensions (MV3)** pack + [`store-submission.md`](../technologies/webextensions/store-submission.md) + [`test-harness.md`](../technologies/webextensions/test-harness.md) | Live store-ship lessons when a product publishes |
-| **CLI & developer tools** | ⚠️ | **72** | Language packs + [`07-judgment/cli-tools.md`](../07-judgment/cli-tools.md) (exit codes, stdout/stderr, secrets, semver) | Language-specific UX polish; live distribution lessons |
+| **CLI & developer tools** | ✅ | **84** | Language packs + [`07-judgment/cli-tools.md`](../07-judgment/cli-tools.md) + kit CLI [`bin/cli.mjs`](../bin/cli.mjs) (`init`/`update`/`doctor`, SF-56) | Language-specific UX polish; npm registry publish of the kit when maintainers choose |
 | **Libraries / SDKs / packages** | ⚠️ | **68** | [`packages.md`](../07-judgment/packages.md) (consume) + [`library-publishing.md`](../07-judgment/library-publishing.md) (publish) + language pack craft | Live publish provenance lessons per registry |
 | **Games** (engines / realtime interactive) | ❌ | **3** | Almost nothing surface-specific | No engine pack (Unity/Godot/Unreal); no loop/perf craft |
 | **Embedded / IoT / firmware** | ❌ | **8** | **Rust** pack + Embedded Book pointer; security red lines | No RTOS / device-specific pack |
@@ -51,7 +51,7 @@ Last audit: **2026-12-01** (Swift, SwiftUI, Android, Dart, Flutter, React Native
 | Metric | Value |
 |--------|-------|
 | **Surfaces listed** | 21 |
-| **Weighted readiness** (equal weight per surface row) | **~50%** |
+| **Weighted readiness** (equal weight per surface row) | **~51%** |
 | **Studio-default strength** (web app + HTTP API + admin web only) | **~86%** |
 | **Honest message** | Factory **professionalism inside its homes** is high (~90% in domains 01–06). **Industry breadth** across all software kinds is still early (weighted readiness above). Do not confuse the two numbers. |
 

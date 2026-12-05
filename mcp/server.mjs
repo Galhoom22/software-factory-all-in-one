@@ -1,0 +1,329 @@
+#!/usr/bin/env node
+/**
+ * Zero-dependency stdio MCP server for Software Factory (SF-57).
+ * Framing: Content-Length headers (MCP stdio). Tools only — no second constitution.
+ *
+ *   node mcp/server.mjs
+ */
+import fs from "node:fs";
+import path from "node:path";
+import readline from "node:readline";
+import { fileURLToPath } from "node:url";
+
+const KIT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const MANIFEST_PATH = path.join(KIT, "routing-manifest.json");
+
+const STAGE_FILES = {
+  "00": "00-USAGE.md",
+  "01": "01-STEPS.md",
+  "02": "02-DELIVERY.md",
+  "03": "03-PROTOTYPE.md",
+  "04": "04-FEATURE_SDLC.md",
+  "05": "05-PROMPTS.md",
+  "06": "06-LESSONS.md",
+  "07": "07-judgment/README.md",
+  "08": "08-IMPLEMENTATION-DAY.md",
+  "09": "09-CI-CD.md",
+};
+
+const ALLOWED_ROOTS = [
+  "07-judgment",
+  "technologies",
+  "markets",
+  "business-domains",
+  "company",
+  "agents",
+  "design-patterns",
+  "architecture-patterns",
+  "system-design",
+  "code-quality",
+  "languages",
+  "freelance",
+  "coverage",
+  "mcp",
+];
+
+function loadManifest() {
+  if (!fs.existsSync(MANIFEST_PATH)) {
+    return { generated_at: null, entries: [] };
+  }
+  return JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
+}
+
+function send(msg) {
+  const body = Buffer.from(JSON.stringify(msg), "utf8");
+  process.stdout.write(`Content-Length: ${body.length}\r\n\r\n`);
+  process.stdout.write(body);
+}
+
+function textResult(text, isError = false) {
+  return {
+    content: [{ type: "text", text }],
+    isError: isError || undefined,
+  };
+}
+
+function routeTask(args) {
+  const task = String(args.task_description || args.task || "").toLowerCase();
+  const stack = String(args.stack || "").toLowerCase();
+  const market = String(args.market || "").toLowerCase();
+  const hay = `${task} ${stack} ${market}`;
+  const manifest = loadManifest();
+  const scored = [];
+  for (const e of manifest.entries || []) {
+    let score = 0;
+    const why = [];
+    for (const t of e.triggers || []) {
+      const needle = String(t).toLowerCase();
+      if (needle && hay.includes(needle)) {
+        score += needle.length > 4 ? 3 : 1;
+        why.push(t);
+      }
+    }
+    if (stack && e.category === "technologies" && e.slug === stack) {
+      score += 10;
+      why.push(`stack:${stack}`);
+    }
+    if (market && e.category === "markets" && e.slug === market) {
+      score += 8;
+      why.push(`market:${market}`);
+    }
+    if (score > 0) scored.push({ ...e, score, why: [...new Set(why)].slice(0, 6) });
+  }
+  scored.sort((a, b) => b.score - a.score);
+
+  const always = ["ARCHITECTURE.md", "07-judgment/README.md"];
+  if (/implement|bug|refactor|feature|day/.test(task)) always.push("08-IMPLEMENTATION-DAY.md");
+  if (/plan|requirements|new product|seed|init/.test(task)) always.push("00-USAGE.md", "01-STEPS.md", "02-DELIVERY.md");
+  if (/ci|cd|pipeline|deploy/.test(task)) always.push("09-CI-CD.md");
+  if (/security|payment|money|pii|compliance/.test(task)) {
+    always.push("07-judgment/compliance-ethics-risk.md");
+  }
+
+  const picked = [];
+  const seen = new Set();
+  for (const p of always) {
+    if (seen.has(p)) continue;
+    seen.add(p);
+    picked.push({ path: p, why: "ARCHITECTURE route / always" });
+  }
+  for (const e of scored) {
+    if (picked.length >= 8) break;
+    if (seen.has(e.path)) continue;
+    seen.add(e.path);
+    picked.push({ path: e.path, why: e.why.join(", "), token_estimate: e.token_estimate });
+  }
+
+  return textResult(
+    JSON.stringify(
+      {
+        protocol: "Load-on-Demand Budget (SF-58)",
+        next: "Open at most 2–3 matched packs after ARCHITECTURE.md; summarize into the product doc before the next step.",
+        paths: picked,
+      },
+      null,
+      2,
+    ),
+  );
+}
+
+function safeJoin(rel) {
+  const cleaned = rel.replace(/\\/g, "/").replace(/^\/+/, "");
+  if (cleaned.includes("..") || path.isAbsolute(cleaned)) return null;
+  const abs = path.resolve(KIT, cleaned);
+  if (!abs.startsWith(KIT + path.sep) && abs !== KIT) return null;
+  return { abs, rel: cleaned };
+}
+
+function getGuide(args) {
+  const category = String(args.category || "").replace(/\\/g, "/");
+  const slug = String(args.slug || "").replace(/\\/g, "/");
+  let rel;
+  if (args.path) {
+    rel = String(args.path).replace(/\\/g, "/");
+  } else if (category && slug) {
+    if (category === "judgment" || category === "07-judgment") rel = `07-judgment/${slug}.md`;
+    else if (category === "method" || category === "stage") {
+      const f = STAGE_FILES[slug.padStart(2, "0")] || STAGE_FILES[slug];
+      if (!f) return textResult(`Unknown stage slug: ${slug}`, true);
+      rel = f;
+    } else rel = `${category}/${slug}/README.md`;
+  } else {
+    return textResult("Provide path, or category + slug", true);
+  }
+
+  const joined = safeJoin(rel);
+  if (!joined) return textResult("Path refused (traversal)", true);
+  const top = joined.rel.split("/")[0];
+  const methodOk = /^(00|01|02|03|04|05|06|08|09)-/.test(top) || top === "ARCHITECTURE.md" || top === "AGENTS.md";
+  if (!methodOk && !ALLOWED_ROOTS.includes(top) && top !== "07-judgment") {
+    return textResult(`Category root not allowlisted: ${top}`, true);
+  }
+  if (!fs.existsSync(joined.abs) || !fs.statSync(joined.abs).isFile()) {
+    return textResult(`Not found: ${joined.rel}`, true);
+  }
+  const text = fs.readFileSync(joined.abs, "utf8");
+  const max = 120_000;
+  const body = text.length > max ? `${text.slice(0, max)}\n\n…[truncated for MCP payload]…` : text;
+  return textResult(`# ${joined.rel}\n\n${body}`);
+}
+
+function checkGate(args) {
+  const stage = String(args.stage || "").replace(/^stage[-_]?/i, "");
+  const key = stage.padStart(2, "0").slice(0, 2);
+  const file = STAGE_FILES[key];
+  if (!file) return textResult(`Unknown stage "${args.stage}" — use 00..09`, true);
+  const abs = path.join(KIT, file);
+  if (!fs.existsSync(abs)) return textResult(`Missing ${file}`, true);
+  const text = fs.readFileSync(abs, "utf8");
+  const lines = text.split(/\r?\n/);
+  const bullets = [];
+  let capturing = false;
+  for (const line of lines) {
+    if (/^#{1,3} .*(Done|Definition of Done|Gate|Checklist|Before you finish|Acceptance)/i.test(line)) {
+      capturing = true;
+      bullets.push(line);
+      continue;
+    }
+    if (capturing && /^#{1,3} /.test(line) && !/Done|Gate|Checklist|Acceptance/i.test(line)) {
+      if (bullets.length > 3) break;
+      capturing = false;
+    }
+    if (capturing && /^\s*[-*] /.test(line)) bullets.push(line.trim());
+  }
+  if (bullets.length < 3) {
+    // Fall back: first 80 lines after H1
+    const excerpt = lines.slice(0, 80).join("\n");
+    return textResult(`# Gate ${key} — ${file}\n\n_No dedicated Done section found; excerpt:_\n\n${excerpt}`);
+  }
+  return textResult(`# Gate ${key} — ${file}\n\n${bullets.join("\n")}`);
+}
+
+const TOOLS = [
+  {
+    name: "factory_route_task",
+    description:
+      "Return the exact kit file paths for the current step (Load-on-Demand). Pass task_description plus optional stack and market slugs.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        task_description: { type: "string" },
+        stack: { type: "string" },
+        market: { type: "string" },
+      },
+      required: ["task_description"],
+    },
+  },
+  {
+    name: "factory_get_guide",
+    description:
+      "Fetch one judgment guide, technology/market/domain pack, or method doc. Prefer category+slug or a relative path from the kit root.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        category: { type: "string" },
+        slug: { type: "string" },
+        path: { type: "string" },
+      },
+    },
+  },
+  {
+    name: "factory_check_gate",
+    description: "Return the Definition of Done / gate checklist for method stage 00–09.",
+    inputSchema: {
+      type: "object",
+      properties: { stage: { type: "string" } },
+      required: ["stage"],
+    },
+  },
+];
+
+function handle(msg) {
+  if (msg.method === "initialize") {
+    return {
+      jsonrpc: "2.0",
+      id: msg.id,
+      result: {
+        protocolVersion: "2024-11-05",
+        capabilities: { tools: {} },
+        serverInfo: { name: "software-factory-all-in-one", version: "2.38.0" },
+      },
+    };
+  }
+  if (msg.method === "notifications/initialized" || msg.method === "initialized") {
+    return null;
+  }
+  if (msg.method === "tools/list") {
+    return { jsonrpc: "2.0", id: msg.id, result: { tools: TOOLS } };
+  }
+  if (msg.method === "tools/call") {
+    const name = msg.params?.name;
+    const args = msg.params?.arguments || {};
+    let result;
+    try {
+      if (name === "factory_route_task") result = routeTask(args);
+      else if (name === "factory_get_guide") result = getGuide(args);
+      else if (name === "factory_check_gate") result = checkGate(args);
+      else result = textResult(`Unknown tool: ${name}`, true);
+    } catch (err) {
+      result = textResult(String(err?.message || err), true);
+    }
+    return { jsonrpc: "2.0", id: msg.id, result };
+  }
+  if (msg.method === "ping") {
+    return { jsonrpc: "2.0", id: msg.id, result: {} };
+  }
+  if (msg.id !== undefined) {
+    return {
+      jsonrpc: "2.0",
+      id: msg.id,
+      error: { code: -32601, message: `Method not found: ${msg.method}` },
+    };
+  }
+  return null;
+}
+
+/** Content-Length framed reader */
+let buf = Buffer.alloc(0);
+process.stdin.on("data", (chunk) => {
+  buf = Buffer.concat([buf, chunk]);
+  while (true) {
+    const headerEnd = buf.indexOf("\r\n\r\n");
+    if (headerEnd === -1) break;
+    const header = buf.slice(0, headerEnd).toString("utf8");
+    const match = /Content-Length:\s*(\d+)/i.exec(header);
+    if (!match) {
+      buf = buf.slice(headerEnd + 4);
+      continue;
+    }
+    const len = Number(match[1]);
+    const bodyStart = headerEnd + 4;
+    if (buf.length < bodyStart + len) break;
+    const body = buf.slice(bodyStart, bodyStart + len).toString("utf8");
+    buf = buf.slice(bodyStart + len);
+    let msg;
+    try {
+      msg = JSON.parse(body);
+    } catch {
+      continue;
+    }
+    const reply = handle(msg);
+    if (reply) send(reply);
+  }
+});
+
+process.stdin.on("end", () => process.exit(0));
+
+// Also accept newline-delimited JSON for simple local probes (not used by Cursor MCP).
+if (process.argv.includes("--ndjson")) {
+  const rl = readline.createInterface({ input: process.stdin });
+  rl.on("line", (line) => {
+    if (!line.trim()) return;
+    try {
+      const reply = handle(JSON.parse(line));
+      if (reply) process.stdout.write(`${JSON.stringify(reply)}\n`);
+    } catch {
+      /* ignore */
+    }
+  });
+}

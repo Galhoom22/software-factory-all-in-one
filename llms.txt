@@ -41,7 +41,9 @@
 
 ## Seed and contribute
 
-- Seed: `node scripts/seed.mjs ../your-planning-repo` (see README Quick start)
+- CLI (preferred): `npx github:Galhoom22/software-factory-all-in-one -- init ../your-planning-repo` (SF-56)
+- Seed (supported): `node scripts/seed.mjs ../your-planning-repo` (see README / 00-USAGE)
+- Doctor: `node bin/cli.mjs doctor .`
 - [CONTRIBUTING](CONTRIBUTING.md) · [CHANGELOG](CHANGELOG.md) · [DECISIONS](DECISIONS.md) · [LICENSE](LICENSE)
 
 ## Note for Google Search
