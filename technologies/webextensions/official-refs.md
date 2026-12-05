@@ -20,6 +20,19 @@ Re-verify on the official pages when bumping. Prefer these over blogs and tutori
 | MDN: manifest `browser_specific_settings` (Firefox ID, data collection) | https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_specific_settings | 2026-12-01 |
 | MDN: manifest `host_permissions` | https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/host_permissions | 2026-12-01 |
 | Safari web extensions | https://developer.apple.com/documentation/safariservices/safari-web-extensions | 2026-12-01 |
+| Chrome Web Store — prepare | https://developer.chrome.com/docs/webstore/prepare | 2026-12-05 |
+| Chrome Web Store — MV3 code requirements | https://developer.chrome.com/docs/webstore/program-policies/mv3-requirements | 2026-12-05 |
+| Chrome Web Store — listing requirements | https://developer.chrome.com/docs/webstore/program-policies/listing-requirements | 2026-12-05 |
+| Chrome Web Store — review process | https://developer.chrome.com/docs/webstore/review-process | 2026-12-05 |
+| Chrome Web Store — 2026 policy updates | https://developer.chrome.com/blog/cws-policy-updates-2026 | 2026-12-05 |
+| Firefox — submitting an add-on | https://extensionworkshop.com/documentation/publish/submitting-an-add-on/ | 2026-12-05 |
+| Firefox — add-on policies | https://extensionworkshop.com/documentation/publish/add-on-policies/ | 2026-12-05 |
+| Firefox — source code submission | https://extensionworkshop.com/documentation/publish/source-code-submission/ | 2026-12-05 |
+| Edge — publish an extension | https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish/publish-extension | 2026-12-05 |
+| Edge — developer policies | https://learn.microsoft.com/en-us/legal/microsoft-edge/extensions/developer-policies | 2026-12-05 |
+| Safari — distributing a web extension | https://developer.apple.com/documentation/safariservices/distributing-your-safari-web-extension | 2026-12-05 |
+| Safari — App Store Connect packaging | https://developer.apple.com/documentation/safariservices/packaging-and-distributing-safari-web-extensions-with-app-store-connect | 2026-12-05 |
+| Apple — notarizing macOS software | https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution | 2026-12-05 |
 
 **Pinned at check:** Manifest V3; Chrome extension platform changes read through Chrome 153.  
 **Context7 library IDs:** not yet verified — resolve on first use and record them here upstream.
