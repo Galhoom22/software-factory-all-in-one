@@ -49,11 +49,12 @@ Run before dispatch and again before land:
 1. **Worth it?** Task large/mechanical enough that a second session helps; else inline.
 2. **Checkout** — One active writer on the tree (or an isolated worktree). No dual uncoordinated edits on the same files.
 3. **Brief** — Goal, current state, change list, leave-untouched list, **copied** real gate commands, “do not commit,” structured report contract.
+   Paths and expected values are part of the brief: distinguish path roles before use — verify **input** and existing target paths are present (`test -e` or `test -L`, so a dangling symlink still counts, plus `git ls-files --error-unmatch` when tracked); a **tracked-but-absent** path (Git tracks it and `test ! -e && test ! -L`) may be written only when the task restores that specific file, after `git ls-files --error-unmatch` succeeds; verify **new output** paths exist neither in Git (`git ls-files --error-unmatch` exits non-zero) nor in the working tree (`test ! -e && test ! -L`) while their parent directory exists (`test -d`) before writing; send temporary output to a scratchpad outside the repository (never a bare filename that may be tracked); compute expected counts and outputs from the real files; and require `git status --porcelain --untracked-files=all` at handoff to list only the paths in the change list (no commit, no stray files).
 4. **Pins** — Model/effort only if the harness supports them; prefer live model lists over invented names.
 5. **Dispatch** — Prefer harness Task/subagent or an optional installed delegate skill; do not invent a second agent OS in-repo.
 6. **Wait** — Completion = process/session done + inspectable tree (and structured result if the tool provides one).
 7. **Review** — Re-run gates yourself; read diff vs brief; check test edits for weakened asserts; prove each new test fails without the fix ([`verification-engineering.md`](verification-engineering.md) § Checks the judge runs); migrations/renames get specialized checks.
-8. **Land** — Orchestrator commits with a clear message; or discard after inspection if premises were wrong.
+8. **Land** — Orchestrator commits with a clear message (leaving `git status --porcelain --untracked-files=all` empty); or discard after inspection if premises were wrong. Re-check `git status` and the staged diff against the brief immediately before committing: a gate may have created an untracked file after handoff, and `git add -A` would silently include it. Stage only the change-list paths and fail the landing if status does not match the brief.
 9. **Rework** — Delta brief in the same session when possible; same review bar.
 10. **Evidence** — Note implementer + brief scope + gate proof in the day summary (or N/A).
 

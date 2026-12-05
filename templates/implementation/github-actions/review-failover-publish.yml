@@ -1,0 +1,185 @@
+# Copy to: <impl-repo>/.github/workflows/review-failover-publish.yml (together with review-failover.yml).
+#
+# Trusted publisher for the AI Review Failover: runs only for completed upstream
+# `AI Review Failover` runs whose workflow file is the trusted
+# `.github/workflows/review-failover.yml` (workflow id + path checked before the
+# bundle is accepted). This workflow definition always executes from the
+# default branch, so PR-branch edits cannot grant themselves `statuses: write`
+# or approve their own PRs. Publication executes
+# `scripts/review-failover.mjs --mode publish-workflow-run` with the upstream
+# failover bundle (`.failover-bundle/meta.json` + `execution.json`).
+#
+# Method: software-factory-all-in-one/07-judgment/review-failover.md
+name: AI Review Failover Publish
+
+on:
+  workflow_run:
+    workflows: [AI Review Failover]
+    types: [requested, completed]
+
+permissions: {}
+
+jobs:
+  resolve-lock:
+    if: github.event.workflow_run.event == 'pull_request' || github.event.workflow_run.event == 'workflow_dispatch'
+    # workflow_run.head_sha is the pull request head for pull_request and the default-branch
+    # commit for workflow_dispatch. Both publishers must queue on the pull request head.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      lock_key: ${{ steps.lock.outputs.lock_key }}
+    steps:
+      - name: Resolve shared publish lock key
+        id: lock
+        env:
+          RUN_EVENT: ${{ github.event.workflow_run.event }}
+          RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          DISPLAY_TITLE: ${{ github.event.workflow_run.display_title }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          node -e '
+            const { execFileSync } = require("node:child_process");
+            const fs = require("node:fs");
+            const eventName = String(process.env.RUN_EVENT || "");
+            const out = process.env.GITHUB_OUTPUT;
+            function write(key) {
+              if (!/^[0-9a-f]{40}$/i.test(key)) {
+                console.error("Refusing publish without a shared head SHA lock");
+                process.exit(1);
+              }
+              fs.appendFileSync(out, "lock_key=" + key.toLowerCase() + "\n");
+            }
+            if (eventName === "pull_request") {
+              write(String(process.env.RUN_HEAD_SHA || "").trim());
+            } else if (eventName === "workflow_dispatch") {
+              const title = String(process.env.DISPLAY_TITLE || "");
+              const match = title.match(/^dispatch-pr:([1-9][0-9]*)$/);
+              if (!match) {
+                console.error("workflow_dispatch lock failed: run title is not dispatch-pr:<number>");
+                process.exit(1);
+              }
+              const repo = String(process.env.REPO || "");
+              if (!new RegExp("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$").test(repo)) {
+                console.error("workflow_dispatch lock failed: repository is invalid");
+                process.exit(1);
+              }
+              const sha = execFileSync("gh", ["api", "repos/" + repo + "/pulls/" + match[1], "--jq", ".head.sha"], { encoding: "utf8" }).trim();
+              write(sha);
+            } else {
+              console.error("Unsupported workflow_run event for publish lock");
+              process.exit(1);
+            }
+          '
+
+  publish:
+    needs: resolve-lock
+    outputs:
+      former_head_sha: ${{ steps.verdict.outputs.former_head_sha }}
+      former_pr_number: ${{ steps.verdict.outputs.former_pr_number }}
+      verdict_outcome: ${{ steps.verdict.outcome }}
+    if: needs.resolve-lock.result == 'success' && (github.event.workflow_run.event == 'pull_request' || github.event.workflow_run.event == 'workflow_dispatch')
+    # Serialize pull_request and workflow_dispatch publishers for the same pull request head.
+    # queue:max keeps pending publications (up to the platform cap) instead of dropping them.
+    concurrency:
+      group: ai-review-failover-publish-${{ needs.resolve-lock.outputs.lock_key }}
+      cancel-in-progress: false
+      queue: max
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+      statuses: write
+      checks: read
+      issues: read
+      actions: read
+    steps:
+      - name: Checkout trusted default branch orchestrator
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "26"
+
+      - name: Download failover bundle
+        id: download
+        # A missing bundle fails closed inside publish-workflow-run (transfer-failed BLOCKED), never silent.
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ai-failover-bundle-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
+          path: .failover-bundle
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Publish verified failover verdict (trusted default branch)
+        id: verdict
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event.workflow_run.event }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          DOWNLOAD_OUTCOME: ${{ steps.download.outcome }}
+          WORKFLOW_RUN_PATH: ${{ github.event.workflow_run.path }}
+          WORKFLOW_RUN_WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+          WORKFLOW_RUN_DISPLAY_TITLE: ${{ github.event.workflow_run.display_title }}
+          WORKFLOW_RUN_ACTION: ${{ github.event.action }}
+          WORKFLOW_RUN_PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
+          PUBLISH_LOCK_SHA: ${{ needs.resolve-lock.outputs.lock_key }}
+        run: |
+          node scripts/review-failover.mjs --mode publish-workflow-run --repo "$GITHUB_REPOSITORY" --bundle-dir .failover-bundle --download-outcome "$DOWNLOAD_OUTCOME" --workflow-run-event "$EVENT_NAME" --workflow-run-head-sha "$HEAD_SHA" --workflow-run-head-branch "$HEAD_BRANCH" --default-branch "$DEFAULT_BRANCH" --workflow-run-path "$WORKFLOW_RUN_PATH" --workflow-run-workflow-id "$WORKFLOW_RUN_WORKFLOW_ID" --workflow-run-action "$WORKFLOW_RUN_ACTION" --workflow-run-pr-number "$WORKFLOW_RUN_PR_NUMBER" --publish-lock-sha "$PUBLISH_LOCK_SHA"
+
+  # Former-head reconciliation uses the same concurrency group as publishers for that SHA.
+  reconcile-former-head:
+    needs: publish
+    if: always() && needs.publish.outputs.former_head_sha != ''
+    concurrency:
+      group: ai-review-failover-publish-${{ needs.publish.outputs.former_head_sha }}
+      cancel-in-progress: false
+      queue: max
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      statuses: write
+    steps:
+      - name: Checkout trusted default branch orchestrator
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "26"
+
+      - name: Recompute former head from eligible pull requests
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          FORMER_HEAD_SHA: ${{ needs.publish.outputs.former_head_sha }}
+          FORMER_PR_NUMBER: ${{ needs.publish.outputs.former_pr_number }}
+        run: node scripts/review-failover.mjs --mode recompute-former-head --repo "$GITHUB_REPOSITORY" --pr "$FORMER_PR_NUMBER" --head-sha "$FORMER_HEAD_SHA" --publish-lock-sha "$FORMER_HEAD_SHA"
+  # A blocked publish step still exposes the former SHA. This job fails the workflow after reconciliation.
+  report-publish-result:
+    needs: [publish, reconcile-former-head]
+    if: always() && needs.publish.outputs.verdict_outcome == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail the workflow when publication was blocked
+        run: exit 1

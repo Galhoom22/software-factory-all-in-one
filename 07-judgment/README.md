@@ -13,6 +13,7 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 | **Always on** — an ask that could lower professionalism, break law or ethics, or add unmanaged High risk | [`compliance-ethics-risk.md`](compliance-ethics-risk.md) | Candor · product COMPLIANCE |
 | **Always on** — writing or changing code in any language (clean code, SOLID, separation of concerns, object-oriented design, testability, maintainability, scalability, concurrency, secure coding) | [`code-quality.md`](code-quality.md) → the [`code-quality/`](../code-quality/README.md) packs its rules name | 08 build and review · technologies `quality.md` |
 | Code was written or changed | [`human-code-review.md`](human-code-review.md) | 08 review |
+| Automated AI PR review failover is used (CodeRabbit primary → Claude Code fallback) | [`review-failover.md`](review-failover.md) | 09-CI-CD · templates/implementation/ |
 | Non-trivial library or framework API on the pinned stack | [`context7-docs.md`](context7-docs.md) | 08 build · technology packs |
 | Planning a product from `my-project-requirements.md` (classify its business domains before the SRS), **or** a change touches an invariant of the product's recorded domain (a balance, stock, a health record, a tenant boundary) | [`business-domains.md`](business-domains.md) → at most 1–3 [`business-domains/`](../business-domains/README.md) packs | 00-USAGE step 3 · 01-STEPS step 1 · product DECISIONS |
 | The requirements name a launch market, country or audience, a market is added, **or** a change adds data collection, messaging, payments, AI decisions, user content or an age group | [`markets.md`](markets.md) (market-fit, legal and ethics checks; warns when an idea does not fit or is not allowed) → at most 1–3 [`markets/`](../markets/README.md) packs | 00-USAGE step 3 · 01-STEPS steps 1 and 8 · product BRD, COMPLIANCE, DECISIONS |
@@ -47,6 +48,7 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 | Shipping or changing a product UI/content language (locale) | [`languages.md`](languages.md) | DESIGN · i18n · day design |
 | Building a non-trivial capability that a package might already provide | [`packages.md`](packages.md) | 04 design · product DECISIONS |
 | Browser end-to-end tests in a frontend repository | [`playwright-e2e.md`](playwright-e2e.md) | Frontend TESTING · 09-CI-CD |
+| Preparing, signing, automating or troubleshooting a mobile app release (iOS App Store / TestFlight, Google Play, Flutter or React Native / Expo) | [`mobile-release.md`](mobile-release.md) | 09-CI-CD · technologies/{swiftui,android,flutter,react-native}/ |
 | Public marketing or legal pages (search and AI answers) | [`seo-geo.md`](seo-geo.md) | Product SEO docs · 08 SEO gate |
 | Handing work to a separate implementer agent | [`delegation.md`](delegation.md) | 08 delegation gate |
 | Changing the factory itself (packs, guides, atlas, templates) | [`playbook-freshness.md`](playbook-freshness.md) | CONTRIBUTING · structure gate |

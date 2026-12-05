@@ -150,6 +150,13 @@ When introducing a consequential pattern, package, or architecture choice: recor
 
 When the change is an algorithmic / collection / query hot path: prefer a correct linear (or justified n log n) approach over nested O(n²+) in the request path; record time↔space trade-offs. DSA judgment: [`07-judgment/dsa-performance.md`](07-judgment/dsa-performance.md).
 
+**Bug-fix procedure (when Change type = Bug fix):**
+
+1. **Reproduce first:** write a failing test (or exact UI/runtime reproduction) that demonstrates the defect before changing production code.
+2. **Search all callers:** grep every caller, sibling consumer, and shared path of the defective function/rule to locate the true root cause; fix it once in shared code when the defect is shared, or at the specific call site when only that caller passes invalid arguments and sibling callers are valid.
+3. **Prove the fix:** prove the new regression test fails without the fix and passes with it (`prove-test.mjs` — [`07-judgment/verification-engineering.md`](07-judgment/verification-engineering.md)). Read the `PROOF:` reason, not only the status word. When the fix and its regression test live in the same file, the script cannot classify that file as both test and non-test: if that file is the only change it reports a configuration error (`MISCONFIGURED`, `reason=no-non-test-change`); if another non-test file also changes it reverts only the other file and can return `FAILED` with `reason=test-passed-without-fix` because the fix stayed in the test file. Neither result is proof — record acceptance with reservations and do not claim proof. Whenever `--test-path` is used, pass every changed test file and every changed fixture path, including those in default locations (`--test-path` replaces default detection, so an unlisted default-location test is reverted as non-test and a new test can disappear); otherwise a failure can be a missing file. Confirm the unfixed run fails because the fix was removed. For a delegated bug fix where the implementer leaves changes uncommitted ([`07-judgment/delegation.md`](07-judgment/delegation.md)), the orchestrator proves the fix in a disposable isolated worktree with a temporary commit before review and landing on the active branch.
+4. **Capture the lesson:** write or deepen the matching mistake record under `docs/learning-from-mistakes/` and upstream any generic prevention to the factory ([`08-IMPLEMENTATION-DAY.md`](08-IMPLEMENTATION-DAY.md) § Lesson capture).
+
 ### 6. Security, privacy & reliability
 
 Identify applicable SECURITY / COMPLIANCE controls and feature-specific threats. Product **security baseline** (standard name + assurance target) is set once for the app — cite it; do not invent a per-feature ASVS level from the engineering profile.

@@ -6,7 +6,7 @@
 
 **Score meaning for a surface:** method rails that already apply **plus** surface-specific judgment, templates, and `technologies/` packs. Same rubric as [`README.md`](README.md) (✅/⚠️/❌ + %).
 
-Last audit: **2026-12-01** (Swift, SwiftUI, Android, Dart, Flutter, React Native, Electron, Tauri, WebExtensions, Python, Go, Node.js and Java packs landed).
+Last audit: **2026-12-01** (Swift, SwiftUI, Android, Dart, Flutter, React Native, Electron, Tauri, WebExtensions, Python, Go, Node.js and Java packs landed; overall domains 01–06 rollup refreshed **2026-12-04**).
 
 ---
 
@@ -27,9 +27,9 @@ Last audit: **2026-12-01** (Swift, SwiftUI, Android, Dart, Flutter, React Native
 | **Web apps** (SSR / SPA / MPA / marketing + signed-in) | ✅ | **88** | Method + FE/BE templates + Next/React/Vue/**Angular**/**SvelteKit**/Inertia/HTML/CSS/JS/**TS**/Tailwind packs + prototype rails | Mobile-web / PWA depth; full prototype scaffold in templates |
 | **Web / HTTP APIs & modular backends** | ✅ | **92** | API contract, readiness, design, Laravel/PHP/Symfony/.NET + **ASP.NET Core**, **Python** (Django, FastAPI), **Go**, **Node.js** and **Java** (Spring Boot) packs, day gates, testing guides | Non-REST (gRPC/GraphQL) packs thin |
 | **Admin / internal tools (web)** | ✅ | **78** | Filament + Livewire + Alpine packs; same web rails | Desktop-admin / thick-client patterns |
-| **Mobile — iOS native** | ⚠️ | **55** | **Swift** + **SwiftUI** packs: Swift 6 concurrency, Observation, navigation, HIG, privacy manifest, App Review readiness | No signing / TestFlight / CI pipeline judgment; no UIKit or SwiftData pack |
-| **Mobile — Android native** | ⚠️ | **58** | **Kotlin** + **Android** (Compose) packs: architecture recommendations, Compose performance, target API 36 behaviours, security | No Play Console release pipeline / signing judgment; no Room or WorkManager pack |
-| **Mobile — cross-platform** | ⚠️ | **55** | **Flutter** + **Dart** and **React Native** (Expo) packs: architecture recommendations, performance, security, accessibility, upgrade paths; platform rules from the Android and SwiftUI packs | No .NET MAUI or Kotlin Multiplatform pack; no shared store release pipeline |
+| **Mobile — iOS native** | ⚠️ | **70** | **Swift** + **SwiftUI** packs + [`07-judgment/mobile-release.md`](../07-judgment/mobile-release.md) (signing, TestFlight, App Store Connect, phased release, failure recovery) | No UIKit or SwiftData pack; not yet battle-tested on a live store ship |
+| **Mobile — Android native** | ⚠️ | **72** | **Kotlin** + **Android** (Compose) packs + [`07-judgment/mobile-release.md`](../07-judgment/mobile-release.md) (Play App Signing, AAB/`bundletool`, tracks, staged rollouts, vitals) | No Room or WorkManager pack; not yet battle-tested on a live store ship |
+| **Mobile — cross-platform** | ⚠️ | **70** | **Flutter** + **Dart** and **React Native** (Expo) packs + [`07-judgment/mobile-release.md`](../07-judgment/mobile-release.md) (cross-platform vs native store boundaries, OTA limits, signing security) | No .NET MAUI or Kotlin Multiplatform pack; not yet battle-tested on a live store ship |
 | **Desktop — native** (Win / macOS / Linux) | ⚠️ | **18** | C# / .NET packs (Win/.NET path); generic CI | No WinUI/WPF/AppKit/GTK judgment; signing/notarization |
 | **Desktop — hybrid** (Electron / Tauri / similar) | ⚠️ | **62** | **Electron** + **Tauri** packs (security checklists, IPC trust boundary, capabilities, CSP, signed updates) with the JS/TS, web and **Rust** packs | No installer / notarisation pipeline judgment; no Wails or Neutralino pack |
 | **Browser extensions** (Chromium / Firefox / Safari) | ⚠️ | **62** | **WebExtensions (MV3)** pack: service-worker lifecycle, permissions, CSP, messaging trust, cross-browser manifest, store policy | No per-store submission checklist beyond Chrome policy; no extension test-harness pack |
@@ -51,9 +51,9 @@ Last audit: **2026-12-01** (Swift, SwiftUI, Android, Dart, Flutter, React Native
 | Metric | Value |
 |--------|-------|
 | **Surfaces listed** | 21 |
-| **Weighted readiness** (equal weight per surface row) | **~38%** |
+| **Weighted readiness** (equal weight per surface row) | **~40%** |
 | **Studio-default strength** (web app + HTTP API + admin web only) | **~86%** |
-| **Honest message** | Factory **professionalism inside its homes** is high (~89% in domains 01–06). **Industry breadth** across all software kinds is still early (weighted readiness above). Do not confuse the two numbers. |
+| **Honest message** | Factory **professionalism inside its homes** is high (~90% in domains 01–06). **Industry breadth** across all software kinds is still early (weighted readiness above). Do not confuse the two numbers. |
 
 ---
 
