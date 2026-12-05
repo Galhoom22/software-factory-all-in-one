@@ -62,6 +62,7 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 2. **Write** a short judgment note (this folder or `docs/JUDGMENT.md` in the product repo) that names what was adopted and what is forbidden.
 3. **Converge** at the end of a slice: fix drift in the canonical file; do not add a parallel `specs/` or `constitution.md` tree.
 4. Upstream material stays **human reading only** unless the owner explicitly names that tool as the process for a **new implementation** repository.
+5. **Completely delete** owner-handed local source folders (clones, zip extracts, `@path` trees) in the same session before Done — after merge/sync/release, or immediately when nothing was absorbed. Never commit them; never leave them untracked.
 
 ## Adopt vs forbid (default)
 

@@ -420,6 +420,15 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Related:** SF-08, SF-09, SF-26, SF-42.
 
 
+### SF-49 Delete owner-handed absorb source folders before Done
+
+- **Date:** 2026-12-05
+- **Status:** Accepted
+- **Context:** Owners often drop a local checkout, zip extract, or `@path` folder for agents to mine into the kit. After distillation, leaving that tree untracked clutters the workspace and risks accidental commit. The product standing rule already required deletion (2026-11-29); agents still left folders behind after absorb sessions.
+- **Decision:** When absorbing from an owner-handed **local folder**, completely delete that folder tree in the same session before the Done reply (recursive wipe after merge/sync/release, or immediately when nothing was worth adding). Never commit it; never leave it untracked. Judgment home: [`07-judgment/README.md`](07-judgment/README.md) Rule § 5. Product standing: `docs/OWNER_STANDING.md` § Automatic playbook improvement.
+- **Consequences:** ✅ Workspace stays clean after every absorb. ❌ Agents must not “save for later” the source tree inside the repo.
+- **Related:** SF-04, SF-14, SF-42, SF-47, SF-48.
+
 ### SF-48 Absorb review-skills debate + babysit craft (judgment only)
 
 - **Date:** 2026-12-05

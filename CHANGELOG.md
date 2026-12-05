@@ -6,6 +6,8 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Added
 
+- **Delete owner-handed absorb source folders ([SF-49](DECISIONS.md#sf-49-delete-owner-handed-absorb-source-folders-before-done)):** `07-judgment/README.md` Rule § 5 + OWNER_STANDING template — after mining a local folder into the kit, completely wipe that tree in the same session before Done; never leave it untracked.
+
 ### Changed
 
 ### Fixed
