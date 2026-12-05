@@ -85,10 +85,12 @@ Screen IDs are a letter per area and a number (`A01` account, `P03` profile sect
 - [ ] Every action offered on an object is offered wherever that object appears.
 - [ ] Long content and dozens of items at 320px without horizontal scroll.
 
-### Files That Keep It Honest
+### Files That Keep It Honest (product-authored inside `project-ui/`)
 
-| File | Role |
-|------|------|
+Each product authors these files inside its own `project-ui/` app during Track A setup (they are not shipped inside `software-factory-all-in-one/`):
+
+| File (`project-ui/...`) | Role |
+|-------------------------|------|
 | `src/app/screens.ts` | The screen index: every built screen with its `href` and states, grouped by actor and section. |
 | `src/app/flows.ts` | User flows per actor; each step names screens from the index. |
 | `src/app/flows.test.ts` | Fails when a flow misses a main screen or a state has no main screen. |

@@ -50,8 +50,8 @@ This document defines **why** the product exists: the business problem, objectiv
 
 ## 7. Scope
 
-- **In scope (current actor):** requirements.md current-actor section.
-- **Deferred (later actors / later scope):** requirements.md deferred section — sequencing only.
+- **In scope (current actor):** [`requirements.md`](../requirements.md) § 7 (Current Actor Scope).
+- **Later actors & unassigned ideas:** [`requirements.md`](../requirements.md) § 8 (Later Actors) and § 12 (Ideas Not Yet Assigned) — sequencing only; never split the current actor into phases.
 
 ## 8. Competitive Positioning
 
@@ -78,4 +78,3 @@ Method: factory [`07-judgment/compliance-ethics-risk.md`](../software-factory-al
 | ID | Category | Risk (cause → event → consequence) | L | I | Score | Treatment | Owner | Proof | Review | Status |
 |----|----------|-------------------------------------|---|---|-------|-----------|-------|-------|--------|--------|
 | R-01 | {{CATEGORY}} | {{RISK}} | {{L}} | {{I}} | {{SCORE}} | {{AVOID_REDUCE_SHARE_ACCEPT}} | {{OWNER}} | {{PROOF}} | {{YYYY-MM-DD}} | {{OPEN_OR_CLOSED}} |
-
