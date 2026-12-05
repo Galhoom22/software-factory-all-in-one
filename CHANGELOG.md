@@ -6,11 +6,17 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Added
 
-- **Agent delegation deepen ([SF-50](DECISIONS.md#sf-50-deepen-agent-delegation-judgment-from-delegate-skills-judgment-only)):** `07-judgment/delegation.md` — brief shape (task / verification_loop / action_safety / report), implementer bar, implementer sweep, multi-task queues + progress file, fleet setup consent (3–5 lanes, approve-before-write). Re-verified from [amElnagdy/delegate-skills](https://github.com/amElnagdy/delegate-skills); still no required install / no vendored `*-delegate` trees.
-
 ### Changed
 
 ### Fixed
+
+## [2.25.0] - 2026-12-05
+
+**Agent delegation deepen:** brief shape, implementer sweep, multi-task queues, fleet consent — still judgment only.
+
+### Added
+
+- **Agent delegation deepen ([SF-50](DECISIONS.md#sf-50-deepen-agent-delegation-judgment-from-delegate-skills-judgment-only)):** `07-judgment/delegation.md` — brief shape (task / verification_loop / action_safety / report), implementer bar, implementer sweep, multi-task queues + progress file, fleet setup consent (3–5 lanes, approve-before-write). Re-verified from [amElnagdy/delegate-skills](https://github.com/amElnagdy/delegate-skills); still no required install / no vendored `*-delegate` trees.
 
 ## [2.24.1] - 2026-12-05
 
@@ -790,7 +796,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.24.1...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.25.0...HEAD
+[2.25.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.25.0
 [2.24.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.24.1
 [2.24.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.24.0
 [2.23.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.23.0
