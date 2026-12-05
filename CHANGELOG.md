@@ -10,13 +10,14 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
-## [2.31.0] - 2026-12-05
+## [2.32.0] - 2026-12-05
 
-**Freelance project kind:** Next.js / React frontend platform UI (Mostaql harvest).
+**Freelance:** Freelancer.com platform pack + software-startup ops/partner project kind.
 
 ### Added
 
-- **Project kind `nextjs-react-frontend-platform`:** design-system-first App Router UI for new platforms (home, browse, profiles, forms); API stubs; SEO/performance; recurring-cycle scoping; anonymised Mostaql listing harvest. Index count 2. Mostaql platform pack notes recurring contracts and cycle-scoped proposals.
+- **Platform `freelancer`:** Freelancer.com fees (client 3%/$3, freelancer 10%/$5, hourly Milestone timing), Milestone Payments, off-platform penalty, bid checklist from official Fees and Charges + User Agreement; listing-page gates marked as observations.
+- **Project kind `software-startup-ops-partner`:** bounded weekly ops/PM/light-BD retainers framed as "business partner"; duty/hours/pay questions; Milestone-backed stipend; anonymised Freelancer harvest. Indexes: 2 platforms, 3 project kinds. Coverage freelance row **65 → 72**.
 
 ## [2.30.1] - 2026-12-05
 
@@ -852,7 +853,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.31.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.32.0...HEAD
+[2.32.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.32.0
 [2.31.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.31.0
 [2.30.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.30.1
 [2.30.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.30.0
