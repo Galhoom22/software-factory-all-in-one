@@ -44,6 +44,7 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 | The product stores, processes or transmits personal, financial, health or confidential data; or a data leak is suspected | [`data-protection.md`](data-protection.md) | Product SECURITY § Data Protection and Breach Response · BRD § Risks |
 | Standing up a test, integration or staging server (especially a free host), or putting an app behind HTTPS on a new machine | [`test-environments.md`](test-environments.md) | 09 Phase B · product DEPLOYMENT · DOCKER |
 | Hot paths: loops over growing data, search or ranking, batch jobs | [`dsa-performance.md`](dsa-performance.md) | 04 Performance module · 08 |
+| Moving application settings between environments or sites (not schema, not content dumps, not secrets) | [`config-migration.md`](config-migration.md) | database-engineering · test-environments · ecommerce-retail |
 | Schema, migration or backfill changes, writes two requests can race on, new queries on growing tables | [`database-engineering.md`](database-engineering.md) | Backend TESTING · 08 |
 | Adding an abstraction or a named design pattern | [`design-patterns.md`](design-patterns.md) | 04 design · review |
 | Choosing a distributed / cloud architecture pattern | [`architecture-patterns.md`](architecture-patterns.md) | ARCHITECTURE · ADR · day design |

@@ -105,6 +105,7 @@ Open only after [`07-judgment/business-domains.md`](../../07-judgment/business-d
 - A search index and a cache are the first earned additions; split services only when a module's load or team ownership forces it ([`system-design.md`](../../07-judgment/system-design.md)).
 
 ## Kit homes
+- [`config-migration.md`](../../07-judgment/config-migration.md) — store **settings** between sites/environments (shipping, tax, email); never dump customers/orders/secrets.
 
 - [`payments.md`](../../07-judgment/payments.md) · [`payment-gateways.md`](../../07-judgment/payment-gateways.md) — checkout money and provider choice.
 - [`booking.md`](../../07-judgment/booking.md) — holds, recheck before commit, idempotency (the same craft applies to stock).

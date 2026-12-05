@@ -6,6 +6,8 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Added
 
+- **Application configuration migration ([SF-51](DECISIONS.md#sf-51-absorb-migratestore-craft-as-application-configuration-migration-judgment-only)):** `07-judgment/config-migration.md` — four lanes (schema / configuration / content / secrets), allowlisted settings packages, dependency fail-closed, dirty-target policy for ID-bearing graphs, authz/CSRF/temp cleanup, post-import proof. Inspired by [amElnagdy/migratestore](https://github.com/amElnagdy/migratestore); plugin not vendored.
+
 ### Changed
 
 ### Fixed

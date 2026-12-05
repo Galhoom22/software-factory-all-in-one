@@ -420,6 +420,15 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Related:** SF-08, SF-09, SF-26, SF-42.
 
 
+### SF-51 Absorb migratestore craft as application configuration migration (judgment only)
+
+- **Date:** 2026-12-05
+- **Status:** Accepted
+- **Context:** [amElnagdy/migratestore](https://github.com/amElnagdy/migratestore) (GPLv2) is a WooCommerce plugin that exports/imports store **settings** (not catalog/orders) between sites. The factory had schema migration judgment and host bring-up judgment, but no forever-generic guide for moving application configuration safely between environments.
+- **Decision:** Add [`07-judgment/config-migration.md`](07-judgment/config-migration.md) (four lanes, allowlisted packages, fail-closed deps, dirty-target policy, authz/CSRF/temp cleanup, post-import proof). Wire from the judgment router, database-engineering Related, ecommerce-retail kit homes, and coverage. Do **not** vendor the plugin or WooCommerce option lists.
+- **Consequences:** ✅ Safer staging↔prod / site-clone settings moves. ❌ Agents must not treat DB dumps as “settings migration.”
+- **Related:** SF-04, SF-10, SF-49, SF-50.
+
 ### SF-50 Deepen agent-delegation judgment from delegate-skills (judgment only)
 
 - **Date:** 2026-12-05

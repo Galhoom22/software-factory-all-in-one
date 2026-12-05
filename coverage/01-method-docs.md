@@ -32,6 +32,7 @@ Legend: ✅ / ⚠️ / ❌ · % per [`README.md`](README.md) rubric. Paths are u
 | ✅ | DSA / performance on hot paths | `07-judgment/dsa-performance.md` | **90** | `n`, Big-O, structure, edges; TLE mindset | Wire into day Done (already in `08`) |
 | ✅ | Cross-surface compatibility | `07-judgment/cross-surface-compatibility.md` | **90** | Read sibling; write owned seat; contract-first; day gate |
 | ✅ | API design (consumer-first) | `07-judgment/api-design.md` | **90** | Resource naming; method semantics; docs=agreement; no HATEOAS/Digest mandate; wire conventions (Problem Details, keyset lists, `If-Match`, `429`, deprecation headers, writable-field allowlist) |
+| ✅ | Application configuration migration | `07-judgment/config-migration.md` | **88** | Settings packages between envs/sites; allowlist import; secrets/content out; dirty-target policy for ID graphs | Inspired by migratestore craft; not Woo-specific |
 | ✅ | Database engineering | `07-judgment/database-engineering.md` | **88** | Constraints as invariants; expand/contract migrations with lock checks and batched backfills; isolation defaults and lost-update fixes; index and plan evidence; pool arithmetic | Grows with the first production migration lessons |
 | ✅ | API readiness across environments | `07-judgment/api-readiness.md` | **88** | Contract + local + CI + staging/prod smoke by phase | Wired into `08`/`09`/BE TESTING |
 | ✅ | SEO + GEO (public pages) | `07-judgment/seo-geo.md` + `08` + SEO templates | **88** | Dual tech + citeable craft; day gate when indexable URLs change |
