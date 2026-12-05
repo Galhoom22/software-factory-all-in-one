@@ -10,6 +10,14 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.28.0] - 2026-12-05
+
+**Session-secret rotation judgment:** rotate auth/cookie/JWT signing secrets with audit and known logout impact.
+
+### Added
+
+- **Session / auth signing-secret rotation ([SF-53](DECISIONS.md#sf-53-absorb-salt-shaker-craft-as-session-secret-rotation-judgment-only)):** `07-judgment/session-secret-rotation.md` — inventory signing secrets, manual + optional schedule, logout blast radius, audit without plaintext, local CSPRNG fallback, non-default config path, post-rotate smoke. Wired from router, data-protection, threat-modeling, SECURITY template. Inspired by [amElnagdy/salt-shaker](https://github.com/amElnagdy/salt-shaker); plugin not vendored.
+
 ## [2.27.0] - 2026-12-05
 
 **Reactive diff guards:** second-pass AI-output checks for code, tests, and docs before they ship.
@@ -812,7 +820,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.27.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.28.0...HEAD
+[2.28.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.28.0
 [2.27.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.27.0
 [2.26.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.26.0
 [2.25.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.25.0

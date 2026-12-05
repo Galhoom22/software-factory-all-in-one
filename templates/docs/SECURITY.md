@@ -58,6 +58,7 @@ Every page, component, endpoint, and job must satisfy this file and [`COMPLIANCE
 | AU-01 | Session cookies, never tokens in browser storage. | Both |
 | AU-02 | Passwords: at least 15 characters while the password is the only factor; no composition rules (NIST SP 800-63B-4). | Both |
 | AU-03 | Responses never reveal whether an email exists. | Both |
+| AU-04 | Session and auth signing secrets (`APP_KEY`, cookie salts, JWT HMAC, remember-me keys) are non-empty, outside the repo, and rotatable; rotating them invalidates existing sessions — document that side effect and keep an audit entry (no raw secret in logs). Method: factory [`07-judgment/session-secret-rotation.md`](../software-factory-all-in-one/07-judgment/session-secret-rotation.md). | BE |
 
 ## 5. Input, Output, and Injection (IV)
 
@@ -92,6 +93,7 @@ Upload parsing for AI ingest also follows §6 (content type by bytes, size caps 
 |----|------|-------|
 | CR-01 | HTTPS everywhere with HSTS. Start production with a short `max-age` (minutes), raise it in steps to at least one year with `includeSubDomains` once every subdomain serves HTTPS, and add `preload` only after that has run cleanly, because leaving the preload list takes months. | Both |
 | CR-02 | Secrets come from environment configuration; `.env` is never committed; CI scans for secrets. | Both |
+| CR-03 | Rotate exposed secrets immediately; for session/auth signing secrets also follow AU-04 (logout blast radius + audit). | Both |
 
 ## 9. Supply Chain and Dependencies (SC)
 
