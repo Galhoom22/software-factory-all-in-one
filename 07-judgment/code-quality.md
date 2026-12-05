@@ -2,7 +2,7 @@
 
 **Always on** for any code you write or change, in any language, before you call it done. This guide is the stack-neutral bar and the router to the on-demand [`code-quality/`](../code-quality/README.md) library, one pack per topic. A stack's own form of the same rules lives in its `technologies/<slug>/quality.md`; this guide wins when they disagree on principle, the pack wins on syntax and framework idiom (SF-36).
 
-Siblings: in-process shapes → [`design-patterns.md`](design-patterns.md). Reviewing someone's diff → [`human-code-review.md`](human-code-review.md). Hot paths → [`dsa-performance.md`](dsa-performance.md). Data and migrations → [`database-engineering.md`](database-engineering.md). Trust boundaries → [`threat-modeling.md`](threat-modeling.md). Proving it works → [`verification-engineering.md`](verification-engineering.md). Packages over hand-written code → [`packages.md`](packages.md).
+Siblings: in-process shapes → [`design-patterns.md`](design-patterns.md). Reviewing someone's diff → [`human-code-review.md`](human-code-review.md). Reactive AI-output second pass → [`diff-guards.md`](diff-guards.md). Hot paths → [`dsa-performance.md`](dsa-performance.md). Data and migrations → [`database-engineering.md`](database-engineering.md). Trust boundaries → [`threat-modeling.md`](threat-modeling.md). Proving it works → [`verification-engineering.md`](verification-engineering.md). Packages over hand-written code → [`packages.md`](packages.md).
 
 ## What "quality" means here
 

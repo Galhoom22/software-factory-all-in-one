@@ -420,6 +420,15 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Related:** SF-08, SF-09, SF-26, SF-42.
 
 
+### SF-52 Absorb guard-skills craft as reactive diff guards (judgment only)
+
+- **Date:** 2026-12-05
+- **Status:** Accepted
+- **Context:** [amElnagdy/guard-skills](https://github.com/amElnagdy/guard-skills) (MIT) provides second-pass skills for AI-generated code, tests, and docs (clean-code / test / docs guards, plus WP/Woo overlays). The factory already had Clean Code and human-review bars, but lacked a named reactive gate for AI-typical failure modes and docs-as-claims verification.
+- **Decision:** Add [`07-judgment/diff-guards.md`](07-judgment/diff-guards.md) (guard/live/review modes; AI failure-mode table; test rules; docs-as-claims). Wire from the judgment router, `code-quality`, `human-code-review`, `verification-engineering`, `08`, and coverage. Do **not** vendor skill trees or require Skills CLI. WP/Woo overlays stay optional/stack-specific — not kit SoT.
+- **Consequences:** ✅ Stronger pre-merge AI-output checks. ❌ Agents must not replace CI or human bar with guard theater alone.
+- **Related:** SF-04, SF-10, SF-36, SF-48, SF-50, SF-51.
+
 ### SF-51 Absorb migratestore craft as application configuration migration (judgment only)
 
 - **Date:** 2026-12-05
