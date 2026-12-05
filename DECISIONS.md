@@ -420,6 +420,15 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Related:** SF-08, SF-09, SF-26, SF-42.
 
 
+### SF-53 Absorb salt-shaker craft as session-secret rotation (judgment only)
+
+- **Date:** 2026-12-05
+- **Status:** Accepted
+- **Context:** [amElnagdy/salt-shaker](https://github.com/amElnagdy/salt-shaker) (GPLv2) rotates WordPress auth/cookie salts on a schedule or on demand, with an audit trail and local CSPRNG fallback. The factory already covered generic secrets and mobile signing keys, but lacked forever-generic judgment for **session/auth signing-secret** rotation (blast radius, audit without plaintext, optional cadence).
+- **Decision:** Add [`07-judgment/session-secret-rotation.md`](07-judgment/session-secret-rotation.md). Wire from the judgment router, `data-protection`, `threat-modeling`, SECURITY template (AU-04 / CR-03), and coverage. Do **not** vendor the plugin or Freemius trees.
+- **Consequences:** ✅ Operators know logout impact and keep rotation evidence. ❌ Agents must not treat TLS/payment/mobile signing keys as session salts.
+- **Related:** SF-04, SF-42, SF-49, SF-51.
+
 ### SF-52 Absorb guard-skills craft as reactive diff guards (judgment only)
 
 - **Date:** 2026-12-05

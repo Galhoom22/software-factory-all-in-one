@@ -43,6 +43,7 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 | Adding or editing a CI workflow (`.github/workflows/`, reusable workflows, actions) | [`ci-hardening.md`](ci-hardening.md) | 09-CI-CD principles · structure gate |
 | A production incident, near-miss, or the first production environment | [`incident-response.md`](incident-response.md) | Product DEPLOYMENT rollback · 06-LESSONS |
 | The product stores, processes or transmits personal, financial, health or confidential data; or a data leak is suspected | [`data-protection.md`](data-protection.md) | Product SECURITY § Data Protection and Breach Response · BRD § Risks |
+| Rotating session/auth signing secrets (`APP_KEY`, cookie salts, JWT HMAC, remember-me keys) — schedule, incident, or first env bring-up | [`session-secret-rotation.md`](session-secret-rotation.md) | data-protection · threat-modeling · product SECURITY CR / AU |
 | Standing up a test, integration or staging server (especially a free host), or putting an app behind HTTPS on a new machine | [`test-environments.md`](test-environments.md) | 09 Phase B · product DEPLOYMENT · DOCKER |
 | Hot paths: loops over growing data, search or ranking, batch jobs | [`dsa-performance.md`](dsa-performance.md) | 04 Performance module · 08 |
 | Moving application settings between environments or sites (not schema, not content dumps, not secrets) | [`config-migration.md`](config-migration.md) | database-engineering · test-environments · ecommerce-retail |
