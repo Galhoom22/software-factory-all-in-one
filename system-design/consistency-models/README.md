@@ -52,9 +52,16 @@ Bank ledger vs like-count on a post — different correctness bars.
 - **Confused with:** cap-and-tradeoffs
 - **Combines with:** **relational-and-nosql** · **caching** · **activity-feed**
 
+## Practice rules
+
+- **Replication lag is normal.** Followers can be ms–seconds behind; a user who just wrote may see stale data on a follower.
+- **Read-your-writes:** for a short window after a user’s write, read that user’s data from the leader (or a consistent read API) until replicas catch up.
+- Money and inventory stay on **strong** / fenced paths; feeds and counters may be **eventual** with repair.
+
 ## Sources
 
 | Source | Checked |
 |--------|---------|
 | https://github.com/donnemartin/system-design-primer (topic inspiration — original prose here) | 2026-11-28 |
 | Azure Well-Architected pillars (lens only) | 2026-11-28 |
+| Topic map: scaling-data page of Owner-handed five-page system-design cheat sheet (owner-handed; original prose here) | 2026-12-05 |

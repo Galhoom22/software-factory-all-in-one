@@ -53,9 +53,16 @@ Neighborhood newsstands instead of one distant printing press for every paper.
 - **Confused with:** caching (app/data cache) · reverse-proxy
 - **Combines with:** **dns** · **caching** · **security-basics**
 
+## Practice rules
+
+- Put **immutable assets** (images, CSS, JS) on a CDN near users; keep personalized/private HTML off shared edge caches without care.
+- **Version filenames** (`app.<hash>.js`) and cache them for a long time; for documents that change in place, purge the edge **and** plan browser TTL/revalidation (`Cache-Control` / ETag) so clients do not keep a stale copy after purge.
+
 ## Sources
 
 | Source | Checked |
 |--------|---------|
 | https://github.com/donnemartin/system-design-primer (topic inspiration — original prose here) | 2026-11-28 |
 | Azure Well-Architected pillars (lens only) | 2026-11-28 |
+| https://learn.microsoft.com/en-us/azure/architecture/patterns/static-content-hosting | 2026-12-05 |
+| Topic map: caching page of Owner-handed five-page system-design cheat sheet (owner-handed; original prose here) | 2026-12-05 |
