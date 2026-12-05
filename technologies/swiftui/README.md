@@ -29,6 +29,7 @@
 ## Related
 
 - Language: [`swift/`](../swift/README.md)
+- UIKit interop / UIKit-first work: [`uikit/`](../uikit/README.md) · Persistence: [`swiftdata/`](../swiftdata/README.md)
 - Accessibility bar: WCAG through the product's SECURITY / design docs, plus Apple's [accessibility fundamentals](https://developer.apple.com/documentation/swiftui/accessibility-fundamentals)
 - Mobile delivery and stores: [`09-CI-CD.md`](../../09-CI-CD.md)
 - Mobile release pipeline (signing, TestFlight, App Store Connect): [`07-judgment/mobile-release.md`](../../07-judgment/mobile-release.md)

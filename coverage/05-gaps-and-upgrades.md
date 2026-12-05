@@ -17,6 +17,10 @@ Scoring of a gap uses the same rubric as [`README.md`](README.md): how covered t
 | Full Spec Kit tree in planning | **0** | Second constitution forbidden | Impl repos; judgment in `07-judgment` |
 | `docs/features/**` in planning | **0** | Evidence belongs with code | Impl `docs/features/` per `04-FEATURE_SDLC` |
 | Runnable Next.js app under `templates/project-ui` | **35** | Templates stay light; copy from a finished planning product | Method `03-PROTOTYPE` + optional reference product |
+| Games / game-engine products | **3** | Outside studio default until a real product needs Unity/Godot/Unreal | Add pack only with owner + official engine docs |
+| Operating systems / kernels / drivers | **1** | Outside studio default | Do not fake coverage |
+| AR / VR / spatial / wearables | **2** | Outside studio default | Add on product demand |
+| Blockchain / web3 clients | **5** | High-risk; compliance may refuse | Pack only with owner + counsel path |
 | Host secrets / Forge tokens | **0** | Security | Host env + product DEPLOYMENT |
 
 ---
@@ -37,13 +41,13 @@ Prioritize by **leverage × risk**. Re-score the matching atlas row when you dee
 | P2 | Next.js pack | **92** | **92** | `technologies/nextjs/` (SF-05) | ✅ Done 2026-11-23 |
 | P1 | Consult-before-add agent habit | was ~40 | **95** | Wire atlas into README, `05-PROMPTS`, `06-LESSONS`, OWNER_STANDING | ✅ Done 2026-11-21 |
 | P1 | Rust language pack | **88** | **88** | `technologies/rust/` from doc.rust-lang.org/stable (SF-05) | ✅ Done 2026-11-23 |
-| P2 | Antigravity deepen + discovery pointer | **42** | **75** | Official Antigravity docs → pack + thin root pointer | ❌ Open |
-| P2 | Trae / Lingma deepen from official docs | **36–38** | **70** | Owner pastes official URLs → fill packs | ❌ Open |
+| P2 | Antigravity deepen + discovery pointer | **75** | **75** | Official Antigravity docs → App/CLI/IDE/SDK drive pack (Project + AGENTS.md discovery) | ✅ Done 2026-12-05 |
+| P2 | Trae / Lingma deepen from official docs | **70–72** | **70** | Official Trae rules + Lingma `.lingma/rules` recipes | ✅ Done 2026-12-05 |
 | P1 | TypeScript pack | **88** | **88** | `technologies/typescript/` from typescriptlang.org | ✅ Done 2026-11-28 |
-| P1 | Mobile surface: native packs landed 2026-12-01 and store release-pipeline judgment (`07-judgment/mobile-release.md`) landed 2026-12-04; UIKit/SwiftData, Room/WorkManager, .NET MAUI/KMP packs and live-ship lessons still open | **70–72** | **85** | Add missing platform/framework packs and fold live store-ship lessons when the first mobile product ships | ⚠️ Partial |
-| P2 | Browser extensions: WebExtensions (MV3) pack landed 2026-12-01; per-store submission checklists landed 2026-12-05 (`store-submission.md`); extension test harness still open | **70** | **78** | Fold live store-ship lessons + optional test-harness pack when a product publishes | ⚠️ Partial |
-| P2 | Hybrid desktop: Electron and Tauri packs landed 2026-12-01; installer/signing/notarisation judgment (`07-judgment/desktop-release.md`) landed 2026-12-05 | **72** | **80** | Fold live ship lessons; optional Wails/Neutralino packs later | ⚠️ Partial |
-| P2 | TestSprite rails depth | **78** | **88** | When a product ships TestSprite for real: fold lessons into templates + `06-LESSONS` | ⚠️ Open |
+| P1 | Mobile surface: UIKit, SwiftData, Room, WorkManager, .NET MAUI, KMP packs landed 2026-12-05; live store-ship lessons still open | **82–84** | **85** | Fold live store-ship lessons when the first mobile product ships | ⚠️ Partial (evidence-gated) |
+| P2 | Browser extensions: MV3 pack + store checklists + `test-harness.md` landed 2026-12-05; live store-ship lessons still open | **78** | **78** | Fold live store-ship lessons when a product publishes | ⚠️ Partial (evidence-gated) |
+| P2 | Hybrid desktop: Electron/Tauri packs + `desktop-release.md` landed; live ship lessons still open | **72** | **80** | Fold live ship lessons; optional Wails/Neutralino packs later | ⚠️ Partial (evidence-gated) |
+| P2 | TestSprite rails depth | **78** | **88** | Method ceiling until a product ships TestSprite for real — then fold lessons into templates + `06-LESSONS` | ⚠️ Open (evidence-gated) |
 | P1 | Security depth beyond red lines (threat model, CI workflow security, incidents, outside-skill vetting) | was 30–55 | **85–90** | `07-judgment/threat-modeling`, `ci-hardening`, `incident-response`, `agent-skills` § Vetting + structure gate | ✅ Done 2026-11-28 |
 | P2 | Observability (error-tracking) method in templates | **85** | **85** | `templates/docs/DEPLOYMENT.md` § 10 + `templates/docs/SECURITY.md` `LG-03`: empty DSN in git, PII/header scrubbing, private source maps, Phase B+ inbox glance | ✅ Done 2026-12-04 |
 | P3 | Studio repo-map practice in seed | **80** | **80** | `templates/docs/STUDIO_ORG.md` § Repository map: generic multi-repo Mermaid diagram policy (no private org URLs) | ✅ Done 2026-12-04 |
