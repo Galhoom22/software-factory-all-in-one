@@ -4,7 +4,7 @@
 |--|--|
 | **Platform** | Mostaql — an Arabic-language marketplace for project-based freelance work |
 | **Language** | The site and the listing read are in Arabic; answer each listing in its own language and register |
-| **Last checked** | 2026-12-02 — verify every fee and rule on the official page before use |
+| **Last checked** | 2026-12-05 — verify every fee and rule on the official page before use |
 
 Open only after [`07-judgment/freelance.md`](../../../07-judgment/freelance.md) names this platform. On the check date the official terms, FAQ and help-center articles could not be read (automated reading refused or redirect loops), so this pack states **no fee or account rule**; every fact below comes from a public listing page read that day, and single-listing observations are marked as such. Read the official pages listed under § Money and fees before the first bid.
 
@@ -12,13 +12,13 @@ Open only after [`07-judgment/freelance.md`](../../../07-judgment/freelance.md) 
 
 - Listings are grouped by category: business, programming, artificial intelligence, engineering and architecture, design, marketing, writing and translation, support and data entry, and training.
 - Amounts are shown in US dollars; the payment methods shown on the site footer are a wallet service and two card schemes.
-- A listing card shows: status (open), time since posting, project type (fixed amount on the listing read), budget, delivery duration in days, required skills, and the client's signals — registration date, **hiring rate**, open projects, projects in progress and active conversations.
+- A listing card shows: status (open), time since posting, project type (**fixed amount** or **recurring contract** with a renew interval such as every three months — both seen on public cards), budget, delivery duration in days or renew cycle, required skills, and the client's signals — registration date, **hiring rate**, open projects, projects in progress and active conversations.
 - On the listing read, proposals were public: every visitor saw each bidder's name, title, rating, posting time and the first lines of the proposal. Whether every project shows its proposals this way was not verified.
 
 ## How a project runs
 
-1. The client posts a project with a budget and a duration.
-2. Freelancers send a proposal with three required fields: the offer amount in dollars, the delivery time in days, and the proposal details. The form shows the freelancer's net earnings "after Mostaql's commission" while typing.
+1. The client posts a project with a budget and a duration (or a recurring budget and renew interval).
+2. Freelancers send a proposal with required fields: the offer amount in dollars, the delivery time in days **or** the renew interval when the listing is recurring, and the proposal details. The form shows the freelancer's net earnings "after Mostaql's commission" while typing.
 3. The client hires; work, files and messages stay on the platform.
 4. Not verified: how funds are held during the work, how acceptance releases them, the holding period before withdrawal, withdrawal methods and minimums, and the dispute and refund process — read them on the official pages listed under § Money and fees before the first hire.
 
@@ -40,11 +40,12 @@ The rules in the official terms (payment outside the platform, the commission) w
 ## Winning a proposal here
 
 1. **Answer in the first two lines.** Only the opening is visible in the public list and to a client scanning dozens of proposals; restate the client's goal and name the project's real risk there, not a greeting and a biography.
-2. **Be early, but specific.** On the listing read, most proposals arrived within the first hours, so a client comparing them early sees an early proposal. Observation from one listing, not verified as a platform rule or by outcome data; re-check it against each listing's timing and record outcomes in the project-kind pack.
-3. **Offer a small free deliverable.** On the listing read, the few proposals that offered a short written plan before any commitment differed visibly from the rest. Observation from one listing, not verified by outcome data.
-4. **Be honest about experience.** On the listing read, many proposals led with credentials or project counts. State plainly what you have done: "done this exact integration", or "not this platform, but these close ones, and here is how I will close the gap". This is advice, not a measured result; an untrue claim also breaks the guide's ethics rule.
-5. **Ask the questions that decide the price.** Two to four sharp questions show understanding and protect the price.
-6. **Read the client's signals.** The hiring rate is a signal to weigh, not a verdict: its official definition was not readable on the check date, so do not infer how the client's past projects ended; keep the effort per proposal proportional.
+2. **Be early, but specific.** On listing reads so far, most proposals arrived within the first hours, so a client comparing them early sees an early proposal. Observation from two listings, not verified as a platform rule or by outcome data; re-check it against each listing's timing and record outcomes in the project-kind pack.
+3. **Scope recurring cycles in writing.** When the card is a recurring contract, the proposal must state what one renew period includes (surfaces, hours or milestones) and what waits for the next cycle — a low quarterly budget is not a licence to promise an entire platform in one payment.
+4. **Offer a small free deliverable.** On the listing read, the few proposals that offered a short written plan before any commitment differed visibly from the rest. Observation from one listing, not verified by outcome data.
+5. **Be honest about experience.** On the listing read, many proposals led with credentials or project counts. State plainly what you have done: "done this exact integration", or "not this platform, but these close ones, and here is how I will close the gap". This is advice, not a measured result; an untrue claim also breaks the guide's ethics rule.
+6. **Ask the questions that decide the price.** Two to four sharp questions show understanding and protect the price.
+7. **Read the client's signals.** The hiring rate is a signal to weigh, not a verdict: its official definition was not readable on the check date, so do not infer how the client's past projects ended; keep the effort per proposal proportional.
 
 ## Common mistakes
 
@@ -58,6 +59,7 @@ The rules in the official terms (payment outside the platform, the commission) w
 
 - [ ] The first two lines name the client's goal and the project's real risk.
 - [ ] Price checked against the net figure and the project-kind pack's estimate.
+- [ ] If the listing is recurring: one cycle's scope is explicit; the rest is backlog for later renewals.
 - [ ] Delivery days include the client's own dependencies as stated conditions.
 - [ ] Two to four questions that change price or time.
 - [ ] No contact details, no external links, no off-platform payment.
@@ -69,4 +71,5 @@ The rules in the official terms (payment outside the platform, the commission) w
 | Source | Checked |
 |--------|---------|
 | Mostaql's own site (official): the listing card and the proposal form on a public project page in the programming category, read directly — platform-authored field labels and form rules, public proposals, timing (the page link is withheld because it identifies a client, SF-40) | 2026-12-02 |
+| Mostaql's own site (official): a second public programming-category listing card showing project type **recurring contract**, renew interval and quarterly budget band (page link withheld, SF-40) | 2026-12-05 |
 | Mostaql help center home and FAQ index (official), `support.mostaql.com` — article list only; the articles redirect-looped | 2026-12-02 |
