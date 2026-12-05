@@ -33,6 +33,7 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 - Day loop: one must-finish list → closeout → Pareto + handoff (implementation repos).
 - **Review never stalls ([SF-44](../../DECISIONS.md#sf-44-review-never-stalls-failover-keeps-quality)):** if CodeRabbit is rate-limited or unavailable, fail over immediately (CLI/IDE, Claude `/code-review:code-review`, separate agent session, or human bar with evidence) — never idle-wait.
 - **Finished branch cleanup ([SF-45](../../DECISIONS.md#sf-45-finished-branches-are-deleted-when-their-purpose-is-done)):** when a branch's purpose is fully done (PR merged/superseded + default-branch CI green), delete it immediately remote and local — only the default branch remains.
+- **Finished PR cleanup ([SF-46](../../DECISIONS.md#sf-46-finished-prs-close-and-the-repo-stays-clean)):** when a PR's purpose is fully done (merged or superseded), close finished work and delete its head branch — repo stays clean; always move forward.
 - Prefer @-mentions of real paths over pasting huge files.
 
 ## Stop using

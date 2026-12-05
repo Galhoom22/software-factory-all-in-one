@@ -77,6 +77,7 @@ Default for implementation chats. Full method: `software-factory-all-in-one/08-I
 - Keep local default branch and `origin` identical after verified work: commit, push, confirm CI.
 - Never force-push or rewrite pushed history on the default branch.
 - **Finished branch cleanup (hard rule):** a feature branch exists only while its purpose is unfinished. When that purpose is fully done (PR merged or superseded + default-branch CI green), delete the branch immediately — remote and local (+ worktrees) — without being asked, and stay on the default branch. Do not delete early. Tags/releases/files still need an explicit owner ask. Kit SF-45 · `08-IMPLEMENTATION-DAY.md` closeout.
+- **Finished PR cleanup / clean repo (hard rule):** a pull request exists only while its purpose is unfinished. When that purpose is fully done (merged or superseded), do not leave it hanging — close finished work, delete the head branch, and leave only the default branch plus unfinished open work. Always move forward. Kit SF-46.
 
 ## Delivery pointers
 
