@@ -4,7 +4,7 @@
 
 **Pairs with:** [`payments.md`](payments.md) · [`integration-engineering.md`](integration-engineering.md) · [`compliance-ethics-risk.md`](compliance-ethics-risk.md) · [`stack-selection.md`](stack-selection.md) · [`company/finance-legal/`](../company/finance-legal/README.md) · [`EXCELLENCE.md` § Advise, adapt, and run each ask to the end](../EXCELLENCE.md#advise-adapt-and-run-each-ask-to-the-end).
 
-**Last checked:** 2026-11-30. Provider names below are market facts that change: coverage, licences and supported methods move every year. Before recommending a provider, open its official country or coverage page (and the regulator's licensed list where one exists) in the same session, and update this guide when a fact here has changed ([`playbook-freshness.md`](playbook-freshness.md)). Never quote fees from this guide or from comparison blogs; fees come from the provider's own pricing page or a written quote.
+**Last checked:** 2026-12-05. Provider names below are market facts that change: coverage, licences and supported methods move every year. Before recommending a provider, open its official country or coverage page (and the regulator's licensed list where one exists) in the same session, and update this guide when a fact here has changed ([`playbook-freshness.md`](playbook-freshness.md)). Never quote fees from this guide or from comparison blogs; fees come from the provider's own pricing page or a written quote.
 
 ---
 
@@ -40,6 +40,8 @@ When a person asks "which payment gateway should I use?" or a product reaches it
 5. **Use the gateway's hosted checkout or embedded components** so card data never touches product servers ([`payments.md`](payments.md)).
 6. **Licensed only.** In regulated markets (for example, Saudi Arabia, Egypt, the GCC, India, the EU), confirm the provider is licensed by the central bank or regulator for that activity, from the regulator's own list when it publishes one.
 7. **Keep the gateway behind one narrow port in the billing module** (create checkout, verify webhook, refund, read status). Adding a second gateway is then one adapter, not a rewrite. Do not build multi-gateway routing (orchestration) before volume or coverage requires it.
+8. **High-risk and restricted merchant categories (gambling, adult, crypto, some supplements, etc.):** only integrate when the provider's **written underwriting** covers that exact business category (MCC / business type) for this merchant. Never disguise the category, route through a third party's "friendly" account, or tell the client to claim ordinary e-commerce. Without written approval, the recommendation is **do not build** ([`compliance-ethics-risk.md`](compliance-ethics-risk.md), Candor). Re-check the provider's restricted-businesses page in the same session — lists change.
+
 
 ---
 
@@ -159,6 +161,7 @@ A GCC-wide gateway (for example, Tap or MyFatoorah) can cover several of these w
 | Selling digital goods inside a mobile app through a web gateway without checking store rules | App rejection or removal | Read the current App Store and Google Play payment rules for each region; they change |
 | Live keys in CI, the frontend, or chat | Leaked keys and real charges | Live keys only in the production secret store; sandbox keys per environment |
 | No plan for disputes and refunds | Lost chargebacks and angry customers | Refund and dispute flows in scope; evidence kept; refund policy shown before payment |
+| Integrating gambling or another restricted category without written MCC / category approval | Account shut-off, fines, chargebacks, possible criminal exposure | Evidence of licence (where required) + provider underwriting before any adapter work; refuse misrepresentation |
 
 ## Best practices
 
@@ -180,6 +183,7 @@ Before a gateway choice is recorded:
 1. The entity's country is on the provider's official coverage page, checked this session.
 2. The market's national or dominant methods are supported for this merchant.
 3. The provider is licensed where the market requires it.
+3a. If the product is gambling or another restricted category: written provider approval for that MCC/business type is on file (or the work stops).
 4. The billing model (one-off, recurring, marketplace payouts) is supported, with a sandbox and signed webhooks.
 5. Fees come from the provider's own page or a quote, including FX and payout timing.
 6. Tax handling for cross-border sales is decided (tax service, registrations, or a merchant of record).
