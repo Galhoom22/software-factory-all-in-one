@@ -65,10 +65,20 @@ Pull request → CI → staging → smoke test → approved production deploy.
 
 Bad release, migration rules, lost server (data-loss and downtime targets), security incident. Incident response and blameless postmortems: `software-factory-all-in-one/07-judgment/incident-response.md`.
 
-## 10. Pre-Launch Checklist
+## 10. Observability and Error Tracking
+
+Before Phase C (production release), wire error tracking and structured logs across frontend and backend ([`SECURITY.md`](SECURITY.md) `LG-01`–`LG-03`, `software-factory-all-in-one/code-quality/logging-and-configuration/README.md`, `software-factory-all-in-one/07-judgment/incident-response.md` § Before the incident):
+
+- **Environment-only DSN / ingest keys:** leave DSN and auth tokens empty in git and `.env.example`; inject per-environment keys from host and CI secrets only (`DR-02`). Local and CI must never transmit test events to production projects.
+- **No PII or secret leakage:** scrub cookies, authorization headers, tokens, passwords, raw request bodies, and personal data before events leave the app; mask form inputs and sensitive UI text if session replay or tracing is used (`SR-04`, `LG-03`).
+- **Private source maps & release SHA:** upload frontend source maps privately during the CI/CD build only (never expose `.map` files publicly from the web server/CDN) and tag every event with the deployed commit SHA (`EXPECTED_SHA`).
+- **Actionable alerts & Phase B+ post-deploy glance:** verify the staging/production error inbox after deploy smoke (`software-factory-all-in-one/09-CI-CD.md`); keep alerts tied to user-facing symptoms with a named owner and rollback/runbook step.
+
+## 11. Pre-Launch Checklist
 
 - [ ] {{ITEM}}
+- [ ] Error tracking initialized per environment with empty DSNs in git, PII/header scrubbing verified, private source maps uploaded, and post-deploy inbox clean (`LG-03`).
 
-## 11. Keeping This File Current
+## 12. Keeping This File Current
 
 Re-check prices and plans on the official pages before buying and every three months.
