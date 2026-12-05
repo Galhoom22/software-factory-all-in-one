@@ -6,11 +6,17 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Added
 
-- **Delete owner-handed absorb source folders ([SF-49](DECISIONS.md#sf-49-delete-owner-handed-absorb-source-folders-before-done)):** `07-judgment/README.md` Rule § 5 + OWNER_STANDING template — after mining a local folder into the kit, completely wipe that tree in the same session before Done; never leave it untracked.
-
 ### Changed
 
 ### Fixed
+
+## [2.24.1] - 2026-12-05
+
+**Absorb cleanup:** owner-handed local source folders are wiped before Done — never left untracked.
+
+### Added
+
+- **Delete owner-handed absorb source folders ([SF-49](DECISIONS.md#sf-49-delete-owner-handed-absorb-source-folders-before-done)):** `07-judgment/README.md` Rule § 5 + OWNER_STANDING template — after mining a local folder into the kit, completely wipe that tree in the same session before Done; never leave it untracked.
 
 ## [2.24.0] - 2026-12-05
 
@@ -782,7 +788,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.24.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.24.1...HEAD
+[2.24.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.24.1
 [2.24.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.24.0
 [2.23.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.23.0
 [2.22.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.22.0
