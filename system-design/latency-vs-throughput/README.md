@@ -11,7 +11,7 @@ Open only after [`07-judgment/system-design.md`](../../07-judgment/system-design
 
 ## Problem and forces
 
-Batching or queues raise throughput but hurt latency; chatty APIs do the opposite.
+Batching or queues can raise effective throughput only with spare workers or more parallelism, and they often hurt latency; chatty APIs do the opposite.
 
 ## Naive approach and why it fails
 
@@ -52,9 +52,16 @@ Checkout line: one person's wait (latency) vs customers per hour (throughput).
 - **Confused with:** Performance vs scalability
 - **Combines with:** **asynchronism** · **caching** · **cdn**
 
+## Practice rules
+
+- Orders of magnitude matter more than exact ns: memory ≪ same-datacenter network ≪ spinning disk ≪ cross-continent (fast local NVMe can sit near network RTT — re-measure). Re-verify current numbers from a trusted table before quoting them in an ADR ([Google SRE Book TOC](https://sre.google/sre-book/table-of-contents/) — verify the latency/performance chapters before ADR quotes; classic public latency tables as orientation only).
+- A queue **smooths** work and can raise effective throughput only when workers have spare capacity or you add parallelism; it often raises **latency** — say both SLOs explicitly.
+
 ## Sources
 
 | Source | Checked |
 |--------|---------|
 | https://github.com/donnemartin/system-design-primer (topic inspiration — original prose here) | 2026-11-28 |
 | Azure Well-Architected pillars (lens only) | 2026-11-28 |
+| Topic map: scaling page of Owner-handed five-page system-design cheat sheet (owner-handed; original prose here) | 2026-12-05 |
+| https://sre.google/sre-book/table-of-contents/ (SRE Book — verify latency/perf chapters before ADR quotes) | 2026-12-05 |

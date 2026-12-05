@@ -10,6 +10,18 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.37.0] - 2026-12-05
+
+**System design:** absorb five-page cheat-sheet craft into existing packs.
+
+### Added
+
+- **System-design five-page absorb:** practice rules on scaling/caching/async/consistency/CAP/SQL-NoSQL/availability/latency packs + README topic map → packs (owner-handed cheat sheet as topic map only; Azure Cache-Aside / Queue-Based Load Leveling / Well-Architected scale guidance cited; circuit breaker reached via architecture-patterns selector). Screenshots not vendored.
+
+### Changed
+
+### Fixed
+
 ## [2.36.0] - 2026-12-05
 
 **Coverage gap closures:** agent drive packs, mobile framework packs, surface judgment guides, extension test harness.
@@ -898,7 +910,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.36.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.37.0...HEAD
+[2.37.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.37.0
 [2.36.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.36.0
 [2.35.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.35.0
 [2.34.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.34.0

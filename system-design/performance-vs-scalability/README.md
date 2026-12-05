@@ -54,9 +54,17 @@ A faster car (performance) vs more lanes (scalability).
 - **Confused with:** Latency vs throughput
 - **Combines with:** **design-method** · **caching** · **load-balancer**
 
+## Practice rules
+
+- **Start simple, then compare.** A bigger single box is often the cheapest first step; for peaky or multi-region traffic, compare scale-out early on cost, elasticity, and availability — do not wait for a hard ceiling if HA or elastic peaks already require more than one node.
+- **Horizontal scale needs stateless app servers.** Put sessions in a shared store (or signed tokens) and files in object storage — never local disk affinity.
+- **Know peak, not average.** Size for peak QPS; a million requests/day is ~12 req/s average and often several× that at peak.
+
 ## Sources
 
 | Source | Checked |
 |--------|---------|
 | https://github.com/donnemartin/system-design-primer (topic inspiration — original prose here) | 2026-11-28 |
 | Azure Well-Architected pillars (lens only) | 2026-11-28 |
+| https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/scale-partition | 2026-12-05 |
+| Topic map: scaling page of Owner-handed five-page system-design cheat sheet (owner-handed; original prose here) | 2026-12-05 |

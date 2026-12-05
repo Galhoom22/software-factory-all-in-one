@@ -51,9 +51,16 @@ Coat check: drop the bag, get a ticket, pick up later.
 - **Confused with:** communication (protocols) · latency-vs-throughput
 - **Combines with:** **design-method** · **activity-feed** · **web-crawler**
 
+## Practice rules
+
+- **Queue between accept and do.** API replies fast; workers pull at their capacity so a spike fills the queue instead of melting CPUs ([Azure Queue-Based Load Leveling](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling) (checked 2026-12-05)).
+- **Expect every message at least once.** Handlers are **idempotent** (idempotency keys / skip already-done work). Send **permanent** failures to a **dead-letter** queue on the first failure; bound **transient** retries and dead-letter when the limit is exhausted — do not retry forever.
+- Retry only **transient** errors with **exponential backoff + jitter**; always set timeouts. Pair architecture-patterns `retry` · `idempotent-consumer` · `circuit-breaker`.
+
 ## Sources
 
 | Source | Checked |
 |--------|---------|
 | https://github.com/donnemartin/system-design-primer (topic inspiration — original prose here) | 2026-11-28 |
 | Azure Well-Architected pillars (lens only) | 2026-11-28 |
+| Topic map: traffic-spikes page of Owner-handed five-page system-design cheat sheet (owner-handed; original prose here) | 2026-12-05 |

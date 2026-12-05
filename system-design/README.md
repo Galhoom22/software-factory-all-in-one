@@ -42,6 +42,19 @@ Siblings: [`architecture-patterns/`](../architecture-patterns/README.md) (named 
 
 **Count:** 24 packs (16 concept · 8 exercise).
 
+
+## Five-page topic map
+
+Owner-handed cheat sheets titled “System Design in five pages” (2026-11-28) compress interview basics. **Do not vendor the images.** Open the matching packs instead (selector first):
+
+| Cheat-sheet page | Open these packs (1–3) | Named patterns when needed |
+|------------------|------------------------|----------------------------|
+| Scaling | `performance-vs-scalability/`, `load-balancer/`, `application-layer/` | — |
+| Caching | `caching/`, `cdn/`, `distributed-cache/` | [`cache-aside`](../architecture-patterns/cache-aside/README.md) via [`architecture-patterns.md`](../07-judgment/architecture-patterns.md) |
+| Databases | `relational-and-nosql/` + [`database-engineering.md`](../07-judgment/database-engineering.md) | — |
+| Scaling data | `consistency-models/`, `cap-and-tradeoffs/`, `multi-region-scale/` | [`sharding`](../architecture-patterns/sharding/README.md) via [`architecture-patterns.md`](../07-judgment/architecture-patterns.md) |
+| Traffic spikes | `asynchronism/`, `availability-patterns/` | [`queue-based-load-leveling`](../architecture-patterns/queue-based-load-leveling/README.md), [`idempotent-consumer`](../architecture-patterns/idempotent-consumer/README.md), [`retry`](../architecture-patterns/retry/README.md), [`rate-limiting`](../architecture-patterns/rate-limiting/README.md), [`circuit-breaker`](../architecture-patterns/circuit-breaker/README.md) — open via [`architecture-patterns.md`](../07-judgment/architecture-patterns.md) |
+
 ## Applying a pack
 
 Each pack is **one file**: problem and forces, the naive approach and why it fails, the solution, use / avoid signals, the simpler alternative to try first, platform-native options, relations and sources. What every pack shares lives here once.

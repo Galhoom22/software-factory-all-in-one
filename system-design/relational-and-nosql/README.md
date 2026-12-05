@@ -52,9 +52,15 @@ Spreadsheets with formulas (relations) vs labeled boxes (documents) — pick by 
 - **Confused with:** caching · consistency-models
 - **Combines with:** **design-method** · **caching** · **leaderboard-ranking**
 
+## Practice rules
+
+- **NoSQL families (pick by access):** key-value (get/set by key) · document (flexible JSON records) · wide-column (huge writes, read by known key) · graph (relationship-first queries).
+- Justify in one sentence (e.g. “orders → SQL for ACID”; “sessions → key-value with TTL”). Index craft lives in [`07-judgment/database-engineering.md`](../../07-judgment/database-engineering.md).
+
 ## Sources
 
 | Source | Checked |
 |--------|---------|
 | https://github.com/donnemartin/system-design-primer (topic inspiration — original prose here) | 2026-11-28 |
 | Azure Well-Architected pillars (lens only) | 2026-11-28 |
+| Topic map: databases page of Owner-handed five-page system-design cheat sheet (owner-handed; original prose here) | 2026-12-05 |
