@@ -20,6 +20,10 @@ Re-verify on [developer.android.com](https://developer.android.com/) when bumpin
 | Kotlin Gradle plugin compatibility (AGP range) | https://kotlinlang.org/docs/gradle-configure-project.html | 2026-12-01 |
 | Security best practices | https://developer.android.com/guide/practices/security | 2026-12-01 |
 | Common modularization patterns | https://developer.android.com/topic/modularization/patterns | 2026-12-01 |
+| Room 3.0 releases (pin 3.0.3) | https://developer.android.com/jetpack/androidx/releases/room3 | 2026-12-05 |
+| Save data with Room | https://developer.android.com/training/data-storage/room | 2026-12-05 |
+| WorkManager releases (pin 2.12.0) | https://developer.android.com/jetpack/androidx/releases/work | 2026-12-05 |
+| Task scheduling (WorkManager) | https://developer.android.com/topic/libraries/architecture/workmanager | 2026-12-05 |
 
-**Pinned at check:** Compose **1.13** (BOM **2026.11.01**, Material 3 **1.5.0**), AGP **9.3.1** with Kotlin **2.4.21** (AGP 9.5 is newer but outside Kotlin 2.4's supported range), Play target API **36**.  
+**Pinned at check:** Compose **1.13** (BOM **2026.11.01**, Material 3 **1.5.0**), AGP **9.3.1** with Kotlin **2.4.21** (AGP 9.5 is newer but outside Kotlin 2.4's supported range), Play target API **36**. Room / WorkManager detail packs: [`android-room/`](../android-room/README.md), [`android-workmanager/`](../android-workmanager/README.md).  
 **Context7 library ID:** not yet verified — resolve on first use and record it here upstream.

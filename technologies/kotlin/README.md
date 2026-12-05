@@ -30,6 +30,7 @@
 
 ## Related
 
+- Kotlin Multiplatform (shared logic / expect-actual): [`kotlin-multiplatform/`](../kotlin-multiplatform/README.md)
 - Design patterns / Context7 / human review: factory `07-judgment/`
 - Packages over reinvention (Maven Central): [`07-judgment/packages.md`](../../07-judgment/packages.md)
 - Industry surfaces (Android, multiplatform, JVM backends): [`coverage/07-software-surfaces.md`](../../coverage/07-software-surfaces.md)

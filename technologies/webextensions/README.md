@@ -18,6 +18,7 @@
 | [`official-refs.md`](official-refs.md) | Curated Chrome, MDN and Apple URLs (dated) |
 | [`best-practices.md`](best-practices.md) | MV3 architecture, security, cross-browser and store defaults |
 | [`store-submission.md`](store-submission.md) | Per-store submission checklists (Chrome, Firefox AMO, Edge, Safari) |
+| [`test-harness.md`](test-harness.md) | MV3 automated harness (Playwright/Puppeteer load unpacked, Firefox web-ext, SW flakiness) |
 | [`quality.md`](quality.md) | Clean Code + architecture + patterns in extension form |
 | [`webextensions-mv3/`](webextensions-mv3/README.md) | Version slice: use / stop / common mistakes |
 

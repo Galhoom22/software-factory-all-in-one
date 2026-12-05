@@ -27,20 +27,20 @@ Last audit: **2026-12-01** (Swift, SwiftUI, Android, Dart, Flutter, React Native
 | **Web apps** (SSR / SPA / MPA / marketing + signed-in) | ✅ | **88** | Method + FE/BE templates + Next/React/Vue/**Angular**/**SvelteKit**/Inertia/HTML/CSS/JS/**TS**/Tailwind packs + prototype rails | Mobile-web / PWA depth; full prototype scaffold in templates |
 | **Web / HTTP APIs & modular backends** | ✅ | **92** | API contract, readiness, design, Laravel/PHP/Symfony/.NET + **ASP.NET Core**, **Python** (Django, FastAPI), **Go**, **Node.js** and **Java** (Spring Boot) packs, day gates, testing guides | Non-REST (gRPC/GraphQL) packs thin |
 | **Admin / internal tools (web)** | ✅ | **78** | Filament + Livewire + Alpine packs; same web rails | Desktop-admin / thick-client patterns |
-| **Mobile — iOS native** | ⚠️ | **70** | **Swift** + **SwiftUI** packs + [`07-judgment/mobile-release.md`](../07-judgment/mobile-release.md) (signing, TestFlight, App Store Connect, phased release, failure recovery) | No UIKit or SwiftData pack; not yet battle-tested on a live store ship |
-| **Mobile — Android native** | ⚠️ | **72** | **Kotlin** + **Android** (Compose) packs + [`07-judgment/mobile-release.md`](../07-judgment/mobile-release.md) (Play App Signing, AAB/`bundletool`, tracks, staged rollouts, vitals) | No Room or WorkManager pack; not yet battle-tested on a live store ship |
-| **Mobile — cross-platform** | ⚠️ | **70** | **Flutter** + **Dart** and **React Native** (Expo) packs + [`07-judgment/mobile-release.md`](../07-judgment/mobile-release.md) (cross-platform vs native store boundaries, OTA limits, signing security) | No .NET MAUI or Kotlin Multiplatform pack; not yet battle-tested on a live store ship |
-| **Desktop — native** (Win / macOS / Linux) | ⚠️ | **18** | C# / .NET packs (Win/.NET path); generic CI | No WinUI/WPF/AppKit/GTK judgment; signing/notarization |
+| **Mobile — iOS native** | ⚠️ | **82** | **Swift** + **SwiftUI** + **UIKit** + **SwiftData** packs + [`07-judgment/mobile-release.md`](../07-judgment/mobile-release.md) | Live store-ship lessons when first iOS product ships |
+| **Mobile — Android native** | ⚠️ | **84** | **Kotlin** + **Android** (Compose) + **Room** + **WorkManager** packs + [`07-judgment/mobile-release.md`](../07-judgment/mobile-release.md) | Live store-ship lessons when first Android product ships |
+| **Mobile — cross-platform** | ⚠️ | **82** | **Flutter** + **Dart**, **React Native** (Expo), **.NET MAUI**, and **Kotlin Multiplatform** packs + [`07-judgment/mobile-release.md`](../07-judgment/mobile-release.md) | Live store-ship lessons; Compose Multiplatform only with ADR |
+| **Desktop — native** (Win / macOS / Linux) | ⚠️ | **48** | C# / .NET packs + [`07-judgment/desktop-native.md`](../07-judgment/desktop-native.md) + signing via [`desktop-release.md`](../07-judgment/desktop-release.md) | No WinUI/WPF/AppKit/GTK technology packs yet; live ship lessons open |
 | **Desktop — hybrid** (Electron / Tauri / similar) | ⚠️ | **72** | **Electron** + **Tauri** packs + [`07-judgment/desktop-release.md`](../07-judgment/desktop-release.md) (Windows Authenticode, macOS Developer ID + notarize/staple, Linux package signing, update verify) | No Wails or Neutralino pack; live ship lessons when a product publishes |
-| **Browser extensions** (Chromium / Firefox / Safari) | ⚠️ | **70** | **WebExtensions (MV3)** pack + [`store-submission.md`](../technologies/webextensions/store-submission.md) (Chrome, Firefox AMO, Edge, Safari checklists from official policies) | Extension test-harness pack still open; live store-ship lessons when a product publishes |
-| **CLI & developer tools** | ⚠️ | **50** | Agent/CI scripts culture; .NET/`dotnet` CLI notes; **Rust**, **Go** and **Node.js** packs; packages judgment | Dedicated CLI UX / distribution judgment still thin |
-| **Libraries / SDKs / packages** | ⚠️ | **45** | Packages judgment; Cargo crate craft in Rust pack; **TypeScript** declaration craft; versioning in technologies | Semver/publish/API-compat factory still thin |
+| **Browser extensions** (Chromium / Firefox / Safari) | ⚠️ | **78** | **WebExtensions (MV3)** pack + [`store-submission.md`](../technologies/webextensions/store-submission.md) + [`test-harness.md`](../technologies/webextensions/test-harness.md) | Live store-ship lessons when a product publishes |
+| **CLI & developer tools** | ⚠️ | **72** | Language packs + [`07-judgment/cli-tools.md`](../07-judgment/cli-tools.md) (exit codes, stdout/stderr, secrets, semver) | Language-specific UX polish; live distribution lessons |
+| **Libraries / SDKs / packages** | ⚠️ | **68** | [`packages.md`](../07-judgment/packages.md) (consume) + [`library-publishing.md`](../07-judgment/library-publishing.md) (publish) + language pack craft | Live publish provenance lessons per registry |
 | **Games** (engines / realtime interactive) | ❌ | **3** | Almost nothing surface-specific | No engine pack (Unity/Godot/Unreal); no loop/perf craft |
 | **Embedded / IoT / firmware** | ❌ | **8** | **Rust** pack + Embedded Book pointer; security red lines | No RTOS / device-specific pack |
 | **Operating systems / kernels / drivers** | ❌ | **1** | Out of studio default scope | Do not fake coverage; add only if a real product needs it |
-| **Data engineering / pipelines / warehouses** | ❌ | **10** | Backend + integration judgment partial | No Spark/dbt/orchestration pack |
+| **Data engineering / pipelines / warehouses** | ⚠️ | **42** | [`07-judgment/data-pipelines.md`](../07-judgment/data-pipelines.md) + integration judgment | No Spark/dbt/Airflow technology packs; add when a product needs them |
 | **ML / model-serving products** | ⚠️ | **45** | **Python** pack + AI engineering + AI system-design + product AI template | Training/MLOps depth; Python/ML packs missing |
-| **Realtime / multiplayer / streaming** | ⚠️ | **22** | Integration + API judgment; queues in backend culture | No WebSocket/CRDT/game-sync pack |
+| **Realtime / multiplayer / streaming** | ⚠️ | **52** | [`07-judgment/realtime.md`](../07-judgment/realtime.md) + integration/API judgment | No CRDT/game-sync technology pack; deepen when a product needs it |
 | **AR / VR / spatial** | ❌ | **2** | None surface-specific | — |
 | **Wearables / watch / TV companions** | ❌ | **2** | None surface-specific | — |
 | **Blockchain / web3 clients** | ❌ | **5** | Compliance/ethics can refuse bad claims | No chain pack; treat as High-risk until pack exists |
@@ -51,7 +51,7 @@ Last audit: **2026-12-01** (Swift, SwiftUI, Android, Dart, Flutter, React Native
 | Metric | Value |
 |--------|-------|
 | **Surfaces listed** | 21 |
-| **Weighted readiness** (equal weight per surface row) | **~41%** |
+| **Weighted readiness** (equal weight per surface row) | **~50%** |
 | **Studio-default strength** (web app + HTTP API + admin web only) | **~86%** |
 | **Honest message** | Factory **professionalism inside its homes** is high (~90% in domains 01–06). **Industry breadth** across all software kinds is still early (weighted readiness above). Do not confuse the two numbers. |
 
@@ -69,9 +69,9 @@ Affinity only. A language can serve many surfaces; a product still pins via stac
 | **Laravel / Livewire / Filament / Inertia / Vue** | Web apps + admin | ✅ | Compositions map exists |
 | **React / Next.js** | Web apps | ✅ | Mobile goes through the React Native pack, not Next |
 | **Symfony** | Web / APIs | ✅ | — |
-| **C# / .NET** | Web APIs, desktop, MAUI, games (Unity C#) | ✅ language + platform | ASP.NET Core in its own pack; EF Core / MAUI / Unity still separate packs |
-| **Swift** | iOS, macOS, watchOS, server | ✅ language + SwiftUI | Swift 6.4; SwiftUI pack covers Apple app delivery basics |
-| **Kotlin** | Android, multiplatform, JVM backends | ✅ language + Android | Kotlin 2.4 (K2); Android pack covers Compose; Ktor / KMP still separate packs |
+| **C# / .NET** | Web APIs, desktop, MAUI, games (Unity C#) | ✅ language + platform | ASP.NET Core + **.NET MAUI** packs; EF Core / Unity still separate |
+| **Swift** | iOS, macOS, watchOS, server | ✅ language + SwiftUI + UIKit + SwiftData | Swift 6.4; UIKit/SwiftData packs for interop and persistence |
+| **Kotlin** | Android, multiplatform, JVM backends | ✅ language + Android + KMP | Kotlin 2.4 (K2); Room/WorkManager packs; Ktor still separate |
 | **Dart / Flutter** | Mobile + desktop + web cross | ✅ language + framework | Dart 3.14, Flutter 3.50 |
 | **React Native (Expo)** | iOS + Android (+ web) | ✅ framework | React Native 0.88, Expo SDK 58; opens with the React and TypeScript packs |
 | **Java** | Enterprise back ends, Android legacy | ✅ language | Java 25 LTS; Spring Boot is a separate pack |
@@ -93,7 +93,7 @@ Order is **studio leverage**, not academic completeness. Re-rank when a real pro
 | 2 | Store submission checklists for extensions (Chrome, Firefox, Safari); MV3 pack landed 2026-12-01 | Extensions | developer.chrome.com, MDN, extensionworkshop.com |
 | 3 | Desktop installer, signing and notarisation pipeline; Electron and Tauri packs landed 2026-12-01 | Hybrid desktop | electronjs.org / v2.tauri.app |
 | 4 | Python data and ML stack packs (NumPy, pandas, PyTorch) when a product needs them; Python language pack landed 2026-12-01 | ML, data | docs.python.org and each project's docs |
-| 5 | EF Core and .NET MAUI packs; ASP.NET Core pack landed 2026-12-01 | .NET data and cross-platform | learn.microsoft.com |
+| 5 | EF Core pack (MAUI landed 2026-12-05); live mobile store-ship lessons | .NET data / store evidence | learn.microsoft.com |
 | 6 | Games judgment only if a game product is real | Games | Engine vendor docs — do not invent |
 
 Agents may **propose** the next gap (“we’re at 55% on iOS native — want the signing and TestFlight pipeline next?”) when the owner asks about readiness or a new product surface. Do not spam proposals mid implementation day unless the owner asked.

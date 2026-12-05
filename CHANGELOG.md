@@ -10,6 +10,23 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.36.0] - 2026-12-05
+
+**Coverage gap closures:** agent drive packs, mobile framework packs, surface judgment guides, extension test harness.
+
+### Added
+
+- **Agent drive packs:** Google Antigravity (App/CLI/IDE/SDK), Trae (rules + AGENTS.md import), Tongyi Lingma / Qoder CN (`.lingma/rules`) from official docs (2026-12-05).
+- **Mobile framework packs:** UIKit, SwiftData, Android Room 3.0.3, WorkManager 2.12.0, .NET MAUI 10, Kotlin Multiplatform 2.2.
+- **Judgment guides:** `cli-tools`, `library-publishing`, `realtime`, `data-pipelines`, `desktop-native` (guides **51 → 56**).
+- **WebExtensions test harness:** `technologies/webextensions/test-harness.md`.
+
+### Changed
+
+- Coverage: Antigravity **42→75**, Trae **38→72**, Lingma **36→70**; harness breadth **~53%→~60%**. Mobile iOS/Android/cross **70–72→82–84**; extensions **70→78**; CLI **50→72**; libraries **45→68**; desktop-native **18→48**; realtime **22→52**; data pipelines **10→42**; industry-surface breadth **~41%→~50%**. Technology packs **38→44**. Closable agent/mobile/extension/judgment gaps marked Done or evidence-gated Partial; games/OS/AR/web3 remain intentional exclusions.
+
+### Fixed
+
 ## [2.35.0] - 2026-12-05
 
 **Coverage gap closures:** WebExtensions store checklists, hybrid desktop release, India market pack.
@@ -881,7 +898,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.35.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.36.0...HEAD
+[2.36.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.36.0
 [2.35.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.35.0
 [2.34.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.34.0
 [2.33.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.33.0

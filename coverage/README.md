@@ -54,7 +54,7 @@ Owner standing / product calendars stay out of this folder — link from product
 
 ## Scorecard (rollup)
 
-Last full audit: **2026-12-04**. Domain files hold the line-by-line detail.
+Last full audit: **2026-12-05**. Domain files hold the line-by-line detail.
 
 | Domain file | Focus | Rows (approx.) | Domain avg % | Mark |
 |-------------|-------|----------------|--------------|------|
@@ -64,16 +64,16 @@ Last full audit: **2026-12-04**. Domain files hold the line-by-line detail.
 | [`04-workflows.md`](04-workflows.md) | Operating workflows (activation, day loop, sync, closeout…) | 54 | **91%** | ✅ |
 | [`05-gaps-and-upgrades.md`](05-gaps-and-upgrades.md) | Honest weak spots + upgrade backlog | — | — | ⚠️ |
 | [`06-technologies.md`](06-technologies.md) | Per-stack packs under `technologies/` | ~28 | **89%** | ✅ |
-| [`07-software-surfaces.md`](07-software-surfaces.md) | Industry surfaces (web/mobile/desktop/games/…) + language map | 21 | **~41%** breadth | ⚠️ |
-| [`08-ai-agents.md`](08-ai-agents.md) | AI agent / IDE harnesses (Cursor, Codex, Claude, Gemini, CN tools, …) | ~20 | **~53%** breadth | ⚠️ |
+| [`07-software-surfaces.md`](07-software-surfaces.md) | Industry surfaces (web/mobile/desktop/games/…) + language map | 21 | **~50%** breadth | ⚠️ |
+| [`08-ai-agents.md`](08-ai-agents.md) | AI agent / IDE harnesses (Cursor, Codex, Claude, Gemini, CN tools, …) | ~20 | **~60%** breadth | ⚠️ |
 
 ### Overall factory professionalism
 
 | Metric | Value |
 |--------|-------|
 | **Weighted overall coverage** (domains 01–06 craft homes) | **~90%** |
-| **Industry-surface breadth** ([`07`](07-software-surfaces.md), equal-weight surfaces) | **~41%** |
-| **AI-agent harness breadth** ([`08`](08-ai-agents.md), equal-weight harnesses) | **~53%** |
+| **Industry-surface breadth** ([`07`](07-software-surfaces.md), equal-weight surfaces) | **~50%** |
+| **AI-agent harness breadth** ([`08`](08-ai-agents.md), equal-weight harnesses) | **~60%** |
 | **Studio-default harness strength** (Cursor + Codex + Claude Code) | **~92%** |
 | **Studio-default strength** (web app + HTTP API + admin web) | **~86%** |
 | **Strongest areas** | Actor-loop delivery, implementation day pipeline, CI/CD progressive phases, agent discovery, requirements activation, lessons capture, web/API stack packs |
@@ -155,8 +155,8 @@ Last full audit: **2026-12-04**. Domain files hold the line-by-line detail.
 | Always-Current / factory freshness | `07-judgment/playbook-freshness` + CI script | ✅ ~95% |
 | AI agent harness % (Cursor/Codex/Claude/Trae/…) | `08-ai-agents` + `agents/` | ⚠️ breadth and studio-default: scorecard above |
 | Software industry % (web/mobile/desktop/games/…) | `07-software-surfaces` | ⚠️ breadth and web+API strength: scorecard above |
-| Mobile iOS / Android / cross-platform readiness | `07-software-surfaces` | ⚠️ ~70–72% (native/cross-platform packs + release pipeline judgment; UIKit/Room/KMP open) |
-| Desktop / Electron / extensions / games | `07-software-surfaces` | ❌/~⚠️ ~3–62% (Electron/Tauri/MV3 packs; store/signing open) |
+| Mobile iOS / Android / cross-platform readiness | `07-software-surfaces` | ⚠️ ~82–84% (UIKit/SwiftData/Room/WorkManager/MAUI/KMP packs + release judgment; live store-ship lessons open) |
+| Desktop / Electron / extensions / games | `07-software-surfaces` | ⚠️ ~3–78% (hybrid release + native judgment + MV3 test harness; games still excluded) |
 | Which language maps to which surface | `07-software-surfaces` § Languages | living map |
 | Notion daily task page template | `05-gaps` | ❌ 0% in factory (product standing by design) |
 

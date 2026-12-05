@@ -53,6 +53,11 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 | Sketching large-scale system design (capacity, edge, data) | [`system-design.md`](system-design.md) | ARCHITECTURE · ADR · day design |
 | Shipping or changing a product UI/content language (locale) | [`languages.md`](languages.md) | DESIGN · i18n · day design |
 | Building a non-trivial capability that a package might already provide | [`packages.md`](packages.md) | 04 design · product DECISIONS |
+| Designing, reviewing or shipping a command-line tool (exit codes, streams, help, secrets, semver) | [`cli-tools.md`](cli-tools.md) | 09-CI-CD · library-publishing · technologies |
+| Publishing a library or SDK to a registry (semver, changelog, provenance, tarball hygiene) — not consuming packages | [`library-publishing.md`](library-publishing.md) | packages · 09-CI-CD · ci-hardening |
+| Adding or changing WebSockets, SSE or similar live push channels | [`realtime.md`](realtime.md) | api-design · threat-modeling · cross-surface |
+| Building or changing ETL / batch pipelines (idempotent jobs, schema contracts, PII, DLQ) | [`data-pipelines.md`](data-pipelines.md) | database-engineering · data-protection · 09-CI-CD |
+| Choosing native desktop vs Electron/Tauri (or similar hybrid); signing stays on desktop-release | [`desktop-native.md`](desktop-native.md) | stack-selection · desktop-release · technologies/{electron,tauri}/ |
 | Browser end-to-end tests in a frontend repository | [`playwright-e2e.md`](playwright-e2e.md) | Frontend TESTING · 09-CI-CD |
 | Preparing, signing, automating or troubleshooting a mobile app release (iOS App Store / TestFlight, Google Play, Flutter or React Native / Expo) | [`mobile-release.md`](mobile-release.md) | 09-CI-CD · technologies/{swiftui,android,flutter,react-native}/ |
 | Packaging, signing, notarizing or shipping a hybrid desktop app (Electron / Tauri) | [`desktop-release.md`](desktop-release.md) | 09-CI-CD · technologies/{electron,tauri}/ |
