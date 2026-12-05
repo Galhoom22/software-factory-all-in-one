@@ -399,3 +399,13 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Consequences:** ✅ Repositories stay default-branch-centric after finished work. ❌ Open-PR and still-needed unmerged branches stay.
 - **Related:** SF-08, SF-12, SF-16, SF-44.
 
+
+### SF-46 Finished PRs close and the repo stays clean
+
+- **Date:** 2026-12-05
+- **Status:** Accepted
+- **Context:** A merged or superseded pull request that stays "open", or a finished head branch that stays on the remote, makes the repository look unfinished and stalls forward motion.
+- **Decision:** A pull request exists only while its purpose is unfinished. When that purpose is **fully** done — merged, or closed because a newer PR superseded it / the work landed elsewhere — agents complete cleanup the same session: the PR is not left hanging open, its head branch is deleted ([SF-45](#sf-45-finished-branches-are-deleted-when-their-purpose-is-done)), and the remote shows only the default branch plus open work that still has purpose. Always move forward ([SF-42](#sf-42-professionalism-is-a-one-way-ratchet)). Method: [`08-IMPLEMENTATION-DAY.md`](08-IMPLEMENTATION-DAY.md) closeout · [`agents/README.md`](agents/README.md) · OWNER_STANDING template § Git and remotes · [`CONTRIBUTING.md`](CONTRIBUTING.md) § Releasing (cut a SemVer release only after the change is stable on default-branch CI).
+- **Consequences:** ✅ Clean remotes; finished work does not linger. ❌ Do not close active unfinished PRs to "look clean."
+- **Related:** SF-16, SF-42, SF-44, SF-45.
+
