@@ -6,11 +6,17 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Added
 
-- **Application configuration migration ([SF-51](DECISIONS.md#sf-51-absorb-migratestore-craft-as-application-configuration-migration-judgment-only)):** `07-judgment/config-migration.md` — four lanes (schema / configuration / content / secrets), allowlisted settings packages, dependency fail-closed, dirty-target policy for ID-bearing graphs, authz/CSRF/temp cleanup, post-import proof. Inspired by [amElnagdy/migratestore](https://github.com/amElnagdy/migratestore); plugin not vendored.
-
 ### Changed
 
 ### Fixed
+
+## [2.26.0] - 2026-12-05
+
+**Configuration migration judgment:** move application settings between environments without dumping content or secrets.
+
+### Added
+
+- **Application configuration migration ([SF-51](DECISIONS.md#sf-51-absorb-migratestore-craft-as-application-configuration-migration-judgment-only)):** `07-judgment/config-migration.md` — four lanes (schema / configuration / content / secrets), allowlisted settings packages, dependency fail-closed, dirty-target policy for ID-bearing graphs, authz/CSRF/temp cleanup, post-import proof. Inspired by [amElnagdy/migratestore](https://github.com/amElnagdy/migratestore); plugin not vendored.
 
 ## [2.25.0] - 2026-12-05
 
@@ -798,7 +804,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.25.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.26.0...HEAD
+[2.26.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.26.0
 [2.25.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.25.0
 [2.24.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.24.1
 [2.24.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.24.0
