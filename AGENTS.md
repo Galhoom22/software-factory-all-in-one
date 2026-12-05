@@ -11,7 +11,7 @@ Rules for AI agents working **on this kit**: its own repository, or the vendored
 
 ## Load little
 
-Start at [`ARCHITECTURE.md`](ARCHITECTURE.md) § 1 and follow one route. Open a judgment guide only when its trigger in [`07-judgment/README.md`](07-judgment/README.md) applies, only the pinned stack's technology pack, and only the harness pack you are driving. § 2 there says which document wins.
+Start at [`ARCHITECTURE.md`](ARCHITECTURE.md) § 1 (**Load-on-Demand Budget**, SF-58) and follow one route — or call the kit MCP `factory_route_task` ([`mcp/README.md`](mcp/README.md)). **Never** bulk-read `07-judgment/`, `technologies/`, `markets/`, or `company/`. Open a judgment guide only when its trigger in [`07-judgment/README.md`](07-judgment/README.md) applies, only the pinned stack's technology pack, and only the harness pack you are driving (max 2–3 packs per turn). Summarize into the product doc before the next step. § 2 there says which document wins.
 
 ## Hard rules
 
@@ -30,6 +30,9 @@ Start at [`ARCHITECTURE.md`](ARCHITECTURE.md) § 1 and follow one route. Open a 
 ```bash
 node scripts/check-forever-generic.mjs
 node scripts/check-content-integrity.mjs
+node scripts/check-routing-manifest.mjs
+node scripts/check-token-budget.mjs
+node scripts/check-cli.mjs
 node scripts/check-structure.mjs
 node scripts/check-requirements-activation.mjs
 node scripts/check-seed.mjs

@@ -4,6 +4,8 @@ Workflows are **how agents and owners run work**, not just file names. Each row 
 
 ---
 
+
+Kit MCP server for on-demand factory routing: [`mcp/server.mjs`](../mcp/server.mjs) (SF-57).
 ## Planning bootstrap
 
 | ✅ | Workflow | Homes | % | Covered behaviors |

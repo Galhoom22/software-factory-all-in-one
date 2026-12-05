@@ -50,6 +50,23 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 | Ignoring stop-check failures | Fix rails; re-run verify |
 | Second constitution in chat | Point back to AGENTS.md |
 
+## Factory MCP (optional — SF-57)
+
+Point the harness at the kit MCP server so tools can route without dumping folders:
+
+```json
+{
+  "mcpServers": {
+    "software-factory": {
+      "command": "node",
+      "args": ["software-factory-all-in-one/mcp/server.mjs"]
+    }
+  }
+}
+```
+
+Use the path to the kit you have open (repository root or vendored folder). Tools: `factory_route_task`, `factory_get_guide`, `factory_check_gate`. Details: [`mcp/README.md`](../../mcp/README.md).
+
 ## Product vs pack
 
 - **Single rulebook:** product `AGENTS.md` (+ `docs/AGENT_START.md`) remains the only full constitution. This pack teaches **how to drive OpenAI Codex** so it obeys that rulebook.

@@ -1,0 +1,67 @@
+{
+  "name": "software-factory-all-in-one",
+  "version": "2.38.0",
+  "description": "Forever-generic software factory for AI coding agents: seed a planning repo, judgment guides, stack packs, day loops.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "software-factory-all-in-one": "./bin/cli.mjs",
+    "sfaio": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin",
+    "mcp",
+    "scripts",
+    "templates",
+    "examples",
+    "agents",
+    "assets",
+    "architecture-patterns",
+    "business-domains",
+    "code-quality",
+    "company",
+    "coverage",
+    "design-patterns",
+    "freelance",
+    "languages",
+    "markets",
+    "system-design",
+    "technologies",
+    "07-judgment",
+    "*.md",
+    "llms.txt",
+    "LICENSE",
+    "routing-manifest.json",
+    ".github",
+    ".gitattributes",
+    ".gitignore"
+  ],
+  "keywords": [
+    "software-factory",
+    "ai-agents",
+    "planning",
+    "dx",
+    "mcp",
+    "cursor",
+    "claude-code",
+    "codex"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Galhoom22/software-factory-all-in-one.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Galhoom22/software-factory-all-in-one/issues"
+  },
+  "homepage": "https://github.com/Galhoom22/software-factory-all-in-one#readme",
+  "scripts": {
+    "build:manifest": "node scripts/build-manifest.mjs",
+    "check:manifest": "node scripts/check-routing-manifest.mjs",
+    "check:token-budget": "node scripts/check-token-budget.mjs",
+    "check:cli": "node scripts/check-cli.mjs",
+    "doctor": "node bin/cli.mjs doctor ."
+  }
+}
