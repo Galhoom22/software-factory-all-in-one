@@ -32,7 +32,7 @@ Last audit: **2026-12-01** (Swift, SwiftUI, Android, Dart, Flutter, React Native
 | **Mobile — cross-platform** | ⚠️ | **70** | **Flutter** + **Dart** and **React Native** (Expo) packs + [`07-judgment/mobile-release.md`](../07-judgment/mobile-release.md) (cross-platform vs native store boundaries, OTA limits, signing security) | No .NET MAUI or Kotlin Multiplatform pack; not yet battle-tested on a live store ship |
 | **Desktop — native** (Win / macOS / Linux) | ⚠️ | **18** | C# / .NET packs (Win/.NET path); generic CI | No WinUI/WPF/AppKit/GTK judgment; signing/notarization |
 | **Desktop — hybrid** (Electron / Tauri / similar) | ⚠️ | **62** | **Electron** + **Tauri** packs (security checklists, IPC trust boundary, capabilities, CSP, signed updates) with the JS/TS, web and **Rust** packs | No installer / notarisation pipeline judgment; no Wails or Neutralino pack |
-| **Browser extensions** (Chromium / Firefox / Safari) | ⚠️ | **62** | **WebExtensions (MV3)** pack: service-worker lifecycle, permissions, CSP, messaging trust, cross-browser manifest, store policy | No per-store submission checklist beyond Chrome policy; no extension test-harness pack |
+| **Browser extensions** (Chromium / Firefox / Safari) | ⚠️ | **70** | **WebExtensions (MV3)** pack + [`store-submission.md`](../technologies/webextensions/store-submission.md) (Chrome, Firefox AMO, Edge, Safari checklists from official policies) | Extension test-harness pack still open; live store-ship lessons when a product publishes |
 | **CLI & developer tools** | ⚠️ | **50** | Agent/CI scripts culture; .NET/`dotnet` CLI notes; **Rust**, **Go** and **Node.js** packs; packages judgment | Dedicated CLI UX / distribution judgment still thin |
 | **Libraries / SDKs / packages** | ⚠️ | **45** | Packages judgment; Cargo crate craft in Rust pack; **TypeScript** declaration craft; versioning in technologies | Semver/publish/API-compat factory still thin |
 | **Games** (engines / realtime interactive) | ❌ | **3** | Almost nothing surface-specific | No engine pack (Unity/Godot/Unreal); no loop/perf craft |
@@ -51,7 +51,7 @@ Last audit: **2026-12-01** (Swift, SwiftUI, Android, Dart, Flutter, React Native
 | Metric | Value |
 |--------|-------|
 | **Surfaces listed** | 21 |
-| **Weighted readiness** (equal weight per surface row) | **~40%** |
+| **Weighted readiness** (equal weight per surface row) | **~41%** |
 | **Studio-default strength** (web app + HTTP API + admin web only) | **~86%** |
 | **Honest message** | Factory **professionalism inside its homes** is high (~90% in domains 01–06). **Industry breadth** across all software kinds is still early (weighted readiness above). Do not confuse the two numbers. |
 

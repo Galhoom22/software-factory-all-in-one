@@ -30,3 +30,4 @@ Defaults for agents writing **Manifest V3** extensions under this pack. Version 
 
 - Describe the extension's primary function in the **single purpose** field.
 - Handle user data strictly: get consent for collection and use, and post an accurate, current **privacy policy** that discloses how the extension collects, uses and shares data.
+- Before every upload, run the per-store checklist in [`store-submission.md`](store-submission.md) (Chrome, Firefox AMO, Edge, Safari) — do not improvise from memory.

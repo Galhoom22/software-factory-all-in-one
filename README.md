@@ -84,7 +84,7 @@ Full walkthrough: [`00-USAGE.md`](00-USAGE.md) · ordered steps: [`01-STEPS.md`]
 | Forever-generic gate | **CI enforced** | `scripts/check-forever-generic.mjs` |
 | Content-integrity gate | **CI enforced** | `scripts/check-content-integrity.mjs` |
 
-Industry-surface breadth (mobile/desktop/games/…) is tracked separately (~40%) — we do not pretend equal depth everywhere. See [`coverage/07-software-surfaces.md`](coverage/07-software-surfaces.md).
+Industry-surface breadth (mobile/desktop/games/…) is tracked separately (~41%) — we do not pretend equal depth everywhere. See [`coverage/07-software-surfaces.md`](coverage/07-software-surfaces.md).
 
 ---
 
