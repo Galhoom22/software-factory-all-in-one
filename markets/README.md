@@ -20,8 +20,9 @@ Siblings: [`payment-gateways.md`](../07-judgment/payment-gateways.md) (providers
 | [`gulf-gcc/`](gulf-gcc/README.md) | Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman | High-income, near-universal internet, Arabic and English, strict content and data-residency rules that differ by country and free zone. |
 | [`united-states/`](united-states/README.md) | United States | A federal patchwork: sector privacy laws, state privacy and AI laws, strict consent for calls and texts, litigation risk on accessibility and auto-renewal. |
 | [`europe/`](europe/README.md) | European Union, EEA, United Kingdom, Switzerland | Rights-first regulation: GDPR, consumer withdrawal rights, cookie consent, accessibility, platform and AI rules, with the UK and Switzerland separate. |
+| [`india/`](india/README.md) | India | UPI-first, INR, DPDP Act 2023, state-by-state gambling/betting rules; phone-first mass market. |
 
-**Count:** 4 packs.
+**Count:** 5 packs.
 
 ## Applying a pack
 

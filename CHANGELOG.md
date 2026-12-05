@@ -6,11 +6,19 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Added
 
-- **WebExtensions store submission checklists:** `technologies/webextensions/store-submission.md` — Chrome Web Store, Firefox AMO, Edge Add-ons, Safari App Store / Developer ID notarization gates from official docs (2026-12-05). Surfaces browser-extensions **62 → 70**; gaps row Partial.
-
 ### Changed
 
 ### Fixed
+
+## [2.35.0] - 2026-12-05
+
+**Coverage gap closures:** WebExtensions store checklists, hybrid desktop release, India market pack.
+
+### Added
+
+- **WebExtensions store submission checklists:** `technologies/webextensions/store-submission.md` — Chrome Web Store, Firefox AMO, Edge Add-ons, Safari App Store / Developer ID notarization gates from official docs (2026-12-05). Surfaces browser-extensions **62 → 70**; gaps row Partial.
+- **Hybrid desktop release judgment:** `07-judgment/desktop-release.md` — Authenticode, macOS notarize/staple, Linux package signing, update verify (Electron + Tauri official docs, 2026-12-05). Surfaces desktop-hybrid **62 → 72**; gaps row Partial.
+- **India market pack:** `markets/india/` — UPI-first, DPDP Act 2023, state-subject gambling/betting (PIB + India Code), RBI payment rails; markets coverage **78 → 84**. Industry-surface breadth **~40% → ~41%**; judgment guides **50 → 51**.
 
 ## [2.34.0] - 2026-12-05
 
@@ -873,7 +881,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.34.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.35.0...HEAD
+[2.35.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.35.0
 [2.34.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.34.0
 [2.33.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.33.0
 [2.32.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.32.0
