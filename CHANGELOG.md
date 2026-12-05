@@ -6,11 +6,17 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Added
 
-- **Reactive diff guards ([SF-52](DECISIONS.md#sf-52-absorb-guard-skills-craft-as-reactive-diff-guards-judgment-only)):** `07-judgment/diff-guards.md` — second pass before present/commit (guard/live/review modes), AI failure-mode table, test-bloat rules, docs-as-claims verification. Inspired by [amElnagdy/guard-skills](https://github.com/amElnagdy/guard-skills); skill trees not vendored; WP/Woo overlays optional only.
-
 ### Changed
 
 ### Fixed
+
+## [2.27.0] - 2026-12-05
+
+**Reactive diff guards:** second-pass AI-output checks for code, tests, and docs before they ship.
+
+### Added
+
+- **Reactive diff guards ([SF-52](DECISIONS.md#sf-52-absorb-guard-skills-craft-as-reactive-diff-guards-judgment-only)):** `07-judgment/diff-guards.md` — second pass before present/commit (guard/live/review modes), AI failure-mode table, test-bloat rules, docs-as-claims verification. Inspired by [amElnagdy/guard-skills](https://github.com/amElnagdy/guard-skills); skill trees not vendored; WP/Woo overlays optional only.
 
 ## [2.26.0] - 2026-12-05
 
@@ -806,7 +812,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.26.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.27.0...HEAD
+[2.27.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.27.0
 [2.26.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.26.0
 [2.25.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.25.0
 [2.24.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.24.1
