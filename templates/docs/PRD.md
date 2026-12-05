@@ -8,13 +8,13 @@
 | Product | {{PRODUCT}} |
 | Status | Draft |
 | Source of truth | [`requirements.md`](../requirements.md) |
-| Related | [`BRD.md`](BRD.md), [`SRS.md`](SRS.md), [`02-DELIVERY.md`](DELIVERY.md) |
+| Related | [`BRD.md`](BRD.md), [`SRS.md`](SRS.md), [`DELIVERY.md`](DELIVERY.md) |
 
 ---
 
 ## 1. Purpose
 
-This document defines **what** the **current actor** ({{CURRENT_ACTOR}}) gets at production quality ([`02-DELIVERY.md`](DELIVERY.md)): features, user stories, and acceptance criteria. Detailed rules live in `requirements.md`; technical specifications live in the SRS. There is no MVP delivery mode.
+This document defines **what** the **current actor** ({{CURRENT_ACTOR}}) gets at production quality ([`DELIVERY.md`](DELIVERY.md)): features, user stories, and acceptance criteria. Detailed rules live in `requirements.md`; technical specifications live in the SRS. There is no MVP delivery mode.
 
 ## 2. Product Summary
 
@@ -43,11 +43,11 @@ This document defines **what** the **current actor** ({{CURRENT_ACTOR}}) gets at
 
 ## 6. UX Principles
 
-- requirements.md UX section, in short.
+- [`requirements.md`](../requirements.md) § 10 (User Experience Principles), in short.
 
-## 7. Deferred (later actors / later scope)
+## 7. Deferred (later actors / unassigned ideas)
 
-- requirements.md deferred section. Sequencing only — never an incomplete current actor.
+- [`requirements.md`](../requirements.md) § 8 (Later Actors) and § 12 (Ideas Not Yet Assigned). Sequencing only — never an incomplete current actor.
 
 ## 8. Release Criteria
 

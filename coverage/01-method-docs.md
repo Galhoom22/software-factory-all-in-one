@@ -13,7 +13,7 @@ Legend: ✅ / ⚠️ / ❌ · % per [`README.md`](README.md) rubric. Paths are u
 | ✅ | Ordered planning steps | `01-STEPS.md` | **93** | Phase 0→N with outputs + Done; wires prompts/lessons | Keep steps aligned when templates grow |
 | ✅ | Actor-loop delivery (no MVP) | `02-DELIVERY.md` | **98** | Production-complete per actor; wiring so agents cannot forget | — |
 | ✅ | Prototype / API explorer | `03-PROTOTYPE.md` | **90** | UI stack fidelity, design skills, states, every interface language and text direction, anti-slop | No full app scaffold inside method (by design) |
-| ✅ | Feature-level SDLC | `04-FEATURE_SDLC.md` | **93** | Decomposition, profiles, evidence, gates, Done/Released/Outcome | Feature files live in **impl** repos only |
+| ✅ | Feature-level SDLC | `04-FEATURE_SDLC.md` | **93** | Decomposition, profiles, evidence, gates, Done/Released/Outcome, bug-fix procedure | Feature files live in **impl** repos only |
 | ✅ | Ready agent prompts | `05-PROMPTS.md` | **90** | Activation, phases, audits, day/start cues | Coverage-check prompt added 2026-11-21 |
 | ✅ | Process lessons | `06-LESSONS.md` | **92** | Scope, payments, docs, tracker, design, BE API, Playwright, agents, Windows | Grows via automatic capture; avoid duplicates |
 | ✅ | Judgment pack index | `07-judgment/README.md` | **95** | Absorb outside methods; never second constitution | — |
@@ -43,6 +43,7 @@ Legend: ✅ / ⚠️ / ❌ · % per [`README.md`](README.md) rubric. Paths are u
 | ✅ | Code quality (clean code, SOLID, separation of concerns, OOD, testability, maintainability, scalability, concurrency, secure coding) | `07-judgment/code-quality.md` + `code-quality/` | **86** | Always-on stack-neutral bar with priority order and self-review checklist; sixteen topic packs with best practices, common mistakes, before/after examples and review checklists; wired into the day pipeline, human review, technologies and the product clean-code rule | Examples are TypeScript-style only; technology packs' `quality.md` files not yet cross-linked to individual topics |
 | ✅ | Design patterns | `07-judgment/design-patterns.md` | **85** | Problem → naive → enhance; composition first | Not a pattern catalog dump |
 | ✅ | Human code review (senior bar) | `07-judgment/human-code-review.md` | **93** | Readability; modern pinned-line syntax; pack best practices; CodeRabbit assists; instructions that keep an AI reviewer to actionable findings |
+| ⚠️ | Autonomous AI PR review failover | `07-judgment/review-failover.md` | **82** | CodeRabbit primary → official Claude Code plugin (`code-review@claude-plugins-official`) fallback on rate limit/failure/timeout; fail-closed `BLOCKED` gate; SHA binding & OAuth security | Mocked CLI/HTTP suite passes (19/19); live Claude OAuth + PR smoke run pending |
 | ✅ | Context7 / current library docs | `07-judgment/context7-docs.md` | **93** | This-session Context7/official for pinned lines; day evidence |
 | ✅ | Verification engineering | `07-judgment/verification-engineering.md` | **94** | Criteria→evidence; author≠judge; layers; risk-matched |
 | ✅ | Integration engineering | `07-judgment/integration-engineering.md` | **93** | Any partner: interfaces, contract, adapter, idempotency, fallback |
@@ -61,7 +62,7 @@ Legend: ✅ / ⚠️ / ❌ · % per [`README.md`](README.md) rubric. Paths are u
 | ✅ | Context window hygiene | `07-judgment/context-window.md` | **90** | Pointers; fresh chat; SF-09 | — |
 | ✅ | Playwright E2E | `07-judgment/playwright-e2e.md` | **88** | Short critical list, locators, CI traces | FE TESTING template holds product rules |
 | ✅ | SAD / ADR | `07-judgment/sad-adr.md` | **90** | DECISIONS.md + C4 in ARCHITECTURE; no second SAD | — |
-| ✅ | Enterprise system design | `07-judgment/enterprise-system-design.md` | **90** | Six questions; practice levels; verification-dominant; output admission |
+| ✅ | Enterprise system design | `07-judgment/enterprise-system-design.md` | **90** | Six questions; practice levels; verification-dominant; output admission | — |
 | ✅ | AI system design | `07-judgment/ai-system-design.md` | **86** | Golden set, untrusted text, model pins | Product `docs/AI.md` holds provider shortlist |
 
 **Domain average (judgment): ~88%**
@@ -74,7 +75,7 @@ Legend: ✅ / ⚠️ / ❌ · % per [`README.md`](README.md) rubric. Paths are u
 |----|------------|------|---|-------|
 | ✅ | Entry requirements example | `examples/my-project-requirements.example.md` | **90** | Copyable activation sample |
 | ✅ | Factory self-check scripts | `scripts/check-requirements-activation.mjs`, `scripts/check-seed.mjs` (runs the seeded `check-planning-entry.mjs`) | **92** | CI + local |
-| ✅ | Seed + smoke test | `scripts/seed.mjs`, `scripts/check-seed.mjs` | **90** | Clone / in-place (template) / update seeding; seeded repos pass their own gates on every change |
+| ✅ | Seed + smoke test | `scripts/seed.mjs`, `scripts/check-seed.mjs` | **92** | Clone / in-place / update seeding plus Scenarios F–H (`prove-test`, `review-failover`, `check-api-clients`); seeded repos pass their own gates on every change |
 | ✅ | Factory CI workflow | `.github/workflows/ci.yml` | **90** | Every gate + seed smoke test on each push and pull request |
 | ✅ | Content-integrity gate | `scripts/check-content-integrity.mjs` | **90** | Tool-artifact markers, GitHub table shape, links/anchors; kit + planning CI |
 | ✅ | Excellence north star | `EXCELLENCE.md` | **95** | Ratchet + **why** (speed×quality single reference; vibe + professional) |

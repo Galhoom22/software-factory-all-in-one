@@ -6,7 +6,7 @@
 
 **Score meaning for a surface:** method rails that already apply **plus** surface-specific judgment, templates, and `technologies/` packs. Same rubric as [`README.md`](README.md) (✅/⚠️/❌ + %).
 
-Last audit: **2026-12-01** (Swift, SwiftUI, Android, Dart, Flutter, React Native, Electron, Tauri, WebExtensions, Python, Go, Node.js and Java packs landed).
+Last audit: **2026-12-01** (Swift, SwiftUI, Android, Dart, Flutter, React Native, Electron, Tauri, WebExtensions, Python, Go, Node.js and Java packs landed; overall domains 01–06 rollup refreshed **2026-12-04**).
 
 ---
 
@@ -53,7 +53,7 @@ Last audit: **2026-12-01** (Swift, SwiftUI, Android, Dart, Flutter, React Native
 | **Surfaces listed** | 21 |
 | **Weighted readiness** (equal weight per surface row) | **~38%** |
 | **Studio-default strength** (web app + HTTP API + admin web only) | **~86%** |
-| **Honest message** | Factory **professionalism inside its homes** is high (~89% in domains 01–06). **Industry breadth** across all software kinds is still early (weighted readiness above). Do not confuse the two numbers. |
+| **Honest message** | Factory **professionalism inside its homes** is high (~90% in domains 01–06). **Industry breadth** across all software kinds is still early (weighted readiness above). Do not confuse the two numbers. |
 
 ---
 
