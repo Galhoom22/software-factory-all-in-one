@@ -10,6 +10,14 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.30.1] - 2026-12-05
+
+**Implementation-day keep-working clarifications:** planning-write grant + multi-day quota slices.
+
+### Fixed
+
+- **Keep working until Done (quota + seat boundary):** `08-IMPLEMENTATION-DAY.md` — writing missing planning surfaces requires planning-repository write permission (otherwise handoff/stop); multi-day Stories start as finishable day slices; defer slices that fit a fresh session but not remaining budget.
+
 ## [2.30.0] - 2026-12-05
 
 **AI engineering deepen:** live/record/replay provider modes, schema dual-use, injectable clocks, locale evals.
@@ -836,7 +844,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.30.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.30.1...HEAD
+[2.30.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.30.1
 [2.30.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.30.0
 [2.29.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.29.0
 [2.28.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.28.0
