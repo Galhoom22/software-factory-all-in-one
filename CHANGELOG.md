@@ -10,6 +10,14 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.33.0] - 2026-12-05
+
+**Freelance project kind:** multi-tenant HRMS SaaS (Freelancer harvest).
+
+### Added
+
+- **Project kind `multi-tenant-hrms-saas`:** tenant-safe HR milestone craft; links `saas-b2b` + `erp-enterprise` (no DIY payroll tax); skip/renegotiate toy fixed budgets; anonymised Freelancer harvest. Freelancer platform pack notes non-USD listing currencies. Indexes: 2 platforms, 4 project kinds. Coverage freelance row **72 → 78**.
+
 ## [2.32.0] - 2026-12-05
 
 **Freelance:** Freelancer.com platform pack + software-startup ops/partner project kind.
@@ -853,7 +861,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.32.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.33.0...HEAD
+[2.33.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.33.0
 [2.32.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.32.0
 [2.31.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.31.0
 [2.30.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.30.1

@@ -10,7 +10,7 @@ Open only after [`07-judgment/freelance.md`](../../../07-judgment/freelance.md) 
 
 ## Platform snapshot
 
-- Buyers post **Projects** (fixed-price or hourly) or Contests; freelancers bid or enter. Amounts are quoted in **USD** unless a promotion or locale says otherwise.
+- Buyers post **Projects** (fixed-price or hourly) or Contests; freelancers bid or enter. Listing budgets may show **USD or other currencies** (for example INR on some cards). Freelancer's published project fees on Fees and Charges are stated in **USD** (and approximate equivalents); convert carefully and re-check the live fee page before quoting net. Observation: non-USD budget bands seen on public cards (2026-12-05).
 - A project page typically shows: open/closed status, bid count and average bid, budget range, bidding countdown, skills required, a Clarification Board, and client signals (country flag, member-since date, new/returning, verification badges such as identity / payment / deposit / email / phone / profile completed). Observation from one public project page; which fields every project shows was not verified.
 - Bidding and messaging on-site are free until a project is awarded; membership plans change bid limits and extras (Fees and Charges — membership section). Free members see a remaining-bids counter on some pages (listing observation).
 - Before the first bid, the site may gate on profile completeness (skills, verified email, profile summary, public hourly rate). Observation from one project page's "Complete your profile" panel — re-check the live form; not a substitute for the User Agreement.
