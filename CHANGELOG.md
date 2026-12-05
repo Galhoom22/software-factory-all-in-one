@@ -4,14 +4,23 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
-- Clarify SF-44 vs automated failover: CI keeps bounded CodeRabbit poll windows; session agents never idle-wait and may start alternate review while a required failover check is pending/`BLOCKED` (merge still gated).
-
 ### Added
 
-- **Review never stalls ([SF-44](DECISIONS.md#sf-44-review-never-stalls-failover-keeps-quality)):** when CodeRabbit or any primary AI reviewer is rate-limited, pending without a usable verdict, skipped, failed, or unavailable, agents fail over immediately to another independent review of equal rigor (automated failover, CLI/IDE, Claude `/code-review:code-review`, separate agent session, or human bar with evidence) and continue — never idle-wait for a quota window. Quality never drops. Wired in `07-judgment/review-failover.md` § 0, `08-IMPLEMENTATION-DAY.md`, `09-CI-CD.md`, `agents/README.md`, Claude Code + Cursor packs, and the OWNER_STANDING template.
 ### Changed
 
 ### Fixed
+
+## [2.20.0] - 2026-12-05
+
+**Review never stalls:** session agents fail over immediately when the primary AI reviewer is unavailable — quality stays; delivery does not idle-wait.
+
+### Added
+
+- **Review never stalls ([SF-44](DECISIONS.md#sf-44-review-never-stalls-failover-keeps-quality)):** when CodeRabbit or any primary AI reviewer is rate-limited, skipped, failed, timed out, or unavailable — or when closeout would stall on a pending review with no usable verdict — session agents fail over immediately to another independent review of equal rigor (automated failover, CLI/IDE, Claude `/code-review:code-review`, separate agent session, or human bar with evidence) and continue. CI automated failover keeps its bounded poll windows. Wired in `07-judgment/review-failover.md` § 0, `08-IMPLEMENTATION-DAY.md`, `09-CI-CD.md`, `agents/README.md`, Claude Code / Cursor / OpenAI Codex packs, and the OWNER_STANDING template.
+
+### Changed
+
+- Clarify SF-44 vs automated failover: CI keeps bounded CodeRabbit poll windows; session agents never idle-wait and may start alternate review while a required failover check is pending/`BLOCKED` (merge still gated).
 
 ## [2.19.0] - 2026-12-05
 
@@ -739,7 +748,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.19.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.20.0...HEAD
+[2.20.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.20.0
 [2.19.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.19.0
 [2.18.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.18.0
 [2.17.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.17.0
