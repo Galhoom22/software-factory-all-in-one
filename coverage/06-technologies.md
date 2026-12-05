@@ -81,6 +81,12 @@ Paths under `software-factory-all-in-one/technologies/`.
 | ✅ | Angular pack hub + 22 slice | `technologies/angular/` | **88** | Style guide, signals, zoneless default, control flow with track, Signal Forms, sanitisation, CSP and Trusted Types |
 | ✅ | SvelteKit pack hub + 3 slice | `technologies/sveltekit/` | **88** | Svelte 5 runes, server vs universal load, form actions, `$app/env/private`, CSRF and CSP, v3 migration |
 | ✅ | ASP.NET Core pack hub + 10 slice | `technologies/aspnet-core/` | **88** | Performance rules, Minimal API validation, Problem Details, secrets, HTTPS, rate limiting, OpenAPI 3.1 |
+| ✅ | Android Room pack hub + 3.0 slice | `technologies/android-room/` | **88** | Room 3.0.3 / KSP; migrations; no main-thread queries |
+| ✅ | Android WorkManager pack hub + 2.12 slice | `technologies/android-workmanager/` | **88** | Deferrable work; Constraints; unique work; not exact-alarm UX |
+| ✅ | UIKit pack hub + iOS slice | `technologies/uikit/` | **85** | Interop with SwiftUI; code UI over new storyboards |
+| ✅ | SwiftData pack hub + slice | `technologies/swiftdata/` | **85** | @Model / relationships / VersionedSchema migrations |
+| ✅ | .NET MAUI pack hub + 10 slice | `technologies/dotnet-maui/` | **85** | Publish MSIX/APK/AAB/IPA; scope dotnet publish to app project |
+| ✅ | Kotlin Multiplatform pack hub + 2.2 slice | `technologies/kotlin-multiplatform/` | **85** | Shared logic / expect-actual; UI share only with ADR |
 | ❌ | Other stacks | — | **0** | Add on demand (owner pastes official docs URL → fill pack same session) |
 
 **Domain average (started packs only): ~89%.**
@@ -94,7 +100,11 @@ Paths under `software-factory-all-in-one/technologies/`.
 | Asks if TALL / VILT / PHP world is covered | Open `php-laravel-compositions.md`; deepen packs or fill listed gaps |
 | Pastes MDN JavaScript / ECMAScript docs | Deepen `javascript/` — do not fork a second JS bible |
 | Pastes TypeScript docs (typescriptlang.org/docs) | Deepen `typescript/` — do not fork a second TS bible |
-| Pastes Kotlin docs (kotlinlang.org/docs) | Deepen `kotlin/` — do not fork a second Kotlin bible; Android and Compose live in `android/`; Ktor gets its own pack |
+| Pastes Kotlin docs (kotlinlang.org/docs) | Deepen `kotlin/` — do not fork a second Kotlin bible; Compose UI in `android/`; persistence in `android-room/`; background work in `android-workmanager/`; shared multiplatform in `kotlin-multiplatform/`; Ktor gets its own pack |
+| Pastes Room / WorkManager docs (developer.android.com) | Open `android-room/` or `android-workmanager/` (not only `android/`) |
+| Pastes UIKit or SwiftData docs (developer.apple.com) | Open `uikit/` or `swiftdata/` (SwiftUI stays in `swiftui/`) |
+| Pastes .NET MAUI docs (learn.microsoft.com) | Open `dotnet-maui/` |
+| Pastes KMP docs (kotlinlang.org/docs/multiplatform) | Open `kotlin-multiplatform/` |
 | Pastes MDN HTML / WHATWG HTML docs | Deepen `html/` — do not fork a second HTML bible |
 | Pastes MDN CSS / W3C CSS Snapshot docs | Deepen `css/` (keep Tailwind pack for utilities) — do not fork a second CSS bible |
 | Pastes Inertia.js docs URL | Deepen `inertiajs/` — do not fork a second Inertia bible |

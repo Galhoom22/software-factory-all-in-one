@@ -6,7 +6,7 @@
 
 **Score meaning:** discovery pointer (if any) + harness pack depth + prompts/lessons wiring + proven CI discovery checks. Same rubric as [`README.md`](README.md).
 
-Last audit: **2026-11-23**.
+Last audit: **2026-12-05**.
 
 ---
 
@@ -31,15 +31,15 @@ Last audit: **2026-11-23**.
 | **Gemini** (CLI / Code Assist) | ✅ | **86** | `agents/gemini/` + `GEMINI.md` | Code Assist vs CLI split depth |
 | **GitHub Copilot** | ✅ | **85** | `agents/github-copilot/` + copilot-instructions | Coding-agent PR DoD examples |
 | **Windsurf Cascade** | ✅ | **84** | `agents/windsurf/` + `.windsurf/rules` | Cascade multi-file edge lessons |
-| **Google Antigravity** | ⚠️ | **42** | `agents/google-antigravity/` (skeleton) | Dedicated discovery pointer; preview churn |
+| **Google Antigravity** | ⚠️ | **75** | `agents/google-antigravity/` (App/CLI/IDE/SDK drive pack) | Preview churn; no separate discovery file beyond Project + AGENTS.md |
 | **VS Code + generic agent hosts** | ⚠️ | **35** | Copilot pack partial | Host-agnostic “any VS Code agent” pack |
 
 ### China-led / China-strong
 
 | Harness | Mark | % | Pack / discovery | Biggest gap |
 |---------|------|---|------------------|-------------|
-| **Trae** (ByteDance IDE) | ⚠️ | **38** | `agents/trae/` skeleton | Official docs deepen + discovery pointer |
-| **Tongyi Lingma** (Alibaba plugin) | ⚠️ | **36** | `agents/tongyi-lingma/` skeleton | Project-instructions recipe |
+| **Trae** (ByteDance IDE) | ⚠️ | **72** | `agents/trae/` (rules + AGENTS.md import) | MCP/SOLO depth; edition edge lessons |
+| **Tongyi Lingma** (Alibaba plugin) | ⚠️ | **70** | `agents/tongyi-lingma/` (`.lingma/rules` recipe) | No native AGENTS.md import — Always rule points at AGENTS.md |
 | **CodeBuddy** (Tencent) | ⚠️ | **34** | `agents/codebuddy/` skeleton | Domestic vs international edition craft |
 | **DeepSeek** (model/API layer) | ⚠️ | **40** | `agents/deepseek/` skeleton | Host-wiring recipes (Cursor/CLI/Trae) |
 | **Qoder** (Alibaba agentic IDE) | ❌ | **8** | Atlas only | Pack when owner pastes official docs |
@@ -61,9 +61,9 @@ Last audit: **2026-11-23**.
 | Metric | Value |
 |--------|-------|
 | Harnesses with packs | **12** |
-| **Weighted harness readiness** (scorecard rows, equal weight) | **~53%** |
+| **Weighted harness readiness** (scorecard rows, equal weight) | **~60%** |
 | **Studio-default strength** (Cursor + Codex + Claude Code) | **~92%** |
-| **Honest message** | Discovery + rulebook are strong; **China + Antigravity** packs are intentionally skeleton until official docs deepen. Do not confuse ~92% studio-default with the breadth rollup above (harness breadth). |
+| **Honest message** | Discovery + rulebook are strong; Antigravity / Trae / Lingma are **drive packs** (2026-12-05) — still below Cursor/Codex depth and subject to preview churn. Do not confuse ~92% studio-default with the breadth rollup above. |
 
 ---
 
@@ -71,11 +71,10 @@ Last audit: **2026-11-23**.
 
 | Priority | Upgrade | Raises |
 |----------|---------|--------|
-| 1 | Antigravity discovery pointer + deepen from official docs | Antigravity % |
-| 2 | Trae / Lingma deepen from official Chinese + intl docs | CN harness % |
-| 3 | ChatGPT custom-GPT / project template for AGENT_START | ChatGPT % |
-| 4 | Qoder pack on owner URL paste | Qoder row |
-| 5 | Host-wiring recipes for DeepSeek behind Cursor/CLI | DeepSeek % |
+| 1 | ChatGPT custom-GPT / project template for AGENT_START | ChatGPT % |
+| 2 | CodeBuddy / DeepSeek host-wiring deepen | CN harness % |
+| 3 | Qoder pack on owner URL paste | Qoder row |
+| 4 | Host-wiring recipes for DeepSeek behind Cursor/CLI | DeepSeek % |
 
 ---
 

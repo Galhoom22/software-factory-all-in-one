@@ -29,6 +29,9 @@
 ## Related
 
 - Language: [`kotlin/`](../kotlin/README.md)
+- Shared multiplatform logic: [`kotlin-multiplatform/`](../kotlin-multiplatform/README.md)
+- Local database: [`android-room/`](../android-room/README.md) (Room 3.0.x)
+- Guaranteed background work: [`android-workmanager/`](../android-workmanager/README.md) (WorkManager 2.12)
 - Mobile delivery and stores: [`09-CI-CD.md`](../../09-CI-CD.md)
 - Security red lines: the product's `SECURITY.md` and [`code-quality/secure-coding/`](../../code-quality/secure-coding/README.md)
 - Mobile release pipeline (Play App Signing, AAB, Play Console tracks): [`07-judgment/mobile-release.md`](../../07-judgment/mobile-release.md)

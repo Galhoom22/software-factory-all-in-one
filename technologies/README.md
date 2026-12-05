@@ -59,6 +59,8 @@ software-factory-all-in-one/technologies/
   swift/                     ← Swift 6.4 language pack
   swiftui/                   ← SwiftUI (27 SDKs) + Apple app delivery pack
   android/                   ← Android with Jetpack Compose 1.13 pack
+  android-room/              ← Jetpack Room 3.0.x pack
+  android-workmanager/       ← WorkManager 2.12 pack
   dart/                      ← Dart 3.14 language pack
   flutter/                   ← Flutter 3.50 pack
   react-native/              ← React Native 0.88 (+ Expo SDK 58) pack
@@ -75,12 +77,16 @@ software-factory-all-in-one/technologies/
   angular/                   ← Angular 22 pack
   sveltekit/                 ← SvelteKit 3 + Svelte 5 pack
   aspnet-core/               ← ASP.NET Core 10 pack
+  uikit/                     ← UIKit (iOS interop) pack
+  swiftdata/                 ← SwiftData pack
+  dotnet-maui/               ← .NET MAUI 10 pack
+  kotlin-multiplatform/      ← Kotlin Multiplatform 2.2 pack
 ```
 
 | Folder naming | Rule |
 |---------------|------|
-| Top-level slug | Lowercase (`php`, `laravel`, `tailwindcss`, `alpinejs`, `livewire`, `filament`, `javascript`, `html`, `css`, `inertiajs`, `vue`, `react`, `symfony`, `nextjs`, `swift`, `swiftui`, `android`, `dart`, `flutter`, `react-native`, `electron`, `tauri`, `webextensions`, `python`, `go`, `nodejs`, `java`, `django`, `fastapi`, `spring-boot`, `angular`, `sveltekit`, `aspnet-core`, `postgresql`) |
-| Version slice | Exact line (`php-8.6`, `laravel-13`, `tailwindcss-v4`, `alpinejs-v3`, `livewire-4`, `filament-5`, `javascript-es2026`, `html-living`, `css-2026`, `inertiajs-v3`, `vue-3`, `react-19`, `symfony-8`, `nextjs-16`) |
+| Top-level slug | Lowercase (`php`, `laravel`, `tailwindcss`, `alpinejs`, `livewire`, `filament`, `javascript`, `html`, `css`, `inertiajs`, `vue`, `react`, `symfony`, `nextjs`, `swift`, `swiftui`, `android`, `android-room`, `android-workmanager`, `dart`, `flutter`, `react-native`, `electron`, `tauri`, `webextensions`, `python`, `go`, `nodejs`, `java`, `django`, `fastapi`, `spring-boot`, `angular`, `sveltekit`, `aspnet-core`, `uikit`, `swiftdata`, `dotnet-maui`, `kotlin-multiplatform`, `postgresql`) |
+| Version slice | Exact line (`php-8.6`, `laravel-13`, `tailwindcss-v4`, `alpinejs-v3`, `livewire-4`, `filament-5`, `javascript-es2026`, `html-living`, `css-2026`, `inertiajs-v3`, `vue-3`, `react-19`, `symfony-8`, `nextjs-16`, `uikit-ios`, `swiftdata-1`, `maui-10`, `kmp-2.2`) |
 | Required files | See [`_pack-template/README.md`](_pack-template/README.md) — always include `quality.md` |
 
 ## How agents must use a pack (hard rules)
@@ -143,6 +149,8 @@ When the owner says they will **use / work on / build with** a technology (e.g. 
 | [`swift/`](swift/README.md) | [`swift-6.4/`](swift/swift-6.4/README.md) | [`quality.md`](swift/quality.md) | ✅ |
 | [`swiftui/`](swiftui/README.md) | [`swiftui-27/`](swiftui/swiftui-27/README.md) | [`quality.md`](swiftui/quality.md) | ✅ |
 | [`android/`](android/README.md) | [`android-compose-1.13/`](android/android-compose-1.13/README.md) | [`quality.md`](android/quality.md) | ✅ |
+| [`android-room/`](android-room/README.md) | [`room-3.0/`](android-room/room-3.0/README.md) | [`quality.md`](android-room/quality.md) | ✅ |
+| [`android-workmanager/`](android-workmanager/README.md) | [`workmanager-2.12/`](android-workmanager/workmanager-2.12/README.md) | [`quality.md`](android-workmanager/quality.md) | ✅ |
 | [`dart/`](dart/README.md) | [`dart-3.14/`](dart/dart-3.14/README.md) | [`quality.md`](dart/quality.md) | ✅ |
 | [`flutter/`](flutter/README.md) | [`flutter-3.50/`](flutter/flutter-3.50/README.md) | [`quality.md`](flutter/quality.md) | ✅ |
 | [`react-native/`](react-native/README.md) | [`react-native-0.88/`](react-native/react-native-0.88/README.md) | [`quality.md`](react-native/quality.md) | ✅ |
@@ -159,3 +167,7 @@ When the owner says they will **use / work on / build with** a technology (e.g. 
 | [`angular/`](angular/README.md) | [`angular-22/`](angular/angular-22/README.md) | [`quality.md`](angular/quality.md) | ✅ |
 | [`sveltekit/`](sveltekit/README.md) | [`sveltekit-3/`](sveltekit/sveltekit-3/README.md) | [`quality.md`](sveltekit/quality.md) | ✅ |
 | [`aspnet-core/`](aspnet-core/README.md) | [`aspnet-core-10/`](aspnet-core/aspnet-core-10/README.md) | [`quality.md`](aspnet-core/quality.md) | ✅ |
+| [`uikit/`](uikit/README.md) | [`uikit-ios/`](uikit/uikit-ios/README.md) | [`quality.md`](uikit/quality.md) | ✅ |
+| [`swiftdata/`](swiftdata/README.md) | [`swiftdata-1/`](swiftdata/swiftdata-1/README.md) | [`quality.md`](swiftdata/quality.md) | ✅ |
+| [`dotnet-maui/`](dotnet-maui/README.md) | [`maui-10/`](dotnet-maui/maui-10/README.md) | [`quality.md`](dotnet-maui/quality.md) | ✅ |
+| [`kotlin-multiplatform/`](kotlin-multiplatform/README.md) | [`kmp-2.2/`](kotlin-multiplatform/kmp-2.2/README.md) | [`quality.md`](kotlin-multiplatform/quality.md) | ✅ |
