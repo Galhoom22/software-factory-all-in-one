@@ -6,6 +6,8 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Added
 
+- **Reactive diff guards ([SF-52](DECISIONS.md#sf-52-absorb-guard-skills-craft-as-reactive-diff-guards-judgment-only)):** `07-judgment/diff-guards.md` — second pass before present/commit (guard/live/review modes), AI failure-mode table, test-bloat rules, docs-as-claims verification. Inspired by [amElnagdy/guard-skills](https://github.com/amElnagdy/guard-skills); skill trees not vendored; WP/Woo overlays optional only.
+
 ### Changed
 
 ### Fixed

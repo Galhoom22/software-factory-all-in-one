@@ -12,6 +12,7 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 | **Always on** — long sessions, large outputs, handoffs, a fresh chat | [`context-window.md`](context-window.md) | 08 context hygiene |
 | **Always on** — an ask that could lower professionalism, break law or ethics, or add unmanaged High risk | [`compliance-ethics-risk.md`](compliance-ethics-risk.md) | Candor · product COMPLIANCE |
 | **Always on** — writing or changing code in any language (clean code, SOLID, separation of concerns, object-oriented design, testability, maintainability, scalability, concurrency, secure coding) | [`code-quality.md`](code-quality.md) → the [`code-quality/`](../code-quality/README.md) packs its rules name | 08 build and review · technologies `quality.md` |
+| Agent just produced code, tests, or docs — second pass before present/commit/merge (AI failure modes, test bloat, docs-as-claims) | [`diff-guards.md`](diff-guards.md) | code-quality · human-code-review · verification-engineering |
 | Code was written or changed | [`human-code-review.md`](human-code-review.md) | 08 review |
 | Working a PR through reviewer/bot rounds, or needing a two-model debate before merge (high stakes / contested findings) | [`adversarial-pr-review.md`](adversarial-pr-review.md) | 08 closeout · human-code-review · review-failover |
 | Automated AI PR review failover is used (CodeRabbit primary → Claude Code fallback) | [`review-failover.md`](review-failover.md) | 09-CI-CD · templates/implementation/ |

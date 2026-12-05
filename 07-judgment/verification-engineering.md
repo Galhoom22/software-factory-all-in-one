@@ -91,6 +91,7 @@ A migration can compile, typecheck, pass every existing test and still behave di
 | [`software-factory.md`](software-factory.md) | Builder vs independent review on the line |
 | [`enterprise-system-design.md`](enterprise-system-design.md) | Boundary questions when verification-dominant / High-risk |
 | [`human-code-review.md`](human-code-review.md) | Senior readability / modern syntax bar |
+| [`diff-guards.md`](diff-guards.md) | Reactive second pass: AI failure modes, test bloat, docs-as-claims |
 | Product TESTING / TestSprite docs | Owner-split test ownership; optional live-app agents |
 
 ## Anti-patterns
@@ -114,6 +115,10 @@ A migration can compile, typecheck, pass every existing test and still behave di
 - [ ] No required check skipped; verdict quoted, not paraphrased
 - [ ] Running-environment proof when the surface requires it
 - [ ] Residual gaps named; Outcome left to validation when appropriate
+
+## Related
+
+- Generated/changed **tests**: also run [`diff-guards.md`](diff-guards.md) § Test rules before merge.
 
 ## Related homes
 
