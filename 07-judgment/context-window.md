@@ -55,6 +55,19 @@ Apply continuously during [`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.
 
 - [ ] Next chat: paste handoff → re-read repo → verify claims against git
 
+
+## Long documents agents must work from
+
+When a planning or vendor document agents edit or cite repeatedly grows past **~50 KB (~8,000 words)**, prefer one of:
+
+| Outcome | When |
+|---------|------|
+| **Leave alone** | Under ~50 KB, or must stay one file and already has an accurate contents list near the top |
+| **Split into shards** | Long and will be maintained — index file + clearly named shard files; joining shards must reproduce the original |
+| **Contents list only** | Must stay one file (export/audit/contract) — add a section list with line ranges near the top |
+
+Do not shard chat transcripts or raw meeting notes; distill them first. Absorbs sizing craft from BMad Method’s long-document preparation (checked 2026-12-05); forever-generic — no required skill name.
+
 ## Related homes
 
 - Day loop: [`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md)
