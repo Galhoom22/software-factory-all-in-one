@@ -6,6 +6,8 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Added
 
+- **Finished branch cleanup ([SF-45](DECISIONS.md#sf-45-finished-branches-are-deleted-when-their-purpose-is-done)):** when a branch's purpose is fully done (PR merged/superseded + default-branch CI green), delete it immediately remote and local — only the default branch remains. Wired in `08-IMPLEMENTATION-DAY.md` closeout, `agents/README.md`, Claude Code / Cursor / OpenAI Codex packs, and the OWNER_STANDING template § Git and remotes.
+
 ### Changed
 
 ### Fixed
