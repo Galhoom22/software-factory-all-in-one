@@ -49,7 +49,8 @@ Options:
   --dry-run             Plan only (init/update)
   --harness=<slug>      Hint which agents/<slug> pack applies (printed; templates still seed all)
 
-GitHub install (until npm publish):
+Install:
+  npx software-factory-all-in-one@latest -- init ../my-planning
   npx github:Galhoom22/software-factory-all-in-one -- init ../my-planning
 `);
 }
