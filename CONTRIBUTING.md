@@ -124,9 +124,11 @@ Versions follow [Semantic Versioning](https://semver.org/), read from a vendored
 
 1. Move the `## [Unreleased]` entries under `## [X.Y.Z] - YYYY-MM-DD` in [`CHANGELOG.md`](CHANGELOG.md) and update the link references at the bottom: add `[X.Y.Z]: …/releases/tag/vX.Y.Z` and point `[Unreleased]` at `…/compare/vX.Y.Z...HEAD` (the structure gate checks both).
 2. Merge, and wait for Factory CI on `main`.
-3. Publish from the commit you tag: check out `<main-sha>` (the CI-verified merge), run `node scripts/release-notes.mjs X.Y.Z > notes.md`, then `gh release create vX.Y.Z --target <main-sha> --title "vX.Y.Z" --notes-file notes.md`.
-4. From the same commit, publish the npm package: `npm publish --access public --auth-type=web` (Passkey/2FA). Confirm `npm view software-factory-all-in-one version` matches `X.Y.Z` and `npx software-factory-all-in-one@X.Y.Z --help` works outside the kit tree.
-5. Tags are never moved or deleted; a bad release is fixed by the next PATCH release.
+3. Publish from the commit you tag: check out `<main-sha>` (the CI-verified merge), run `node scripts/release-notes.mjs X.Y.Z > notes.md`, then `gh release create vX.Y.Z --target <main-sha> --title "vX.Y.Z" --notes-file notes.md` (creates the `vX.Y.Z` tag on the public kit).
+4. **npm via Trusted Publishing (preferred):** pushing the `v*` tag runs [`.github/workflows/publish-npm.yml`](.github/workflows/publish-npm.yml) (OIDC, no long-lived `NPM_TOKEN`). It re-runs forever-generic, content-integrity, seed, `npm publish --dry-run`, then `npm publish --provenance --access public`. Confirm `npm view software-factory-all-in-one version` matches `X.Y.Z` and `npx software-factory-all-in-one@X.Y.Z --help` works outside the kit tree. Manual fallback: `npm publish --access public --auth-type=web` (Passkey/2FA).
+5. **One-time npm binding:** on npmjs.com → package **software-factory-all-in-one** → Settings → Trusted Publisher → GitHub Actions: Organization/user `Galhoom22`, Repository `software-factory-all-in-one`, Workflow filename `publish-npm.yml` (filename only). Allow `npm publish`. First successful OIDC publish must land within two days of creating the binding ([Trusted publishers](https://docs.npmjs.com/trusted-publishers)).
+6. From a **public kit clone** (git root = this package), after CHANGELOG + `package.json` are ready you may also run `npm run release:patch` / `release:minor` / `release:major` (`scripts/release-npm.mjs`) to bump, tag, and push — that triggers the same workflow. Do **not** run those scripts from a nested planning checkout (they refuse when `.git` is missing beside `package.json`).
+7. Tags are never moved or deleted; a bad release is fixed by the next PATCH release.
 
 ## Conduct and security
 

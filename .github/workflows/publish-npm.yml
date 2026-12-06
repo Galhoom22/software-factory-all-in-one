@@ -1,0 +1,61 @@
+# Publish the kit to npm via Trusted Publishing (OIDC). No long-lived NPM_TOKEN.
+# One-time npmjs.com setup: Package → Settings → Trusted Publisher → GitHub Actions
+#   Organization/user: Galhoom22
+#   Repository: software-factory-all-in-one
+#   Workflow filename: publish-npm.yml
+#   Allow: npm publish (and optionally npm stage publish)
+# Docs: https://docs.npmjs.com/trusted-publishers (npm CLI ≥ 11.5.1, Node ≥ 22.14)
+name: Publish npm
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-npm-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Assert tag matches package.json
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          TAG="${REF_NAME#v}"
+          PKG="$(node -p "require('./package.json').version")"
+          test "$TAG" = "$PKG"
+
+      - name: Forever-generic hard gate
+        run: node scripts/check-forever-generic.mjs
+
+      - name: Content integrity
+        run: node scripts/check-content-integrity.mjs
+
+      - name: Seed smoke test
+        run: node scripts/check-seed.mjs
+
+      - name: Publish dry-run
+        run: npm publish --dry-run --access public
+
+      - name: Publish to npm (OIDC + provenance)
+        run: npm publish --provenance --access public

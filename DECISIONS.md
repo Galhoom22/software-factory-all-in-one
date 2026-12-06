@@ -438,6 +438,14 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
 - **Related:** SF-03, SF-27, SF-56, SF-58.
 
+### SF-59 Kit npm releases use Trusted Publishing (OIDC)
+
+- **Status:** Accepted
+- **Context:** Manual `npm publish` with Passkey works but blocks unattended tag releases and encourages long-lived tokens. npm Trusted Publishing (OIDC) from GitHub Actions removes publish tokens and can attach provenance ([Trusted publishers](https://docs.npmjs.com/trusted-publishers), npm CLI ≥ 11.5.1, Node ≥ 22.14).
+- **Decision:** Publish this kit from [`.github/workflows/publish-npm.yml`](.github/workflows/publish-npm.yml) on `v*` tags (and `workflow_dispatch`) with `id-token: write`, pre-publish gates, dry-run, then `npm publish --provenance --access public`. Bind once on npmjs.com to `Galhoom22/software-factory-all-in-one` → `publish-npm.yml`. Prefer that path over `NPM_TOKEN`. `npm run release:patch|minor|major` is for a public-kit git root only.
+- **Consequences:** ✅ Tag → CI publish without secrets in GitHub. ❌ Maintainer must keep the Trusted Publisher binding valid (first publish within two days of creating it); tag version must match `package.json`.
+- **Related:** SF-16, SF-56.
+
 ### SF-56 Zero-dependency kit CLI preferred over raw seed invocations
 
 - **Date:** 2026-12-05

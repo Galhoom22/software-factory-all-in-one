@@ -1,6 +1,6 @@
 {
   "name": "software-factory-all-in-one",
-  "version": "2.39.3",
+  "version": "2.40.0",
   "description": "Forever-generic software factory for AI coding agents: seed a planning repo, judgment guides, stack packs, day loops.",
   "type": "module",
   "license": "MIT",
@@ -64,7 +64,10 @@
     "check:cli": "node scripts/check-cli.mjs",
     "doctor": "node bin/cli.mjs doctor .",
     "test": "node scripts/check-forever-generic.mjs && node scripts/check-content-integrity.mjs && node scripts/check-structure.mjs && node scripts/check-cli.mjs",
-    "prepublishOnly": "node scripts/check-forever-generic.mjs && node scripts/check-content-integrity.mjs && node scripts/check-structure.mjs && node scripts/check-cli.mjs"
+    "prepublishOnly": "node scripts/check-forever-generic.mjs && node scripts/check-content-integrity.mjs && node scripts/check-structure.mjs && node scripts/check-cli.mjs",
+    "release:patch": "node scripts/release-npm.mjs patch",
+    "release:minor": "node scripts/release-npm.mjs minor",
+    "release:major": "node scripts/release-npm.mjs major"
   },
   "publishConfig": {
     "access": "public"

@@ -10,6 +10,20 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.40.0] - 2026-12-06
+
+**Maintainer release automation:** GitHub Actions Trusted Publishing (OIDC) to npm.
+
+### Added
+
+- [`.github/workflows/publish-npm.yml`](.github/workflows/publish-npm.yml): on `v*` tags / `workflow_dispatch`, run forever-generic + content-integrity + seed + dry-run, then `npm publish --provenance --access public` (no `NPM_TOKEN`).
+- `npm run release:patch|minor|major` → `scripts/release-npm.mjs` (public kit git root only).
+- SF-59 Trusted Publishing decision; CONTRIBUTING releasing steps updated.
+
+### Changed
+
+### Fixed
+
 ## [2.39.3] - 2026-12-06
 
 **npm-only install docs:** drop legacy `npx github:` install paths from user-facing quick starts.
@@ -974,7 +988,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.39.3...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.40.0...HEAD
+[2.40.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.40.0
 [2.39.3]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.39.3
 [2.39.2]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.39.2
 [2.39.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.39.1
