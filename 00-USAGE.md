@@ -26,7 +26,7 @@ After planning is ready enough, you create separate **implementation** repositor
 ## Step 1 — Create a Planning Repository
 
 1. Seed a private planning repository — pick one:
-   - **CLI (preferred, SF-56):** `npx software-factory-all-in-one@latest -- init ../<product>-planning` (bins `software-factory-all-in-one` / `sfaio`; GitHub fallback: `npx github:Galhoom22/software-factory-all-in-one -- init …`; from a clone: `node bin/cli.mjs init …`)
+   - **CLI (preferred, SF-56):** `npx software-factory-all-in-one@latest init ../<product>-planning` (bins `software-factory-all-in-one` / `sfaio`; update: `npx software-factory-all-in-one@latest update ../<product>-planning`; doctor: `npx software-factory-all-in-one@latest doctor ../<product>-planning`; from a clone: `node bin/cli.mjs init …`)
    - **Raw seed (supported):** `node scripts/seed.mjs ../<product>-planning`
    - **GitHub template:** **Use this template** (private), clone, then `init --in-place` / `node scripts/seed.mjs --in-place`
 2. The seed vendors the kit into `software-factory-all-in-one/` (read-only — improve it upstream with a pull request) and instantiates `templates/` at the root: `AGENTS.template.md` → `AGENTS.md`, `LICENSE.template` → `LICENSE`, `cursor-rules/` → `.cursor/rules/`, `codex/` → `.codex/`, `agent-discovery/` pointers → root. It never overwrites an existing file. `templates/implementation/` stays in the kit for your implementation repositories.

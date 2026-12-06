@@ -443,8 +443,8 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Date:** 2026-12-05
 - **Status:** Accepted
 - **Context:** Seeding required cloning the kit and remembering `node scripts/seed.mjs` flags. That friction slowed first contact and invited wrong paths.
-- **Decision:** Prefer the zero-dependency CLI (`bin/cli.mjs`, bins `software-factory-all-in-one` and `sfaio`) for `init`, `update` and `doctor`. It wraps `scripts/seed.mjs` — seed remains the single copy engine and stays supported. The package is published on the public npm registry as `software-factory-all-in-one` (first live release `2.39.0`). Preferred install is `npx software-factory-all-in-one@latest`; the GitHub tree and `npx github:…` remain supported fallbacks. Registry publishes must stay on the same SemVer/CHANGELOG as GitHub tags (SF-16).
-- **Consequences:** ✅ npm + GitHub install paths. ❌ Registry version, GitHub tag, and CHANGELOG section must move together.
+- **Decision:** Prefer the zero-dependency CLI (`bin/cli.mjs`, bins `software-factory-all-in-one` and `sfaio`) for `init`, `update` and `doctor`. It wraps `scripts/seed.mjs` — seed remains the single copy engine and stays supported. The package is published on the public npm registry as `software-factory-all-in-one` (first live release `2.39.0`). Preferred install is `npx software-factory-all-in-one@latest` (init/update/doctor). Cloning the GitHub tree or running `node bin/cli.mjs` / `node scripts/seed.mjs` remains supported for maintainers and offline work. Registry publishes must stay on the same SemVer/CHANGELOG as GitHub tags (SF-16).
+- **Consequences:** ✅ npm is the default install path; GitHub remains the source repo. ❌ Registry version, GitHub tag, and CHANGELOG section must move together.
 - **Related:** SF-14, SF-15, SF-16, SF-28.
 
 ### SF-55 Deepen AI engineering with live/record/replay and locale-eval craft

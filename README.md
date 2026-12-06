@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/Galhoom22/software-factory-all-in-one/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Galhoom22/software-factory-all-in-one?style=flat-square" /></a>
+  <a href="https://www.npmjs.com/package/software-factory-all-in-one"><img alt="npm version" src="https://img.shields.io/npm/v/software-factory-all-in-one?style=flat-square" /></a>
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square" /></a>
   <a href="coverage/README.md"><img alt="Craft coverage" src="https://img.shields.io/badge/craft_coverage-~90%25-38bdf8?style=flat-square" /></a>
   <a href="technologies/README.md"><img alt="Technology packs" src="https://img.shields.io/badge/technology_packs-44-f59e0b?style=flat-square" /></a>
@@ -58,8 +59,7 @@ If you searched for **software-factory**, **software factory all in one**, or **
 
 ```text
 1. Seed a new PRIVATE planning repo (preferred CLI):
-     npx software-factory-all-in-one@latest -- init ../acme-planning
-   (GitHub fallback: npx github:Galhoom22/software-factory-all-in-one -- init ../acme-planning)
+     npx software-factory-all-in-one@latest init ../acme-planning
    (still supported: node scripts/seed.mjs ../acme-planning)
 2. Write root my-project-requirements.md  (your product in plain language)
 3. Open your AI coding agent — it detects the file and runs 00-USAGE → 01-STEPS
@@ -110,12 +110,12 @@ Industry-surface breadth (mobile/desktop/games/…) is tracked separately (~51%)
 
 ## Quick start
 
-1. **Seed a private planning repo (CLI preferred, SF-56)** — `npx software-factory-all-in-one@latest -- init ../erp-planning` (GitHub fallback: `npx github:Galhoom22/software-factory-all-in-one -- init ../erp-planning`; or from a [latest release](https://github.com/Galhoom22/software-factory-all-in-one/releases/latest) clone: `node bin/cli.mjs init ../erp-planning` / still-supported `node scripts/seed.mjs ../erp-planning`). Or **Use this template** (private), clone, then `init --in-place`.
+1. **Seed a private planning repo (CLI preferred, SF-56)** — `npx software-factory-all-in-one@latest init ../erp-planning` (or from a [latest release](https://github.com/Galhoom22/software-factory-all-in-one/releases/latest) clone: `node bin/cli.mjs init ../erp-planning` / still-supported `node scripts/seed.mjs ../erp-planning`). Or **Use this template** (private), clone, then `init --in-place`.
 2. You get the kit vendored read-only in `software-factory-all-in-one/` and [`templates/`](templates/) instantiated at the root (`AGENTS.md`, `docs/`, `.cursor/rules/`, `.codex/`, CI, …). The seed never overwrites existing files, and its CI is green before you write any requirements (proven on every change by `scripts/check-seed.mjs`).
 3. Add **root** `my-project-requirements.md` (start from [`examples/my-project-requirements.example.md`](examples/my-project-requirements.example.md)).
 4. Open Cursor / Codex / Claude Code / your agent and say you want planning started from that file.
 5. Follow agent output; replace `{{PLACEHOLDERS}}` with your product facts in *your* private repo only.
-6. Later, refresh the vendored kit with `npx … -- update ../erp-planning` or `node scripts/seed.mjs --update ../erp-planning` (product files are never touched). Run `node bin/cli.mjs doctor ../erp-planning` after seeding to catch leftover placeholders.
+6. Later, refresh the vendored kit with `npx software-factory-all-in-one@latest update ../erp-planning` or `node scripts/seed.mjs --update ../erp-planning` (product files are never touched). Run `npx software-factory-all-in-one@latest doctor ../erp-planning` after seeding to catch leftover placeholders.
 
 Detailed seed steps and placeholder table: [`00-USAGE.md`](00-USAGE.md) and the section below.
 
@@ -211,7 +211,7 @@ No. It produces and maintains the **planning** repository. You implement in sepa
 
 ### How do I start in under five minutes?
 
-Run `npx software-factory-all-in-one@latest -- init ../your-planning`, or **Use this template** (private) / clone a [release](https://github.com/Galhoom22/software-factory-all-in-one/releases/latest) and seed, write `my-project-requirements.md`, open your agent. Details: [Quick start](#quick-start) and [`00-USAGE.md`](00-USAGE.md).
+Run `npx software-factory-all-in-one@latest init ../your-planning`, or **Use this template** (private) / clone a [release](https://github.com/Galhoom22/software-factory-all-in-one/releases/latest) and seed, write `my-project-requirements.md`, open your agent. Details: [Quick start](#quick-start) and [`00-USAGE.md`](00-USAGE.md).
 
 ### How does this relate to SEO and GEO for *my* product?
 
