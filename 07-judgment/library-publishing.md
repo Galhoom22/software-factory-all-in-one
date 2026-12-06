@@ -26,6 +26,9 @@ Use this when **shipping** a reusable library, SDK or shared package to a regist
 
 ## Prefer / avoid
 
+- **Prefer** GitHub Actions / GitLab **Trusted Publishing (OIDC)** for public packages (`id-token: write`, no long-lived publish tokens; npm CLI ≥ 11.5.1).
+- **Avoid** storing write-capable `NPM_TOKEN` in CI when Trusted Publishing is available.
+
 | Prefer | Avoid |
 |--------|-------|
 | CI OIDC / short-lived publish credentials | Long-lived personal tokens on developer machines |

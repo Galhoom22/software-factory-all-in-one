@@ -1235,7 +1235,7 @@
         "and",
         "sdks"
       ],
-      "token_estimate": 1040,
+      "token_estimate": 1102,
       "dependencies": [
         "07-judgment/packages.md",
         "07-judgment/cli-tools.md",
@@ -1859,7 +1859,7 @@
         "gate",
         "stage"
       ],
-      "token_estimate": 4383,
+      "token_estimate": 4539,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "07-judgment/test-environments.md",
@@ -1876,6 +1876,8 @@
         "templates/implementation/github-actions/backend-ci.yml",
         "07-judgment/playwright-e2e.md",
         "07-judgment/mobile-release.md",
+        "07-judgment/library-publishing.md",
+        ".github/workflows/publish-npm.yml",
         "07-judgment/packages.md",
         "07-judgment/api-readiness.md"
       ]

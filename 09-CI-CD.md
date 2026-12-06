@@ -103,6 +103,10 @@ Production: manual “Deploy production” workflow + environment approval
 - Rollback: revert on `main`, let CI redeploy staging, then run production deploy again (or host release history in an emergency, then fix `main` immediately).
 - **Mobile store releases (iOS / Android / cross-platform):** store binaries follow the same progressive-gate discipline, but signing, store-controlled processing/review, staged rollouts and forward-only rollback constraints live in [`07-judgment/mobile-release.md`](07-judgment/mobile-release.md) — never claim a mobile release is live when the upload command exits.
 
+## Publishing libraries (optional)
+
+When this product (or a kit) publishes a public npm package from GitHub Actions, prefer **Trusted Publishing (OIDC)** over long-lived `NPM_TOKEN` secrets: `permissions.id-token: write`, GitHub-hosted runners, npm CLI ≥ 11.5.1 / Node ≥ 22.14, and a one-time Trusted Publisher binding on npmjs.com to the exact workflow filename ([Trusted publishers](https://docs.npmjs.com/trusted-publishers)). Pair with [`07-judgment/library-publishing.md`](07-judgment/library-publishing.md). This kit's own workflow is [`.github/workflows/publish-npm.yml`](.github/workflows/publish-npm.yml) (SF-59).
+
 ## Foundations before the first production release
 
 Phase A CI, secret scanning, Dependabot, SEO and legal pages have their own homes. Before the first production deploy (Phase C), also confirm the items teams most often ship without:
