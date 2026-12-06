@@ -1,6 +1,6 @@
 {
   "name": "software-factory-all-in-one",
-  "version": "2.39.0",
+  "version": "2.39.1",
   "description": "Forever-generic software factory for AI coding agents: seed a planning repo, judgment guides, stack packs, day loops.",
   "type": "module",
   "license": "MIT",
@@ -8,8 +8,8 @@
     "node": ">=20"
   },
   "bin": {
-    "software-factory-all-in-one": "./bin/cli.mjs",
-    "sfaio": "./bin/cli.mjs"
+    "software-factory-all-in-one": "bin/cli.mjs",
+    "sfaio": "bin/cli.mjs"
   },
   "files": [
     "bin",
@@ -62,6 +62,13 @@
     "check:manifest": "node scripts/check-routing-manifest.mjs",
     "check:token-budget": "node scripts/check-token-budget.mjs",
     "check:cli": "node scripts/check-cli.mjs",
-    "doctor": "node bin/cli.mjs doctor ."
-  }
+    "doctor": "node bin/cli.mjs doctor .",
+    "test": "node scripts/check-forever-generic.mjs && node scripts/check-content-integrity.mjs && node scripts/check-structure.mjs && node scripts/check-cli.mjs",
+    "prepublishOnly": "node scripts/check-forever-generic.mjs && node scripts/check-content-integrity.mjs && node scripts/check-structure.mjs && node scripts/check-cli.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "author": "Galhoom22"
 }
+

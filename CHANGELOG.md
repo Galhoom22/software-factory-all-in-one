@@ -10,6 +10,19 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.39.1] - 2026-12-06
+
+**Publish hygiene:** first npm release follow-up after `2.39.0` cleared staged review.
+
+### Changed
+
+- CLI help shows `npx software-factory-all-in-one@latest` as the primary install path (GitHub `npx` remains as fallback).
+- `package.json` `bin` paths normalized (`bin/cli.mjs` without `./`) for npm publish validation.
+
+### Fixed
+
+- Normalize `bin/cli.mjs` and `mcp/server.mjs` to LF so Unix shebangs stay valid after Windows edits.
+
 ## [2.39.0] - 2026-12-06
 
 **Examples:** end-to-end planning showcase for visitors and agents.
@@ -938,7 +951,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.39.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.39.1...HEAD
+[2.39.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.39.1
 [2.39.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.39.0
 [2.38.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.38.0
 [2.37.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.37.0
