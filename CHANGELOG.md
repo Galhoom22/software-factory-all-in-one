@@ -10,6 +10,18 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.39.2] - 2026-12-06
+
+**Docs + release alignment:** npm is the preferred install path; GitHub tag/release and maintainer release steps match.
+
+### Changed
+
+- README, `00-USAGE`, `llms.txt`, CLI header, and FAQ prefer `npx software-factory-all-in-one@latest` (GitHub `npx` remains a fallback).
+- SF-56 decision text records the live npm package; CONTRIBUTING releasing adds the npm publish + verify step.
+- Coverage surfaces row notes the kit is published on npm.
+
+### Fixed
+
 ## [2.39.1] - 2026-12-06
 
 **Publish hygiene:** first npm release follow-up after `2.39.0` cleared staged review.
@@ -951,7 +963,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.39.1...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.39.2...HEAD
+[2.39.2]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.39.2
 [2.39.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.39.1
 [2.39.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.39.0
 [2.38.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.38.0

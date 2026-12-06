@@ -125,7 +125,8 @@ Versions follow [Semantic Versioning](https://semver.org/), read from a vendored
 1. Move the `## [Unreleased]` entries under `## [X.Y.Z] - YYYY-MM-DD` in [`CHANGELOG.md`](CHANGELOG.md) and update the link references at the bottom: add `[X.Y.Z]: …/releases/tag/vX.Y.Z` and point `[Unreleased]` at `…/compare/vX.Y.Z...HEAD` (the structure gate checks both).
 2. Merge, and wait for Factory CI on `main`.
 3. Publish from the commit you tag: check out `<main-sha>` (the CI-verified merge), run `node scripts/release-notes.mjs X.Y.Z > notes.md`, then `gh release create vX.Y.Z --target <main-sha> --title "vX.Y.Z" --notes-file notes.md`.
-4. Tags are never moved or deleted; a bad release is fixed by the next PATCH release.
+4. From the same commit, publish the npm package: `npm publish --access public --auth-type=web` (Passkey/2FA). Confirm `npm view software-factory-all-in-one version` matches `X.Y.Z` and `npx software-factory-all-in-one@X.Y.Z --help` works outside the kit tree.
+5. Tags are never moved or deleted; a bad release is fixed by the next PATCH release.
 
 ## Conduct and security
 

@@ -58,7 +58,8 @@ If you searched for **software-factory**, **software factory all in one**, or **
 
 ```text
 1. Seed a new PRIVATE planning repo (preferred CLI):
-     npx github:Galhoom22/software-factory-all-in-one -- init ../acme-planning
+     npx software-factory-all-in-one@latest -- init ../acme-planning
+   (GitHub fallback: npx github:Galhoom22/software-factory-all-in-one -- init ../acme-planning)
    (still supported: node scripts/seed.mjs ../acme-planning)
 2. Write root my-project-requirements.md  (your product in plain language)
 3. Open your AI coding agent — it detects the file and runs 00-USAGE → 01-STEPS
@@ -109,7 +110,7 @@ Industry-surface breadth (mobile/desktop/games/…) is tracked separately (~51%)
 
 ## Quick start
 
-1. **Seed a private planning repo (CLI preferred, SF-56)** — `npx github:Galhoom22/software-factory-all-in-one -- init ../erp-planning` (or from a [latest release](https://github.com/Galhoom22/software-factory-all-in-one/releases/latest) clone: `node bin/cli.mjs init ../erp-planning` / still-supported `node scripts/seed.mjs ../erp-planning`). Or **Use this template** (private), clone, then `init --in-place`.
+1. **Seed a private planning repo (CLI preferred, SF-56)** — `npx software-factory-all-in-one@latest -- init ../erp-planning` (GitHub fallback: `npx github:Galhoom22/software-factory-all-in-one -- init ../erp-planning`; or from a [latest release](https://github.com/Galhoom22/software-factory-all-in-one/releases/latest) clone: `node bin/cli.mjs init ../erp-planning` / still-supported `node scripts/seed.mjs ../erp-planning`). Or **Use this template** (private), clone, then `init --in-place`.
 2. You get the kit vendored read-only in `software-factory-all-in-one/` and [`templates/`](templates/) instantiated at the root (`AGENTS.md`, `docs/`, `.cursor/rules/`, `.codex/`, CI, …). The seed never overwrites existing files, and its CI is green before you write any requirements (proven on every change by `scripts/check-seed.mjs`).
 3. Add **root** `my-project-requirements.md` (start from [`examples/my-project-requirements.example.md`](examples/my-project-requirements.example.md)).
 4. Open Cursor / Codex / Claude Code / your agent and say you want planning started from that file.
@@ -210,7 +211,7 @@ No. It produces and maintains the **planning** repository. You implement in sepa
 
 ### How do I start in under five minutes?
 
-Use **Use this template** (private) or clone a [release](https://github.com/Galhoom22/software-factory-all-in-one/releases/latest), run `node scripts/seed.mjs`, write `my-project-requirements.md`, open your agent. Details: [Quick start](#quick-start) and [`00-USAGE.md`](00-USAGE.md).
+Run `npx software-factory-all-in-one@latest -- init ../your-planning`, or **Use this template** (private) / clone a [release](https://github.com/Galhoom22/software-factory-all-in-one/releases/latest) and seed, write `my-project-requirements.md`, open your agent. Details: [Quick start](#quick-start) and [`00-USAGE.md`](00-USAGE.md).
 
 ### How does this relate to SEO and GEO for *my* product?
 
