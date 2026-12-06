@@ -20,7 +20,7 @@
         "gate",
         "stage"
       ],
-      "token_estimate": 2334,
+      "token_estimate": 2351,
       "dependencies": [
         "EXCELLENCE.md",
         "ARCHITECTURE.md",
