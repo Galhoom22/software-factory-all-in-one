@@ -3,7 +3,7 @@
  * Zero-dependency Software Factory CLI (SF-56).
  * Wraps scripts/seed.mjs for init/update; doctor checks a planning repo or kit root.
  *
- *   npx github:Galhoom22/software-factory-all-in-one -- init ../acme-planning
+ *   npx software-factory-all-in-one@latest -- init ../acme-planning
  *   sfaio update ../acme-planning
  *   sfaio doctor .
  */

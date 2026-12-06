@@ -443,8 +443,8 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Date:** 2026-12-05
 - **Status:** Accepted
 - **Context:** Seeding required cloning the kit and remembering `node scripts/seed.mjs` flags. That friction slowed first contact and invited wrong paths.
-- **Decision:** Prefer the zero-dependency CLI (`bin/cli.mjs`, bins `software-factory-all-in-one` and `sfaio`) for `init`, `update` and `doctor`. It wraps `scripts/seed.mjs` — seed remains the single copy engine and stays supported. Package metadata is npm-publish-ready; the GitHub tree is the install source until a maintainer publishes the registry package. npm registry publish is a separate maintenance step, not required for the GitHub release.
-- **Consequences:** ✅ `npx` / GitHub install path. ❌ A third distribution surface (npm) must not drift from CHANGELOG/SemVer when used.
+- **Decision:** Prefer the zero-dependency CLI (`bin/cli.mjs`, bins `software-factory-all-in-one` and `sfaio`) for `init`, `update` and `doctor`. It wraps `scripts/seed.mjs` — seed remains the single copy engine and stays supported. The package is published on the public npm registry as `software-factory-all-in-one` (first live release `2.39.0`). Preferred install is `npx software-factory-all-in-one@latest`; the GitHub tree and `npx github:…` remain supported fallbacks. Registry publishes must stay on the same SemVer/CHANGELOG as GitHub tags (SF-16).
+- **Consequences:** ✅ npm + GitHub install paths. ❌ Registry version, GitHub tag, and CHANGELOG section must move together.
 - **Related:** SF-14, SF-15, SF-16, SF-28.
 
 ### SF-55 Deepen AI engineering with live/record/replay and locale-eval craft
