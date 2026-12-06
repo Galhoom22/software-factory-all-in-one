@@ -20,12 +20,13 @@
         "gate",
         "stage"
       ],
-      "token_estimate": 2294,
+      "token_estimate": 2334,
       "dependencies": [
         "EXCELLENCE.md",
         "ARCHITECTURE.md",
         "mcp/README.md",
         "examples/my-project-requirements.example.md",
+        "examples/end-to-end-showcase/README.md",
         "07-judgment/stack-selection.md",
         "technologies/README.md",
         "07-judgment/business-domains.md",

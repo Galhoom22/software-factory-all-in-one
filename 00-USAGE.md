@@ -45,7 +45,7 @@ my-project-requirements.md
 
 Put in it whatever you know: vision, goals, users, features, constraints, markets, languages, stack preferences, out-of-scope notes. Incomplete is OK.
 
-Copy and adapt the example: [`examples/my-project-requirements.example.md`](examples/my-project-requirements.example.md).
+Copy and adapt the example: [`examples/my-project-requirements.example.md`](examples/my-project-requirements.example.md). For a full fictional journey (requirements → planning outputs → Done evidence), see [`examples/end-to-end-showcase/`](examples/end-to-end-showcase/README.md).
 
 **Stack is not assumed:** there is no universal default stack. From your requirements the agent must **advise** (options + recommendation + architecture/patterns fit) using [`07-judgment/stack-selection.md`](07-judgment/stack-selection.md), then pin the lasting choice in `DECISIONS.md` + SRS. [`technologies/`](technologies/README.md) packs are for writing well **after** that pin — not for picking by fashion.
 
