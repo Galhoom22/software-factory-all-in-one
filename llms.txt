@@ -42,7 +42,9 @@
 
 ## Seed and contribute
 
-- CLI (preferred): `npx software-factory-all-in-one@latest -- init ../your-planning-repo` (SF-56; GitHub fallback: `npx github:Galhoom22/software-factory-all-in-one -- init …`)
+- CLI (preferred): `npx software-factory-all-in-one@latest init ../your-planning-repo` (SF-56)
+- Update: `npx software-factory-all-in-one@latest update ../your-planning-repo`
+- Doctor: `npx software-factory-all-in-one@latest doctor ../your-planning-repo`
 - Seed (supported): `node scripts/seed.mjs ../your-planning-repo` (see README / 00-USAGE)
 - Doctor: `node bin/cli.mjs doctor .`
 - [CONTRIBUTING](CONTRIBUTING.md) · [CHANGELOG](CHANGELOG.md) · [DECISIONS](DECISIONS.md) · [LICENSE](LICENSE)

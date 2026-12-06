@@ -10,6 +10,17 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.39.3] - 2026-12-06
+
+**npm-only install docs:** drop legacy `npx github:` install paths from user-facing quick starts.
+
+### Changed
+
+- README, `00-USAGE`, `llms.txt`, and CLI help use `npx software-factory-all-in-one@latest init|update|doctor` only (no GitHub specifier).
+- README badge row adds the live npm version shield.
+
+### Fixed
+
 ## [2.39.2] - 2026-12-06
 
 **Docs + release alignment:** npm is the preferred install path; GitHub tag/release and maintainer release steps match.
@@ -963,7 +974,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.39.2...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.39.3...HEAD
+[2.39.3]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.39.3
 [2.39.2]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.39.2
 [2.39.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.39.1
 [2.39.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.39.0
