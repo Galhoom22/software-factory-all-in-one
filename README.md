@@ -72,6 +72,13 @@ Optional: wire the kit MCP server ([`mcp/README.md`](mcp/README.md)) so the agen
 
 Full walkthrough: [`00-USAGE.md`](00-USAGE.md) · ordered steps: [`01-STEPS.md`](01-STEPS.md).
 
+## See it in action (End-to-End Showcase)
+
+A fictional multi-tenant B2B sample (**Northwind Desk**) shows the full path: one-page requirements → routed judgment → BRD/architecture/actor-loop → feature SDLC → honest Done evidence — with a **token audit** proving lazy loading.
+
+**Start here:** [`examples/end-to-end-showcase/README.md`](examples/end-to-end-showcase/README.md)
+
+
 ---
 
 ## By the numbers
@@ -161,7 +168,7 @@ code-quality/             On-demand clean-code packs: naming, functions, errors,
 company/                  On-demand role playbooks: PM, analyst, UX/UI, architect, FE, BE, DevOps, QA, security, growth, support, finance & legal
 freelance/                On-demand freelance packs: one per marketplace and one per kind of client project (open via 07-judgment/freelance.md only)
 templates/                Skeleton of a new planning repository
-examples/                 Sample requirements entry file
+examples/                 Sample requirements + end-to-end showcase (Northwind Desk)
 scripts/                  Self-checks (activation, freshness, forever-generic)
 ```
 

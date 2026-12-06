@@ -9,6 +9,7 @@
 
 - [README](README.md): what it is, value, quick start, FAQ
 - [00-USAGE](00-USAGE.md): requirements-driven activation
+- [examples/end-to-end-showcase/](examples/end-to-end-showcase/README.md): end-to-end Northwind Desk showcase (requirements → planning outputs → Done evidence + token audit)
 - [01-STEPS](01-STEPS.md): idea → complete plan
 - [ARCHITECTURE](ARCHITECTURE.md#1-load-only-what-the-task-needs): task routes (§ 1) — load only what your task needs
 - [EXCELLENCE](EXCELLENCE.md): north star (speed × professionalism)
