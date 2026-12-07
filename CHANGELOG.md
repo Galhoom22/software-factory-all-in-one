@@ -10,6 +10,12 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.40.1] - 2026-12-07
+
+**Codex Stop hook:** the template hook prints the JSON current Codex CLI requires.
+
+### Fixed
+
 - `templates/codex/scripts/stop-check.mjs` printed plain text, which current Codex CLI rejects for the Stop event ("invalid stop hook JSON output"). It now prints JSON: `{"continue": true}` when checks pass, `decision: "block"` once when a check fails, then a `systemMessage` warning. `templates/scripts/verify-codex-cli.mjs` now fails CI when either Codex hook prints anything but JSON.
 
 ## [2.40.0] - 2026-12-06
@@ -990,7 +996,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.40.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.40.1...HEAD
+[2.40.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.40.1
 [2.40.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.40.0
 [2.39.3]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.39.3
 [2.39.2]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.39.2
