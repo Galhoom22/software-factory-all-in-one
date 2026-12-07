@@ -43,7 +43,7 @@ Paste the Codex prompt from `software-factory-all-in-one/05-PROMPTS.md` if you w
 | `AGENTS.md` | Full rulebook (auto) |
 | `.codex/config.toml` → `developer_instructions` | Hard rails every turn |
 | `.codex/hooks.json` SessionStart | Short rail reminder |
-| `.codex/hooks.json` Stop | Runs delivery + agents + scope checks |
+| `.codex/hooks.json` Stop | Runs delivery + agents + scope checks; prints JSON (Codex rejects plain text): `continue` when green, `decision: "block"` once when a check fails |
 
 ## If rails seem ignored
 

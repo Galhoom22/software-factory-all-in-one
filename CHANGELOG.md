@@ -10,6 +10,8 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+- `templates/codex/scripts/stop-check.mjs` printed plain text, which current Codex CLI rejects for the Stop event ("invalid stop hook JSON output"). It now prints JSON: `{"continue": true}` when checks pass, `decision: "block"` once when a check fails, then a `systemMessage` warning. `templates/scripts/verify-codex-cli.mjs` now fails CI when either Codex hook prints anything but JSON.
+
 ## [2.40.0] - 2026-12-06
 
 **Maintainer release automation:** GitHub Actions Trusted Publishing (OIDC) to npm.
