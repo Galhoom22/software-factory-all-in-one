@@ -66,15 +66,26 @@ const runNode = (rel) => {
   if (result.status !== 0) {
     fail(`${rel} exited ${result.status}: ${(result.stderr || result.stdout || "").trim()}`);
   }
+  return result.stdout;
 };
 
-runNode(".codex/scripts/session-start.mjs");
+// Codex rejects a Stop hook that prints plain text ("invalid stop hook JSON output"); hooks must print JSON.
+const runHook = (rel) => {
+  const stdout = runNode(rel);
+  try {
+    JSON.parse(stdout);
+  } catch {
+    fail(`${rel} must print JSON on stdout, got: ${stdout.trim().slice(0, 120)}`);
+  }
+};
+
+runHook(".codex/scripts/session-start.mjs");
 // Prefer direct gates over stop-check alone: stop-check always exits 0 and only
-// injects notes. check-agents does not call this script (no recursion).
+// reports. check-agents does not call this script (no recursion).
 runNode("scripts/check-delivery.mjs");
 runNode("scripts/check-agents.mjs");
 runNode("scripts/check-scope.mjs");
-runNode(".codex/scripts/stop-check.mjs");
+runHook(".codex/scripts/stop-check.mjs");
 
 ok("repo .codex/ + AGENTS.md + delivery/agents/scope checks");
 
