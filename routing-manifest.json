@@ -2,7 +2,7 @@
   "version": 1,
   "generated_by": "scripts/build-manifest.mjs",
   "decision": "SF-58",
-  "entry_count": 267,
+  "entry_count": 268,
   "entries": [
     {
       "path": "00-USAGE.md",
@@ -905,7 +905,7 @@
         "orchestrator",
         "implementer"
       ],
-      "token_estimate": 3253,
+      "token_estimate": 4100,
       "dependencies": [
         "07-judgment/studio-company.md",
         "07-judgment/software-factory.md",
@@ -2044,6 +2044,23 @@
         "agents/README.md",
         "DECISIONS.md",
         "mcp/README.md"
+      ]
+    },
+    {
+      "path": "agents/opencode/README.md",
+      "category": "agents",
+      "slug": "opencode",
+      "title": "OpenCode — agent harness pack",
+      "triggers": [
+        "readme",
+        "opencode",
+        "agent",
+        "harness",
+        "pack"
+      ],
+      "token_estimate": 1494,
+      "dependencies": [
+        "agents/README.md"
       ]
     },
     {
