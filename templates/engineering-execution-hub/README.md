@@ -6,7 +6,7 @@ Permanent, version-controlled home of every planned engineering task in this pro
 
 | Role | Who | Owns | Never |
 |------|-----|------|-------|
-| **Planning Authority** | The Engineer — a paid planning agent | This hub's policies, task folders, `progress.md` rows, `reviews/`, `evidence/`, the task index, and (by default) every planning and product document | Implementation code, Worker review verdicts, deploys, and merges unless the project's rules delegate them (hub mode: the Engineer merges after review — see `07-judgment/delegation.md` § Durable hub mode) |
+| **Planning Authority** | The Engineer — a paid planning agent | This hub's policies, task folders, `progress.md` rows, `reviews/`, `evidence/`, the task index, and (by default) every planning and product document | Implementation code, Worker review verdicts, deploys, and merges unless the project's rules delegate them (hub mode: the Engineer merges after review — see `software-factory-all-in-one/07-judgment/delegation.md` § Durable hub mode) |
 | **Execution Worker** | Free or cheaper implementer CLIs the owner starts, one at a time, handing off through `progress.md` | Only the rows and files its instructions name, inside the allowed paths | Planning files (unless the row says so), the product's protected rulebooks, destructive git, merges and releases |
 
 The Engineer's verification is **evidence-based acceptance**, not an independent review: the Engineer checks the diff, the checks and the reports, and says so honestly in `reviews/`. A real second reviewer (a paid reviewer agent, a human, or a second harness) may be added later without changing this structure.
@@ -49,7 +49,7 @@ Rules:
 1. **Engineer** creates `tasks/TASK-NNN-<slug>/` from `TEMPLATES/`: `STATUS.md`, `worker-instructions.md`, `progress.md`, `plan.md` (optional), `notes.md` (optional), `reviews/`, `evidence/`.
 2. **Owner** starts a Worker CLI and gives it one line: *"Read `engineering-execution-hub/WORKER-PROTOCOL.md`, then run task TASK-NNN."* When the task's code lives in a sibling implementation repository, the owner starts the CLI there and points it at the hub by relative path; a sandboxed CLI also needs the planning repository writable (for example `git --git-dir=<planning>/.git --work-tree=<planning>` on commits).
 3. **Worker** reads `WORKER-PROTOCOL.md`, then the task's `worker-instructions.md`, executes rows in order, ticks `progress.md` after each row's commit + push, and writes `evidence/RUN-NN.md` before stopping.
-4. **Engineer** reviews the diff, checks and reports, writes `reviews/REVIEW-NN.md` with a verdict, updates `STATUS.md` and `TASKS.md`, and reports to the owner. Merges, releases and deploys stay with the owner or the humans the project names — hub mode delegates the reviewed merge to the Engineer (`07-judgment/delegation.md` § Durable hub mode).
+4. **Engineer** reviews the diff, checks and reports, writes `reviews/REVIEW-NN.md` with a verdict, updates `STATUS.md` and `TASKS.md`, and reports to the owner. Merges, releases and deploys stay with the owner or the humans the project names — hub mode delegates the reviewed merge to the Engineer (`software-factory-all-in-one/07-judgment/delegation.md` § Durable hub mode).
 
 ## Layout
 

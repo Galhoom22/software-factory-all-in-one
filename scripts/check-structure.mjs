@@ -472,16 +472,59 @@ if (
 
 // --- Workflow hardening (07-judgment/ci-hardening.md): least-privilege token, no privileged PR trigger,
 // no attacker-controllable context pasted into a shell or github-script body (use env: instead) ---
-const ATTACKER_CONTEXT =
-  /\$\{\{[^}]*\b(?:github\.head_ref|github\.event\.(?:issue|pull_request|comment|review|review_comment|pages|commits|head_commit|discussion|discussion_comment)\b[\w.*[\]]*?\.(?:title|body|message|label|ref|page_name|name|email))\b[^}]*\}\}/;
+// The attacker context is tested inside one whole ${{ … }} expression: an expression may itself contain "}"
+// (format('{0}', …)) and even "}}" inside a quoted string (format('{{{0}}}', …)), so [^}]* guards and a
+// lazy \}\} boundary would never reach the context. expressionSpans scans quote-aware: inside a '…' string
+// ('' is an escaped quote) a }} does not close the expression.
+// Name/ref/email/default_branch only count on attacker-side paths: *.head.*, *.author|user|sender.*,
+// workflow_run.head_branch/display_title — maintainer-set values (pull_request.base.ref,
+// issue.labels[*].name, assignees, merged_by) are not attacker input.
+const EVENT_GROUPS = "issue|pull_request|comment|review|review_comment|pages|commits|head_commit|discussion|discussion_comment|workflow_run";
+const ATTACKER_CONTEXT = new RegExp(
+  "\\b(?:github\\.head_ref" +
+    `|github\\.event\\.(?:${EVENT_GROUPS})\\b[\\w.*[\\]]*?\\.(?:title|body|message|label|page_name)` +
+    `|github\\.event\\.(?:${EVENT_GROUPS})\\b[\\w.*[\\]]*?\\.(?:author|user|sender)\\.(?:name|email)` +
+    "|github\\.event\\.(?:pull_request|workflow_run)\\b[\\w.*[\\]]*?\\.head\\.(?:ref|label|repo\\.default_branch)" +
+    "|github\\.event\\.workflow_run\\b[\\w.*[\\]]*?\\.(?:head_branch|display_title)" +
+    "|toJSON\\(\\s*github\\.event\\b[\\w.*[\\]]*)\\b"
+);
+function* expressionSpans(text) {
+  let i = 0;
+  while ((i = text.indexOf("${{", i)) !== -1) {
+    const start = i;
+    i += 3;
+    let quoted = false;
+    for (; i < text.length; i++) {
+      const c = text[i];
+      if (quoted) {
+        if (c === "'") {
+          if (text[i + 1] === "'") i++; // '' escaped quote stays inside the string
+          else quoted = false;
+        }
+      } else if (c === "'") quoted = true;
+      else if (c === "}" && text[i + 1] === "}") break;
+    }
+    if (i >= text.length) return; // unterminated ${{ — no expression, same as the old regex
+    yield [start, i + 2];
+    i += 2;
+  }
+}
 // Flatten each ${{ }} to one canonical line: expressions ignore whitespace (newlines too) between tokens, and
 // github['event'].issue["title"] reads the same context as github.event.issue.title ('' is YAML's escaped quote in
 // a single-quoted scalar). The expression's newlines move after it, so the start line still counts right.
-const canonicalExpressions = (text) =>
-  text.replace(/\$\{\{[^}]*\}\}/g, (expr) => {
-    const flat = expr.replace(/\s*([.[\]])\s*/g, "$1").replace(/\[(''|['"])([\w-]+)\1\]/g, ".$2").replace(/\s+/g, " ");
-    return flat + "\n".repeat(expr.split("\n").length - 1);
-  });
+const canonicalExpressions = (text) => {
+  let out = "";
+  let last = 0;
+  for (const [s, e] of expressionSpans(text)) {
+    const expr = text.slice(s, e);
+    out +=
+      text.slice(last, s) +
+      expr.replace(/\s*([.[\]])\s*/g, "$1").replace(/\[(''|['"])([\w-]+)\1\]/g, ".$2").replace(/\s+/g, " ") +
+      "\n".repeat(expr.split("\n").length - 1);
+    last = e;
+  }
+  return out + text.slice(last);
+};
 // shortcut: a line scanner, not a YAML parser — it enforces the mechanical subset of 07-judgment/ci-hardening.md;
 // switch to a parser dependency only if a real workflow shape slips past it.
 function workflowHardeningIssues(yaml) {
@@ -496,7 +539,9 @@ function workflowHardeningIssues(yaml) {
   // so an expression may span lines: test the joined value, report the line the expression starts on.
   const flush = () => {
     const text = canonicalExpressions(body.lines.join("\n"));
-    for (const m of text.matchAll(new RegExp(ATTACKER_CONTEXT.source, "g"))) sink(body.first + text.slice(0, m.index).split("\n").length - 1);
+    for (const [s, e] of expressionSpans(text)) {
+      if (ATTACKER_CONTEXT.test(text.slice(s, e))) sink(body.first + text.slice(0, s).split("\n").length - 1);
+    }
     body = null;
   };
   let body = null; // { indent of the run:/script: key, first line number, lines } while inside its value
@@ -569,6 +614,66 @@ if (
     "line 1: pull_request_target trigger (runs fork code paths with a write token and secrets)"
 ) {
   fail("workflowHardeningIssues self-test failed");
+}
+// FR-W5: an expression containing "}" before the attacker context (format('{0}', …)) must still be flagged.
+{
+  const attackerHits = (yaml) =>
+    workflowHardeningIssues(yaml).filter((i) => i.includes("attacker-controllable")).length;
+  const probe = (runLine) =>
+    ["permissions: {}", "jobs:", "  a:", "    steps:", `      - run: ${runLine}`].join("\n");
+  if (
+    attackerHits(probe(`echo "\${{ format('{0}', github.event.issue.title) }}"`)) !== 1 ||
+    attackerHits(probe(`echo "\${{ github.event.issue.title }}"`)) !== 1 ||
+    attackerHits(probe(`echo "\${{ github.event.issue.number }}"`)) !== 0
+  ) {
+    fail("workflowHardeningIssues FR-W5 probe failed");
+  }
+}
+// REVIEW-01 R3: a }} inside a quoted string must not close the expression early; adjacent expressions
+// and quoted non-attacker context must still scan correctly.
+{
+  const attackerHits = (yaml) =>
+    workflowHardeningIssues(yaml).filter((i) => i.includes("attacker-controllable")).length;
+  const probe = (runLine) =>
+    ["permissions: {}", "jobs:", "  a:", "    steps:", `      - run: ${runLine}`].join("\n");
+  if (
+    attackerHits(probe(`echo "\${{ format('{{{0}}}', github.event.issue.title) }}"`)) !== 1 ||
+    attackerHits(probe(`echo "\${{ format('it''s }}', github.event.issue.title) }}"`)) !== 1 ||
+    attackerHits(probe(`echo "\${{ github.event.issue.title }}\${{ github.event.issue.body }}"`)) !== 2 ||
+    attackerHits(probe(`echo "\${{ format('}}', github.event.issue.number) }}"`)) !== 0
+  ) {
+    fail("workflowHardeningIssues quote-aware boundary probe failed");
+  }
+}
+// FR-W4: workflow_run fields, pull_request.head.repo.default_branch and toJSON(github.event…) are attacker-set.
+{
+  const attackerHits = (yaml) =>
+    workflowHardeningIssues(yaml).filter((i) => i.includes("attacker-controllable")).length;
+  const probe = (runLine) =>
+    ["permissions: {}", "jobs:", "  a:", "    steps:", `      - run: ${runLine}`].join("\n");
+  if (
+    attackerHits(probe(`echo "\${{ github.event.workflow_run.head_branch }}"`)) !== 1 ||
+    attackerHits(probe(`echo "\${{ github.event.workflow_run.head_commit.message }}"`)) !== 1 ||
+    attackerHits(probe(`echo "\${{ github.event.pull_request.head.repo.default_branch }}"`)) !== 1 ||
+    attackerHits(probe(`echo "\${{ toJSON(github.event) }}"`)) !== 1
+  ) {
+    fail("workflowHardeningIssues FR-W4 probe failed");
+  }
+}
+// FR-W7: maintainer-set values are not attacker input; untrusted name/ref paths still are.
+{
+  const attackerHits = (yaml) =>
+    workflowHardeningIssues(yaml).filter((i) => i.includes("attacker-controllable")).length;
+  const probe = (runLine) =>
+    ["permissions: {}", "jobs:", "  a:", "    steps:", `      - run: ${runLine}`].join("\n");
+  if (
+    attackerHits(probe(`echo "\${{ github.event.pull_request.base.ref }}"`)) !== 0 ||
+    attackerHits(probe(`echo "\${{ github.event.issue.labels[0].name }}"`)) !== 0 ||
+    attackerHits(probe(`echo "\${{ github.event.pull_request.head.ref }}"`)) !== 1 ||
+    attackerHits(probe(`echo "\${{ github.event.head_commit.author.name }}"`)) !== 1
+  ) {
+    fail("workflowHardeningIssues FR-W7 probe failed");
+  }
 }
 // hashFiles() is unavailable in a job-level `if` (no workspace yet): GitHub rejects the whole workflow.
 // Reads nesting, not a fixed indent: job ids are the first level under `jobs:`, job keys the first level
