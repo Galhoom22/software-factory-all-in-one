@@ -81,11 +81,13 @@ software-factory-all-in-one/technologies/
   swiftdata/                 ← SwiftData pack
   dotnet-maui/               ← .NET MAUI 10 pack
   kotlin-multiplatform/      ← Kotlin Multiplatform 2.2 pack
+  wordpress/                 ← WordPress 7.2 pack (themes, blocks, plugins)
+  shopify-themes/            ← Shopify themes pack (Liquid, sections, blocks; dated 2026 slice)
 ```
 
 | Folder naming | Rule |
 |---------------|------|
-| Top-level slug | Lowercase (`php`, `laravel`, `tailwindcss`, `alpinejs`, `livewire`, `filament`, `javascript`, `html`, `css`, `inertiajs`, `vue`, `react`, `symfony`, `nextjs`, `swift`, `swiftui`, `android`, `android-room`, `android-workmanager`, `dart`, `flutter`, `react-native`, `electron`, `tauri`, `webextensions`, `python`, `go`, `nodejs`, `java`, `django`, `fastapi`, `spring-boot`, `angular`, `sveltekit`, `aspnet-core`, `uikit`, `swiftdata`, `dotnet-maui`, `kotlin-multiplatform`, `postgresql`) |
+| Top-level slug | Lowercase (`php`, `laravel`, `tailwindcss`, `alpinejs`, `livewire`, `filament`, `javascript`, `html`, `css`, `inertiajs`, `vue`, `react`, `symfony`, `nextjs`, `swift`, `swiftui`, `android`, `android-room`, `android-workmanager`, `dart`, `flutter`, `react-native`, `electron`, `tauri`, `webextensions`, `python`, `go`, `nodejs`, `java`, `django`, `fastapi`, `spring-boot`, `angular`, `sveltekit`, `aspnet-core`, `uikit`, `swiftdata`, `dotnet-maui`, `kotlin-multiplatform`, `wordpress`, `shopify-themes`, `postgresql`) |
 | Version slice | Exact line (`php-8.6`, `laravel-13`, `tailwindcss-v4`, `alpinejs-v3`, `livewire-4`, `filament-5`, `javascript-es2026`, `html-living`, `css-2026`, `inertiajs-v3`, `vue-3`, `react-19`, `symfony-8`, `nextjs-16`, `uikit-ios`, `swiftdata-1`, `maui-10`, `kmp-2.2`) |
 | Required files | See [`_pack-template/README.md`](_pack-template/README.md) — always include `quality.md` |
 
@@ -171,3 +173,5 @@ When the owner says they will **use / work on / build with** a technology (e.g. 
 | [`swiftdata/`](swiftdata/README.md) | [`swiftdata-1/`](swiftdata/swiftdata-1/README.md) | [`quality.md`](swiftdata/quality.md) | ✅ |
 | [`dotnet-maui/`](dotnet-maui/README.md) | [`maui-10/`](dotnet-maui/maui-10/README.md) | [`quality.md`](dotnet-maui/quality.md) | ✅ |
 | [`kotlin-multiplatform/`](kotlin-multiplatform/README.md) | [`kmp-2.2/`](kotlin-multiplatform/kmp-2.2/README.md) | [`quality.md`](kotlin-multiplatform/quality.md) | ✅ |
+| [`wordpress/`](wordpress/README.md) | [`wordpress-7.2/`](wordpress/wordpress-7.2/README.md) | [`quality.md`](wordpress/quality.md) | ✅ |
+| [`shopify-themes/`](shopify-themes/README.md) | [`shopify-themes-2026/`](shopify-themes/shopify-themes-2026/README.md) | [`quality.md`](shopify-themes/quality.md) | ✅ |
