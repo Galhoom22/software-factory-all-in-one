@@ -87,6 +87,8 @@ Paths under `software-factory-all-in-one/technologies/`.
 | ✅ | SwiftData pack hub + slice | `technologies/swiftdata/` | **85** | @Model / relationships / VersionedSchema migrations |
 | ✅ | .NET MAUI pack hub + 10 slice | `technologies/dotnet-maui/` | **85** | Publish MSIX/APK/AAB/IPA; scope dotnet publish to app project |
 | ✅ | Kotlin Multiplatform pack hub + 2.2 slice | `technologies/kotlin-multiplatform/` | **85** | Shared logic / expect-actual; UI share only with ADR |
+| ✅ | WordPress pack hub + 7.2 slice | `technologies/wordpress/` | **85** | Block, child and classic themes, theme.json version 3 (with version 2 migration notes), block apiVersion 3, Interactivity API, security APIs, plugin and theme review rules, WPCS; right-to-left handling not yet verified |
+| ✅ | Shopify themes pack hub + 2026 slice | `technologies/shopify-themes/` | **85** | Theme architecture, Skeleton theme and CLI, Theme Check, settings, locales, `render` over `include`, Theme Store bars, checkout limits; older-theme migration not yet read |
 | ❌ | Other stacks | — | **0** | Add on demand (owner pastes official docs URL → fill pack same session) |
 
 **Domain average (started packs only): ~89%.**

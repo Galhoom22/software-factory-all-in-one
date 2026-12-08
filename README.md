@@ -11,7 +11,7 @@
   <a href="https://www.npmjs.com/package/software-factory-all-in-one"><img alt="npm version" src="https://img.shields.io/npm/v/software-factory-all-in-one?style=flat-square" /></a>
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square" /></a>
   <a href="coverage/README.md"><img alt="Craft coverage" src="https://img.shields.io/badge/craft_coverage-~90%25-38bdf8?style=flat-square" /></a>
-  <a href="technologies/README.md"><img alt="Technology packs" src="https://img.shields.io/badge/technology_packs-44-f59e0b?style=flat-square" /></a>
+  <a href="technologies/README.md"><img alt="Technology packs" src="https://img.shields.io/badge/technology_packs-46-f59e0b?style=flat-square" /></a>
   <a href="agents/README.md"><img alt="Agent harnesses" src="https://img.shields.io/badge/agent_harnesses-13-a78bfa?style=flat-square" /></a>
   <a href="07-judgment/"><img alt="Judgment guides" src="https://img.shields.io/badge/judgment_guides-56-94a3b8?style=flat-square" /></a>
   <a href="https://github.com/Galhoom22/software-factory-all-in-one"><img alt="Public template" src="https://img.shields.io/badge/GitHub-Template-38bdf8?style=flat-square" /></a>
@@ -31,7 +31,7 @@ This factory gives the agent a **complete operating system for planning and deli
 | **Full planning spine** | Requirements → BRD/PRD/SRS-shaped docs → prototype → FEATURE_SDLC → day pipeline → CI/CD phases |
 | **Actor-loop delivery** | Finish one actor to production quality — **no MVP mode** that leaves screens stubbed |
 | **Judgment, not vibes** | 56 guides (code quality, business domains, markets and laws by country, freelance client projects, payments, payment gateways by country, booking, mobile release engineering, hybrid desktop release, databases, verification, AI engineering, automated PR review failover, threat modeling, CI hardening, incidents, session-secret rotation, …) |
-| **Stack craft on demand** | 44 technology packs (Laravel, Next.js, React, Swift, Android, Flutter, React Native, Electron, …) with use/stop/mistakes |
+| **Stack craft on demand** | 46 technology packs (Laravel, Next.js, React, Swift, Android, Flutter, React Native, Electron, WordPress, Shopify themes, …) with use/stop/mistakes |
 | **Harness drive-craft** | 13 agent/IDE packs (Cursor, Codex, Claude, Gemini, …) under one `AGENTS.md` rulebook |
 | **Honest coverage atlas** | ~**90%** craft-home coverage tracked in [`coverage/`](coverage/README.md) — deepen, don’t duplicate |
 | **Outcome metrics over token vanity** | Cycle time, cost/merged PR, MTTR when you measure — not “tokens used” ([`07-judgment/software-factory.md`](07-judgment/software-factory.md)) |
@@ -88,7 +88,7 @@ A fictional multi-tenant B2B sample (**Northwind Desk**) shows the full path: on
 |--------|------:|-------|
 | Method docs (delivery order) | **9** (`00`–`09`; `07` is the judgment folder) | repo root |
 | Judgment guides | **56** | [`07-judgment/`](07-judgment/) |
-| Technology packs | **44** | [`technologies/`](technologies/README.md) |
+| Technology packs | **46** | [`technologies/`](technologies/README.md) |
 | AI agent harness packs | **13** | [`agents/`](agents/README.md) |
 | Craft-home coverage (domains 01–06) | **~90%** | [`coverage/`](coverage/README.md) |
 | Studio-default harness strength | **~92%** | Cursor + Codex + Claude |
