@@ -438,6 +438,15 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
 - **Related:** SF-03, SF-27, SF-56, SF-58.
 
+### SF-60 Engineering Execution Hub template and durable hub delegation
+
+- **Date:** 2026-12-08
+- **Status:** Accepted
+- **Context:** Work that outlives one session or one free CLI's usage limit needs a resumable Engineer→Worker loop: a task folder any Worker can pick up, append-only review/run history, and a gate that keeps it honest. Delegation judgment existed, but the kit had no seeded hub, no hub gate, and no multi-Worker relay craft.
+- **Decision:** Seed `engineering-execution-hub/` (README, Engineer/Worker protocols, lifecycle, task index, templates) into every product via `templates/engineering-execution-hub/`; enforce shape and append-only history with `templates/scripts/check-hub.mjs` in seeded CI; teach cost-tiered, durable multi-Worker delegation in `07-judgment/delegation.md` § Durable hub mode (Worker commits per `progress.md` row on a feature branch — the one exception to "relay never commits"); ship an OpenCode harness pack for Worker CLIs.
+- **Consequences:** ✅ New products get a ready hub and gate; Workers hand off through `progress.md` across interchangeable free CLIs. ❌ Hub files use product coordinates only — the kit stays forever-generic (no product names, tracker keys, or machine-specific tool requirements).
+- **Related:** SF-14, SF-37, SF-44, SF-45.
+
 ### SF-59 Kit npm releases use Trusted Publishing (OIDC)
 
 - **Status:** Accepted

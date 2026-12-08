@@ -12,7 +12,7 @@
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square" /></a>
   <a href="coverage/README.md"><img alt="Craft coverage" src="https://img.shields.io/badge/craft_coverage-~90%25-38bdf8?style=flat-square" /></a>
   <a href="technologies/README.md"><img alt="Technology packs" src="https://img.shields.io/badge/technology_packs-44-f59e0b?style=flat-square" /></a>
-  <a href="agents/README.md"><img alt="Agent harnesses" src="https://img.shields.io/badge/agent_harnesses-12-a78bfa?style=flat-square" /></a>
+  <a href="agents/README.md"><img alt="Agent harnesses" src="https://img.shields.io/badge/agent_harnesses-13-a78bfa?style=flat-square" /></a>
   <a href="07-judgment/"><img alt="Judgment guides" src="https://img.shields.io/badge/judgment_guides-56-94a3b8?style=flat-square" /></a>
   <a href="https://github.com/Galhoom22/software-factory-all-in-one"><img alt="Public template" src="https://img.shields.io/badge/GitHub-Template-38bdf8?style=flat-square" /></a>
 </p>
@@ -32,7 +32,7 @@ This factory gives the agent a **complete operating system for planning and deli
 | **Actor-loop delivery** | Finish one actor to production quality — **no MVP mode** that leaves screens stubbed |
 | **Judgment, not vibes** | 56 guides (code quality, business domains, markets and laws by country, freelance client projects, payments, payment gateways by country, booking, mobile release engineering, hybrid desktop release, databases, verification, AI engineering, automated PR review failover, threat modeling, CI hardening, incidents, session-secret rotation, …) |
 | **Stack craft on demand** | 44 technology packs (Laravel, Next.js, React, Swift, Android, Flutter, React Native, Electron, …) with use/stop/mistakes |
-| **Harness drive-craft** | 12 agent/IDE packs (Cursor, Codex, Claude, Gemini, …) under one `AGENTS.md` rulebook |
+| **Harness drive-craft** | 13 agent/IDE packs (Cursor, Codex, Claude, Gemini, …) under one `AGENTS.md` rulebook |
 | **Honest coverage atlas** | ~**90%** craft-home coverage tracked in [`coverage/`](coverage/README.md) — deepen, don’t duplicate |
 | **Outcome metrics over token vanity** | Cycle time, cost/merged PR, MTTR when you measure — not “tokens used” ([`07-judgment/software-factory.md`](07-judgment/software-factory.md)) |
 | **Forever generic** | 100% reusable for any product; CI blocks private leakage |
@@ -89,7 +89,7 @@ A fictional multi-tenant B2B sample (**Northwind Desk**) shows the full path: on
 | Method docs (delivery order) | **9** (`00`–`09`; `07` is the judgment folder) | repo root |
 | Judgment guides | **56** | [`07-judgment/`](07-judgment/) |
 | Technology packs | **44** | [`technologies/`](technologies/README.md) |
-| AI agent harness packs | **12** | [`agents/`](agents/README.md) |
+| AI agent harness packs | **13** | [`agents/`](agents/README.md) |
 | Craft-home coverage (domains 01–06) | **~90%** | [`coverage/`](coverage/README.md) |
 | Studio-default harness strength | **~92%** | Cursor + Codex + Claude |
 | License | **MIT** | [`LICENSE`](LICENSE) |
@@ -152,7 +152,7 @@ Never put real product names, people, or tracker keys **back into this public ki
 09-CI-CD.md               CI/CD phases for honest Done
 EXCELLENCE.md             North star + upgrade ratchet
 ARCHITECTURE.md           Task routes (load only what you need), which instruction wins, owners
-DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-59)
+DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-60)
 CHANGELOG.md              What changed, and how to update a vendored copy
 AGENTS.md · CLAUDE.md     Rules for agents working on the kit itself
 llms.txt                  Optional map for AI systems that read it (not a Google Search requirement)

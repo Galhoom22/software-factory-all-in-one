@@ -78,6 +78,11 @@ jobs:
       - name: Planning entry activation gate
         run: node scripts/check-planning-entry.mjs
 
+      - name: Engineering Execution Hub (shape and append-only history)
+        run: |
+          node scripts/check-hub.mjs --self-test
+          node scripts/check-hub.mjs
+
       - name: Mistake records gate
         run: |
           if [ -f software-factory-all-in-one/scripts/check-lessons.mjs ]; then
