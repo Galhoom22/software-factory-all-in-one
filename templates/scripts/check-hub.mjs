@@ -98,12 +98,19 @@ export function historyErrors(root, baseRef) {
     if (!headFiles.has(path)) errors.push(`review or run report deleted: ${path}`);
     else if (git(root, ["rev-parse", `${base}:${path}`]) !== git(root, ["rev-parse", `${head}:${path}`])) errors.push(`review or run report edited: ${path}`);
   }
-  // Records first added on this branch: more than one branch commit touching the
-  // path means it was edited after its initial save.
-  for (const path of headFiles) {
-    if (!IMMUTABLE.test(path) || baseFiles.has(path)) continue;
-    const touches = tryGit(root, ["rev-list", "--count", `${base}..HEAD`, "--", path]);
-    if (touches && Number(touches) > 1) errors.push(`review or run report edited after creation on this branch: ${path}`);
+  // FR-K1/K2: every record path touched anywhere between base and HEAD — endpoint blobs alone miss
+  // records added-then-deleted on the branch and edits restored before the merge. --full-history keeps
+  // side-branch commits visible (default history simplification would hide them).
+  const touched = new Set(
+    (tryGit(root, ["log", "--full-history", "--name-only", "--format=", `${base}..HEAD`, "--", `${HUB}/tasks`]) || "")
+      .split("\n").filter((p) => IMMUTABLE.test(p))
+  );
+  for (const path of touched) {
+    const touches = Number(tryGit(root, ["rev-list", "--count", "--full-history", `${base}..HEAD`, "--", path]) || 0);
+    const blob = (rev) => git(root, ["rev-parse", `${rev}:${path}`]);
+    if (!baseFiles.has(path) && !headFiles.has(path)) errors.push(`review or run report added then deleted on this branch: ${path}`);
+    else if (!baseFiles.has(path) && touches > 1) errors.push(`review or run report edited after creation on this branch: ${path}`);
+    else if (baseFiles.has(path) && headFiles.has(path) && touches > 0 && blob(base) === blob(head)) errors.push(`review or run report edited then restored on this branch: ${path}`);
   }
   return [...new Set(errors)];
 }
@@ -183,6 +190,29 @@ function selfTest() {
     write(`${task}/evidence/RUN-02.md`, "edited\n");
     g("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qam", "edit run");
     expect(historyErrors(dir, base).some((e) => e.includes("edited after creation")), "branch-added record edited not caught");
+    // FR-K1: a record added and then deleted on the same branch must be reported.
+    write(`${task}/evidence/RUN-03.md`, "x\n");
+    g("-c", "user.name=t", "-c", "user.email=t@example.com", "add", "-A");
+    g("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "add run3");
+    rmSync(join(dir, task, "evidence", "RUN-03.md"));
+    g("-c", "user.name=t", "-c", "user.email=t@example.com", "add", "-A");
+    g("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "delete run3");
+    expect(historyErrors(dir, base).some((e) => e.includes("added then deleted")), "add-then-delete record not caught");
+    // FR-K2: a side branch edits a base record and restores it; the merge must still be reported.
+    write(`${task}/reviews/REVIEW-01.md`, "x\n"); // restore to base content first
+    g("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qam", "restore review");
+    // REVIEW-01 was already edited+restored on the mainline above, so the probe needs a fresh base —
+    // otherwise it passes without ever inspecting the side branch (REVIEW-01 R2).
+    const sideBase = git(dir, ["rev-parse", "HEAD"]);
+    g("checkout", "-qb", "side");
+    write(`${task}/reviews/REVIEW-01.md`, "side edit\n");
+    g("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qam", "side edit");
+    write(`${task}/reviews/REVIEW-01.md`, "x\n");
+    g("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qam", "side restore");
+    g("checkout", "-q", "-");
+    g("-c", "user.name=t", "-c", "user.email=t@example.com", "merge", "--no-ff", "-m", "merge side", "side");
+    expect(historyErrors(dir, sideBase).some((e) => e.includes("edited then restored")), "side-branch edit+restore not caught");
+    g("branch", "-qD", "side");
     rmSync(join(dir, HUB, "tasks"), { recursive: true });
     g("-c", "user.name=t", "-c", "user.email=t@example.com", "add", "-A");
     g("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "delete task");

@@ -10,6 +10,17 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.41.1] - 2026-12-08
+
+### Fixed
+
+- `scripts/check-structure.mjs`: the workflow-injection gate now scans each whole `${{ … }}` expression lazily, so attacker context nested inside an expression (for example `format('{0}', github.event.issue.title)`) cannot hide behind a `}`.
+- `scripts/check-structure.mjs`: attacker context now covers `workflow_run` events, `pull_request.head.repo.default_branch`, and `toJSON(github.event…)` inside script bodies.
+- `scripts/check-structure.mjs`: untrusted-input matching is restricted to attacker-controlled paths, so maintainer-set fields like `pull_request.base.ref` and `issue.labels[*].name` are no longer flagged.
+- `templates/scripts/check-hub.mjs`: append-only history now collects record paths from `git log --full-history --name-only`, so a review or run report added and then deleted on the same branch is reported.
+- `templates/scripts/check-hub.mjs`: change counting uses `--full-history`, so a record edited on a side branch and restored before the merge is still reported.
+- `templates/engineering-execution-hub/README.md`: `delegation.md` references now use product coordinates (`software-factory-all-in-one/07-judgment/delegation.md`).
+
 ## [2.41.0] - 2026-12-08
 
 ### Added
@@ -1012,7 +1023,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.41.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.41.1...HEAD
+[2.41.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.41.1
 [2.41.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.41.0
 [2.40.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.40.1
 [2.40.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.40.0
