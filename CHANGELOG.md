@@ -10,6 +10,13 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.42.0] - 2026-12-08
+
+### Added
+
+- `technologies/wordpress/` (WordPress 7.2 slice) and `technologies/shopify-themes/` (dated 2026 slice): block, child and classic themes, `theme.json` version 3 (with the version 2 migration defaults), block API version 3 after an iframe test and the Interactivity API, the security APIs (validate, sanitize, escape late, capabilities with nonces, `wpdb::prepare()`), plugin and theme directory rules, WPCS; Shopify theme architecture, the Skeleton theme and CLI workflow, Theme Check, settings and locales, `render` over the deprecated `include`, the Theme Store's measurable performance and accessibility bars, and why checkout is not theme work. Every rule cites its official page, checked 2026-12-08. Technology packs 44 → 46.
+- `freelance/projects/cms-site-and-theme/`: client sites and stores on WordPress or Shopify — the questions that change the price, a first plan with effort, ready skeletons, best practices, common mistakes, an acceptance checklist with measured bars, and the proposal angle. Freelance project packs 5 → 6.
+
 ## [2.41.1] - 2026-12-08
 
 ### Fixed
@@ -1023,7 +1030,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.41.1...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.42.0...HEAD
+[2.42.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.42.0
 [2.41.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.41.1
 [2.41.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.41.0
 [2.40.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.40.1

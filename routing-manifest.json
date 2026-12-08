@@ -2,7 +2,7 @@
   "version": 1,
   "generated_by": "scripts/build-manifest.mjs",
   "decision": "SF-58",
-  "entry_count": 268,
+  "entry_count": 271,
   "entries": [
     {
       "path": "00-USAGE.md",
@@ -4155,6 +4155,35 @@
       ]
     },
     {
+      "path": "freelance/projects/cms-site-and-theme/README.md",
+      "category": "freelance-projects",
+      "slug": "cms-site-and-theme",
+      "title": "Build or customise a site on a hosted site platform (WordPress, Shopify)",
+      "triggers": [
+        "readme",
+        "build",
+        "customise",
+        "site",
+        "hosted",
+        "platform",
+        "wordpress",
+        "shopify"
+      ],
+      "token_estimate": 3541,
+      "dependencies": [
+        "07-judgment/freelance.md",
+        "technologies/wordpress/README.md",
+        "technologies/shopify-themes/README.md",
+        "technologies/README.md",
+        "07-judgment/languages.md",
+        "languages/README.md",
+        "07-judgment/seo-geo.md",
+        "07-judgment/payments.md",
+        "07-judgment/integration-engineering.md",
+        "07-judgment/data-protection.md"
+      ]
+    },
+    {
       "path": "freelance/projects/licensed-gambling-payment-integration/README.md",
       "category": "freelance-projects",
       "slug": "licensed-gambling-payment-integration",
@@ -5588,6 +5617,33 @@
       ]
     },
     {
+      "path": "technologies/shopify-themes/README.md",
+      "category": "technologies",
+      "slug": "shopify-themes",
+      "title": "Shopify themes — technology pack",
+      "triggers": [
+        "readme",
+        "shopify",
+        "themes",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 531,
+      "dependencies": [
+        "technologies/shopify-themes/official-refs.md",
+        "technologies/shopify-themes/best-practices.md",
+        "technologies/shopify-themes/quality.md",
+        "technologies/shopify-themes/shopify-themes-2026/README.md",
+        "07-judgment/stack-selection.md",
+        "freelance/projects/cms-site-and-theme/README.md",
+        "technologies/html/README.md",
+        "technologies/css/README.md",
+        "technologies/javascript/README.md",
+        "technologies/wordpress/README.md",
+        "07-judgment/payments.md"
+      ]
+    },
+    {
       "path": "technologies/spring-boot/README.md",
       "category": "technologies",
       "slug": "spring-boot",
@@ -5861,6 +5917,33 @@
         "technologies/swiftui/README.md",
         "code-quality/secure-coding/README.md",
         "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
+      "path": "technologies/wordpress/README.md",
+      "category": "technologies",
+      "slug": "wordpress",
+      "title": "WordPress — technology pack",
+      "triggers": [
+        "readme",
+        "wordpress",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 692,
+      "dependencies": [
+        "technologies/wordpress/official-refs.md",
+        "technologies/wordpress/best-practices.md",
+        "technologies/wordpress/quality.md",
+        "technologies/wordpress/wordpress-7.2/README.md",
+        "07-judgment/stack-selection.md",
+        "technologies/php/README.md",
+        "technologies/javascript/README.md",
+        "technologies/react/README.md",
+        "freelance/projects/cms-site-and-theme/README.md",
+        "technologies/html/README.md",
+        "technologies/css/README.md",
+        "technologies/shopify-themes/README.md"
       ]
     }
   ]
