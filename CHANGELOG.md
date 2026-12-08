@@ -10,6 +10,15 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.41.0] - 2026-12-08
+
+### Added
+
+- Engineering Execution Hub template (`templates/engineering-execution-hub/`) seeded into products, with the `scripts/check-hub.mjs` shape + append-only-history gate wired into seeded CI.
+- Durable hub mode in `07-judgment/delegation.md`: cost-tiered Engineer/Worker delegation, `progress.md` relay, and the Worker-commits-per-row land-boundary variant.
+- OpenCode agent harness pack (`agents/opencode/`) with verified config, permissions and `AGENTS.md` discovery docs.
+- SF-60 decision record.
+
 ## [2.40.1] - 2026-12-07
 
 **Codex Stop hook:** the template hook prints the JSON current Codex CLI requires.
@@ -996,7 +1005,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.40.1...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.41.0...HEAD
+[2.41.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.41.0
 [2.40.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.40.1
 [2.40.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.40.0
 [2.39.3]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.39.3

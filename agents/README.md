@@ -56,6 +56,7 @@ A pack grows into more files only when its single README passes about 150 lines 
 | [`github-copilot/`](github-copilot/README.md) | Copilot in the IDE | ✅ |
 | [`windsurf/`](windsurf/README.md) | Windsurf Cascade | ✅ |
 | [`google-antigravity/`](google-antigravity/README.md) | Antigravity (preview) | ⚠️ |
+| [`opencode/`](opencode/README.md) | OpenCode CLI | ⚠️ |
 | [`trae/`](trae/README.md) | Trae IDE | ⚠️ |
 | [`tongyi-lingma/`](tongyi-lingma/README.md) | Lingma plugin | ⚠️ |
 | [`codebuddy/`](codebuddy/README.md) | CodeBuddy IDE | ⚠️ |

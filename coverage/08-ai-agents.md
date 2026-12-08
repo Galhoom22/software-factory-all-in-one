@@ -6,7 +6,7 @@
 
 **Score meaning:** discovery pointer (if any) + harness pack depth + prompts/lessons wiring + proven CI discovery checks. Same rubric as [`README.md`](README.md).
 
-Last audit: **2026-12-05**.
+Last audit: **2026-12-08**.
 
 ---
 
@@ -34,6 +34,7 @@ Kit-native progressive disclosure: optional [`mcp/server.mjs`](../mcp/server.mjs
 | **GitHub Copilot** | ✅ | **85** | `agents/github-copilot/` + copilot-instructions | Coding-agent PR DoD examples |
 | **Windsurf Cascade** | ✅ | **84** | `agents/windsurf/` + `.windsurf/rules` | Cascade multi-file edge lessons |
 | **Google Antigravity** | ⚠️ | **75** | `agents/google-antigravity/` (App/CLI/IDE/SDK drive pack) | Preview churn; no separate discovery file beyond Project + AGENTS.md |
+| **OpenCode** (terminal coding agent CLI) | ⚠️ | **74** | `agents/opencode/` + project `opencode.json` permissions | Live permission-probe proof on a real repo |
 | **VS Code + generic agent hosts** | ⚠️ | **35** | Copilot pack partial | Host-agnostic “any VS Code agent” pack |
 
 ### China-led / China-strong
@@ -62,7 +63,7 @@ Kit-native progressive disclosure: optional [`mcp/server.mjs`](../mcp/server.mjs
 
 | Metric | Value |
 |--------|-------|
-| Harnesses with packs | **12** |
+| Harnesses with packs | **13** |
 | **Weighted harness readiness** (scorecard rows, equal weight) | **~60%** |
 | **Studio-default strength** (Cursor + Codex + Claude Code) | **~92%** |
 | **Honest message** | Discovery + rulebook are strong; Antigravity / Trae / Lingma are **drive packs** (2026-12-05) — still below Cursor/Codex depth and subject to preview churn. Do not confuse ~92% studio-default with the breadth rollup above. |
