@@ -367,13 +367,14 @@
         "probabilistic",
         "systems"
       ],
-      "token_estimate": 3229,
+      "token_estimate": 4350,
       "dependencies": [
         "07-judgment/ai-system-design.md",
         "07-judgment/enterprise-system-design.md",
         "07-judgment/verification-engineering.md",
         "07-judgment/integration-engineering.md",
         "languages/README.md",
+        "07-judgment/threat-modeling.md",
         "07-judgment/context7-docs.md",
         "08-IMPLEMENTATION-DAY.md",
         "04-FEATURE_SDLC.md"

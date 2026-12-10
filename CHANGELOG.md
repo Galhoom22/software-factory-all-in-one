@@ -10,6 +10,22 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.44.0] - 2026-12-10
+
+### Added
+
+- `07-judgment/ai-engineering.md` § Provider defaults that break the rules above: four checks on each AI provider's official pages, recorded in product `docs/AI.md`. Sourced from the Gemini API deprecations, Interactions overview, ephemeral-token and terms pages (checked 2026-12-10); the Pins checklist item and the professional bar point to it:
+  - Each pinned model's earliest shutdown date and notice channel, checked on a schedule; an announced provider reroute of a pinned ID, retired or not, is a model swap, so re-pin to an evaluated model before its date.
+  - Data terms checked for the tier and billing state actually called, because unpaid and paid tiers of one API differ; real data only while the qualifying status is confirmed, failing closed otherwise.
+  - Server-side storage that is on by default.
+  - Device-direct AI sessions off by default; one ships only after a threat model covers extracted tokens, skipped redaction, uncapped spend, skipped output admission and billing lapses.
+
+### Changed
+
+- `templates/docs/AI.md`: § 1 checks data terms per tier and fails closed when qualifying status cannot be confirmed; the § 3 table gains `Tier called` and `Stored by default` columns; § 6 gains a pinned-model table (model ID, task, earliest shutdown date, announced reroute, notice channel) and treats an announced reroute as a swap; § 8 keeps the provider key off clients and allows a device-direct session only after a threat model and decision.
+- `templates/docs/SECURITY.md`: `LM-07` adds shutdown dates, scheduled notice checks and re-pinning before an announced reroute; new `LM-08`: the provider key never reaches a client, and a device-direct AI session ships only after a threat model and decision.
+- `technologies/nextjs/nextjs-16/stop-using.md`: the backend-only AI rule names the threat-model gate for device-direct sessions.
+
 ## [2.43.0] - 2026-12-10
 
 ### Added
@@ -1048,7 +1064,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.43.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.44.0...HEAD
+[2.44.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.44.0
 [2.43.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.43.0
 [2.42.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.42.1
 [2.42.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.42.0
