@@ -78,6 +78,13 @@ A skill is paid for on every run (tokens and attention). Hold what the model can
 5. **Load only what a run needs.** Keep `SKILL.md` lean; put branch-only rules in one-level-deep references loaded at the branch. Measure load per run, not folder size.
 6. **Scripts for one-right-answer work** (parse, count, validate); prose for judgment. Pin versions; no curl-to-shell; pair with the vetting table above.
 7. **Leanness lens:** every paragraph → one steering sentence; flag repetition, uncheckable “once clear” steps, and meta history residue.
+8. **Valid shape.** Frontmatter `name` is 1–64 characters of lowercase letters, digits and single hyphens (no leading, trailing or doubled hyphen) and equals the skill's folder name; `description` is 1–1024 characters and says what the skill does and when to use it, with the keywords a request would contain. Keep `SKILL.md` under 500 lines and file references one level deep ([Agent Skills specification](https://agentskills.io/specification), checked 2026-12-10).
+9. **Prove it before you ship it.** A skill is a claim that runs go better with it, so measure that:
+   - **Behaviour eval.** Write 3–5 realistic prompts. Run each in a fresh session twice, once with the skill and once as a baseline (no skill for a new one, the previous version for an edit), and compare the outputs. Turn what can be checked mechanically into named assertions graded by a script. Leave style and taste to a human read. Drop any assertion that passes with and without the skill, because it proves nothing.
+   - **Trigger eval.** Write about 20 queries, half that should load the skill and half that should not. The negatives are near misses that share its keywords but need something else, never unrelated asks. Use substantive multi-step queries, because an agent skips skills for one-step asks it can do alone. When tuning the description, pick it by its score on queries held back from tuning, so it does not just fit the examples.
+   - **Generalize the fix.** When a run fails, change the guidance or its reason, not a patch that only covers that prompt. A skill runs on prompts you never tested.
+
+   This is the method of Anthropic's `skill-creator` in [anthropics/skills](https://github.com/anthropics/skills) (checked 2026-12-10). Only the method is taken here: its eval viewer and scripts are not vendored.
 
 Pairs with [`lean-agent-instructions.md`](lean-agent-instructions.md) for always-on repo rules.
 

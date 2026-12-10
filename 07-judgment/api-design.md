@@ -1,8 +1,8 @@
-# Judgment — API design (consumer-first REST craft)
+# Judgment — API design (consumer-first REST and agent-tool craft)
 
 Absorb **API design** craft as **judgment only**. Map it onto planning `API_CONTRACT.md`, SECURITY, FEATURE Design/Integration gates, and the day pipeline — never vendor a course PDF, SOAP/gRPC tutorial tree, or a second OpenAPI bible beside the contract.
 
-**When this applies:** any day that **adds or changes** HTTP endpoints, error codes, auth headers, resource shapes, or versioning rules. Pure internal refactors with no contract change: mark **N/A**.
+**When this applies:** any day that **adds or changes** HTTP endpoints, error codes, auth headers, resource shapes, or versioning rules, or tools an AI agent calls (an MCP server, § Agent-facing tools). Pure internal refactors with no contract change: mark **N/A**.
 
 Pairs with:
 - [`api-readiness.md`](api-readiness.md) — environments / CI / smoke (ship readiness)
@@ -56,6 +56,21 @@ OpenAPI may be **generated from** or kept as a **view of** the planning contract
 
 Useful for highly generic clients discovering actions at runtime. For a first-party SPA/mobile that already knows routes from the contract, **do not** require HATEOAS envelopes. Prefer stable paths + error codes. If a product truly needs hypermedia, pin it in an ADR — never as silent default.
 
+### Agent-facing tools (MCP servers)
+
+When the product exposes tools for AI agents through a [Model Context Protocol](https://modelcontextprotocol.io/specification/2025-11-25) server, the consumer is a model. On every transport the consumer-first, bounded-input, writable-field and docs rules above still apply, and authn/authz is checked on every call exactly as on the HTTP routes. The HTTP wire conventions (status codes, `ETag`, caching headers) apply only to a Streamable HTTP server, not to a stdio one. Add these rules:
+
+| Concern | Rule | Why |
+|---------|------|-----|
+| **Task-shaped tools** | Name the tasks agents will do first. Then balance broad coverage, which lets an agent compose operations, against a few workflow tools for tasks that would otherwise take a long chain of calls. Do not dump the database or the module list as tools | Coverage keeps agents flexible, and workflow tools make the common tasks reliable. Which mix works best depends on the client |
+| **Names** | `{service}_{verb}_{resource}` in snake_case (`orders_list_open`), unique within the server, 1–128 characters from `A–Z a–z 0–9 _ - .` | Agents load several servers at once, and a bare `create_issue` collides |
+| **Description = behaviour** | The description says exactly what this tool does, what it returns and its limits. It never mentions or changes another tool ([vetting table](agent-skills.md#vetting-before-you-install-skills-agents-mcp-servers-hooks), tool poisoning) | The description is the model's only manual |
+| **Bounded output** | Lists take a `limit` with a small default (20–50) and a server maximum, and return a cursor or `has_more`. Responses default to the fields a task needs. Use `outputSchema` with `structuredContent` when callers parse the result | Large dumps fill the agent's context and push out the task |
+| **Errors the model can act on** | Failures of the tool itself (validation, upstream errors, business rules) return in the result with `isError: true` and a next step ("use `status=open` to narrow"). JSON-RPC errors are only for protocol faults (an unknown tool, a malformed request). No stack traces or personal data | The client passes tool errors back to the model so it can correct itself |
+| **Annotations are hints** | Set `readOnlyHint`, `destructiveHint`, `idempotentHint` and `openWorldHint` honestly. The defaults assume the worst: writes, destructive, not idempotent, open world. Never rely on them for security, because clients must treat them as untrusted from untrusted servers | Hosts use them to decide when to ask the person. Authorization still lives in the server |
+| **Transport safety** | Streamable HTTP servers validate the `Origin` header on every connection and answer `403` when it is invalid. When they run locally they bind to `127.0.0.1`, not `0.0.0.0`, and they authenticate every connection. A stdio server writes only protocol messages to stdout and logs to stderr | Blocks DNS-rebinding attacks from web pages. A stray `print` corrupts the stdio stream |
+| **Agent eval** | Before release, write about 10 questions a real user would ask. Each one needs several read-only tool calls and has one stable answer you can check by string match. Run them through an agent that uses only the server, and fix the tools where it fails. When the server's main tasks write (sending, creating, paying), also run those tasks against a sandbox or fake and check the resulting state, never against production | The tools are proven by an agent completing tasks with them, not by unit tests of the handlers |
+
 ## Forbid
 
 | Forbid | Why |
@@ -82,6 +97,7 @@ Before Done on a Story that changes the HTTP surface:
 - [ ] Examples/mocks fictional; no real PII
 - [ ] Versioning rule respected (additive vs breaking)
 - [ ] API readiness still green ([`api-readiness.md`](api-readiness.md))
+- [ ] Agent-facing tools (or N/A): task-shaped, prefixed names, bounded output, `isError` results, honest annotations, `Origin` checked, agent eval passed
 
 ## Day workflow hook
 
@@ -103,3 +119,4 @@ When must-finish adds/changes endpoints or contract shapes:
 - RFC 9110 *HTTP Semantics* (conditional requests, `412`, `304`); RFC 9457 *Problem Details for HTTP APIs*; RFC 9745 *The Deprecation HTTP Response Header Field*; RFC 8594 *The Sunset HTTP Header Field*; RFC 6585 (`429`).
 - OWASP [API Security Top 10 (2023)](https://owasp.org/API-Security/editions/2023/en/0x11-t10/) — API3 broken object property level authorization.
 - roadmap.sh [API Design](https://roadmap.sh/api-design) roadmap — topic map only.
+- Model Context Protocol specification 2025-11-25: [Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) (tool names, `isError` results, annotations untrusted), [Transports](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) (`Origin` check, localhost binding, stdio stdout rule) and the [schema](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/schema/2025-11-25/schema.ts) (`ToolAnnotations` defaults); task-shaped tools and the agent eval from Anthropic's `mcp-builder` in [anthropics/skills](https://github.com/anthropics/skills) (all checked 2026-12-10).

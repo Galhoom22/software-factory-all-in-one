@@ -10,6 +10,14 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.43.0] - 2026-12-10
+
+### Added
+
+- `07-judgment/api-design.md` § Agent-facing tools (MCP servers): task-shaped tools, prefixed unique names, descriptions that describe only their own tool, bounded paginated output with `outputSchema`, tool failures returned with `isError: true` and a next step, honest annotations that are never a security control, `Origin` checks and localhost binding for Streamable HTTP, stdout kept for protocol messages on stdio, and a 10-question read-only agent eval before release. Sourced from the MCP 2025-11-25 specification and schema, checked 2026-12-10. The router trigger now names MCP servers, and the agent-skills trigger now covers writing or reviewing a skill. Write-heavy servers are also evaluated against a sandbox or fake.
+- `07-judgment/agent-skills.md` § Outcome-led skill authorship: the Agent Skills specification's shape rules for `name`, `description` and `SKILL.md` size, and proving a skill before shipping it. That means a behaviour eval against a baseline with assertions that discriminate, a trigger eval with near-miss negatives where the description is chosen on held-out queries, and fixes that generalize.
+- `ARCHITECTURE.md` § 5: a cold-reader check for new or heavily rewritten guides and packs. A fresh agent session gets only the document and the questions an agent on that route would bring, and the author fixes every wrong answer and gap until a fresh reader finds nothing new.
+
 ## [2.42.1] - 2026-12-10
 
 ### Changed
@@ -1040,7 +1048,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.42.1...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.43.0...HEAD
+[2.43.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.43.0
 [2.42.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.42.1
 [2.42.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.42.0
 [2.41.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.41.1
