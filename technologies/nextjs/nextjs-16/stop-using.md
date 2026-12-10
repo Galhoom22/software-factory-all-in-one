@@ -26,7 +26,7 @@ Sources: [Docs](https://nextjs.org/docs) (App vs Pages), [Proxy](https://nextjs.
 
 | Stop using | Use instead |
 |------------|-------------|
-| AI provider keys or secrets in Client Components / `NEXT_PUBLIC_*` | Server-only env; backend for AI |
+| AI provider keys or secrets in Client Components / `NEXT_PUBLIC_*` | Server-only env; backend for AI. The provider key itself never reaches the client. A device-direct AI session uses the provider's short-lived token API and ships only after the product's threat model and recorded decision ([`ai-engineering.md`](../../../07-judgment/ai-engineering.md#provider-defaults-that-break-the-rules-above)) |
 | Fat Client Components that fetch everything in `useEffect` | Server fetch + small client islands |
 | Second SPA (Vite/CRA) for the same actor without ADR | One Next UI host |
 | Business entitlement only in the browser | Server/API source of truth |

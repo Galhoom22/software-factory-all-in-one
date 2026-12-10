@@ -83,7 +83,8 @@ Every page, component, endpoint, and job must satisfy this file and [`COMPLIANCE
 | LM-04 | Validate model output before HTML, SQL, shell, file, or redirect use (`SR-05`, `SR-06`). | Both |
 | LM-05 | Cap tokens, rate, and spend per user; fail closed when limits or timeouts fire. | BE |
 | LM-06 | Tool/egress allowlists by default; never combine private data + untrusted content + open outbound fetch without a documented exception. | BE |
-| LM-07 | Pin model IDs; re-run the fictional golden set before a production model swap (`AI.md`). | BE |
+| LM-07 | Pin model IDs; re-run the fictional golden set before a production model swap (`AI.md`). Record each pin's earliest shutdown date and notice channel and check it on a schedule shorter than the provider's documented notice (or subscribe to its notices and record the remaining risk); an announced provider reroute of a pinned ID, retired or not, is a swap, so re-pin to an evaluated model before its date (`AI.md` § 6). | BE |
+| LM-08 | The AI provider key never reaches a client. A device-direct AI session ships only after a threat model and a `DECISIONS.md` entry cover its threats (`AI.md` § 8). | Both |
 
 Upload parsing for AI ingest also follows §6 (content type by bytes, size caps including expanded archive entries).
 

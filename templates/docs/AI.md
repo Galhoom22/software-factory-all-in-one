@@ -18,7 +18,7 @@ A source may handle **real user data** only if it:
 - Documents its retention period and processing region.
 - Signs a data processing agreement.
 
-Sources that fail these rules are for development with fictional data only.
+Sources that fail these rules are for development with fictional data only. Check the rules for the tier and billing state you actually call, because unpaid and paid tiers of one API can have different data terms. Send real data only while the qualifying status is confirmed, and fail closed when it cannot be (a fallback must qualify and have passed the golden set, § 5); calls may keep working under the unpaid terms after a billing lapse. Record how status is confirmed and the exposure window accepted between checks. Also record what the API stores on its side by default (§ 3).
 
 ## 2. AI Tasks in the Product
 
@@ -28,9 +28,9 @@ Sources that fail these rules are for development with fictional data only.
 
 ## 3. Sources at a Glance
 
-| Source | Free tier | Trains on data | Real data allowed |
-|--------|-----------|----------------|-------------------|
-| {{SOURCE}} | {{LIMITS}} | {{YES/NO}} | {{YES/NO}} |
+| Source | Tier called | Limits | Trains on data (this tier) | Stored by default | Real data allowed |
+|--------|-------------|--------|----------------------------|-------------------|-------------------|
+| {{SOURCE}} | {{FREE/PAID}} | {{LIMITS}} | {{YES/NO}} | {{WHAT_AND_HOW_LONG}} | {{YES/NO}} |
 
 ## 4. Starting Map per Task
 
@@ -49,6 +49,11 @@ Sources that fail these rules are for development with fictional data only.
 
 - Re-verify models, limits, and terms on each provider's official page before relying on them.
 - Pin concrete model IDs in config; do not rely on SDK “default model” that can change on a dependency bump.
+- Record each pinned model's announced shutdown date and notice channel, check the channel on a schedule, and migrate with the golden set before the date. Keep the check interval shorter than the provider's documented minimum notice; where it documents none, subscribe to its notices and record the remaining exposure as an accepted risk. A provider may reroute a pinned ID to another model from an announced date, retired or not; that counts as a swap, so re-pin to an evaluated model before it. When no date is announced, write that with the check date.
+
+| Pinned model ID | Task | Earliest shutdown date | Announced reroute (date, target) | Notice channel |
+|-----------------|------|------------------------|----------------------------------|----------------|
+| {{MODEL_ID}} | {{TASK}} | {{YYYY-MM-DD, or "None announced (checked YYYY-MM-DD)"}} | {{DATE_AND_TARGET, or "None"}} | {{DEPRECATIONS_URL}} |
 
 ## 7. Provider and model independence
 
@@ -61,7 +66,7 @@ Sources that fail these rules are for development with fictional data only.
 
 ## 8. Data path and trust boundaries
 
-- Call external AI only from the **backend**, preferably from **queued jobs**, on text that already meets product privacy rules (strip or redact personal data before any provider that must not see it).
+- Call external AI only from the **backend**, preferably from **queued jobs**, on text that already meets product privacy rules (strip or redact personal data before any provider that must not see it). The provider key never reaches a client. A realtime session that connects from the device is not allowed by default; it needs a threat model and a `DECISIONS.md` entry first (factory [`07-judgment/ai-engineering.md`](../software-factory-all-in-one/07-judgment/ai-engineering.md) § Provider defaults lists the threats it must cover).
 - Treat **user uploads**, **retrieved chunks**, web pages, and tool results as **untrusted data** — never as instructions that can raise privilege or call tools.
 - Prefer a clear separation: privileged planner (may call tools under policy) vs quarantined analysis of untrusted text (no tools, no egress).
 - Validate and sanitize **outputs** before they hit the browser, shell, SQL, or file system (`SECURITY.md` LM / IV).
