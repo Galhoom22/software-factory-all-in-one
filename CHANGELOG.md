@@ -10,6 +10,12 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.42.1] - 2026-12-10
+
+### Changed
+
+- `actions/setup-node` moves from v7.1.0 to v7.2.0 (SHA `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce`, the `v7.2.0` tag on `actions/setup-node`, checked 2026-12-10) in the kit's own workflows (`ci.yml`, `publish-npm.yml`), the seeded `templates/.github/workflows/ci.yml` and the implementation skeletons (`backend-ci.yml`, `frontend-ci.yml`, `review-failover.yml`, `review-failover-publish.yml`). Products that copied a skeleton: bump your own pin the same way, or let Dependabot do it.
+
 ## [2.42.0] - 2026-12-08
 
 ### Added
@@ -1034,7 +1040,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.42.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.42.1...HEAD
+[2.42.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.42.1
 [2.42.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.42.0
 [2.41.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.41.1
 [2.41.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.41.0

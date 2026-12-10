@@ -439,7 +439,7 @@ if (
   unpinnedActions(
     [
       "      - uses: actions/checkout@v4",
-      "      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0",
+      "      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0",
       "      #   uses: a/b@0123456789012345678901234567890123456789",
       "      - uses: ./local",
       "      - uses: docker://alpine:3.20",
