@@ -76,5 +76,71 @@ if (!out.includes("factory_route_task") || !out.includes("factory_get_guide") ||
   fail(`MCP tools/list missing tools:\n${out.slice(0, 500)}`);
 }
 
+function routedPaths(task) {
+  const call = Buffer.from(
+    JSON.stringify({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "factory_route_task", arguments: { task_description: task } } }),
+    "utf8",
+  );
+  const run = spawnSync(process.execPath, [mcp], {
+    input: Buffer.concat([Buffer.from(`Content-Length: ${initBody.length}\r\n\r\n`), initBody, Buffer.from(`Content-Length: ${call.length}\r\n\r\n`), call]),
+    encoding: "buffer",
+    maxBuffer: 2_000_000,
+  });
+  const out = run.stdout?.toString("utf8") || "";
+  if (run.status !== 0 || !out.includes('\\"paths\\"')) fail(`route_task failed for "${task}" (status ${run.status}):\nstdout:\n${out.slice(0, 500)}\nstderr:\n${run.stderr?.toString("utf8") || ""}`);
+  return out;
+}
+// Routing matches whole words: a stopword or a short trigger inside a longer word must not displace the right pack.
+const rustRoute = routedPaths("Laravel for Rust");
+if (!rustRoute.includes("technologies/laravel-rust/README.md") || !rustRoute.includes("technologies/rust/README.md")) {
+  fail(`route "Laravel for Rust" lost laravel-rust or rust pack:\n${rustRoute.slice(0, 800)}`);
+}
+if (routedPaths("Format a CSV file").includes("technologies/laravel-go/README.md")) {
+  fail('route "Format a CSV file" matched laravel-go through a substring');
+}
+const insideWords = routedPaths("interpret the capture scenarios");
+for (const p of ["system-design/cap-and-tradeoffs/README.md", "business-domains/erp-enterprise/README.md", "07-judgment/mobile-release.md"]) {
+  if (insideWords.includes(p)) fail(`route "interpret the capture scenarios" matched ${p} through a trigger inside a word`);
+}
+// A parent-stack task keeps its pack; edition packs (laravel-go, laravel-rust) need their own phrase.
+const laravelRoute = routedPaths("Implement Laravel security");
+if (!laravelRoute.includes("technologies/laravel/README.md") || laravelRoute.includes("technologies/laravel-go/README.md")) {
+  fail('route "Implement Laravel security" lost the Laravel pack or matched the Laravel for Go edition');
+}
+if (!routedPaths("Build a Laravel for Go API").includes("technologies/laravel-go/README.md")) {
+  fail('route "Build a Laravel for Go API" lost the laravel-go pack');
+}
+if (!routedPaths("Laravel for Rust queue worker").includes("technologies/laravel-rust/README.md")) {
+  fail('route "Laravel for Rust queue worker" lost the laravel-rust pack');
+}
+if (!routedPaths("laravel-go middleware").includes("technologies/laravel-go/README.md")) {
+  fail('route "laravel-go middleware" lost the laravel-go pack');
+}
+const dotnetRoute = routedPaths("Build a .NET API");
+if (dotnetRoute.includes("technologies/dotnet-maui/README.md") || !dotnetRoute.includes("technologies/dotnet/README.md")) {
+  fail('route "Build a .NET API" matched .NET MAUI on the shared ".net" trigger or lost the .NET pack');
+}
+const roomRoute = routedPaths("Android app with Room database");
+if (!roomRoute.includes("technologies/android-room/README.md")) fail('route "Android app with Room database" lost the android-room pack');
+// ".net" starts with punctuation, so it must still match inside "asp.net".
+const aspRoute = routedPaths("Build an ASP.NET Core API");
+const dotnetHit = ["technologies/dotnet/README.md", "technologies/dotnet-maui/README.md"].some((p) => aspRoute.includes(p));
+if (!aspRoute.includes("technologies/aspnet-core/README.md") || !dotnetHit) {
+  fail('route "Build an ASP.NET Core API" lost the ASP.NET Core pack or every ".net" pack');
+}
+// Keyword rules: inside or longer words must not fire; real inflections and spellings must.
+for (const task of ["write a specific explanation today", "format dates with dayjs", "plant inventory initials"]) {
+  const route = routedPaths(task);
+  for (const p of ["09-CI-CD.md", "00-USAGE.md", "08-IMPLEMENTATION-DAY.md"]) {
+    if (route.includes(p)) fail(`route "${task}" added ${p} through a keyword inside a word`);
+  }
+}
+for (const [task, p] of [["debug the failing login handler", "08-IMPLEMENTATION-DAY.md"], ["set up cicd for the backend", "09-CI-CD.md"], ["planning a new product", "00-USAGE.md"], ["project initialization", "00-USAGE.md"]]) {
+  if (!routedPaths(task).includes(p)) fail(`route "${task}" lost ${p}`);
+}
+if (/technologies\/dotnet(-maui)?\/README\.md/.test(routedPaths("point DNS for api.example.net at the new server"))) {
+  fail('route "point DNS for api.example.net ..." matched a .NET pack through a domain name');
+}
+
 fs.rmSync(tmp, { recursive: true, force: true });
-console.log("check-cli: ok (help, init --dry-run, doctor, mcp tools/list)");
+console.log("check-cli: ok (help, init --dry-run, doctor, mcp tools/list, route_task word matching)");

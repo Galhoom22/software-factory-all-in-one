@@ -32,6 +32,9 @@ function h1(text) {
   return m ? m[1].trim() : "";
 }
 
+// Words too common to route on; "for" also matched inside words such as "format".
+const ROUTE_STOPWORDS = new Set(["and", "for", "the", "with", "from", "into", "this", "will", "what", "each", "when", "see"]);
+
 function triggersFrom(rel, title, extra = []) {
   const base = path.basename(rel, path.extname(rel));
   const parts = rel.split("/");
@@ -40,7 +43,7 @@ function triggersFrom(rel, title, extra = []) {
     [
       base.replace(/\.md$/, ""),
       slug,
-      ...title.toLowerCase().split(/[^a-z0-9+#.]+/i).filter((w) => w.length > 2),
+      ...title.toLowerCase().split(/[^a-z0-9+#.]+/i).filter((w) => w.length > 2 && !ROUTE_STOPWORDS.has(w)),
       ...extra,
     ]
       .map((s) => String(s).toLowerCase())
@@ -83,11 +86,24 @@ function entry(rel, category, slug, extraTriggers = []) {
 function packReadmes(category, dirName) {
   const root = path.join(KIT, dirName);
   if (!fs.existsSync(root)) return [];
-  return fs
+  const entries = fs
     .readdirSync(root, { withFileTypes: true })
     .filter((d) => d.isDirectory() && !d.name.startsWith("_") && d.name !== "node_modules")
     .map((d) => entry(`${dirName}/${d.name}/README.md`, category, d.name))
     .filter(Boolean);
+  // An edition pack (`laravel-go` beside `laravel`) adds its slug and title phrase ("laravel for go")
+  // and records the triggers it shares with its parent: the router scores it only when it also
+  // matches one the parent lacks (see mcp/server.mjs).
+  const bySlug = new Map(entries.map((e) => [e.slug, e]));
+  for (const e of entries) {
+    const parent = [...bySlug.keys()].find((s) => e.slug.startsWith(`${s}-`));
+    if (!parent) continue;
+    e.parent = parent;
+    e.triggers = [...new Set([...e.triggers, e.slug, e.title.split(/\s+[—–-]\s+/)[0].toLowerCase()])];
+    const parentTriggers = new Set(bySlug.get(parent).triggers);
+    e.shared_with_parent = e.triggers.filter((t) => parentTriggers.has(t));
+  }
+  return entries;
 }
 
 function judgmentGuides() {
@@ -130,7 +146,7 @@ function routerTriggers() {
     map[key] = triggerPhrase
       .toLowerCase()
       .split(/[^a-z0-9+#.]+/)
-      .filter((w) => w.length > 3)
+      .filter((w) => w.length > 3 && !ROUTE_STOPWORDS.has(w))
       .slice(0, 12);
   }
   return map;

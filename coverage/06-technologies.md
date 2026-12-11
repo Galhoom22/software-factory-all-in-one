@@ -5,6 +5,7 @@ Paths under `software-factory-all-in-one/technologies/`.
 | ✅ | Capability | Path | % | Notes |
 |----|------------|------|---|-------|
 | ✅ | Technologies library layout | `technologies/README.md` | **90** | Slug + version-slice convention; agent protocol |
+| ✅ | Beta-pack graduation protocol | `technologies/README.md` § Beta packs and graduation | **90** | Stable-release trigger, re-verify every rule, close the topic gap security-first, record the stable contract, keep the beta slice as upgrade guide |
 | ✅ | Select-before-craft gate | `07-judgment/stack-selection.md` + `technologies/README` | **90** | Packs ≠ product stack; requirements decide |
 | ✅ | Owner-names-stack freshness | `technologies/README` § Owner names a stack | **90** | Auto search official/Context7; update the pack if stale — upstream pull request when vendored (SF-05) |
 | ✅ | Context7 day gate (judgment) | `07-judgment/context7-docs` + `08` | **93** | resolve→query / official fallback; day summary evidence (SF-05) |
@@ -89,9 +90,11 @@ Paths under `software-factory-all-in-one/technologies/`.
 | ✅ | Kotlin Multiplatform pack hub + 2.2 slice | `technologies/kotlin-multiplatform/` | **85** | Shared logic / expect-actual; UI share only with ADR |
 | ✅ | WordPress pack hub + 7.2 slice | `technologies/wordpress/` | **85** | Block, child and classic themes, theme.json version 3 (with version 2 migration notes), block apiVersion 3, Interactivity API, security APIs, plugin and theme review rules, WPCS; right-to-left handling not yet verified |
 | ✅ | Shopify themes pack hub + 2026 slice | `technologies/shopify-themes/` | **85** | Theme architecture, Skeleton theme and CLI, Theme Check, settings, locales, `render` over `include`, Theme Store bars, checkout limits; older-theme migration not yet read |
+| ✅ | Laravel for Go pack hub + 0.x slice | `technologies/laravel-go/` | **85** | Beta (docs 0.x, Go 1.27+); configuration, context, validation, middleware, database, encryption, testing, deployment; no changelog published yet |
+| ✅ | Laravel for Rust pack hub + 0.x slice | `technologies/laravel-rust/` | **85** | Beta (docs 0.x, Rust 1.99+, Axum + Tokio); same coverage as the Go edition; no changelog published yet |
 | ❌ | Other stacks | — | **0** | Add on demand (owner pastes official docs URL → fill pack same session) |
 
-**Domain average (started packs only): ~89%.**
+**Domain average (started packs only): ~88%.**
 
 ## Agent decision cheat-sheet
 
@@ -120,8 +123,10 @@ Paths under `software-factory-all-in-one/technologies/`.
 | Pastes developer.android.com docs | Deepen `android/` (keep `kotlin/` for the language) — do not fork a second Android bible |
 | Pastes dart.dev, docs.flutter.dev, reactnative.dev or docs.expo.dev docs | Deepen `dart/`, `flutter/` or `react-native/` — do not fork second bibles |
 | Pastes electronjs.org, v2.tauri.app, developer.chrome.com/docs/extensions or MDN WebExtensions docs | Deepen `electron/`, `tauri/` or `webextensions/` — do not fork second bibles |
+| Pastes laravel.com/go/docs or laravel.com/rust/docs | Deepen `laravel-go/` or `laravel-rust/` (language craft stays in `go/` or `rust/`; the PHP `laravel/` pack does not apply) |
 | Pastes docs.python.org, go.dev, nodejs.org or openjdk.org docs | Deepen `python/`, `go/`, `nodejs/` or `java/` — do not fork second bibles |
 | Add Laravel / Next.js | Create `technologies/<slug>/` from README template; pin official version |
+| A beta pack's vendor ships a stable line | Graduate it the same session: `technologies/README.md` § Beta packs and graduation |
 | Product still on older PHP / CSS / JS engines | Keep SRS pin; use pack as upgrade guide, not silent bump |
 
 

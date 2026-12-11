@@ -38,8 +38,13 @@ Stolen session cookies stay useful for months because signing secrets never chan
 6. **Fallback generation.** If an external salt API is unavailable, generate locally with a CSPRNG so rotation is not blocked by a third party — but still audit the source.
 7. **Config path may not be default.** Some installs keep secrets outside the app tree; the rotate tool must resolve the real file/secret store (filter, env, vault path) before writing.
 8. **Least privilege to rotate.** Only roles that may change production secrets; CSRF/capability checks on any admin UI; no rotate from unauthenticated endpoints.
-9. **Prove after rotate.** Smoke: login works with a new session; an old cookie/token is rejected; health checks green. On failure, restore from the pre-rotate backup of the secret material (kept in the vault, not git).
+9. **Prove after rotate.** Smoke: login works with a new session; an old cookie/token is rejected once the old key is no longer accepted (rule 11); health checks green. On failure, restore from the pre-rotate backup of the secret material (kept in the vault, not git), but keep the new key listed as a previous key until no stored value is encrypted with it (re-encrypt those first), or they become unreadable (rule 11).
 10. **Incident path.** On suspected session hijack or leaked config: rotate **immediately**, revoke refresh tokens if the product has them, force re-auth, and open the breach/incident playbook when personal data may be involved ([`incident-response.md`](incident-response.md), [`data-protection.md`](data-protection.md) § Respond).
+11. **Previous-key lists and rolling rollouts.** Some frameworks decrypt with the current key and then each listed previous key, so a listed old key keeps old cookies, sessions and encrypted values valid.
+    - **Planned rotation:** use that overlap. Start re-encrypting stored data only once every instance encrypts with the new key (two phases with several instances, below), or a lagging instance writes old-key rows behind the job. Then remove the old key; rule 9's old-cookie check applies from then on.
+    - **Incident:** never list a compromised key in the serving application. Remove it at once (everyone re-authenticates, rule 10). Until stored data is re-encrypted, reads of values encrypted with the old key fail, so plan for that outage (maintenance mode, or switch off the features that read them).
+    - **Incident re-encryption:** run it in a separate job that alone holds the old key. Start the job only after every instance has stopped encrypting with the old key, or rows written behind the job stay on it. Destroy the old key only after the job finishes, or rows it has not reached are lost.
+    - **Several instances:** roll a planned rotation out in two phases so no instance meets a value it cannot decrypt — first list the new key as a previous key everywhere while the old key still encrypts, then make the new key current and the old one previous. A phase is done only once every running process — servers and queue workers — uses the new settings; restart the ones that read settings at startup.
 
 ## Day workflow hook
 
@@ -65,7 +70,7 @@ Stolen session cookies stay useful for months because signing secrets never chan
 - [ ] Immediate rotate path exists; side effect (session invalidation) documented
 - [ ] Optional schedule is an explicit product choice with operator awareness
 - [ ] Audit trail: who/when/method/status — no secret plaintext; retention defined
-- [ ] Post-rotate smoke: new login works; old cookie/token fails
+- [ ] Post-rotate smoke: new login works; old cookie/token fails once the old key is no longer accepted (rule 11)
 
 ## Related homes
 
