@@ -63,6 +63,18 @@ function textResult(text, isError = false) {
   };
 }
 
+// A trigger that starts with a letter or digit must start a word; short ones (≤4 chars) must
+// also end it, plural allowed. So "cap" never fires inside "capture", "deploy" still finds
+// "deployment", and ".net" still finds "asp.net" but not "api.example.net".
+// shortcut: a punctuation-led trigger accepts a 1–3 letter prefix ("asp", "vb"), so a bare
+// "foo.net" still matches; list such prefixes explicitly if that ever misroutes.
+function mentions(hay, needle) {
+  const esc = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const start = /^[a-z0-9]/.test(needle) ? "(^|[^a-z0-9])" : "(^|[^a-z0-9.])(?:[a-z]{1,3})?";
+  const end = needle.length <= 4 ? "(?:s|es)?(?![a-z0-9])" : "";
+  return new RegExp(`${start}${esc}${end}`).test(hay);
+}
+
 function routeTask(args) {
   const task = String(args.task_description || args.task || "").toLowerCase();
   const stack = String(args.stack || "").toLowerCase();
@@ -75,11 +87,14 @@ function routeTask(args) {
     const why = [];
     for (const t of e.triggers || []) {
       const needle = String(t).toLowerCase();
-      if (needle && hay.includes(needle)) {
+      if (needle && mentions(hay, needle)) {
         score += needle.length > 4 ? 3 : 1;
         why.push(t);
       }
     }
+    // An edition pack never wins on what it shares with its parent ("laravel" must not pick laravel-go, ".net" not .NET MAUI).
+    const shared = e.shared_with_parent || [];
+    if (e.parent && why.every((t) => shared.includes(String(t).toLowerCase()))) score = 0;
     if (stack && e.category === "technologies" && e.slug === stack) {
       score += 10;
       why.push(`stack:${stack}`);
@@ -93,10 +108,14 @@ function routeTask(args) {
   scored.sort((a, b) => b.score - a.score);
 
   const always = ["ARCHITECTURE.md", "07-judgment/README.md"];
-  if (/implement|bug|refactor|feature|day/.test(task)) always.push("08-IMPLEMENTATION-DAY.md");
-  if (/plan|requirements|new product|seed|init/.test(task)) always.push("00-USAGE.md", "01-STEPS.md", "02-DELIVERY.md");
-  if (/ci|cd|pipeline|deploy/.test(task)) always.push("09-CI-CD.md");
-  if (/security|payment|money|pii|compliance/.test(task)) {
+  // Whole words with their real inflections, so "debug" counts and "dayjs" or "planet" do not.
+  const day = /\b(?:implement(?:s|ed|ing|ation)?|(?:de)?bug(?:s|ged|ging)?|bugfix(?:es)?|refactor(?:s|ed|ing)?|features?|days?)\b/;
+  const planning = /\b(?:plan(?:s|ned|ning)?|requirements?|new product|seed(?:s|ed|ing)?|init|initiali[sz](?:e|ed|es|ing|ation))\b/;
+  const cicd = /\b(?:ci|cd|cicd|pipelines?|deploy(?:s|ed|ing|ment|ments)?)\b/;
+  if (day.test(task)) always.push("08-IMPLEMENTATION-DAY.md");
+  if (planning.test(task)) always.push("00-USAGE.md", "01-STEPS.md", "02-DELIVERY.md");
+  if (cicd.test(task)) always.push("09-CI-CD.md");
+  if (/\b(?:security|payments?|money|pii|compliance)\b/.test(task)) {
     always.push("07-judgment/compliance-ethics-risk.md");
   }
 

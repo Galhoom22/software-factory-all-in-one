@@ -10,6 +10,23 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.45.0] - 2026-12-11
+
+### Added
+
+- `technologies/laravel-go/` with the `laravel-go-0.x/` slice: Laravel for Go (beta, Go 1.27 or later) — install and CLI, configuration and `env.Require`, structure (feature-package middleware, registered listeners and jobs), `r.Validate` instead of hand-read input, the request context and safe background work, middleware order and host and proxy trust, parameterised queries, encrypted columns and key rotation, tests, the production release gate, and the official upgrade procedure (version-matched `docs/upgrade.md` applied oldest first). Sourced from the laravel.com/go/docs pages listed in its `official-refs.md` (checked 2026-12-11).
+- `technologies/README.md` § Beta packs and graduation: a generic protocol for any pack whose vendor labels its pinned line beta or preview (a stable 0.x channel is not beta). Stack selection may recommend a beta only with the risk named in the ADR. Each session that opens the pack checks its stable-release signal. Graduation then runs in one pull request: a new stable slice, every rule re-verified, the not-yet-distilled topics closed security-first, the stable contract recorded, and the beta slice kept as the upgrade guide. Rule 2 and the coverage cheat sheet point to it, and both new packs name their stable signal and the topics they still have to distill.
+- `technologies/laravel-rust/` with the `laravel-rust-0.x/` slice: Laravel for Rust (beta, Rust 1.99 or later, on Axum and Tokio) — the same topics in Rust form, including `mod`-line registration, one body extractor last, `#[validate(...)]` access declarations, `laravel::task::spawn` over `tokio::spawn`, runtime-checked `db::query!`, request limits and the release-build deploy. Sourced from the laravel.com/rust/docs pages listed in its `official-refs.md`, plus the Cargo dependency reference for exact pins (checked 2026-12-11).
+
+### Changed
+
+- `README.md` (48 technology packs), `technologies/README.md`, `coverage/06-technologies.md`: both packs listed, with a cheat-sheet row for pasted laravel.com/go or /rust docs; the `go/`, `rust/` and `laravel/` packs link to them.
+- `07-judgment/session-secret-rotation.md` rule 11: a listed previous key keeps old cookies and data valid, so it is for planned rotations only. A compromised key is removed at once and stored data is re-encrypted in a separate job, and several instances roll out in two phases. Rule 9's old-cookie check applies once the old key is removed.
+
+### Fixed
+
+- Routing (`mcp/server.mjs` `factory_route_task`): triggers now match at word starts, and short triggers (four letters or fewer) only as whole words. Triggers that start with punctuation, such as `.net`, still match after a short prefix ("asp.net", "vb.net") but not inside a domain name ("api.example.net"). The built-in keyword rules (implementation day, planning, CI/CD, compliance) match whole words with their real inflections ("debug", "cicd", "deployment"), not longer words ("dayjs", "planet"). Before, `cap` fired inside "capture", `ios` inside "scenarios", and `ci` inside "specific". `scripts/build-manifest.mjs` also drops common words (`and`, `for`, `the`, `with`, `from`, `into`, `this`, `will`, `what`, `each`, `when`, `see`) from title and router triggers. `check-cli` asserts the reproduced queries in both directions and fails if the router itself errors. An edition pack (`laravel-go` beside `laravel`) records its `parent` and the triggers it shares with it, adds its slug and title phrase, and scores only when a trigger the parent lacks also matches, so a plain Laravel task keeps the Laravel pack and no edition crowds it out.
+
 ## [2.44.0] - 2026-12-10
 
 ### Added
@@ -1064,7 +1081,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.44.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.45.0...HEAD
+[2.45.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.45.0
 [2.44.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.44.0
 [2.43.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.43.0
 [2.42.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.42.1

@@ -28,6 +28,7 @@
 
 ## Related
 
+- Not this pack: the Go and Rust editions of Laravel have their own APIs — [`laravel-go/`](../laravel-go/README.md), [`laravel-rust/`](../laravel-rust/README.md)
 - PHP pack: [`../php/`](../php/README.md)
 - API readiness: `07-judgment/api-readiness.md`
 - Day pipeline: `08-IMPLEMENTATION-DAY.md`
