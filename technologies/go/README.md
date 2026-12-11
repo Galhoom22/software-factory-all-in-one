@@ -26,5 +26,6 @@
 
 ## Related
 
+- Full-stack framework: [`laravel-go/`](../laravel-go/README.md) (Laravel for Go, beta)
 - Packages over reinvention (pkg.go.dev): [`07-judgment/packages.md`](../../07-judgment/packages.md)
 - Industry surfaces: [`coverage/07-software-surfaces.md`](../../coverage/07-software-surfaces.md)

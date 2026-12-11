@@ -2,7 +2,7 @@
   "version": 1,
   "generated_by": "scripts/build-manifest.mjs",
   "decision": "SF-58",
-  "entry_count": 271,
+  "entry_count": 273,
   "entries": [
     {
       "path": "00-USAGE.md",
@@ -5277,13 +5277,14 @@
         "technology",
         "pack"
       ],
-      "token_estimate": 445,
+      "token_estimate": 467,
       "dependencies": [
         "technologies/go/official-refs.md",
         "technologies/go/best-practices.md",
         "technologies/go/quality.md",
         "technologies/go/go-1.27/README.md",
         "07-judgment/stack-selection.md",
+        "technologies/laravel-go/README.md",
         "07-judgment/packages.md",
         "coverage/07-software-surfaces.md"
       ]
@@ -5423,6 +5424,67 @@
       ]
     },
     {
+      "path": "technologies/laravel-go/README.md",
+      "category": "technologies",
+      "slug": "laravel-go",
+      "title": "Laravel for Go — technology pack",
+      "triggers": [
+        "readme",
+        "laravel",
+        "for",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 1042,
+      "dependencies": [
+        "technologies/go/README.md",
+        "technologies/laravel-go/best-practices.md",
+        "technologies/laravel-go/official-refs.md",
+        "technologies/laravel-go/quality.md",
+        "technologies/laravel-go/laravel-go-0.x/README.md",
+        "technologies/laravel/README.md",
+        "07-judgment/stack-selection.md",
+        "technologies/laravel-rust/README.md",
+        "technologies/README.md",
+        "technologies/inertiajs/README.md",
+        "technologies/react/README.md",
+        "technologies/typescript/README.md",
+        "technologies/tailwindcss/README.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
+      "path": "technologies/laravel-rust/README.md",
+      "category": "technologies",
+      "slug": "laravel-rust",
+      "title": "Laravel for Rust — technology pack",
+      "triggers": [
+        "readme",
+        "laravel",
+        "for",
+        "rust",
+        "technology",
+        "pack"
+      ],
+      "token_estimate": 1129,
+      "dependencies": [
+        "technologies/rust/README.md",
+        "technologies/laravel-rust/best-practices.md",
+        "technologies/laravel-rust/official-refs.md",
+        "technologies/laravel-rust/quality.md",
+        "technologies/laravel-rust/laravel-rust-0.x/README.md",
+        "technologies/laravel/README.md",
+        "07-judgment/stack-selection.md",
+        "technologies/laravel-go/README.md",
+        "technologies/README.md",
+        "technologies/inertiajs/README.md",
+        "technologies/react/README.md",
+        "technologies/typescript/README.md",
+        "technologies/tailwindcss/README.md",
+        "coverage/07-software-surfaces.md"
+      ]
+    },
+    {
       "path": "technologies/laravel/README.md",
       "category": "technologies",
       "slug": "laravel",
@@ -5433,13 +5495,15 @@
         "technology",
         "pack"
       ],
-      "token_estimate": 376,
+      "token_estimate": 417,
       "dependencies": [
         "technologies/php/README.md",
         "technologies/laravel/official-refs.md",
         "technologies/laravel/best-practices.md",
         "technologies/laravel/quality.md",
-        "technologies/laravel/laravel-13/README.md"
+        "technologies/laravel/laravel-13/README.md",
+        "technologies/laravel-go/README.md",
+        "technologies/laravel-rust/README.md"
       ]
     },
     {
@@ -5610,13 +5674,14 @@
         "technology",
         "pack"
       ],
-      "token_estimate": 660,
+      "token_estimate": 688,
       "dependencies": [
         "technologies/rust/official-refs.md",
         "technologies/rust/best-practices.md",
         "technologies/rust/quality.md",
         "technologies/rust/rust-1.100/README.md",
         "07-judgment/stack-selection.md",
+        "technologies/laravel-rust/README.md",
         "07-judgment/packages.md",
         "coverage/07-software-surfaces.md"
       ]

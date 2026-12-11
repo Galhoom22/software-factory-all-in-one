@@ -29,6 +29,7 @@
 
 ## Related
 
+- Full-stack framework: [`laravel-rust/`](../laravel-rust/README.md) (Laravel for Rust, beta, on Axum and Tokio)
 - Design patterns / Context7 / human review: factory `07-judgment/`
 - Packages over reinvention (crates.io): [`07-judgment/packages.md`](../../07-judgment/packages.md)
 - Industry surfaces (CLI, systems, Tauri affinity): [`coverage/07-software-surfaces.md`](../../coverage/07-software-surfaces.md)
