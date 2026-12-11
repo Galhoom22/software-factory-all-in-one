@@ -1,6 +1,6 @@
 {
   "name": "software-factory-all-in-one",
-  "version": "2.45.0",
+  "version": "2.45.1",
   "description": "Forever-generic software factory for AI coding agents: seed a planning repo, judgment guides, stack packs, day loops.",
   "type": "module",
   "license": "MIT",
