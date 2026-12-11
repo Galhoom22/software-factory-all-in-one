@@ -83,12 +83,14 @@ software-factory-all-in-one/technologies/
   kotlin-multiplatform/      ← Kotlin Multiplatform 2.2 pack
   wordpress/                 ← WordPress 7.2 pack (themes, blocks, plugins)
   shopify-themes/            ← Shopify themes pack (Liquid, sections, blocks; dated 2026 slice)
+  laravel-go/                ← Laravel for Go 0.x (beta) pack
+  laravel-rust/              ← Laravel for Rust 0.x (beta) pack
 ```
 
 | Folder naming | Rule |
 |---------------|------|
-| Top-level slug | Lowercase (`php`, `laravel`, `tailwindcss`, `alpinejs`, `livewire`, `filament`, `javascript`, `html`, `css`, `inertiajs`, `vue`, `react`, `symfony`, `nextjs`, `swift`, `swiftui`, `android`, `android-room`, `android-workmanager`, `dart`, `flutter`, `react-native`, `electron`, `tauri`, `webextensions`, `python`, `go`, `nodejs`, `java`, `django`, `fastapi`, `spring-boot`, `angular`, `sveltekit`, `aspnet-core`, `uikit`, `swiftdata`, `dotnet-maui`, `kotlin-multiplatform`, `wordpress`, `shopify-themes`, `postgresql`) |
-| Version slice | Exact line (`php-8.6`, `laravel-13`, `tailwindcss-v4`, `alpinejs-v3`, `livewire-4`, `filament-5`, `javascript-es2026`, `html-living`, `css-2026`, `inertiajs-v3`, `vue-3`, `react-19`, `symfony-8`, `nextjs-16`, `uikit-ios`, `swiftdata-1`, `maui-10`, `kmp-2.2`) |
+| Top-level slug | Lowercase (`php`, `laravel`, `tailwindcss`, `alpinejs`, `livewire`, `filament`, `javascript`, `html`, `css`, `inertiajs`, `vue`, `react`, `symfony`, `nextjs`, `swift`, `swiftui`, `android`, `android-room`, `android-workmanager`, `dart`, `flutter`, `react-native`, `electron`, `tauri`, `webextensions`, `python`, `go`, `nodejs`, `java`, `django`, `fastapi`, `spring-boot`, `angular`, `sveltekit`, `aspnet-core`, `uikit`, `swiftdata`, `dotnet-maui`, `kotlin-multiplatform`, `wordpress`, `shopify-themes`, `laravel-go`, `laravel-rust`, `postgresql`) |
+| Version slice | Exact line (`php-8.6`, `laravel-13`, `tailwindcss-v4`, `alpinejs-v3`, `livewire-4`, `filament-5`, `javascript-es2026`, `html-living`, `css-2026`, `inertiajs-v3`, `vue-3`, `react-19`, `symfony-8`, `nextjs-16`, `uikit-ios`, `swiftdata-1`, `maui-10`, `kmp-2.2`, `laravel-go-0.x`, `laravel-rust-0.x`) |
 | Required files | See [`_pack-template/README.md`](_pack-template/README.md) — always include `quality.md` |
 
 ## How agents must use a pack (hard rules)
@@ -100,7 +102,7 @@ software-factory-all-in-one/technologies/
 When the task writes or reviews code in a stack the product **already pinned** (or the owner named for a greenfield after selection):
 
 1. **Open the pack first** — `best-practices.md`, `quality.md`, and the current version slice (`use-these` / `stop-using` / `common-mistakes`).
-2. **Automatic latest check (no owner ask):** re-verify the pinned line on the **official** vendor site and/or Context7 in that session before non-trivial code. Memory and old chat are not evidence of “latest.” Same duty applies when the owner **names** a stack to work with — see **Owner names a stack** below.
+2. **Automatic latest check (no owner ask):** re-verify the pinned line on the **official** vendor site and/or Context7 in that session before non-trivial code. Memory and old chat are not evidence of “latest.” Same duty applies when the owner **names** a stack to work with — see **Owner names a stack** below. For a pack marked **beta**, this check also looks for the stable release and, when it has shipped, runs **Beta packs and graduation** below in the same session.
 3. **Apply the full bar:** modern syntax **and** Clean Code **and** architecture fit **and** patterns only when earned (see pack `quality.md`).
 4. **Product SRS wins** for which version the product runs. If the pack is ahead of SRS, do not upgrade silently — propose an ADR.
 5. **If the pack is missing** for a stack the owner named **or the owner pastes an official docs URL**: create/deepen it from `_pack-template/` the same session, fill from that URL + related official pages today, update [`coverage/`](../coverage/README.md), and land it through a pull request to the factory repository.
@@ -116,6 +118,26 @@ When the owner says they will **use / work on / build with** a technology (e.g. 
 4. **If stale or missing:** update or create the pack from `_pack-template/` the **same session** (latest line + use/stop/mistakes + quality + dated official-refs), bump [`coverage/`](../coverage/README.md), and propose it upstream as a pull request (SF-14); a vendored copy is never edited in place. The factory is a **starting point that must stay current**, not a frozen snapshot.
 5. **Product SRS still wins** for what that product *runs*. If the pack moves ahead of a product pin, update the pack and **propose** an ADR — do not silently bump production versions.
 6. Still run [`07-judgment/stack-selection.md`](../07-judgment/stack-selection.md) when the question is “which stack?” — this trigger is for **freshness of craft**, not for forcing one stack onto every product.
+
+## Beta packs and graduation (hard trigger — no ask)
+
+A pack whose pinned line the **vendor itself labels beta or preview** is marked **✅ (beta)** in the packs table. Its rules are as sourced as any other pack; what differs is how long they last. A 0.x line the vendor publishes as its stable channel (whose minor releases may still break, as some frameworks warn) is **not** beta: pin it and read the release notes on every bump, as an ordinary pack.
+
+**While beta:**
+
+- **Product use:** [`stack-selection.md`](../07-judgment/stack-selection.md) may recommend a beta framework only with the pre-1.0 risk named in the product ADR. Pin exact versions in the manifest and lockfile, and upgrade only through the vendor's published upgrade procedure; where none exists, re-read the docs pages the product relies on before each upgrade.
+- **Pack scope:** the pack README keeps a **Graduation to stable** section that names the stable-release signal for that framework and lists the official topics not yet distilled. Until they are distilled, an agent opens those pages on demand under rule 2 above.
+
+**Graduation trigger:** whenever a session opens a beta pack, check the signal its README names, such as the docs version header, the beta notice on the installation page, or the package registry. Once the vendor declares a stable line, graduate the pack in that same session, without waiting to be asked.
+
+**Graduation steps (one pull request):**
+
+1. **New slice:** add `<slug>-<stable line>/` from the stable docs, with use / stop / mistakes, and date the check.
+2. **Re-verify everything:** check every rule in `best-practices.md` and `quality.md`, and every beta-slice rule you carry forward, against the stable docs. Put each renamed or removed API in the new slice's `stop-using.md` with its replacement. Delete from the pack-level files any claim no stable page confirms ([SF-37](../DECISIONS.md#sf-37-nothing-enters-the-kit-without-a-trusted-relevant-and-current-source)). Leave the beta slice's own claims in place: they stay true for the beta line, sourced from the beta docs (see step 6).
+3. **Close the topic gap:** distill every topic in the README's not-yet-distilled list. Do security first (authentication, authorization, CSRF, sessions, rate limiting, hashing), then operations (migrations, queues, scheduling, errors and logging, caching, mail, file storage).
+4. **Record the stable contract** in `official-refs.md`: the version and support policy, how breaking changes are announced, the changelog or upgrade-guide URL, the package registry entry and the Context7 ID.
+5. **Re-mark:** pin the exact stable version in the README, drop the beta marker in the packs table, and raise the coverage score only after steps 1–4. Then add a CHANGELOG entry and run the pack's cold-reader check ([`ARCHITECTURE.md`](../ARCHITECTURE.md) § 5).
+6. **Keep the beta slice** as the upgrade guide while any product still runs 0.x. Title it as historical, with the date its claims were last checked against the beta docs. Products on the beta get an ADR proposal that uses the new slice's `stop-using.md` as their migration list; the product SRS still decides when they move.
 
 ## Adding the next technology
 
@@ -175,3 +197,5 @@ When the owner says they will **use / work on / build with** a technology (e.g. 
 | [`kotlin-multiplatform/`](kotlin-multiplatform/README.md) | [`kmp-2.2/`](kotlin-multiplatform/kmp-2.2/README.md) | [`quality.md`](kotlin-multiplatform/quality.md) | ✅ |
 | [`wordpress/`](wordpress/README.md) | [`wordpress-7.2/`](wordpress/wordpress-7.2/README.md) | [`quality.md`](wordpress/quality.md) | ✅ |
 | [`shopify-themes/`](shopify-themes/README.md) | [`shopify-themes-2026/`](shopify-themes/shopify-themes-2026/README.md) | [`quality.md`](shopify-themes/quality.md) | ✅ |
+| [`laravel-go/`](laravel-go/README.md) | [`laravel-go-0.x/`](laravel-go/laravel-go-0.x/README.md) | [`quality.md`](laravel-go/quality.md) | ✅ (beta) |
+| [`laravel-rust/`](laravel-rust/README.md) | [`laravel-rust-0.x/`](laravel-rust/laravel-rust-0.x/README.md) | [`quality.md`](laravel-rust/quality.md) | ✅ (beta) |

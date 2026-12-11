@@ -32,6 +32,9 @@ function h1(text) {
   return m ? m[1].trim() : "";
 }
 
+// Words too common to route on; "for" also matched inside words such as "format".
+const ROUTE_STOPWORDS = new Set(["and", "for", "the", "with", "from", "into", "this", "will", "what", "each", "when", "see"]);
+
 function triggersFrom(rel, title, extra = []) {
   const base = path.basename(rel, path.extname(rel));
   const parts = rel.split("/");
@@ -40,7 +43,7 @@ function triggersFrom(rel, title, extra = []) {
     [
       base.replace(/\.md$/, ""),
       slug,
-      ...title.toLowerCase().split(/[^a-z0-9+#.]+/i).filter((w) => w.length > 2),
+      ...title.toLowerCase().split(/[^a-z0-9+#.]+/i).filter((w) => w.length > 2 && !ROUTE_STOPWORDS.has(w)),
       ...extra,
     ]
       .map((s) => String(s).toLowerCase())
@@ -130,7 +133,7 @@ function routerTriggers() {
     map[key] = triggerPhrase
       .toLowerCase()
       .split(/[^a-z0-9+#.]+/)
-      .filter((w) => w.length > 3)
+      .filter((w) => w.length > 3 && !ROUTE_STOPWORDS.has(w))
       .slice(0, 12);
   }
   return map;
