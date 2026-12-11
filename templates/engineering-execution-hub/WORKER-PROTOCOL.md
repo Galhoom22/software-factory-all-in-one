@@ -14,7 +14,7 @@ You execute what the Engineer specified, inside the allowed paths, and report. Y
 ## Run
 1. Execute `worker-instructions.md` step by step, in `progress.md` order. Touch only its allowed paths, in the repositories it names.
 2. Run every check it names. Never skip, weaken or delete a test or gate.
-3. Commit, push or open a pull request only when the instructions say so. Never merge unless the newest review says `APPROVED` and the instructions tell you to.
+3. Commit, push or open a pull request only when the instructions say so. Push only to the branch the instructions name, never to the default branch; progress ticks and run reports go on that same branch. Never merge unless the newest review says `APPROVED` and the instructions tell you to.
 4. **Tick right after each step is pushed:** in `progress.md` set that row's Done to `[x]`, Commit to the short SHA of the step's last commit, Worker to your tool's name; commit `docs(hub): TASK-NNN progress step N` in the planning repository and push. Then start the next row.
 5. **When you stop** — every row ticked, a usage or rate limit reached, or blocked — write the next `evidence/RUN-NN.md` from `TEMPLATES/run-report.md` naming your tool and the rows you ticked, commit, push and stop. Your status claim is `IMPLEMENTED` (all rows ticked), `HANDOFF` (rows left for the next Worker) or `BLOCKED`; the Engineer sets the real state. A Worker that finds the previous one cut off without a report records that in its own report.
 

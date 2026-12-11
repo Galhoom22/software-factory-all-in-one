@@ -10,6 +10,17 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.45.1] - 2026-12-11
+
+### Added
+
+- `templates/engineering-execution-hub/WORKER-PROTOCOL.md`: Workers push only to the branch the instructions name, never to the default branch; progress ticks and run reports go on that same branch.
+- `06-LESSONS.md` (Git, CI, and Tooling): a Worker must push only to the branch the instructions name, never the default branch.
+
+### Changed
+
+- `06-LESSONS.md` ("A review finding is a claim…"): an absence claim in your own review needs the whole unfiltered block, never a filtered search.
+
 ## [2.45.0] - 2026-12-11
 
 ### Added
@@ -1081,7 +1092,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.45.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.45.1...HEAD
+[2.45.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.45.1
 [2.45.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.45.0
 [2.44.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.44.0
 [2.43.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.43.0
