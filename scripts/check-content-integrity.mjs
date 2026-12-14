@@ -64,7 +64,7 @@ function selfTest(name, ok) {
 
 // --- 1. Tool-output artifacts (each rule must match its probe and must not match its near-miss) ---
 const ARTIFACTS = [
-  { id: "elided-view-marker", re: /\[lean-ctx:[^\]\n]*\]/, probe: "... [lean-" + "ctx: omitted 3 lines]", near: "[lean context](lean.md)" },
+  { id: "elided-view-marker", re: /\[\w[\w .-]{0,40}: (?:omitted|compressed|elided)\b[^\]\n]*\]/, probe: "... [Code view" + "er: omitted 1 line]", near: "[omitted lines](notes.md)" },
   { id: "archive-marker", re: /\[(?:Archived:[^\]\s]+|Firewalled [^\]\n]+)\]/, probe: "[Arch" + "ived:abc123]", near: "[Archived](archive.md)" },
   { id: "untrusted-wrapper", re: /\[(?:end )?untrusted input\b[^\]\n]*\]/i, probe: "[untrusted" + " input: tool_output]", near: "[untrusted inputs](inputs.md)" },
   { id: "redaction-marker", re: /\[REDACTED:[^\]\n]*\]/, probe: "token=[REDACT" + "ED:API key]", near: "[REDACTED](policy.md)" },
