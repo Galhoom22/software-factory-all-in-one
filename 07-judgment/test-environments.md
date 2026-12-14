@@ -87,6 +87,7 @@ Find these before the first integration day: an integration that works locally p
 9. **Smoke every process before calling it up:** health endpoint, worker log, database extensions, and the heaviest binary actually doing its job (render one PDF).
 10. **Development mail catchers stay on `127.0.0.1`;** reach them through an SSH tunnel.
 11. **Write the update procedure** (pull, rebuild with renewed dependency volumes, migrate) into the product's `docs/DEPLOYMENT.md`.
+12. **A tunnel on a developer's machine** (a test backend reached through a tunnelling client): endpoint protection can block the client and move it to quarantine as a potentially unwanted application, which happened to a tunnelling client in a first-hand integration run. Install the client from its vendor, check its signature, and put the owner's step for a wrongly blocked file (one narrow exclusion for that file, per the antivirus vendor's documentation) in the runbook. Never disable the antivirus, and never let an agent change its settings. Source: Microsoft Learn, [Detect and block potentially unwanted applications](https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus) (checked 2026-12-14).
 
 ## 6. Operate the cloud account and host safely
 
