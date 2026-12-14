@@ -64,7 +64,7 @@ function selfTest(name, ok) {
 
 // --- 1. Tool-output artifacts (each rule must match its probe and must not match its near-miss) ---
 const ARTIFACTS = [
-  { id: "elided-view-marker", re: /\[lean-ctx:[^\]\n]*\]/, probe: "... [lean-" + "ctx: omitted 3 lines]", near: "[lean context](lean.md)" },
+  { id: "elided-view-marker", re: /\[\w[^\]\n:]*: (?:(?:omitted|compressed|elided) \d+ lines?|\d+ lines? (?:omitted|compressed|elided))\b[^\]\n]*\]/, probe: "... [Code view" + "er: omitted 1 line]", near: "[Note: omitted for brevity]" },
   { id: "archive-marker", re: /\[(?:Archived:[^\]\s]+|Firewalled [^\]\n]+)\]/, probe: "[Arch" + "ived:abc123]", near: "[Archived](archive.md)" },
   { id: "untrusted-wrapper", re: /\[(?:end )?untrusted input\b[^\]\n]*\]/i, probe: "[untrusted" + " input: tool_output]", near: "[untrusted inputs](inputs.md)" },
   { id: "redaction-marker", re: /\[REDACTED:[^\]\n]*\]/, probe: "token=[REDACT" + "ED:API key]", near: "[REDACTED](policy.md)" },
@@ -72,6 +72,7 @@ const ARTIFACTS = [
   { id: "view-header-line", re: /^[\w./-]+\.(?:md|mdc) \[\d+L\]$/m, probe: "README.md [21" + "0L]", near: "README.md [see below]" },
 ];
 for (const r of ARTIFACTS) selfTest(`artifact rule ${r.id}`, r.re.test(r.probe) && !r.re.test(r.near));
+selfTest("artifact rule elided-view-marker (counted form, long name)", ARTIFACTS[0].re.test("[too" + "l: 34 lines elided]") && ARTIFACTS[0].re.test("[mcp__server/read_" + "large_document: compressed 3 lines]"));
 
 // --- Code mask (CommonMark): fenced blocks (same fence char, closing run at least as long, no info
 // string) and indented blocks (4+ spaces after a blank line, outside lists — list continuation stays live).
