@@ -242,7 +242,7 @@
         "gate",
         "stage"
       ],
-      "token_estimate": 12565,
+      "token_estimate": 12823,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "02-DELIVERY.md",
@@ -266,6 +266,7 @@
         "07-judgment/api-design.md",
         "07-judgment/cross-surface-compatibility.md",
         "07-judgment/api-readiness.md",
+        "07-judgment/ai-engineering.md",
         "templates/docs/learning-from-mistakes/laravel-serve-strips-compose-env.md",
         "templates/docs/DOCKER.md",
         "templates/docs/learning-from-mistakes/docker-image-drift-from-lockfile.md",
@@ -279,7 +280,6 @@
         "templates/implementation/github-actions",
         "07-judgment/competitor-recon.md",
         "07-judgment/integration-engineering.md",
-        "07-judgment/ai-engineering.md",
         "07-judgment/delegation.md",
         "07-judgment/verification-engineering.md",
         "07-judgment/context7-docs.md",
@@ -358,7 +358,7 @@
         "probabilistic",
         "systems"
       ],
-      "token_estimate": 4350,
+      "token_estimate": 5347,
       "dependencies": [
         "07-judgment/ai-system-design.md",
         "07-judgment/enterprise-system-design.md",
@@ -1694,7 +1694,7 @@
         "throwaway",
         "hosts"
       ],
-      "token_estimate": 5594,
+      "token_estimate": 5787,
       "dependencies": [
         "09-CI-CD.md",
         "07-judgment/threat-modeling.md",
