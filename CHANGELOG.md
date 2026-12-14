@@ -10,6 +10,21 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.46.0] - 2026-12-14
+
+### Added
+
+- `07-judgment/ai-engineering.md` § Structured output on hosted open models: forbid empty answers in the schema; an output-token cap on every agent with a test that checks it; JSON arrays (never numbered lines) for item-by-item transforms; code copies factual fields and restores dropped items, while the model rewrites prose only; shaping happens before admission and only removes model text or restores source text; each validator relaxation ships with its attack test; a live probe of every AI feature in each locale before a journey is called ready; free-tier quotas treated as a test budget. Professional-bar checklist line added.
+- `06-LESSONS.md` (Implementation): AI that is green on fakes is not live-ready, with its prevention.
+- `07-judgment/test-environments.md` § 5 step 12: a tunnelling client on a developer machine can be quarantined by endpoint protection; install from the vendor, check the signature, and put the owner's narrow-exclusion step in the runbook, never disabling the antivirus.
+- `06-LESSONS.md` (Git, CI, and Tooling): a document that says CI runs a check must point at the CI step that runs it.
+
+### Changed
+
+- `07-judgment/ai-engineering.md` (free-tier quota row): the daily allocation is per provider account, so the live acceptance run gets an account nothing else uses (or a paid tier with a spend cap) and one cheap call before it starts; pricing source added.
+
+### Fixed
+
 ## [2.45.1] - 2026-12-11
 
 ### Added
@@ -1092,7 +1107,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.45.1...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.46.0...HEAD
+[2.46.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.46.0
 [2.45.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.45.1
 [2.45.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.45.0
 [2.44.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.44.0

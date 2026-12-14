@@ -79,6 +79,23 @@ When coaches, reminders, quiet hours, or ladders depend on calendar time: all pr
 
 When the product ships a non-English locale (especially Arabic): keep a **fixed fictional** eval set that covers MSA vs allowed dialects, term translation, and any diacritic policy — not only English-shaped cases. Prefer deterministic asserts; if an LLM judge is used, calibrate it, **scope verdict flags** to the item categories they apply to, put reason before score, and keep a **human spot-check** as final over the judge for disputed items. Record results without real learner data. Pair with [`languages/`](../languages/README.md) packs (Arabic § Mixed Arabic–Latin display for rendering).
 
+### Structured output on hosted open models
+
+Fakes prove the plumbing, not the provider. These rules come from a live integration where every AI feature passed with fakes and then failed on the real provider:
+
+| Rule | Why |
+|------|-----|
+| **Forbid the empty answer in the schema.** Every list the product needs gets `minItems: 1`; type and category fields get an `enum`. | Open models often return the shortest valid answer (`[]`) in under a second. It passes the schema and fails admission every time. |
+| **Set the output-token cap on every agent, and keep a test that checks each one declares it.** | Some providers default to a few hundred output tokens. The JSON is cut mid-string, parses as empty, and looks like a model failure. |
+| **Item-by-item transforms send a JSON array and require the same count back.** Never send numbered lines. | Models copy the `1.` prefixes into their answers, which breaks token-equality checks (numbers, placeholders). |
+| **Facts pass through; prose gets rewritten.** Deterministic code copies factual fields (skills, degrees, certificates, dates) verbatim, and restores any source item the model left out. The model rewrites only prose. | Models embellish facts ("proficient in X, a leading framework") and drop items they consider irrelevant. Prompting reduces this; only code removes it. |
+| **Shape before admission, never after.** Drop rows that cite the wrong kind of source, restore omitted items, then validate. Shaping may only remove model text or restore source text, never add wording. | What gets stored is then exactly what was validated, including ratios such as content preservation. |
+| **Each validator relaxation ships with the attack test that must still fail.** Compare identity after the product's normalizer (case, optional diacritics), but keep symbols that carry meaning (C++ vs C#). A language check may exempt only text copied unchanged from its source. | Strict byte checks reject valid output (an Arabic title without its optional diacritic). A broad exemption lets through the translation it exists to block. |
+| **Probe every AI feature live in each product locale before calling a journey ready, and probe each fix live before merging it.** Use the real data shapes, with fictional data only. | Provider behaviour (defaults, refusals, script mixing) exists only on the live path. |
+| **Treat the free-tier quota as a test budget.** Evals and probes share the daily allocation with the final live run: run small batches, keep a reserve, and know the reset time. The allocation is per provider account, so give the live acceptance run an account no other environment or person uses (or a paid tier with a spend cap), and make one cheap call before starting the run. Check that a candidate model is still served before evaluating it. | One afternoon of probing can use up a daily allocation and block the verification it was meant to unblock; another consumer of the same account can spend it before the run even starts. Retired model IDs answer with an error such as HTTP 410. |
+
+Sources: Cloudflare Workers AI [JSON Mode](https://developers.cloudflare.com/workers-ai/features/json-mode/) (schema adherence is not guaranteed, no streaming) and the [model page](https://developers.cloudflare.com/workers-ai/models/llama-3.3-70b-instruct-fp8-fast/) for the 256-token `max_tokens` default (both checked 2026-12-13), and the [Workers AI pricing page](https://developers.cloudflare.com/workers-ai/platform/pricing/) for the per-account daily allocation that resets at 00:00 UTC (checked 2026-12-14). The other rows record a first-hand live integration on that provider, and the rules apply to any provider: verify each provider's own pages.
+
 ## Provider defaults that break the rules above
 
 A provider's defaults can quietly undo a pin, a privacy rule or a secret. Check each of these on the provider's official pages when you choose it, and again when the plan or the model changes. Record what you find in product `docs/AI.md`.
@@ -133,6 +150,7 @@ Sources: Gemini API [model deprecations](https://aistudio.google.com/docs/deprec
 - [ ] Practice level + admission rule for new side effects
 - [ ] Model/prompt/index pins recorded, with each model's shutdown date; tier data terms, default server-side storage checked; no device-direct session without a threat model (§ Provider defaults)
 - [ ] Fictional golden eval or assert smoke run this change (evidence linked)
+- [ ] Structured output: non-empty schema, explicit output cap, facts copied by code, every AI feature probed live in each locale before ready (§ Structured output on hosted open models)
 - [ ] Untrusted retrieval/tool text cannot silently gain write authority
 - [ ] Day summary records AI engineering evidence or N/A
 - [ ] If demos/CI need offline AI: live/record/replay + missing-recording fail-closed (or honest N/A)
