@@ -10,6 +10,13 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
+## [2.46.1] - 2026-12-14
+
+### Changed
+
+- `scripts/check-content-integrity.mjs` rule `elided-view-marker` now catches any tool's counted elision marker (`[<tool name>: omitted N line(s)]` or `[<tool name>: N line(s) elided]`) instead of one tool's, and ordinary notes such as `[Note: omitted for brevity]` stay valid, so a correct seeded repository stays green (patch); `templates/implementation/scripts/review-failover.test.mjs` checks the same generic marker.
+- `06-LESSONS.md` (skills and MCP servers on today's stables): no single tool named; the rebuild hint is generic.
+
 ## [2.46.0] - 2026-12-14
 
 ### Added
@@ -1107,7 +1114,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.46.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.46.1...HEAD
+[2.46.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.46.1
 [2.46.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.46.0
 [2.45.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.45.1
 [2.45.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.45.0

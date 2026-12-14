@@ -1554,8 +1554,8 @@ test("PR #95 review fixes: shared evidence, final section, sibling block, invent
   assert.match(publishYml, /ai-review-failover-publish-\$\{\{ needs\.publish\.outputs\.former_head_sha \}\}/);
   assert.doesNotMatch(reviewYml, /path: \$\{\{ steps\.claude\.outputs\.execution_file \}\}/);
   assert.match(publishYml, /types: \[requested, completed\]/);
-  assert.doesNotMatch(reviewYml, /lean-ctx: omitted|\.yml \[\d+L\]/);
-  assert.doesNotMatch(publishYml, /lean-ctx: omitted|\.yml \[\d+L\]/);
+  assert.doesNotMatch(reviewYml, /: (?:(?:omitted|compressed|elided) \d+ lines?|\d+ lines? (?:omitted|compressed|elided))\b|\.yml \[\d+L\]/);
+  assert.doesNotMatch(publishYml, /: (?:(?:omitted|compressed|elided) \d+ lines?|\d+ lines? (?:omitted|compressed|elided))\b|\.yml \[\d+L\]/);
 });
 
 test("dispatch publication does not attach an unknown or moved SHA to the live head", async () => {
