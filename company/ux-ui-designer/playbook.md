@@ -8,7 +8,7 @@
 4. **Write the words with the layout.** Labels say what happens ("Delete invoice", not "OK"); errors say what went wrong and how to fix it; no blame, no jargon. Copy is part of the design, not filler.
 5. **Build from tokens and components.** Colors, type, spacing, radius and motion come from the design system; a new one-off value is a design-system decision, not a local tweak.
 6. **Design for every user:** keyboard-only, screen reader, 200 % zoom, reduced motion, colour-blind, the smallest supported width, every shipped language and direction (right-to-left mirrors layout, not numbers or code).
-7. **Test with people, then fix.** Walk the clickable prototype with a few target users or at least a heuristic review against the ten heuristics; record what confused them and change the design.
+7. **Test with people, then fix.** Walk the clickable prototype with a few target users or at least a heuristic review against the ten heuristics; record what confused them and change the design. When one critique → polish pass did not settle an owner's complaint, or a redesign must prove it beats the old one, run a [design hill-climb](../../07-judgment/design-hill-climb.md).
 8. **Hand over a contract, not a picture:** states, spacing, behavior on resize, focus order, motion timing and the data each element needs.
 
 ## Quality bar

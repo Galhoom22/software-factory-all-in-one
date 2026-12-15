@@ -127,7 +127,7 @@ Then Lighthouse on a few screens (accessibility and SEO). The crawl's expected r
 
 1. Plan the screen and its states (`/impeccable shape` or a short written plan).
 2. Build it from the starter kit and the design tokens; add it to `screens.ts`, `flows.ts`, and the README Screen Index.
-3. Review: `critique`, `audit`, `harden` (every text direction in scope, long content, edge states), `polish`.
+3. Review: `critique`, `audit`, `harden` (every text direction in scope, long content, edge states), `polish`. If the screen still looks wrong to the owner, or it is a launch screen with a stated quality bar, run a [design hill-climb](07-judgment/design-hill-climb.md): independent judges score it, and only changes that win a blind comparison are kept.
 4. Run the checks, then walk the flow it belongs to as the user ([`01-STEPS.md`](01-STEPS.md) step 16).
 
 ### Landing Page

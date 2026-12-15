@@ -4,6 +4,16 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.48.0] - 2026-12-15
+
+### Added
+
+- `07-judgment/design-hill-climb.md`: measured UI improvement. Deterministic gates run first; independent image-capable judges from another model family score agreed criteria; a double baseline sets the noise floor; a change is kept only when a strict majority prefers it in a blind A/B comparison and no score falls past the noise, otherwise it is reverted. Pauses after two lost rounds, stops at a bar of 9 or after four rounds, needs zero new paid spend by default and no personal data in screenshots. The router, `03-PROTOTYPE.md` § Screen Workflow and the UX/UI designer playbook trigger it when a screen must get measurably better.
+
+### Changed
+
+- `templates/engineering-execution-hub/WORKER-PROTOCOL.md`: parked work is reverted on the working branch, never reset or force-pushed; `BLOCKED` wins over `HANDOFF` when any row is parked; the Startup and Run stop conditions remain valid stops.
+
 ## [2.47.0] - 2026-12-15
 
 ### Added
@@ -1120,7 +1130,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.47.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.48.0...HEAD
+[2.48.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.48.0
 [2.47.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.47.0
 [2.46.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.46.1
 [2.46.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.46.0
