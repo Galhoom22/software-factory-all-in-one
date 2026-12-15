@@ -2,7 +2,7 @@
   "version": 1,
   "generated_by": "scripts/build-manifest.mjs",
   "decision": "SF-58",
-  "entry_count": 273,
+  "entry_count": 274,
   "entries": [
     {
       "path": "00-USAGE.md",
@@ -144,11 +144,12 @@
         "gate",
         "stage"
       ],
-      "token_estimate": 4137,
+      "token_estimate": 4197,
       "dependencies": [
         "02-DELIVERY.md",
         "09-CI-CD.md",
         "07-judgment/competitor-recon.md",
+        "07-judgment/design-hill-climb.md",
         "01-STEPS.md"
       ]
     },
@@ -908,6 +909,28 @@
       ]
     },
     {
+      "path": "07-judgment/design-hill-climb.md",
+      "category": "judgment",
+      "slug": "design-hill-climb",
+      "title": "Judgment — design hill-climb (measured UI improvement)",
+      "triggers": [
+        "design-hill-climb",
+        "judgment",
+        "design",
+        "hill",
+        "climb",
+        "measured",
+        "improvement"
+      ],
+      "token_estimate": 2315,
+      "dependencies": [
+        "03-PROTOTYPE.md",
+        "07-judgment/verification-engineering.md",
+        "07-judgment/playwright-e2e.md",
+        "07-judgment/agent-skills.md"
+      ]
+    },
+    {
       "path": "07-judgment/design-patterns.md",
       "category": "judgment",
       "slug": "design-patterns",
@@ -1417,7 +1440,7 @@
         "router",
         "trigger"
       ],
-      "token_estimate": 3471,
+      "token_estimate": 3564,
       "dependencies": [
         "07-judgment/verification-engineering.md",
         "07-judgment/context-window.md",
