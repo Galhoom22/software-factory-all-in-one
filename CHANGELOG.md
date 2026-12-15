@@ -4,6 +4,12 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.48.1] - 2026-12-15
+
+### Added
+
+- `06-LESSONS.md`: "recent account payments have failed" can mean the free Actions minutes ran out. Read the billing usage API first, then keep CI inside the allowance with path-filtered heavy jobs, a prose-only skip and a Docker layer cache.
+
 ## [2.48.0] - 2026-12-15
 
 ### Added
@@ -1130,7 +1136,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.48.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.48.1...HEAD
+[2.48.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.48.1
 [2.48.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.48.0
 [2.47.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.47.0
 [2.46.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.46.1
