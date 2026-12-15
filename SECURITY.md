@@ -2,12 +2,14 @@
 
 ## Supported versions
 
-This repository is a **method + templates** kit (Markdown, scripts, CI skeletons). Only the default branch (`main`) is supported.
+This repository is a **method + templates** kit (Markdown, scripts, CI skeletons), published to npm as `software-factory-all-in-one`. Fixes ship as a new release; tags are never moved.
 
 | Version | Supported |
 |---------|-----------|
+| The latest release (npm `@latest`, [GitHub releases](https://github.com/Galhoom22/software-factory-all-in-one/releases/latest)) | Yes |
 | `main`  | Yes       |
-| other branches / forks | Best-effort |
+| Older releases | No: update the vendored copy with `npx software-factory-all-in-one@latest update <product-repo>` and read [`CHANGELOG.md`](CHANGELOG.md) |
+| Other branches / forks | Best-effort |
 
 ## What counts as a security issue here
 

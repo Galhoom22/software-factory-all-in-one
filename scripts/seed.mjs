@@ -102,6 +102,8 @@ function listFiles(dir, base = dir, out = []) {
 function templateTarget(rel) {
   if (rel === "AGENTS.template.md") return "AGENTS.md";
   if (rel === "LICENSE.template") return "LICENSE";
+  // npm never publishes a file named .gitignore, so the template ships without the dot.
+  if (rel === "gitignore.template") return ".gitignore";
   if (rel.startsWith("cursor-rules/")) return `.cursor/rules/${rel.slice("cursor-rules/".length)}`;
   if (rel.startsWith("codex/")) return `.codex/${rel.slice("codex/".length)}`;
   if (rel === "agent-discovery/README.md") return null;
@@ -115,6 +117,9 @@ function planTemplates(kitRoot) {
     .map((rel) => ({ from: path.join(kitRoot, "templates", rel), dest: templateTarget(rel) }))
     .filter((p) => p.dest);
 }
+
+// npm publishes the kit's own .gitignore as .npmignore; the vendored copy gets its real name back.
+const vendoredName = (rel) => (rel === ".npmignore" ? ".gitignore" : rel);
 
 function copy(from, to) {
   if (DRY) return;
@@ -137,7 +142,7 @@ function report(lines) {
     const conflicts = [...new Set([...plan.map((p) => conflictAt(target, p.dest)), conflictAt(target, `${KIT_DIR}/README.md`)].filter(Boolean))];
     if (conflicts.length) die(`refusing to overwrite existing files in ${target}:\n  - ${conflicts.join("\n  - ")}`);
     const kitFiles = listFiles(KIT);
-    for (const rel of kitFiles) copy(path.join(KIT, rel), path.join(vendored, rel));
+    for (const rel of kitFiles) copy(path.join(KIT, rel), path.join(vendored, vendoredName(rel)));
     for (const p of plan) copy(p.from, path.join(target, p.dest));
     report([
       `seeded ${target}`,
@@ -183,7 +188,7 @@ function report(lines) {
       const staged = `${vendored}.new-${stamp}`;
       const backup = `${vendored}.old-${stamp}`;
       try {
-        for (const rel of kitFiles) copy(path.join(KIT, rel), path.join(staged, rel));
+        for (const rel of kitFiles) copy(path.join(KIT, rel), path.join(staged, vendoredName(rel)));
       } catch (err) {
         fs.rmSync(staged, { recursive: true, force: true });
         die(`could not stage the new kit (${err.message}); the installed kit is unchanged`);

@@ -243,7 +243,7 @@
         "gate",
         "stage"
       ],
-      "token_estimate": 13267,
+      "token_estimate": 13420,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "02-DELIVERY.md",

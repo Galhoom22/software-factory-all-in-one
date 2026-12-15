@@ -1,6 +1,6 @@
 # {{HARNESS}} — agent harness pack
 
-Copy this file to `agents/<slug>/README.md` and fill it from the vendor's **official** docs, re-verified today (memory is not evidence). Keep the pack to this one file until it passes about 150 lines; then grow it into a folder ([`ARCHITECTURE.md`](../../ARCHITECTURE.md) § 5).
+Copy this file to `agents/<slug>/README.md` and fill it from the vendor's **official** docs, re-verified today (memory is not evidence). Keep the pack to this one file until it passes about 150 lines; then grow it into a folder.
 
 **Pinned slice:** {{SLICE}} (checked {{YYYY-MM-DD}})
 **Official home:** {{OFFICIAL_DOCS_URL}}

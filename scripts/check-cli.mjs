@@ -142,5 +142,16 @@ if (/technologies\/dotnet(-maui)?\/README\.md/.test(routedPaths("point DNS for a
   fail('route "point DNS for api.example.net ..." matched a .NET pack through a domain name');
 }
 
+// npm silently drops files (any .gitignore below the root), so every tracked file must ship in the tarball.
+const tracked = spawnSync("git", ["ls-files"], { cwd: KIT, encoding: "utf8" });
+if (tracked.status === 0 && tracked.stdout.trim()) {
+  // One command string: Windows needs the shell for npm.cmd, and Node deprecates args arrays with shell.
+  const pack = spawnSync("npm pack --dry-run --json --ignore-scripts", { cwd: KIT, encoding: "utf8", shell: true });
+  if (pack.status !== 0) fail(`npm pack --dry-run failed:\n${pack.stderr}`);
+  const shipped = new Set(JSON.parse(pack.stdout)[0].files.map((f) => f.path));
+  const dropped = tracked.stdout.trim().split("\n").filter((f) => !shipped.has(f));
+  if (dropped.length) fail(`npm would not publish: ${dropped.join(", ")} — rename the file (npm never ships .gitignore below the root)`);
+}
+
 fs.rmSync(tmp, { recursive: true, force: true });
-console.log("check-cli: ok (help, init --dry-run, doctor, mcp tools/list, route_task word matching)");
+console.log("check-cli: ok (help, init --dry-run, doctor, mcp tools/list, route_task word matching, npm tarball complete)");

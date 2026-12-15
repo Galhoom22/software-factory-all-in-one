@@ -15,7 +15,7 @@ software-factory-all-in-one/agents/
   <harness>/README.md    ← one file per harness: pin, official refs, drive-craft, use / stop / mistakes
 ```
 
-A pack grows into more files only when its single README passes about 150 lines ([`ARCHITECTURE.md`](../ARCHITECTURE.md) § 5).
+A pack grows into more files only when its single README passes about 150 lines.
 
 ## How agents must use a pack
 

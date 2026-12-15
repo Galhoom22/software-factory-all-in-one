@@ -75,7 +75,8 @@ for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => { restore()
 // shell on Windows so npm/npx/composer .cmd shims resolve; quote so a path with spaces stays one argument.
 // The command comes from the reviewer, not from the diff.
 const shell = process.platform === "win32";
-const quote = (a) => (shell && /[\s"]/.test(a) ? `"${a.replace(/"/g, '\\"')}"` : a);
+// Windows argv rules: backslashes before a quote, and trailing ones before the closing quote, are doubled.
+const quote = (a) => (shell && /[\s"]/.test(a) ? `"${a.replace(/(\\*)"/g, '$1$1\\"').replace(/(\\+)$/, "$1$1")}"` : a);
 const runTest = () => spawnSync(quote(command[0]), command.slice(1).map(quote), { stdio: "inherit", shell });
 // 130/143 = a runner that caught Ctrl+C / SIGTERM and exited 128+signal: not a test result.
 const interrupted = (r) => r.error || r.signal || r.status === null || r.status === 130 || r.status === 143;

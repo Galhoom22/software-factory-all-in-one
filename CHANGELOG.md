@@ -4,6 +4,24 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.48.2] - 2026-12-15
+
+### Fixed
+
+- Products seeded from npm (`npx software-factory-all-in-one init`) had no `.gitignore`, so `.env` files were not ignored: npm never publishes a file named `.gitignore`. The template is now `templates/gitignore.template` and seeding writes it as `.gitignore`; the vendored kit gets its own `.gitignore` back instead of `.npmignore`, so `doctor`'s structure check passes. `doctor` fails a product with no `.gitignore` and says how to fix it; if you seeded from npm before 2.48.2, first update the vendored kit (`npx software-factory-all-in-one@latest update <product-repo>`, which brings the template), then copy `software-factory-all-in-one/templates/gitignore.template` to `.gitignore`.
+- `check-cli.mjs` fails when `npm pack` would drop a tracked file; `check-seed.mjs` asserts the seeded `.gitignore` ignores `.env`.
+- CodeQL findings: the changelog link check escapes the whole version name in its pattern; the `prove-test.mjs` template quotes Windows arguments by the argv parsing rules (backslashes before a quote and at the end are doubled), so a path ending in `\` stays one argument.
+- `technologies/dotnet/official-refs.md` no longer promises packs "later" (ASP.NET Core has its pack); `agents/` no longer cites a size rule that `ARCHITECTURE.md` § 5 does not contain.
+
+### Changed
+
+- `SECURITY.md`: the latest npm release and `main` are supported; older releases update with `npx software-factory-all-in-one@latest update`.
+- `README.md`: a live CI status badge.
+
+### Added
+
+- `06-LESSONS.md`: npm never publishes a file named `.gitignore`.
+
 ## [2.48.1] - 2026-12-15
 
 ### Added
@@ -1136,7 +1154,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.48.1...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.48.2...HEAD
+[2.48.2]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.48.2
 [2.48.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.48.1
 [2.48.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.48.0
 [2.47.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.47.0

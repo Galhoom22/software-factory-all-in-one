@@ -8,6 +8,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const playbookRoot = path.resolve(__dirname, "..");
@@ -813,11 +814,11 @@ if (!HIDDEN_CHAR.test(`a${chr(0x200b)}b`) || !HIDDEN_CHAR.test(chr(0x202e)) || H
     const content = after.slice(0, next < 0 ? after.length : next).filter((l) => !/^\[[^\]]+\]:\s*\S/.test(l));
     if (!content.join("\n").trim()) fail(`CHANGELOG.md section ${v.name} is empty`);
   });
-  if (versions.length && !new RegExp(`^\\[Unreleased\\]: https://\\S+/compare/v${versions[0].name.replace(/\./g, "\\.")}\\.\\.\\.HEAD$`, "m").test(cl)) {
+  if (versions.length && !new RegExp(`^\\[Unreleased\\]: https://\\S+/compare/v${escapeRegExp(versions[0].name)}\\.\\.\\.HEAD$`, "m").test(cl)) {
     fail(`CHANGELOG.md [Unreleased] must compare from the newest release: …/compare/v${versions[0].name}...HEAD`);
   }
   for (const h of heads) {
-    const ref = new RegExp(`^\\[${h.name.replace(/\./g, "\\.")}\\]: https://`, "m");
+    const ref = new RegExp(`^\\[${escapeRegExp(h.name)}\\]: https://`, "m");
     if (!ref.test(cl)) fail(`CHANGELOG.md is missing the link reference for [${h.name}]`);
   }
 }

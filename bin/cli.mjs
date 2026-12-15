@@ -150,6 +150,9 @@ function cmdDoctor(argv) {
         issues.push(`${f} still contains {{PLACEHOLDERS}} — replace them`);
       }
     }
+    if (!fs.existsSync(path.join(root, ".gitignore"))) {
+      issues.push(`missing .gitignore (.env files are not ignored) — run "npx software-factory-all-in-one@latest update ${root}", then copy ${path.join(root, KIT_DIR, "templates", "gitignore.template")} to ${path.join(root, ".gitignore")}`);
+    }
     if (!fs.existsSync(path.join(root, "my-project-requirements.md"))) {
       notes.push("my-project-requirements.md not found — create it to activate planning (00-USAGE)");
     }
