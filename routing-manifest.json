@@ -115,7 +115,7 @@
         "gate",
         "stage"
       ],
-      "token_estimate": 2648,
+      "token_estimate": 2856,
       "dependencies": [
         "03-PROTOTYPE.md",
         "07-judgment/test-environments.md",
@@ -242,7 +242,7 @@
         "gate",
         "stage"
       ],
-      "token_estimate": 12819,
+      "token_estimate": 13059,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "02-DELIVERY.md",
