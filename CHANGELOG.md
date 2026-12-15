@@ -4,11 +4,17 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.47.0] - 2026-12-15
+
 ### Added
+
+- `06-LESSONS.md`: retarget a stacked pull request before its base branch is deleted (a deleted base closes the child PR).
+- `06-LESSONS.md`: a SQLite test suite hides PostgreSQL semantics (case-sensitive `LIKE`, strict casts); match with `LOWER(column) LIKE`, skip placeholder lookups, assert query shape, run CI on the production engine.
 
 ### Changed
 
-### Fixed
+- `templates/engineering-execution-hub/WORKER-PROTOCOL.md`: a Worker never stops early. Open choices are decided by the task's sources and recorded; a failing row is parked on a `wip/` branch while the run continues; the Worker self-reviews its diff against production before reporting. `wip/` branches are authorized by the protocol, rows that depend on a parked row wait, parked work is resumed, waiting for a check a row requires is allowed, an existing test is updated only when the behaviour it asserts changes, and a business fact no source gives parks its row instead of being invented. Only a hard-rule conflict or missing access stops a run.
+- `02-DELIVERY.md`: the owner sets the time of integration testing (after one actor, several or all); it no longer gates the next actor. An actor is done when it is built, verified by checks, CI and review, merged and closed in the tracker; production still waits for integration testing. The integration-test card is tracked apart from the actor's list and does not count against done.
 
 ## [2.46.1] - 2026-12-14
 
@@ -1114,7 +1120,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.46.1...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.47.0...HEAD
+[2.47.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.47.0
 [2.46.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.46.1
 [2.46.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.46.0
 [2.45.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.45.1
