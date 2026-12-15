@@ -63,6 +63,8 @@ function seededGates(repo, label) {
   const list = (ci.match(/for f in ([^;]+); do/) || [null, ""])[1].trim().split(/\s+/).filter(Boolean);
   const missing = list.filter((f) => !fs.existsSync(path.join(repo, f)));
   check(`${label}: template CI required docs (${list.length})`, fact(list.length > 0 && !missing.length, `missing: ${missing.join(", ") || "(list not found)"}`));
+  const ignore = fs.existsSync(path.join(repo, ".gitignore")) ? fs.readFileSync(path.join(repo, ".gitignore"), "utf8") : "";
+  check(`${label}: root .gitignore ignores .env`, fact(/^\.env$/m.test(ignore), ".gitignore missing or does not list .env"));
   const req = fs.readFileSync(path.join(repo, "requirements.md"), "utf8");
   check(`${label}: governing product rules section`, fact(/^## [0-9]+\. Governing Product Rules/m.test(req), "requirements.md lacks the section"));
   check(`${label}: product-coordinate integrity`, node(KIT, "scripts/check-content-integrity.mjs", "--root", repo, "--product"));

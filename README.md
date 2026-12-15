@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/Galhoom22/software-factory-all-in-one/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Galhoom22/software-factory-all-in-one?style=flat-square" /></a>
+  <a href="https://github.com/Galhoom22/software-factory-all-in-one/actions/workflows/ci.yml"><img alt="Factory CI" src="https://img.shields.io/github/actions/workflow/status/Galhoom22/software-factory-all-in-one/ci.yml?branch=main&style=flat-square&label=CI" /></a>
   <a href="https://www.npmjs.com/package/software-factory-all-in-one"><img alt="npm version" src="https://img.shields.io/npm/v/software-factory-all-in-one?style=flat-square" /></a>
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square" /></a>
   <a href="coverage/README.md"><img alt="Craft coverage" src="https://img.shields.io/badge/craft_coverage-~90%25-38bdf8?style=flat-square" /></a>
