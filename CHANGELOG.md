@@ -4,6 +4,30 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.49.0] - 2026-12-16
+
+### Fixed
+
+- **The MCP server now works with real MCP clients.** It framed messages with `Content-Length` headers, but the MCP stdio transport is one JSON-RPC message per line, so Claude Code, Cursor and Codex got no answer unless the undocumented `--ndjson` flag was passed. It now speaks newline-delimited JSON only, answers a parse error or an invalid request (`null`, no `jsonrpc: "2.0"`, no `method`, a bad `id`) with a JSON-RPC error and keeps serving (an error whose request id is unknown omits `id`, since MCP types it `string | number`), never replies to a notification, accepts JSON-RPC batches as the `2025-03-26` revision requires, echoes the client's protocol version when it supports it (`2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05`) and otherwise answers its latest, and reports the kit's real version from `package.json` instead of a hard-coded `2.38.0`. `check-cli.mjs` now drives the server with spec framing and asserts the negotiation, the version, batches and malformed input. No client configuration changes.
+- `sfaio init --in-place <dir>` ignored `<dir>` and ran the seed script of the CLI's own kit copy, so it would convert that copy (an npm cache or another clone) instead of the named template clone. It now runs the named clone's own `scripts/seed.mjs` and refuses a folder without one; `check-seed.mjs` covers it.
+- The workflow-injection gate decodes quoted YAML scalars before scanning, so `run: 'echo "${{ format(''{{{0}}}'', github.event.issue.title) }}"'` is flagged (backlog K4).
+- `templates/implementation/github-actions/review-failover.yml`: `anthropics/claude-code-action` moved from v1.0.294 to v1.0.298 (SHA verified against the release tag on 2026-12-16).
+- `technologies/README.md`: the hand-written slug list named a `postgresql` pack that does not exist and missed `csharp`, `dotnet`, `kotlin`, `rust` and `typescript`; the naming rules now state the pattern and point at the gated pack tree.
+- `technologies/_pack-template/` shipped only its README, so copying it (as `technologies/README.md` says to) gave an invalid pack. It now ships every required file with placeholders (`slug-version/` holds the slice files), and `check-structure.mjs` fails if the template ever lacks a file a pack needs.
+- `06-LESSONS.md`: two lessons filed under Windows moved to Working With AI Agents, the embedding-model lesson moved to Implementation, and two near-duplicate pairs (AI paths; Pareto 20%) merged into one lesson each.
+
+### Changed
+
+- Deploy hook secrets in `09-CI-CD.md` and the implementation workflow templates are host-neutral: `DEPLOY_HOOK_STAGING` and `DEPLOY_HOOK_PRODUCTION` (were `FORGE_DEPLOY_HOOK_*`). Products that copied the old names keep working; rename the secret and the workflow reference together if you want the new names.
+- The day loop and CD docs say "error tracker (e.g. Sentry)" instead of naming one vendor as the default.
+- Template placeholders all use `{{UPPER_SNAKE}}` (`[Product]`, `{{MONTH YEAR}}`, `{{YES/NO}}`, `{{SCREEN IDS}}` and others were renamed), so every blank is found by the same search `doctor` uses. Products already seeded are untouched.
+
+### Added
+
+- `check-structure.mjs`: one SHA per action across the kit's own and template workflows (Dependabot only bumps the kit's own, so a bump now fails CI until every copy moves); template placeholders must be `{{UPPER_SNAKE}}`; the AI-agent atlas fails a harness section placed after Cross-cutting, where the rollup silently left it out.
+- `check-requirements-activation.mjs`: a self-test that every needle list belongs to a required file (SF-15).
+- `06-LESSONS.md`: test a protocol with the spec's framing, not your own; a CLI must act on the argument it accepts; dependency bots update only the files they watch.
+
 ## [2.48.2] - 2026-12-15
 
 ### Fixed
@@ -1154,7 +1178,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.48.2...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.49.0...HEAD
+[2.49.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.49.0
 [2.48.2]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.48.2
 [2.48.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.48.1
 [2.48.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.48.0

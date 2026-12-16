@@ -58,6 +58,12 @@ const packDirs = fs
   .map((d) => d.name)
   .sort();
 
+const PACK_FILES = ["README.md", "official-refs.md", "best-practices.md", "quality.md"];
+const SLICE_FILES = ["use-these.md", "stop-using.md", "common-mistakes.md"];
+// The template is copied to start a pack, so it must ship every file a pack needs (slice folder: slug-version/).
+for (const f of [...PACK_FILES, ...SLICE_FILES.map((x) => `slug-version/${x}`)]) {
+  if (!exists(path.join(techRoot, "_pack-template", f))) fail(`technologies/_pack-template/ missing ${f} — a copied template would not be a valid pack`);
+}
 const techReadme = read(path.join(techRoot, "README.md"));
 for (const slug of packDirs) {
   if (!techReadme.includes(`technologies/${slug}/`) && !techReadme.includes(`[\`${slug}/\`]`)) {
@@ -65,7 +71,7 @@ for (const slug of packDirs) {
   }
 
   const packDir = path.join(techRoot, slug);
-  for (const req of ["README.md", "official-refs.md", "best-practices.md", "quality.md"]) {
+  for (const req of PACK_FILES) {
     if (!exists(path.join(packDir, req))) {
       fail(`technologies/${slug}/ missing ${req}`);
     }
@@ -92,7 +98,7 @@ for (const slug of packDirs) {
       fail(`technologies/${slug}/ has no version-slice directory`);
     } else {
       for (const slice of anySlice) {
-        for (const f of ["use-these.md", "stop-using.md", "common-mistakes.md"]) {
+        for (const f of SLICE_FILES) {
           if (!exists(path.join(packDir, slice.name, f))) {
             fail(`technologies/${slug}/${slice.name}/ missing ${f}`);
           }
@@ -101,7 +107,7 @@ for (const slug of packDirs) {
     }
   } else {
     for (const slice of slices) {
-      for (const f of ["use-these.md", "stop-using.md", "common-mistakes.md"]) {
+      for (const f of SLICE_FILES) {
         if (!exists(path.join(packDir, slice.name, f))) {
           fail(`technologies/${slug}/${slice.name}/ missing ${f}`);
         }
@@ -198,7 +204,7 @@ if (exists(agentsRoot)) {
       fail("agents/" + slug + "/README.md: every official-reference row needs a YYYY-MM-DD Checked date");
     }
     for (const slice of fs.readdirSync(packDir, { withFileTypes: true }).filter((d) => d.isDirectory())) {
-      for (const f of ["use-these.md", "stop-using.md", "common-mistakes.md"]) {
+      for (const f of SLICE_FILES) {
         if (!exists(path.join(packDir, slice.name, f))) fail("agents/" + slug + "/" + slice.name + "/ missing " + f);
       }
     }
@@ -300,6 +306,8 @@ const roundedMean = (a) => Math.round(a.reduce((s, x) => s + x, 0) / a.length);
     },
     {
       file: "08-ai-agents.md", what: "AI-agent harness breadth", from: "### Global / US-led", to: "### Cross-cutting", col: 3,
+      // Harness sections must sit above Cross-cutting, or the rollup silently leaves them out.
+      tail: ["### Cross-cutting", "### Rollup"],
       own: /\*\*Weighted harness readiness\*\*[^|]*\|\s*\*\*~(\d+)%\*\*/,
       copies: [["coverage/README.md", /\*\*AI-agent harness breadth\*\*[^|]*\|\s*\*\*~(\d+)%\*\*/], ["coverage/README.md", /08-ai-agents\.md\)[^\n]*\*\*~(\d+)%\*\* breadth/]],
     },
@@ -313,6 +321,10 @@ const roundedMean = (a) => Math.round(a.reduce((s, x) => s + x, 0) / a.length);
       continue;
     }
     for (const c of bad) fail(`coverage/${r.file}: scorecard % cell "${c}" must be a bold whole number (**N**) so the ${r.what} rollup counts it`);
+    if (r.tail) {
+      const tail = text.slice(text.indexOf(r.tail[0]) + r.tail[0].length, text.indexOf(r.tail[1]));
+      for (const h of tail.match(/^### .+$/gm) || []) fail(`coverage/${r.file}: "${h}" sits between ${r.tail[0]} and ${r.tail[1]}, outside the ${r.what} rollup — move it above ${r.tail[0]}`);
+    }
     const n = roundedMean(values);
     if (r.count) {
       const c = text.match(r.count);
@@ -407,8 +419,8 @@ if (
 // Line scanner: `uses:` lines inside a block scalar (`run: |`, `>-`, `|2`, …) are text, not actions. Indents are
 // measured from the mapping key (after any "- "). Content indent = key indent + an explicit indicator, else the
 // indent of the first non-empty line, which must be deeper than the key; a less-indented line ends the scalar.
-function unpinnedActions(yaml) {
-  const found = [];
+function actionRefs(yaml) {
+  const found = []; // { ref, tail } for every uses: declaration outside block scalars
   let scalar = null; // { keyIndent, contentIndent }
   for (const line of yaml.split(/\r?\n/)) {
     const indent = line.match(/^ */)[0].length;
@@ -420,10 +432,7 @@ function unpinnedActions(yaml) {
     }
     const m = line.match(/^\s*(?:#\s*)?(?:-\s*)?(?:uses|"uses"|'uses')\s*:\s*(\S+)(.*)$/);
     if (m) {
-      const ref = m[1].replace(/^(["'])(.*)\1$/, "$2"); // quoted YAML scalars are valid
-      // Local actions are part of the repository; container actions pin an image digest; the rest pin a commit SHA + version comment.
-      const ok = ref.startsWith("./") || (ref.startsWith("docker://") ? /@sha256:[0-9a-f]{64}$/.test(ref) : /@[0-9a-f]{40}$/.test(ref) && /#\s*v?\d/.test(m[2]));
-      if (!ok) found.push(ref);
+      found.push({ ref: m[1].replace(/^(["'])(.*)\1$/, "$2"), tail: m[2] }); // quoted YAML scalars are valid
     } else {
       // A key starts with a word character or quote, so "- # note: |" (a comment) can never open a scalar.
       const h = line.match(/^( *)(-\s+)?[\w"'][^:#]*:\s*[|>](?:[-+]?([1-9])|([1-9])?[-+]?)\s*(?:#.*)?$/);
@@ -436,6 +445,16 @@ function unpinnedActions(yaml) {
   }
   return found;
 }
+{
+  const sha = "a".repeat(40);
+  const probe = ["steps:", `  - uses: actions/checkout@${sha} # v1`, "  - run: |", `      echo "uses: actions/checkout@${"b".repeat(40)}"`].join("\n");
+  if (actionRefs(probe).map((a) => a.ref).join() !== `actions/checkout@${sha}`) fail("actionRefs self-test failed: script text counted as an action");
+}
+// Local actions are part of the repository; container actions pin an image digest; the rest pin a commit SHA + version comment.
+const unpinnedActions = (yaml) =>
+  actionRefs(yaml)
+    .filter(({ ref, tail }) => !(ref.startsWith("./") || (ref.startsWith("docker://") ? /@sha256:[0-9a-f]{64}$/.test(ref) : /@[0-9a-f]{40}$/.test(ref) && /#\s*v?\d/.test(tail))))
+    .map(({ ref }) => ref);
 if (
   unpinnedActions(
     [
@@ -538,8 +557,17 @@ function workflowHardeningIssues(yaml) {
   const sink = (lineNo) => issues.push(`line ${lineNo}: attacker-controllable \${{ }} inside a script — pass it through env:`);
   // A run:/script: value (block, quoted or plain) continues on more-indented lines and the runner reads it whole,
   // so an expression may span lines: test the joined value, report the line the expression starts on.
+  // A quoted value is decoded first, as the runner reads it: YAML '' is one ' in a single-quoted scalar, so
+  // format(''{{{0}}}'', …) holds a quoted }} that must not close the expression. Only escapes that keep the
+  // line count are decoded (\" and \\ in a double-quoted scalar), so reported lines stay right.
+  const decode = (text) => {
+    const quote = text.trimStart()[0];
+    if (quote === "'") return text.replace(/''/g, "'");
+    if (quote === '"') return text.replace(/\\(["\\])/g, "$1");
+    return text;
+  };
   const flush = () => {
-    const text = canonicalExpressions(body.lines.join("\n"));
+    const text = canonicalExpressions(decode(body.lines.join("\n")));
     for (const [s, e] of expressionSpans(text)) {
       if (ATTACKER_CONTEXT.test(text.slice(s, e))) sink(body.first + text.slice(0, s).split("\n").length - 1);
     }
@@ -641,7 +669,11 @@ if (
     attackerHits(probe(`echo "\${{ format('{{{0}}}', github.event.issue.title) }}"`)) !== 1 ||
     attackerHits(probe(`echo "\${{ format('it''s }}', github.event.issue.title) }}"`)) !== 1 ||
     attackerHits(probe(`echo "\${{ github.event.issue.title }}\${{ github.event.issue.body }}"`)) !== 2 ||
-    attackerHits(probe(`echo "\${{ format('}}', github.event.issue.number) }}"`)) !== 0
+    attackerHits(probe(`echo "\${{ format('}}', github.event.issue.number) }}"`)) !== 0 ||
+    // K4: in a single-quoted scalar the quotes are '' — decoded before the quote-aware scan.
+    attackerHits(probe(`'echo "\${{ format(''{{{0}}}'', github.event.issue.title) }}"'`)) !== 1 ||
+    attackerHits(probe(`"echo \\"\${{ format('{{{0}}}', github.event.issue.title) }}\\""`)) !== 1 ||
+    attackerHits(probe(`'echo "\${{ format(''}}'', github.event.issue.number) }}"'`)) !== 0
   ) {
     fail("workflowHardeningIssues quote-aware boundary probe failed");
   }
@@ -735,13 +767,40 @@ if (
       else if (/\.ya?ml$/.test(ent.name) && /(^|[\\/])(workflows|github-actions)[\\/]/.test(p)) workflows.push(p);
     }
   })(playbookRoot);
+  // Dependabot bumps only the kit's own .github/workflows; one pin per action makes every template move with it.
+  const pins = new Map(); // action -> Map(sha -> first file)
   for (const file of workflows) {
     const rel = path.relative(playbookRoot, file).split(path.sep).join("/");
     for (const a of unpinnedActions(read(file))) fail(`${rel}: "${a}" must be pinned to a full commit SHA with a "# vX.Y.Z" comment`);
     for (const issue of workflowHardeningIssues(read(file))) fail(`${rel}: ${issue} (07-judgment/ci-hardening.md)`);
     for (const issue of jobLevelHashFiles(read(file))) fail(`${rel}: ${issue}`);
+    for (const { ref } of actionRefs(read(file))) {
+      const m = ref.match(/^([\w.-]+\/[\w./-]+)@([0-9a-f]{40})$/);
+      if (!m) continue;
+      if (!pins.has(m[1])) pins.set(m[1], new Map());
+      if (!pins.get(m[1]).has(m[2])) pins.get(m[1]).set(m[2], rel);
+    }
+  }
+  for (const [action, shas] of pins) {
+    if (shas.size > 1) fail(`${action} is pinned to ${shas.size} different SHAs (${[...shas].map(([sha, f]) => `${sha.slice(0, 7)} in ${f}`).join(", ")}) — move every copy to the newest release`);
   }
 }
+
+// --- Template placeholders are {{UPPER_SNAKE}}: the form doctor and agents search for when filling a product.
+// Workflow expressions (${{ … }}) and API-client variables ({{baseUrl}}) start lowercase or with a space. ---
+const badPlaceholders = (text) => [...text.matchAll(/\{\{[A-Z][^}]*\}\}|\[(?:Product|Product name|Company)\](?!\()/g)].map((m) => m[0]).filter((p) => !/^\{\{[A-Z0-9_]+\}\}$/.test(p));
+if (badPlaceholders("{{PRODUCT}} {{MONTH YEAR}} [Product] {{YES/NO}} ${{ github.sha }} {{baseUrl}} [Product](x)").join("|") !== "{{MONTH YEAR}}|[Product]|{{YES/NO}}") {
+  fail("badPlaceholders self-test failed");
+}
+(function walkTemplates(dir) {
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, ent.name);
+    if (ent.isDirectory()) walkTemplates(p);
+    else if (/\.(md|mdc|template)$/.test(ent.name)) {
+      for (const bad of badPlaceholders(read(p))) fail(`${path.relative(playbookRoot, p).split(path.sep).join("/")}: placeholder "${bad}" must be {{UPPER_SNAKE}}`);
+    }
+  }
+})(path.join(playbookRoot, "templates"));
 
 // --- No invisible or bidi-control characters in kit text: agents read these files as instructions, and hidden
 // text (zero-width, bidi overrides — "Trojan Source") can say something a reviewer never sees (07-judgment/agent-skills.md) ---

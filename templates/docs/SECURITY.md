@@ -2,7 +2,7 @@
 
 > ⚠️ **Planning only.** This repository is for product planning only. It is **not** the implementation repository.
 
-> 🛡️ **Baseline, not a guarantee.** These rules come from the official sources in section 17, checked {{MONTH YEAR}}. A security review and a penetration test are still required before launch.
+> 🛡️ **Baseline, not a guarantee.** These rules come from the official sources in section 17, checked {{MONTH_YEAR}}. A security review and a penetration test are still required before launch.
 
 | Field | Value |
 |-------|-------|

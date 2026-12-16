@@ -1,4 +1,4 @@
-# Backend Docker — [Product]
+# Backend Docker — {{PRODUCT}}
 
 Owner: BE. See `docs/DOCKER.md`.
 

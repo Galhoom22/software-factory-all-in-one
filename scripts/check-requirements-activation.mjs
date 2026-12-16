@@ -60,6 +60,13 @@ const needles = {
 };
 
 let failed = 0;
+// Self-test (SF-15): needles for a file outside `required` would never be checked.
+for (const rel of Object.keys(needles)) {
+  if (!required.includes(rel)) {
+    console.error("SELF-TEST: needles listed for", rel, "which is not in required[] — they never run");
+    failed++;
+  }
+}
 for (const rel of required) {
   const full = path.join(playbookRoot, rel);
   if (!fs.existsSync(full)) {

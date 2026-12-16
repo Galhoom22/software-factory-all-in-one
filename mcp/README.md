@@ -10,6 +10,8 @@ node mcp/server.mjs
 
 Point the harness at this file inside the kit repository or the product's vendored `software-factory-all-in-one/mcp/server.mjs`.
 
+**Transport:** stdio, one JSON-RPC message per line, nothing but MCP messages on stdout; `initialize` echoes the client's protocol version when it is one of `2025-11-25`, `2025-06-18`, `2025-03-26` or `2024-11-05`, and answers `2025-11-25` otherwise. Sources: MCP specification 2025-11-25, [Transports § stdio](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) and [Lifecycle § Version negotiation](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle) (checked 2026-12-16). `scripts/check-cli.mjs` drives the server exactly that way.
+
 ## Tools
 
 | Tool | Purpose |
