@@ -30,7 +30,7 @@ Sources that fail these rules are for development with fictional data only. Chec
 
 | Source | Tier called | Limits | Trains on data (this tier) | Stored by default | Real data allowed |
 |--------|-------------|--------|----------------------------|-------------------|-------------------|
-| {{SOURCE}} | {{FREE/PAID}} | {{LIMITS}} | {{YES/NO}} | {{WHAT_AND_HOW_LONG}} | {{YES/NO}} |
+| {{SOURCE}} | {{FREE_OR_PAID}} | {{LIMITS}} | {{YES_OR_NO}} | {{WHAT_AND_HOW_LONG}} | {{YES_OR_NO}} |
 
 ## 4. Starting Map per Task
 
@@ -53,7 +53,7 @@ Sources that fail these rules are for development with fictional data only. Chec
 
 | Pinned model ID | Task | Earliest shutdown date | Announced reroute (date, target) | Notice channel |
 |-----------------|------|------------------------|----------------------------------|----------------|
-| {{MODEL_ID}} | {{TASK}} | {{YYYY-MM-DD, or "None announced (checked YYYY-MM-DD)"}} | {{DATE_AND_TARGET, or "None"}} | {{DEPRECATIONS_URL}} |
+| {{MODEL_ID}} | {{TASK}} | {{SHUTDOWN_DATE_OR_NONE_ANNOUNCED_CHECKED_DATE}} | {{DATE_AND_TARGET_OR_NONE}} | {{DEPRECATIONS_URL}} |
 
 ## 7. Provider and model independence
 

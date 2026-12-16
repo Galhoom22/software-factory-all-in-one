@@ -64,6 +64,6 @@ Judgment for SAD/ADR craft: factory [`07-judgment/sad-adr.md`](../software-facto
 - **Decision:** {{WHAT_WE_CHOSE}}
 - **Consequences:** ✅ {{BENEFIT}} ❌ {{TRADEOFF}}
 - **Details:** {{LINKS}}
-- **Related:** {{D-xx}}
+- **Related:** {{RELATED_DECISION_IDS}}
 - **Architecture impact (optional):** {{C4_OR_BOUNDARY_CHANGE_OR_NONE}}
 - **Security / performance / deps / deploy (optional):** {{ONLY_IF_MATERIAL}}

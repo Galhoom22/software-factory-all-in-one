@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Zero-dependency stdio MCP server for Software Factory (SF-57).
- * Framing: Content-Length headers (MCP stdio). Tools only — no second constitution.
+ * Framing: one JSON-RPC message per line, as the MCP stdio transport requires. Tools only — no second constitution.
  *
  *   node mcp/server.mjs
  */
@@ -12,6 +12,9 @@ import { fileURLToPath } from "node:url";
 
 const KIT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MANIFEST_PATH = path.join(KIT, "routing-manifest.json");
+const KIT_VERSION = JSON.parse(fs.readFileSync(path.join(KIT, "package.json"), "utf8")).version;
+// Handshake revisions this tools-only server speaks, newest first (MCP lifecycle: echo the client's if supported).
+const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 
 const STAGE_FILES = {
   "00": "00-USAGE.md",
@@ -51,9 +54,7 @@ function loadManifest() {
 }
 
 function send(msg) {
-  const body = Buffer.from(JSON.stringify(msg), "utf8");
-  process.stdout.write(`Content-Length: ${body.length}\r\n\r\n`);
-  process.stdout.write(body);
+  process.stdout.write(`${JSON.stringify(msg)}\n`);
 }
 
 function textResult(text, isError = false) {
@@ -259,13 +260,14 @@ const TOOLS = [
 
 function handle(msg) {
   if (msg.method === "initialize") {
+    const requested = msg.params?.protocolVersion;
     return {
       jsonrpc: "2.0",
       id: msg.id,
       result: {
-        protocolVersion: "2024-11-05",
+        protocolVersion: PROTOCOL_VERSIONS.includes(requested) ? requested : PROTOCOL_VERSIONS[0],
         capabilities: { tools: {} },
-        serverInfo: { name: "software-factory-all-in-one", version: "2.38.0" },
+        serverInfo: { name: "software-factory-all-in-one", version: KIT_VERSION },
       },
     };
   }
@@ -302,47 +304,34 @@ function handle(msg) {
   return null;
 }
 
-/** Content-Length framed reader */
-let buf = Buffer.alloc(0);
-process.stdin.on("data", (chunk) => {
-  buf = Buffer.concat([buf, chunk]);
-  while (true) {
-    const headerEnd = buf.indexOf("\r\n\r\n");
-    if (headerEnd === -1) break;
-    const header = buf.slice(0, headerEnd).toString("utf8");
-    const match = /Content-Length:\s*(\d+)/i.exec(header);
-    if (!match) {
-      buf = buf.slice(headerEnd + 4);
-      continue;
-    }
-    const len = Number(match[1]);
-    const bodyStart = headerEnd + 4;
-    if (buf.length < bodyStart + len) break;
-    const body = buf.slice(bodyStart, bodyStart + len).toString("utf8");
-    buf = buf.slice(bodyStart + len);
-    let msg;
-    try {
-      msg = JSON.parse(body);
-    } catch {
-      continue;
-    }
-    const reply = handle(msg);
-    if (reply) send(reply);
+// MCP stdio: newline-delimited JSON-RPC on stdin/stdout; nothing else may reach stdout.
+readline.createInterface({ input: process.stdin }).on("line", (line) => {
+  if (!line.trim()) return;
+  let msg;
+  try {
+    msg = JSON.parse(line);
+  } catch {
+    send({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } });
+    return;
   }
+  // A batch (an array) must be accepted under 2025-03-26; later revisions dropped batching, so accepting it is harmless.
+  const replies = (Array.isArray(msg) ? msg : [msg]).map(dispatch).filter(Boolean);
+  if (Array.isArray(msg)) {
+    if (!msg.length) send({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid Request" } });
+    else if (replies.length) send(replies);
+  } else if (replies.length) send(replies[0]);
 });
 
-process.stdin.on("end", () => process.exit(0));
-
-// Also accept newline-delimited JSON for simple local probes (not used by Cursor MCP).
-if (process.argv.includes("--ndjson")) {
-  const rl = readline.createInterface({ input: process.stdin });
-  rl.on("line", (line) => {
-    if (!line.trim()) return;
-    try {
-      const reply = handle(JSON.parse(line));
-      if (reply) process.stdout.write(`${JSON.stringify(reply)}\n`);
-    } catch {
-      /* ignore */
-    }
-  });
+/** One request or notification; a malformed one gets Invalid Request and never stops the server. */
+function dispatch(msg) {
+  const validId = (id) => id === undefined || typeof id === "string" || (typeof id === "number" && Number.isFinite(id));
+  if (!msg || typeof msg !== "object" || Array.isArray(msg) || msg.jsonrpc !== "2.0" || typeof msg.method !== "string" || !validId(msg.id)) {
+    return { jsonrpc: "2.0", id: msg && validId(msg.id) && msg.id !== undefined ? msg.id : null, error: { code: -32600, message: "Invalid Request" } };
+  }
+  try {
+    const reply = handle(msg);
+    return msg.id === undefined ? null : reply; // a notification never gets a reply
+  } catch (err) {
+    return msg.id === undefined ? null : { jsonrpc: "2.0", id: msg.id, error: { code: -32603, message: String(err?.message || err) } };
+  }
 }

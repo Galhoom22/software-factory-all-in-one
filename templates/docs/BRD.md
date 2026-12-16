@@ -77,4 +77,4 @@ Method: factory [`07-judgment/compliance-ethics-risk.md`](../software-factory-al
 
 | ID | Category | Risk (cause → event → consequence) | L | I | Score | Treatment | Owner | Proof | Review | Status |
 |----|----------|-------------------------------------|---|---|-------|-----------|-------|-------|--------|--------|
-| R-01 | {{CATEGORY}} | {{RISK}} | {{L}} | {{I}} | {{SCORE}} | {{AVOID_REDUCE_SHARE_ACCEPT}} | {{OWNER}} | {{PROOF}} | {{YYYY-MM-DD}} | {{OPEN_OR_CLOSED}} |
+| R-01 | {{CATEGORY}} | {{RISK}} | {{L}} | {{I}} | {{SCORE}} | {{AVOID_REDUCE_SHARE_ACCEPT}} | {{OWNER}} | {{PROOF}} | {{REVIEW_DATE}} | {{OPEN_OR_CLOSED}} |

@@ -213,7 +213,11 @@ try {
   const d = node(dirty, "scripts/seed.mjs", "--in-place");
   check("C: --in-place refuses a repo with unexpected root files (nothing moved)", fact(d.status !== 0 && !fs.existsSync(path.join(dirty, KIT_DIR)), "--in-place moved files in a non-fresh repo"));
 
-  check("C: --in-place inside a repo created from the template", node(tpl, "scripts/seed.mjs", "--in-place"));
+  // The CLI converts the clone it is given, not the kit copy the CLI itself runs from (npx cache, another clone).
+  // The CLI wraps the clone's own seed.mjs, so this also covers seed.mjs --in-place.
+  const cliInPlace = node(KIT, "bin/cli.mjs", "init", "--in-place", tpl);
+  const converted = fs.existsSync(path.join(tpl, KIT_DIR, "ARCHITECTURE.md")) && fs.existsSync(path.join(tpl, "AGENTS.md")) && !fs.existsSync(path.join(tpl, "ARCHITECTURE.md"));
+  check("C: CLI init --in-place <dir> converts <dir> (run from the kit, not from <dir>)", fact(cliInPlace.status === 0 && converted, `${cliInPlace.stdout}${cliInPlace.stderr}`));
   seededGates(tpl, "C in-place");
 
   proveTestScenarios(path.join(tmp, "prove-test-repo"));

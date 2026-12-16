@@ -31,7 +31,7 @@
 
 | Feature | Frontend work |
 |---------|---------------|
-| F-01 {{FEATURE}} | {{SCREENS AND STATES}} |
+| F-01 {{FEATURE}} | {{SCREENS_AND_STATES}} |
 
 ## 4. Compliance Items You Implement
 

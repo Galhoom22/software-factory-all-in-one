@@ -1,4 +1,4 @@
-# Docker — [Product]
+# Docker — {{PRODUCT}}
 
 > Planning only. Copy FE/BE docker skeletons into **implementation** repositories. Do not invent a second production host here unless DECISIONS says so.
 

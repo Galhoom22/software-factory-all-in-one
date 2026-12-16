@@ -1,4 +1,4 @@
-# Frontend SEO + GEO — [Product]
+# Frontend SEO + GEO — {{PRODUCT}}
 
 | Field | Value |
 |-------|-------|

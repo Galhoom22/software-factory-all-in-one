@@ -243,7 +243,7 @@
         "gate",
         "stage"
       ],
-      "token_estimate": 13420,
+      "token_estimate": 13722,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "02-DELIVERY.md",
@@ -260,7 +260,6 @@
         "07-judgment/ci-hardening.md",
         "07-judgment/threat-modeling.md",
         "07-judgment/incident-response.md",
-        "07-judgment/ai-system-design.md",
         "templates/docs/SEO.md",
         "07-judgment/seo-geo.md",
         "09-CI-CD.md",
@@ -279,12 +278,13 @@
         "templates/docs/learning-from-mistakes/README.md",
         "03-PROTOTYPE.md",
         "templates/implementation/github-actions",
+        "scripts/check-cli.mjs",
+        "scripts/check-seed.mjs",
+        "scripts/check-structure.mjs",
         "07-judgment/competitor-recon.md",
         "07-judgment/integration-engineering.md",
-        "07-judgment/delegation.md",
-        "07-judgment/verification-engineering.md",
-        "07-judgment/context7-docs.md",
-        "07-judgment/human-code-review.md"
+        "07-judgment/ai-system-design.md",
+        "07-judgment/delegation.md"
       ]
     },
     {
@@ -1797,7 +1797,7 @@
         "gate",
         "stage"
       ],
-      "token_estimate": 8952,
+      "token_estimate": 8961,
       "dependencies": [
         "09-CI-CD.md",
         "07-judgment/cross-surface-compatibility.md",
@@ -1856,7 +1856,7 @@
         "gate",
         "stage"
       ],
-      "token_estimate": 4539,
+      "token_estimate": 4557,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "07-judgment/test-environments.md",
@@ -2829,7 +2829,7 @@
         "load-on-demand",
         "budget"
       ],
-      "token_estimate": 6056,
+      "token_estimate": 6103,
       "dependencies": [
         "scripts/seed.mjs",
         "07-judgment/README.md",
