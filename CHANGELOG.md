@@ -4,6 +4,13 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.50.0] - 2026-12-16
+
+### Added
+
+- Lessons (Frontend E2E): retries must not hide flaky tests (`failOnFlakyTests` on CI; a flake fix needs a named root cause and repeated full-suite runs with flakes fatal), and axe's one-shot `document-title` rule races client-side navigations (one shared helper keeps every rule on and re-runs only a `document-title` failure after a web-first title wait).
+- `07-judgment/playwright-e2e.md`: matching Adopt rows (sourced from playwright.dev, checked 2026-12-16), a Forbid row and two checklist items; `templates/docs/frontend/TESTING.md` names both in the suggested layout.
+
 ## [2.49.1] - 2026-12-16
 
 ### Fixed
@@ -1188,7 +1195,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.49.1...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.50.0...HEAD
+[2.50.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.50.0
 [2.49.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.49.1
 [2.49.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.49.0
 [2.48.2]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.48.2
