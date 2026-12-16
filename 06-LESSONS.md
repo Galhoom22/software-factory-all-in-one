@@ -142,6 +142,8 @@ Hard-won while shipping a real Laravel (or similar) modular API beside a plannin
 - **Isolate every test; mock what you do not own.** Own cookies/storage per test; `page.route` third parties. Never hit a live sibling API or external checkout on PR CI.
 - **axe inside Playwright, after the UI is ready.** Wait for the state under test, then analyze; WCAG A/AA tags when the product requires AA. Automated axe is necessary, not sufficient.
 - **CI: Chromium-first, traces on retry, report artifact.** Install only needed browsers; `trace: on-first-retry`; upload HTML report; treat artifacts like secrets. Judgment: [`07-judgment/playwright-e2e.md`](07-judgment/playwright-e2e.md).
+- **Retries must not hide flaky tests.** CI retries turned intermittent axe failures green for weeks. Set `failOnFlakyTests: !!process.env.CI` (Playwright 1.52+): retries still record a trace, but a test that passes only on retry fails the run. A flake fix counts only with a named root cause and several full-suite runs with flakes fatal; one before/after on a subset at a different load is noise.
+- **axe's title check races soft navigations.** When views sync the URL with a client-side navigation, the framework swaps `<title>` while it lands, and axe's one-shot `document-title` rule catches that moment. Run axe through one shared helper that asserts the title web-first (`await expect(page).toHaveTitle(/\S/)`) and then disables only that rule.
 
 ## Prototype Engineering
 

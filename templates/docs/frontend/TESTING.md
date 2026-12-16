@@ -29,7 +29,7 @@
 | E2E | Playwright (`@playwright/test`) + `@axe-core/playwright` |
 | Static | Lint, typecheck (`tsc --noEmit`), secret scan |
 
-Suggested layout in the FE repo: `e2e/` (or `tests/e2e/`) + `playwright.config.ts` with `webServer` booting the app for E2E.
+Suggested layout in the FE repo: `e2e/` (or `tests/e2e/`) + `playwright.config.ts` with `webServer` booting the app for E2E. The config sets `failOnFlakyTests: !!process.env.CI` so a test that passes only on retry fails CI, and every axe check goes through one shared helper that asserts the title web-first (`toHaveTitle(/\S/)`) before analyzing without the one-shot `document-title` rule.
 
 ## 3. Playwright quality rails (when E2E exists)
 
