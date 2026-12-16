@@ -1,5 +1,5 @@
 # Optional pattern: append a deploy-staging job to backend-ci.yml / frontend-ci.yml
-# only after FORGE_DEPLOY_HOOK_STAGING (or host equivalent) exists in repo secrets
+# only after DEPLOY_HOOK_STAGING exists in repo secrets
 # and STAGING_HEALTH_URL (a health endpoint that returns the deployed commit SHA) is a repo variable.
 # Done is the new commit serving, not the hook returning (09-CI-CD § Principles 8).
 # The host hook must deploy the branch head. The enclosing workflow must not cancel
@@ -27,7 +27,7 @@
 #         if: steps.head.outputs.current == 'true'
 #         run: curl -fsS --max-time 30 -X POST "$HOOK"
 #         env:
-#           HOOK: ${{ secrets.FORGE_DEPLOY_HOOK_STAGING }}
+#           HOOK: ${{ secrets.DEPLOY_HOOK_STAGING }}
 #       - name: Verify the new version is serving
 #         if: steps.head.outputs.current == 'true'
 #         timeout-minutes: 6

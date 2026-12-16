@@ -35,7 +35,7 @@ This table is the **single source of truth for versions and official documentati
 | Backend framework | {{BACKEND}} | {{VERSION}} | {{OFFICIAL_DOCS_URL}} | BE |
 | Database | {{DATABASE}} | {{VERSION}} | {{OFFICIAL_DOCS_URL}} | BE |
 
-Version notes (verified {{MONTH YEAR}}):
+Version notes (verified {{MONTH_YEAR}}):
 - Why each version was chosen, and when to move to the next one.
 - Pin CI (`actions/setup-node`, `impeccable@x.y.z`, and similar) to the same lines; Dependabot updates pins afterwards.
 - Libraries proposed in the architecture documents are proposals until they are added here with a verified version.

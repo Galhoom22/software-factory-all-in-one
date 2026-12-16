@@ -29,7 +29,7 @@
 
 | Feature | Backend work |
 |---------|--------------|
-| F-01 {{FEATURE}} | {{ENDPOINTS, RULES, JOBS}} |
+| F-01 {{FEATURE}} | {{ENDPOINTS_RULES_JOBS}} |
 
 ## 4. Compliance Items You Implement
 

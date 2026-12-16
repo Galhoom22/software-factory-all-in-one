@@ -48,7 +48,7 @@ After a batch of screens, run the crawl on a production build (`npm run build`, 
 
 <!-- The tests require every screen ID in screens.ts to appear in this section; ranges like A01–A05 count. -->
 
-The home page (`/`) lists the built screens by actor and section. Built so far: {{SCREEN IDS}}. Screens show their states through `?state=<ID>`; keep IDs stable.
+The home page (`/`) lists the built screens by actor and section. Built so far: {{SCREEN_IDS}}. Screens show their states through `?state=<ID>`; keep IDs stable.
 
 ## Workflow
 
