@@ -1,4 +1,4 @@
-# Frontend Docker — [Product]
+# Frontend Docker — {{PRODUCT}}
 
 Owner: FE. See `docs/DOCKER.md`.
 

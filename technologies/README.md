@@ -89,8 +89,8 @@ software-factory-all-in-one/technologies/
 
 | Folder naming | Rule |
 |---------------|------|
-| Top-level slug | Lowercase (`php`, `laravel`, `tailwindcss`, `alpinejs`, `livewire`, `filament`, `javascript`, `html`, `css`, `inertiajs`, `vue`, `react`, `symfony`, `nextjs`, `swift`, `swiftui`, `android`, `android-room`, `android-workmanager`, `dart`, `flutter`, `react-native`, `electron`, `tauri`, `webextensions`, `python`, `go`, `nodejs`, `java`, `django`, `fastapi`, `spring-boot`, `angular`, `sveltekit`, `aspnet-core`, `uikit`, `swiftdata`, `dotnet-maui`, `kotlin-multiplatform`, `wordpress`, `shopify-themes`, `laravel-go`, `laravel-rust`, `postgresql`) |
-| Version slice | Exact line (`php-8.6`, `laravel-13`, `tailwindcss-v4`, `alpinejs-v3`, `livewire-4`, `filament-5`, `javascript-es2026`, `html-living`, `css-2026`, `inertiajs-v3`, `vue-3`, `react-19`, `symfony-8`, `nextjs-16`, `uikit-ios`, `swiftdata-1`, `maui-10`, `kmp-2.2`, `laravel-go-0.x`, `laravel-rust-0.x`) |
+| Top-level slug | Lowercase, hyphenated (`php`, `spring-boot`, `android-room`); every pack folder is named in this README, as a row of the tree above (`check-structure.mjs` fails a pack folder this README does not name) |
+| Version slice | `<name>-<exact line>`, named for the slug or the product's short name (`php-8.6`, `tailwindcss-v4`, `laravel-go-0.x`, `maui-10`, `kmp-2.2`); each pack's `README.md` names its current slice |
 | Required files | See [`_pack-template/README.md`](_pack-template/README.md) — always include `quality.md` |
 
 ## How agents must use a pack (hard rules)
@@ -141,7 +141,7 @@ A pack whose pinned line the **vendor itself labels beta or preview** is marked 
 
 ## Adding the next technology
 
-1. Copy [`_pack-template/`](_pack-template/) → `technologies/<slug>/`.
+1. Copy [`_pack-template/`](_pack-template/) → `technologies/<slug>/` and rename its `slug-version/` folder to `<slug>-<exact line>`.
 2. Fill from **official** docs only (date the check in `official-refs.md`).
 3. Add version slice + `quality.md`.
 4. Link in the table below; bump coverage %; open a pull request.

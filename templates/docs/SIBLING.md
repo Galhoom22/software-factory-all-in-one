@@ -12,8 +12,8 @@ Method: factory [`07-judgment/cross-surface-compatibility.md`](../software-facto
 
 | Fact | Implication for this seat |
 |------|---------------------------|
-| {{TOPOLOGY — e.g. separate FE/BE repos / monorepo apps / services}} | {{WHAT THIS SEAT MUST NOT BREAK}} |
-| Auth / transport | {{COOKIES, CORS, TOKENS, MESSAGE BUS — as applicable}} |
+| {{TOPOLOGY}} (e.g. separate FE/BE repos, monorepo apps, services) | {{WHAT_THIS_SEAT_MUST_NOT_BREAK}} |
+| Auth / transport | {{COOKIES_CORS_TOKENS_MESSAGE_BUS}} (as applicable) |
 | Local URLs (after both sides exist) | {{THIS_URL}} ↔ {{SIBLING_URL}} |
 
 ## Module / feature map (optional table)

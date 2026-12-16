@@ -1,4 +1,4 @@
-# SEO + GEO — [Product]
+# SEO + GEO — {{PRODUCT}}
 
 > Planning only. FE implements public-page technical SEO and on-page craft (`docs/frontend/SEO.md`). Judgment: factory `07-judgment/seo-geo.md`.
 

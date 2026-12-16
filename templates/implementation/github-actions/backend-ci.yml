@@ -77,5 +77,5 @@ jobs:
         if: hashFiles('docker/Dockerfile') != ''
         run: docker run --rm app:ci sh docker/smoke-image.sh
 
-      # Uncomment when Forge staging hook exists (secret: FORGE_DEPLOY_HOOK_STAGING).
+      # Uncomment when the host's staging deploy hook exists (secret: DEPLOY_HOOK_STAGING).
       # deploy-staging must be a separate job with: needs: [tests], if: push to main.

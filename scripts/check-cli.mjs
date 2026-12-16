@@ -41,53 +41,70 @@ if (doctor.status !== 0) {
   fail(`doctor on kit failed:\n${doctor.stderr || doctor.stdout}`);
 }
 
-// MCP tools/list framed request
+// MCP stdio is newline-delimited JSON-RPC (one message per line), never Content-Length headers.
 const mcp = path.join(KIT, "mcp", "server.mjs");
-const initBody = Buffer.from(
-  JSON.stringify({
-    jsonrpc: "2.0",
-    id: 1,
-    method: "initialize",
-    params: {
-      protocolVersion: "2024-11-05",
-      capabilities: {},
-      clientInfo: { name: "check-cli", version: "0" },
-    },
-  }),
-  "utf8",
-);
-const listBody = Buffer.from(
-  JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} }),
-  "utf8",
-);
-const payload = Buffer.concat([
-  Buffer.from(`Content-Length: ${initBody.length}\r\n\r\n`),
-  initBody,
-  Buffer.from(`Content-Length: ${listBody.length}\r\n\r\n`),
-  listBody,
-]);
-const mcpRun = spawnSync(process.execPath, [mcp], {
-  input: payload,
-  encoding: "buffer",
-  maxBuffer: 2_000_000,
-});
-const out = mcpRun.stdout?.toString("utf8") || "";
-if (!out.includes("factory_route_task") || !out.includes("factory_get_guide") || !out.includes("factory_check_gate")) {
-  fail(`MCP tools/list missing tools:\n${out.slice(0, 500)}`);
+const line = (msg) => `${JSON.stringify(msg)}\n`;
+const initLine = (protocolVersion) =>
+  line({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion, capabilities: {}, clientInfo: { name: "check-cli", version: "0" } } });
+const mcpReplies = (input) => {
+  const run = spawnSync(process.execPath, [mcp], { input, encoding: "utf8", maxBuffer: 2_000_000 });
+  const out = run.stdout || "";
+  const replies = [];
+  for (const l of out.split("\n").filter(Boolean)) {
+    try {
+      replies.push(JSON.parse(l));
+    } catch {
+      fail(`MCP wrote a non-JSON line to stdout: ${l.slice(0, 200)}`);
+    }
+  }
+  return { run, out, replies };
+};
+{
+  const { replies, out } = mcpReplies(initLine("2025-06-18") + line({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} }));
+  const init = replies.find((r) => r.id === 1)?.result;
+  const tools = (replies.find((r) => r.id === 2)?.result?.tools || []).map((t) => t.name);
+  for (const t of ["factory_route_task", "factory_get_guide", "factory_check_gate"]) {
+    if (!tools.includes(t)) fail(`MCP tools/list missing ${t}:\n${out.slice(0, 500)}`);
+  }
+  if (init?.protocolVersion !== "2025-06-18") fail(`MCP initialize must echo a supported protocolVersion, got ${init?.protocolVersion}`);
+  const kitVersion = JSON.parse(fs.readFileSync(path.join(KIT, "package.json"), "utf8")).version;
+  if (init?.serverInfo?.version !== kitVersion) fail(`MCP serverInfo.version ${init?.serverInfo?.version} must equal package.json ${kitVersion}`);
+  // A malformed message gets Invalid Request and the session goes on; a batch (2025-03-26) gets an array reply.
+  const robust = mcpReplies(
+    initLine("2025-11-25") +
+      "null\n" +
+      line({ id: 6, method: "ping" }) +
+      line({ jsonrpc: "2.0", method: "tools/list" }) +
+      "[]\n" +
+      "[null]\n" +
+      line({ jsonrpc: "2.0", id: 7, method: "notifications/initialized" }) +
+      line([{ jsonrpc: "2.0", id: 4, method: "ping" }, { jsonrpc: "2.0", method: "notifications/initialized" }]) +
+      line({ jsonrpc: "2.0", id: 5, method: "ping" }),
+  ).replies;
+  const parse = mcpReplies(initLine("2025-11-25") + "{\n").replies.find((r) => r.error?.code === -32700);
+  if (!parse) fail("MCP must answer unparsable input with Parse error (-32700)");
+  // MCP types an error id as string | number: an unknown id is omitted, never null.
+  for (const r of [...robust.flat(), parse]) if (r && "id" in r && typeof r.id !== "string" && typeof r.id !== "number") fail(`MCP reply has an invalid id: ${JSON.stringify(r)}`);
+  // Invalid Request: null, no jsonrpc "2.0" (id 6 kept), an empty batch, the null inside [null], a notification method sent with id 7.
+  if (robust.flat().filter((r) => r?.error?.code === -32600).length !== 5) fail("MCP must answer every invalid message with Invalid Request (-32600)");
+  for (const id of [6, 7]) if (!robust.some((r) => r.id === id && r.error?.code === -32600)) fail(`MCP must keep the valid id ${id} on an Invalid Request reply`);
+  if (robust.some((r) => !Array.isArray(r) && r.result?.tools)) fail("MCP must not reply to a notification (tools/list without an id)");
+  if (!robust.some((r) => Array.isArray(r) && r.length === 1 && r[0].id === 4)) fail("MCP must answer a batch with an array of the request replies only");
+  if (!robust.some((r) => r.id === 5)) fail("MCP must keep serving after a malformed message");
+  // Before 2025-11-25 an error id is required and typed string | number, so an id-less error is not sent (stderr note instead).
+  const legacy = mcpReplies(initLine("2025-03-26") + "{\n" + "null\n" + "[]\n" + line([{ jsonrpc: "2.0", id: 8, method: "ping" }]) + line({ id: 9, method: "ping" }));
+  if (legacy.replies.flat().some((r) => r?.error && !("id" in r))) fail("MCP must not send an id-less error under 2025-03-26");
+  if (!legacy.replies.some((r) => Array.isArray(r) && r[0]?.id === 8) || !legacy.replies.some((r) => r.id === 9 && r.error?.code === -32600)) fail("MCP must still answer batches and requests with a valid id under 2025-03-26");
+  if (!/not answered under 2025-03-26/.test(legacy.run.stderr || "")) fail("MCP must note unanswerable malformed input on stderr");
+  const unknown = mcpReplies(initLine("1999-01-01")).replies.find((r) => r.id === 1)?.result?.protocolVersion;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(unknown || "") || unknown === "1999-01-01") fail(`MCP must answer an unsupported protocolVersion with its own latest, got ${unknown}`);
 }
 
 function routedPaths(task) {
-  const call = Buffer.from(
-    JSON.stringify({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "factory_route_task", arguments: { task_description: task } } }),
-    "utf8",
+  const { run, out } = mcpReplies(
+    initLine("2025-11-25") + line({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "factory_route_task", arguments: { task_description: task } } }),
   );
-  const run = spawnSync(process.execPath, [mcp], {
-    input: Buffer.concat([Buffer.from(`Content-Length: ${initBody.length}\r\n\r\n`), initBody, Buffer.from(`Content-Length: ${call.length}\r\n\r\n`), call]),
-    encoding: "buffer",
-    maxBuffer: 2_000_000,
-  });
-  const out = run.stdout?.toString("utf8") || "";
-  if (run.status !== 0 || !out.includes('\\"paths\\"')) fail(`route_task failed for "${task}" (status ${run.status}):\nstdout:\n${out.slice(0, 500)}\nstderr:\n${run.stderr?.toString("utf8") || ""}`);
+  if (run.status !== 0 || !out.includes('\\"paths\\"')) fail(`route_task failed for "${task}" (status ${run.status}):\nstdout:\n${out.slice(0, 500)}\nstderr:\n${run.stderr || ""}`);
   return out;
 }
 // Routing matches whole words: a stopword or a short trigger inside a longer word must not displace the right pack.

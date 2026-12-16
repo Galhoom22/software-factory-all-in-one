@@ -64,10 +64,10 @@ function detectHarnesses(dir) {
   return found;
 }
 
-function runSeed(args) {
-  const r = spawnSync(process.execPath, [SEED, ...args], {
+function runSeed(args, seed = SEED) {
+  const r = spawnSync(process.execPath, [seed, ...args], {
     stdio: "inherit",
-    cwd: KIT,
+    cwd: path.dirname(path.dirname(seed)),
   });
   process.exit(r.status ?? 1);
 }
@@ -88,9 +88,12 @@ function cmdInit(argv) {
         (detected.length ? ` · detected harness markers: ${detected.join(", ")}` : " · no harness markers yet") +
         (hint ? ` · --harness=${hint}` : ""),
     );
+    // --in-place converts the template clone itself, so run that clone's own seed script, never this CLI's copy.
+    const cloneSeed = path.join(root, "scripts", "seed.mjs");
+    if (!fs.existsSync(cloneSeed)) die(`${root} is not a fresh clone of the template (scripts/seed.mjs missing)`);
     const args = ["--in-place"];
     if (dry) args.push("--dry-run");
-    runSeed(args);
+    runSeed(args, cloneSeed);
   }
 
   if (!target) die("init needs a target directory, or pass --in-place");

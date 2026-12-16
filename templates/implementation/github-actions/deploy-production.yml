@@ -1,8 +1,8 @@
 # Copy to: <fe-or-be-repo>/.github/workflows/deploy-production.yml
 # Requires a GitHub Environment named "production" with required reviewers.
-# Secret: FORGE_DEPLOY_HOOK_PRODUCTION (or host equivalent) — never commit the URL.
+# Secret: DEPLOY_HOOK_PRODUCTION — never commit the URL.
 # Variable: PRODUCTION_HEALTH_URL — a health endpoint whose response includes the deployed commit SHA.
-# The host deploy hook must deploy the head of the branch this workflow runs on (Forge's default).
+# The host deploy hook must deploy the head of the branch this workflow runs on.
 name: Deploy production
 
 on:
@@ -37,7 +37,7 @@ jobs:
       - name: Trigger host deploy hook
         run: curl -fsS --max-time 30 -X POST "$HOOK"
         env:
-          HOOK: ${{ secrets.FORGE_DEPLOY_HOOK_PRODUCTION }}
+          HOOK: ${{ secrets.DEPLOY_HOOK_PRODUCTION }}
 
       # A deploy hook returns when the deploy is queued; Done is the new commit answering the health check.
       - name: Verify the new version is serving

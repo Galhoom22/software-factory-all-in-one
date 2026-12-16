@@ -63,7 +63,7 @@ How the frontend signs in and sends credentials (prefer HTTP-only cookie session
 
 | Method | Path | Body | Success |
 |--------|------|------|---------|
-| GET | `/{{resource}}` | — | `200` |
+| GET | `/{{RESOURCE}}` | — | `200` |
 
 ## 5. Main Flow (sequence)
 

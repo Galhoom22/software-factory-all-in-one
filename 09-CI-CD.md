@@ -13,7 +13,7 @@ The template must work on **day one of a new product**, when there is no server 
 | Phase | When it turns on | What the day closeout must do | What it must not do |
 |-------|------------------|-------------------------------|---------------------|
 | **A — CI only** | First implementation PR (default) | Local proof → PR → **CI green** → AI PR reviewer if used → merge → verify on `main` (+ CI on `main`) → tracker → day page | Fail or block Done because staging/production is missing; call a deploy hook that does not exist |
-| **B — Staging CD** | Host is up (choose and bring it up with [`07-judgment/test-environments.md`](07-judgment/test-environments.md)) **and** staging deploy hook secret exists **and** a `deploy-staging` (or equivalent) job is in the workflow | Everything in A, then wait for staging deploy from green `main` → smoke from DEPLOYMENT guide → Sentry glance if live | Deploy from a laptop; treat an empty Sentry inbox as a Done gate before any live release |
+| **B — Staging CD** | Host is up (choose and bring it up with [`07-judgment/test-environments.md`](07-judgment/test-environments.md)) **and** staging deploy hook secret exists **and** a `deploy-staging` (or equivalent) job is in the workflow | Everything in A, then wait for staging deploy from green `main` → smoke from DEPLOYMENT guide → error-tracker glance if live (e.g. Sentry) | Deploy from a laptop; treat an empty error-tracker inbox as a Done gate before any live release |
 | **C — Production CD** | GitHub `production` environment + production hook + owner approval path exist | Same as B for daily closeout; **production** only via manual `workflow_dispatch` + reviewers when the owner releases | Auto-deploy production on every day merge |
 
 **How the agent detects the phase (automatic):**
@@ -44,7 +44,7 @@ Local tests catch most bugs. **GitHub Actions** catches “works on my machine,�
 4. **Secrets only in host env and GitHub Actions secrets** — never in git, images, or chat.
 5. **Pin Actions to commit SHAs** (Dependabot updates them), or adopt GitHub's workflow-dependency lockfile where the repository supports it. Pin CLI tools run via `npx` to exact versions. Least-privilege `permissions:`, no attacker-set `${{ }}` in scripts, and no privileged trigger running PR code — checklist in [`07-judgment/ci-hardening.md`](07-judgment/ci-hardening.md).
 6. **AI PR review (for example CodeRabbit) ≠ CI.** Review finds design/security smells; CI proves tests and scans. Both are required in day closeout when the repo has them. Optional stronger path: two-model debate + babysit loop ([`07-judgment/adversarial-pr-review.md`](07-judgment/adversarial-pr-review.md)). **Review never stalls ([SF-44](DECISIONS.md#sf-44-review-never-stalls-failover-keeps-quality)):** if the AI reviewer is rate-limited or unavailable, fail over immediately — never idle-wait for a quota window. When automated failover is enabled, pair [`07-judgment/review-failover.md`](07-judgment/review-failover.md) with [`templates/implementation/github-actions/review-failover.yml`](templates/implementation/github-actions/review-failover.yml), [`templates/implementation/github-actions/review-failover-publish.yml`](templates/implementation/github-actions/review-failover-publish.yml), and [`templates/implementation/scripts/review-failover.mjs`](templates/implementation/scripts/review-failover.mjs) so CodeRabbit rate limits or failures fall back automatically to `code-review@claude-plugins-official` and fail closed (`BLOCKED`) when neither reviewer can complete.
-7. **No CD theater / no future-dependency traps.** Until staging/production hooks exist, stay in Phase A: document CD for later, skip deploy/smoke/Sentry-after-deploy honestly. Never add a live deploy job that will fail every PR because the secret is missing. Never make Done depend on infrastructure that is not live yet.
+7. **No CD theater / no future-dependency traps.** Until staging/production hooks exist, stay in Phase A: document CD for later, skip deploy, smoke and the post-deploy error-tracker glance honestly. Never add a live deploy job that will fail every PR because the secret is missing. Never make Done depend on infrastructure that is not live yet.
 8. **A deploy is done when the new version is serving, not when the command exits.** Serialize deploys per environment (`concurrency` with `cancel-in-progress: false`: a cancelled deploy can stop between a migration and a restart). Check required configuration before touching the host, and fail there. Afterwards, confirm the running build is the commit just deployed (the health endpoint returns the build's commit) and that no service ended rolled back or paused: orchestrators and hosts can return success after an automatic rollback, or as soon as the deploy is queued. Then run the smoke checks. Template: [`templates/implementation/github-actions/deploy-production.yml`](templates/implementation/github-actions/deploy-production.yml).
 9. **Dependency updates arrive grouped by what must move together.** Group version-coupled packages in one pull request (a framework with its official plugins, a library with its types, a test runner with its UI), move noisy packages to a weekly schedule, and let CI read runtime versions from the file the project already pins (`.nvmrc`, `composer.json` platform) rather than a number typed into the workflow. Auto-merge only update types a required check really exercises: a base-image bump with no image build in CI waits for a person.
 
@@ -93,12 +93,12 @@ PR → CI green → merge to main
         ↓
 CI on main green → call staging deploy hook (Forge / host)
         ↓
-Smoke test (repo DEPLOYMENT guide) → optional Sentry glance
+Smoke test (repo DEPLOYMENT guide) → optional error-tracker glance (e.g. Sentry)
         ↓
 Production: manual “Deploy production” workflow + environment approval
 ```
 
-- Store deploy hook URLs only as GitHub secrets (`FORGE_DEPLOY_HOOK_STAGING`, `FORGE_DEPLOY_HOOK_PRODUCTION` in a `production` environment).
+- Store deploy hook URLs only as GitHub secrets (`DEPLOY_HOOK_STAGING`, `DEPLOY_HOOK_PRODUCTION` in a `production` environment).
 - API contract changes: deploy **backend** production before frontend.
 - Rollback: revert on `main`, let CI redeploy staging, then run production deploy again (or host release history in an emergency, then fix `main` immediately).
 - **Mobile store releases (iOS / Android / cross-platform):** store binaries follow the same progressive-gate discipline, but signing, store-controlled processing/review, staged rollouts and forward-only rollback constraints live in [`07-judgment/mobile-release.md`](07-judgment/mobile-release.md) — never claim a mobile release is live when the upload command exits.
@@ -134,7 +134,7 @@ Order that raises quality without mid-day PR spam (run only the steps the curren
 4. **AI PR reviewer, if the product uses one** (for example CodeRabbit — Free: CLI/IDE primary; paid: GitHub review).
 5. **Merge** to default branch.
 6. **Verify on `main`** (local proof again) **and** confirm CI on `main` is green.
-7. **CD (Phase B+ only):** wait for staging deploy; smoke; Sentry if live. **Phase A:** skip and write “CD not configured yet (Phase A)” in the day summary.
+7. **CD (Phase B+ only):** wait for staging deploy; smoke; error tracker if live. **Phase A:** skip and write “CD not configured yet (Phase A)” in the day summary.
 8. Tracker → day checklist page.
 9. Final reply: Pareto 20% + new-chat handoff (cite CI run URL + merge SHA + current CI/CD phase).
 
@@ -165,7 +165,7 @@ Rules:
 - [ ] `gh run watch` / Actions UI: PR CI green before merge.
 - [ ] AI PR reviewer blocking findings fixed (or N/A — none configured).
 - [ ] After merge: local verify + `main` CI green.
-- [ ] Phase B+: smoke + Sentry glance. Phase A: note “CD not configured yet” (honest, not a fake pass).
+- [ ] Phase B+: smoke + error-tracker glance. Phase A: note “CD not configured yet” (honest, not a fake pass).
 - [ ] Never force-push; never put secrets in workflows as plaintext; never enable a deploy job that will red-CI every push because hooks are missing.
 
 ## What this is not
