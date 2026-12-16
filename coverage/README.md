@@ -63,7 +63,7 @@ Last full audit: **2026-12-05**. Domain files hold the line-by-line detail.
 | [`03-agents-ci-tooling.md`](03-agents-ci-tooling.md) | Agents, harnesses, scripts, GitHub, impl CI/CD YAML | 28 | **88%** | ✅ |
 | [`04-workflows.md`](04-workflows.md) | Operating workflows (activation, day loop, sync, closeout…) | 54 | **91%** | ✅ |
 | [`05-gaps-and-upgrades.md`](05-gaps-and-upgrades.md) | Honest weak spots + upgrade backlog | — | — | ⚠️ |
-| [`06-technologies.md`](06-technologies.md) | Per-stack packs under `technologies/` | ~28 | **89%** | ✅ |
+| [`06-technologies.md`](06-technologies.md) | Per-stack packs under `technologies/` | 89 | **88%** | ✅ |
 | [`07-software-surfaces.md`](07-software-surfaces.md) | Industry surfaces (web/mobile/desktop/games/…) + language map | 21 | **~51%** breadth | ⚠️ |
 | [`08-ai-agents.md`](08-ai-agents.md) | AI agent / IDE harnesses (Cursor, Codex, Claude, Gemini, CN tools, …) | ~20 | **~60%** breadth | ⚠️ |
 
@@ -71,7 +71,7 @@ Last full audit: **2026-12-05**. Domain files hold the line-by-line detail.
 
 | Metric | Value |
 |--------|-------|
-| **Weighted overall coverage** (domains 01–06 craft homes) | **~90%** |
+| **Weighted overall coverage** (domains 01–06 craft homes, equal weight of their domain averages) | **~89%** |
 | **Industry-surface breadth** ([`07`](07-software-surfaces.md), equal-weight surfaces) | **~51%** |
 | **AI-agent harness breadth** ([`08`](08-ai-agents.md), equal-weight harnesses) | **~60%** |
 | **Studio-default harness strength** (Cursor + Codex + Claude Code) | **~92%** |
@@ -79,7 +79,7 @@ Last full audit: **2026-12-05**. Domain files hold the line-by-line detail.
 | **Strongest areas** | Actor-loop delivery, implementation day pipeline, CI/CD progressive phases, agent discovery, requirements activation, lessons capture, web/API stack packs |
 | **Weakest areas** | Mobile store release pipelines, games, extensions, OS/embedded, full `project-ui` scaffold in templates |
 | **Atlas itself** | ✅ **100%** present (this folder) — keep it honest when practices change |
-| **Two numbers rule** | Never quote ~90% when the owner asked about *mobile/desktop/games coverage* — use [`07`](07-software-surfaces.md) |
+| **Two numbers rule** | Never quote ~89% when the owner asked about *mobile/desktop/games coverage* — use [`07`](07-software-surfaces.md) |
 
 ---
 

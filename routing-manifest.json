@@ -2829,7 +2829,7 @@
         "load-on-demand",
         "budget"
       ],
-      "token_estimate": 6103,
+      "token_estimate": 6124,
       "dependencies": [
         "scripts/seed.mjs",
         "07-judgment/README.md",
