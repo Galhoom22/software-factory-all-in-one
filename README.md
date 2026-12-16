@@ -11,7 +11,7 @@
   <a href="https://github.com/Galhoom22/software-factory-all-in-one/actions/workflows/ci.yml"><img alt="Factory CI" src="https://img.shields.io/github/actions/workflow/status/Galhoom22/software-factory-all-in-one/ci.yml?branch=main&style=flat-square&label=CI" /></a>
   <a href="https://www.npmjs.com/package/software-factory-all-in-one"><img alt="npm version" src="https://img.shields.io/npm/v/software-factory-all-in-one?style=flat-square" /></a>
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square" /></a>
-  <a href="coverage/README.md"><img alt="Craft coverage" src="https://img.shields.io/badge/craft_coverage-~90%25-38bdf8?style=flat-square" /></a>
+  <a href="coverage/README.md"><img alt="Craft coverage" src="https://img.shields.io/badge/craft_coverage-~89%25-38bdf8?style=flat-square" /></a>
   <a href="technologies/README.md"><img alt="Technology packs" src="https://img.shields.io/badge/technology_packs-48-f59e0b?style=flat-square" /></a>
   <a href="agents/README.md"><img alt="Agent harnesses" src="https://img.shields.io/badge/agent_harnesses-13-a78bfa?style=flat-square" /></a>
   <a href="07-judgment/"><img alt="Judgment guides" src="https://img.shields.io/badge/judgment_guides-57-94a3b8?style=flat-square" /></a>
@@ -34,7 +34,7 @@ This factory gives the agent a **complete operating system for planning and deli
 | **Judgment, not vibes** | 57 guides (code quality, business domains, markets and laws by country, freelance client projects, payments, payment gateways by country, booking, mobile release engineering, hybrid desktop release, databases, verification, AI engineering, automated PR review failover, threat modeling, CI hardening, incidents, session-secret rotation, …) |
 | **Stack craft on demand** | 48 technology packs (Laravel, Next.js, React, Swift, Android, Flutter, React Native, Electron, WordPress, Shopify themes, …) with use/stop/mistakes |
 | **Harness drive-craft** | 13 agent/IDE packs (Cursor, Codex, Claude, Gemini, …) under one `AGENTS.md` rulebook |
-| **Honest coverage atlas** | ~**90%** craft-home coverage tracked in [`coverage/`](coverage/README.md) — deepen, don’t duplicate |
+| **Honest coverage atlas** | ~**89%** craft-home coverage tracked in [`coverage/`](coverage/README.md) — deepen, don’t duplicate |
 | **Outcome metrics over token vanity** | Cycle time, cost/merged PR, MTTR when you measure — not “tokens used” ([`07-judgment/software-factory.md`](07-judgment/software-factory.md)) |
 | **Forever generic** | 100% reusable for any product; CI blocks private leakage |
 
@@ -91,7 +91,7 @@ A fictional multi-tenant B2B sample (**Northwind Desk**) shows the full path: on
 | Judgment guides | **57** | [`07-judgment/`](07-judgment/) |
 | Technology packs | **48** | [`technologies/`](technologies/README.md) |
 | AI agent harness packs | **13** | [`agents/`](agents/README.md) |
-| Craft-home coverage (domains 01–06) | **~90%** | [`coverage/`](coverage/README.md) |
+| Craft-home coverage (domains 01–06) | **~89%** | [`coverage/`](coverage/README.md) |
 | Studio-default harness strength | **~92%** | Cursor + Codex + Claude |
 | License | **MIT** | [`LICENSE`](LICENSE) |
 | Forever-generic gate | **CI enforced** | `scripts/check-forever-generic.mjs` |

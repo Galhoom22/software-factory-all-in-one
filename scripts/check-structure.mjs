@@ -342,6 +342,33 @@ const roundedMean = (a) => Math.round(a.reduce((s, x) => s + x, 0) / a.length);
   }
 }
 
+// --- Domain averages: the atlas table copies each domain file's own average (a file with several sub-averages,
+// their rounded mean), and the craft-home overall is the rounded equal-weight mean of those domain cells ---
+{
+  const covText = covReadme.replace(/\r\n/g, "\n");
+  const ownAverages = (text) => [...text.matchAll(/(?:Domain average[^\n]*?|coverage )[~≈]\s*(\d+)%/g)].map((m) => Number(m[1]));
+  if (ownAverages("**Domain average (core): ~93%** x **Domain average (judgment): ~88%** **Workflow coverage ≈ 91%**").join() !== "93,88,91") {
+    fail("ownAverages self-test failed");
+  }
+  const cells = [...covText.matchAll(/\[`(0\d-[\w-]+\.md)`\]\(\1\)\s*\|[^|\n]*\|[^|\n]*\|\s*\*\*(\d+)%\*\*/g)].map((m) => ({ file: m[1], pct: Number(m[2]) }));
+  for (const { file, pct } of cells) {
+    const own = ownAverages(read(path.join(coverageRoot, file)));
+    if (own.length && roundedMean(own) !== pct) fail(`coverage/README.md lists ${file} at ${pct}% but the file states ${own.map((n) => `${n}%`).join(" and ")} (rounded mean ${roundedMean(own)}%)`);
+  }
+  const overall = cells.length ? roundedMean(cells.map((c) => c.pct)) : NaN;
+  const copies = [
+    ["coverage/README.md", covText, /\*\*Weighted overall coverage\*\*[^|]*\|\s*\*\*~(\d+)%\*\*/],
+    ["README.md", readmeText, /Craft-home coverage \(domains 01–06\)\s*\|\s*\*\*~(\d+)%\*\*/],
+    ["README.md", readmeText, /craft_coverage-~(\d+)%25/],
+    ["README.md", readmeText, /~\*\*(\d+)%\*\* craft-home coverage/],
+  ];
+  for (const [where, text, re] of copies) {
+    const m = text.match(re);
+    if (!m) fail(`${where} must state the craft-home overall coverage`);
+    else if (Number(m[1]) !== overall) fail(`${where} says ~${m[1]}% craft-home coverage but the ${cells.length} domain averages average ${overall}%`);
+  }
+}
+
 // --- Decision IDs: every SF-NN cited resolves in DECISIONS.md; D-NN only in the product-log template ---
 {
   const decisionsPath = path.join(playbookRoot, "DECISIONS.md");

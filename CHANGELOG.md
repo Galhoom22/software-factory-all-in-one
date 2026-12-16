@@ -4,6 +4,16 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.49.1] - 2026-12-16
+
+### Fixed
+
+- Coverage atlas: `coverage/README.md` listed the technologies domain at 89% over "~28" rows, but `06-technologies.md` states ~88% and its 88 started packs average 88.1%; the row now reads 89 rows at 88%. The craft-home overall (equal weight of the domains 01–06 averages) is therefore ~89%, not ~90%, in `coverage/README.md`, `coverage/07-software-surfaces.md` and the kit `README.md` (badge and two summary lines).
+
+### Added
+
+- `check-structure.mjs`: each atlas domain cell must equal the average its domain file states (several sub-averages: their rounded mean), and the craft-home overall, with its four copies in the atlas and the kit README, must equal the rounded mean of those cells.
+
 ## [2.49.0] - 2026-12-16
 
 ### Fixed
@@ -1178,7 +1188,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.49.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.49.1...HEAD
+[2.49.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.49.1
 [2.49.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.49.0
 [2.48.2]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.48.2
 [2.48.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.48.1

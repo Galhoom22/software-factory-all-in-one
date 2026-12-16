@@ -53,7 +53,7 @@ Last audit: **2026-12-01** (Swift, SwiftUI, Android, Dart, Flutter, React Native
 | **Surfaces listed** | 21 |
 | **Weighted readiness** (equal weight per surface row) | **~51%** |
 | **Studio-default strength** (web app + HTTP API + admin web only) | **~86%** |
-| **Honest message** | Factory **professionalism inside its homes** is high (~90% in domains 01–06). **Industry breadth** across all software kinds is still early (weighted readiness above). Do not confuse the two numbers. |
+| **Honest message** | Factory **professionalism inside its homes** is high (~89% in domains 01–06). **Industry breadth** across all software kinds is still early (weighted readiness above). Do not confuse the two numbers. |
 
 ---
 
