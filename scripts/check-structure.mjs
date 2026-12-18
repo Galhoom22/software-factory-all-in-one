@@ -1153,14 +1153,18 @@ function unreachableDocs(root) {
 // Finished-work cleanup (SF-45/46) belongs in the seeded rulebook, not just its standing notes.
 {
   const agents = read(path.join(playbookRoot, "templates", "AGENTS.template.md"));
+  const required = [
+    "Never delete tags, releases or files unless the user explicitly asks",
+    "Never delete a branch that holds unmerged work",
+    "merged or superseded", "all its work has landed", "default-branch CI is green", "Without asking",
+    ...["SF-45", "SF-46"].map((id) => `[${id}](software-factory-all-in-one/DECISIONS.md#${id.toLowerCase()}-`),
+  ];
   const hasCleanup = (text) => {
     const safety = text.split("## Git Safety (Mandatory)")[1]?.split(/\r?\n## /)[0] ?? "";
-    return !/never delete branches, tags, or files/i.test(safety) &&
-      ["SF-45", "SF-46"].every((id) => safety.includes(`[${id}](software-factory-all-in-one/DECISIONS.md#${id.toLowerCase()}-`)) &&
-      ["merged or superseded", "default-branch CI is green", "Without asking", "unmerged work"].every((phrase) => safety.includes(phrase));
+    return !/never delete branches, tags, or files/i.test(safety) && required.every((phrase) => safety.includes(phrase));
   };
   if (!hasCleanup(agents)) fail("templates/AGENTS.template.md must protect unmerged work and link both finished-work exceptions (SF-45, SF-46) under Git Safety");
-  if (hasCleanup(agents.replace("[SF-45](", "")) || hasCleanup(agents.replace("[SF-46](", "")) ||
+  if (required.some((phrase) => hasCleanup(agents.replaceAll(phrase, ""))) ||
       hasCleanup(agents.replace("## Git Safety (Mandatory)", "## Git Safety (Mandatory)\nNever delete branches, tags, or files."))) {
     fail("finished-work cleanup probe self-test failed");
   }

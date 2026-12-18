@@ -8,7 +8,7 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ### Fixed
 
-- Align seeded Git safety rules with [SF-45](DECISIONS.md#sf-45-finished-branches-are-deleted-when-their-purpose-is-done) and [SF-46](DECISIONS.md#sf-46-finished-prs-close-and-the-repo-stays-clean). The structure check guards both links and the finished-work conditions. Existing products can copy the corrected Git safety and cleanup rules from `templates/AGENTS.template.md` and `templates/docs/OWNER_STANDING.md`. Updating the vendored kit leaves product files untouched.
+- Align seeded Git safety rules with [SF-45](DECISIONS.md#sf-45-finished-branches-are-deleted-when-their-purpose-is-done) and [SF-46](DECISIONS.md#sf-46-finished-prs-close-and-the-repo-stays-clean). The structure check tests removal of each safeguard, including the requirement that all work has landed, and either decision link. Existing products can copy the corrected Git safety and cleanup rules from `templates/AGENTS.template.md` and `templates/docs/OWNER_STANDING.md`. Updating the vendored kit leaves product files untouched.
 
 ## [2.51.1] - 2026-12-18
 
