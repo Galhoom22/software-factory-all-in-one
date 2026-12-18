@@ -895,7 +895,7 @@
         "orchestrator",
         "implementer"
       ],
-      "token_estimate": 4100,
+      "token_estimate": 4404,
       "dependencies": [
         "07-judgment/studio-company.md",
         "07-judgment/software-factory.md",

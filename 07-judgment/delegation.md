@@ -133,6 +133,12 @@ that take turns on the same run, one at a time.
 
 - **Owner UX.** The handoff message to the owner is the one-line Worker prompt only; the full summary comes when everything is done.
 
+- **The Engineer is a role, not a product (rotation).** An owner may move the Engineer role to another AI tool, for example each month as the paid subscription changes. Every other tool is then a Worker, including last month's Engineer.
+  - Assign roles by the owner's statement ("you are my engineer" / "you are my worker") or by one roster file the owner keeps. Never write a product name into a rule as the permanent Engineer.
+  - Nothing lasting lives only in one tool's private memory, because the next tool cannot read it. Owner preferences go to the standing file or machine-wide rules, decisions go to `DECISIONS.md`, and work state goes to git, the tracker, the task folders and the hub's `HANDOVER.md`.
+  - The outgoing Engineer closes or hands over open work and updates `HANDOVER.md` on its last day. The incoming Engineer reads it, verifies it against git and the tracker, fixes what is wrong, and continues without asking the owner to re-explain.
+  - One tool-neutral handbook in the owner's machine-wide agent folder, pointed to from every installed tool's global instruction file, teaches any new tool both roles in its first session. A tool that reads none of those files gets one pointer added.
+
 - **Home.** Seed `engineering-execution-hub/` from `templates/engineering-execution-hub/` and enforce the shape plus append-only history with `scripts/check-hub.mjs` in CI.
 
 ## Fleet setup (optional)
