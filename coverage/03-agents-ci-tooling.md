@@ -8,7 +8,7 @@ Paths under `software-factory-all-in-one/templates/` unless noted.
 
 | ✅ | Capability | Path | % | Notes |
 |----|------------|------|---|-------|
-| ✅ | Single rulebook | `AGENTS.template.md` | **95** | Becomes product `AGENTS.md`; links `ARCHITECTURE.md` § 1 task routes |
+| ✅ | Single rulebook | `AGENTS.template.md` | **95** | Becomes product `AGENTS.md` and links `ARCHITECTURE.md` § 1 task routes. `check-structure` guards the SF-45 and SF-46 cleanup exceptions. |
 | ✅ | Agent discovery pack | `agent-discovery/**` | **93** | CLAUDE, GEMINI, llms.txt, Copilot, Windsurf, Gemini settings |
 | ✅ | Agents harness library | `software-factory-all-in-one/agents/**` + `coverage/08-ai-agents` | **88** | Per-harness craft; atlas % (SF-11) |
 | ✅ | Cursor rules | `cursor-rules/*.mdc` | **92** | delivery, ponytail, clean-code, engineering-standards, owner-standing, project-ui-design, requirements-activation |

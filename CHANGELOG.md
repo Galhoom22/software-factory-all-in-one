@@ -4,6 +4,12 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.51.2] - 2026-12-18
+
+### Fixed
+
+- Align seeded Git safety rules with [SF-45](DECISIONS.md#sf-45-finished-branches-are-deleted-when-their-purpose-is-done) and [SF-46](DECISIONS.md#sf-46-finished-prs-close-and-the-repo-stays-clean). The structure check guards both links and the finished-work conditions. Existing products can copy the corrected Git safety and cleanup rules from `templates/AGENTS.template.md` and `templates/docs/OWNER_STANDING.md`. Updating the vendored kit leaves product files untouched.
+
 ## [2.51.1] - 2026-12-18
 
 ### Fixed
@@ -1212,7 +1218,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.51.1...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.51.2...HEAD
+[2.51.2]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.51.2
 [2.51.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.51.1
 [2.51.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.51.0
 [2.50.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.50.0
