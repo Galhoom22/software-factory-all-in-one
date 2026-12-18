@@ -51,23 +51,28 @@ function copyTree(from, to) {
   }
 }
 
-function seededGates(repo, label) {
+function seededGates(repo, label, report = check) {
   for (const s of ["scripts/check-delivery.mjs", "scripts/check-agents.mjs", "scripts/check-scope.mjs", "scripts/check-planning-entry.mjs"]) {
-    check(`${label}: ${s}`, node(repo, s));
+    report(`${label}: ${s}`, node(repo, s));
   }
-  check(`${label}: scripts/verify-codex-cli.mjs --ci`, node(repo, "scripts/verify-codex-cli.mjs", "--ci"));
-  check(`${label}: ${KIT_DIR}/scripts/check-requirements-activation.mjs`, node(repo, `${KIT_DIR}/scripts/check-requirements-activation.mjs`));
-  check(`${label}: ${KIT_DIR}/scripts/check-structure.mjs`, node(repo, `${KIT_DIR}/scripts/check-structure.mjs`));
-  check(`${label}: ${KIT_DIR}/scripts/check-lessons.mjs`, node(repo, `${KIT_DIR}/scripts/check-lessons.mjs`));
+  report(`${label}: scripts/verify-codex-cli.mjs --ci`, node(repo, "scripts/verify-codex-cli.mjs", "--ci"));
+  report(`${label}: hub self-test`, node(repo, "scripts/check-hub.mjs", "--self-test"));
+  report(`${label}: hub`, node(repo, "scripts/check-hub.mjs"));
+  report(`${label}: ${KIT_DIR}/scripts/check-requirements-activation.mjs`, node(repo, `${KIT_DIR}/scripts/check-requirements-activation.mjs`));
+  report(`${label}: ${KIT_DIR}/scripts/check-structure.mjs`, node(repo, `${KIT_DIR}/scripts/check-structure.mjs`));
+  report(`${label}: ${KIT_DIR}/scripts/check-lessons.mjs`, node(repo, `${KIT_DIR}/scripts/check-lessons.mjs`));
   const ci = fs.readFileSync(path.join(repo, ".github", "workflows", "ci.yml"), "utf8");
   const list = (ci.match(/for f in ([^;]+); do/) || [null, ""])[1].trim().split(/\s+/).filter(Boolean);
-  const missing = list.filter((f) => !fs.existsSync(path.join(repo, f)));
-  check(`${label}: template CI required docs (${list.length})`, fact(list.length > 0 && !missing.length, `missing: ${missing.join(", ") || "(list not found)"}`));
+  const missing = list.filter((f) => !fs.statSync(path.join(repo, f), { throwIfNoEntry: false })?.isFile());
+  report(`${label}: template CI required docs (${list.length})`, fact(list.length > 0 && !missing.length, `missing: ${missing.join(", ") || "(list not found)"}`));
   const ignore = fs.existsSync(path.join(repo, ".gitignore")) ? fs.readFileSync(path.join(repo, ".gitignore"), "utf8") : "";
-  check(`${label}: root .gitignore ignores .env`, fact(/^\.env$/m.test(ignore), ".gitignore missing or does not list .env"));
+  report(`${label}: root .gitignore ignores .env`, fact(/^\.env$/m.test(ignore), ".gitignore missing or does not list .env"));
   const req = fs.readFileSync(path.join(repo, "requirements.md"), "utf8");
-  check(`${label}: governing product rules section`, fact(/^## [0-9]+\. Governing Product Rules/m.test(req), "requirements.md lacks the section"));
-  check(`${label}: product-coordinate integrity`, node(KIT, "scripts/check-content-integrity.mjs", "--root", repo, "--product"));
+  report(`${label}: governing product rules section`, fact(/^## [0-9]+\. Governing Product Rules/m.test(req), "requirements.md lacks the section"));
+  const unowned = fs.readFileSync(path.join(repo, "docs/SRS.md"), "utf8").split(/\r?\n/).filter((row) =>
+    /^\| (FR|NFR)-[0-9]+ /.test(row) && !/\| (FE|BE|Both) \|$/.test(row));
+  report(`${label}: SRS owners`, fact(!unowned.length, unowned.join("\n")));
+  report(`${label}: product-coordinate integrity`, node(repo, `${KIT_DIR}/scripts/check-content-integrity.mjs`, "--root", ".", "--product"));
 }
 
 // F: templates/implementation/scripts/prove-test.mjs on a disposable git repository.
@@ -185,17 +190,31 @@ fs.writeFileSync(path.join(root, "docs/api-clients/postman/api.postman_collectio
 }
 
 try {
+  const nested = node(KIT, "scripts/seed.mjs", "..hidden", "--dry-run");
+  check("A: reject a nested target starting with two dots", fact(nested.status === 1 && /outside this kit/.test(nested.stderr), nested.stdout + nested.stderr));
+
   const fresh = path.join(tmp, "acme-planning");
   check("A: seed into a new directory", node(KIT, "scripts/seed.mjs", fresh));
   seededGates(fresh, "A fresh");
 
   fs.copyFileSync(path.join(fresh, KIT_DIR, "examples", "my-project-requirements.example.md"), path.join(fresh, "my-project-requirements.md"));
-  check("B activated: scripts/check-planning-entry.mjs", node(fresh, "scripts/check-planning-entry.mjs"));
+  seededGates(fresh, "B activated");
 
   const reseed = node(KIT, "scripts/seed.mjs", fresh);
   check("D: re-seeding over an existing repo is refused", fact(reseed.status !== 0, "seed.mjs overwrote an existing repository"));
   check("D: --update replaces the vendored kit", node(KIT, "scripts/seed.mjs", "--update", fresh));
-  check("D updated: structure", node(fresh, `${KIT_DIR}/scripts/check-structure.mjs`));
+  seededGates(fresh, "D updated");
+
+  for (const kind of ["file", "folder"]) {
+    const other = path.join(tmp, kind);
+    const target = path.join(other, KIT_DIR);
+    const marker = kind === "file" ? target : path.join(target, "notes.md");
+    fs.mkdirSync(path.dirname(marker), { recursive: true });
+    fs.writeFileSync(marker, "keep");
+    const update = node(KIT, "scripts/seed.mjs", "--update", other);
+    check(`D: --update preserves an unrelated ${kind}`, fact(update.status === 1 && /not a vendored kit/.test(update.stderr) &&
+      fs.readFileSync(marker, "utf8") === "keep", update.stdout + update.stderr));
+  }
 
   const blocked = path.join(tmp, "blocked");
   fs.mkdirSync(blocked);
@@ -219,6 +238,16 @@ try {
   const converted = fs.existsSync(path.join(tpl, KIT_DIR, "ARCHITECTURE.md")) && fs.existsSync(path.join(tpl, "AGENTS.md")) && !fs.existsSync(path.join(tpl, "ARCHITECTURE.md"));
   check("C: CLI init --in-place <dir> converts <dir> (run from the kit, not from <dir>)", fact(cliInPlace.status === 0 && converted, `${cliInPlace.stdout}${cliInPlace.stderr}`));
   seededGates(tpl, "C in-place");
+
+  // Mutate a disposable product after all positive cases. Exercise the same runner as CI.
+  fs.appendFileSync(path.join(fresh, "scripts/check-hub.mjs"), "\nprocess.exit(77);\n");
+  fs.appendFileSync(path.join(fresh, "docs/SRS.md"), "\r\n| ID | Requirement | Owner |\r\n| --- | --- | --- |\r\n| FR-99 | Behavior | |\r\n");
+  const caught = new Set();
+  seededGates(fresh, "probe", (name, result) => {
+    if (name === "probe: hub" && result.status === 77) caught.add(name);
+    if (name === "probe: SRS owners" && result.status === 1 && result.stdout.includes("FR-99")) caught.add(name);
+  });
+  check("D: catch a failing hub and missing SRS owner", fact(caught.size === 2, [...caught].join(", ")));
 
   proveTestScenarios(path.join(tmp, "prove-test-repo"));
   check("G: review-failover.test.mjs", node(KIT, "--test", path.join(KIT, "templates", "implementation", "scripts", "review-failover.test.mjs")));

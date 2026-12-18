@@ -4,7 +4,7 @@
  *
  * - If root `my-project-requirements.md` is absent: exit 0 (no bootstrap requested).
  * - If present: fail when agent activation wiring is missing or the entry file is empty;
- *   print a progress report of derived planning docs (missing docs do not fail CI early).
+ *   print a progress report of derived planning docs (CI checks required files separately).
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -84,7 +84,7 @@ console.log(`  entry: ${entryRel} (${entry.length} chars)`);
 console.log(`  derived present (${present.length}): ${present.join(", ") || "(none)"}`);
 if (missing.length) {
   console.log(
-    `  derived not yet (${missing.length}): ${missing.join(", ")} — agent continues planning; not a CI fail.`,
+    `  derived not yet (${missing.length}): ${missing.join(", ")} — planning CI checks required files separately.`,
   );
 }
 process.exit(0);

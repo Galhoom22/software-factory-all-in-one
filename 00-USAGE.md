@@ -30,7 +30,7 @@ After planning is ready enough, you create separate **implementation** repositor
    - **Raw seed (supported):** `node scripts/seed.mjs ../<product>-planning`
    - **GitHub template:** **Use this template** (private), clone, then `init --in-place` / `node scripts/seed.mjs --in-place`
 2. The seed vendors the kit into `software-factory-all-in-one/` (read-only — improve it upstream with a pull request) and instantiates `templates/` at the root: `AGENTS.template.md` → `AGENTS.md`, `LICENSE.template` → `LICENSE`, `cursor-rules/` → `.cursor/rules/`, `codex/` → `.codex/`, `agent-discovery/` pointers → root. It never overwrites an existing file. `templates/implementation/` stays in the kit for your implementation repositories.
-3. The seeded checks (`.github/workflows/ci.yml`) are green before you write any requirements; `sfaio update <repo>` or `node scripts/seed.mjs --update <repo>` refreshes only the vendored kit; `sfaio doctor <repo>` checks placeholders, spine files and harness markers.
+3. The seeded checks (`.github/workflows/ci.yml`) are green before you write any requirements; `sfaio update <repo>` or `node scripts/seed.mjs --update <repo>` refreshes only the vendored kit. The update refuses to replace a link, a file or a directory missing the kit markers (`ARCHITECTURE.md` and `scripts/seed.mjs`). `sfaio doctor <repo>` checks placeholders, spine files and harness markers.
 4. Open the repo in your AI agent from the git root. Follow the Load-on-Demand Budget in [`ARCHITECTURE.md`](ARCHITECTURE.md) (or kit MCP — [`mcp/README.md`](mcp/README.md)).
 
 This repo is the **planning workspace** only.

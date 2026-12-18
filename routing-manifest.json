@@ -19,7 +19,7 @@
         "gate",
         "stage"
       ],
-      "token_estimate": 2370,
+      "token_estimate": 2402,
       "dependencies": [
         "EXCELLENCE.md",
         "ARCHITECTURE.md",
@@ -144,7 +144,7 @@
         "gate",
         "stage"
       ],
-      "token_estimate": 4197,
+      "token_estimate": 4198,
       "dependencies": [
         "02-DELIVERY.md",
         "09-CI-CD.md",
@@ -243,7 +243,7 @@
         "gate",
         "stage"
       ],
-      "token_estimate": 13950,
+      "token_estimate": 14043,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "02-DELIVERY.md",

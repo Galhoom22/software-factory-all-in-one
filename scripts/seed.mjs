@@ -68,7 +68,7 @@ const real = (p) => {
 };
 const inside = (parent, child) => {
   const rel = path.relative(real(parent), real(child));
-  return rel === "" || (!rel.startsWith("..") && !path.isAbsolute(rel));
+  return rel !== ".." && !rel.startsWith(`..${path.sep}`) && !path.isAbsolute(rel);
 };
 /** A destination conflicts if it exists or if any ancestor under root exists as a non-directory. */
 function conflictAt(root, rel) {
@@ -179,6 +179,10 @@ function report(lines) {
     if (!positional[0]) die("usage: node scripts/seed.mjs --update <product-repo> [--dry-run]");
     const vendored = path.join(path.resolve(positional[0]), KIT_DIR);
     if (!fs.existsSync(vendored)) die(`${vendored} not found — seed the repository first`);
+    if (!fs.lstatSync(vendored).isDirectory() ||
+        !["ARCHITECTURE.md", "scripts/seed.mjs"].every((file) => fs.lstatSync(path.join(vendored, file), { throwIfNoEntry: false })?.isFile())) {
+      die(`refusing to replace ${vendored}: not a vendored kit`);
+    }
     if (inside(vendored, KIT) || inside(KIT, vendored)) die("cannot update the kit from itself");
     const kitFiles = listFiles(KIT);
     const fromVersion = kitVersion(vendored);
