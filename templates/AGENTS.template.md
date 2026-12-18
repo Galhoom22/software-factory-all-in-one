@@ -111,7 +111,9 @@ Lazy means efficient, not careless. Before writing anything new: skip if unneede
   3. After pushing, confirm the CI run passes (for example `gh run watch`). If it fails, fix the cause and push the fix.
   4. If a check fails and cannot be fixed, do not push; report the failure.
 - **Never paste or write back a tool's compressed or elided view of a file.** Context tools can shorten what a read or a shell command shows. Edit with exact replacements against the real file, and before committing check the staged line counts (`git diff --staged --numstat`) for deletions you did not intend.
-- **Never force-push**, never rewrite pushed history (`reset --hard`, `rebase`, `commit --amend`, `filter-*`), and never delete branches, tags, or files unless the user explicitly asks.
+- **Never force-push** or rewrite pushed history (`reset --hard`, `rebase`, `commit --amend`, `filter-*`).
+- Never delete tags, releases or files unless the user explicitly asks. Never delete a branch that holds unmerged work.
+- **Standing exceptions** for finished branches ([SF-45](software-factory-all-in-one/DECISIONS.md#sf-45-finished-branches-are-deleted-when-their-purpose-is-done)) and finished PRs ([SF-46](software-factory-all-in-one/DECISIONS.md#sf-46-finished-prs-close-and-the-repo-stays-clean)) apply only when the PR is merged or superseded, all its work has landed and default-branch CI is green. Without asking, close any remaining finished PR, remove its clean worktrees, delete its feature branch locally and remotely, and return to the default branch. See [Git and remotes](docs/OWNER_STANDING.md#git-and-remotes).
 - **Never change** the remote URL, repository visibility, or repository settings.
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/): `type(scope): summary` (for example `feat(prototype): add billing screen states`).
 
