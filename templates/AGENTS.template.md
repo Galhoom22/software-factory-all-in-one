@@ -14,7 +14,7 @@ When you start or inspect this repository:
 
 1. If root `my-project-requirements.md` **exists**, treat that as the instruction to run (or continue) factory planning — do **not** wait for "start planning" / "initialize".
 2. Read the whole file. Do **not** overwrite, delete, or empty it.
-3. Read `software-factory-all-in-one/00-USAGE.md` and `software-factory-all-in-one/01-STEPS.md`. Apply **80/20**: smallest complete planning set for this project's complexity; skip unneeded docs.
+3. Read `software-factory-all-in-one/00-USAGE.md` and `software-factory-all-in-one/01-STEPS.md`. Apply **80/20**: smallest complete planning set for this project's complexity; skip work that does not apply. Keep every file in the **Required docs exist** step of [planning CI](.github/workflows/ci.yml). Record why a topic does not apply in its required file.
 4. Derive formal [`requirements.md`](requirements.md) and other planning assets from the entry file (and later reconciliations). Keep `my-project-requirements.md` as the human entry; keep `requirements.md` as the structured product source of truth once it exists.
 5. Ask only **blocking** questions. Record assumptions and their impact. Do not re-ask facts already in the file.
 6. On re-runs: reconcile derived docs; preserve accepted decisions unless the new requirements justify revisiting them; list incomplete work. Do not duplicate whole documents from scratch.

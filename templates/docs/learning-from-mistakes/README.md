@@ -61,7 +61,7 @@ Agents promote **without waiting for the owner**, the same session, whenever the
 3. Leave the detailed story in this folder; the factory keeps the rule and the prevention, not the story.
 4. **Do not promote** typos, or a rule `06-LESSONS.md` already holds — deepen that bullet instead.
 
-Starter examples (generic): [`queue-dispatch-before-commit.md`](queue-dispatch-before-commit.md), [`ci-runtime-mismatched-lockfile.md`](ci-runtime-mismatched-lockfile.md), [`ai-suggestions-must-not-mutate-source.md`](ai-suggestions-must-not-mutate-source.md), [`laravel-serve-strips-compose-env.md`](laravel-serve-strips-compose-env.md), [`docker-image-drift-from-lockfile.md`](docker-image-drift-from-lockfile.md).
+Starter examples (generic): [`seed-workflow-drift.md`](seed-workflow-drift.md), [`queue-dispatch-before-commit.md`](queue-dispatch-before-commit.md), [`ci-runtime-mismatched-lockfile.md`](ci-runtime-mismatched-lockfile.md), [`ai-suggestions-must-not-mutate-source.md`](ai-suggestions-must-not-mutate-source.md), [`laravel-serve-strips-compose-env.md`](laravel-serve-strips-compose-env.md), [`docker-image-drift-from-lockfile.md`](docker-image-drift-from-lockfile.md).
 
 ## Recall
 

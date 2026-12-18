@@ -4,6 +4,17 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.51.1] - 2026-12-18
+
+### Fixed
+
+- Correct the obsolete removal date for `check-playbook-freshness.mjs`. The alias still runs `check-structure.mjs` (SF-16).
+- Refresh the backend workflow pin to [setup-php 2.41.0](https://github.com/shivammathur/setup-php/releases/tag/2.41.0) and align prototype and CI commands on [Impeccable 4.13.16](https://www.npmjs.com/package/impeccable/v/4.13.16) (stable releases checked 2026-12-18).
+- Distinguish optional planning work from files required by seeded CI. Keep the full required list intact.
+- Run seeded checks in all four product states, including the hub self-test, hub validation and SRS owner check. Verify required paths are files and run the vendored integrity script.
+- Reject nested seed targets whose names start with two dots. Only an actual parent directory component crosses the kit boundary.
+- Protect unrelated files and directories at the vendored path from `seed.mjs --update`. The seed smoke test checks both refusal and a valid refresh.
+
 ## [2.51.0] - 2026-12-18
 
 ### Added
@@ -1201,7 +1212,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.51.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.51.1...HEAD
+[2.51.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.51.1
 [2.51.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.51.0
 [2.50.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.50.0
 [2.49.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.49.1

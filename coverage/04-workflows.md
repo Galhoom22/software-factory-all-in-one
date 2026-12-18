@@ -11,7 +11,7 @@ Kit MCP server for on-demand factory routing: [`mcp/server.mjs`](../mcp/server.m
 | ✅ | Workflow | Homes | % | Covered behaviors |
 |----|----------|-------|---|-------------------|
 | ✅ | Requirements-driven activation | `00-USAGE`, `01-STEPS`, entry example, `check-planning-entry`, Cursor `requirements-activation.mdc` | **95** | Detect root entry file → plan without waiting; never overwrite entry; 80/20 |
-| ✅ | Seed new planning repo from templates | `README`, `00-USAGE` | **92** | Copy templates including hidden files; fill placeholders |
+| ✅ | Seed new planning repo from templates | `README`, `00-USAGE` | **92** | Copy templates including hidden files; fill placeholders. Update checks kit markers before replacing the vendored directory. |
 | ✅ | Keep every document current | `AGENTS.template`, `01-STEPS` | **90** | Same-commit doc updates; no stale summaries |
 | ✅ | Factory Always-Current closeout | `07-judgment/playbook-freshness`, `scripts/check-structure.mjs`, CI | **95** | Every factory edit: atlas/% + official Checked dates + structural CI + upstream pull request (SF-14) |
 | ✅ | Small stages + Conventional Commits | `AGENTS.template` | **90** | One stage → check → commit (planning repo cadence) |

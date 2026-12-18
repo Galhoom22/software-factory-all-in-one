@@ -18,6 +18,6 @@ Product repos keep **flat** filenames under `docs/` (compatible with CI and AGEN
 | 11 | [`actors/`](actors/) | Per-actor `screens.md` / `flow.md` |
 | 12 | [`learning-from-mistakes/`](learning-from-mistakes/) | Engineering aha notes |
 | 13 | frontend/ · backend/ (incl. `ARCHITECTURE.md` C4 views) | Owner-split solution architecture |
-| 14 | SEO · DOCKER · DEPLOYMENT · AI · review tools | As needed |
+| 14 | SEO · DOCKER · DEPLOYMENT · AI · review tools | [Planning CI](../.github/workflows/ci.yml) requires the SEO, Docker and deployment files even where a topic does not apply. AI and review tools are optional. |
 
 Prototype craft files live under `project-ui/` (`PRE-DELIVERY-UX.md`, `ANTI-SLOP.md`, `DESIGN-ERRORS.md`).
