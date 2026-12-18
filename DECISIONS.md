@@ -438,6 +438,15 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
 - **Related:** SF-03, SF-27, SF-56, SF-58.
 
+### SF-61 The Engineer is a role that can rotate between AI tools
+
+- **Date:** 2026-12-18
+- **Status:** Accepted
+- **Context:** SF-60's hub assumes one paid Engineer tool for good. Owners switch AI subscriptions as the strongest tool changes, so the Engineer role moves between products, and each tool keeps its own private memory that the next tool cannot read. Without a handover, every switch starts cold and the owner re-explains the method.
+- **Decision:** Treat the Engineer as a role. The owner's statement or one roster file assigns it, and no rule names a product as the permanent Engineer. Seed `templates/engineering-execution-hub/HANDOVER.md` (live state for the next Engineer). The Engineer protocol template reads it at startup and updates it at the end of every session. `07-judgment/delegation.md` § Durable hub mode teaches the rotation: nothing lasting lives only in one tool's private memory, and the outgoing Engineer writes the handover on its last day. The incoming Engineer verifies the handover against git and the tracker before continuing. `check-hub.mjs` does not yet require `HANDOVER.md`, so existing seeded hubs stay green.
+- **Consequences:** ✅ Any tool can take the Engineer role in its first session without the owner re-teaching the method. ❌ The handover is only as good as the outgoing Engineer's last update, so the incoming one must verify it against git and the tracker.
+- **Related:** SF-27, SF-42, SF-60.
+
 ### SF-60 Engineering Execution Hub template and durable hub delegation
 
 - **Date:** 2026-12-08

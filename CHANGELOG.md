@@ -4,6 +4,12 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.51.0] - 2026-12-18
+
+### Added
+
+- Engineer rotation ([SF-61](DECISIONS.md#sf-61-the-engineer-is-a-role-that-can-rotate-between-ai-tools)): `templates/engineering-execution-hub/HANDOVER.md` holds the live state for the next Engineer. The hub README and the Engineer protocol template read it at startup, update it at the end of every session, and hand it over when the owner moves the Engineer role to another AI tool. `07-judgment/delegation.md` § Durable hub mode teaches the rotation: the role is assigned by the owner, nothing lasting stays in one tool's private memory, and one tool-neutral handbook is pointed to from every installed tool's global instructions.
+
 ## [2.50.0] - 2026-12-16
 
 ### Added
@@ -1195,7 +1201,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.50.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.51.0...HEAD
+[2.51.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.51.0
 [2.50.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.50.0
 [2.49.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.49.1
 [2.49.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.49.0

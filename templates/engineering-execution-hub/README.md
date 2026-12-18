@@ -59,6 +59,7 @@ engineering-execution-hub/
   ENGINEER-PROTOCOL.md    ← rules for the Engineer (planning authority)
   WORKER-PROTOCOL.md      ← rules every Worker follows
   LIFECYCLE.md            ← task states and what each means
+  HANDOVER.md             ← live state for the next Engineer (see below)
   TASKS.md                ← index: one row per task
   TEMPLATES/              ← task-folder templates (status, instructions, progress, review, run report)
   tasks/
@@ -72,6 +73,14 @@ engineering-execution-hub/
       reviews/            ← REVIEW-NN.md per review round
       evidence/           ← RUN-NN.md per worker run, reports, check output
 ```
+
+## Rotating the Engineer between tools
+
+The Engineer is a role, not a product. An owner who changes the paid AI tool (for example each month) names the new tool Engineer, and every other tool becomes a Worker. The hub survives the change because nothing lasting lives in one tool's private memory:
+
+- [`HANDOVER.md`](HANDOVER.md) holds the live state, open work in order, and how to run and test the product. The Engineer updates it at the end of every session.
+- Owner preferences go to the product's standing file or the owner's machine-wide rules. Decisions go to `DECISIONS.md`. Work state goes to git, the tracker and the task folders. A tool's private memory is a cache the next tool cannot read.
+- On its last day, the outgoing Engineer closes or hands over open work and updates `HANDOVER.md`. The incoming Engineer reads it, checks it against git and the tracker, fixes what is wrong, and continues without asking the owner to re-explain. Method: `software-factory-all-in-one/07-judgment/delegation.md` § Durable hub mode.
 
 ## Start a Worker
 

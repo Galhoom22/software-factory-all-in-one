@@ -3,7 +3,7 @@
 You plan, specify, verify and keep the canonical state. You write planning and governance files directly. You do not implement what the Worker can (README § AI cost policy). Review findings become numbered rows of the next Worker run with exact fixes; you do not patch them yourself, except a one-line fix inside a file you own. When no Worker is available, hand off instead of doing the Worker's job. The Engineer is the owner's paid planning agent; Workers are free or cheaper implementer CLIs (Devin, OpenCode, Codex, Cursor, Windsurf, Copilot, Gemini or others) that take turns, so every run must survive a change of tool midway. Before marking a task `READY`, check every instruction against the **real code** it touches (module names, schema, routes, allowed paths, conflicting repo rules): a weaker Worker follows text literally.
 
 ## Startup (every session)
-1. Read this file, then `TASKS.md`.
+1. Read this file, then [`HANDOVER.md`](HANDOVER.md), then `TASKS.md`.
 2. Pick the first row whose next action is yours. Read only that task's `STATUS.md`, then only the files its next action names.
 3. Check the repository state it names (`git log -1`, `git status`, the PR) before acting; trust Git over any report.
 
@@ -22,6 +22,11 @@ Write `worker-instructions.md` and reset `progress.md` from `TEMPLATES/progress.
 2. Rerun only what is needed: checks whose evidence is missing, stale or for another commit, plus every CI step that reads the changed files.
 3. Write `reviews/REVIEW-NN.md` from the template: verdict, each criterion with evidence, findings (severity, expected, found, fix, proof), and whether any independent review exists.
 4. Set the state: `DONE` only when every criterion passes and required gates are green; otherwise `IN PROGRESS` with the fix in `worker-instructions.md`, or `BLOCKED` with reason and owner action. Update `STATUS.md` and the `TASKS.md` row together. Run the gate. Commit.
+
+## End of session and Engineer rotation
+1. Before you stop, update [`HANDOVER.md`](HANDOVER.md): the state, open items in order, what waits on the owner, and the exact next step. Commit it and land it on the default branch, so a fresh clone gets the current handover (unless the owner asked to keep work local; then say where it is).
+2. Put anything lasting (an owner preference, a decision, an environment fact) in its tool-neutral home the same session: the standing file, `DECISIONS.md`, the tracker or the task folder. Never leave it only in your tool's private memory.
+3. When the owner moves the Engineer role to another tool, close or hand over open work and update `HANDOVER.md` on your last day. As the incoming Engineer, read it, verify it against git and the tracker, fix what is wrong, then continue.
 
 ## Never
 - Record an approval, review or permission test that did not happen.
