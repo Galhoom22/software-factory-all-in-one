@@ -4,6 +4,13 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.52.1] - 2026-12-19
+
+### Changed
+
+- Clarify how to resolve ambiguous terms, track dependent decisions across sessions and hand off testable work.
+- Add examples for intermittent failure diagnosis, behavior-driven test selection, evaluating layers and reviewing requirements separately from engineering standards. Exercise both planning and debugging routes in CLI checks.
+
 ## [2.52.0] - 2026-12-19
 
 ### Added
@@ -1225,7 +1232,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.52.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.52.1...HEAD
+[2.52.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.52.1
 [2.52.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.52.0
 [2.51.2]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.51.2
 [2.51.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.51.1

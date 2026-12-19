@@ -115,6 +115,15 @@ const firebaseWeb = routedPaths("Build a React web application with Firebase and
 if (firebaseWeb.includes("technologies/flutter/README.md") || !firebaseWeb.includes("technologies/react/README.md") || !firebaseWeb.includes("07-judgment/integration-engineering.md")) {
   fail("Firebase web work must reach React and integration guidance without selecting Flutter");
 }
+if (!routedPaths("Debugging intermittent failures").includes("07-judgment/verification-engineering.md")) {
+  fail("Debugging must reach the reproduction and verification guidance");
+}
+if (!routedPaths("Resolve glossary terms and design decisions").includes("07-judgment/sad-adr.md")) {
+  fail("Unresolved design questions must reach decision guidance");
+}
+if (routedPaths("Design a Flutter app").includes("07-judgment/sad-adr.md")) {
+  fail("A generic design request must not select the decision guide");
+}
 const rustRoute = routedPaths("Laravel for Rust");
 if (!rustRoute.includes("technologies/laravel-rust/README.md") || !rustRoute.includes("technologies/rust/README.md")) {
   fail(`route "Laravel for Rust" lost laravel-rust or rust pack:\n${rustRoute.slice(0, 800)}`);

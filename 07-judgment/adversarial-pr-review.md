@@ -65,6 +65,8 @@ Findings arrive on **inline threads** and **top-level review bodies**. Reading o
 4. Attribute agent replies clearly (model writing on behalf of the account owner) so humans are never mistaken for bots.
 5. Unavailable reviewers never block acting on ones that did post — disclose the gap; do not call the PR clean.
 
+**Report two verdicts for the same base and head.** For requirements, link each acceptance criterion to observed behavior and call out missing scenarios. For engineering standards, identify the applicable rule and the evidence of compliance or violation. A clean implementation can enforce the wrong expiry date. Correct expiry can still leak sensitive data in logs. Mark missing evidence as unverified on the affected side and apply the merge gate below. [Review method](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/code-review/SKILL.md), checked 2026-12-19.
+
 ## Merge gate (judgment)
 
 Before merge: CI green · human code-review bar · blocking findings fixed or rejected with evidence · expected merge-gate reviewer has covered the **current** head SHA (or the gap is disclosed and accepted) · no silent open threads the team treats as merge-blocking. SF-44 still applies: never idle-wait on a rate-limited reviewer — fail over.
