@@ -1,4 +1,4 @@
-# Judgment — SAD / ADR best practices
+# Judgment — SAD / ADR best practices, glossary and decisions
 
 Absorb **Solution Architecture Document** and **Architecture Decision Record** craft without inventing a second architecture bible next to BRD / PRD / SRS / FE·BE `ARCHITECTURE.md`.
 
@@ -17,6 +17,18 @@ Upstream reading (human only, optional): SAD+ADR template packs that use C4 + Me
 | Light forks stay out of the ADR log | `docs/decision-logs/` |
 | Evidence-driven ADRs: name verification class (local / contractual / concurrent / consequential) and recovery | [`enterprise-system-design.md`](enterprise-system-design.md) · FEATURE Verification |
 | Workload trade-offs across reliability / security / cost / ops / performance when the whole deployable changes | ADR + ARCHITECTURE (cloud-agnostic Well-Architected lens) |
+
+## Resolve design questions
+
+**Within a session.** Read the relevant requirements, decisions and code first. Check an ambiguous term against two concrete cases. If “active” can mean either signed in or entitled to use a service, ask what happens to a signed-in user whose entitlement expired. Group only independent unanswered questions, give a recommendation and defer dependent questions until their premise is settled. Continue unrelated work.
+
+Record the agreed meaning immediately in the existing domain vocabulary, scoped to the context where it applies. Put observable behavior in acceptance criteria. If current code disagrees, record the mismatch for resolution. For discretionary ADRs, look for a costly reversal, a rationale future readers would miss and a genuine choice between alternatives. Keep mandatory decision records regardless.
+
+**Across sessions.** When the outcome is clear but the route remains uncertain, use the existing planning backlog. Give each unresolved decision a question, prerequisites, evidence needed and a link to the answer once settled. Keep a research result or prototype distinct from approval. For example, “Can the provider revoke access offline?” needs evidence before deciding “How long may cached access last?” The implementation task then tests expiry at the agreed boundary.
+
+Resume by checking the evidence and selecting an unblocked question. If every question waits on another, identify the circular assumption and resolve it with evidence or an owner decision. Revisit dependent answers when a premise changes. Supersede accepted records. Hand off once the remaining items describe work with testable outcomes. A decision alone never closes the work it authorizes.
+
+Method sources checked 2026-12-19: [question sequencing](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/grilling/SKILL.md), [domain vocabulary](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/domain-modeling/SKILL.md), [multi-session decisions](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/wayfinder/SKILL.md).
 
 ## Forbid
 

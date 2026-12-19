@@ -1,4 +1,4 @@
-# Judgment — verification engineering (prove AI-written change)
+# Judgment — verification engineering (prove AI-written change), debugging and TDD
 
 Absorb **verification engineering** as **judgment only**: the craft of building **checks, environments, and evidence** so an agent-produced change is trustworthy before Done — not reading every line by hand, and not accepting “the agent said it works.”
 
@@ -50,6 +50,17 @@ Use the cheapest layer that answers the criterion; escalate for risk:
 Fast layers should run while building so the agent can self-correct. Slow layers run before claiming Done / before merge.
 
 **Budget the verification.** Fast checks while shaping the change; the full suite at the PR boundary and after the last material fix; mutation, deep security or broad E2E only where the risk warrants them (or on a separate cadence). A two-minute doc fix and an auth migration do not pay the same verification cost; a reviewer re-running an eight-minute suite on ten tiny PRs is 80 minutes of nothing learned.
+
+## Debugging intermittent failures
+
+1. **Define the symptom.** Save a redacted input, expected result, observed failure signature and repeatable command. A setup failure does not count as reproduction. If the symptom stays elusive, report what was tried and the missing observation. Keep the cause unconfirmed.
+2. **Narrow the trigger.** In an isolated environment remove one input, operation or participant per run. Retain the original scenario. For intermittent failures record failures per attempt, seed, timing and concurrency. Compare equal workloads before and after. Zero failures in a short run cannot prove a race is gone.
+3. **Distinguish causes.** Predict different observations for competing explanations before adding a probe. For a duplicate receipt, count submissions and committed records for one synthetic request ID. Two submissions suggest replay. One submission with two records directs attention to the write path. Trace only the distinguishing event and remove temporary probes afterward.
+4. **Test at the failing boundary.** A single sequential call cannot exercise two concurrent writers. Coordinate both writers at the contested operation and assert the final persisted state. Verify the fix on the reduced case and the original workload. Name any remaining coverage gap.
+
+When using TDD, take one externally visible behavior through a failing assertion and the smallest passing change before choosing the next example. Keep the independent proof below.
+
+Method sources checked 2026-12-19: [bug diagnosis](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/diagnosing-bugs/SKILL.md) and [test-driven development](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/tdd/SKILL.md).
 
 ## Checks the judge runs that no gate makes
 

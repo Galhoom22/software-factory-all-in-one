@@ -301,7 +301,7 @@
         "babysit",
         "loop"
       ],
-      "token_estimate": 1617,
+      "token_estimate": 1771,
       "dependencies": [
         "07-judgment/human-code-review.md",
         "07-judgment/review-failover.md",
@@ -642,7 +642,7 @@
         "one",
         "pass"
       ],
-      "token_estimate": 2253,
+      "token_estimate": 2376,
       "dependencies": [
         "code-quality/README.md",
         "07-judgment/design-patterns.md",
@@ -1542,16 +1542,18 @@
       "path": "07-judgment/sad-adr.md",
       "category": "judgment",
       "slug": "sad-adr",
-      "title": "Judgment — SAD / ADR best practices",
+      "title": "Judgment — SAD / ADR best practices, glossary and decisions",
       "triggers": [
         "sad-adr",
         "judgment",
         "sad",
         "adr",
         "best",
-        "practices"
+        "practices",
+        "glossary",
+        "decisions"
       ],
-      "token_estimate": 867,
+      "token_estimate": 1422,
       "dependencies": [
         "07-judgment/enterprise-system-design.md",
         "08-IMPLEMENTATION-DAY.md",
@@ -1763,7 +1765,7 @@
       "path": "07-judgment/verification-engineering.md",
       "category": "judgment",
       "slug": "verification-engineering",
-      "title": "Judgment — verification engineering (prove AI-written change)",
+      "title": "Judgment — verification engineering (prove AI-written change), debugging and TDD",
       "triggers": [
         "verification-engineering",
         "judgment",
@@ -1771,9 +1773,11 @@
         "engineering",
         "prove",
         "written",
-        "change"
+        "change",
+        "debugging",
+        "tdd"
       ],
-      "token_estimate": 3202,
+      "token_estimate": 3658,
       "dependencies": [
         "04-FEATURE_SDLC.md",
         "07-judgment/software-factory.md",

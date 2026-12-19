@@ -47,6 +47,8 @@ Open a pack when its rule is in play for the change (a new module → SOLID and 
 3. **Choose the smallest design** that is correct on those edge cases (Ponytail): existing helper → standard library → installed dependency → a few clear lines → new abstraction only with a written reason ([`design-patterns.md`](design-patterns.md)).
 4. **Write or update the test first** when the behaviour is new or a bug is being fixed.
 
+**Check the value of a proposed layer.** Mentally inline it at each caller. If every caller now has to implement retry limits or interpret vendor errors, the layer owns a real policy. If only forwarding disappears, prefer the simpler call unless the layer enforces a required contract, access check or compatibility boundary. [Design heuristic](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/codebase-design/SKILL.md), checked 2026-12-19.
+
 ## Before you call it done (self-review)
 
 - [ ] Every name reads as intent in the product's language.
