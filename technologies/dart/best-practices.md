@@ -36,3 +36,11 @@ Defaults for agents writing **Dart** under this pack. Grounded in [Effective Dar
 - **AVOID** `catch` without an `on` clause, and **DON'T** discard errors from one; **DO** use `rethrow` ([Usage](https://dart.dev/effective-dart/usage)).
 - **DO** throw objects implementing `Error` only for programming errors, and **DON'T** catch `Error` or its subtypes; recoverable failures are `Exception`s.
 - **PREFER** `async`/`await` over raw futures; **DON'T** mark a function `async` when it has no effect; **AVOID** `Completer` directly.
+
+## 6. Boundary and lifecycle tests
+
+From the [Dart documentation](https://dart.dev/docs), checked 2026-12-19.
+
+- Enable [strict analysis](https://dart.dev/tools/analysis) for new code (`strict-casts`, `strict-inference`, `strict-raw-types`). Validate decoded data before creating typed models. Test missing, null and wrong-type fields separately. Keep malformed input distinguishable from an empty result.
+- Give each [stream subscription](https://dart.dev/tools/linter-rules/cancel_subscriptions) one owner. Cancel before replacing it and on teardown. In a test, switch sources, emit from both and assert that only the new source changes state.
+- For [asynchronous work](https://dart.dev/language/async), decide which operations must finish in order. Delay the first operation in a test and verify the completion signal and error path before publishing success.
