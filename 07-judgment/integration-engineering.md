@@ -1,4 +1,4 @@
-# Judgment — integration engineering (any external connection)
+# Judgment — integration engineering (any external connection) — Firebase, Firestore, FCM
 
 Absorb **integration engineering** as **judgment only**: the craft of connecting systems, APIs, people, and knowledge so the **whole** works — especially at **interfaces**. Use this whenever an agent integrates with **anything** (payment provider, OAuth, email, storage, webhooks, AI vendor, sibling API, legacy SOAP, MCP tool, third-party SDK).
 
@@ -86,3 +86,16 @@ Run before coding and again before Done:
 
 - Method: [`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md) · [`04-FEATURE_SDLC.md`](../04-FEATURE_SDLC.md) Integration  
 - Platform: [integration.engineering](https://integration.engineering/) (conceptual; not a required toolchain)
+
+## Firebase
+
+[Firebase documentation](https://firebase.google.com/docs), checked 2026-12-19. For Flutter clients also run the [FlutterFire delivery checks](../technologies/flutter/best-practices.md#6-flutterfire).
+
+| Mistake | Failure | Fix and evidence |
+|---|---|---|
+| Assuming a preview isolates data | Test writes reach live services | Use [separate projects](https://firebase.google.com/docs/projects/dev-workflows/general-best-practices) and assert the project ID before writes |
+| Treating a [client API key](https://firebase.google.com/docs/projects/api-keys) or [App Check](https://firebase.google.com/docs/app-check) as user authorization | A valid client can request another account's data | Authenticate, enforce ownership in rules and test cross-account denial. Use App Check for app attestation |
+| Expecting rules to filter a collection | A broad query fails even with only allowed fixtures | Match [query constraints](https://firebase.google.com/docs/firestore/security/rules-query) to the rule. Prove both scoped success and broad denial |
+| Sending push inside a [transaction](https://firebase.google.com/docs/firestore/manage-data/transactions) | A retried callback duplicates effects | Commit a uniquely keyed intent with the write and deduplicate downstream. Force a concurrent edit and count deliveries |
+| Deleting only a parent document | [Subcollections survive](https://firebase.google.com/docs/firestore/manage-data/delete-data) | Inventory children, run authorized cleanup and verify direct reads for each path after deletion |
+| Relying only on the emulator | Missing indexes can surface after deployment | Exercise release queries against isolated hosted data after [emulator tests](https://firebase.google.com/docs/emulator-suite/connect_firestore) |

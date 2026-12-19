@@ -99,7 +99,17 @@ Source: [Set up an open, closed, or internal test](https://support.google.com/go
 
 ---
 
-## 3. Cross-platform release boundaries (Flutter and React Native / Expo)
+## 3. Cross-platform release boundaries (Flutter, Kotlin Multiplatform and React Native / Expo)
+
+Before committing to a framework, use the [cross-platform mobile comparison](https://kotlinlang.org/docs/multiplatform/cross-platform-mobile-development.html) (checked 2026-12-19). For each required capability, record the supported target, native dependency, team owner, failure behavior and proof on a release build. Evaluate existing native code, accessibility, performance on representative hardware and upkeep of platform integrations. Treat vendor case studies as examples. Measure the product's own critical path.
+
+| Common mistake | Decision test |
+|---|---|
+| Choosing by percentage of shared code | Prototype the hardest native interaction, including denial and recovery. Reject options that miss a required target |
+| Equating screen parity with identical controls | Keep the outcome consistent and test back navigation, permissions and assistive input per OS |
+| Counting one green build as mobile readiness | Require signed install, upgrade and smoke results for each store and test a rollback path |
+
+For [Kotlin Multiplatform](../technologies/kotlin-multiplatform/best-practices.md#5-starting-or-migrating), decide how much to share before selecting UI tooling. For [Flutter](../technologies/flutter/best-practices.md#6-flutterfire), confirm plugin support independently of SDK targets.
 
 Cross-platform frameworks streamline building shared UI/business logic and orchestrating artifacts, but **neither Flutter nor React Native / Expo eliminates native iOS and Android release responsibilities**. Never design a release plan as if one generic CI job works identically across both stores.
 

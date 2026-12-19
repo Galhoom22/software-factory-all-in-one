@@ -33,7 +33,7 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 | An API must work in CI, staging and production, not only locally | [`api-readiness.md`](api-readiness.md) | 08 API gate · 09-CI-CD |
 | Humans need Postman / Insomnia / Apidog import packs for the HTTP API | [`api-clients.md`](api-clients.md) | API_CONTRACT · impl `docs/api-clients/` · 08 |
 | Frontend ↔ backend ↔ service contracts change (fields, headers, events, auth) | [`cross-surface-compatibility.md`](cross-surface-compatibility.md) | 08 · product SIBLING |
-| Connecting any external partner (payments, email, maps, webhooks, …) | [`integration-engineering.md`](integration-engineering.md) | 08 integration gate |
+| Connecting any external partner (payments, email, maps, webhooks, Firebase, Firestore, FCM, …) | [`integration-engineering.md`](integration-engineering.md) | 08 integration gate |
 | Model, prompt, RAG, agent or eval code paths | [`ai-engineering.md`](ai-engineering.md) | 08 AI gate · product docs/AI.md |
 | Money moves (checkout, billing, refunds, payment webhooks) | [`payments.md`](payments.md) | Product SECURITY · 08 |
 | Choosing a payment gateway, adding a market or currency, or a person asks which gateway fits a country | [`payment-gateways.md`](payment-gateways.md) | Product DECISIONS · SRS §2 · finance & legal |

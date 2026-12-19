@@ -1168,7 +1168,7 @@
       "path": "07-judgment/integration-engineering.md",
       "category": "judgment",
       "slug": "integration-engineering",
-      "title": "Judgment — integration engineering (any external connection)",
+      "title": "Judgment — integration engineering (any external connection) — Firebase, Firestore, FCM",
       "triggers": [
         "integration-engineering",
         "judgment",
@@ -1176,9 +1176,12 @@
         "engineering",
         "any",
         "external",
-        "connection"
+        "connection",
+        "firebase",
+        "firestore",
+        "fcm"
       ],
-      "token_estimate": 1699,
+      "token_estimate": 2152,
       "dependencies": [
         "07-judgment/payments.md",
         "07-judgment/booking.md",
@@ -1191,7 +1194,8 @@
         "07-judgment/verification-engineering.md",
         "07-judgment/packages.md",
         "08-IMPLEMENTATION-DAY.md",
-        "04-FEATURE_SDLC.md"
+        "04-FEATURE_SDLC.md",
+        "technologies/flutter/best-practices.md"
       ]
     },
     {
@@ -1299,7 +1303,7 @@
         "cross",
         "platform"
       ],
-      "token_estimate": 10308,
+      "token_estimate": 10639,
       "dependencies": [
         "09-CI-CD.md",
         "07-judgment/ci-hardening.md",
@@ -1311,6 +1315,8 @@
         "technologies/react-native/README.md",
         "technologies/swiftui/best-practices.md",
         "technologies/android/best-practices.md",
+        "technologies/kotlin-multiplatform/best-practices.md",
+        "technologies/flutter/best-practices.md",
         "DECISIONS.md"
       ]
     },
@@ -1440,7 +1446,7 @@
         "router",
         "trigger"
       ],
-      "token_estimate": 3564,
+      "token_estimate": 3571,
       "dependencies": [
         "07-judgment/verification-engineering.md",
         "07-judgment/context-window.md",
@@ -5080,7 +5086,7 @@
         "technology",
         "pack"
       ],
-      "token_estimate": 590,
+      "token_estimate": 580,
       "dependencies": [
         "technologies/flutter/README.md",
         "technologies/dart/official-refs.md",
@@ -5246,18 +5252,20 @@
       "path": "technologies/flutter/README.md",
       "category": "technologies",
       "slug": "flutter",
-      "title": "Flutter — technology pack",
+      "title": "Flutter — technology pack (FlutterFire)",
       "triggers": [
         "readme",
         "flutter",
         "technology",
-        "pack"
+        "pack",
+        "flutterfire"
       ],
-      "token_estimate": 637,
+      "token_estimate": 697,
       "dependencies": [
+        "technologies/flutter/best-practices.md",
+        "07-judgment/integration-engineering.md",
         "technologies/dart/README.md",
         "technologies/flutter/official-refs.md",
-        "technologies/flutter/best-practices.md",
         "technologies/flutter/quality.md",
         "technologies/flutter/flutter-3.50/README.md",
         "technologies/android/README.md",

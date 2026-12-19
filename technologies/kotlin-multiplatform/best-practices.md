@@ -19,3 +19,12 @@ Sources: [expect/actual](https://www.jetbrains.com/help/kotlin-multiplatform-dev
 ## 4. Compose Multiplatform
 
 - Only with a written ADR. Treat shared UI as a product decision, not the KMP default ([Compose Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/compose-multiplatform-create-first-app.html)).
+
+## 5. Starting or migrating
+
+[Get started](https://kotlinlang.org/docs/multiplatform/get-started.html) and linked guidance checked 2026-12-19. Apply these steps across versions. Section 3 concerns the pinned 2.2 line only.
+
+1. **Choose a boundary.** For an existing app, capture its behavior in tests and extract one independent capability first. For a new app, compare sharing data access alone, business logic with native screens, or UI with Compose Multiplatform. Record why, the native escape path and [mobile acceptance tests](../../07-judgment/mobile-release.md).
+2. **Build every target early.** Pin a compatible combination of Kotlin plugin, Gradle, Android Gradle plugin and Xcode from the [compatibility table](https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html). Record host and SDK versions. Launch the minimal app per target before adding dependencies.
+3. **Check dependency placement.** A library in a [source set](https://kotlinlang.org/docs/multiplatform/multiplatform-discover-project.html) must support all its targets. Put shared Apple behavior in an appropriate intermediate set. Keep platform-only calls behind narrow interfaces.
+4. **Prove behavior twice.** Put business invariants in [commonTest](https://kotlinlang.org/docs/multiplatform/multiplatform-run-tests.html). Run them on each required target, then exercise real platform adapters and UI. Compare migrated behavior with the original before removing the previous implementation.
