@@ -1299,7 +1299,7 @@
         "cross",
         "platform"
       ],
-      "token_estimate": 10308,
+      "token_estimate": 10639,
       "dependencies": [
         "09-CI-CD.md",
         "07-judgment/ci-hardening.md",
@@ -1311,6 +1311,8 @@
         "technologies/react-native/README.md",
         "technologies/swiftui/best-practices.md",
         "technologies/android/best-practices.md",
+        "technologies/kotlin-multiplatform/best-practices.md",
+        "technologies/flutter/best-practices.md",
         "DECISIONS.md"
       ]
     },
@@ -5080,7 +5082,7 @@
         "technology",
         "pack"
       ],
-      "token_estimate": 590,
+      "token_estimate": 580,
       "dependencies": [
         "technologies/flutter/README.md",
         "technologies/dart/official-refs.md",
@@ -5246,18 +5248,23 @@
       "path": "technologies/flutter/README.md",
       "category": "technologies",
       "slug": "flutter",
-      "title": "Flutter — technology pack",
+      "title": "Flutter — technology pack (FlutterFire, Firebase, Firestore, FCM)",
       "triggers": [
         "readme",
         "flutter",
         "technology",
-        "pack"
+        "pack",
+        "flutterfire",
+        "firebase",
+        "firestore",
+        "fcm"
       ],
-      "token_estimate": 637,
+      "token_estimate": 701,
       "dependencies": [
+        "technologies/flutter/best-practices.md",
+        "technologies/flutter/flutter-3.50/common-mistakes.md",
         "technologies/dart/README.md",
         "technologies/flutter/official-refs.md",
-        "technologies/flutter/best-practices.md",
         "technologies/flutter/quality.md",
         "technologies/flutter/flutter-3.50/README.md",
         "technologies/android/README.md",

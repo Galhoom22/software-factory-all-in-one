@@ -16,5 +16,5 @@ Re-verify on [dart.dev](https://dart.dev/) when bumping. Prefer these over blogs
 | Asynchronous programming: futures, async, await | https://dart.dev/libraries/async/async-await | 2026-12-01 |
 | Linter rules and rule sets | https://dart.dev/tools/linter-rules | 2026-12-01 |
 
-**Pinned stable at check:** **3.14.1** (2026-11-17), language release **3.14.0** (2026-11-11).  
-**Context7 library ID:** not yet verified — resolve on first use and record it here upstream.
+**Pinned stable at check (2026-12-19):** **3.14.4** (2026-12-15), language release **3.14.0** (2026-11-11).<br>
+**Context7 library ID:** `/dart-lang/site-www` (2026-12-19).

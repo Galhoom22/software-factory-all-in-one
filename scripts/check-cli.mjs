@@ -108,6 +108,9 @@ function routedPaths(task) {
   return out;
 }
 // Routing matches whole words: a stopword or a short trigger inside a longer word must not displace the right pack.
+if (!routedPaths("FlutterFire with Firestore and FCM").includes("technologies/flutter/README.md")) {
+  fail("FlutterFire must reach the Flutter platform and release checks");
+}
 const rustRoute = routedPaths("Laravel for Rust");
 if (!rustRoute.includes("technologies/laravel-rust/README.md") || !rustRoute.includes("technologies/rust/README.md")) {
   fail(`route "Laravel for Rust" lost laravel-rust or rust pack:\n${rustRoute.slice(0, 800)}`);

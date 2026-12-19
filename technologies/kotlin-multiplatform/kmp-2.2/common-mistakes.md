@@ -7,3 +7,8 @@
 | Still using `android` target name on 2.2+ | Unresolved / removed API | Migrate to `androidTarget` |
 | expect class without `-Xexpect-actual-classes` | Beta warning / friction | Prefer interfaces; or opt in deliberately |
 | Assuming KMP means one shared UI | Scope creep | Default to native UI; ADR for Compose Multiplatform |
+| Importing a JVM-only dependency in commonMain | Other targets cannot compile | Check target variants and move it into the JVM source set |
+| Checking only the Android build | Missing Apple integration can escape review | Compile and run each target and test the platform adapters |
+| Updating Gradle, AGP or Xcode independently | Toolchain incompatibilities obscure app errors | Check the compatibility table and prove a clean build before migration |
+
+See [starting or migrating](../best-practices.md#5-starting-or-migrating) for sources and tests, checked 2026-12-19.

@@ -1,9 +1,11 @@
-# Flutter — technology pack
+# Flutter — technology pack (FlutterFire, Firebase, Firestore, FCM)
 
-**Pinned slice for new work in this pack:** **Flutter 3.50** (stable **3.50.1**, released 2026-11-20, with Dart **3.14.0** — [official release manifest](https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json)). Docs checked **2026-12-01**.  
+For Firebase projects, start with the [target and release checks](best-practices.md#6-flutterfire). Review [Firebase mistakes](flutter-3.50/common-mistakes.md#firebase) and resolve unsupported features before promising desktop delivery.
+
+**Pinned slice for new work in this pack:** **Flutter 3.50** (stable **3.50.3**, released 2026-12-10, with Dart **3.14.3** — [official release manifest](https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json)). Docs checked **2026-12-19**.<br>
 **Official home:** [docs.flutter.dev](https://docs.flutter.dev/) · [Architecture guide](https://docs.flutter.dev/app-architecture/guide) · [Architecture recommendations](https://docs.flutter.dev/app-architecture/recommendations) · [Performance best practices](https://docs.flutter.dev/perf/best-practices) · [Breaking changes](https://docs.flutter.dev/release/breaking-changes)
 
-**Context7:** not connected in the session that created this pack; resolve "Flutter" on first use and record the ID upstream.
+**Context7:** Flutter `/flutter/website`, FlutterFire `/firebase/flutterfire` (checked 2026-12-19).
 
 ## When to open this pack
 
