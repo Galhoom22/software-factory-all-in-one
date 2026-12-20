@@ -4,6 +4,10 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Changed
+
+- Show how to test a rule across tasks with independent scenarios, verify fresh evidence for each result and recover stalled work without duplicating side effects.
+
 ## [2.52.1] - 2026-12-19
 
 ### Changed
