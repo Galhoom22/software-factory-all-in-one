@@ -108,6 +108,10 @@ When several related tasks share a plan:
 4. Close with a **coherence check**: full test/build once more; repo-wide search for the changed concept; migration round-trip when applicable.
 5. Stop and ask when a task cannot finish inside its brief, the plan itself fails review, or gates implicate already-landed tasks.
 
+**Unattended queues.** Record the task owner, run ID and last progress time. If two workers claim one task, only the earliest live claim proceeds. Set a silence threshold from observed healthy pauses. When it expires, check the worker and any pending external operation before reassigning. If ownership is uncertain, pause that task. Once the old worker can no longer write, preserve its branch and uncommitted changes, record the last verified step and check for side effects before retrying.
+
+[Queue and stalled-run decisions](https://github.com/coleam00/ai-software-factory/blob/3c696c853f519da20459e91fc52c1112c5d262f8/DECISIONS.md) checked 2026-12-20.
+
 ## Durable hub mode (one Engineer, many Workers)
 
 Upgrade the one-shot delegate loop into a **durable hub** when work outlives one session or one tool's usage limit:

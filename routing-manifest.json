@@ -895,7 +895,7 @@
         "orchestrator",
         "implementer"
       ],
-      "token_estimate": 4404,
+      "token_estimate": 4568,
       "dependencies": [
         "07-judgment/studio-company.md",
         "07-judgment/software-factory.md",
@@ -1777,7 +1777,7 @@
         "debugging",
         "tdd"
       ],
-      "token_estimate": 3658,
+      "token_estimate": 4043,
       "dependencies": [
         "04-FEATURE_SDLC.md",
         "07-judgment/software-factory.md",

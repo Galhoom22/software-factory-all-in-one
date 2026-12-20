@@ -73,6 +73,17 @@ Method sources checked 2026-12-19: [bug diagnosis](https://github.com/mattpocock
 
 Report the judge's result as a short fixed block (verdict accepted / accepted-with-reservations / rejected · gates as produced · test proves fix yes/no · existing tests modified · scope · criterion met · must-fix list) so it cannot be paraphrased into a softer one.
 
+## Independent acceptance scenarios
+
+When a rule spans several tasks, have a reviewer derive a scenario directly from the requirement before implementation. Share the rule with the builder. To keep the exact case unseen (a **holdout**), restrict access to the verifier and check that the builder cannot read it through search, logs or artifacts. If isolation is unavailable, describe it as a shared regression test.
+
+Record the rule, affected behaviors, starting state, user actions and observable result. For example, if revoking access must cover every route, open a document, revoke access from another session, then retry both the saved link and the download. Check that neither returns the document.
+
+- Select cases by changed behavior, including indirect effects. Run uncertain cases and keep all required gates. Run the full set on the default branch to catch gaps in selection.
+- For each pass, verify that the current run produced evidence for that case and revision and that it shows the expected result. A stale screenshot or a successful command with zero matching cases leaves the criterion unverified. Keep sensitive evidence restricted and report the observed discrepancy to the builder.
+
+Method sources checked 2026-12-20 — [scenario design](https://github.com/coleam00/ai-software-factory/blob/3c696c853f519da20459e91fc52c1112c5d262f8/template/.factory/holdout/HOLDOUT.md) and [selection and evidence decisions](https://github.com/coleam00/ai-software-factory/blob/3c696c853f519da20459e91fc52c1112c5d262f8/DECISIONS.md).
+
 ## Fail closed
 
 - **A required check that cannot run is red, not skipped.** A missing test script, absent tool or unset command must fail the gate (`MISCONFIGURED`), never pass quietly. Optional skips stay visible in the output for the human to judge. Example: a CI step guarded until a file exists is fine only while that file is genuinely optional; once the product ships it, the guard goes.
