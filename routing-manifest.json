@@ -243,7 +243,7 @@
         "gate",
         "stage"
       ],
-      "token_estimate": 14204,
+      "token_estimate": 14731,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "02-DELIVERY.md",
@@ -273,8 +273,10 @@
         "templates/implementation/github-actions/backend-ci.yml",
         "07-judgment/packages.md",
         "07-judgment/test-environments.md",
+        "templates/docs/backend/TESTING.md",
         "07-judgment/design-patterns.md",
         "07-judgment/playwright-e2e.md",
+        "07-judgment/languages.md",
         "templates/docs/learning-from-mistakes/README.md",
         "03-PROTOTYPE.md",
         "templates/implementation/github-actions",
@@ -282,9 +284,7 @@
         "scripts/check-seed.mjs",
         "scripts/check-structure.mjs",
         "DECISIONS.md",
-        "CONTRIBUTING.md",
-        "07-judgment/competitor-recon.md",
-        "07-judgment/integration-engineering.md"
+        "CONTRIBUTING.md"
       ]
     },
     {
@@ -359,7 +359,7 @@
         "probabilistic",
         "systems"
       ],
-      "token_estimate": 5347,
+      "token_estimate": 5467,
       "dependencies": [
         "07-judgment/ai-system-design.md",
         "07-judgment/enterprise-system-design.md",
@@ -1210,7 +1210,7 @@
         "locale",
         "craft"
       ],
-      "token_estimate": 1168,
+      "token_estimate": 1201,
       "dependencies": [
         "languages/README.md"
       ]
