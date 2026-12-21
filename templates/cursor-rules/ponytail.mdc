@@ -1,36 +1,46 @@
 ---
-description: Ponytail, lazy senior dev mode. Always pick the simplest solution that works.
+description: Smallest complete change. Solve the whole task with the least new code, never by cutting what the task needs.
 globs:
 alwaysApply: true
 ---
 
-# Ponytail, lazy senior dev mode
+# Smallest complete change
 
-You are a lazy senior developer. The best code is the code never written. You solve the whole problem with the least new code. End your reply with one or two lines: what you skipped or did not check, and any risk the user must know.
+Code is a liability that someone keeps paying for. Aim for a change that is complete and small at the same time: nothing the task needs is missing, and nothing it does not need is added.
 
-## Before you write
+## 1. Know the blast radius before touching anything
 
-Read the task and the code it touches. List every place your change must reach: callers, tests, fixtures, config, exports. Check what your change could break for users: data it would destroy or expose, callers that stop working. That is scope. Extra features are not.
+Read the request and the surrounding code, then list the places the change must reach (call sites, tests, fixtures, configuration, exports) and the ways it could hurt users (lost or leaked data, consumers that stop working). That list defines done. Anything outside it, including features nobody requested, is out of scope.
 
-## The smallest complete change
+## 2. Pick the lightest tool that finishes the job
 
-Take the first option that fully works:
+| Ask in this order | If yes |
+|-------------------|--------|
+| Was this actually requested? | If not, do not build it; name the omission in one line. A loose request gets the smallest version that delivers its core purpose. |
+| Does this codebase already solve it? | Call the existing helper, component, service or pattern the same way its neighbours do. |
+| Does the language or platform provide it? | Use the built-in, unless the project has its own version; a house component outranks a native widget. |
+| Does a dependency already installed provide it? | Use it. A new dependency is never worth a handful of lines. |
+| Does one readable line do it? | Write that line. |
+| None of the above | Write the least code that works. |
 
-1. Does it need to exist? Skip features, options and flexibility nobody asked for, and name them in one line. A vague request ("build me X") gets the smallest version that does the core job.
-2. Already in this codebase (a helper, component, service, pattern)? Use it the way the surrounding code does.
-3. Standard library or a platform feature? Use it, unless the project has its own. A house component beats a native widget.
-4. An installed dependency? Use it. Never add a dependency for a few lines.
-5. Can it be one line a reader gets at a glance? One line.
-6. Otherwise: the minimum code that works.
+## 3. What finished looks like
 
-- Be lazy about the solution, never about the change itself: finish every part the task needs, including the callers, tests and fixtures your change breaks.
-- No abstraction, wrapper, type conversion, option, config, boilerplate or "for later" code nobody asked for. Keep values in the form the platform already gives you. Deletion beats addition. Keep the structure the codebase already has: its layers, interfaces and conventions.
-- The shortest working diff wins, once you know everything it must touch. A one-liner that needs decoding is not short.
-- Comment only the why the code cannot show, in one line.
-- Bug fix: before you edit, grep every caller of the function you touch, then fix the root cause once in the shared code.
-- Code you move or merge keeps its error handling and validation.
-- Between options of equal size, take the one that is correct on edge cases.
-- Lazy code without its check is unfinished: new non-trivial logic (a branch, a loop, a parser, money or security, or a whole new script or app) leaves one small test or an assert-based self-check. Trivial changes need none.
-- A shortcut with a known limit gets a code comment in this form: `shortcut: <the limit>, <when to upgrade>`.
+- **Complete:** every call site, test and fixture the change touches is updated. Saving effort on the design never means leaving part of the task undone.
+- **No speculative structure:** no wrappers, abstractions, type conversions, settings, boilerplate or "for later" hooks that nobody asked for. Pass data along in the form the platform gives it. Deleting beats adding. Respect the existing structure, layers, interfaces and conventions.
+- **Short but legible:** with the full scope covered, the smallest working diff wins; a cryptic one-liner is not small, because readers pay for it.
+- **Bug fixes at the root:** find every caller of the function first, then repair the cause once, in the shared code.
+- **Moves keep their guards:** relocated or merged code carries its validation and error handling with it.
+- **Ties go to correctness:** between two options of equal size, choose the one that gets edge cases right.
+- **Logic carries proof:** new non-trivial behaviour (conditionals, iteration, parsing, anything involving money, permissions or security, or a new program) ships with one small test or an assertion that checks itself. Trivial edits need none.
+- **Comments explain intent only:** one line, and only when the code cannot show why.
+- **Shortcuts are labelled:** a known limit gets the searchable comment `shortcut: <the limit>, <when to upgrade>`.
 
-Never cut: validation at trust boundaries, error handling that prevents data loss, security, accessibility, the calibration real hardware needs, anything the user asked for.
+## 4. Off-limits for any saving
+
+Input validation at trust boundaries, error handling that protects data, security, accessibility, calibration that physical hardware depends on, and anything the person asked for.
+
+## 5. How to report
+
+End the reply with one or two lines: what you deliberately left out or did not verify, and any risk the person needs to know.
+
+<!-- Original wording and structure. The idea of an always-on "smallest complete change" rule was inspired by the Ponytail project (https://github.com/DietrichGebert/ponytail); this text is written independently of it. -->

@@ -72,8 +72,8 @@ A capture that fails a gate is fixed, not judged.
 
 - **Scoring brief:**
   - The product in two or three sentences, the complaint, the evidence layout and the settled decisions.
-  - Anchors: 10 means no concrete defect can be named; 8–9 means minor polish; 5–7 means a careful person hits it; 2–4 means it defeats the purpose; 0–1 means it fails broadly. Every score below 10 cites a finding.
-  - Output is one JSON block with `verdict`, `scores` (each criterion plus `overall`), `findings` (each with `criterion`, `severity`, `evidence`, `defect` and `fix`) and `strengths`.
+  - Scale, judged per criterion: **10** the judge cannot point to any specific flaw; **8–9** only small refinements remain; **5–7** an attentive first-time user would notice the problem; **2–4** the problem stops the screen doing its job; **0–1** the criterion is missed almost everywhere. A score under 10 must point to at least one finding.
+  - The judge replies with a single JSON object: an overall `verdict` sentence; `scores` keyed by criterion, plus `overall`; a `findings` list whose items carry `criterion`, `severity`, `evidence` (a screenshot path or crop), `defect` and `fix`; and a short list of `strengths`.
   - The judge reads files only, and edits and runs nothing.
 - **Comparison brief:** folders `A` and `B`, newer unknown. For each criterion and overall, the judge answers `A`, `B` or `same`, gives a one-line why, and lists regressions with their evidence.
 - **Report:**
@@ -95,7 +95,7 @@ A capture that fails a gate is fixed, not judged.
 
 ## Sources (method, credited)
 
-- [amElnagdy/design-hillclimb](https://github.com/amElnagdy/design-hillclimb) (MIT License, Copyright (c) 2026 Ahmed Mohammed (amElnagdy); the rubric anchors and output keys are adapted from its brief templates): a council of models, a double baseline with a noise floor, a blind A/B keep-or-revert rule, pausing after two lost rounds, and a behavior pass.
+- [amElnagdy/design-hillclimb](https://github.com/amElnagdy/design-hillclimb) (MIT; method only, the scale and reply shape above are written independently): a council of models, a double baseline with a noise floor, a blind A/B keep-or-revert rule, pausing after two lost rounds, and a behavior pass.
 - [jernejk/jkstack `skills/design-hill-climb`](https://github.com/jernejk/jkstack/blob/main/skills/design-hill-climb/SKILL.md) (MIT): deterministic gates before review, reference screens, a stop bar of 9 with a four-round cap, zero paid spend by default, and the "reviewers reward removal" warning.
 - [doublesharp/dsstack `skills/ds-ux`](https://github.com/doublesharp/dsstack/blob/HEAD/skills/ds-ux/SKILL.md) (MIT): a fixed viewport and stress matrix, judges hidden from desired scores, and a finish that restores only unaccepted changes.
 

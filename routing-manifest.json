@@ -243,7 +243,7 @@
         "gate",
         "stage"
       ],
-      "token_estimate": 14043,
+      "token_estimate": 14204,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "02-DELIVERY.md",
@@ -281,10 +281,10 @@
         "scripts/check-cli.mjs",
         "scripts/check-seed.mjs",
         "scripts/check-structure.mjs",
+        "DECISIONS.md",
+        "CONTRIBUTING.md",
         "07-judgment/competitor-recon.md",
-        "07-judgment/integration-engineering.md",
-        "07-judgment/ai-system-design.md",
-        "07-judgment/delegation.md"
+        "07-judgment/integration-engineering.md"
       ]
     },
     {
@@ -617,7 +617,7 @@
         "help",
         "secrets"
       ],
-      "token_estimate": 1116,
+      "token_estimate": 1884,
       "dependencies": [
         "07-judgment/packages.md",
         "07-judgment/library-publishing.md",
@@ -922,7 +922,7 @@
         "measured",
         "improvement"
       ],
-      "token_estimate": 2315,
+      "token_estimate": 2357,
       "dependencies": [
         "03-PROTOTYPE.md",
         "07-judgment/verification-engineering.md",
@@ -1248,7 +1248,7 @@
         "libraries",
         "sdks"
       ],
-      "token_estimate": 1102,
+      "token_estimate": 1264,
       "dependencies": [
         "07-judgment/packages.md",
         "07-judgment/cli-tools.md",
@@ -1446,7 +1446,7 @@
         "router",
         "trigger"
       ],
-      "token_estimate": 3571,
+      "token_estimate": 3713,
       "dependencies": [
         "07-judgment/verification-engineering.md",
         "07-judgment/context-window.md",
@@ -1622,7 +1622,7 @@
         "agent",
         "line"
       ],
-      "token_estimate": 3775,
+      "token_estimate": 4507,
       "dependencies": [
         "07-judgment/studio-company.md",
         "07-judgment/delegation.md",
@@ -1777,7 +1777,7 @@
         "debugging",
         "tdd"
       ],
-      "token_estimate": 4043,
+      "token_estimate": 5204,
       "dependencies": [
         "04-FEATURE_SDLC.md",
         "07-judgment/software-factory.md",
@@ -2839,7 +2839,7 @@
         "load-on-demand",
         "budget"
       ],
-      "token_estimate": 6124,
+      "token_estimate": 6199,
       "dependencies": [
         "scripts/seed.mjs",
         "07-judgment/README.md",
