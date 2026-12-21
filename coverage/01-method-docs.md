@@ -69,6 +69,7 @@ Legend: ✅ / ⚠️ / ❌ · % per [`README.md`](README.md) rubric. Paths are u
 | ✅ | Hybrid desktop release (Electron / Tauri) | `07-judgment/desktop-release.md` | **78** | Windows Authenticode, macOS Developer ID + notarize/staple, Linux package signing, update signature verify, CI secrets | Verified on official Electron/Tauri/Apple docs (`2026-12-05`); not yet battle-tested on a live studio desktop ship |
 | ✅ | Context window hygiene | `07-judgment/context-window.md` | **90** | Pointers; fresh chat; SF-09 | — |
 | ✅ | Playwright E2E | `07-judgment/playwright-e2e.md` | **88** | Short critical list, locators, CI traces | FE TESTING template holds product rules |
+| ✅ | Explanatory figures | `07-judgment/explanatory-figures.md` | **80** | Cheapest-form ladder; claim, truth and object before drawing; one model behind every number; motion and access rules; frame-stepped transitions | Recipe proven on a test page; no product figure shipped with it yet |
 | ✅ | SAD / ADR | `07-judgment/sad-adr.md` | **90** | DECISIONS.md + C4 in ARCHITECTURE; no second SAD | — |
 | ✅ | Enterprise system design | `07-judgment/enterprise-system-design.md` | **90** | Six questions; practice levels; verification-dominant; output admission | — |
 | ✅ | AI system design | `07-judgment/ai-system-design.md` | **86** | Golden set, untrusted text, model pins | Product `docs/AI.md` holds provider shortlist |

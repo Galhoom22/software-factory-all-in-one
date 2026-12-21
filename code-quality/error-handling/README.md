@@ -35,6 +35,7 @@ Swallowed errors turn into corrupt data and incidents found weeks later. Vague e
 | Catching the generic base error everywhere | Hides programmer bugs | Catch the specific types you can handle |
 | Stack traces or SQL in API responses | Information disclosure | Map to a safe error contract; log the detail |
 | Validation scattered through the core | Missed checks, duplicated rules | Validate once at the boundary; core trusts typed input |
+| Matching the words of a vendor's error message to decide on a retry or a fallback | The vendor rewords it and behavior changes silently | Use the status, error code or typed error; treat an unrecognised error as unknown and keep the original for the log |
 | Error codes as strings invented per endpoint | Clients cannot rely on them | One error-code list in the API contract |
 
 ## Example

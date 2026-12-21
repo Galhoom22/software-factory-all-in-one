@@ -115,6 +115,22 @@ const firebaseWeb = routedPaths("Build a React web application with Firebase and
 if (firebaseWeb.includes("technologies/flutter/README.md") || !firebaseWeb.includes("technologies/react/README.md") || !firebaseWeb.includes("07-judgment/integration-engineering.md")) {
   fail("Firebase web work must reach React and integration guidance without selecting Flutter");
 }
+// Everyday words in the task must never push out the pack of the technology it names ("go" is also a verb, so it is exempt).
+const techSlugs = fs.readdirSync(path.join(KIT, "technologies"), { withFileTypes: true }).filter((d) => d.isDirectory() && !["go", "_pack-template"].includes(d.name)).map((d) => d.name);
+const techTask = (slug) => `Add a new feature to our ${slug.replace(/-/g, " ")} project with tests`;
+const techReplies = mcpReplies(
+  initLine("2025-11-25") + techSlugs.map((slug, i) => line({ jsonrpc: "2.0", id: 100 + i, method: "tools/call", params: { name: "factory_route_task", arguments: { task_description: techTask(slug) } } })).join(""),
+).out;
+for (const slug of techSlugs) {
+  const reply = techReplies.split(/\r?\n/).find((l) => l.includes(`"id":${100 + techSlugs.indexOf(slug)}`));
+  if (!reply?.includes(`technologies/${slug}/README.md`)) fail(`route "${techTask(slug)}" lost technologies/${slug}/README.md`);
+}
+const reactive = routedPaths("review reactive diff guards");
+const guardsAt = reactive.indexOf("07-judgment/diff-guards.md");
+const reactAt = reactive.indexOf("technologies/react/README.md");
+if (guardsAt < 0 || (reactAt >= 0 && reactAt < guardsAt)) {
+  fail('route "review reactive diff guards" lost the diff-guards guide or ranked React above it');
+}
 if (!routedPaths("Debugging intermittent failures").includes("07-judgment/verification-engineering.md")) {
   fail("Debugging must reach the reproduction and verification guidance");
 }
@@ -168,7 +184,7 @@ for (const task of ["write a specific explanation today", "format dates with day
     if (route.includes(p)) fail(`route "${task}" added ${p} through a keyword inside a word`);
   }
 }
-for (const [task, p] of [["debug the failing login handler", "08-IMPLEMENTATION-DAY.md"], ["set up cicd for the backend", "09-CI-CD.md"], ["planning a new product", "00-USAGE.md"], ["project initialization", "00-USAGE.md"]]) {
+for (const [task, p] of [["issue refunds from checkout", "07-judgment/payments.md"], ["add an SVG diagram to the landing page", "07-judgment/explanatory-figures.md"], ["debug the failing login handler", "08-IMPLEMENTATION-DAY.md"], ["set up cicd for the backend", "09-CI-CD.md"], ["planning a new product", "00-USAGE.md"], ["project initialization", "00-USAGE.md"]]) {
   if (!routedPaths(task).includes(p)) fail(`route "${task}" lost ${p}`);
 }
 if (/technologies\/dotnet(-maui)?\/README\.md/.test(routedPaths("point DNS for api.example.net at the new server"))) {

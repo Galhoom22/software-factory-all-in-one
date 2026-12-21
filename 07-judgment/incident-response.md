@@ -22,7 +22,8 @@ You can only mitigate what you can see. Before the first production release (CD 
 4. **Structured logs with a request id** that travels across every hop (and into queued jobs and partner calls), plus safe metadata only — no secrets or personal data. Rate-limit noisy logs; a log flood can make an outage worse.
 5. **Trace when a request crosses a process boundary** (queue, second service, partner API). Retrofitting propagation later is the hardest part, so pass the id from day one even before a tracing backend exists.
 6. **Performance is known, even if not yet good.** Record a baseline for the main journeys so a regression is visible and a rollback can be triggered when a release deviates from it.
-7. **Some failures only exist in production.** Prefer releases that can be stopped (feature flag, canary or staged rollout, fast rollback) over relying on pre-production tests alone.
+7. **Watching never breaks what it watches.** Logging, metrics, audit mirrors and dashboard feeds must not fail or delay the user's request. Hand them to a queue or background worker with a size limit and a timeout: catching errors is not enough, because a call that never returns still holds the request. Count failed and dropped deliveries and alert on the count. A database trigger needs extra care: in PostgreSQL it runs inside the same transaction as the write, so its error rolls the write back ([trigger definition](https://www.postgresql.org/docs/current/trigger-definition.html), checked 2026-12-22). The exception is an audit record the law or the product requires: keep that record in the same transaction, so the write fails with it.
+8. **Some failures only exist in production.** Prefer releases that can be stopped (feature flag, canary or staged rollout, fast rollback) over relying on pre-production tests alone.
 
 ## During the incident (respond)
 

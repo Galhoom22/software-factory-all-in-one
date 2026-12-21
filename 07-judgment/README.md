@@ -8,13 +8,13 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 
 | Open when … | Guide | Plugs into |
 |-------------|-------|------------|
-| **Always on** — any change you are about to call done | [`verification-engineering.md`](verification-engineering.md) | 08 closeout · 04 § Verification |
+| **Always on** — any change you are about to call done; proving a fix, planting a fault, or chasing a flaky or intermittent failure | [`verification-engineering.md`](verification-engineering.md) | 08 closeout · 04 § Verification |
 | **Always on** — long sessions, large outputs, handoffs, a fresh chat | [`context-window.md`](context-window.md) | 08 context hygiene |
 | **Always on** — an ask that could lower professionalism, break law or ethics, or add unmanaged High risk | [`compliance-ethics-risk.md`](compliance-ethics-risk.md) | Candor · product COMPLIANCE |
 | **Always on** — writing or changing code in any language (clean code, SOLID, separation of concerns, object-oriented design, testability, maintainability, scalability, concurrency, secure coding) | [`code-quality.md`](code-quality.md) → the [`code-quality/`](../code-quality/README.md) packs its rules name | 08 build and review · technologies `quality.md` |
 | Agent just produced code, tests, or docs — second pass before present/commit/merge (AI failure modes, test bloat, docs-as-claims) | [`diff-guards.md`](diff-guards.md) | code-quality · human-code-review · verification-engineering |
 | Code was written or changed | [`human-code-review.md`](human-code-review.md) | 08 review |
-| Working a PR through reviewer/bot rounds, or needing a two-model debate before merge (high stakes / contested findings) | [`adversarial-pr-review.md`](adversarial-pr-review.md) | 08 closeout · human-code-review · review-failover |
+| Deciding whether a PR may merge, working it through reviewer/bot rounds, or needing a two-model debate before merge (high stakes / contested findings) | [`adversarial-pr-review.md`](adversarial-pr-review.md) | 08 closeout · human-code-review · review-failover |
 | Automated AI PR review failover is used (CodeRabbit primary → Claude Code fallback) | [`review-failover.md`](review-failover.md) | 09-CI-CD · templates/implementation/ |
 | Non-trivial library or framework API on the pinned stack | [`context7-docs.md`](context7-docs.md) | 08 build · technology packs |
 | Planning a product from `my-project-requirements.md` (classify its business domains before the SRS), **or** a change touches an invariant of the product's recorded domain (a balance, stock, a health record, a tenant boundary) | [`business-domains.md`](business-domains.md) → at most 1–3 [`business-domains/`](../business-domains/README.md) packs | 00-USAGE step 3 · 01-STEPS step 1 · product DECISIONS |
@@ -26,7 +26,7 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 | Setting up team seats, goals or task checkout; **or** an ask that is a company job (product, analysis, UX/UI, architecture, frontend, backend, DevOps, QA, security, growth, support, finance & legal) | [`studio-company.md`](studio-company.md) → [`company/`](../company/README.md) role playbook | Product STUDIO_ORG · 08 seats · 01 planning |
 | Moving work through intake → review → done with several agents | [`software-factory.md`](software-factory.md) | 08 pipeline · STUDIO_ORG |
 | Editing `AGENTS.md`, always-on rules, or harvesting project caveats into agent instructions | [`lean-agent-instructions.md`](lean-agent-instructions.md) | templates/AGENTS · context-window |
-| Choosing how much planning a change needs (quick build vs capability slice vs full depth), sizing stories, or brownfield recon before a change | [`change-sizing.md`](change-sizing.md) | 08 proportional · 02-DELIVERY · 04 FEATURE_SDLC |
+| Choosing how much planning a change needs (quick build vs capability slice vs full depth), sizing stories, splitting an epic, or brownfield recon before a change | [`change-sizing.md`](change-sizing.md) | 08 proportional · 02-DELIVERY · 04 FEATURE_SDLC |
 | Absorbing an outside agent-skills pack or workflow, or writing or reviewing a skill | [`agent-skills.md`](agent-skills.md) | The rule below |
 | A freelance listing is handed over (a project on a freelance marketplace), or a client proposal or client delivery is asked for | [`freelance.md`](freelance.md) → the [`freelance/platforms/`](../freelance/platforms/README.md) pack when the work came from a marketplace, and one [`freelance/projects/`](../freelance/projects/README.md) pack | Bid decision · proposal · delivery · harvest into the kit |
 | Designing or changing an HTTP API, or tools an AI agent calls (an MCP server) | [`api-design.md`](api-design.md) | API_CONTRACT · 08 API gate |
@@ -60,6 +60,7 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 | Choosing native desktop vs Electron/Tauri (or similar hybrid); signing stays on desktop-release | [`desktop-native.md`](desktop-native.md) | stack-selection · desktop-release · technologies/{electron,tauri}/ |
 | Browser end-to-end tests in a frontend repository | [`playwright-e2e.md`](playwright-e2e.md) | Frontend TESTING · 09-CI-CD |
 | A screen must get **measurably** better: the owner says it looks wrong and one critique → polish pass did not settle it, a launch screen has a stated quality bar, a redesign must prove it is better, or a design council or hill-climb is asked for | [`design-hill-climb.md`](design-hill-climb.md) | 03 Screen Workflow · ux-ui-designer playbook · verification-engineering |
+| A diagram, illustration, SVG, canvas or WebGL visual, or an interactive explainer must show how a system, rule or algorithm works (docs, article, landing page, onboarding, handout) | [`explanatory-figures.md`](explanatory-figures.md) | 03 Landing Page · ux-ui-designer playbook · verification-engineering |
 | Preparing, signing, automating or troubleshooting a mobile app release (iOS App Store / TestFlight, Google Play, Flutter or React Native / Expo) | [`mobile-release.md`](mobile-release.md) | 09-CI-CD · technologies/{swiftui,android,flutter,react-native}/ |
 | Packaging, signing, notarizing or shipping a hybrid desktop app (Electron / Tauri) | [`desktop-release.md`](desktop-release.md) | 09-CI-CD · technologies/{electron,tauri}/ |
 | Public marketing or legal pages (search and AI answers) | [`seo-geo.md`](seo-geo.md) | Product SEO docs · 08 SEO gate |
