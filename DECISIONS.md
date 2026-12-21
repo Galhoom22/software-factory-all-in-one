@@ -438,6 +438,15 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
 - **Related:** SF-03, SF-27, SF-56, SF-58.
 
+### SF-62 Ideas come in, expression stays original, and a gate proves it
+
+- **Date:** 2026-12-21
+- **Status:** Accepted
+- **Context:** The kit grows by absorbing many outside sources: repositories, skills, books and new tools. SF-41 forbade content without the right to publish it, but left the check to judgment. An audit found an always-on rule template that repeated an MIT project's wording sentence for sentence without its licence notice, and a judgment guide whose rubric was credited as "adapted from" another project's templates. Either can lead to a takedown notice against the public repository, and every vendored copy would inherit the problem.
+- **Decision:** Every absorption takes ideas and methods only and writes them in original words, so the kit's text is the kit's own. Sources are credited as method, with their licence and a check date. Copyleft, unlicensed or paid sources give ideas only, never text, code, tables or examples. `scripts/check-originality.mjs` runs in CI. It fails on a third-party copyright or licence notice, on a credit line saying outside text was adapted or copied, and on an image, font or binary without a provenance entry in `scripts/originality-allowlist.json`. Before committing an absorption, run it with `--against <source folders>`: it fails on any kit sentence of 70 or more characters found verbatim in the source. When a finding is real, replace the material with an original of at least the same strength (SF-42), never only delete it. The licence classes and the intake steps are in [`CONTRIBUTING.md`](CONTRIBUTING.md#absorbing-outside-sources-sf-62).
+- **Consequences:** ✅ The two audit findings were rewritten in original words at full strength, and future absorptions are checked mechanically before review. ❌ Verbatim detection needs the source on disk and catches copying only at sentence level, so a close paraphrase still needs the reviewer's judgment.
+- **Related:** SF-04, SF-14, SF-15, SF-37, SF-41, SF-42, SF-49.
+
 ### SF-61 The Engineer is a role that can rotate between AI tools
 
 - **Date:** 2026-12-18

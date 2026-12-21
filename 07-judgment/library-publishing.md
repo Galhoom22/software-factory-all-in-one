@@ -21,6 +21,7 @@ Use this when **shipping** a reusable library, SDK or shared package to a regist
 5. **Public API is intentional.** Export only what you support; mark experimental clearly. Accidental exports become forever APIs.
 6. **Support window honesty.** State which majors you still patch; deprecate with a timeline before removal.
 7. **License and NOTICE ship with the package** and match the repository.
+8. **Documented examples are tests.** Run every example in the README and any agent skill file in CI against the packed artifact, and again after publishing against the copy downloaded from the registry, with release checksums checked. Between releases the default branch carries the next pre-release version (`1.5.0-dev`), so a build from it can never pass for the published one. Source: [sculta release checklist](https://github.com/wrong-nebula/sculta/blob/main/CONTRIBUTING.md#release-checklist), checked 2026-12-21.
 
 ---
 

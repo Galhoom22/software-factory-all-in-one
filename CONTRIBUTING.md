@@ -38,6 +38,27 @@ The kit lives on GitHub and is public, so everything it contains must also stay 
 6. **Abuse of the platform.** Spam, fake engagement (automated stars, follows or reviews), crypto mining or other non-project work in Actions, and bulk activity that strains GitHub's service (Acceptable Use Policies § 4 and § 9). Workflows run only the kit's own checks and releases.
 7. **Unlawful, deceptive or abusive content.** Anything that promotes unlawful activity, defames, deceives in a way that can harm the public (for example false health or security claims), harasses, discriminates, threatens or is sexually obscene.
 
+### Absorbing outside sources (SF-62)
+
+The kit takes **ideas, never expression**. Read the source, decide what it teaches, and write that in your own words and structure, so every line in the kit is the kit's own. Credit the source as method, with its licence and a check date, next to the claim.
+
+| Source | What may enter the kit |
+|--------|------------------------|
+| Permissive licence (MIT, Apache-2.0, BSD, ISC) | Ideas in original words. Keeping its text or code would also require its licence notice, so the kit rewrites instead. |
+| Copyleft (GPL, AGPL, LGPL, MPL) | Ideas only. No text, code, tables or examples. |
+| CC BY / CC BY-SA documents | Ideas in original words; quote at most a sentence, attributed. |
+| No licence, paid course, book, private or company document | Ideas and a link only. No excerpts beyond a short attributed quote. |
+| Logos, screenshots, images, fonts | Never, unless the kit made them; each kit asset needs a provenance entry. |
+
+Intake steps for any folder or clone handed over for absorption:
+
+1. Write the additions in original words in their best home ([`ARCHITECTURE.md`](ARCHITECTURE.md) § 5).
+2. Run `node scripts/check-originality.mjs --against <source folder>...`. It fails on any kit sentence of 70+ characters found verbatim in the source. Rewrite every hit; never allowlist one.
+3. Run the normal gates (`check-originality.mjs` without `--against` runs in CI) and say in the pull request which sources were absorbed and under which licence.
+4. Delete the source folder (SF-49).
+
+When an audit finds something the kit may not publish, replace it with an original of at least the same strength in the same change (SF-42); deleting alone is not enough.
+
 When a contribution is near any of these lines, leave it out and explain why, or ask the maintainer. A gate cannot judge most of these, so the author checks every item and the reviewer checks again; the checklist is in [`.github/pull_request_template.md`](.github/pull_request_template.md).
 
 ## What belongs here
@@ -79,6 +100,7 @@ Run this before inventing or "improving" a practice. The dimensions it must rais
 
    ```bash
    node scripts/check-forever-generic.mjs
+   node scripts/check-originality.mjs
    node scripts/check-content-integrity.mjs
    node scripts/check-routing-manifest.mjs
    node scripts/check-token-budget.mjs

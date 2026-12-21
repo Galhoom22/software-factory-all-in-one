@@ -31,6 +31,9 @@ jobs:
       - name: Forever-generic hard gate (no product/person/private leakage)
         run: node scripts/check-forever-generic.mjs
 
+      - name: Originality (no third-party notices or copied credits; assets have provenance, SF-62)
+        run: node scripts/check-originality.mjs
+
       - name: Content integrity (no tool artifacts, renderable tables, valid links)
         run: node scripts/check-content-integrity.mjs
 

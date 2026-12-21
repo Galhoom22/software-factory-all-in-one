@@ -4,9 +4,22 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.53.0] - 2026-12-21
+
+### Added
+
+- [SF-62](DECISIONS.md#sf-62-ideas-come-in-expression-stays-original-and-a-gate-proves-it): `scripts/check-originality.mjs` runs in CI and fails on third-party licence notices, credits that say outside text was copied or adapted, and assets without provenance. `--against <folders>` catches verbatim sentences from a source being absorbed. CONTRIBUTING gains licence classes and intake steps.
+
+### Fixed
+
+- The seeded `templates/cursor-rules/ponytail.mdc` repeated an MIT project's wording without its licence notice; it is rewritten in original words with every rule kept. Products that seeded it can copy the new file. The design hill-climb scoring scale and reply shape are reworded independently of their source.
+
 ### Changed
 
 - Show how to test a rule across tasks with independent scenarios, verify fresh evidence for each result and recover stalled work without duplicating side effects.
+- Calibrate running-app checks (revision binding, baseline / fault / wrong-revision runs, per-layer planted defects) and fail closed on empty answers, unwired checks and borrowed defaults.
+- Let agents propose and build against undecided product values while the merge is held, stop on irreversible decisions, make holds states rather than comments, protect governance paths and handle hosting plans without branch protection. Seed the scope register with won-forever rows the owner strikes.
+- Design CLI and MCP tools for AI agents by measured cost to a valid result: familiar notation, transcript-driven aliases, a CI token budget, silent-when-clean feedback and automatic rollback. Test documented examples against the published package, measure a new check's false positives before it gates and use differential oracles for rewrites.
 
 ## [2.52.1] - 2026-12-19
 
@@ -1236,7 +1249,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.52.1...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.53.0...HEAD
+[2.53.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.53.0
 [2.52.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.52.1
 [2.52.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.52.0
 [2.51.2]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.51.2

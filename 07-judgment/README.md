@@ -53,7 +53,7 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 | Sketching large-scale system design (capacity, edge, data) | [`system-design.md`](system-design.md) | ARCHITECTURE · ADR · day design |
 | Shipping or changing a product UI/content language (locale) | [`languages.md`](languages.md) | DESIGN · i18n · day design |
 | Building a non-trivial capability that a package might already provide | [`packages.md`](packages.md) | 04 design · product DECISIONS |
-| Designing, reviewing or shipping a command-line tool (exit codes, streams, help, secrets, semver) | [`cli-tools.md`](cli-tools.md) | 09-CI-CD · library-publishing · technologies |
+| Designing, reviewing or shipping a command-line tool (exit codes, streams, help, secrets, semver), or a CLI / MCP tool whose caller is an AI agent | [`cli-tools.md`](cli-tools.md) | 09-CI-CD · library-publishing · technologies |
 | Publishing a library or SDK to a registry (semver, changelog, provenance, tarball hygiene) — not consuming packages | [`library-publishing.md`](library-publishing.md) | packages · 09-CI-CD · ci-hardening |
 | Adding or changing WebSockets, SSE or similar live push channels | [`realtime.md`](realtime.md) | api-design · threat-modeling · cross-surface |
 | Building or changing ETL / batch pipelines (idempotent jobs, schema contracts, PII, DLQ) | [`data-pipelines.md`](data-pipelines.md) | database-engineering · data-protection · 09-CI-CD |
@@ -73,6 +73,7 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 3. **Converge** at the end of a slice: fix drift in the canonical file; do not add a parallel `specs/` or `constitution.md` tree.
 4. Upstream material stays **human reading only** unless the owner explicitly names that tool as the process for a **new implementation** repository.
 5. **Completely delete** owner-handed local source folders (clones, zip extracts, `@path` trees) in the same session before Done — after merge/sync/release, or immediately when nothing was absorbed. Never commit them; never leave them untracked.
+6. **Original words only (SF-62).** Take ideas, never text or code. Before committing, run `node scripts/check-originality.mjs --against <source folder>` and rewrite every verbatim hit ([`CONTRIBUTING.md`](../CONTRIBUTING.md#absorbing-outside-sources-sf-62)).
 
 ## Adopt vs forbid (default)
 

@@ -1,0 +1,12 @@
+{
+  "$comment": "check-originality allowlist (SF-62). assets: every image, font or binary in the kit with its provenance. notices: files that must keep a licence notice, with the exact line text allowed. Only the kit's own licence and the attributed Contributor Covenant belong here. Never add an entry to silence a finding; rewrite the text instead.",
+  "assets": {
+    "assets/software-factory-hero.svg": "Original artwork made for this kit; released under the kit's MIT licence."
+  },
+  "notices": {
+    "LICENSE": ["Copyright (c)", "Permission is hereby granted"],
+    "CONTRIBUTING.md": ["your work is licensed under the MIT License in [`LICENSE`](LICENSE)"],
+    "templates/LICENSE.template": ["Copyright (c) {{YEAR}}", "All rights reserved", "the copyright holders"],
+    "CODE_OF_CONDUCT.md": ["adapted from the [Contributor Covenant]"]
+  }
+}
