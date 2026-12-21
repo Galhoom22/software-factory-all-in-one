@@ -1,6 +1,6 @@
 # Judgment — CLI tools (exit codes, streams, help, secrets)
 
-Use this when designing, reviewing or shipping a **command-line interface** (product CLI, operator tool, or repo script users run by name). A CLI that prints secrets, lies about exit codes, or has no `--help` becomes a support and security liability.
+Use this when designing, reviewing or shipping a **command-line interface** (product CLI, operator tool, or repo script users run by name), including CLI and MCP tools built for AI agents (§ 2). A CLI that prints secrets, lies about exit codes, or has no `--help` becomes a support and security liability.
 
 **When this applies:** new CLI entrypoints; wrapping scripts as “the” way to run a task; reviewing argv / env / output contracts; packaging a CLI for PATH install.
 
@@ -24,6 +24,23 @@ Use this when designing, reviewing or shipping a **command-line interface** (pro
 
 ---
 
+## 2. When the caller is an AI agent
+
+A CLI or MCP server whose main user is a model is judged by what a correct result costs the agent, not by how short its commands look.
+
+1. **Measure end to end, against a baseline.** Count the whole cost of reaching a valid result: tool schema and instructions, generated input, tool output, feedback and recovery turns. Record first-try success, turns and total tokens across at least two model families, and compare with the tool the agent would otherwise use. Re-run after every interface change.
+2. **Prefer notation models already write.** An invented compressed syntax can produce shorter input yet lose on first-try success and total cost to a familiar, readable form. Decide with the measurement, not intuition.
+3. **Fix the interface from failure transcripts.** Read the raw runs. When several models write the same "wrong" form (an unquoted name, a function call instead of a pipe, a common synonym for a parameter), accept it as an alias rather than documenting harder, then measure again.
+4. **Budget the surface in CI.** Keep the tool count small and hold the schema's token count under a written cap that a check enforces. Load detailed reference by topic on demand instead of putting it in every call.
+5. **Silent when clean, exact when not.** A successful call returns what the caller asked for (the data a read returns, or what a write changed) and nothing more. A failure returns the exact location and a concrete fix. Checks that pass and diagnostics nobody asked for add no output.
+6. **Never leave the agent on a broken state.** For effects the tool can reverse (files, a model, local data), a strict mode rolls back any invalid result automatically, so the next call starts from the last good state. Effects it cannot take back (a sent message, a payment, a call to another system) are contained instead: report exactly what happened, mark the outcome unknown when it is, and reconcile before the next step. Explicit checkpoints are for exploratory edits only.
+7. **Fuse the common loop.** Let one call build, check and export when that is what agents do every time; each saved turn also saves the context it would have re-read.
+8. **Ship the operator aids.** An offline `doctor` command checks the install; an opt-in session log (one JSON line per call, no secrets) lets you diagnose an agent run afterwards. For self-hosted models, a published grammar of the input language enables constrained decoding.
+
+Source checked 2026-12-21: [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) (GPL-3.0; [agent guide](https://github.com/wrong-nebula/sculta/blob/main/AGENTS.md), [language ablation](https://github.com/wrong-nebula/sculta/blob/main/docs/PHASE2_LANGUAGE_ABLATION.md), [contribution rules](https://github.com/wrong-nebula/sculta/blob/main/CONTRIBUTING.md)). Method only; no text or code copied.
+
+---
+
 ## Prefer / avoid
 
 | Prefer | Avoid |
@@ -44,6 +61,7 @@ Use this when designing, reviewing or shipping a **command-line interface** (pro
 - [ ] No secrets in argv examples in README, CI logs or `--help`.
 - [ ] Breaking output or flag changes called out as major; changelog or release notes updated.
 - [ ] Dangerous commands require an explicit confirm flag (`--yes` / `--force`) when destructive.
+- [ ] Agent-facing tools: schema token cap enforced in CI; cost to a valid result measured across model families against a baseline (§ 2).
 
 ---
 

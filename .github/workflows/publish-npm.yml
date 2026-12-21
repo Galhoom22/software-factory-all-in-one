@@ -48,6 +48,9 @@ jobs:
       - name: Forever-generic hard gate
         run: node scripts/check-forever-generic.mjs
 
+      - name: Originality (SF-62)
+        run: node scripts/check-originality.mjs
+
       - name: Content integrity
         run: node scripts/check-content-integrity.mjs
 
