@@ -4,6 +4,15 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.54.0] - 2026-12-21
+
+### Added
+
+- `06-LESSONS.md`: "A per-period limit is only proven by crossing the period". The seeded backend `TESTING.md` gains the matching test rule.
+- `06-LESSONS.md`: "Matching catalogs do not prove the keys exist". `07-judgment/languages.md` now checks the keys the code requests as well as the catalogs.
+- `06-LESSONS.md`: "An allowed empty answer becomes the only answer". `07-judgment/ai-engineering.md` requires an entry per input item, and a live check fails on an empty result.
+- `06-LESSONS.md`: "An unknown flag must never mean go", for scripts that publish, delete or deploy.
+
 ## [2.53.0] - 2026-12-21
 
 ### Added
@@ -1253,7 +1262,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.53.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.54.0...HEAD
+[2.54.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.54.0
 [2.53.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.53.0
 [2.52.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.52.1
 [2.52.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.52.0
