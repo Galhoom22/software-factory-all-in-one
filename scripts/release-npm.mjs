@@ -12,9 +12,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const bump = (process.argv[2] || "").toLowerCase();
+// The whole command line must be one bump word: an ignored "--dry-run" would release for real.
+const bump = process.argv.slice(2).join(" ").toLowerCase();
 if (!["patch", "minor", "major"].includes(bump)) {
   console.error("usage: node scripts/release-npm.mjs patch|minor|major");
+  process.exit(2);
+}
+// `npm run release:patch --dry-run` keeps the flag for npm itself and passes it only here.
+if (process.env.npm_config_dry_run === "true") {
+  console.error("release-npm: there is no dry run; nothing was released.");
   process.exit(2);
 }
 

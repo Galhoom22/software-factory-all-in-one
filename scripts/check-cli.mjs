@@ -175,6 +175,15 @@ if (/technologies\/dotnet(-maui)?\/README\.md/.test(routedPaths("point DNS for a
   fail('route "point DNS for api.example.net ..." matched a .NET pack through a domain name');
 }
 
+// A release script must refuse extra arguments. Run a copy outside any git root, where it can never release: 2 = refused, 1 = accepted.
+const releaseCopy = path.join(tmp, "scripts", "release-npm.mjs");
+fs.mkdirSync(path.dirname(releaseCopy), { recursive: true });
+fs.copyFileSync(path.join(KIT, "scripts", "release-npm.mjs"), releaseCopy);
+for (const [args, expected, npmDryRun = ""] of [[["patch"], 1], [["patch", "--dry-run"], 2], [["--help"], 2], [["patch"], 2, "true"]]) {
+  const { status } = spawnSync(process.execPath, [releaseCopy, ...args], { encoding: "utf8", env: { ...process.env, npm_config_dry_run: npmDryRun } });
+  if (status !== expected) fail(`release-npm ${args.join(" ")} (npm dry run: ${npmDryRun || "no"}): exit ${status}, expected ${expected}`);
+}
+
 // npm silently drops files (any .gitignore below the root), so every tracked file must ship in the tarball.
 const tracked = spawnSync("git", ["ls-files"], { cwd: KIT, encoding: "utf8" });
 if (tracked.status === 0 && tracked.stdout.trim()) {
@@ -187,4 +196,4 @@ if (tracked.status === 0 && tracked.stdout.trim()) {
 }
 
 fs.rmSync(tmp, { recursive: true, force: true });
-console.log("check-cli: ok (help, init --dry-run, doctor, mcp tools/list, route_task word matching, npm tarball complete)");
+console.log("check-cli: ok (help, init --dry-run, doctor, mcp tools/list, route_task word matching, release arguments, npm tarball complete)");
