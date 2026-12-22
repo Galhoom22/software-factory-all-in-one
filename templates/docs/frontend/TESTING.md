@@ -52,6 +52,8 @@ Suggested layout in the FE repo: `e2e/` (or `tests/e2e/`) + `playwright.config.t
 | API error mapping | Important contract error codes → correct UI |
 | Auth gate | Protected routes redirect when signed out |
 | High-risk widgets | Interactive flows that can lose data or money |
+| Text between people | Every page that shows one person's text to another is rendered with a link, an image tag and HTML typed into it; all of it shows as typed |
+| Promises | One test holds the whole approved sentence, with its deadline and condition, for each promise about consent, personal data, deletion, refunds and prices, in every language. The words are written out in the test, never read from the app, with the languages next to each other to compare their meaning, and each screen's own test checks that it shows them |
 | Billing UI | Full price + renewal shown before CTA; cancel path reachable; never treat thank-you query params as paid proof |
 | Critical E2E | Short journey list in each supported locale |
 | axe | No critical/serious on those journeys |

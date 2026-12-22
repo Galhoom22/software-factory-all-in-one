@@ -8,7 +8,9 @@
  *      delimiter row, a delimiter row narrower or wider than its header, body rows with more
  *      cells than the header (GitHub silently drops the extra cells).
  *   3. Broken relative links or anchors, and links that escape the checked root (also via symlink).
- * Warning only: Markdown files that look double-spaced (more than 45% blank lines), symlinks skipped.
+ *   4. A decision log (DECISIONS.md) whose index misses an entry, or lists one that does not exist.
+ * Warning only: Markdown files that look double-spaced (more than 45% blank lines), symlinks skipped,
+ * and rules 2 and 3 in saved hub reviews and evidence, which nobody may edit any more.
  *
  * Usage:
  *   node scripts/check-content-integrity.mjs                     kit coordinates (templates/ links are
@@ -17,10 +19,12 @@
  *   node scripts/check-content-integrity.mjs --root <dir> --product
  *                                                                product coordinates (a seeded repository;
  *                                                                the vendored kit folder is skipped)
- *   add --artifacts-only to run only the tool-artifact rules (adopt the gate on an existing repository
- *   first, then tighten to the full check once its tables and links are clean)
+ *   add --artifacts-only to fail on the tool-artifact rules only (adopt the gate on an existing
+ *   repository first); the other rules then warn, so what is left to repair stays in sight
+ * Files that git ignores are not part of the repository: they are skipped, and a link to one is broken.
  * Exit 0 = clean, 1 = findings, 2 = usage error.
  */
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -75,21 +79,27 @@ for (const r of ARTIFACTS) selfTest(`artifact rule ${r.id}`, r.re.test(r.probe) 
 selfTest("artifact rule elided-view-marker (counted form, long name)", ARTIFACTS[0].re.test("[too" + "l: 34 lines elided]") && ARTIFACTS[0].re.test("[mcp__server/read_" + "large_document: compressed 3 lines]"));
 
 // --- Code mask (CommonMark): fenced blocks (same fence char, closing run at least as long, no info
-// string) and indented blocks (4+ spaces after a blank line, outside lists — list continuation stays live).
+// string; in a list, at most 3 spaces past the item's text, and over when the item is) and indented
+// blocks (4+ spaces after a blank line, outside lists — list continuation stays live).
 const isListItem = (l) => /^ {0,3}([-*+]|\d+[.)])(\s|$)/.test(l);
+const width = (s) => s.replace(/\t/g, "    ").length;
 function codeMask(lines) {
   const mask = new Array(lines.length).fill(false);
   let open = null;
-  let inList = false;
+  let items = []; // where the text of each list item around the line starts
   let indented = false;
   lines.forEach((l, i) => {
-    const m = l.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+    const blank = l.trim() === "";
+    const indent = width(l.match(/^\s*/)[0]);
+    if (open && !blank && indent < open.textAt) open = null;
+    if (!open && !blank) items = items.filter((at) => at <= indent);
+    const base = open ? open.textAt : items.at(-1) ?? 0;
+    const m = indent <= base + 3 && l.match(/^\s*(`{3,}|~{3,})(.*)$/);
     if (open) {
       mask[i] = true;
       if (m && m[1][0] === open.ch && m[1].length >= open.len && m[2].trim() === "") open = null;
       return;
     }
-    const blank = l.trim() === "";
     const deep = /^( {4}|\t)/.test(l);
     if (indented && (deep || blank)) {
       mask[i] = true;
@@ -97,14 +107,14 @@ function codeMask(lines) {
     }
     indented = false;
     if (m && !(m[1][0] === "`" && m[2].includes("`"))) {
-      open = { ch: m[1][0], len: m[1].length };
+      open = { ch: m[1][0], len: m[1].length, textAt: base };
       mask[i] = true;
       return;
     }
     if (blank) return;
-    if (isListItem(l)) inList = true;
-    else if (!/^\s/.test(l)) inList = false;
-    if (deep && !inList && i > 0 && lines[i - 1].trim() === "") {
+    const item = l.match(/^\s*([-*+]|\d+[.)])(\s+|$)/);
+    if (isListItem(l) || (items.length && item)) items.push(width(item[0]));
+    if (deep && !items.length && i > 0 && lines[i - 1].trim() === "") {
       indented = true;
       mask[i] = true;
     }
@@ -114,7 +124,7 @@ function codeMask(lines) {
 
 // --- 2. GitHub-flavored Markdown tables ---------------------------------------------------------
 const hasPipe = (l) => /(?<!\\)\|/.test(l);
-const isDelimiterRow = (l) => hasPipe(l) && /^ {0,3}\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/.test(l);
+const isDelimiterRow = (l) => hasPipe(l) && /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/.test(l);
 const cellCount = (l) => {
   let s = l.trim();
   if (s.startsWith("|")) s = s.slice(1);
@@ -210,6 +220,9 @@ selfTest("<pre> block spans blank lines until </pre>", tableFindings(["<pre>", "
 selfTest("any type-1 closing tag ends the block", tableFindings(["<pre>", "</style>", "", "| a | b |", "|---|---|", "| 1 | 2 | 3 |"]).length > 0);
 selfTest("table after a closed <pre> is checked", tableFindings(["<pre>x</pre>", "| a | b |", "|---|---|", "| 1 | 2 | 3 |"]).length > 0);
 selfTest("pipe line inside an HTML block is raw HTML", tableFindings(["<details>", "| raw | html |", "</details>"]).length === 0);
+selfTest("table inside a list item", tableFindings(["- Options:", "", "      | a | b |", "      |---|---|", "      | 1 | 2 |"]).length === 0);
+selfTest("broken table inside a list item", tableFindings(["- Options:", "", "      | a | b |", "      |---|---|", "      | 1 | 2 | 3 |"]).length > 0);
+selfTest("fenced table inside a list item", tableFindings(["1. Show:", "", "     ```text", "     | not | a table", "     ```"]).length === 0);
 selfTest(
   "valid tables and nested fences",
   tableFindings(["| a | b |", "|---|:---:|", "| 1 | 2 |", "| x \\| y | z |", "", "````md", "```", "| not | a table", "```", "````"]).length === 0,
@@ -283,6 +296,33 @@ selfTest(
 );
 selfTest("indented code is not a link", linkTargets(["Intro", "", "    [example](missing.md)"]).length === 0);
 selfTest("list continuation stays a link", linkTargets(["1. Step", "", "    [live](live.md)"]).length === 1);
+selfTest("backticks too deep for a fence in a list hide nothing", linkTargets(["- Example:", "", "      ```", "", "  [live](live.md)"]).length === 1);
+selfTest("a fence in a list ends with its item", linkTargets(["- Example:", "  ```", "  [code](code.md)", "[live](live.md)"]).length === 1);
+selfTest("a fence after a list belongs to the page", linkTargets(["- Example", "", " ```", "[code](code.md)", " ```"]).length === 0);
+selfTest("a fence after a nested list belongs to the outer item", linkTargets(["- Outer", "  - Inner", "", "  ```", "  [code](code.md)", "[live](live.md)"]).length === 1);
+selfTest("text after a nested list closes the inner item", linkTargets(["- Outer", "  - Inner", "", "  Text", "", "    ```", "  [code](code.md)", "    ```"]).length === 0);
+
+// --- 4. Decision log: one index row for each entry -----------------------------------------------
+function decisionIndexFindings(lines, mask = codeMask(lines)) {
+  const rows = new Map();
+  const entries = new Map();
+  let inEntry = false; // a decision may hold a table of its own
+  lines.forEach((l, i) => {
+    if (mask[i]) return;
+    const row = l.match(/^\|\s*([A-Z]+-\d+)\s*\|/);
+    const entry = l.match(/^###\s+([A-Z]+-\d+)\b/);
+    if (entry) entries.set(entry[1], i + 1);
+    inEntry = entry ? true : inEntry && !/^#{1,2}\s/.test(l);
+    if (row && !inEntry) rows.set(row[1], i + 1);
+  });
+  const missing = (from, to, issue) => [...from].filter(([id]) => !to.has(id)).map(([id, line]) => ({ line, issue: `${id} ${issue}` }));
+  return [...missing(entries, rows, "has no row in the index"), ...missing(rows, entries, "is in the index but has no entry")];
+}
+const decisionLog = (rows, entries) => ["| ID | Decision |", "|----|----|", ...rows.map((id) => `| ${id} | x |`), "", ...entries.map((id) => `### ${id} Title`)];
+selfTest("decision without an index row", decisionIndexFindings(decisionLog(["X-1"], ["X-1", "X-2"])).length === 1);
+selfTest("index row without a decision", decisionIndexFindings(decisionLog(["X-1", "X-2"], ["X-2"])).length === 1);
+selfTest("complete index in any order", decisionIndexFindings(decisionLog(["X-1", "X-2"], ["X-2", "X-1"])).length === 0);
+selfTest("a table inside a decision is not the index", decisionIndexFindings([...decisionLog(["X-1"], ["X-1"]), "| X-2 | x |", "", "### X-2 Title", "| Y-9 | x |"]).map((f) => f.issue).join() === "X-2 has no row in the index");
 
 // --- Walk --------------------------------------------------------------------------------------
 const findings = [];
@@ -303,6 +343,16 @@ function walk(dir) {
 walk(ROOT);
 
 const rel = (p) => path.relative(ROOT, p).split(path.sep).join("/");
+const git = spawnSync("git", ["-C", ROOT, "ls-files", "-z", "--others", "--ignored", "--exclude-standard"], { encoding: "utf8", maxBuffer: 1 << 28 });
+const ignored = new Set(git.status === 0 ? git.stdout.split("\0") : []);
+// Git keeps no empty folder, so a clone lacks a folder whose files are all ignored.
+const inClone = (p) =>
+  fs.statSync(p).isDirectory()
+    ? fs.readdirSync(p, { withFileTypes: true }).some((ent) => ent.isSymbolicLink() || inClone(path.join(p, ent.name)))
+    : !ignored.has(rel(p));
+const SAVED_RECORD = /^engineering-execution-hub\/tasks\/[^/]+\/(reviews|evidence)\//;
+const HUB_TASK = "engineering-execution-hub/tasks/TASK-001-example";
+selfTest("only saved hub records", SAVED_RECORD.test(`${HUB_TASK}/reviews/REVIEW-01.md`) && !SAVED_RECORD.test(`${HUB_TASK}/spec.md`));
 const inScope = (r) => (PRODUCT ? !r.startsWith(`${KIT_DIR}/`) : true);
 const linkScope = (r) => (PRODUCT ? !r.startsWith(`${KIT_DIR}/`) : !r.startsWith("templates/"));
 const decode = (s) => {
@@ -325,7 +375,7 @@ function docInfo(abs) {
 let scanned = 0;
 for (const abs of all) {
   const r = rel(abs);
-  if (!inScope(r) || BINARY.test(abs) || path.resolve(abs) === SELF) continue;
+  if (!inScope(r) || ignored.has(r) || BINARY.test(abs) || path.resolve(abs) === SELF) continue;
   let body;
   try {
     body = fs.readFileSync(abs, "utf8");
@@ -340,10 +390,14 @@ for (const abs of all) {
     const m = body.match(rule.re);
     if (m) findings.push({ file: r, line: body.slice(0, m.index).split(EOL).length, rule: rule.id, sample: m[0].slice(0, 80) });
   }
-  if (ARTIFACTS_ONLY || !DOC.test(abs)) continue;
+  if (!DOC.test(abs)) continue;
 
+  const report = ARTIFACTS_ONLY || SAVED_RECORD.test(r) ? warnings : findings;
   const { lines, mask, anchors } = docInfo(abs);
-  for (const t of tableFindings(lines, mask)) findings.push({ file: r, line: t.line, rule: "table-shape", sample: t.issue });
+  for (const t of tableFindings(lines, mask)) report.push({ file: r, line: t.line, rule: "table-shape", sample: t.issue });
+  if (path.basename(r) === "DECISIONS.md") {
+    for (const d of decisionIndexFindings(lines, mask)) report.push({ file: r, line: d.line, rule: "decision-index", sample: d.issue });
+  }
 
   const blank = lines.filter((l) => l.trim() === "").length;
   if (lines.length > 40 && blank / lines.length > 0.45) {
@@ -357,29 +411,29 @@ for (const abs of all) {
     const p = hashAt < 0 ? raw : raw.slice(0, hashAt);
     const hash = hashAt < 0 ? "" : raw.slice(hashAt + 1);
     if (!p) {
-      if (hash && !anchors.has(decode(hash).toLowerCase())) findings.push({ file: r, line, rule: "broken-anchor", sample: raw });
+      if (hash && !anchors.has(decode(hash).toLowerCase())) report.push({ file: r, line, rule: "broken-anchor", sample: raw });
       continue;
     }
     const target = path.resolve(path.dirname(abs), decode(p));
     if (escapes(path.relative(ROOT, target))) {
-      findings.push({ file: r, line, rule: "link-escapes-root", sample: raw });
+      report.push({ file: r, line, rule: "link-escapes-root", sample: raw });
       continue;
     }
-    if (!fs.existsSync(target)) {
-      findings.push({ file: r, line, rule: "broken-link", sample: raw });
+    if (!fs.existsSync(target) || !inClone(target)) {
+      report.push({ file: r, line, rule: "broken-link", sample: raw });
       continue;
     }
     if (escapes(path.relative(ROOT_REAL, fs.realpathSync(target)))) {
-      findings.push({ file: r, line, rule: "link-escapes-root", sample: `${raw} (via symlink)` });
+      report.push({ file: r, line, rule: "link-escapes-root", sample: `${raw} (via symlink)` });
       continue;
     }
     if (hash && DOC.test(target) && fs.statSync(target).isFile() && !docInfo(target).anchors.has(decode(hash).toLowerCase())) {
-      findings.push({ file: r, line, rule: "broken-anchor", sample: raw });
+      report.push({ file: r, line, rule: "broken-anchor", sample: raw });
     }
   }
 }
 
-for (const w of warnings) console.warn(`warning: ${w.file} — ${w.rule} (${w.sample})`);
+for (const w of warnings) console.warn(`warning: ${w.file}${w.line ? `:${w.line}` : ""} — ${w.rule} (${w.sample})`);
 
 if (findings.length) {
   console.error(`check-content-integrity: FAIL (${PRODUCT ? "product" : "kit"} coordinates, root ${ROOT})`);

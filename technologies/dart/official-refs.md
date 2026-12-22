@@ -4,8 +4,8 @@ Re-verify on [dart.dev](https://dart.dev/) when bumping. Prefer these over blogs
 
 | Topic | Official URL | Checked |
 |-------|--------------|---------|
-| Current stable version | https://storage.googleapis.com/dart-archive/channels/stable/release/latest/VERSION | 2026-12-01 |
-| SDK changelog (language and library changes per release) | https://github.com/dart-lang/sdk/blob/main/CHANGELOG.md | 2026-12-01 |
+| Current stable version | https://storage.googleapis.com/dart-archive/channels/stable/release/latest/VERSION | 2026-12-22 |
+| SDK changelog (language and library changes per release) | https://github.com/dart-lang/sdk/blob/main/CHANGELOG.md | 2026-12-22 |
 | What's new on dart.dev | https://dart.dev/resources/whats-new | 2026-12-01 |
 | Effective Dart: Style | https://dart.dev/effective-dart/style | 2026-12-01 |
 | Effective Dart: Usage | https://dart.dev/effective-dart/usage | 2026-12-01 |
@@ -16,5 +16,5 @@ Re-verify on [dart.dev](https://dart.dev/) when bumping. Prefer these over blogs
 | Asynchronous programming: futures, async, await | https://dart.dev/libraries/async/async-await | 2026-12-01 |
 | Linter rules and rule sets | https://dart.dev/tools/linter-rules | 2026-12-01 |
 
-**Pinned stable at check (2026-12-19):** **3.14.4** (2026-12-15), language release **3.14.0** (2026-11-11).<br>
+**Pinned stable at check (2026-12-22):** **3.14.5** (2026-12-22), language release **3.14.0** (2026-11-11).<br>
 **Context7 library ID:** `/dart-lang/site-www` (2026-12-19).

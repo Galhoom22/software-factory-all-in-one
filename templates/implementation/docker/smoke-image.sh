@@ -21,4 +21,22 @@ composer check-platform-reqs --no-dev --no-interaction
 #   php docker/smoke-pdf.php
 # Delete this comment block once your product's check is in place.
 
+# entrypoint.sh starts the application on the image's own packages and on no others.
+# Delete this part only when no Compose service mounts the code over the image.
+entrypoint=/usr/local/bin/entrypoint.sh
+sh "$entrypoint" php artisan --version
+refuses_packages() {
+  if sh "$entrypoint" php artisan; then
+    echo "smoke-image: the application started on packages $1" >&2
+    exit 1
+  fi
+}
+cd "$(mktemp -d)"
+mkdir vendor
+touch artisan
+cp "$APP_DIR/composer.lock" .
+refuses_packages "of unknown origin"
+echo '{}' > vendor/installed-from.lock
+refuses_packages "from another composer.lock"
+
 echo "smoke-image: ok"

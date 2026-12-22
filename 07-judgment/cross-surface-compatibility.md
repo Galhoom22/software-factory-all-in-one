@@ -28,6 +28,7 @@ Always identify **owned seat** vs **read-only sibling surface(s)** for this chat
 | **Surface map** | Before coding, name every consumer/producer of the change (UI feature, sibling service, worker, webhook partner) | Day start / Design |
 | **Contract first** | Shared interface updated in planning (or the monorepo contract package) **before** dual implementation; sibling owner notified when shapes change | Before PR |
 | **Read sibling, don’t guess** | Open the sibling’s client/types/mocks/docs (or event consumers) and confirm expected paths, fields, error codes, headers/cookies | During implementation |
+| **Read the words too** | List what the sibling's screens and emails say your change does (what happens, when, for how long); each sentence is true and has a test, or planning settles the difference first | During implementation |
 | **Seat write boundary** | Edit **only** the repo/package this seat owns; sibling trees are **read-only** unless standing explicitly assigns that seat write access | Always |
 | **Parity proof** | Day’s surfaces match the contract; feature/HTTP (or contract) tests cover the shapes the sibling will call | Before Done |
 | **Honest FE/service handoff** | Day summary states what the sibling can integrate now, what is still blocked, and the pairing tracker keys | Closeout |
@@ -53,6 +54,7 @@ Before calling a cross-surface Story Done on your seat:
 - [ ] Consumers/producers of today’s change are named (or **N/A — single surface**)
 - [ ] Shared contract / interface matches what this seat ships
 - [ ] Sibling client, mocks, types, or consumer code was **read** (pointer cited) when a consumer exists
+- [ ] Every sentence the screens say about this behavior is true and tested
 - [ ] No writes outside the owned seat (unless standing allows)
 - [ ] Error codes / auth / idempotency headers the sibling relies on still hold
 - [ ] Handoff note: sibling can integrate **now** / **blocked on** …
