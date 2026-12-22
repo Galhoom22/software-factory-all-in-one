@@ -14,8 +14,8 @@ Re-verify on [developer.apple.com](https://developer.apple.com/documentation/swi
 | Privacy manifest files | https://developer.apple.com/documentation/bundleresources/privacy-manifest-files | 2026-12-01 |
 | App Review Guidelines (last updated 2026-10-16) | https://developer.apple.com/app-store/review/guidelines/ | 2026-12-01 |
 | Upcoming App Store requirements | https://developer.apple.com/news/upcoming-requirements/ | 2026-12-01 |
-| Xcode 27.2 release notes | https://developer.apple.com/documentation/xcode-release-notes/xcode-27_2-release-notes | 2026-12-01 |
+| Xcode 27.3 release notes | https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes | 2026-12-22 |
 | Human Interface Guidelines | https://developer.apple.com/design/human-interface-guidelines | 2026-12-01 |
 
-**Pinned at check:** Xcode **27.2** with the **27.2** SDKs and Swift 6.4; App Store minimum **Xcode 26 / 26 SDKs** for iOS, iPadOS, tvOS, visionOS and watchOS uploads.  
+**Pinned at check:** Xcode **27.3** with the **27.3** SDKs and Swift 6.4; App Store minimum **Xcode 26 / 26 SDKs** for iOS, iPadOS, tvOS, visionOS and watchOS uploads.  
 **Context7 library ID:** not yet verified — resolve on first use and record it here upstream.

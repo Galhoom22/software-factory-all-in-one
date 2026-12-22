@@ -13,6 +13,6 @@ Re-verify on [alpinejs.dev](https://alpinejs.dev/) when bumping. Prefer these ov
 | Magics / globals | https://alpinejs.dev/magics | 2026-11-21 |
 | Plugins | https://alpinejs.dev/plugins | 2026-11-21 |
 | CSP build | https://alpinejs.dev/advanced/csp | 2026-11-21 |
-| npm package | https://www.npmjs.com/package/alpinejs | 2026-11-21 (3.17.5) |
+| npm package | https://www.npmjs.com/package/alpinejs | 2026-12-22 (3.17.6) |
 
 **Owner source for this pack session:** https://alpinejs.dev/start-here

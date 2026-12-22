@@ -38,7 +38,7 @@ Make the product easy to understand, accessible to everyone, and consistent from
 ## Kit homes
 
 - Method: [`03-PROTOTYPE.md`](../../03-PROTOTYPE.md) · [`02-DELIVERY.md`](../../02-DELIVERY.md) (every screen of the actor in focus)
-- Judgment: [`languages.md`](../../07-judgment/languages.md) (locales, RTL) · [`competitor-recon.md`](../../07-judgment/competitor-recon.md) · [`seo-geo.md`](../../07-judgment/seo-geo.md) (public pages)
+- Judgment: [`languages.md`](../../07-judgment/languages.md) (locales, RTL) · [`competitor-recon.md`](../../07-judgment/competitor-recon.md) · [`seo-geo.md`](../../07-judgment/seo-geo.md) (public pages) · [`explanatory-figures.md`](../../07-judgment/explanatory-figures.md) (diagrams, illustrations and interactive explainers)
 - Templates: [`project-ui/`](../../templates/project-ui/) skeleton
 
 ## Sources

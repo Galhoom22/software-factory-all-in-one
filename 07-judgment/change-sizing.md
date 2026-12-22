@@ -30,6 +30,8 @@ Absorbs (do **not** vendor their ticket tree, installer, or named agents): [BMad
 3. **Internal coding steps stay inside the build plan** (migrations, endpoints, views, tests) — not as separate board tickets that fragment the behavior.
 4. **Keep later epics thin until inception.** Agree scope and boundaries before investing in edge-case detail for work that is still weeks away.
 5. **If a request mixes two independent goals**, split the second out instead of shipping half-wired placeholders.
+6. **Length alone is no reason to split.** Split when the pieces are separate outcomes, when a later piece needs the earlier one in real use first, or when no single reviewer could judge the whole. Use the fewest pieces that each prove something.
+7. **Detail only the next piece.** Keep the later ones as a short list that says what the earlier work must show first. Tickets written far ahead describe a product that has since changed (points 6 and 7: Archon's [triage policy](https://github.com/coleam00/Archon/blob/50d670c6ca1c8fe431aeef0dab83681f20728f03/.archon/workflows/sdlc/.shared/policy/triage.md), MIT, checked 2026-12-22, original wording).
 
 ## Human marks Done
 

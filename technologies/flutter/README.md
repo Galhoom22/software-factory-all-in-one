@@ -2,7 +2,7 @@
 
 For Firebase projects, start with the [target and release checks](best-practices.md#6-flutterfire). Review [Firebase mistakes](../../07-judgment/integration-engineering.md#firebase) and resolve unsupported features before promising desktop delivery.
 
-**Pinned slice for new work in this pack:** **Flutter 3.50** (stable **3.50.3**, released 2026-12-10, with Dart **3.14.3** — [official release manifest](https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json)). Docs checked **2026-12-19**.<br>
+**Pinned slice for new work in this pack:** **Flutter 3.50** (stable **3.50.4**, released 2026-12-21, with Dart **3.14.4** — [official release manifest](https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json)). Docs checked **2026-12-19**.<br>
 **Official home:** [docs.flutter.dev](https://docs.flutter.dev/) · [Architecture guide](https://docs.flutter.dev/app-architecture/guide) · [Architecture recommendations](https://docs.flutter.dev/app-architecture/recommendations) · [Performance best practices](https://docs.flutter.dev/perf/best-practices) · [Breaking changes](https://docs.flutter.dev/release/breaking-changes)
 
 **Context7:** Flutter `/flutter/website`, FlutterFire `/firebase/flutterfire` (checked 2026-12-19).

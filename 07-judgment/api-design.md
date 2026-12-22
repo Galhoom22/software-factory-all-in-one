@@ -117,6 +117,6 @@ When must-finish adds/changes endpoints or contract shapes:
 ## Sources (checked 2026-11-30)
 
 - RFC 9110 *HTTP Semantics* (conditional requests, `412`, `304`); RFC 9457 *Problem Details for HTTP APIs*; RFC 9745 *The Deprecation HTTP Response Header Field*; RFC 8594 *The Sunset HTTP Header Field*; RFC 6585 (`429`).
-- OWASP [API Security Top 10 (2023)](https://owasp.org/API-Security/editions/2023/en/0x11-t10/) — API3 broken object property level authorization.
+- OWASP [API Security Top 10 (2023)](https://api-security.owasp.org/editions/2023/en/0x11-t10/) — API3 broken object property level authorization.
 - roadmap.sh [API Design](https://roadmap.sh/api-design) roadmap — topic map only.
 - Model Context Protocol specification 2025-11-25: [Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) (tool names, `isError` results, annotations untrusted), [Transports](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) (`Origin` check, localhost binding, stdio stdout rule) and the [schema](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/schema/2025-11-25/schema.ts) (`ToolAnnotations` defaults); task-shaped tools and the agent eval from Anthropic's `mcp-builder` in [anthropics/skills](https://github.com/anthropics/skills) (all checked 2026-12-10).

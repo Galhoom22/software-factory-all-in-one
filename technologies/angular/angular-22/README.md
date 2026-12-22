@@ -1,6 +1,6 @@
 # Angular 22 — version slice
 
-**Release line:** Angular **22** (current **22.3.0**) — [npm](https://www.npmjs.com/package/@angular/core) · [release policy](https://angular.dev/reference/releases)  
+**Release line:** Angular **22** (current **22.3.4**, 2026-12-22) — [npm](https://www.npmjs.com/package/@angular/core) · [release policy](https://angular.dev/reference/releases)  
 **Notes for this line:** the first line under the 12-month major cycle; zoneless change detection has been the default since v21; Signal Forms are documented as the signals-based forms library.  
 **Checked:** 2026-12-01
 

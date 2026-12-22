@@ -1,6 +1,6 @@
 # React Native — best practices (modern baseline)
 
-Defaults for agents writing **React Native** under this pack, with the [`react/`](../react/README.md) and [`typescript/`](../typescript/README.md) packs. Version notes live in [`react-native-0.88/`](react-native-0.88/README.md).
+Defaults for agents writing **React Native** under this pack, with the [`react/`](../react/README.md) and [`typescript/`](../typescript/README.md) packs. Version notes live in [`react-native-0.88/`](react-native-0.88/README.md) (stable Expo) and [`react-native-0.89/`](react-native-0.89/README.md).
 
 ## 1. Project shape
 
@@ -13,7 +13,7 @@ Defaults for agents writing **React Native** under this pack, with the [`react/`
 
 - Measure performance in release builds; development mode slows the JavaScript thread a lot.
 - Remove `console.log` calls from bundled apps; they can bottleneck the JavaScript thread.
-- Run animations on the native side with `useNativeDriver: true`, so frames do not depend on the JavaScript thread; it covers non-layout properties such as `transform` and `opacity` only, so animate layout another way ([Animations](https://reactnative.dev/docs/animations)).
+- Run animations on the native side with `useNativeDriver: true`, so frames do not depend on the JavaScript thread; up to 0.88 it covers only non-layout properties such as `transform` and `opacity`, and from 0.89 it covers layout as well ([Animations](https://reactnative.dev/docs/animations), [0.89 release](https://reactnative.dev/blog/2026/12/09/react-native-0.89)).
 - Long lists use `FlatList` tuned per [Optimising FlatList configuration](https://reactnative.dev/docs/optimizing-flatlist-configuration): basic, light item components wrapped in `memo()`, cached optimised images, `getItemLayout` when item sizes are known, `keyExtractor`, no anonymous `renderItem` function, and tuned `windowSize`, `maxToRenderPerBatch` and `initialNumToRender`.
 
 ## 3. Security ([Security](https://reactnative.dev/docs/security))

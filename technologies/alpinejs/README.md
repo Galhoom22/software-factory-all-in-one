@@ -1,6 +1,6 @@
 # Alpine.js — technology pack
 
-**Pinned slice for new work in this pack:** **Alpine.js 3.x** (npm latest checked **3.17.5**, 2026-11-21).  
+**Pinned slice for new work in this pack:** **Alpine.js 3.x** (npm latest checked **3.17.6**, 2026-12-22).  
 **Official home:** [Start Here](https://alpinejs.dev/start-here) · [Installation](https://alpinejs.dev/essentials/installation) · [Docs](https://alpinejs.dev/)
 
 ## When to open this pack

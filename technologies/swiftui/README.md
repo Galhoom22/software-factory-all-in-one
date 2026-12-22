@@ -1,6 +1,6 @@
 # SwiftUI — technology pack
 
-**Pinned slice for new work in this pack:** **SwiftUI with the 27 SDKs** (Xcode **27.2**, iOS / iPadOS / macOS / watchOS / tvOS / visionOS **27.2** SDKs, Swift 6.4 — [Xcode 27.2 release notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_2-release-notes)). Docs checked **2026-12-01**.  
+**Pinned slice for new work in this pack:** **SwiftUI with the 27 SDKs** (Xcode **27.3**, iOS / iPadOS / macOS / watchOS / tvOS / visionOS **27.3** SDKs, Swift 6.4 — [Xcode 27.3 release notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes)). Docs checked **2026-12-01**.  
 **Official home:** [SwiftUI](https://developer.apple.com/documentation/swiftui) · [SwiftUI updates](https://developer.apple.com/documentation/updates/swiftui) · [Managing model data in your app](https://developer.apple.com/documentation/swiftui/managing-model-data-in-your-app) · [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines) · [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
 
 **Context7:** not connected in the session that created this pack; resolve "SwiftUI" on first use and record the ID upstream. Apple documentation renders in the browser; read a page's text from its JSON at `https://developer.apple.com/tutorials/data/documentation/<path>.json`.

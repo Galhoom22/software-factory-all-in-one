@@ -1,6 +1,6 @@
 # Rust 1.100 — version slice
 
-**Toolchain:** Rust **1.100.0** (stable, **2026-11-12**) — [Release notes](https://doc.rust-lang.org/stable/releases.html)  
+**Toolchain:** Rust **1.100.1** (stable, **2026-11-27**) — [Release notes](https://doc.rust-lang.org/stable/releases.html)  
 **Edition for new crates:** **2024** — [Creating a new project](https://doc.rust-lang.org/stable/edition-guide/editions/creating-a-new-project.html) · [Edition Guide](https://doc.rust-lang.org/stable/edition-guide/)  
 **Checked:** 2026-11-23  
 

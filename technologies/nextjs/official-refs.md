@@ -18,6 +18,6 @@ Re-verify on [nextjs.org/docs](https://nextjs.org/docs) when bumping. Prefer the
 
 **Owner source for this pack session:** https://nextjs.org/docs
 
-**Pinned line evidence:** npm `latest` **16.4.6** (2026-11-23); Node `>=20.9.0`.
+**Pinned line evidence:** npm `latest` **16.5.3** (2026-12-22), [16.5 release post](https://nextjs.org/blog/next-16-5) (2026-12-22); Node `>=20.9.0`.
 
 ---

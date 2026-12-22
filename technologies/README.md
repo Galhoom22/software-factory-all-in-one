@@ -43,8 +43,8 @@ software-factory-all-in-one/technologies/
   livewire/                 ← Livewire 4.x pack
   filament/                 ← Filament 5.x pack
   javascript/               ← ECMAScript / JavaScript language pack
-  typescript/               ← TypeScript 7.0 language pack
-  kotlin/                   ← Kotlin 2.4 language pack
+  typescript/               ← TypeScript 7.1 language pack
+  kotlin/                   ← Kotlin 2.5 language pack
   html/                     ← HTML Living Standard pack
   css/                      ← CSS (Snapshot 2026) pack
   inertiajs/                ← Inertia.js 3.x pack
@@ -63,7 +63,7 @@ software-factory-all-in-one/technologies/
   android-workmanager/       ← WorkManager 2.12 pack
   dart/                      ← Dart 3.14 language pack
   flutter/                   ← Flutter 3.50 pack
-  react-native/              ← React Native 0.88 (+ Expo SDK 58) pack
+  react-native/              ← React Native pack (Expo SDK 58 on 0.88; 0.89 without a framework)
   electron/                  ← Electron 45 pack
   tauri/                     ← Tauri 2 pack
   webextensions/             ← Browser extensions (Manifest V3) pack
@@ -72,7 +72,7 @@ software-factory-all-in-one/technologies/
   nodejs/                    ← Node.js 26 LTS runtime pack
   java/                      ← Java 25 LTS language pack
   django/                    ← Django 6.1 pack
-  fastapi/                   ← FastAPI 0.165 pack
+  fastapi/                   ← FastAPI 0.168 pack
   spring-boot/               ← Spring Boot 4.2 pack
   angular/                   ← Angular 22 pack
   sveltekit/                 ← SvelteKit 3 + Svelte 5 pack
@@ -80,7 +80,7 @@ software-factory-all-in-one/technologies/
   uikit/                     ← UIKit (iOS interop) pack
   swiftdata/                 ← SwiftData pack
   dotnet-maui/               ← .NET MAUI 10 pack
-  kotlin-multiplatform/      ← Kotlin Multiplatform 2.2 pack
+  kotlin-multiplatform/      ← Kotlin Multiplatform 2.5 pack
   wordpress/                 ← WordPress 7.2 pack (themes, blocks, plugins)
   shopify-themes/            ← Shopify themes pack (Liquid, sections, blocks; dated 2026 slice)
   laravel-go/                ← Laravel for Go 0.x (beta) pack
@@ -90,7 +90,7 @@ software-factory-all-in-one/technologies/
 | Folder naming | Rule |
 |---------------|------|
 | Top-level slug | Lowercase, hyphenated (`php`, `spring-boot`, `android-room`); every pack folder is named in this README, as a row of the tree above (`check-structure.mjs` fails a pack folder this README does not name) |
-| Version slice | `<name>-<exact line>`, named for the slug or the product's short name (`php-8.6`, `tailwindcss-v4`, `laravel-go-0.x`, `maui-10`, `kmp-2.2`); each pack's `README.md` names its current slice |
+| Version slice | `<name>-<exact line>`, named for the slug or the product's short name (`php-8.6`, `tailwindcss-v4`, `laravel-go-0.x`, `maui-10`, `kmp-2.5`); each pack's `README.md` names its current slice |
 | Required files | See [`_pack-template/README.md`](_pack-template/README.md) — always include `quality.md` |
 
 ## How agents must use a pack (hard rules)
@@ -157,8 +157,8 @@ A pack whose pinned line the **vendor itself labels beta or preview** is marked 
 | [`livewire/`](livewire/README.md) | [`livewire-4/`](livewire/livewire-4/README.md) | [`quality.md`](livewire/quality.md) | ✅ |
 | [`filament/`](filament/README.md) | [`filament-5/`](filament/filament-5/README.md) | [`quality.md`](filament/quality.md) | ✅ |
 | [`javascript/`](javascript/README.md) | [`javascript-es2026/`](javascript/javascript-es2026/README.md) | [`quality.md`](javascript/quality.md) | ✅ |
-| [`typescript/`](typescript/README.md) | [`typescript-7.0/`](typescript/typescript-7.0/README.md) | [`quality.md`](typescript/quality.md) | ✅ |
-| [`kotlin/`](kotlin/README.md) | [`kotlin-2.4/`](kotlin/kotlin-2.4/README.md) | [`quality.md`](kotlin/quality.md) | ✅ |
+| [`typescript/`](typescript/README.md) | [`typescript-7.1/`](typescript/typescript-7.1/README.md) | [`quality.md`](typescript/quality.md) | ✅ |
+| [`kotlin/`](kotlin/README.md) | [`kotlin-2.5/`](kotlin/kotlin-2.5/README.md) | [`quality.md`](kotlin/quality.md) | ✅ |
 | [`html/`](html/README.md) | [`html-living/`](html/html-living/README.md) | [`quality.md`](html/quality.md) | ✅ |
 | [`css/`](css/README.md) | [`css-2026/`](css/css-2026/README.md) | [`quality.md`](css/quality.md) | ✅ |
 | [`inertiajs/`](inertiajs/README.md) | [`inertiajs-v3/`](inertiajs/inertiajs-v3/README.md) | [`quality.md`](inertiajs/quality.md) | ✅ |
@@ -177,7 +177,7 @@ A pack whose pinned line the **vendor itself labels beta or preview** is marked 
 | [`android-workmanager/`](android-workmanager/README.md) | [`workmanager-2.12/`](android-workmanager/workmanager-2.12/README.md) | [`quality.md`](android-workmanager/quality.md) | ✅ |
 | [`dart/`](dart/README.md) | [`dart-3.14/`](dart/dart-3.14/README.md) | [`quality.md`](dart/quality.md) | ✅ |
 | [`flutter/`](flutter/README.md) | [`flutter-3.50/`](flutter/flutter-3.50/README.md) | [`quality.md`](flutter/quality.md) | ✅ |
-| [`react-native/`](react-native/README.md) | [`react-native-0.88/`](react-native/react-native-0.88/README.md) | [`quality.md`](react-native/quality.md) | ✅ |
+| [`react-native/`](react-native/README.md) | [`react-native-0.88/`](react-native/react-native-0.88/README.md) with Expo; [`react-native-0.89/`](react-native/react-native-0.89/README.md) without | [`quality.md`](react-native/quality.md) | ✅ |
 | [`electron/`](electron/README.md) | [`electron-45/`](electron/electron-45/README.md) | [`quality.md`](electron/quality.md) | ✅ |
 | [`tauri/`](tauri/README.md) | [`tauri-2/`](tauri/tauri-2/README.md) | [`quality.md`](tauri/quality.md) | ✅ |
 | [`webextensions/`](webextensions/README.md) | [`webextensions-mv3/`](webextensions/webextensions-mv3/README.md) | [`quality.md`](webextensions/quality.md) | ✅ |
@@ -186,7 +186,7 @@ A pack whose pinned line the **vendor itself labels beta or preview** is marked 
 | [`nodejs/`](nodejs/README.md) | [`nodejs-26/`](nodejs/nodejs-26/README.md) | [`quality.md`](nodejs/quality.md) | ✅ |
 | [`java/`](java/README.md) | [`java-25/`](java/java-25/README.md) | [`quality.md`](java/quality.md) | ✅ |
 | [`django/`](django/README.md) | [`django-6.1/`](django/django-6.1/README.md) | [`quality.md`](django/quality.md) | ✅ |
-| [`fastapi/`](fastapi/README.md) | [`fastapi-0.165/`](fastapi/fastapi-0.165/README.md) | [`quality.md`](fastapi/quality.md) | ✅ |
+| [`fastapi/`](fastapi/README.md) | [`fastapi-0.168/`](fastapi/fastapi-0.168/README.md) | [`quality.md`](fastapi/quality.md) | ✅ |
 | [`spring-boot/`](spring-boot/README.md) | [`spring-boot-4.2/`](spring-boot/spring-boot-4.2/README.md) | [`quality.md`](spring-boot/quality.md) | ✅ |
 | [`angular/`](angular/README.md) | [`angular-22/`](angular/angular-22/README.md) | [`quality.md`](angular/quality.md) | ✅ |
 | [`sveltekit/`](sveltekit/README.md) | [`sveltekit-3/`](sveltekit/sveltekit-3/README.md) | [`quality.md`](sveltekit/quality.md) | ✅ |
@@ -194,7 +194,7 @@ A pack whose pinned line the **vendor itself labels beta or preview** is marked 
 | [`uikit/`](uikit/README.md) | [`uikit-ios/`](uikit/uikit-ios/README.md) | [`quality.md`](uikit/quality.md) | ✅ |
 | [`swiftdata/`](swiftdata/README.md) | [`swiftdata-1/`](swiftdata/swiftdata-1/README.md) | [`quality.md`](swiftdata/quality.md) | ✅ |
 | [`dotnet-maui/`](dotnet-maui/README.md) | [`maui-10/`](dotnet-maui/maui-10/README.md) | [`quality.md`](dotnet-maui/quality.md) | ✅ |
-| [`kotlin-multiplatform/`](kotlin-multiplatform/README.md) | [`kmp-2.2/`](kotlin-multiplatform/kmp-2.2/README.md) | [`quality.md`](kotlin-multiplatform/quality.md) | ✅ |
+| [`kotlin-multiplatform/`](kotlin-multiplatform/README.md) | [`kmp-2.5/`](kotlin-multiplatform/kmp-2.5/README.md) | [`quality.md`](kotlin-multiplatform/quality.md) | ✅ |
 | [`wordpress/`](wordpress/README.md) | [`wordpress-7.2/`](wordpress/wordpress-7.2/README.md) | [`quality.md`](wordpress/quality.md) | ✅ |
 | [`shopify-themes/`](shopify-themes/README.md) | [`shopify-themes-2026/`](shopify-themes/shopify-themes-2026/README.md) | [`quality.md`](shopify-themes/quality.md) | ✅ |
 | [`laravel-go/`](laravel-go/README.md) | [`laravel-go-0.x/`](laravel-go/laravel-go-0.x/README.md) | [`quality.md`](laravel-go/quality.md) | ✅ (beta) |

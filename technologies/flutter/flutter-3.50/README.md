@@ -1,6 +1,6 @@
 # Flutter 3.50 — version slice
 
-**Release:** Flutter **3.50.3** stable (2026-12-10) with Dart **3.14.3** — [release manifest](https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json) · [release notes](https://docs.flutter.dev/release/release-notes)<br>
+**Release:** Flutter **3.50.4** stable (2026-12-21) with Dart **3.14.4** — [release manifest](https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json) · [release notes](https://docs.flutter.dev/release/release-notes)<br>
 **Breaking changes for this line:** [Released in Flutter 3.50](https://docs.flutter.dev/release/breaking-changes)  
 **Checked:** 2026-12-19
 

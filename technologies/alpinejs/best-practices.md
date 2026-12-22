@@ -4,7 +4,7 @@ Sources: [Start Here](https://alpinejs.dev/start-here), [Installation](https://a
 
 ## Install defaults (v3)
 
-1. **CDN / demos:** `<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>` in `<head>`. **Always `defer`.** For production, **pin an exact version** (e.g. `3.17.5`), not floating `@3.x.x` forever without review.
+1. **CDN / demos:** `<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>` in `<head>`. **Always `defer`.** For production, **pin an exact version** (e.g. `3.17.6`), not floating `@3.x.x` forever without review.
 2. **Bundled apps:** `npm install alpinejs` → `import Alpine from 'alpinejs'` → `window.Alpine = Alpine` (optional) → register plugins → **`Alpine.start()` once**.
 3. Register extensions **between** import and `Alpine.start()`. Never call `start()` twice on one page.
 

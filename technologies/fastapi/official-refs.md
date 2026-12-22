@@ -4,10 +4,11 @@ Re-verify on [fastapi.tiangolo.com](https://fastapi.tiangolo.com/) when bumping.
 
 | Topic | Official URL | Checked |
 |-------|--------------|---------|
-| Release notes | https://fastapi.tiangolo.com/release-notes/ | 2026-12-01 |
-| Package on PyPI | https://pypi.org/project/fastapi/ | 2026-12-01 |
+| Release notes | https://fastapi.tiangolo.com/release-notes/ | 2026-12-22 |
+| Package on PyPI | https://pypi.org/project/fastapi/ | 2026-12-22 |
 | Concurrency and async / await | https://fastapi.tiangolo.com/async/ | 2026-12-01 |
 | Dependencies | https://fastapi.tiangolo.com/tutorial/dependencies/ | 2026-12-01 |
+| Lifespan dependencies | https://fastapi.tiangolo.com/advanced/lifespan/ | 2026-12-22 |
 | Bigger applications (`APIRouter`) | https://fastapi.tiangolo.com/tutorial/bigger-applications/ | 2026-12-01 |
 | OAuth2 with password hashing and JWT | https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/ | 2026-12-01 |
 | CORS | https://fastapi.tiangolo.com/tutorial/cors/ | 2026-12-01 |
@@ -17,5 +18,5 @@ Re-verify on [fastapi.tiangolo.com](https://fastapi.tiangolo.com/) when bumping.
 | Response model (output filtering) | https://fastapi.tiangolo.com/tutorial/response-model/ | 2026-12-01 |
 | Deployment concepts | https://fastapi.tiangolo.com/deployment/concepts/ | 2026-12-01 |
 
-**Pinned at check:** **0.165.0** (2026-11-18).  
+**Pinned at check:** **0.168.4** (2026-12-21).  
 **Context7 library ID:** not yet verified — resolve on first use and record it here upstream.

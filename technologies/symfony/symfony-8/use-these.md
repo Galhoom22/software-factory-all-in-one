@@ -6,7 +6,7 @@ Sources: [Setup](https://symfony.com/doc/current/setup.html), [Best practices](h
 
 | Prefer | Notes |
 |--------|-------|
-| `symfony new … --version="8.1.*"` | Current stable line |
+| `symfony new … --version="8.2.*"` | Current stable line |
 | `--webapp` for traditional web apps | Extra packages |
 | Skeleton without `--webapp` for API/console | Leaner |
 | `--version=lts` / `7.4.*` when product wants LTS | Explicit choice |

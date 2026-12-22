@@ -383,7 +383,7 @@ After a major SRS change, re-run Project Decomposition and update `requirements-
 - [Scrum Guide (2020)](https://scrumguides.org/scrum-guide.html) — incremental delivery and Definition of Done
 - [Agile Manifesto principles](https://agilemanifesto.org/principles) — simplicity and feedback
 - [NIST SSDF 1.1](https://csrc.nist.gov/pubs/sp/800/218/final) — secure development practices
-- [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) — application security verification (product baseline, not per-feature level assignment)
+- [OWASP ASVS](https://asvs.owasp.org/) — application security verification (product baseline, not per-feature level assignment)
 - [DORA](https://dora.dev/guides/dora-metrics/) — delivery performance signals
 - [Google SRE Workbook — Monitoring](https://sre.google/workbook/monitoring/) — operational feedback
 

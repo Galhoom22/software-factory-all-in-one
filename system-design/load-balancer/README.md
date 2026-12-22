@@ -64,5 +64,5 @@ Airport security lines opening more lanes when queues grow.
 |--------|---------|
 | https://github.com/donnemartin/system-design-primer (topic inspiration — original prose here) | 2026-11-28 |
 | Azure Well-Architected pillars (lens only) | 2026-11-28 |
-| https://learn.microsoft.com/en-us/azure/architecture/guide/design/load-balancing-overview | 2026-12-05 |
+| https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/load-balancing-overview | 2026-12-22 |
 | Topic map: scaling page of Owner-handed five-page system-design cheat sheet (owner-handed; original prose here) | 2026-12-05 |

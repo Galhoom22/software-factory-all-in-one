@@ -1,6 +1,6 @@
 # Tauri — technology pack
 
-**Pinned slice for new work in this pack:** **Tauri 2** (crate `tauri` **2.13.0** on [crates.io](https://crates.io/crates/tauri), `@tauri-apps/api` **2.13.0** on [npm](https://www.npmjs.com/package/@tauri-apps/api)). Docs checked **2026-12-01**.  
+**Pinned slice for new work in this pack:** **Tauri 2** (crate `tauri` **2.13.1** on [crates.io](https://crates.io/crates/tauri), `@tauri-apps/api` **2.13.0** on [npm](https://www.npmjs.com/package/@tauri-apps/api)). Docs checked **2026-12-01**.  
 **Official home:** [Tauri v2 docs](https://v2.tauri.app/) · [Security](https://v2.tauri.app/security/) · [Capabilities](https://v2.tauri.app/security/capabilities/) · [Inter-process communication](https://v2.tauri.app/concept/inter-process-communication/) · [Calling Rust from the frontend](https://v2.tauri.app/develop/calling-rust/)
 
 **Context7:** not connected in the session that created this pack; resolve "Tauri" on first use and record the ID upstream. If v2.tauri.app does not load for an agent, the same documentation is published in its official source repository, [`tauri-apps/tauri-docs`](https://github.com/tauri-apps/tauri-docs) (branch `v2`, `src/content/docs/`).

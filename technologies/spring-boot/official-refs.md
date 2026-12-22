@@ -13,5 +13,5 @@ Re-verify on [docs.spring.io](https://docs.spring.io/spring-boot/) when bumping.
 | Task execution and scheduling (virtual threads) | https://docs.spring.io/spring-boot/reference/features/task-execution-and-scheduling.html | 2026-12-01 |
 | Testing Spring Boot applications | https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html | 2026-12-01 |
 
-**Pinned at check:** **4.2.0** (current GA).  
+**Pinned at check:** **4.2.1** (current GA, 2026-12-22).  
 **Context7 library ID:** not yet verified — resolve on first use and record it here upstream.

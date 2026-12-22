@@ -144,7 +144,7 @@ Last full audit: **2026-12-05**. Domain files hold the line-by-line detail.
 | Filament 5 tech pack | `technologies/filament` | ✅ ~88% |
 | JavaScript / ES2026 tech pack | `technologies/javascript` | ✅ ~88% |
 | TypeScript tech pack | `technologies/typescript` | ✅ ~88% |
-| Kotlin 2.4 tech pack | `technologies/kotlin` | ✅ ~88% |
+| Kotlin 2.5 tech pack | `technologies/kotlin` | ✅ ~88% |
 | HTML Living Standard tech pack | `technologies/html` | ✅ ~88% |
 | CSS Snapshot 2026 tech pack | `technologies/css` | ✅ ~88% |
 | Inertia.js 3 tech pack | `technologies/inertiajs` | ✅ ~88% |

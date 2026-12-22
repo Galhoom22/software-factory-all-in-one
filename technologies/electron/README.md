@@ -1,6 +1,6 @@
 # Electron — technology pack
 
-**Pinned slice for new work in this pack:** **Electron 45** (stable **45.5.0**, 2026-11-24 — [release list](https://releases.electronjs.org/)). Electron supports only the **latest three stable majors** ([Electron releases](https://www.electronjs.org/docs/latest/tutorial/electron-timelines)), so staying current is part of security. Docs checked **2026-12-01**.  
+**Pinned slice for new work in this pack:** **Electron 45** (stable **45.8.2**, 2026-12-18 — [release list](https://releases.electronjs.org/)). Electron supports only the **latest three stable majors** ([Electron releases](https://www.electronjs.org/docs/latest/tutorial/electron-timelines)), so staying current is part of security. Docs checked **2026-12-01**.  
 **Official home:** [Electron docs](https://www.electronjs.org/docs/latest/) · [Security checklist](https://www.electronjs.org/docs/latest/tutorial/security) · [Process model](https://www.electronjs.org/docs/latest/tutorial/process-model) · [IPC](https://www.electronjs.org/docs/latest/tutorial/ipc) · [Breaking changes](https://www.electronjs.org/docs/latest/breaking-changes)
 
 **Context7:** not connected in the session that created this pack; resolve "Electron" on first use and record the ID upstream.

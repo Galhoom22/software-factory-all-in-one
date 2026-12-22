@@ -16,5 +16,5 @@ Re-verify on [nodejs.org](https://nodejs.org/) when bumping. Prefer these over b
 | Command-line options | https://nodejs.org/api/cli.html | 2026-12-01 |
 | Deprecated APIs | https://nodejs.org/api/deprecations.html | 2026-12-01 |
 
-**Pinned at check:** **v26.14.0** (LTS, 2026-11-30).  
+**Pinned at check:** **v26.15.1** (LTS, 2026-12-17).  
 **Context7 library ID:** not yet verified — resolve on first use and record it here upstream.

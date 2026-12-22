@@ -26,13 +26,13 @@ Kit-native progressive disclosure: optional [`mcp/server.mjs`](../mcp/server.mjs
 
 | Harness | Mark | % | Pack / discovery | Biggest gap |
 |---------|------|---|------------------|-------------|
-| **Cursor** (IDE + Agent + Cloud Agents) | ✅ | **94** | `agents/cursor/` + `.cursor/rules` | Cloud Agents day-loop lessons |
+| **Cursor**, now **Grok Build** (IDE + Agent + Cloud Agents) | ✅ | **94** | `agents/cursor/` + `.cursor/rules` | Cloud Agents day-loop lessons |
 | **OpenAI Codex** (CLI / IDE / Desktop) | ✅ | **93** | `agents/openai-codex/` + `.codex/` | Desktop-specific edge lessons |
 | **Claude Code** | ✅ | **90** | `agents/claude-code/` + `CLAUDE.md` | Skills absorb boundaries (judgment exists) |
 | **ChatGPT** (web / app teaching + design) | ✅ | **78** | `agents/chatgpt/` (no native discovery file) | Project memory / custom GPT template |
-| **Gemini** (CLI / Code Assist) | ✅ | **86** | `agents/gemini/` + `GEMINI.md` | Code Assist vs CLI split depth |
+| **Gemini** (CLI / Code Assist, organization accounts) | ✅ | **86** | `agents/gemini/` + `GEMINI.md` | Code Assist vs CLI split depth |
 | **GitHub Copilot** | ✅ | **85** | `agents/github-copilot/` + copilot-instructions | Coding-agent PR DoD examples |
-| **Windsurf Cascade** | ✅ | **84** | `agents/windsurf/` + `.windsurf/rules` | Cascade multi-file edge lessons |
+| **Devin Desktop** (formerly Windsurf) | ✅ | **84** | `agents/windsurf/` + `.windsurf/rules` | Devin Local session lessons |
 | **Google Antigravity** | ⚠️ | **75** | `agents/google-antigravity/` (App/CLI/IDE/SDK drive pack) | Preview churn; no separate discovery file beyond Project + AGENTS.md |
 | **OpenCode** (terminal coding agent CLI) | ⚠️ | **74** | `agents/opencode/` + optional project `opencode.json` permissions (owner-installed example, not seeded) | Live permission-probe proof on a real repo |
 | **VS Code + generic agent hosts** | ⚠️ | **35** | Copilot pack partial | Host-agnostic “any VS Code agent” pack |

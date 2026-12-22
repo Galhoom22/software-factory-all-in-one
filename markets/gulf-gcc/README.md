@@ -10,7 +10,7 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 
 ## Market snapshot
 
-- Near-universal internet use (Saudi Arabia is reported at the 99 % cap, DataReportal *Digital 2025: Saudi Arabia*) and among the highest smartphone and card usage in the world.
+- Near-universal internet use (Saudi Arabia is reported at the 99 % cap, DataReportal *Digital 2027: Saudi Arabia*) and among the highest smartphone and card usage in the world.
 - High average income, strong spending on convenience, delivery, entertainment and premium services; currencies pegged to the US dollar (the Kuwaiti dinar to a basket).
 - Large expatriate populations, the majority of residents in the UAE, Qatar and Kuwait; Saudi Arabia has the largest citizen market and an active localisation (Saudisation) policy.
 - Governments drive digital transformation: national digital identity, e-government, e-invoicing and cloud rules shape B2B and B2G software.
@@ -122,7 +122,7 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 |--------|---------|
 | UAE data protection laws (Federal Decree-Law No. 45 of 2021, in force 2 January 2022) — https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws | 2026-11-30 |
 | Saudi Personal Data Protection portal (law issued 2021) — https://dgp.sdaia.gov.sa/wps/portal/pdp/home | 2026-11-30 |
-| DataReportal, *Digital 2025: Saudi Arabia* — https://datareportal.com/reports/digital-2025-saudi-arabia | 2026-11-30 |
+| DataReportal, *Digital 2027: Saudi Arabia* — https://datareportal.com/reports/digital-2027-saudi-arabia | 2026-12-22 |
 | Saudi Central Bank — https://www.sama.gov.sa/en-US/Pages/default.aspx | 2026-11-30 |
 
 Also official, not confirmed automatically; verify before relying: each country's data-protection regulator, cybercrime law text, media regulator, tax authority and the free zones' data-protection laws.

@@ -1,4 +1,4 @@
-# TypeScript 7.0 — stop using these
+# TypeScript 7.1 — stop using these
 
 Sources: [TS 6.0 release notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html), [TS 7.0 announce](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) (hard errors for 6.0 deprecations).
 

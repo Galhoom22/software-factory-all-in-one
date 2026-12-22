@@ -34,6 +34,13 @@ function h1(text) {
 
 // Words too common to route on; "for" also matched inside words such as "format".
 const ROUTE_STOPWORDS = new Set(["and", "for", "the", "with", "from", "into", "this", "will", "what", "each", "when", "see"]);
+// Words a router row uses to form its sentence, or that fit almost any task; they say nothing about the topic.
+const ROW_FILLER = new Set(
+  ("about add adding added adds after already always any app application are ask asked asks away before being between build building call can capability change changed " +
+    "changes changing choosing could did doing done especially external feature first full get handed handing how humans its itself just long lower may might " +
+    "miss more moves moving much must name named near need needing needs new not only over pass present produced product project provide " +
+    "putting says second service setting several similar standing stays that through touches two used was which whose work working you").split(" "),
+);
 
 function triggersFrom(rel, title, extra = []) {
   const base = path.basename(rel, path.extname(rel));
@@ -47,7 +54,7 @@ function triggersFrom(rel, title, extra = []) {
       ...extra,
     ]
       .map((s) => String(s).toLowerCase())
-      .filter(Boolean),
+      .filter((s) => s && s !== "readme"),
   );
   return [...set].slice(0, 24);
 }
@@ -138,7 +145,7 @@ function routerTriggers() {
   const text = fs.readFileSync(router, "utf8");
   const map = {};
   for (const line of text.split(/\r?\n/)) {
-    const m = line.match(/\|\s*(.+?)\s*\|\s*`?([a-z0-9._/-]+\.md)`?/i);
+    const m = line.match(/\|\s*(.+?)\s*\|\s*\[?`?([a-z0-9._/-]+\.md)`?/i);
     if (!m) continue;
     const triggerPhrase = m[1].replace(/\*\*/g, "").trim();
     const file = m[2].replace(/^\.?\/?/, "");
@@ -146,7 +153,7 @@ function routerTriggers() {
     map[key] = triggerPhrase
       .toLowerCase()
       .split(/[^a-z0-9+#.]+/)
-      .filter((w) => w.length > 3 && !ROUTE_STOPWORDS.has(w))
+      .filter((w) => w.length > 2 && !ROUTE_STOPWORDS.has(w) && !ROW_FILLER.has(w))
       .slice(0, 12);
   }
   return map;
@@ -177,6 +184,10 @@ function build() {
     const extra = router[e.path];
     if (extra?.length) e.triggers = [...new Set([...e.triggers, ...extra])].slice(0, 32);
   }
+
+  // A guide the router cannot reach by its own row is invisible to agents that route by task.
+  const unrouted = entries.filter((e) => e.category === "judgment" && e.slug !== "router" && !router[e.path]?.length);
+  if (unrouted.length) throw new Error(`no router row read for: ${unrouted.map((e) => e.path).join(", ")}`);
 
   entries.sort((a, b) => a.path.localeCompare(b.path));
   return {

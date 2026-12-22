@@ -1,6 +1,6 @@
 # Kotlin Multiplatform 2.2 — stop using these
 
-Sources: [compatibility guide](https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html), [expect/actual](https://www.jetbrains.com/help/kotlin-multiplatform-dev/multiplatform-expect-actual.html), [recommended structure](https://www.jetbrains.com/help/kotlin-multiplatform-dev/multiplatform-project-recommended-structure.html).
+Sources: [compatibility guide](https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html), [expect/actual](https://kotlinlang.org/docs/multiplatform/multiplatform-expect-actual.html), [recommended structure](https://kotlinlang.org/docs/multiplatform/multiplatform-project-recommended-structure.html).
 
 **Rule for agents:** do not introduce the left column in new code.
 

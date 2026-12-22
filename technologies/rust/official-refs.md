@@ -24,5 +24,5 @@ Re-verify on [doc.rust-lang.org/stable](https://doc.rust-lang.org/stable/) when 
 | rust-lang.org (product overview) | https://www.rust-lang.org/ | 2026-11-23 |
 
 **Owner source for this pack session:** https://doc.rust-lang.org/stable/  
-**Pinned stable toolchain at check:** **1.100.0** (2026-11-12) — confirm on Release notes before bumping.  
+**Pinned stable toolchain at check:** **1.100.1** (2026-11-27) — confirm on Release notes before bumping.  
 **Context7 library ID:** `/rust-lang/rust`

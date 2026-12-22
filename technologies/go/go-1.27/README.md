@@ -1,6 +1,6 @@
 # Go 1.27 — version slice
 
-**Release:** Go **1.27** (go1.27.0 on 2026-08-19; current **go1.27.4**) — [release notes](https://go.dev/doc/go1.27) · [release history](https://go.dev/doc/devel/release)  
+**Release:** Go **1.27** (go1.27.0 on 2026-08-19; current **go1.27.5**) — [release notes](https://go.dev/doc/go1.27) · [release history](https://go.dev/doc/devel/release)  
 **Headline changes:** **generic methods** (methods may declare their own type parameters), `encoding/json/v2` and `encoding/json/jsontext` (with `encoding/json` now backed by the v2 implementation), the `uuid` and post-quantum `crypto/mldsa` packages, the `goroutineleak` profile generally available, faster small allocations, and an experimental portable `simd` package.  
 **Checked:** 2026-12-01
 

@@ -1,7 +1,7 @@
 # Vue 3 — version slice
 
 **Docs:** Vue 3 guide ([Introduction](https://vuejs.org/guide/introduction.html)) — checked 2026-11-21  
-**npm latest (check day):** **3.5.46** (`latest` tag). **3.6** was prerelease (RC/beta) — do not treat as production pin without ADR.  
+**npm latest (check day):** **3.5.48** (`latest` tag, 2026-12-22). **3.6** is still a release candidate — do not treat as production pin without ADR.  
 **Vue 2:** EOL since 2023-12-31.
 
 | File | Purpose |

@@ -29,7 +29,7 @@
 | Mistake | What goes wrong | Fix |
 |---------|-----------------|-----|
 | Memorizing Next 14 Middleware-only samples | Stale Next 16 guidance | Official Proxy docs + Context7 16.x |
-| Assuming npm canary is “latest” | Unstable pin | Check `latest` tag (16.4.x on pack day) |
+| Assuming npm canary is “latest” | Unstable pin | Check `latest` tag (16.5.x on pack day) |
 | Bumping product SRS silently when npm moves | Unplanned upgrades | ADR for major/product pin changes |
 
 ---

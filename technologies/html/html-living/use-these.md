@@ -29,7 +29,7 @@ Sources: [MDN HTML](https://developer.mozilla.org/en-US/docs/Web/HTML), [Element
 |--------|-------|
 | Associated `<label>` | Every meaningful control |
 | Appropriate `input` types | email, url, number, date, … when they match |
-| Constraint attributes | `required`, `min`/`max`, `pattern`, … ([validation guide](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Form_validation)) |
+| Constraint attributes | `required`, `min`/`max`, `pattern`, … ([validation guide](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation)) |
 | `fieldset` / `legend` | Related control groups |
 | Native `dialog` / `details` when enough | Before custom modal/accordion kits |
 

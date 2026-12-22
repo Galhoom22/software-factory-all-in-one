@@ -1,6 +1,6 @@
 # Kotlin — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Stack-specific syntax lives in [`best-practices.md`](best-practices.md) and [`kotlin-2.4/`](kotlin-2.4/README.md). Cross-cutting rules live in factory homes below — **do not duplicate them**; apply them in Kotlin form.
+Works with Ponytail: smallest complete change that still meets this bar. Stack-specific syntax lives in [`best-practices.md`](best-practices.md) and [`kotlin-2.5/`](kotlin-2.5/README.md). Cross-cutting rules live in factory homes below — **do not duplicate them**; apply them in Kotlin form.
 
 ## 1. Clean Code (always on)
 

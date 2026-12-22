@@ -1,6 +1,6 @@
 # React Native — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Syntax lives in [`best-practices.md`](best-practices.md) and [`react-native-0.88/`](react-native-0.88/README.md); React component rules live in [`react/quality.md`](../react/quality.md). Cross-cutting rules live in factory homes below — **do not duplicate them**.
+Works with Ponytail: smallest complete change that still meets this bar. Syntax lives in [`best-practices.md`](best-practices.md) and [`react-native-0.88/`](react-native-0.88/README.md) (stable Expo) and [`react-native-0.89/`](react-native-0.89/README.md); React component rules live in [`react/quality.md`](../react/quality.md). Cross-cutting rules live in factory homes below — **do not duplicate them**.
 
 ## 1. Clean Code (always on)
 

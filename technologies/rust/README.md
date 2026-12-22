@@ -1,6 +1,6 @@
 # Rust — technology pack
 
-**Pinned slice for new work in this pack:** **Rust 1.100** (stable toolchain **1.100.0**, released **2026-11-12**) with **edition = "2024"** (Cargo `new` default; latest stable edition). Docs checked **2026-11-23**.  
+**Pinned slice for new work in this pack:** **Rust 1.100** (stable toolchain **1.100.1**, released **2026-11-27**; 1.100.0 on 2026-11-12) with **edition = "2024"** (Cargo `new` default; latest stable edition). Docs checked **2026-11-23**.  
 **Official home:** [Rust Documentation (stable)](https://doc.rust-lang.org/stable/) · [The Book](https://doc.rust-lang.org/stable/book/) · [std](https://doc.rust-lang.org/stable/std/) · [Cargo Book](https://doc.rust-lang.org/stable/cargo/) · [Edition Guide](https://doc.rust-lang.org/stable/edition-guide/) · [Release notes](https://doc.rust-lang.org/stable/releases.html)
 
 **Context7:** `/rust-lang/rust` (prefer over mirrors). Reference: `/rust-lang/reference`.

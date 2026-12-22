@@ -4,7 +4,7 @@ Defaults for agents writing **Swift** under this pack. Grounded in the [API Desi
 
 ## 1. Toolchain and project shape
 
-- Build with **Swift Package Manager** for packages and shared modules; on Apple platforms the toolchain is the one bundled with the product's pinned Xcode ([Xcode 27.2 release notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_2-release-notes)).
+- Build with **Swift Package Manager** for packages and shared modules; on Apple platforms the toolchain is the one bundled with the product's pinned Xcode ([Xcode 27.3 release notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes)).
 - Use the **Swift 6 language mode** for new targets: it makes data-race safety checks that were optional required. It is opt-in per target, and modules in older modes interoperate with migrated ones ([Migrating to Swift 6](https://www.swift.org/migration/documentation/migrationguide/)).
 - Control warnings in the package manifest rather than by hiding them: `.treatAllWarnings(as: .error)` or `.treatWarning("DeprecatedDeclaration", as: .warning)` ([Swift 6.2 Released](https://www.swift.org/blog/swift-6.2-released/)).
 - Default gate set: build with warnings visible, `swift test` (or the Xcode test plan), and the formatter or linter the product pins.

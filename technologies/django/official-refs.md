@@ -15,5 +15,5 @@ Re-verify on [djangoproject.com](https://www.djangoproject.com/) when bumping. P
 | Testing overview | https://docs.djangoproject.com/en/6.1/topics/testing/overview/ | 2026-12-01 |
 | Deprecation timeline | https://docs.djangoproject.com/en/6.1/internals/deprecation/ | 2026-12-01 |
 
-**Pinned at check:** **6.1.3**; 5.2 LTS at 5.2.19.  
+**Pinned at check:** **6.1.4**; 5.2 LTS at 5.2.20 (both 2026-12-02; PyPI, 2026-12-22).  
 **Context7 library ID:** not yet verified — resolve on first use and record it here upstream.

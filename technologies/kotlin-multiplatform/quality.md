@@ -1,6 +1,6 @@
 # Kotlin Multiplatform — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Defaults live in [`best-practices.md`](best-practices.md) and [`kmp-2.2/`](kmp-2.2/README.md); Kotlin craft lives in [`kotlin/quality.md`](../kotlin/quality.md). Cross-cutting rules live in factory homes below — **do not duplicate them**.
+Works with Ponytail: smallest complete change that still meets this bar. Defaults live in [`best-practices.md`](best-practices.md) and [`kmp-2.5/`](kmp-2.5/README.md); Kotlin craft lives in [`kotlin/quality.md`](../kotlin/quality.md). Cross-cutting rules live in factory homes below — **do not duplicate them**.
 
 ## 1. Clean Code (always on)
 
@@ -23,7 +23,7 @@ Source: [`07-judgment/code-quality.md`](../../07-judgment/code-quality.md).
 
 ## 3. Design patterns (judgment only)
 
-Source: [`07-judgment/design-patterns.md`](../../07-judgment/design-patterns.md). expect/actual is the language mechanism; DI for platform deps when the product already uses DI ([expect/actual docs](https://www.jetbrains.com/help/kotlin-multiplatform-dev/multiplatform-expect-actual.html)).
+Source: [`07-judgment/design-patterns.md`](../../07-judgment/design-patterns.md). expect/actual is the language mechanism; DI for platform deps when the product already uses DI ([expect/actual docs](https://kotlinlang.org/docs/multiplatform/multiplatform-expect-actual.html)).
 
 ## 4. Human review + current docs
 

@@ -65,6 +65,8 @@ Use a compact block structure (XML tags are fine; plain headings are fine):
 
 Add only when needed: **completeness_contract** (debug fully), **missing_context_gating** (state unknowns), **research_mode** (facts vs inferences).
 
+For a bug, give the symptom and the evidence, and label any suspected cause as unproven. An implementer told the cause as fact will build around it instead of checking it.
+
 Restate load-bearing house rules in the brief even if the harness can read rule files. Prefer one task per brief. On **rework**, send a **delta brief** into the same session when the tool supports resume — not a full re-paste of settled context.
 
 ## Delegation checklist
@@ -107,6 +109,8 @@ When several related tasks share a plan:
 3. Keep a **progress file** beside the work (≥3 tasks): status table with commit hashes, per-task review notes, “needs human eyes,” end-of-run checklist. Update when each task lands.
 4. Close with a **coherence check**: full test/build once more; repo-wide search for the changed concept; migration round-trip when applicable.
 5. Stop and ask when a task cannot finish inside its brief, the plan itself fails review, or gates implicate already-landed tasks.
+
+**Shared machine.** An agent stops only the processes it started, by the ID it recorded at start, never by program name: that also ends other agents' work. App runs use a free port and a throwaway data directory, never the real one.
 
 **Unattended queues.** Record the task owner, run ID and last progress time. If two workers claim one task, only the earliest live claim proceeds. Set a silence threshold from observed healthy pauses. When it expires, check the worker and any pending external operation before reassigning. If ownership is uncertain, pause that task. Confirm the old worker has stopped or revoke its ability to write files and issue external requests. If neither can be confirmed, keep the task paused. Preserve its branch and uncommitted changes and record the last verified step. Reconcile each external request before handoff. Skip completed work and retry only confirmed failures with no remaining effects. If a request is pending or its outcome is unknown, pause unless the provider guarantees that replaying the same request with its original idempotency key cannot duplicate the effect.
 

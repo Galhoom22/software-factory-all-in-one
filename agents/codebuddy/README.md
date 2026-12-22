@@ -1,6 +1,6 @@
 # CodeBuddy — agent harness pack
 
-**Pinned slice:** **Tencent Cloud CodeBuddy** (checked **2026-11-23**).  
+**Pinned slice:** **Tencent Cloud CodeBuddy** (checked **2026-12-22**).  
 **Official home:** [codebuddy.ai](https://www.codebuddy.ai/) (international) — re-verify domestic portal
 
 **Region note:** China + international edition — confirm which portal the team uses.
@@ -17,7 +17,8 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 
 | Topic | Official URL | Checked |
 |-------|--------------|---------|
-| CodeBuddy international | https://www.codebuddy.ai/ | 2026-11-23 |
+| CodeBuddy international | https://www.codebuddy.ai/ | 2026-12-22 |
+| CodeBuddy docs | https://www.codebuddy.ai/docs/ | 2026-12-22 |
 
 ## How to drive it
 

@@ -48,13 +48,13 @@ A pack grows into more files only when its single README passes about 150 lines.
 
 | Pack | Pinned form | Status |
 |------|-------------|--------|
-| [`cursor/`](cursor/README.md) | Cursor IDE | ✅ |
+| [`cursor/`](cursor/README.md) | Cursor, now Grok Build | ✅ |
 | [`openai-codex/`](openai-codex/README.md) | Codex CLI | ✅ |
 | [`claude-code/`](claude-code/README.md) | Claude Code CLI | ✅ |
 | [`chatgpt/`](chatgpt/README.md) | ChatGPT web | ✅ |
-| [`gemini/`](gemini/README.md) | Gemini CLI | ✅ |
+| [`gemini/`](gemini/README.md) | Gemini CLI (organization accounts) | ✅ |
 | [`github-copilot/`](github-copilot/README.md) | Copilot in the IDE | ✅ |
-| [`windsurf/`](windsurf/README.md) | Windsurf Cascade | ✅ |
+| [`windsurf/`](windsurf/README.md) | Devin Desktop, formerly Windsurf | ✅ |
 | [`google-antigravity/`](google-antigravity/README.md) | Antigravity (preview) | ⚠️ |
 | [`opencode/`](opencode/README.md) | OpenCode CLI | ⚠️ |
 | [`trae/`](trae/README.md) | Trae IDE | ⚠️ |

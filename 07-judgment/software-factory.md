@@ -33,6 +33,8 @@ Absorb patterns (do **not** vendor frameworks as AGENTS):
 
 - [coleam00/ai-software-factory](https://github.com/coleam00/ai-software-factory) (MIT; [decisions](https://github.com/coleam00/ai-software-factory/blob/main/DECISIONS.md), [incident log](https://github.com/coleam00/ai-software-factory/blob/main/docs/incidents.md) and [mission template](https://github.com/coleam00/ai-software-factory/blob/main/template/MISSION.md), checked 2026-12-21; propose-and-hold, holds as states, protected governance paths, proportional checking) — runtime calibration lives in [`verification-engineering.md`](verification-engineering.md); its Archon workflows are not vendored
 
+- [factory-mission-control](https://github.com/coleam00/factory-mission-control/tree/3b859e4f7a3da914e8ad57becb6385388e4903ba) (public, **no licence**, checked 2026-12-22; general ideas only, original wording, nothing reused: the owner sees only decisions, each change to the factory gets a prediction and a verdict)
+
 Log borrows in product `docs/REFERENCES.md`. Optional vendor CLIs (Mastra Studio, Warp, Paperclip) are **experiments** — never replace Jira/Notion/GitHub or factory day closeout unless a DECISIONS row says so.
 
 ## Factory stages → this factory
@@ -76,11 +78,32 @@ Stages are stable; **depth is proportional** (SF-08). Skip honestly when the wor
 
 11. **Silence means stop.** If the written scope or rules do not cover a case, the agent stops and asks; it never infers permission. Agents never edit their own constraints (rules, gates, protected-path lists) unless a human asks in that session. An undecided **product value** is different from a missing permission: when it does not change the design, pricing, security, data handling or the API contract, the agent may propose a value, build against it and record the assumption, provided the merge is then held for a human (rule 14), so nothing ships on a guess and nothing stops for one. A value that does touch those areas is asked first, as the product's AGENTS rules say. Decisions that cannot be undone (identity, authentication or who may act as whom; migrating or deleting stored data) stop before any work. An answered question moves to DECISIONS and is never asked again.
 
-12. **Discovery and repair are separate runs.** Triage classifies without coding; a monitoring sweep files findings without fixing them (cap the number filed, say how many were dropped, search for duplicates first). A bad classification then costs one human read, not a wide wrong diff.
+12. **Discovery and repair are separate runs.** Triage classifies without coding; a monitoring sweep files findings without fixing them (cap the number filed, say how many were dropped, search for duplicates first). A bad classification then costs one human read, not a wide wrong diff. A defect proved while doing other work is recorded with its evidence and decided separately, in one of five ways: **file** it, **add** new evidence to the open item that covers it, **wait** when it lives in a change that has not merged, **drop** it with a one-line reason, or **ask**. Recheck the claim on the current default branch first, since it may already be fixed. Small untidiness in one area shares one cleanup item; anything a user can notice gets its own (method: Archon's [discoveries policy](https://github.com/coleam00/Archon/blob/50d670c6ca1c8fe431aeef0dab83681f20728f03/.archon/workflows/sdlc/.shared/policy/discoveries.md), MIT, checked 2026-12-22).
 
 13. **Hooks are a guardrail; branch protection is the boundary.** Local hooks that block `merge` / force-push catch common shell paths only; hosted tools and APIs route around them. The enforced "no agent merges without review" lives in repository rules (branch protection / rulesets) with no agent bypass. Account-level agent setup (cloud environment, network allowlist, scheduled-run prompts) cannot be committed: record it in a versioned doc so it is reproducible. Check the hosting plan first: GitHub lists protected branches for private repositories under its paid plans (Pro, Team and Enterprise), not Free ([GitHub's plans](https://docs.github.com/en/get-started/learning-about-github/githubs-plans), checked 2026-12-21). Where the boundary cannot be enforced, say so in that doc. Without protection, any write access can push straight to the default branch. Agents then work from a fork or with a credential that cannot write to the repository, and a human merges. If the owner keeps agent write access anyway, record it as an accepted risk. List the required checks in the repository too, because a merge tool cannot read them from protection that does not exist.
 
 14. **Record a hold where the merge tool looks.** When a gate decides a merge must wait, it sets something every merger reads (a label, a failing required check, a draft pull request), never only a comment. Automation reads states: a hold written as prose was merged within a minute while its own comment explained why it should wait. A held item gets its own line in status reports, because nothing about it looks broken. Governance files (rules, mission, gates, holdout scenarios, hook settings) are protected paths: a change that touches one is held for the owner even after review passes, since review does not reliably notice an agent editing what governs it.
+
+## The owner's queue (only what needs a person)
+
+Rule 9 caps how many decisions wait on a person. This section keeps that list worth reading, whether it lives in a chat summary, a tracker filter or a dashboard.
+
+1. **An entry belongs only if a person's answer moves the work.** Two kinds qualify: a choice nobody else may make, and stopped work that one approval restarts. Failures an agent can fix go in a separate list. When failures shared the queue on one live factory, the screen claimed 23 waiting items and only two were real.
+2. **Write each entry as a ready decision:** what happened and since when, in plain words; the options with the recommended one first and what each leads to; room for a different answer. For a choice rule 11 lets the agent assume, add what happens if nobody replies, and by when. A choice that must wait says so and never carries a default.
+3. **Group failures by cause and name the kind:** passing fault, environment, configuration, input or code. Thirty runs broken by one expired credential are one problem. "Unknown" is a gap in the classifier to fix.
+4. **Entries close themselves** when the item closes, or when a later run removes the very problem they describe. A green run never closes a question that waits for a person's approval. An entry with nothing left to do offers no action.
+5. **One set of counts.** The badge, the headline and the daily summary read the same list, so they never disagree.
+6. **An action sent from the queue is reversible or confirmed,** goes through the same command an operator would use, and is recorded with who, what, when and the result.
+
+## Judge each change to the line itself
+
+A new gate, model, prompt or route is an experiment on the factory. Without a prediction, every change looks like an improvement.
+
+- **Predict before merging it.** The commit or DECISIONS row says what should change, which measure shows it, in which direction, and after how many work items.
+- **Record which version of the line handled each item** (rules, prompts, model pins), or before and after cannot be separated.
+- **Close it with a verdict:** helped, hurt or inconclusive, in one sentence with the numbers. "Hurt" is reverted, unless the change closed a safety hole; then keep it and make it cheaper.
+- **Show the sample beside every number,** and be able to list the items behind it. With only a handful of items on either side (set the floor in advance, for example 10), write "too few to compare".
+- **Never add up different products.** A game and a payments service do not share a cost per merge.
 
 ## Constraint tuning (tighten fast, loosen on evidence)
 

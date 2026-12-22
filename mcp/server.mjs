@@ -70,10 +70,10 @@ function textResult(text, isError = false) {
 // "deployment", and ".net" still finds "asp.net" but not "api.example.net".
 // shortcut: a punctuation-led trigger accepts a 1–3 letter prefix ("asp", "vb"), so a bare
 // "foo.net" still matches; list such prefixes explicitly if that ever misroutes.
-function mentions(hay, needle) {
+function mentions(hay, needle, whole = needle.length <= 4) {
   const esc = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const start = /^[a-z0-9]/.test(needle) ? "(^|[^a-z0-9])" : "(^|[^a-z0-9.])(?:[a-z]{1,3})?";
-  const end = needle.length <= 4 ? "(?:s|es)?(?![a-z0-9])" : "";
+  const end = whole ? "(?:s|es)?(?![a-z0-9])" : "";
   return new RegExp(`${start}${esc}${end}`).test(hay);
 }
 
@@ -81,7 +81,9 @@ function routeTask(args) {
   const task = String(args.task_description || args.task || "").toLowerCase();
   const stack = String(args.stack || "").toLowerCase();
   const market = String(args.market || "").toLowerCase();
-  const hay = `${task} ${stack} ${market}`;
+  // "How to react to an outage" names no technology; "move from React to Vue" does.
+  const hay = `${task} ${stack} ${market}`.replace(/\b(to|we|you|they|can|could|should|must|will) react(?= to\b)/g, "$1");
+  const words = ` ${hay.replace(/[^a-z0-9]+/g, " ")} `;
   const manifest = loadManifest();
   const scored = [];
   for (const e of manifest.entries || []) {
@@ -101,13 +103,19 @@ function routeTask(args) {
       score += 10;
       why.push(`stack:${stack}`);
     }
+    // A technology the task names in full ("react", not "reactive"), by slug or by its product name ("ASP.NET Core"), outranks words its row shares with everyday tasks. "go" is left out: it is also a verb.
+    if (e.category === "technologies" && e.slug !== "go") {
+      const name = e.title.split(" — ")[0].replace(/\s*\(.*$/, "").toLowerCase();
+      if (words.includes(` ${e.slug.replace(/-/g, " ")} `) || mentions(hay, name, true)) score += 6;
+    }
     if (market && e.category === "markets" && e.slug === market) {
       score += 8;
       why.push(`market:${market}`);
     }
     if (score > 0) scored.push({ ...e, score, why: [...new Set(why)].slice(0, 6) });
   }
-  scored.sort((a, b) => b.score - a.score);
+  const isTech = (e) => Number(e.category === "technologies");
+  scored.sort((a, b) => b.score - a.score || isTech(b) - isTech(a));
 
   const always = ["ARCHITECTURE.md", "07-judgment/README.md"];
   // Whole words with their real inflections, so "debug" counts and "dayjs" or "planet" do not.

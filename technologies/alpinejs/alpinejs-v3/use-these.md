@@ -7,7 +7,7 @@ Sources: [Start Here](https://alpinejs.dev/start-here), [Installation](https://a
 | Prefer | Instead of | Why |
 |--------|------------|-----|
 | **`defer`** on the CDN script | Sync script in `<head>` without defer | Official requirement; avoids race with DOM |
-| **Pinned CDN version** (`alpinejs@3.17.5`) in production | Eternal `@3.x.x` without review | Reproducible builds |
+| **Pinned CDN version** (`alpinejs@3.17.6`) in production | Eternal `@3.x.x` without review | Reproducible builds |
 | **`npm install alpinejs` + `Alpine.start()` once** in bundles | Multiple starts / ad-hoc globals | Single instance |
 | **CSP build** (`@alpinejs/csp`) when CSP forbids `new Function` | Default build under strict CSP | Official CSP path |
 

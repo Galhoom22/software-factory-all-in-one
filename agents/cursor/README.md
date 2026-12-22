@@ -1,7 +1,7 @@
-# Cursor — agent harness pack
+# Cursor (Grok) — agent harness pack
 
-**Pinned slice:** **Cursor IDE + Agent / Cloud Agents** (checked **2026-11-23**).  
-**Official home:** [cursor.com/docs](https://cursor.com/docs) (re-verify)
+**Pinned slice:** **Cursor IDE + Agent / Cloud Agents**, now documented as **Grok Build** (checked **2026-12-22**).  
+**Official home:** [Grok Build docs](https://docs.grok.com/build), which `cursor.com/docs` now redirects to (re-verify)
 
 **Region note:** Global product; follow Cursor ToS / availability for the account.
 
@@ -9,7 +9,7 @@ Shared rules for every harness — the single rulebook, session habits and quali
 
 ## When to open this pack
 
-- Coding or planning inside **Cursor** Agent chat, Tab, or Cloud Agents.
+- Coding or planning inside **Cursor / Grok Build**: Agent chat, Tab, the Agents Window, the terminal, or Cloud Agents.
 - Wiring MCP tools, rules, and Skills for this factory.
 
 ## Official references
@@ -18,12 +18,23 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 
 | Topic | Official URL | Checked |
 |-------|--------------|---------|
-| Cursor docs hub | https://cursor.com/docs | 2026-11-23 |
-| Cursor changelog / product | https://cursor.com/changelog | 2026-11-23 |
+| Grok Build docs hub | https://docs.grok.com/build | 2026-12-22 |
+| Rules in the desktop app | https://docs.grok.com/build/agents-window/rules | 2026-12-22 |
+| Rules in the terminal | https://docs.grok.com/build/features/project-rules | 2026-12-22 |
+| MCP servers | https://docs.grok.com/build/agents-window/mcp | 2026-12-22 |
+| Changelog (carries the rename notice) | https://cursor.com/changelog | 2026-12-22 |
 
 ## How to drive it
 
 - **Discovery pointer:** Project `.cursor/rules/*.mdc` (thin always-on rules) + `AGENTS.md`.
+- **The rename does not move your files:** `.cursor/rules/`, `.cursor/mcp.json` and `.cursor/hooks.json` are still the project locations. Keep them; do not create a second copy under `.grok/`.
+- **Two surfaces read rules differently:**
+
+  | Surface | Reads | Watch for |
+  |---------|-------|-----------|
+  | Desktop app (editor, Agents Window) | `.mdc` files in `.cursor/rules`, plus `AGENTS.md` | A plain `.md` file in that folder is ignored |
+  | Terminal | `AGENTS.md`, `CLAUDE.md`, `.grok/rules/`, and also `.cursor/rules/` and `.claude/rules/` | Plain `.md` rules and `.mdc` rules with `alwaysApply: true` load in full in every session, so a long or repeated pointer file costs tokens each time. An `.mdc` rule with `globs` or a `description` loads only as a pointer; a manual one does not load |
+
 - **Depth:** **full**. If thin: deepen from official docs before claiming high coverage %.
 
 ## Use these
@@ -48,6 +59,7 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 |---------|-----|
 | Ignoring AGENT_START on a weak model | Paste AGENT_START first; reply ok only after rails load |
 | Editing FE from BE seat (or reverse) | Read sibling; write owned seat only |
+| Reading the new name as a new tool and seeding a new rule folder | Same product: keep `.cursor/`, and update names only in prose |
 | MCP red error ignored | Auth / fix server; prove with a live tool call |
 
 ## Factory MCP (optional — SF-57)

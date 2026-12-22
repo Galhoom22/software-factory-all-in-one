@@ -1,4 +1,4 @@
-# TypeScript 7.0 — prefer these
+# TypeScript 7.1 — prefer these
 
 Sources: [Docs hub](https://www.typescriptlang.org/docs/), [Choosing Compiler Options](https://www.typescriptlang.org/docs/handbook/modules/guides/choosing-compiler-options.html), [TS 6.0 notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html), [TS 7.0 announce](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/).
 
@@ -13,6 +13,9 @@ Sources: [Docs hub](https://www.typescriptlang.org/docs/), [Choosing Compiler Op
 | Explicit `types` arrays for needed `@types` | Assuming all `@types` auto-load | TS 6+/7 default `types: []` |
 | `typescript@7` for `tsc` / editor when API-free | Staying on 5.x out of habit | Native speed + 6.0-compatible checking |
 | Side-by-side TS 6 API package when eslint/plugins need it | Breaking tools by deleting 6 | Documented transition path |
+| `target: es2026` when the runtime supports it (7.1) | Staying on `esnext` for finished features | Stable target and lib, so the feature set does not move under you |
+| Import attributes on ambient module declarations (7.1) | One `*.css` type for every way of importing CSS | `with { type: "css" }` and a bundler's CSS Modules default can have different types |
+| `--disableDynamicImportExtensionRewriting` only when another tool rewrites those paths (7.1) | Switching it on by habit | It moves responsibility for a correct run-time path to you |
 
 ## Language features
 

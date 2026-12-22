@@ -1,8 +1,10 @@
-# FastAPI 0.165 — use these
+# FastAPI 0.168 — use these
 
 | Prefer | Why / source |
 |--------|--------------|
 | `Annotated[T, Depends(...)]` for dependencies | The documented dependency style ([Dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/)) |
+| `Depends(..., scope="lifespan")` for pools, HTTP clients and models (0.166+) | Created once at start-up, cleaned up at shutdown, injected like any dependency ([Lifespan dependencies](https://fastapi.tiangolo.com/advanced/lifespan/)) |
+| The same `Annotated` alias in `dependencies=[...]` lists (0.167+) | One definition for a guard, whether or not its value is used ([release notes](https://fastapi.tiangolo.com/release-notes/)) |
 | `APIRouter` per resource | Modular apps ([Bigger applications](https://fastapi.tiangolo.com/tutorial/bigger-applications/)) |
 | An output model on every route | Filters the response, except when the route returns a `Response` directly ([Response model](https://fastapi.tiangolo.com/tutorial/response-model/), [Response directly](https://fastapi.tiangolo.com/advanced/response-directly/)) |
 | Request-body and form-parsing size limits | Configurable since 0.164 / 0.165 ([release notes](https://fastapi.tiangolo.com/release-notes/)) |

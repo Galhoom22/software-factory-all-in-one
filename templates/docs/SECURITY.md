@@ -185,9 +185,9 @@ Method and sources: factory [`07-judgment/data-protection.md`](../software-facto
 
 | Source | Version | Link |
 |--------|---------|------|
-| OWASP Top 10 | {{VERSION}} | [owasp.org/Top10](https://owasp.org/Top10/) |
-| OWASP ASVS | {{VERSION}} | [owasp.org/www-project-application-security-verification-standard](https://owasp.org/www-project-application-security-verification-standard/) |
-| OWASP API Security Top 10 | {{VERSION}} | [owasp.org/API-Security](https://owasp.org/API-Security/) |
+| OWASP Top 10 | {{VERSION}} | [top10.owasp.org](https://top10.owasp.org/) |
+| OWASP ASVS | {{VERSION}} | [asvs.owasp.org](https://asvs.owasp.org/) |
+| OWASP API Security Top 10 | {{VERSION}} | [api-security.owasp.org](https://api-security.owasp.org/) |
 | NIST SP 800-63B | {{VERSION}} | [pages.nist.gov/800-63-4/sp800-63b](https://pages.nist.gov/800-63-4/sp800-63b/) |
 | OWASP Top 10 for LLM Applications | {{VERSION}} | [owasp.org/www-project-top-10-for-large-language-model-applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) |
 | NIST SP 800-61 Rev. 3 (incident response) | April 2025 | [csrc.nist.gov/pubs/sp/800/61/r3/final](https://csrc.nist.gov/pubs/sp/800/61/r3/final) |

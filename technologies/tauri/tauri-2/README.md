@@ -1,6 +1,6 @@
 # Tauri 2 — version slice
 
-**Release line:** Tauri **2** (crate `tauri` **2.13.0**, `@tauri-apps/api` **2.13.0**) — [crates.io](https://crates.io/crates/tauri)  
+**Release line:** Tauri **2** (crate `tauri` **2.13.1**, `@tauri-apps/api` **2.13.0**) — [crates.io](https://crates.io/crates/tauri)  
 **Docs:** [v2.tauri.app](https://v2.tauri.app/) (source: [`tauri-apps/tauri-docs`](https://github.com/tauri-apps/tauri-docs), branch `v2`)  
 **Checked:** 2026-12-01
 

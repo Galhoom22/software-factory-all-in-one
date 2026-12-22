@@ -1,6 +1,6 @@
 # TypeScript — best practices (modern baseline)
 
-Defaults for agents writing **TypeScript** under this pack. Grounded in the [Handbook](https://www.typescriptlang.org/docs/handbook/intro.html) and [TSConfig Reference](https://www.typescriptlang.org/tsconfig). Version-specific 7.0 notes live in [`typescript-7.0/`](typescript-7.0/README.md).
+Defaults for agents writing **TypeScript** under this pack. Grounded in the [Handbook](https://www.typescriptlang.org/docs/handbook/intro.html) and [TSConfig Reference](https://www.typescriptlang.org/tsconfig). Version-specific notes live in [`typescript-7.1/`](typescript-7.1/README.md).
 
 ## 1. Language vs host vs frameworks
 
@@ -46,7 +46,7 @@ Defaults for agents writing **TypeScript** under this pack. Grounded in the [Han
 
 - Find unused files, exports and dependencies in CI with a dedicated tool (for example [Knip](https://knip.dev/)), configured per workspace: dead code is review debt, and an unused dependency is supply-chain surface for nothing.
 - Pin `typescript` in the product lockfile. Re-check official docs / Context7 before non-trivial TS work.
-- ESLint + typescript-eslint: if the tool still needs the **TS 6 programmatic API**, install side-by-side per the [TS 7 announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) (`@typescript/typescript6` / aliases) — do not break the lint pipeline for a silent major bump.
+- ESLint + typescript-eslint: typescript-eslint 8.77 still accepts only TypeScript below 6.1 ([npm peer range](https://www.npmjs.com/package/typescript-eslint), 2026-12-22). While a tool needs the **TS 6 programmatic API**, install side-by-side per the [TS 7 announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) (`@typescript/typescript6` / aliases) — do not break the lint pipeline for a silent major bump.
 - Vue / Svelte / Astro / MDX / Angular template embeddings may still need **TS 6** for editor plugins until TS 7 exposes a stable API — call that out honestly in the product.
 
 ## 8. What “professional” does **not** mean here

@@ -115,6 +115,42 @@ const firebaseWeb = routedPaths("Build a React web application with Firebase and
 if (firebaseWeb.includes("technologies/flutter/README.md") || !firebaseWeb.includes("technologies/react/README.md") || !firebaseWeb.includes("07-judgment/integration-engineering.md")) {
   fail("Firebase web work must reach React and integration guidance without selecting Flutter");
 }
+// Everyday words in the task must never push out the pack of the technology it names ("go" is also a verb, so it is exempt).
+const techSlugs = fs.readdirSync(path.join(KIT, "technologies"), { withFileTypes: true }).filter((d) => d.isDirectory() && !["go", "_pack-template"].includes(d.name)).map((d) => d.name);
+const techTitles = new Map(JSON.parse(fs.readFileSync(path.join(KIT, "routing-manifest.json"), "utf8")).entries.map((e) => [e.path, e.title]));
+// Each pack is asked for by its slug and by its product name ("aspnet core", "ASP.NET Core").
+const techTasks = techSlugs.flatMap((slug) => {
+  const name = techTitles.get(`technologies/${slug}/README.md`).split(" — ")[0].replace(/\s*\(.*$/, "");
+  return [[slug, `Add a new feature to our ${slug.replace(/-/g, " ")} project with tests`], [slug, `Plan ${name} schema migration and deployment`]];
+});
+const techReplies = mcpReplies(
+  initLine("2025-11-25") + techTasks.map(([, task], i) => line({ jsonrpc: "2.0", id: 100 + i, method: "tools/call", params: { name: "factory_route_task", arguments: { task_description: task } } })).join(""),
+).out;
+for (const [i, [slug, task]] of techTasks.entries()) {
+  const reply = techReplies.split(/\r?\n/).find((l) => l.includes(`"id":${100 + i},`) || l.includes(`"id":${100 + i}}`));
+  if (!reply?.includes(`technologies/${slug}/README.md`)) fail(`route "${task}" lost technologies/${slug}/README.md`);
+}
+// "React" is also a verb: the verb must not take the incident guide's place, and the library must still be found before "to".
+if (!routedPaths("Plan how to react to a security incident and deploy a fix").includes("07-judgment/incident-response.md")) {
+  fail('route "Plan how to react to a security incident ..." lost the incident guide to the React pack');
+}
+const moveOff = routedPaths("Migrate our app from React to Vue");
+for (const slug of ["react", "vue"]) {
+  if (!moveOff.includes(`technologies/${slug}/README.md`)) fail(`route "Migrate our app from React to Vue" lost technologies/${slug}/README.md`);
+}
+// Pack titles feed routing, so an everyday word in an agent pack's title would pull it into ordinary build tasks.
+for (const task of ["Build a React app", "Build a desktop app in CSS", "Build an ASP.NET Core API", "Rename the desktop menu being built"]) {
+  if (routedPaths(task).includes("agents/")) fail(`route "${task}" opened an agent pack that the task does not name`);
+}
+for (const [name, slug] of [["Grok", "cursor"], ["Devin", "windsurf"]]) {
+  if (!routedPaths(`Set up project rules for ${name}`).includes(`agents/${slug}/README.md`)) fail(`route for "${name}" lost agents/${slug}/README.md`);
+}
+const reactive = routedPaths("review reactive diff guards");
+const guardsAt = reactive.indexOf("07-judgment/diff-guards.md");
+const reactAt = reactive.indexOf("technologies/react/README.md");
+if (guardsAt < 0 || (reactAt >= 0 && reactAt < guardsAt)) {
+  fail('route "review reactive diff guards" lost the diff-guards guide or ranked React above it');
+}
 if (!routedPaths("Debugging intermittent failures").includes("07-judgment/verification-engineering.md")) {
   fail("Debugging must reach the reproduction and verification guidance");
 }
@@ -168,12 +204,16 @@ for (const task of ["write a specific explanation today", "format dates with day
     if (route.includes(p)) fail(`route "${task}" added ${p} through a keyword inside a word`);
   }
 }
-for (const [task, p] of [["debug the failing login handler", "08-IMPLEMENTATION-DAY.md"], ["set up cicd for the backend", "09-CI-CD.md"], ["planning a new product", "00-USAGE.md"], ["project initialization", "00-USAGE.md"]]) {
+for (const [task, p] of [["issue refunds from checkout", "07-judgment/payments.md"], ["add an SVG diagram to the landing page", "07-judgment/explanatory-figures.md"], ["debug the failing login handler", "08-IMPLEMENTATION-DAY.md"], ["set up cicd for the backend", "09-CI-CD.md"], ["planning a new product", "00-USAGE.md"], ["project initialization", "00-USAGE.md"]]) {
   if (!routedPaths(task).includes(p)) fail(`route "${task}" lost ${p}`);
 }
 if (/technologies\/dotnet(-maui)?\/README\.md/.test(routedPaths("point DNS for api.example.net at the new server"))) {
   fail('route "point DNS for api.example.net ..." matched a .NET pack through a domain name');
 }
+
+// The pin report needs the network, so only its offline self-test runs here: every technology pack must have a version source.
+const pinsTest = spawnSync(process.execPath, [path.join(KIT, "scripts", "list-stale-pins.mjs"), "--self-test"], { encoding: "utf8" });
+if (pinsTest.status !== 0) fail(`list-stale-pins self-test failed:\n${pinsTest.stdout}${pinsTest.stderr}`);
 
 // A release script must refuse extra arguments. Run a copy outside any git root, where it can never release: 2 = refused, 1 = accepted.
 const releaseCopy = path.join(tmp, "scripts", "release-npm.mjs");
@@ -196,4 +236,4 @@ if (tracked.status === 0 && tracked.stdout.trim()) {
 }
 
 fs.rmSync(tmp, { recursive: true, force: true });
-console.log("check-cli: ok (help, init --dry-run, doctor, mcp tools/list, route_task word matching, release arguments, npm tarball complete)");
+console.log("check-cli: ok (help, init --dry-run, doctor, mcp tools/list, route_task word matching, pin sources, release arguments, npm tarball complete)");

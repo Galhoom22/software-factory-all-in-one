@@ -18,5 +18,5 @@ Re-verify on [docs.flutter.dev](https://docs.flutter.dev/) when bumping. Prefer 
 | Testing overview | https://docs.flutter.dev/testing/overview | 2026-12-01 |
 | Security | https://docs.flutter.dev/security | 2026-12-01 |
 
-**Pinned stable at check (2026-12-19):** **3.50.3** (2026-12-10) with Dart **3.14.3**.<br>
+**Pinned stable at check (2026-12-22):** **3.50.4** (2026-12-21) with Dart **3.14.4**.<br>
 **Context7 library ID:** `/flutter/website` and `/firebase/flutterfire` (2026-12-19).

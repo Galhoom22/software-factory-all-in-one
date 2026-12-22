@@ -18,13 +18,17 @@ Re-verify on [kotlinlang.org/docs](https://kotlinlang.org/docs/home.html) when b
 | Context parameters | https://kotlinlang.org/docs/context-parameters.html | 2026-11-28 |
 | Coroutines overview | https://kotlinlang.org/docs/coroutines-overview.html | 2026-11-28 |
 | Serialization | https://kotlinlang.org/docs/serialization.html | 2026-11-28 |
-| Releases / version history | https://kotlinlang.org/docs/releases.html | 2026-11-28 |
+| Releases / version history | https://kotlinlang.org/docs/releases.html | 2026-12-22 |
+| What's new in Kotlin 2.5 | https://kotlinlang.org/docs/whatsnew25.html | 2026-12-22 |
+| Compatibility guide for Kotlin 2.5 | https://kotlinlang.org/docs/compatibility-guide-25.html | 2026-12-22 |
+| Unused return value checker | https://kotlinlang.org/docs/unused-return-value-checker.html | 2026-12-22 |
+| Destructuring declarations | https://kotlinlang.org/docs/destructuring-declarations.html | 2026-12-22 |
 | What's new in Kotlin 2.4 | https://kotlinlang.org/docs/whatsnew24.html | 2026-11-28 |
 | Compatibility guide for Kotlin 2.4 | https://kotlinlang.org/docs/compatibility-guide-24.html | 2026-11-28 |
 | K2 compiler migration guide | https://kotlinlang.org/docs/k2-compiler-migration-guide.html | 2026-11-28 |
-| Components stability | https://kotlinlang.org/docs/components-stability.html | 2026-11-28 |
+| Components stability | https://kotlinlang.org/docs/components-stability.html | 2026-12-22 |
 | Early Access Preview (EAP) | https://kotlinlang.org/docs/eap.html | 2026-11-28 |
-| Gradle: configure a project | https://kotlinlang.org/docs/gradle-configure-project.html | 2026-11-28 |
+| Gradle: configure a project | https://kotlinlang.org/docs/gradle-configure-project.html | 2026-12-22 |
 | Gradle: compiler options | https://kotlinlang.org/docs/gradle-compiler-options.html | 2026-11-28 |
 | Maven | https://kotlinlang.org/docs/maven.html | 2026-11-28 |
 | KDoc | https://kotlinlang.org/docs/kotlin-doc.html | 2026-11-28 |
@@ -37,6 +41,6 @@ Re-verify on [kotlinlang.org/docs](https://kotlinlang.org/docs/home.html) when b
 | Kotlin/JS overview | https://kotlinlang.org/docs/js-overview.html | 2026-11-28 |
 
 **Owner source for this pack session:** https://kotlinlang.org/docs/home.html  
-**Pinned stable at check:** **2.4.21** (2026-10-08), language release **2.4.0**. Next language release **2.5.0** is planned for December 2026 — confirm on Releases before bumping.  
-**Support window:** the 2.4 line's JVM stdlib support runs to **2027-12-03** (Releases page).  
+**Pinned stable at check:** **2.5.0** (2026-12-02), checked 2026-12-22. Next: 2.5.20 (planned March 2027) and 2.6.0 (planned June 2027) — confirm on Releases before bumping.  
+**Support window:** JVM stdlib support runs to **2028-06-02** for 2.5 and **2027-12-03** for 2.4 (Releases page).  
 **Context7 library ID:** not yet verified — resolve on first use and record it here.

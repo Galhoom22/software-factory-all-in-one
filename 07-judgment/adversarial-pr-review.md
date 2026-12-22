@@ -71,6 +71,32 @@ Findings arrive on **inline threads** and **top-level review bodies**. Reading o
 
 Before merge: CI green · human code-review bar · blocking findings fixed or rejected with evidence · expected merge-gate reviewer has covered the **current** head SHA (or the gap is disclosed and accepted) · no silent open threads the team treats as merge-blocking. SF-44 still applies: never idle-wait on a rate-limited reviewer — fail over.
 
+### When an agent decides the merge
+
+Only where the project lets agents merge. Read every fact fresh, go down the list, and stop at the first row that applies.
+
+| Fact | Decision |
+|------|----------|
+| The default branch is red | Merge nothing except the change that repairs it. Name the failing checks, what each points at, and what merged since it was last green |
+| The approving review names another commit, or there is none | Back to review. A verdict covers one commit only |
+| The change conflicts with the base | Back to the builder to bring the base in without rewriting pushed history, then review what the resolution changed |
+| CI is pending | Wait. Pending is not green |
+| CI is red in code the change touches or makes reachable | Back to the builder with the log lines |
+| CI is red elsewhere | Rerun the failed jobs once at that commit. A second red belongs to this change until someone proves otherwise |
+| An open thread describes a defect in the change | Back to the builder. Other threads are answered in place, never ignored |
+| Someone must own the choice: stored data or its format, sign-in and permissions, a public contract, release or CI rules, a protected path, a change too large for one reader | Ask the owner, with a recommendation. The approval is for that commit; any new work on the change ends it |
+| None of the above | Merge, pinned to the commit that was judged |
+
+Two changes that are each green can still break together. When the base has moved since the checks ran, run the checks this repository has on the combined result before merging: for an app at least the type check and one start, for documentation its link and structure checks. Watch the default branch after the merge.
+
+### Make the rounds converge
+
+- Round two onward reviews what changed since the last reviewed commit, plus the earlier blocking findings. A blocking defect found late is still reported.
+- Do not raise a declined finding again unless new evidence changes it.
+- When several rounds each find new defects, the scope is the problem. Ask that question instead of starting another round.
+
+Source: Archon's [merge](https://github.com/coleam00/Archon/blob/50d670c6ca1c8fe431aeef0dab83681f20728f03/.archon/workflows/sdlc/.shared/policy/merge.md) and [build](https://github.com/coleam00/Archon/blob/50d670c6ca1c8fe431aeef0dab83681f20728f03/.archon/workflows/sdlc/.shared/policy/build.md) policies (MIT, checked 2026-12-22; method only, original wording).
+
 ## Forbid
 
 | Do not | Why |

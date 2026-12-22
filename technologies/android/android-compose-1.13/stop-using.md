@@ -17,3 +17,4 @@ Sources: [Compose November '26 release](https://developer.android.com/blog/posts
 | `collectAsState()` for UI state from a ViewModel | `collectAsStateWithLifecycle()` |
 | One-off events sent from the ViewModel to the UI (channels for navigation or snackbars) | Handle the event in the ViewModel and update state |
 | Setting individual Compose library versions | The Compose BOM |
+| The `kotlin-android` plugin (`org.jetbrains.kotlin.android`) | AGP 9's [built-in Kotlin](https://developer.android.com/build/migrate-to-built-in-kotlin); direct integration is deprecated since Kotlin 2.5.0 |

@@ -76,5 +76,5 @@ flowchart LR
 
 | Source | Checked |
 |--------|---------|
-| https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamps | 2026-11-28 |
+| https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp | 2026-12-22 |
 | Microsoft Learn — Cloud design patterns catalog | 2026-11-28 |

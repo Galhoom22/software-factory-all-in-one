@@ -1,7 +1,7 @@
 # Inertia.js — technology pack
 
 **Pinned slice for new work in this pack:** **Inertia.js 3.x** (released 2026-03-26; docs checked 2026-11-21).  
-**Official home:** [Introduction](https://inertiajs.com/docs/v3/getting-started/index) · [Server-side setup](https://inertiajs.com/docs/v3/installation/server-side-setup) · [Client-side setup](https://inertiajs.com/docs/v3/installation/client-side-setup) · [Upgrade guide](https://inertiajs.com/docs/v3/getting-started/upgrade-guide)
+**Official home:** [Introduction](https://laravel.com/inertia/docs/introduction) · [Server-side setup](https://laravel.com/inertia/docs/server-side-setup) · [Client-side setup](https://laravel.com/inertia/docs/client-side-setup) · [Upgrade guide](https://laravel.com/inertia/docs/upgrade-guide)
 
 **Laravel adapter requires:** PHP **8.2+**, Laravel **11+** (Packagist also lists Laravel 12/13).  
 **Client adapters:** Vue 3 · React **19+** · Svelte **5+** · Vite plugin supports Vite **7/8**.

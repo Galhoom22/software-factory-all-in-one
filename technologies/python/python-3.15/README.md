@@ -1,6 +1,6 @@
 # Python 3.15 — version slice
 
-**Release:** Python **3.15** (3.15.0 on 2026-10-09; current **3.15.2**) — [What's new in 3.15](https://docs.python.org/3/whatsnew/3.15.html) · [versions](https://devguide.python.org/versions/)  
+**Release:** Python **3.15** (3.15.0 on 2026-10-09; current **3.15.3**) — [What's new in 3.15](https://docs.python.org/3/whatsnew/3.15.html) · [versions](https://devguide.python.org/versions/)  
 **Headline changes:** explicit lazy imports (PEP 810), `frozendict` (PEP 814) and `sentinel` (PEP 661) built-ins, **UTF-8 as the default encoding** (PEP 686), unpacking in comprehensions (PEP 798), a stable ABI for free-threaded builds (PEP 803), and a new profiling package with the Tachyon sampling profiler (PEP 799).  
 **Checked:** 2026-12-01
 

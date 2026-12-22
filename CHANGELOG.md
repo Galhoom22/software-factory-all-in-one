@@ -4,6 +4,39 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.55.0] - 2026-12-22
+
+### Added
+
+- `07-judgment/explanatory-figures.md`: when a diagram, illustration or interactive explainer is worth making, the cheapest form that works, how to design it around one true claim, its motion and accessibility rules, and how to step through a transition frame by frame. Wired into the router and the UX/UI designer role.
+- `07-judgment/verification-engineering.md`: a check reads the artifact itself, not a description that can shrink until it passes.
+- `templates/project-ui/PRE-DELIVERY-UX.md`: automatic motion over five seconds needs a visible pause control; one name and one color per status; a "needs you" count holds only what the person can act on.
+- `07-judgment/software-factory.md`: what belongs in the owner's queue and how each entry is written; every change to the factory carries a prediction, a sample size and a verdict.
+- `07-judgment/verification-engineering.md` § Calibrate: faults hidden from earlier layers, kinds of fault to plant, inconclusive timings, and defects the change did not cause.
+- `07-judgment/adversarial-pr-review.md`: how an agent decides a merge, fact by fact, and how review rounds converge.
+- `07-judgment/human-code-review.md` § Look at what the diff does not show: the other side of each kind of change, and why two copies that must agree are a finding.
+- `07-judgment/diff-guards.md`: a request for a test names the regression it prevents; wording is not pinned. `07-judgment/change-sizing.md`: when to split work, and detailing only the next piece.
+- `07-judgment/ai-engineering.md`: typed fields between steps, and calibrating an AI judge on both agreement and catch rate. `code-quality/error-handling/`: no retry decisions from error wording.
+- `07-judgment/software-factory.md` rule 12: five outcomes for a defect found beside the work. `07-judgment/delegation.md`: agents on a shared machine stop only what they started.
+- `scripts/list-stale-pins.mjs`: compares every pinned technology version with its official registry. Run it before a release; its offline self-test is part of `check-cli.mjs`. `07-judgment/playbook-freshness.md` § When a pack is behind says what to do with the result.
+- New version slices: `kotlin-2.5/`, `kmp-2.5/` and `react-native-0.89/`. The previous slices stay, marked with who should still use them.
+- `07-judgment/incident-response.md`: monitoring never breaks what it watches. `07-judgment/database-engineering.md`: timestamped migration names, merged migrations never edited. `07-judgment/delegation.md`: a suspected cause is labelled unproven.
+
+### Changed
+
+- Technology packs moved to the official releases of 2026-12-22: Alpine.js 3.17.6, Android (Compose BOM 2026.12.00, AGP 9.4.1), Angular 22.3.4, Django 6.1.4, Electron 45.8.2, FastAPI 0.168.4, Flutter 3.50.4, Go 1.27.5, Kotlin 2.5.0, Next.js 16.5.3, Node.js 26.15.1, Python 3.15.3, Rust 1.100.1, Spring Boot 4.2.1, SvelteKit 3.6.0, Swift 6.4.4, Symfony 8.2.2, Tauri 2.13.1, TypeScript 7.1.2 and Vue 3.5.48. Each move carries the new features worth using and the behaviour changes that can break an upgrade.
+- **If you link to a slice folder:** `typescript-7.0/` is now `typescript-7.1/`, and `fastapi-0.165/` is now `fastapi-0.168/`.
+- Agent packs: Cursor is now Grok Build and Windsurf is now Devin Desktop; both keep reading the project files you already have. Gemini CLI now serves organization accounts only, and personal Google accounts use Antigravity. On npm, OpenCode 2 is `@opencode/cli`; the old package name still installs version 1.
+- `markets/europe/`: the AI Act ban on "nudification" tools, in force since 2 December 2026, and the new dates for high-risk rules. `markets/egypt/` and `markets/gulf-gcc/` use the 2027 country reports.
+- `technologies/dotnet/`: .NET 10 and .NET 11 lose support on the same day, so support length is no longer a reason to choose between them.
+
+### Fixed
+
+- `mcp/server.mjs`: a technology is found by its product name ("ASP.NET Core") as well as its folder name, and the verb in "how to react to an incident" no longer opens the React pack.
+- Eight dead links to MDN, Azure and Filament pages, and official pages that moved to a new address (Inertia.js, OWASP, Kotlin Multiplatform, Codex).
+- `scripts/build-manifest.mjs`: the wording of the router rows in `07-judgment/README.md` never reached task routing, because the parser did not accept links. All rows are read now, filler words are dropped, a guide without a readable row fails the build, and "readme" no longer matches every pack.
+- `mcp/server.mjs`: a technology named in the task ranks above everyday words, so its pack is no longer pushed out of the answer. `scripts/check-cli.mjs` checks every technology pack except Go, whose name is also a verb.
+
 ## [2.54.0] - 2026-12-21
 
 ### Added
@@ -1266,7 +1299,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.54.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.55.0...HEAD
+[2.55.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.55.0
 [2.54.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.54.0
 [2.53.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.53.0
 [2.52.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.52.1

@@ -29,6 +29,22 @@ Run these on the day’s diff (touched files only — Ponytail: no drive-by rewr
 
 Performance/DSA stays the existing hot-path check ([`dsa-performance.md`](dsa-performance.md)). Architecture fit stays FEATURE / [`sad-adr.md`](sad-adr.md) / [`enterprise-system-design.md`](enterprise-system-design.md) when consequential.
 
+## Look at what the diff does not show
+
+New code is often right on its own and wrong beside something it did not touch. For each change below, leave the diff and open the other side.
+
+| The change | Open |
+|------------|------|
+| Edits one item of a set (a status list, a field list, a case per type) | Every other place that lists the set, and every default branch that would hide a missing case |
+| Adds a validation or permission check | Every other route to the same action: API, job, import, admin screen, command line |
+| Writes a value | The code that reads it, including older stored rows |
+| Adds a field to an object that is saved and rebuilt | The rebuild path, where a dropped field looks like an empty one |
+| Adds a second way to do something | Everything the first way refused or recorded |
+
+**Two copies that must agree are a finding even while they agree.** A "keep in sync" comment marks the spot, it does not solve it. Remove the second copy: import it, derive it, generate it, or add a test that compares the two. Quote both sides in the finding. When one member of a set turns out wrong, search for the rest before reporting, so the fix covers the class.
+
+Source: Archon's [boundary review](https://github.com/coleam00/Archon/blob/50d670c6ca1c8fe431aeef0dab83681f20728f03/.archon/workflows/sdlc/review/commands/review-seams.md) (MIT, checked 2026-12-22; method only, original wording).
+
 ## How this relates to CodeRabbit / CI
 
 | Gate | Role |
