@@ -25,7 +25,7 @@ Before step 1 the person has seen the first-contact tour and the planning phases
 
 ## Choose the first actor
 
-Start with the **most important actor**: the one the system cannot work without, whose data and actions every other actor depends on (for example the person who creates what the others act on). When two actors seem equal, take the one closer to the product's reason to exist and to its first paying or core user. Name it to the person in one plain line with the reason and a recommended default ("We start with X because nothing else works until X can …; OK?"), record it as the current actor in `requirements.md` and `docs/DECISIONS.md`, then gather its complete scope (next section) and move to its UI. Every other actor waits its turn.
+Start with the **most important actor**: the one the system cannot work without, whose data and actions every other actor depends on (for example the person who creates what the others act on). When two actors seem equal, take the one closer to the product's reason to exist and to its first paying or core user. Name it to the person in one plain line with the reason and a recommended default ("We start with X because nothing else works until X can …; OK?"), record the choice and its reason in `docs/DECISIONS.md`, and give the actor its rows in `docs/DELIVERY.md` § 5 Progress. That table alone shows who is in focus, by the rule under it; every other file links to it. Then gather the actor's complete scope in `requirements.md` (next section) and move to its UI. Every other actor waits its turn.
 
 ## An actor is one complete scope, never phases
 
@@ -86,7 +86,7 @@ In every new planning repository:
 | `.codex/` | Codex `config.toml` developer_instructions + SessionStart/Stop hooks (template: `templates/codex/`) so OpenAI Codex does not miss Cursor-only rules |
 | `docs/AGENT_START.md` + harness pointers | Short onboarding for any AI; thin `CLAUDE.md` / `GEMINI.md` / Copilot / Windsurf / `llms.txt` files that all point at `AGENTS.md` (never fork a second rulebook) |
 | Decision log | A lasting decision that records the actor loop |
-| CI | Run `scripts/check-delivery.mjs` and `scripts/check-agents.mjs` (or the template equivalents) so removing the method or discovery wiring fails the build |
+| CI | Run `scripts/check-delivery.mjs` and `scripts/check-agents.mjs` (or the template equivalents) so removing the method or discovery wiring, or naming the actor in focus outside its one home (`docs/DELIVERY.md` § Progress), fails the build |
 
 ## Related
 

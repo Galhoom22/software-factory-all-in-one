@@ -4,6 +4,30 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+
+- `templates/project-ui/PRE-DELIVERY-UX.md` and `03-PROTOTYPE.md`: a box that scrolls on its own, down or sideways, takes keyboard focus, has a name and is never hidden from screen readers, with a unit test that checks it.
+- `templates/implementation/github-actions/backend-ci.yml` and `frontend-ci.yml`: a dependency audit, and a step that fails unless `.github/dependabot.yml` has a weekly entry for the repository's own packages that is not switched off and does not ignore every update.
+- `templates/docs/backend/TESTING.md`, `templates/docs/frontend/TESTING.md`, `templates/docs/SECURITY.md` IV-03 and `06-LESSONS.md`: every sentence a screen or email says about a feature gets a test, every way in is tried the hard way, one test breaks every field and ID of every endpoint, text one person types shows as typed in another person's email or page, and a request that overlaps a password change never wins.
+- `technologies/laravel/laravel-13/common-mistakes.md`: Markdown in mail, letter case in addresses on PostgreSQL, and expired signed links.
+- `templates/docs/backend/TESTING.md`, `templates/docs/SECURITY.md` AU-05 and `06-LESSONS.md`: outside services tested switched off, waiting messages checked again when they leave, emails read as delivered, a deletion proved by searching for the data, and emailed links that change nothing until a button is pressed.
+- `technologies/laravel/laravel-13/common-mistakes.md`: the framework's unqueued account emails, a reset request that treats known and unknown addresses alike when the queue fails, a queue for urgent links, late emails, new data in a queued class, and reset tokens after an account deletion.
+- `languages/arabic/README.md`: direction marks for emails and other apps you do not control.
+- `scripts/check-content-integrity.mjs`: the index of a `DECISIONS.md` lists every entry, and nothing else. After an update, a product whose index misses rows fails this gate; add the rows from the entries' headings.
+- `templates/docs/frontend/TESTING.md` and `06-LESSONS.md`: a test holds the approved sentence for each promise about consent, personal data, deletion, refunds and prices, in every language. `07-judgment/languages.md`: these sentences are read in every language side by side, against the rule.
+- `templates/implementation/docker/entrypoint.sh`, with its proof in `smoke-image.sh`, `templates/docs/DOCKER.md` and `06-LESSONS.md`: the application refuses to start on packages from another lock file.
+
+### Changed
+
+- `templates/docs/SECURITY.md` SC-03 and `06-LESSONS.md`: update alerts alone are not enough, because they can learn of an advisory weeks late.
+- `03-PROTOTYPE.md` and `06-LESSONS.md`: the screen audit covers every screen a batch touched, or all of them when a shared component changed, never a sample; a false alarm is fixed the day it appears.
+- `templates/docs/SECURITY.md` AU-03: timing and failures reveal an account as well as words do. `07-judgment/integration-engineering.md`: attempts minutes apart, and one test with the partner unreachable.
+- `technologies/dart/`: Dart 3.14.5 of 2026-12-22, a hardening release.
+- `07-judgment/verification-engineering.md` § Fail closed: a quoted result comes from this run, and the state of something others change is read again right before it is written down.
+- `scripts/check-content-integrity.mjs`: tables and code blocks inside list items are read as GitHub reads them. Files that git ignores are skipped, and a link to one, or to a folder that holds nothing else, is broken. Saved hub reviews and evidence only warn, because nobody may edit them. `--artifacts-only` now prints every fault that it lets pass.
+- `DECISIONS.md`: the index lists every decision again (SF-17 to SF-62 were missing).
+- `templates/`: seven files of a new product (`README.md`, `codex/config.toml`, `codex/scripts/session-start.mjs`, `docs/AGENT_START.md`, `PRD.md`, `SRS.md` and `STUDIO_ORG.md`) no longer name the actor in focus; they link to `docs/DELIVERY.md` § 5 Progress. `templates/scripts/check-delivery.mjs` fails a file that names it again anywhere but in that table, and `scripts/check-seed.mjs` tries this on a product in use. The table says who is in focus: the first actor that is not implemented yet. `02-DELIVERY.md` records the choice of the first actor there too, and no longer in `requirements.md`. Lesson in `06-LESSONS.md`.
+
 ## [2.55.0] - 2026-12-22
 
 ### Added
