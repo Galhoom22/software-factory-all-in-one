@@ -19,7 +19,7 @@ Judgment for SAD/ADR craft: factory [`07-judgment/sad-adr.md`](../software-facto
 - Add an entry when a decision is hard to reverse, affects both developers, or closes an open decision in [SRS §9](SRS.md#9-open-decisions).
 - Never edit the decision of an **Accepted** entry. To change it, add a new entry and set the old one to **Superseded by D-xx**.
 - Statuses: **Proposed**, **Accepted**, **Superseded** (optional: **Deprecated** when retired without replacement).
-- Number sequentially (`D-01`, `D-02`, …). Link **Related** decisions that constrain or follow this one.
+- Number sequentially (`D-01`, `D-02`, …) and give each entry its row in the index (§ 2); CI fails when one is missing. Link **Related** decisions that constrain or follow this one.
 - Default shape: **Context**, **Options considered** (when there was a real choice), **Decision**, **Consequences** (at least one ✅ and one ❌), **Details**.
 - Add optional impact subsections only when the decision earns them (skip for simple product rules):
   - Architecture / C4 (context or container change)

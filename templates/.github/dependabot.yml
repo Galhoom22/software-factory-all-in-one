@@ -1,4 +1,4 @@
-# Dependency update alerts (SECURITY SC-04). Updates arrive as pull requests and must pass CI;
+# Weekly dependency updates (SECURITY SC-03). Updates arrive as pull requests and must pass CI;
 # majors stay manual because SRS §2 pins each framework to a version line.
 version: 2
 updates:

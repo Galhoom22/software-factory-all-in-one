@@ -28,7 +28,7 @@ Paths under `software-factory-all-in-one/templates/` unless noted.
 | ✅ | Issue forms | `.github/ISSUE_TEMPLATE/**` | **85** | Blank issues off via config |
 | ✅ | CODEOWNERS | `.github/CODEOWNERS` | **80** | Placeholder owners |
 | ✅ | Dependabot | `.github/dependabot.yml` | **88** | Minor/patch groups |
-| ✅ | Delivery check | `scripts/check-delivery.mjs` | **92** | No MVP wording / delivery rails |
+| ✅ | Delivery check | `scripts/check-delivery.mjs` | **92** | No MVP wording / delivery rails / actor in focus named in one home |
 | ✅ | Agents check | `scripts/check-agents.mjs` | **90** | Discovery not gutted |
 | ✅ | Scope check | `scripts/check-scope.mjs` | **88** | Planning-only scope |
 | ✅ | Planning entry gate | `scripts/check-planning-entry.mjs` | **92** | Activation when entry file exists. CI checks required documents separately. |
@@ -42,8 +42,8 @@ Paths under `software-factory-all-in-one/templates/` unless noted.
 | ✅ | Capability | Path | % | Notes |
 |----|------------|------|---|-------|
 | ✅ | Impl Actions README | `implementation/github-actions/README.md` | **90** | Phase A first |
-| ✅ | Backend CI skeleton | `implementation/github-actions/backend-ci.yml` | **89** | SHA-pinned PHP setup, format/tests + `check-api-clients.mjs` parity gate; read-only token, `persist-credentials: false` |
-| ✅ | Frontend CI skeleton | `implementation/github-actions/frontend-ci.yml` | **89** | Node/lint/test/build (+ Playwright hook); read-only token, `persist-credentials: false` |
+| ✅ | Backend CI skeleton | `implementation/github-actions/backend-ci.yml` | **89** | SHA-pinned PHP setup, format/tests, dependency audit, weekly update file + `check-api-clients.mjs` parity gate; read-only token, `persist-credentials: false` |
+| ✅ | Frontend CI skeleton | `implementation/github-actions/frontend-ci.yml` | **89** | Node/lint/test/build, dependency audit, weekly update file (+ Playwright hook); read-only token, `persist-credentials: false` |
 | ✅ | Staging deploy CI | `implementation/github-actions/ci-with-staging-deploy.yml` | **85** | Phase B — only when hooks exist |
 | ⚠️ | Review failover workflow & orchestrator | `implementation/github-actions/review-failover.yml` (read-only), `implementation/github-actions/review-failover-publish.yml` (publisher: status + PR comment), `implementation/scripts/review-failover.mjs` | **82** | Read-only 4-job workflow (`prepare`/`evaluate`/`claude_fallback`/`handoff`) plus a separate trusted publisher, CodeRabbit publisher verification, `code-review@claude-plugins-official` read-only fallback, SHA-pinned actions, shared-head PR status aggregation, mocked/HTTP tests + Scenario G `review-failover` in `check-seed.mjs`; live Claude OAuth + PR smoke run pending |
 | ✅ | Production deploy | `implementation/github-actions/deploy-production.yml` | **85** | Manual `workflow_dispatch` |

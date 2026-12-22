@@ -54,6 +54,7 @@ When a line mixes Arabic with English words, paths, or code, many UIs and termin
 5. **Idempotent.** Strip existing bidi marks before re-applying so a second pass equals the first.
 6. **Judge “Arabic line” by letters, not punctuation.** Arabic commas/question marks alone do not make a line Arabic. In a mostly-Arabic message, any line with an Arabic word may need isolation; a mostly-English message that quotes one Arabic word should stay LTR.
 7. **Know the host.** Terminal emulators differ; GUI chat often renders isolates fully. Prove on the surfaces users actually read.
+8. **Emails and other apps you do not control:** support for isolates is optional in the [Unicode algorithm](https://www.unicode.org/reports/tr9/#Explicit_Formatting_Characters), so use its implicit marks when the message is built: LRM on both sides of a Latin word or phrase, and RLM outside them in an Arabic sentence. Put them around the whole phrase: around each word, “John Smith” reads backwards. Without them `C#` reads as `#C` and `.NET` as `NET.`.
 
 ### Intentional isolates ≠ Trojan Source
 
@@ -192,5 +193,6 @@ PDF/DOCX/CSV must preserve Unicode and, when relevant, direction.
 |--------|---------|
 | Unicode / CLDR / ICU locale concepts (general) | 2026-11-28 |
 | W3C i18n / WCAG direction & language (general) | 2026-11-28 |
+| Unicode UAX #9 (marks, isolates, conformance) | 2026-12-22 |
 | CAMeL Lab Arabic NLP practice (normalize, dediacritize, clean presentation forms, MSA vs dialect tooling — concepts only; MIT-licensed CAMeL Tools as reference) | 2026-11-28 |
 | Product DESIGN + COMPLIANCE when market law applies | 2026-11-28 |

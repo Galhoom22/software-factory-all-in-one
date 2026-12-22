@@ -14,7 +14,7 @@
 
 ## 1. Purpose
 
-This document defines **what** the **current actor** ({{CURRENT_ACTOR}}) gets at production quality ([`DELIVERY.md`](DELIVERY.md)): features, user stories, and acceptance criteria. Detailed rules live in `requirements.md`; technical specifications live in the SRS. There is no MVP delivery mode.
+This document defines **what** each actor gets, at production quality ([`DELIVERY.md`](DELIVERY.md)): features, user stories, and acceptance criteria. Detailed rules live in `requirements.md`; technical specifications live in the SRS. There is no MVP delivery mode.
 
 ## 2. Product Summary
 

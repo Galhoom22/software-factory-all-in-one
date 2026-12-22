@@ -2,7 +2,7 @@
   "version": 1,
   "generated_by": "scripts/build-manifest.mjs",
   "decision": "SF-58",
-  "entry_count": 275,
+  "entry_count": 276,
   "entries": [
     {
       "path": "00-USAGE.md",
@@ -115,7 +115,7 @@
         "gate",
         "stage"
       ],
-      "token_estimate": 2856,
+      "token_estimate": 2919,
       "dependencies": [
         "03-PROTOTYPE.md",
         "07-judgment/test-environments.md",
@@ -144,7 +144,7 @@
         "gate",
         "stage"
       ],
-      "token_estimate": 4198,
+      "token_estimate": 4345,
       "dependencies": [
         "02-DELIVERY.md",
         "09-CI-CD.md",
@@ -213,7 +213,7 @@
         "gate",
         "stage"
       ],
-      "token_estimate": 5284,
+      "token_estimate": 5409,
       "dependencies": [
         "01-STEPS.md",
         "08-IMPLEMENTATION-DAY.md",
@@ -243,7 +243,7 @@
         "gate",
         "stage"
       ],
-      "token_estimate": 15349,
+      "token_estimate": 17770,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "02-DELIVERY.md",
@@ -272,19 +272,19 @@
         "templates/docs/learning-from-mistakes/docker-image-drift-from-lockfile.md",
         "templates/implementation/github-actions/backend-ci.yml",
         "07-judgment/packages.md",
+        "templates/implementation/docker/entrypoint.sh",
         "07-judgment/test-environments.md",
         "templates/docs/backend/TESTING.md",
+        "templates/docs/frontend/TESTING.md",
+        "technologies/laravel/laravel-13/common-mistakes.md",
+        "07-judgment/integration-engineering.md",
+        "languages/arabic/README.md",
+        "templates/docs/SECURITY.md",
         "07-judgment/design-patterns.md",
         "07-judgment/playwright-e2e.md",
         "07-judgment/languages.md",
-        "templates/docs/learning-from-mistakes/README.md",
         "03-PROTOTYPE.md",
-        "templates/implementation/github-actions",
-        "scripts/check-cli.mjs",
-        "scripts/check-seed.mjs",
-        "scripts/check-structure.mjs",
-        "DECISIONS.md",
-        "CONTRIBUTING.md"
+        "templates/docs/learning-from-mistakes/README.md"
       ]
     },
     {
@@ -728,7 +728,7 @@
         "design",
         "testability"
       ],
-      "token_estimate": 2376,
+      "token_estimate": 2417,
       "dependencies": [
         "code-quality/README.md",
         "07-judgment/design-patterns.md",
@@ -755,8 +755,50 @@
         "code-quality/concurrency/README.md",
         "code-quality/secure-coding/README.md",
         "code-quality/logging-and-configuration/README.md",
+        "07-judgment/codebase-health.md",
         "08-IMPLEMENTATION-DAY.md",
         "06-LESSONS.md"
+      ]
+    },
+    {
+      "path": "07-judgment/codebase-health.md",
+      "category": "judgment",
+      "slug": "codebase-health",
+      "title": "Judgment — Codebase health (existing code as context, read-only debt audits)",
+      "triggers": [
+        "codebase-health",
+        "judgment",
+        "codebase",
+        "health",
+        "existing",
+        "code",
+        "context",
+        "read",
+        "only",
+        "debt",
+        "audits",
+        "patterns",
+        "exist",
+        "one",
+        "job",
+        "unclear",
+        "copy",
+        "clean",
+        "technical",
+        "dead",
+        "audit"
+      ],
+      "token_estimate": 2312,
+      "dependencies": [
+        "07-judgment/code-quality.md",
+        "07-judgment/diff-guards.md",
+        "code-quality/code-smells-and-refactoring/README.md",
+        "07-judgment/lean-agent-instructions.md",
+        "07-judgment/context7-docs.md",
+        "07-judgment/change-sizing.md",
+        "07-judgment/verification-engineering.md",
+        "08-IMPLEMENTATION-DAY.md",
+        "05-PROMPTS.md"
       ]
     },
     {
@@ -919,7 +961,7 @@
         "events",
         "auth"
       ],
-      "token_estimate": 1458,
+      "token_estimate": 1535,
       "dependencies": [
         "07-judgment/api-readiness.md",
         "07-judgment/api-design.md",
@@ -1422,7 +1464,7 @@
         "maps",
         "webhooks"
       ],
-      "token_estimate": 2152,
+      "token_estimate": 2215,
       "dependencies": [
         "07-judgment/payments.md",
         "07-judgment/booking.md",
@@ -1454,9 +1496,10 @@
         "content",
         "language"
       ],
-      "token_estimate": 1201,
+      "token_estimate": 1319,
       "dependencies": [
-        "languages/README.md"
+        "languages/README.md",
+        "templates/docs/frontend/TESTING.md"
       ]
     },
     {
@@ -1746,13 +1789,14 @@
         "router",
         "trigger"
       ],
-      "token_estimate": 3822,
+      "token_estimate": 3892,
       "dependencies": [
         "07-judgment/verification-engineering.md",
         "07-judgment/context-window.md",
         "07-judgment/compliance-ethics-risk.md",
         "07-judgment/code-quality.md",
         "code-quality/README.md",
+        "07-judgment/codebase-health.md",
         "07-judgment/diff-guards.md",
         "07-judgment/human-code-review.md",
         "07-judgment/adversarial-pr-review.md",
@@ -1786,8 +1830,7 @@
         "07-judgment/booking.md",
         "07-judgment/enterprise-system-design.md",
         "07-judgment/threat-modeling.md",
-        "07-judgment/ci-hardening.md",
-        "07-judgment/incident-response.md"
+        "07-judgment/ci-hardening.md"
       ]
     },
     {
@@ -2143,7 +2186,7 @@
         "intermittent",
         "failure"
       ],
-      "token_estimate": 5605,
+      "token_estimate": 5672,
       "dependencies": [
         "04-FEATURE_SDLC.md",
         "07-judgment/software-factory.md",
@@ -2173,7 +2216,7 @@
         "gate",
         "stage"
       ],
-      "token_estimate": 8961,
+      "token_estimate": 9015,
       "dependencies": [
         "09-CI-CD.md",
         "07-judgment/cross-surface-compatibility.md",
@@ -2185,6 +2228,7 @@
         "07-judgment/delegation.md",
         "04-FEATURE_SDLC.md",
         "07-judgment/change-sizing.md",
+        "07-judgment/codebase-health.md",
         "07-judgment/context-window.md",
         "07-judgment/studio-company.md",
         "07-judgment/software-factory.md",
@@ -2213,8 +2257,7 @@
         "CONTRIBUTING.md",
         "02-DELIVERY.md",
         "07-judgment/system-design.md",
-        "system-design/README.md",
-        "07-judgment/languages.md"
+        "system-design/README.md"
       ]
     },
     {
@@ -2232,7 +2275,7 @@
         "gate",
         "stage"
       ],
-      "token_estimate": 4557,
+      "token_estimate": 4615,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "07-judgment/test-environments.md",
@@ -2248,6 +2291,7 @@
         "templates/implementation/github-actions/deploy-production.yml",
         "templates/implementation/github-actions/backend-ci.yml",
         "07-judgment/playwright-e2e.md",
+        "templates/implementation/github-actions/README.md",
         "07-judgment/mobile-release.md",
         "07-judgment/library-publishing.md",
         ".github/workflows/publish-npm.yml",
@@ -3151,7 +3195,7 @@
         "load-on-demand",
         "budget"
       ],
-      "token_estimate": 6199,
+      "token_estimate": 6208,
       "dependencies": [
         "scripts/seed.mjs",
         "07-judgment/README.md",
@@ -4559,7 +4603,7 @@
         "modern",
         "standard"
       ],
-      "token_estimate": 3025,
+      "token_estimate": 3155,
       "dependencies": [
         "07-judgment/languages.md",
         "07-judgment/agent-skills.md",
@@ -5965,7 +6009,7 @@
         "technology",
         "pack"
       ],
-      "token_estimate": 466,
+      "token_estimate": 468,
       "dependencies": [
         "technologies/typescript/README.md",
         "technologies/sveltekit/official-refs.md",

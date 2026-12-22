@@ -3,7 +3,7 @@
  * Seed smoke test (zero dependencies): proves templates/ works once instantiated in a product repo.
  * Seeds this kit into temporary directories and runs the seeded repository's own gates:
  *   A. fresh seed (no my-project-requirements.md, no prototype app yet) — CI must be green on day one
- *   B. activated seed (example requirements copied to the root)
+ *   B. activated seed (example requirements copied to the root, the actor in focus named in the progress table)
  *   C. GitHub "Use this template" + `seed.mjs --in-place` (kit at the root, default folder name)
  *   D. `seed.mjs --update` of the vendored kit, and refusal to re-seed over existing files
  *   E. refusal (writing nothing) when a file sits where the seed needs a folder
@@ -198,6 +198,10 @@ try {
   seededGates(fresh, "A fresh");
 
   fs.copyFileSync(path.join(fresh, KIT_DIR, "examples", "my-project-requirements.example.md"), path.join(fresh, "my-project-requirements.md"));
+  // A product in use names its actors there, so its gates must allow it.
+  const progress = path.join(fresh, "docs/DELIVERY.md");
+  fs.writeFileSync(progress, fs.readFileSync(progress, "utf8").replaceAll("Actor 1 —", "Buyer (current actor) —"));
+  check("B: the progress table names the actor in focus", fact(fs.readFileSync(progress, "utf8").includes("| Buyer (current actor) — implemented |"), "docs/DELIVERY.md § 5 has no row 'Actor 1 — implemented'"));
   seededGates(fresh, "B activated");
 
   const reseed = node(KIT, "scripts/seed.mjs", fresh);

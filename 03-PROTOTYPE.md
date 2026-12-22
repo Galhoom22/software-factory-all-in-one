@@ -95,8 +95,9 @@ Each product authors these files inside its own `project-ui/` app during Track A
 | `src/app/flows.ts` | User flows per actor; each step names screens from the index. |
 | `src/app/flows.test.ts` | Fails when a flow misses a main screen or a state has no main screen. |
 | `src/app/docs.test.ts` | Fails when the README Screen Index misses a screen, SRS traceability misses an ID, or any Markdown link or heading anchor is broken. |
+| `src/app/scroll.test.ts` | Fails when a box that scrolls, down or sideways, has no keyboard focus, no role or no name, or is hidden from screen readers. |
 | `scripts/check-ui.mjs` | UI guard: physical left/right utilities, raw colors instead of tokens, gradients, inline styles, network or storage code, raw HTML, `eval`, external images, direct `next/link`, unapproved dependencies, a screen without the language switch (when there is more than one interface language). |
-| `scripts/crawl.mjs` | Audit (`npm run crawl`): every screen and state in every interface language, light and dark, desktop and phone, with axe, overflow, unnamed controls, broken anchors, wrong `lang`/`dir`, console errors, and link status. |
+| `scripts/crawl.mjs` | Audit (`npm run crawl`): every screen and state in every interface language, light and dark, desktop and phone, with axe, overflow, unnamed controls (only those shown on screen), broken anchors, wrong `lang`/`dir`, console errors, and link status. It never waits for an answer that cannot come: when the browser goes away before the last path, it fails with a nonzero exit code, and after the last path it still prints its report. A path filter that matches nothing fails as well. |
 | `scripts/capture-landing-shots.mjs` | Captures real product screenshots for the landing page from the running prototype, per language and theme. |
 
 ### Checks
@@ -121,7 +122,7 @@ npx next start -p 3100
 npm run crawl -- http://localhost:3100            # optional path filter and "detail" arguments
 ```
 
-Then Lighthouse on a few screens (accessibility and SEO). The crawl's expected result is no problems (it skips the intentional `/does-not-exist` 404) and a zero exit code, so a script or CI can rely on it.
+Then Lighthouse on a few screens (accessibility and SEO). The crawl's expected result is no problems (it skips the intentional `/does-not-exist` 404) and a zero exit code, so a script or CI can rely on it. A sample does not replace it: cover every path the batch added or changed, and every path when a shared component changed, and keep the last line as the batch's evidence.
 
 ### Screen Workflow
 
