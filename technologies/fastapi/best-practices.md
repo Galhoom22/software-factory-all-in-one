@@ -1,6 +1,6 @@
 # FastAPI — best practices (modern baseline)
 
-Defaults for agents writing **FastAPI** services under this pack, with the [`python/`](../python/README.md) pack. Version notes live in [`fastapi-0.165/`](fastapi-0.165/README.md).
+Defaults for agents writing **FastAPI** services under this pack, with the [`python/`](../python/README.md) pack. Version notes live in [`fastapi-0.168/`](fastapi-0.168/README.md).
 
 ## 1. `async def` or `def` ([Concurrency and async](https://fastapi.tiangolo.com/async/))
 
@@ -11,6 +11,7 @@ Defaults for agents writing **FastAPI** services under this pack, with the [`pyt
 
 - Split the app into modules with **`APIRouter`** and `include_router` ([Bigger applications](https://fastapi.tiangolo.com/tutorial/bigger-applications/)).
 - Share request-scoped logic (authentication, database sessions, pagination) through **dependencies** declared with `Annotated[T, Depends(...)]` ([Dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/)).
+- Create expensive shared resources (connection pool, HTTP client, model) once with a **lifespan dependency**: `Depends(make_client, scope="lifespan")`, with the cleanup after `yield`. Share the engine or pool, never a database session: each request keeps its own session and transaction. Each worker process gets its own copy ([Lifespan dependencies](https://fastapi.tiangolo.com/advanced/lifespan/); 0.166+).
 - Validate input with Pydantic models and declare an **output model** (`response_model` or the return type): FastAPI limits and filters the response to it, which the docs call particularly important for security ([Response model](https://fastapi.tiangolo.com/tutorial/response-model/)). A route that returns a `Response` such as `JSONResponse` directly skips that filtering, so filter those yourself ([Return a response directly](https://fastapi.tiangolo.com/advanced/response-directly/)).
 
 ## 3. Security ([OAuth2 with JWT](https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/))

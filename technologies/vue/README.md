@@ -1,6 +1,6 @@
 # Vue.js — technology pack
 
-**Pinned slice for new work in this pack:** **Vue 3.5.x** (latest stable checked **3.5.46** on 2026-11-21; docs are Vue 3). Vue 2 reached EOL 2023-12-31.  
+**Pinned slice for new work in this pack:** **Vue 3.5.x** (latest stable checked **3.5.48** on 2026-12-22; docs are Vue 3). Vue 2 reached EOL 2023-12-31.  
 **Official home:** [Introduction](https://vuejs.org/guide/introduction.html) · [Quick Start](https://vuejs.org/guide/quick-start.html) · [Composition API FAQ](https://vuejs.org/guide/extras/composition-api-faq.html)
 
 **Scaffold Node (create-vue):** `^22.18.0 || >=24.12.0` per Quick Start (re-check when scaffolding).

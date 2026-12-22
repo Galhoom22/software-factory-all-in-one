@@ -1,6 +1,6 @@
 # Node.js 26 — version slice
 
-**Release line:** Node.js **26 LTS** ("Lithium"; 26.0.0 on 2026-05-05, current **v26.14.0**) — [26.0.0 release notes](https://nodejs.org/en/blog/release/v26.0.0) · [release status](https://nodejs.org/en/about/previous-releases)  
+**Release line:** Node.js **26 LTS** ("Lithium"; 26.0.0 on 2026-05-05, current **v26.15.1**) — [26.0.0 release notes](https://nodejs.org/en/blog/release/v26.0.0) · [release status](https://nodejs.org/en/about/previous-releases)  
 **Headline changes in 26.0.0:** the **Temporal API enabled by default**, V8 14.6 (`Map.prototype.getOrInsert()` / `getOrInsertComputed()`, `Iterator.concat()`), Undici 8, and a set of removals and runtime deprecations.  
 **Checked:** 2026-12-01
 

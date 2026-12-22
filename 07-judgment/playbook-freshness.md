@@ -28,7 +28,7 @@ Agents run this checklist whenever the rule fires. Skip a line only with an expl
 | 1 | **Excellence** | At least one dimension up; none down ([`EXCELLENCE.md`](../EXCELLENCE.md)) |
 | 2 | **Atlas** | Matching `coverage/` row(s) and **%** updated; surfaces file if industry/language changed ([`07-software-surfaces.md`](../coverage/07-software-surfaces.md)) |
 | 3 | **No orphans** | Counts, file maps, pack tables, and cross-links match what exists (no “Next slot empty” lies; no missing pack rows) |
-| 4 | **Official freshness** | For every **touched** `technologies/<slug>/`: re-open official docs and/or Context7 **this session**; set `official-refs.md` **Checked** dates to today; bump pin only with evidence |
+| 4 | **Official freshness** | For every **touched** `technologies/<slug>/`: re-open official docs and/or Context7 **this session**; set `official-refs.md` **Checked** dates to today; bump pin only with evidence. `node scripts/list-stale-pins.mjs`, from the factory repository, lists the packs whose pin is behind the official registry |
 | 5 | **Owner-names / URL paste** | If the owner named a stack or pasted docs: refresh/create pack same session (SF-05) — no “we’ll update later” |
 | 6 | **Templates** | If the practice belongs in seed templates, update `templates/` the same change (generic only) |
 | 7 | **Prompts / lessons** | One-line wire in `05-PROMPTS` / `06-LESSONS` when agents must discover the rule |
@@ -37,6 +37,14 @@ Agents run this checklist whenever the rule fires. Skip a line only with an expl
 | 10 | **Trail** | Lasting bar → product `DECISIONS` + `OWNER_STANDING` changelog when this product hosts the factory copy |
 
 **Memory is not evidence of “latest.”** Training cut and old chat do not count as a freshness check.
+
+### When a pack is behind
+
+1. Read the official release notes and the upgrade guide from the pinned version to the new one. The number is the easy part; the advice is what misleads.
+2. Search the pack for rules the new version reverses, not only for the old number. A slice can tell agents to avoid exactly what the next version requires.
+3. If the pack says to add a slice for a new line, or products are likely to stay on the old one, keep the old slice and mark it as the previous line. Otherwise rename or edit the slice in place.
+4. Check what the rest of the stack accepts before moving the default. A framework's stable release can sit behind its core library, and a linter can lag behind the compiler.
+5. Look at the final address of every official link. A redirect to another domain often means the product was renamed, sold or withdrawn, and then the whole pack needs a new reading.
 
 ---
 
@@ -72,3 +80,4 @@ Not required every session: re-audit **every** pack on earth. Required: never le
 - Coverage protocol: [`coverage/README.md`](../coverage/README.md)  
 - Day Context7 gate: [`context7-docs.md`](context7-docs.md)  
 - Structural check: [`../scripts/check-structure.mjs`](../scripts/check-structure.mjs)
+- Pin check (needs the network; run before a release): [`../scripts/list-stale-pins.mjs`](../scripts/list-stale-pins.mjs)

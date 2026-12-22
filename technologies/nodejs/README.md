@@ -1,6 +1,6 @@
 # Node.js — technology pack
 
-**Pinned slice for new work in this pack:** **Node.js 26 LTS** ("Lithium"; current **v26.14.0**, 2026-11-30 — [release index](https://nodejs.org/dist/index.json), [release status](https://nodejs.org/en/about/previous-releases)). Production applications should use only Active LTS or Maintenance LTS releases, and LTS typically means 30 months of critical fixes. Docs checked **2026-12-01**.  
+**Pinned slice for new work in this pack:** **Node.js 26 LTS** ("Lithium"; current **v26.15.1**, 2026-12-17 — [release index](https://nodejs.org/dist/index.json), [release status](https://nodejs.org/en/about/previous-releases)). Production applications should use only Active LTS or Maintenance LTS releases, and LTS typically means 30 months of critical fixes. Docs checked **2026-12-01**.  
 **Official home:** [Node.js documentation](https://nodejs.org/api/) · [Security best practices](https://nodejs.org/en/learn/getting-started/security-best-practices) · [Don't block the event loop](https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop) · [Permission model](https://nodejs.org/api/permissions.html) · [Deprecations](https://nodejs.org/api/deprecations.html)
 
 **Context7:** not connected in the session that created this pack; resolve "Node.js" on first use and record the ID upstream.

@@ -23,7 +23,7 @@
 
 - This pack is **.NET platform** professionalism (runtime, libraries, SDK, Generic Host, NuGet).
 - Pair with [`../csharp/`](../csharp/README.md) for language craft (C# 14 on .NET 10).
-- **.NET 11** is the current **STS** line (shipped Nov 2026) — use only when product SRS/ADR pins `net11.0`. Prefer **.NET 10 LTS** for stability-sensitive products ([support policy](https://learn.microsoft.com/en-us/dotnet/core/releases-and-support)).
+- **.NET 11** is the current **STS** line (shipped 2026-11-10) — use only when product SRS/ADR pins `net11.0`. It is supported until **2028-11-14, the same day as .NET 10**, so choose by features and library support, not by support length ([dates](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core), 2026-12-22). Prefer **.NET 10 LTS** for stability-sensitive products ([support policy](https://learn.microsoft.com/en-us/dotnet/core/releases-and-support)).
 - You may install the **latest SDK** (even STS) while targeting an older runtime TFM.
 - The product keeps its SRS-pinned stack unless a separate ADR chooses .NET — this pack does not rewrite that stack.
 

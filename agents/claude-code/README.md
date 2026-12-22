@@ -23,7 +23,7 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 | Claude Code GitHub Actions | https://code.claude.com/docs/en/github-actions | 2026-12-04 |
 | Official Code Review plugin | https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-review | 2026-12-04 |
 | Optional: Arabic–Latin chat display (`arabic-bidi`) | https://github.com/amElnagdy/claude-arabic-bidi | 2026-12-05 |
-| Anthropic docs hub | https://docs.anthropic.com/ | 2026-12-04 |
+| Claude Platform docs hub | https://platform.claude.com/docs/en/home | 2026-12-22 |
 
 ## How to drive it
 

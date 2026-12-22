@@ -35,16 +35,17 @@ Run before coding and again before Done:
 
 1. **Mode map** — Which user journeys are fully deterministic vs touch a model? Name the seam boxes (propose vs execute).
 2. **Practice level** — Advisory / assisted / delegated / consequential for every new side effect; HITL where consequence demands it.
-3. **Admission rule** — Schema + product-rule + policy check **after** generation, **before** publish/tool/commit; fail closed when consequential.
-4. **Untrusted inputs** — Uploads, retrieved chunks, tool results, user paste = untrusted data (indirect injection); no write authority from that text alone.
-5. **Pins** — Model IDs (and embedding ids); prompt/version or hash; retrieval index version. Floating SDK defaults are a reliability bug. A pin expires: record its shutdown date and watch the notice channel for announced reroutes ([§ Provider defaults](#provider-defaults-that-break-the-rules-above), below).
-6. **Golden eval** — Fixed **fictional** cases: happy, boundary, adversarial (injection / OOD / “should refuse”). No real personal data. Start small (tens of cases) if none exist; grow from bugs caught in review.
-7. **Eval methods** — Prefer exact-match / structured asserts in CI; semantic or LLM-judge only where needed and **calibrated**; human spot-check for high stakes.
-8. **Agent/tool paths** — Allowlisted tools; validate args; plan/tool-selection failures are first-class eval dimensions (invalid tool, bad params, goal miss, false “done”).
-9. **Reliability** — Timeouts, bounded retries, terminal `failed`, idempotent AI jobs; provider outage = degrade or clear error ([`integration-engineering.md`](integration-engineering.md)).
-10. **Observability** — Correlate request id; log safe metadata (model, tokens, latency, validation outcome) — not raw prompts/PII by default.
-11. **Cost & routing** — Task-appropriate model; cache stable prefixes when supported; do not max effort on every call.
-12. **Evidence** — Link golden-set run or assert smoke + admission path proof (or honest N/A for pure classical day).
+3. **No free text between steps** — a step that feeds another step or a gate returns typed fields; never search a model's prose for a magic word to decide what runs next. Let the model read what people write, then validate the IDs and arguments it returns.
+4. **Admission rule** — Schema + product-rule + policy check **after** generation, **before** publish/tool/commit; fail closed when consequential.
+5. **Untrusted inputs** — Uploads, retrieved chunks, tool results, user paste = untrusted data (indirect injection); no write authority from that text alone.
+6. **Pins** — Model IDs (and embedding ids); prompt/version or hash; retrieval index version. Floating SDK defaults are a reliability bug. A pin expires: record its shutdown date and watch the notice channel for announced reroutes ([§ Provider defaults](#provider-defaults-that-break-the-rules-above), below).
+7. **Golden eval** — Fixed **fictional** cases: happy, boundary, adversarial (injection / OOD / “should refuse”). No real personal data. Start small (tens of cases) if none exist; grow from bugs caught in review.
+8. **Eval methods** — Prefer exact-match / structured asserts in CI; semantic or LLM-judge only where needed and **calibrated**; human spot-check for high stakes. Calibrate against cases a person labelled, never cases a model labelled, and report two numbers: how often the judge agrees, and how many of the known-bad cases it catches. A judge that approves everything scores well on the first and zero on the second. A new prompt, criteria or model is a new judge: calibrate it again before comparing its results with the old ones (method: Archon's [metrics guide](https://github.com/coleam00/Archon/blob/50d670c6ca1c8fe431aeef0dab83681f20728f03/packages/docs-web/src/content/docs/guides/sdlc-metrics.md), MIT, checked 2026-12-22).
+9. **Agent/tool paths** — Allowlisted tools; validate args; plan/tool-selection failures are first-class eval dimensions (invalid tool, bad params, goal miss, false “done”).
+10. **Reliability** — Timeouts, bounded retries, terminal `failed`, idempotent AI jobs; provider outage = degrade or clear error ([`integration-engineering.md`](integration-engineering.md)).
+11. **Observability** — Correlate request id; log safe metadata (model, tokens, latency, validation outcome) — not raw prompts/PII by default.
+12. **Cost & routing** — Task-appropriate model; cache stable prefixes when supported; do not max effort on every call.
+13. **Evidence** — Link golden-set run or assert smoke + admission path proof (or honest N/A for pure classical day).
 
 
 ## Provider modes, schemas, time, and locale evals

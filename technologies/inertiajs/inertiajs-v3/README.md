@@ -1,8 +1,8 @@
 # Inertia.js 3.x — version slice
 
 **Released:** 2026-03-26 (v3.x; docs checked 2026-11-21)  
-**Intro:** [Getting started](https://inertiajs.com/docs/v3/getting-started/index)  
-**Upgrade:** [Upgrade guide for v3.0](https://inertiajs.com/docs/v3/getting-started/upgrade-guide)
+**Intro:** [Getting started](https://laravel.com/inertia/docs/introduction)  
+**Upgrade:** [Upgrade guide for v3.0](https://laravel.com/inertia/docs/upgrade-guide)
 
 | File | Purpose |
 |------|---------|

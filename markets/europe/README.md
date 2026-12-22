@@ -40,7 +40,7 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 | Cookies and electronic marketing | ePrivacy Directive (national laws); UK PECR | Prior consent for non-essential cookies and similar tracking; consent or soft opt-in rules for marketing emails and texts. | Data-protection authorities |
 | Consumer contracts | Consumer Rights Directive; Unfair Commercial Practices Directive; the Omnibus Directive updates; UK Consumer Contracts Regulations and the Digital Markets, Competition and Consumers Act 2024 | Pre-contract information, a withdrawal right for distance contracts (14 days in the EU and UK, with rules for digital content), honest discounts against the prior lowest price, genuine reviews, ranking transparency; UK subscription rules. | Consumer-protection authorities, UK CMA |
 | Platforms and content | Digital Services Act; UK Online Safety Act 2023 | Notice-and-action for illegal content, terms transparency, protection of minors, extra duties for marketplaces (trader traceability) and very large platforms; UK duties on user-to-user services and age assurance for harmful content. | Digital-services coordinators, the Commission, UK Ofcom |
-| Artificial intelligence | EU AI Act (prohibitions effective February 2025, general-purpose AI rules from August 2025, most rules from 2 August 2026, high-risk timelines extended by the AI Omnibus in force from 27 July 2026) | Banned practices (for example social scoring and manipulative AI), transparency for chatbots and generated content, risk management and documentation for high-risk uses. | National market-surveillance authorities, the AI Office |
+| Artificial intelligence | EU AI Act (first eight prohibitions effective February 2025, a ninth from 2 December 2026, general-purpose AI rules from August 2025, most rules from 2 August 2026; the AI Omnibus, in force from 27 July 2026, moved the high-risk rules to 2 December 2027, or 2 August 2028 for AI inside regulated products) | Banned practices (for example social scoring and manipulative AI), transparency for chatbots and generated content, risk management and documentation for high-risk uses. | National market-surveillance authorities, the AI Office |
 | Accessibility | European Accessibility Act (national laws) | Accessibility requirements for e-commerce, banking, e-books, transport ticketing and other consumer services and products. | National authorities |
 | Payments and finance | PSD2 (strong customer authentication), e-money and payment-institution licensing, MiCA for crypto-assets, consumer-credit rules | Licences or licensed partners for payments, e-money, crypto and lending; strong authentication on payments. | National financial regulators, central banks |
 | Tax | EU VAT with the One-Stop Shop for cross-border consumer sales; national B2B e-invoicing mandates being phased in | Charge the customer's country VAT on digital services to consumers; issue compliant (e)invoices. | National tax authorities |
@@ -53,6 +53,7 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 | Activity | Class | Note |
 |----------|-------|------|
 | AI practices banned by the AI Act (social scoring, manipulative or exploitative AI, untargeted facial-image scraping, emotion recognition at work or school, with listed exceptions) | Prohibited | No-go. |
+| AI that produces sexual or intimate images of real people without consent ("nudification"), or child sexual abuse material | Prohibited by the AI Act since 2 December 2026 | No-go. A product that edits or generates pictures of people must refuse these requests and test that it does. |
 | High-risk AI (hiring, credit scoring, education access, essential services and others listed) | Restricted | Risk management, documentation, human oversight, registration. |
 | Online gambling | Licensed per country | Each country licenses or bans; no EU-wide licence. |
 | Payments, e-money, wallets | Licensed | Payment or e-money institution licence or a licensed partner; passporting within the EEA. |
@@ -117,7 +118,7 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 
 | Source | Checked |
 |--------|---------|
-| EU AI Act regulatory framework and timeline — https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai | 2026-11-30 |
+| EU AI Act regulatory framework and timeline — https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai | 2026-12-22 |
 | Digital Services Act package — https://digital-strategy.ec.europa.eu/en/policies/digital-services-act-package | 2026-11-30 |
 | European Accessibility Act — https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/union-equality-strategy-rights-persons-disabilities-2021-2030/european-accessibility-act_en | 2026-11-30 |
 | EU Consumer Rights Directive overview — https://commission.europa.eu/law/law-topic/consumer-protection-law/consumer-contract-law/consumer-rights-directive_en | 2026-11-30 |

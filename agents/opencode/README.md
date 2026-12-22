@@ -1,6 +1,6 @@
 # OpenCode — agent harness pack
 
-**Pinned slice:** **OpenCode CLI / TUI** (checked **2026-12-08**).
+**Pinned slice:** **OpenCode CLI / TUI** (checked **2026-12-08**; install and versions **2026-12-22**).
 **Official home:** [OpenCode docs](https://opencode.ai/docs) (re-verify)
 
 **Region note:** Global (open-source terminal coding agent).
@@ -18,6 +18,7 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 
 | Topic | Official URL | Checked |
 |-------|--------------|---------|
+| Install | https://opencode.ai/docs | 2026-12-22 |
 | Config file locations and precedence | https://opencode.ai/docs/config | 2026-12-08 |
 | Permission rules (`action` / `resource` / `effect`) | https://opencode.ai/docs/permissions | 2026-12-08 |
 | `AGENTS.md` discovery order | https://opencode.ai/docs/instructions | 2026-12-08 |
@@ -34,6 +35,7 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 ## Use these
 
 - `permissions` rules for trust boundaries (V2 schema): `{ "action": "edit" | "shell" | "skill" | "read" | …, "resource": "<glob>", "effect": "allow" | "ask" | "deny" }` — an ordered ruleset, last match wins, broad rule first.
+- **Install from the V2 page.** On npm the current major is **`@opencode/cli`** (2.6.6). The old package name `opencode-ai` still installs V1 (1.19.6), so an old install command quietly gives you the previous major (2026-12-22).
 - **Choose the schema by installed major** — run `opencode --version` first. V2 (`opencode` 2.x, current) gets the `permissions` ruleset above; V1 (`opencode` 1.x) gets the `permission` object keyed by tool (`edit`, `bash`, `task`, …). Both majors read the same config locations, and the migration guide warns against pointing V1 at V2-only config — do not hand a V1 install a V2 file (https://opencode.ai/docs/migrate-v1/, checked 2026-12-08).
 - `opencode run "<prompt>"` for non-interactive Worker runs; `--session <id>` to resume, `--archived` (V2.2.6+) to keep scripted runs out of session lists — on V1 or earlier V2, scripted runs simply appear in session lists.
 - Agent-scoped rules under `agents.<id>.permissions` (V2; V1 uses `agent.<id>.permission`) when one agent needs stricter limits than the rest.

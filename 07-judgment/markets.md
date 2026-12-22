@@ -160,6 +160,6 @@ When a day's change adds data collection, a new message channel, a payment metho
 
 | Source | Checked |
 |--------|---------|
-| EU AI Act application timeline — https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai | 2026-11-30 |
+| EU AI Act application timeline — https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai | 2026-12-22 |
 | UAE data protection laws — https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws | 2026-11-30 |
 | California Consumer Privacy Act — https://oag.ca.gov/privacy/ccpa | 2026-11-30 |

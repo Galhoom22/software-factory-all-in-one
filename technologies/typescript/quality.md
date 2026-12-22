@@ -1,6 +1,6 @@
 # TypeScript — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Stack-specific syntax lives in [`best-practices.md`](best-practices.md) and [`typescript-7.0/`](typescript-7.0/README.md). Cross-cutting rules live in factory homes below — **do not duplicate them**; apply them in TypeScript form.
+Works with Ponytail: smallest complete change that still meets this bar. Stack-specific syntax lives in [`best-practices.md`](best-practices.md) and [`typescript-7.1/`](typescript-7.1/README.md). Cross-cutting rules live in factory homes below — **do not duplicate them**; apply them in TypeScript form.
 
 ## 1. Clean Code (always on)
 

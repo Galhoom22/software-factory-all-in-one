@@ -1,7 +1,7 @@
 # Tongyi Lingma (Qoder CN) — agent harness pack
 
 **Pinned slice:** **Tongyi Lingma / Qoder CN** IDE plugins + Qoder CN IDE (checked **2026-12-05** on [Alibaba Cloud Lingma rules](https://help.aliyun.com/en/lingma/rules)).  
-**Official home:** [tongyi.aliyun.com/lingma](https://tongyi.aliyun.com/lingma) · Rules: [EN](https://help.aliyun.com/en/lingma/rules) · [ZH](https://help.aliyun.com/zh/lingma/rules) · Prefer current docs at [docs.qoder.cn](https://docs.qoder.cn) when the help page banners a newer site.
+**Official home:** [lingma.aliyun.com/lingma](https://lingma.aliyun.com/lingma) · Rules: [EN](https://help.aliyun.com/en/lingma/rules) · [ZH](https://help.aliyun.com/zh/lingma/rules) · Prefer current docs at [docs.qoder.cn](https://docs.qoder.cn) when the help page banners a newer site.
 
 **Region note:** Strongest in China / Alibaba Cloud ecosystems. Confirm international availability and model routing on official pages before promising a market.
 
@@ -21,7 +21,7 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 |-------|--------------|---------|
 | Rule settings (EN) | https://help.aliyun.com/en/lingma/rules | 2026-12-05 |
 | Rule settings (ZH) | https://help.aliyun.com/zh/lingma/rules | 2026-12-05 |
-| Tongyi Lingma home | https://tongyi.aliyun.com/lingma | 2026-12-05 |
+| Tongyi Lingma home | https://lingma.aliyun.com/lingma | 2026-12-05 |
 | VS Code changelog (feature floor) | https://help.aliyun.com/en/lingma/changelogs-vscode | 2026-12-05 |
 
 **Minimum versions for project rules (official):** JetBrains plugin **v2.1.5+**, VS Code plugin **v2.5.16+**, Visual Studio plugin **v0.4.4+**, or installed Qoder CN IDE.

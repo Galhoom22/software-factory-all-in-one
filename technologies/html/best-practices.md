@@ -17,7 +17,7 @@ Defaults for agents writing **HTML** under this pack. Grounded in [MDN HTML](htt
 
 ## 3. Forms and trust
 
-- Prefer native form controls + **constraint validation** attributes (`required`, `type`, `pattern`, `min`/`max`, …) before inventing JS-only validation ([Form validation guide](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Form_validation)).
+- Prefer native form controls + **constraint validation** attributes (`required`, `type`, `pattern`, `min`/`max`, …) before inventing JS-only validation ([Form validation guide](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation)).
 - Always associate `<label>` with controls (`for`/`id` or wrapping).
 - Validate again on the server — HTML validation is UX, not a security boundary.
 

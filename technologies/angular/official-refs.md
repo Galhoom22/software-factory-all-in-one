@@ -16,5 +16,5 @@ Re-verify on [angular.dev](https://angular.dev/) when bumping. Prefer these over
 | Accessibility | https://angular.dev/best-practices/a11y | 2026-12-01 |
 | Update guide | https://angular.dev/update-guide | 2026-12-01 |
 
-**Pinned at check:** **22.3.0**.  
+**Pinned at check:** **22.3.4** (npm, 2026-12-22).  
 **Context7 library ID:** not yet verified — resolve on first use and record it here upstream.

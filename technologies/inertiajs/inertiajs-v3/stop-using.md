@@ -1,6 +1,6 @@
 # Inertia.js 3.x — stop using these
 
-Sources: [Upgrade guide for v3.0](https://inertiajs.com/docs/v3/getting-started/upgrade-guide), install docs.
+Sources: [Upgrade guide for v3.0](https://laravel.com/inertia/docs/upgrade-guide), install docs.
 
 **Rule for agents:** do not introduce the left column in new Inertia 3 code.
 

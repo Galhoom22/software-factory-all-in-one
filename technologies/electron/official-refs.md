@@ -17,5 +17,5 @@ Re-verify on [electronjs.org](https://www.electronjs.org/docs/latest/) when bump
 | Code signing | https://www.electronjs.org/docs/latest/tutorial/code-signing | 2026-12-01 |
 | Electron fuses | https://www.electronjs.org/docs/latest/tutorial/fuses | 2026-12-01 |
 
-**Pinned stable at check:** **45.5.0** (2026-11-24).  
+**Pinned stable at check:** **45.8.2** (2026-12-18).  
 **Context7 library ID:** not yet verified — resolve on first use and record it here upstream.

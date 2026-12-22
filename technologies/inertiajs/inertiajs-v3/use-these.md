@@ -1,6 +1,6 @@
 # Inertia.js 3.x — prefer these
 
-Sources: [Introduction](https://inertiajs.com/docs/v3/getting-started/index), [Server-side setup](https://inertiajs.com/docs/v3/installation/server-side-setup), [Client-side setup](https://inertiajs.com/docs/v3/installation/client-side-setup), [Upgrade guide](https://inertiajs.com/docs/v3/getting-started/upgrade-guide).
+Sources: [Introduction](https://laravel.com/inertia/docs/introduction), [Server-side setup](https://laravel.com/inertia/docs/server-side-setup), [Client-side setup](https://laravel.com/inertia/docs/client-side-setup), [Upgrade guide](https://laravel.com/inertia/docs/upgrade-guide).
 
 ## Install / boot
 

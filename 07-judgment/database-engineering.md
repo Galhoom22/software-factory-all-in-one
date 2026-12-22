@@ -30,7 +30,8 @@ Code that passes every test on a small, single-user database and then fails in p
 3. **Fail fast instead of queueing.** Set a short lock timeout for the migration session, so a blocked DDL statement gives up instead of stalling every query queued behind it, and retry it at a quieter time.
 4. **Backfill in batches.** Update a bounded number of rows per transaction, keyed by primary key, resumable and idempotent; never one statement over the whole table in the deploy step.
 5. **Write the way back.** Each migration has a tested rollback or a written forward fix. A migration that destroys data (drop, narrowing type, lossy transform) needs a backup point and owner approval ([`company/backend-engineer`](../company/backend-engineer/README.md) proposes, the owner decides).
-6. **Run migrations in CI** against a clean database on every PR, so a migration that only works on one developer's machine fails before merge.
+6. **Name migrations by timestamp, and never edit one that has merged.** Two branches that both create number 42 collide or run in an unintended order; a UTC timestamp to the second makes that unlikely. A database that already ran a file will not run it again, so a correction is a new migration.
+7. **Run migrations in CI** against a clean database on every PR, so a migration that only works on one developer's machine fails before merge.
 
 ## Transactions and concurrency
 

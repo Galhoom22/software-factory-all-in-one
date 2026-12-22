@@ -71,9 +71,9 @@ Affinity only. A language can serve many surfaces; a product still pins via stac
 | **Symfony** | Web / APIs | ✅ | — |
 | **C# / .NET** | Web APIs, desktop, MAUI, games (Unity C#) | ✅ language + platform | ASP.NET Core + **.NET MAUI** packs; EF Core / Unity still separate |
 | **Swift** | iOS, macOS, watchOS, server | ✅ language + SwiftUI + UIKit + SwiftData | Swift 6.4; UIKit/SwiftData packs for interop and persistence |
-| **Kotlin** | Android, multiplatform, JVM backends | ✅ language + Android + KMP | Kotlin 2.4 (K2); Room/WorkManager packs; Ktor still separate |
+| **Kotlin** | Android, multiplatform, JVM backends | ✅ language + Android + KMP | Kotlin 2.5; Room/WorkManager packs; Ktor still separate |
 | **Dart / Flutter** | Mobile + desktop + web cross | ✅ language + framework | Dart 3.14, Flutter 3.50 |
-| **React Native (Expo)** | iOS + Android (+ web) | ✅ framework | React Native 0.88, Expo SDK 58; opens with the React and TypeScript packs |
+| **React Native (Expo)** | iOS + Android (+ web) | ✅ framework | Expo SDK 58 on React Native 0.88, 0.89 without Expo; opens with the React and TypeScript packs |
 | **Java** | Enterprise back ends, Android legacy | ✅ language | Java 25 LTS; Spring Boot is a separate pack |
 | **Python** | Data, ML, back ends, scripting | ✅ language | Python 3.15; Django and FastAPI are separate packs |
 | **Go** | APIs, CLI, infra | ✅ language | Go 1.27 |

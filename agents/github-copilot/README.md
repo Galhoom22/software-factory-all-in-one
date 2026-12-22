@@ -1,6 +1,6 @@
 # GitHub Copilot — agent harness pack
 
-**Pinned slice:** **GitHub Copilot (IDE + coding agent)** (checked **2026-11-23**).  
+**Pinned slice:** **GitHub Copilot (IDE + coding agent)** (checked **2026-12-22**).  
 **Official home:** [GitHub Copilot docs](https://docs.github.com/en/copilot)
 
 **Region note:** Global (GitHub availability).
@@ -17,12 +17,13 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 
 | Topic | Official URL | Checked |
 |-------|--------------|---------|
-| GitHub Copilot documentation | https://docs.github.com/en/copilot | 2026-11-23 |
-| Copilot coding agent | https://docs.github.com/en/copilot/concepts/about-copilot-coding-agent | 2026-11-23 |
+| GitHub Copilot documentation | https://docs.github.com/en/copilot | 2026-12-22 |
+| Copilot on GitHub (cloud agent, old and new experience) | https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github | 2026-12-22 |
+| Repository instructions | https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions | 2026-12-22 |
 
 ## How to drive it
 
-- **Discovery pointer:** `.github/copilot-instructions.md` (+ optional `.github/instructions/`).
+- **Discovery pointer:** `.github/copilot-instructions.md` (+ optional `.github/instructions/`). Copilot also reads `AGENTS.md`, and the nearest one in the tree wins.
 - **Depth:** **full**. If thin: deepen from official docs before claiming high coverage %.
 
 ## Use these

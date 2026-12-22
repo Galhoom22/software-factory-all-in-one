@@ -22,6 +22,8 @@ Re-verify on [typescriptlang.org/docs](https://www.typescriptlang.org/docs/) whe
 | Project References | https://www.typescriptlang.org/docs/handbook/project-references.html | 2026-11-28 |
 | TypeScript 6.0 release notes | https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html | 2026-11-28 |
 | Announcing TypeScript 7.0 (blog) | https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/ | 2026-11-28 |
-| npm `typescript` | https://www.npmjs.com/package/typescript | 2026-11-28 |
+| Announcing TypeScript 7.1 (blog) | https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/ | 2026-12-22 |
+| npm `typescript` (7.1.2) | https://www.npmjs.com/package/typescript | 2026-12-22 |
+| npm `typescript-eslint` (peer range) | https://www.npmjs.com/package/typescript-eslint | 2026-12-22 |
 
 **Owner source for this pack session:** https://www.typescriptlang.org/docs/

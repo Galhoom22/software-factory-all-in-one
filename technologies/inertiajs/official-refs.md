@@ -1,16 +1,16 @@
 # Inertia.js — official references
 
-Re-verify on [inertiajs.com/docs/v3](https://inertiajs.com/docs/v3/getting-started/index) when bumping. Prefer these over blogs. Docs index: https://inertiajs.com/docs/llms.txt
+Re-verify on [the Inertia docs on laravel.com](https://laravel.com/inertia/docs/introduction) when bumping. Prefer these over blogs. Docs index: https://laravel.com/inertia/docs.md
 
 | Topic | Official URL | Checked |
 |-------|--------------|---------|
-| Introduction (v3) | https://inertiajs.com/docs/v3/getting-started/index | 2026-11-21 |
-| Upgrade guide v3.0 | https://inertiajs.com/docs/v3/getting-started/upgrade-guide | 2026-11-21 |
-| Server-side setup | https://inertiajs.com/docs/v3/installation/server-side-setup | 2026-11-21 |
-| Client-side setup | https://inertiajs.com/docs/v3/installation/client-side-setup | 2026-11-21 |
-| Docs llms index | https://inertiajs.com/docs/llms.txt | 2026-11-21 |
-| Legacy v2 docs | https://inertiajs.com/docs/v2 | 2026-11-21 |
+| Introduction (v3) | https://laravel.com/inertia/docs/introduction | 2026-12-22 |
+| Upgrade guide v3.0 | https://laravel.com/inertia/docs/upgrade-guide | 2026-12-22 |
+| Server-side setup | https://laravel.com/inertia/docs/server-side-setup | 2026-12-22 |
+| Client-side setup | https://laravel.com/inertia/docs/client-side-setup | 2026-12-22 |
+| Docs llms index | https://laravel.com/inertia/docs.md | 2026-12-22 |
+| Legacy v2 docs | https://laravel.com/inertia/docs/2.x | 2026-12-22 |
 
-**Owner source for this pack session:** https://inertiajs.com/docs/v3/getting-started/index
+**Owner source for this pack session:** https://laravel.com/inertia/docs/introduction
 
 ---

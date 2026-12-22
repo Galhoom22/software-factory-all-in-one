@@ -18,8 +18,8 @@ Re-verify on [swift.org](https://www.swift.org/documentation/) when bumping. Pre
 | Swift Testing | https://developer.apple.com/documentation/testing | 2026-12-01 |
 | Migrating a test from XCTest | https://developer.apple.com/documentation/testing/migratingfromxctest | 2026-12-01 |
 | Running tests serially or in parallel | https://developer.apple.com/documentation/testing/parallelization | 2026-12-01 |
-| Xcode 27.2 release notes (bundled Swift and SDKs) | https://developer.apple.com/documentation/xcode-release-notes/xcode-27_2-release-notes | 2026-12-01 |
+| Xcode 27.3 release notes (bundled Swift and SDKs) | https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes | 2026-12-22 |
 | App Store upload requirements | https://developer.apple.com/news/upcoming-requirements/ | 2026-12-01 |
 
-**Pinned stable at check:** **6.4.3** (install page), language release **6.4** (2026-09-15).  
+**Pinned stable at check:** **6.4.4** (install page, 2026-12-22), language release **6.4** (2026-09-15).  
 **Context7 library ID:** not yet verified — resolve on first use and record it here upstream.

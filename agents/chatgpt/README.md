@@ -1,6 +1,6 @@
 # ChatGPT — agent harness pack
 
-**Pinned slice:** **ChatGPT web / app (planning + teaching)** (checked **2026-11-23**).  
+**Pinned slice:** **ChatGPT web / app (planning + teaching)** (checked **2026-12-22**).  
 **Official home:** [chatgpt.com](https://chatgpt.com) · [OpenAI Help](https://help.openai.com/)
 
 **Region note:** Global (OpenAI availability).
@@ -18,8 +18,9 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 
 | Topic | Official URL | Checked |
 |-------|--------------|---------|
-| ChatGPT | https://chatgpt.com | 2026-11-23 |
-| OpenAI Help Center | https://help.openai.com/ | 2026-11-23 |
+| ChatGPT | https://chatgpt.com | 2026-12-22 |
+| ChatGPT and Codex docs | https://learn.chatgpt.com/docs | 2026-12-22 |
+| OpenAI Help Center | https://help.openai.com/ | 2026-12-22 |
 
 ## How to drive it
 

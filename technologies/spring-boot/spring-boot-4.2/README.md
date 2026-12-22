@@ -1,6 +1,6 @@
 # Spring Boot 4.2 — version slice
 
-**Release:** Spring Boot **4.2.0** (current GA) — [releases API](https://api.spring.io/projects/spring-boot/releases)  
+**Release:** Spring Boot **4.2.1** (current GA on 2026-12-22) — [releases API](https://api.spring.io/projects/spring-boot/releases)  
 **Requires:** Java 17+ (up to 27), Spring Framework 7.1.0+, Maven 3.6.3+ — [System requirements](https://docs.spring.io/spring-boot/system-requirements.html)  
 **Checked:** 2026-12-01
 

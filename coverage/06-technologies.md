@@ -27,41 +27,42 @@ Paths under `software-factory-all-in-one/technologies/`.
 | ✅ | JavaScript pack hub | `technologies/javascript/` | **88** | MDN hub + Guide/Reference + quality |
 | ✅ | ECMAScript 2026 slice | `technologies/javascript/javascript-es2026/` | **88** | use / stop / mistakes from MDN + ECMA-262 |
 | ✅ | TypeScript pack hub | `technologies/typescript/` | **88** | typescriptlang.org/docs; Context7 `/websites/typescriptlang` |
-| ✅ | TypeScript 7.0 slice | `technologies/typescript/typescript-7.0/` | **88** | use / stop / mistakes; native tsc; TS 6 side-by-side for API tools |
+| ✅ | TypeScript 7.1 slice | `technologies/typescript/typescript-7.1/` | **88** | use / stop / mistakes; native tsc; new 7.1 API; TS 6 side-by-side for API tools |
 | ✅ | Kotlin pack hub | `technologies/kotlin/` | **88** | kotlinlang.org/docs; Context7 ID to record on first use |
-| ✅ | Kotlin 2.4 slice | `technologies/kotlin/kotlin-2.4/` | **88** | use / stop / mistakes from What's new 2.4 + compatibility guide 2.4; K2 only |
+| ✅ | Kotlin 2.5 slice (2.4 kept for older pins) | `technologies/kotlin/kotlin-2.5/` | **88** | use / stop / mistakes from What's new 2.5 + compatibility guide 2.5; upgrade steps; JDK 17+ |
 | ✅ | HTML pack hub | `technologies/html/` | **88** | MDN HTML + WHATWG Living Standard + quality |
 | ✅ | HTML Living Standard slice | `technologies/html/html-living/` | **88** | use / stop / mistakes from MDN + obsolete.html |
 | ✅ | CSS pack hub | `technologies/css/` | **88** | MDN CSS + Snapshot 2026 + quality |
 | ✅ | CSS Snapshot 2026 slice | `technologies/css/css-2026/` | **88** | use / stop / mistakes from MDN + W3C snapshot |
 | ✅ | Inertia.js pack hub | `technologies/inertiajs/` | **88** | Getting started + install + quality |
-| ✅ | Inertia.js 3.x slice | `technologies/inertiajs/inertiajs-v3/` | **88** | use / stop / mistakes from inertiajs.com/docs/v3 |
+| ✅ | Inertia.js 3.x slice | `technologies/inertiajs/inertiajs-v3/` | **88** | use / stop / mistakes from the official v3 docs, now hosted on laravel.com |
 | ✅ | Vue.js pack hub | `technologies/vue/` | **88** | Introduction + Quick Start + quality |
 | ✅ | Vue 3 slice | `technologies/vue/vue-3/` | **88** | use / stop / mistakes from vuejs.org (3.5.x) |
 | ✅ | React pack hub | `technologies/react/` | **90** | react.dev + quality |
 | ✅ | React 19 slice | `technologies/react/react-19/` | **90** | use / stop / mistakes (npm 19.3.x) |
 | ✅ | Symfony pack hub | `technologies/symfony/` | **88** | Doc hub + setup + official best practices + quality |
-| ✅ | Symfony 8 slice | `technologies/symfony/symfony-8/` | **88** | use / stop / mistakes (8.1 stable; LTS 7.4 noted) |
+| ✅ | Symfony 8 slice | `technologies/symfony/symfony-8/` | **88** | use / stop / mistakes (8.2 stable, 8.1 → 8.2 behaviour changes; LTS 7.4 noted) |
 | ✅ | Next.js pack hub | `technologies/nextjs/` | **92** | nextjs.org/docs + quality |
-| ✅ | Next.js 16 slice | `technologies/nextjs/nextjs-16/` | **92** | App Router; Proxy; npm 16.4.x |
+| ✅ | Next.js 16 slice | `technologies/nextjs/nextjs-16/` | **92** | App Router; Proxy; npm 16.5.x |
 | ✅ | C# pack hub | `technologies/csharp/` | **88** | Learn.microsoft.com csharp; Context7 `/websites/learn_microsoft_en-us_dotnet_csharp` |
 | ✅ | C# 14 version slice | `technologies/csharp/csharp-14/` | **88** | use / stop / mistakes; .NET 10 LTS default; C# 15 noted for net11 |
 | ✅ | .NET pack hub | `technologies/dotnet/` | **88** | Learn.microsoft.com/dotnet; Context7 `/websites/learn_microsoft_en-us_dotnet` |
 | ✅ | .NET 10 version slice | `technologies/dotnet/dotnet-10/` | **88** | LTS TFM; SDK/CLI/host/DI; .NET 11 STS noted |
 | ✅ | Rust pack hub | `technologies/rust/` | **88** | doc.rust-lang.org/stable; Context7 `/rust-lang/rust` |
-| ✅ | Rust 1.100 + edition 2024 slice | `technologies/rust/rust-1.100/` | **88** | use / stop / mistakes; stable 1.100.0; edition 2024 |
+| ✅ | Rust 1.100 + edition 2024 slice | `technologies/rust/rust-1.100/` | **88** | use / stop / mistakes; stable 1.100.1; edition 2024 |
 | ✅ | Swift pack hub | `technologies/swift/` | **88** | swift.org docs + API Design Guidelines; DocC JSON read path noted |
-| ✅ | Swift 6.4 slice | `technologies/swift/swift-6.4/` | **88** | use / stop / mistakes; stable 6.4.3; Swift 6 mode, approachable concurrency |
+| ✅ | Swift 6.4 slice | `technologies/swift/swift-6.4/` | **88** | use / stop / mistakes; stable 6.4.4; Swift 6 mode, approachable concurrency |
 | ✅ | SwiftUI pack hub | `technologies/swiftui/` | **88** | Observation, navigation, HIG, privacy manifest, App Review readiness |
-| ✅ | SwiftUI 27 SDK slice | `technologies/swiftui/swiftui-27/` | **88** | use / stop / mistakes; Xcode 27.2; June 2026 SwiftUI updates |
+| ✅ | SwiftUI 27 SDK slice | `technologies/swiftui/swiftui-27/` | **88** | use / stop / mistakes; Xcode 27.3; June 2026 SwiftUI updates |
 | ✅ | Android pack hub | `technologies/android/` | **88** | Google's architecture recommendations, Compose, security, Play target API |
-| ✅ | Android Compose 1.13 slice | `technologies/android/android-compose-1.13/` | **88** | use / stop / mistakes; BOM 2026.11.01; target API 36 behaviours |
+| ✅ | Android Compose 1.13 slice | `technologies/android/android-compose-1.13/` | **88** | use / stop / mistakes; BOM 2026.12.00; target API 36 behaviours |
 | ✅ | Dart pack hub | `technologies/dart/` | **88** | Effective Dart with its DO/DON'T levels, lint sets, class modifiers |
 | ✅ | Dart 3.14 slice | `technologies/dart/dart-3.14/` | **88** | use / stop / mistakes; primary constructors, dot shorthands, SDK-constraint gating |
 | ✅ | Flutter pack hub | `technologies/flutter/` | **88** | Flutter team's architecture recommendations with levels, performance, accessibility |
 | ✅ | Flutter 3.50 slice | `technologies/flutter/flutter-3.50/` | **88** | use / stop / mistakes; `material_ui` / `cupertino_ui` migration, 3.44–3.50 deprecations |
 | ✅ | React Native pack hub | `technologies/react-native/` | **88** | Framework-first (Expo), New Architecture, performance, security, accessibility |
 | ✅ | React Native 0.88 slice | `technologies/react-native/react-native-0.88/` | **88** | use / stop / mistakes; 0.87 removals, 0.88 deprecations, Expo SDK 58 |
+| ✅ | React Native 0.89 slice | `technologies/react-native/react-native-0.89/` | **88** | use / stop / mistakes; upgrade steps; for apps without Expo and the SDK 59 beta |
 | ✅ | Electron pack hub | `technologies/electron/` | **88** | The 20-item security checklist, process model, IPC, performance, signing and updates |
 | ✅ | Electron 45 slice | `technologies/electron/electron-45/` | **88** | use / stop / mistakes; 45.0 breaking changes, `safeStorage` async move |
 | ✅ | Tauri pack hub | `technologies/tauri/` | **88** | Trust boundary, capabilities and permissions, isolation pattern, CSP, signed updates |
@@ -77,7 +78,7 @@ Paths under `software-factory-all-in-one/technologies/`.
 | ✅ | Java pack hub | `technologies/java/` | **88** | LTS roadmap, final-only features, Oracle secure-coding guidelines |
 | ✅ | Java 25 LTS slice | `technologies/java/java-25/` | **88** | use / stop / mistakes; JDK 21 and 25 finals, JDK 26–27 notes |
 | ✅ | Django pack hub + 6.1 slice | `technologies/django/` | **88** | Deployment checklist, security, ORM optimisation, async, Tasks; 6.1 fetch modes and email deprecations |
-| ✅ | FastAPI pack hub + 0.165 slice | `technologies/fastapi/` | **88** | async vs def threadpool, dependencies, output models, Argon2 + JWT, size limits, 0.x breaking changes |
+| ✅ | FastAPI pack hub + 0.168 slice | `technologies/fastapi/` | **88** | async vs def threadpool, dependencies (including lifespan), output models, Argon2 + JWT, size limits, 0.x breaking changes |
 | ✅ | Spring Boot pack hub + 4.2 slice | `technologies/spring-boot/` | **88** | Java 17–27, Actuator exposure and sanitising, generated-user warning, virtual threads, test slices |
 | ✅ | Angular pack hub + 22 slice | `technologies/angular/` | **88** | Style guide, signals, zoneless default, control flow with track, Signal Forms, sanitisation, CSP and Trusted Types |
 | ✅ | SvelteKit pack hub + 3 slice | `technologies/sveltekit/` | **88** | Svelte 5 runes, server vs universal load, form actions, `$app/env/private`, CSRF and CSP, v3 migration |
@@ -87,7 +88,7 @@ Paths under `software-factory-all-in-one/technologies/`.
 | ✅ | UIKit pack hub + iOS slice | `technologies/uikit/` | **85** | Interop with SwiftUI; code UI over new storyboards |
 | ✅ | SwiftData pack hub + slice | `technologies/swiftdata/` | **85** | @Model / relationships / VersionedSchema migrations |
 | ✅ | .NET MAUI pack hub + 10 slice | `technologies/dotnet-maui/` | **85** | Publish MSIX/APK/AAB/IPA; scope dotnet publish to app project |
-| ✅ | Kotlin Multiplatform pack hub + 2.2 slice | `technologies/kotlin-multiplatform/` | **85** | Shared logic / expect-actual; UI share only with ADR |
+| ✅ | Kotlin Multiplatform pack hub + 2.5 slice (2.2 kept) | `technologies/kotlin-multiplatform/` | **85** | Shared logic / expect-actual; `androidTarget` → `android` move; UI share only with ADR |
 | ✅ | WordPress pack hub + 7.2 slice | `technologies/wordpress/` | **85** | Block, child and classic themes, theme.json version 3 (with version 2 migration notes), block apiVersion 3, Interactivity API, security APIs, plugin and theme review rules, WPCS; right-to-left handling not yet verified |
 | ✅ | Shopify themes pack hub + 2026 slice | `technologies/shopify-themes/` | **85** | Theme architecture, Skeleton theme and CLI, Theme Check, settings, locales, `render` over `include`, Theme Store bars, checkout limits; older-theme migration not yet read |
 | ✅ | Laravel for Go pack hub + 0.x slice | `technologies/laravel-go/` | **85** | Beta (docs 0.x, Go 1.27+); configuration, context, validation, middleware, database, encryption, testing, deployment; no changelog published yet |

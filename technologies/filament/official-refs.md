@@ -10,6 +10,6 @@ Re-verify on [filamentphp.com/docs/5.x](https://filamentphp.com/docs/5.x) when b
 | Resources | https://filamentphp.com/docs/5.x/resources | 2026-11-21 |
 | Widgets | https://filamentphp.com/docs/5.x/widgets | 2026-11-21 |
 | Custom pages | https://filamentphp.com/docs/5.x/navigation/custom-pages | 2026-11-21 |
-| Panels overview | https://filamentphp.com/docs/5.x/panels | 2026-11-21 |
+| Panels overview | https://filamentphp.com/docs/5.x/panel-configuration | 2026-12-22 |
 
 **Owner source for this pack session:** https://filamentphp.com/docs/5.x/getting-started

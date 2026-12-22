@@ -1,6 +1,6 @@
 # Angular — technology pack
 
-**Pinned slice for new work in this pack:** **Angular 22** (current **22.3.0** on [npm](https://www.npmjs.com/package/@angular/core)). From v22 Angular ships **one major release every 12 months** with 4–6 minors, and majors are typically supported for **24 months** ([Release policy](https://angular.dev/reference/releases)). Read the Node.js and TypeScript ranges for the pinned version on [Version compatibility](https://angular.dev/reference/versions). Docs checked **2026-12-01**.  
+**Pinned slice for new work in this pack:** **Angular 22** (current **22.3.4** on [npm](https://www.npmjs.com/package/@angular/core), 2026-12-22). From v22 Angular ships **one major release every 12 months** with 4–6 minors, and majors are typically supported for **24 months** ([Release policy](https://angular.dev/reference/releases)). Read the Node.js and TypeScript ranges for the pinned version on [Version compatibility](https://angular.dev/reference/versions). Docs checked **2026-12-01**.  
 **Official home:** [angular.dev](https://angular.dev/) · [Style guide](https://angular.dev/style-guide) · [Signals](https://angular.dev/guide/signals) · [Zoneless](https://angular.dev/guide/zoneless) · [Security](https://angular.dev/best-practices/security) · [Update guide](https://angular.dev/update-guide)
 
 **Context7:** not connected in the session that created this pack; resolve "Angular" on first use and record the ID upstream.

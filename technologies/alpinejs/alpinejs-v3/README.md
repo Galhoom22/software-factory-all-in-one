@@ -1,7 +1,7 @@
 # Alpine.js 3.x — version slice
 
 **Docs checked:** 2026-11-21  
-**npm latest verified:** 3.17.5  
+**npm latest verified:** 3.17.6 (2026-12-22)  
 **Start tour:** [Start Here](https://alpinejs.dev/start-here)  
 **Install:** [Installation](https://alpinejs.dev/essentials/installation)
 

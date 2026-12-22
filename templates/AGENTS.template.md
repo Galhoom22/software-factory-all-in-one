@@ -32,11 +32,11 @@ This file is the **single rulebook**. Harness-specific files only help discovery
 |---------|-----------|
 | Any / unknown | `docs/AGENT_START.md`, this file, `llms.txt` |
 | Codex (OpenAI) | This file + `.codex/` |
-| Cursor | This file + `.cursor/rules/` |
+| Cursor (now Grok Build) | This file + `.cursor/rules/` |
 | Claude Code | `CLAUDE.md` |
-| Gemini CLI | `GEMINI.md` + `.gemini/settings.json` |
+| Gemini CLI (organization accounts) | `GEMINI.md` + `.gemini/settings.json` |
 | GitHub Copilot | `.github/copilot-instructions.md` + `.github/instructions/` |
-| Windsurf / Cascade | This file + `.windsurf/rules/` |
+| Devin Desktop (formerly Windsurf) | This file + `.windsurf/rules/` |
 
 When adding a new harness: add a thin pointer that points here; do not fork a second rulebook.
 

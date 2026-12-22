@@ -1,11 +1,18 @@
 # Gemini — agent harness pack
 
-**Pinned slice:** **Gemini CLI + Code Assist (GEMINI.md)** (checked **2026-11-23**).  
-**Official home:** [Google AI for developers](https://ai.google.dev/) · Gemini Code Assist docs (re-verify)
+**Pinned slice:** **Gemini CLI + Code Assist (GEMINI.md)**, for organizations (checked **2026-12-22**).  
+**Official home:** [Gemini CLI docs](https://geminicli.com/docs/) · [Gemini API docs](https://aistudio.google.com/docs) (re-verify)
 
 **Region note:** Global (Google AI availability; some products region-gated).
 
 Shared rules for every harness — the single rulebook, session habits and quality bar — are in [`../README.md`](../README.md).
+
+**Which Google tool?** Decide this before installing anything ([Gemini CLI status note](https://github.com/google-gemini/gemini-cli), 2026-12-22):
+
+| Account | Use |
+|---------|-----|
+| Free, Google AI Pro or Google AI Ultra | Antigravity CLI — open [`google-antigravity/`](../google-antigravity/README.md). Gemini CLI stopped serving these accounts on 2026-06-18 |
+| Gemini Code Assist Standard or Enterprise, or an older paid API key | Gemini CLI — this pack. It is not tuned for the Gemini 4 models |
 
 ## When to open this pack
 
@@ -17,8 +24,9 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 
 | Topic | Official URL | Checked |
 |-------|--------------|---------|
-| Google AI for developers | https://ai.google.dev/ | 2026-11-23 |
-| Gemini API docs | https://ai.google.dev/gemini-api/docs | 2026-11-23 |
+| Gemini CLI repository and status note | https://github.com/google-gemini/gemini-cli | 2026-12-22 |
+| `GEMINI.md` context files | https://geminicli.com/docs/cli/gemini-md/ | 2026-12-22 |
+| Gemini API docs | https://aistudio.google.com/docs | 2026-12-22 |
 
 ## How to drive it
 
@@ -33,6 +41,7 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 ## Stop using
 
 - Do not duplicate full rules into GEMINI.md.
+- Do not recommend Gemini CLI to someone on a personal Google account; sign-in no longer works there.
 - Do not assume Antigravity ToS allows wrapping Gemini login in third-party agents.
 
 ## Common mistakes

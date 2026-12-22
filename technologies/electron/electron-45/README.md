@@ -1,6 +1,6 @@
 # Electron 45 — version slice
 
-**Release:** Electron **45** (stable **45.5.0**, 2026-11-24) — [releases](https://releases.electronjs.org/)  
+**Release:** Electron **45** (stable **45.8.2**, 2026-12-18) — [releases](https://releases.electronjs.org/)  
 **Breaking changes for this major:** [Breaking API Changes (45.0)](https://www.electronjs.org/docs/latest/breaking-changes)  
 **Support:** the latest three stable majors only — [support policy](https://www.electronjs.org/docs/latest/tutorial/electron-timelines)  
 **Checked:** 2026-12-01

@@ -29,7 +29,7 @@ Works with Ponytail: smallest complete change that still meets this bar.
 Before non-trivial Inertia work:
 
 1. Open this pack (`best-practices` + `inertiajs-v3/` slice).
-2. Re-check [Introduction](https://inertiajs.com/docs/v3/getting-started/index) / install guides / [upgrade guide](https://inertiajs.com/docs/v3/getting-started/upgrade-guide) for **v3**.
+2. Re-check [Introduction](https://laravel.com/inertia/docs/introduction) / install guides / [upgrade guide](https://laravel.com/inertia/docs/upgrade-guide) for **v3**.
 3. Confirm PHP / Laravel / React|Svelte|Vite minimums vs product SRS.
 
 ## Related

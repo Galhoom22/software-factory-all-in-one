@@ -14,10 +14,10 @@ Re-verify on [MDN CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) and [W3
 | Box model | https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model | 2026-11-21 |
 | Flexbox | https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout | 2026-11-21 |
 | Grid | https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout | 2026-11-21 |
-| Logical properties | https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Logical_properties | 2026-11-21 |
+| Logical properties | https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Logical_properties_and_values | 2026-12-22 |
 | Nesting | https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Nesting | 2026-11-21 |
 | Container queries | https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment | 2026-11-21 |
-| Layout cookbook | https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Layout_cookbook | 2026-11-21 |
+| Layout cookbook | https://developer.mozilla.org/en-US/docs/Web/CSS/How_to/Layout_cookbook | 2026-12-22 |
 | W3C CSS Snapshot 2026 | https://www.w3.org/TR/css-2026/ | 2026-11-21 |
 | W3C CSS overview | https://www.w3.org/Style/CSS/Overview.en.html | 2026-11-21 |
 | W3C CSS Validator | https://jigsaw.w3.org/css-validator/ | 2026-11-21 |

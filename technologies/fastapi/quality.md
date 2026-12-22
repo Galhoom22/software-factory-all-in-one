@@ -1,6 +1,6 @@
 # FastAPI — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Defaults live in [`best-practices.md`](best-practices.md) and [`fastapi-0.165/`](fastapi-0.165/README.md); Python craft lives in [`python/quality.md`](../python/quality.md). Cross-cutting rules live in factory homes below — **do not duplicate them**.
+Works with Ponytail: smallest complete change that still meets this bar. Defaults live in [`best-practices.md`](best-practices.md) and [`fastapi-0.168/`](fastapi-0.168/README.md); Python craft lives in [`python/quality.md`](../python/quality.md). Cross-cutting rules live in factory homes below — **do not duplicate them**.
 
 ## 1. Clean Code (always on)
 

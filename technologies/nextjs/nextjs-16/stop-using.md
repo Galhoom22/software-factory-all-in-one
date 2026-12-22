@@ -9,7 +9,8 @@ Sources: [Docs](https://nextjs.org/docs) (App vs Pages), [Proxy](https://nextjs.
 | Stop using | Use instead |
 |------------|-------------|
 | Next **13/14/15** patterns as “current” without checking | Next **16** docs + this slice |
-| Canary as production pin by habit | Stable **16.4.x** `latest` until product decides |
+| Experimental 16.5 switches in production without an ADR (`goRoutes`, `imgOptSafeMode`, `requestInsights`) | Stable features; try the sandboxed image mode in staging if you self-host and accept images from users ([16.5](https://nextjs.org/blog/next-16-5)) |
+| Canary as production pin by habit | Stable **16.5.x** `latest` until product decides |
 | Node **18** for new Next 16 apps | Node **≥ 20.9** |
 | Create React App beside Next for the same UI | Stay on Next |
 

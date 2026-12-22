@@ -1,6 +1,6 @@
 # Next.js — technology pack
 
-**Pinned slice for new work in this pack:** **Next.js 16.4.x** (major **16**; npm `latest` checked **16.4.6** on 2026-11-23).  
+**Pinned slice for new work in this pack:** **Next.js 16.5.x** (major **16**; npm `latest` checked **16.5.3** on 2026-12-22).  
 **Official home:** [Docs](https://nextjs.org/docs) · [Getting Started](https://nextjs.org/docs/app/getting-started) · [Installation](https://nextjs.org/docs/app/getting-started/installation) · [Upgrading](https://nextjs.org/docs/app/getting-started/upgrading)
 
 **Context7:** `/vercel/next.js` (prefer versioned IDs near **16.x** when available).

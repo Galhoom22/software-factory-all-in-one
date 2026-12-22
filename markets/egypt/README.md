@@ -10,7 +10,7 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 
 ## Market snapshot
 
-- About 96 million internet users, roughly 82 % of the population, and cellular connections equal to about 99 % of the population (DataReportal, *Digital 2025: Egypt*). Usage is overwhelmingly on phones.
+- About 99 million internet users, roughly 82 % of the population, and cellular connections equal to about 107 % of the population at the end of 2026 (DataReportal, *Digital 2027: Egypt*). Usage is overwhelmingly on phones.
 - A young population, the largest Arabic-speaking market, concentrated in Greater Cairo, Alexandria and the Delta; quality of connectivity and logistics drops outside the large cities.
 - The Egyptian pound (EGP) has been devalued repeatedly since 2022; prices in foreign currency feel expensive and change, and price sensitivity is high across most consumer segments.
 - A large informal economy and many people without a bank card, alongside fast growth of mobile wallets and the national instant-payment network.
@@ -122,7 +122,7 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 
 | Source | Checked |
 |--------|---------|
-| DataReportal, *Digital 2025: Egypt* — https://datareportal.com/reports/digital-2025-egypt | 2026-11-30 |
+| DataReportal, *Digital 2027: Egypt* — https://datareportal.com/reports/digital-2027-egypt | 2026-12-22 |
 | Information Technology Industry Development Agency — https://itida.gov.eg/English/Pages/default.aspx | 2026-11-30 |
 
 Also official, not confirmed automatically (the site refused the check or the page did not mention the law); verify before relying: the Central Bank of Egypt (cbe.org.eg), the Personal Data Protection Center, the National Telecom Regulatory Authority, the Egyptian Tax Authority and the Consumer Protection Agency, plus the official gazette text of each law listed above.

@@ -20,5 +20,5 @@ Re-verify on [v2.tauri.app](https://v2.tauri.app/) when bumping. Prefer these ov
 | Migrate from Tauri 1 | https://v2.tauri.app/start/migrate/from-tauri-1/ | 2026-12-01 |
 | Docs source repository | https://github.com/tauri-apps/tauri-docs | 2026-12-01 |
 
-**Pinned at check:** `tauri` **2.13.0**, `@tauri-apps/api` **2.13.0**.  
+**Pinned at check:** `tauri` **2.13.1**, `@tauri-apps/api` **2.13.0** (2026-12-22).  
 **Context7 library ID:** not yet verified — resolve on first use and record it here upstream.

@@ -48,6 +48,8 @@ Visual authority stays with: `PRODUCT.md` · `DESIGN.md` · Impeccable (if used)
 - [ ] What a decision needs is on the same screen, not remembered from an earlier step or gathered from other tabs and dialogs
 - [ ] Domain terms are plain or defined where they appear
 - [ ] The same kind of action looks and behaves the same everywhere
+- [ ] Each status has one name and one color on every screen, badge, filter and message
+- [ ] A "needs you" list or badge counts only what this person can act on; each item leads with its recommended action
 
 ### Data, tables and charts
 
@@ -66,6 +68,7 @@ Visual authority stays with: `PRODUCT.md` · `DESIGN.md` · Impeccable (if used)
 
 - [ ] No emoji as product UI icons — use the locked icon set
 - [ ] At most purposeful motion; respect `prefers-reduced-motion`
+- [ ] Motion that starts by itself and lasts over five seconds has a visible pause, stop or hide control (WCAG 2.2.2); loops stop off screen
 - [ ] No banned AI-slop patterns from `ANTI-SLOP.md`
 
 ### Frames and sanity

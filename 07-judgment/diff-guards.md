@@ -73,7 +73,9 @@ Scan the touched production diff for these **before** calling it done. Classic C
 5. **Each test catches a distinct bug** — if you cannot name the bug no other test catches, delete it.
 6. **Do not re-test the framework** — assert product logic, not that the runner or assertion library works.
 7. **Sacred production regressions** — do not weaken, skip, or delete a regression that protects a shipped bug without an explicit replace that still fails without the fix.
-8. **Project TESTING docs win** — FE/BE TESTING + risk-matched depth ([`verification-engineering.md`](verification-engineering.md)).
+8. **A request for a test names its price and its prize.** State the behavior at risk, a realistic edit that would break it while today's tests stay green, and the smallest test that would catch it. "Line 40 is not covered" is not a finding. One factory reviewed 78 of its findings and saw that 44 were test requests that cost rounds and protected little ([Archon test policy](https://github.com/coleam00/Archon/blob/50d670c6ca1c8fe431aeef0dab83681f20728f03/.archon/factory/policy/tests.md), MIT, checked 2026-12-22). Never relax this for money, permissions, secrets or data loss: a gap there is always a finding.
+9. **Do not pin wording.** A test on the exact text of a log line or message breaks on every edit and guards no behavior. Assert the error code, the state or the effect. Text that a law, a contract or another program depends on is the exception.
+10. **Project TESTING docs win** — FE/BE TESTING + risk-matched depth ([`verification-engineering.md`](verification-engineering.md)).
 
 ## Docs-as-claims
 

@@ -1,6 +1,8 @@
-# React Native 0.88 — version slice
+# React Native 0.88 — version slice (stable Expo)
 
-**Release:** React Native **0.88** (2026-10-19), npm latest **0.88.1** — [release post](https://reactnative.dev/blog/2026/10/19/react-native-0.88): web-based event dispatching, variable fonts (`fontVariationSettings`), `ArrayBuffer` for Java TurboModules, iOS `SceneDelegate` support, experimental Swift Package Manager support, and **no user-facing breaking changes**.  
+> The line for every app on stable **Expo SDK 58**. React Native 0.89 is out; without Expo, open [`react-native-0.89/`](../react-native-0.89/README.md).
+
+**Release:** React Native **0.88** (2026-10-19), last checked patch **0.88.2** (2026-12-07) — [release post](https://reactnative.dev/blog/2026/10/19/react-native-0.88): web-based event dispatching, variable fonts (`fontVariationSettings`), `ArrayBuffer` for Java TurboModules, iOS `SceneDelegate` support, experimental Swift Package Manager support, and **no user-facing breaking changes**.  
 **Previous line's breaking changes:** [React Native 0.87](https://reactnative.dev/blog/2026/08/11/react-native-0.87) — Node.js ≥ 22.13, Kotlin 2.0+ (bundled 2.2.0), `compileSdk` 37, Strict TypeScript API by default, several API removals, AGP 9 support.  
 **With Expo:** SDK **58** ships React Native 0.88 and React 19.3.0 — [Expo SDK versions](https://docs.expo.dev/versions/latest/)  
 **Checked:** 2026-12-01

@@ -4,8 +4,8 @@ Defaults for agents building on the **.NET platform** under this pack. Grounded 
 
 ## 1. Choose the right track
 
-- Prefer **.NET 10 LTS** (`net10.0`) for new products that need a long support window.
-- Use **.NET 11 STS** (`net11.0`) only when the product ADR wants newest features and accepts a shorter support window — re-check [support](https://learn.microsoft.com/en-us/dotnet/core/releases-and-support).
+- Prefer **.NET 10 LTS** (`net10.0`) by default for new products: it has had a year of fixes, and libraries support it widely.
+- Use **.NET 11 STS** (`net11.0`) only when the product ADR needs its features and every library you depend on supports it. Its support ends on the same day as .NET 10 LTS (2028-11-14), so neither choice buys time — re-check [support](https://learn.microsoft.com/en-us/dotnet/core/releases-and-support).
 - Prefer installing the **latest SDK**; it can target older runtimes. Keep apps on monthly **servicing** updates.
 - Prefer modern **.NET** over **.NET Framework** for greenfield (Framework is Windows maintenance).
 

@@ -1,6 +1,6 @@
 # Django — technology pack
 
-**Pinned slice for new work in this pack:** **Django 6.1** (latest **6.1.3**; mainstream support to April 2027, extended support to December 2027 — [Django downloads and supported versions](https://www.djangoproject.com/download/)). **5.2 LTS** stays supported to April 2028. Django 6.1 supports Python 3.12 to 3.15 ([6.1 release notes](https://docs.djangoproject.com/en/6.1/releases/6.1/)). Docs checked **2026-12-01**.  
+**Pinned slice for new work in this pack:** **Django 6.1** (latest **6.1.4**, 2026-12-02; mainstream support to April 2027, extended support to December 2027 — [Django downloads and supported versions](https://www.djangoproject.com/download/)). **5.2 LTS** stays supported to April 2028. Django 6.1 supports Python 3.12 to 3.15 ([6.1 release notes](https://docs.djangoproject.com/en/6.1/releases/6.1/)). Docs checked **2026-12-01**.  
 **Official home:** [Django documentation](https://docs.djangoproject.com/en/6.1/) · [Deployment checklist](https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/) · [Security](https://docs.djangoproject.com/en/6.1/topics/security/) · [Database access optimisation](https://docs.djangoproject.com/en/6.1/topics/db/optimization/) · [Deprecation timeline](https://docs.djangoproject.com/en/6.1/internals/deprecation/)
 
 **Context7:** not connected in the session that created this pack; resolve "Django" on first use and record the ID upstream.
