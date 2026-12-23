@@ -43,3 +43,5 @@ The agent keeps this table current and reports progress from it (`software-facto
 | 5 | Production live | Not reached | |
 
 Progress = milestones reached ÷ all milestones.
+
+The **actor in focus** is the first one whose *implemented* milestone is not reached. An integration test that waits for the owner's call keeps no actor in focus.

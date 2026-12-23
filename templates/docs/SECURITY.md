@@ -57,8 +57,9 @@ Every page, component, endpoint, and job must satisfy this file and [`COMPLIANCE
 |----|------|-------|
 | AU-01 | Session cookies, never tokens in browser storage. | Both |
 | AU-02 | Passwords: at least 15 characters while the password is the only factor; no composition rules (NIST SP 800-63B-4). | Both |
-| AU-03 | Responses never reveal whether an email exists. | Both |
+| AU-03 | Responses never reveal whether an email exists: not in their words, their timing ([OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html)), or a failure that only known addresses can meet, such as a mail service that is down. | Both |
 | AU-04 | Session and auth signing secrets (`APP_KEY`, cookie salts, JWT HMAC, remember-me keys) are non-empty, outside the repo, and rotatable; rotating them invalidates existing sessions — document that side effect and keep an audit entry (no raw secret in logs). Method: factory [`07-judgment/session-secret-rotation.md`](../software-factory-all-in-one/07-judgment/session-secret-rotation.md). | BE |
+| AU-05 | Opening an emailed link changes nothing. It leads to a page where the person presses a button, because mail filters open links on their own ([RFC 9110 §9.2.1](https://www.rfc-editor.org/rfc/rfc9110#section-9.2.1), [RFC 8058 §1](https://www.rfc-editor.org/rfc/rfc8058#section-1)). | Both |
 
 ## 5. Input, Output, and Injection (IV)
 
@@ -66,6 +67,7 @@ Every page, component, endpoint, and job must satisfy this file and [`COMPLIANCE
 |----|------|-------|
 | IV-01 | Validate every request on the server; client validation is for usability only. | Both |
 | IV-02 | On any error, keep the user's input on screen and save nothing partial. | Both |
+| IV-03 | Text one person types stays plain text wherever another person reads it, emails included: no link, image or formatting of theirs works. | Both |
 
 ## 6. File Uploads (FU)
 
@@ -102,7 +104,7 @@ Upload parsing for AI ingest also follows §6 (content type by bytes, size caps 
 |----|------|-------|
 | SC-01 | Commit lock files and install with the lock file in CI. | Both |
 | SC-02 | Run dependency audits in CI; fix critical and high findings before release. | Both |
-| SC-03 | Enable dependency update alerts; keep each framework on the latest release of its version line. | Both |
+| SC-03 | In every repository that installs packages, turn on the host's dependency alerts **and** keep a weekly update file (`.github/dependabot.yml`): alerts can learn of an advisory weeks late. CI checks that the file exists and does not ignore everything; whoever adds an `ignore` rule checks that the rules together still let updates through. Keep each framework on the latest release of its version line. | Both |
 
 ## 10. Browser Security and Headers (HD)
 

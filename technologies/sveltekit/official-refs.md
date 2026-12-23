@@ -20,5 +20,5 @@ Re-verify on [svelte.dev](https://svelte.dev/docs) when bumping. Prefer these ov
 | `$effect` | https://svelte.dev/docs/svelte/$effect | 2026-12-01 |
 | Svelte 5 migration guide | https://svelte.dev/docs/svelte/v5-migration-guide | 2026-12-01 |
 
-**Pinned at check:** `@sveltejs/kit` **3.6.0**, `svelte` **5.63.0** (npm, 2026-12-22).  
+**Pinned at check:** `@sveltejs/kit` **3.7.0**, `svelte` **5.63.0** (npm, 2026-12-23).  
 **Context7 library IDs:** not yet verified — resolve on first use and record them here upstream.

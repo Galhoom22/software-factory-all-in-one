@@ -8,7 +8,7 @@ Fill this once per product studio. Treat the planning + FE/BE work as a **small 
 |-------|--------|
 | Product | {{PRODUCT}} |
 | North-star goal (measurable) | {{COMPANY_GOAL}} |
-| Current actor in focus | {{CURRENT_ACTOR}} |
+| Actor in focus | See [`DELIVERY.md`](DELIVERY.md) § 5 Progress |
 
 Every implementation day and Story must stay traceable to this goal (goal ancestry).
 

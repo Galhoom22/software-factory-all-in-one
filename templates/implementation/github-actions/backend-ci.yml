@@ -45,6 +45,17 @@ jobs:
       - name: Tests
         run: php artisan test
 
+      - name: Dependency audit
+        run: composer audit
+
+      # Alerts can learn of an advisory weeks late; the weekly update file brings the fix anyway.
+      # A rule that ignores every package ("*") may hold back majors only. It needs test(): after ==, yq reads "*" as any name.
+      - name: Weekly Composer update file is in place
+        run: |
+          yq -e 'select(.version == 2) | .updates[]
+            | select(.package-ecosystem == "composer" and ([.directory, .directories[]] | any_c(. == "/")) and .schedule.interval == "weekly" and .open-pull-requests-limit != 0)
+            | select([.ignore[] | select((.dependency-name | test("^[*]+$")) and (.versions != null or (.update-types | join(",")) != "version-update:semver-major"))] | length == 0)' .github/dependabot.yml
+
       # Always-current API packs (OpenAPI → Postman/Insomnia/Apidog). Skip until docs/api-clients/ exists.
       - name: Setup Node
         if: hashFiles('docs/api-clients/inventory.json') != ''
@@ -71,8 +82,9 @@ jobs:
         if: hashFiles('docker/Dockerfile') != ''
         run: docker build -f docker/Dockerfile -t app:ci .
 
-      # Copy templates/implementation/docker/smoke-image.sh to docker/: no baked .env/tests/dev deps,
-      # `composer check-platform-reqs --no-dev`, and the riskiest runtime binary as the runtime user.
+      # Copy software-factory-all-in-one/templates/implementation/docker/ to docker/: no baked .env/tests/dev deps,
+      # `composer check-platform-reqs --no-dev`, the riskiest runtime binary as the runtime user, and no
+      # start on packages from another lock file.
       - name: Image smoke
         if: hashFiles('docker/Dockerfile') != ''
         run: docker run --rm app:ci sh docker/smoke-image.sh

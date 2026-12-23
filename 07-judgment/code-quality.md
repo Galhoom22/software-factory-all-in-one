@@ -43,7 +43,7 @@ Open a pack when its rule is in play for the change (a new module → SOLID and 
 ## Before you write (non-trivial change)
 
 1. **State the behaviour** in one or two sentences and list the edge cases (empty, one, many, huge, duplicate, concurrent, unauthorised, malformed, failure of a dependency).
-2. **Find the home** — which module owns this concern? Extend it the way the surrounding code does; do not invent a new layer for one call site.
+2. **Find the home** — which module owns this concern? Extend it the way the surrounding code does; do not invent a new layer for one call site. When that code does the job in more than one way, choose with [`codebase-health.md`](codebase-health.md) § 1: the most common way is not always the approved one.
 3. **Choose the smallest design** that is correct on those edge cases (Ponytail): existing helper → standard library → installed dependency → a few clear lines → new abstraction only with a written reason ([`design-patterns.md`](design-patterns.md)).
 4. **Write or update the test first** when the behaviour is new or a bug is being fixed.
 

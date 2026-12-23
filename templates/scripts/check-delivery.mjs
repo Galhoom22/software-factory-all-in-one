@@ -131,6 +131,22 @@ for (const f of agentFacing) {
   }
 }
 
+/** Who is in focus changes as the work moves on, so these files link to its one home and never name the actor. */
+const toItsHome = String.raw`[\s*_]*(?:see )?\[(?:[^\]\n]*DELIVERY\.md[^\]\n]*|(?:§ ?)?(?:\d+\.? )?Progress(?: table| section)?)\]\([^)\n]*DELIVERY\.md`;
+const namedActor = new RegExp(String.raw`\bcurrent actor\b[^.\n[]{0,12}[=:(](?!${toItsHome}|[\s*_]*(?:see )?\`?docs/DELIVERY\.md)|\bactor\b[^.\n]{0,30}\((?:currently|today)\b|(?!(?<=Implementation Priorities )\(current actor\)\s*$)\((?:the )?(?:current|next) actor\b|(?<!\b(?:pick|choose|start|to|for|before) the )\bnext actor[,;] |\bnext actor[\s*_]*[:=](?!${toItsHome}|[\s*_]*(?:see )?\`?docs/DELIVERY\.md)[\s*_]*(?=[\w[])|\|[\s*_]*current actor[\s*_]*\|(?!${toItsHome}|[\s*_]*(?:see )?\`?docs/DELIVERY\.md)|(?<!\bfor the )\bactors? in focus(?:\W*\||[\s*_]*[:=])(?!${toItsHome}|[\s*_]*(?:$|(?:see )?\`?docs/DELIVERY\.md))`, "i");
+/** The progress table is that home: the one place that names the actors. */
+const outsideProgress = (text) => text.replace(/^## (?:\d+\. )?Progress\b[\s\S]*?(?=^##? |(?![\s\S]))/m, "");
+const progressProbe = "## 4. Order\nBuyer (next actor)\n## 5. Progress\n| 2 | Seller (current actor) |\n";
+const namedProbe = ["Seller is the next actor, followed by Buyer.", "**Next actor:** Seller", "### Seller: next actor, in design", "### Seller — the next actor, in design", "## Implementation Priorities (Next Actor: Seller)", "## Implementation Priorities (Current Actor: Buyer)", "| Current actor | Buyer |", "| **Current actor** | Buyer |", "weaken the current actor (buyer).", "Current actor = buyer.", "## 5. Current Actor Features (Buyer)", "one **actor** at a time (currently the buyer)", "pick the next actor (today: the buyer)", "### Seller (next actor)", "### Seller — next actor, in design", "| **Actor in focus** | Buyer |", "Actor in focus: Buyer", "**Actors in focus:** Buyer and seller", "| Actor in focus | Buyer ([why](docs/DECISIONS.md)) |", "**Current actor:** [Buyer](docs/DELIVERY.md)"];
+const pointerProbe = "Actor in focus: docs/DELIVERY.md. Work one actor at a time (who is in focus now: docs/DELIVERY.md). The next actor's screens wait; finish the current actor first. **Current actor:** [`DELIVERY.md`](docs/DELIVERY.md). | Actor in focus | See [docs/DELIVERY.md](docs/DELIVERY.md) | **Current actor:** [Progress](docs/DELIVERY.md#5-progress) | Actor in focus | [§ 5 Progress](DELIVERY.md) | Actor in focus: [Progress table](docs/DELIVERY.md#5-progress)";
+if (namedProbe.some((text) => !namedActor.test(text)) || namedActor.test(pointerProbe) || namedActor.test("Actors in focus:") || namedActor.test("Next actor: see [Progress](docs/DELIVERY.md)") || namedActor.test("Next actor: docs/DELIVERY.md") || namedActor.test("Current actor: docs/DELIVERY.md") || namedActor.test("## 14. Implementation Priorities (Current Actor)") || namedActor.test("After finishing the current actor, pick the next actor, then build its screens.") || namedActor.test("| Current actor | docs/DELIVERY.md |") || namedActor.test("For the actor in focus: finish every screen before moving on.")) fail("check-delivery self-test failed (named actor)");
+if (outsideProgress(`${progressProbe}## 6. After\nend`) !== "## 4. Order\nBuyer (next actor)\n## 6. After\nend" || !outsideProgress(`${progressProbe}# Appendix\nBuyer (next actor)`).endsWith("# Appendix\nBuyer (next actor)") || outsideProgress(progressProbe) !== "## 4. Order\nBuyer (next actor)\n") fail("check-delivery self-test failed (progress section)");
+for (const f of [...agentFacing, ".codex/scripts/session-start.mjs", "requirements.md", "README.md", "docs/PRD.md", "docs/SRS.md", "docs/STUDIO_ORG.md"]) {
+  const text = existsSync(join(root, f)) ? read(f) : "";
+  const line = (f === "docs/DELIVERY.md" ? outsideProgress(text) : text).split(/\r?\n/).find((l) => namedActor.test(l));
+  if (line) fail(`${f} names the actor in focus; link to docs/DELIVERY.md § 5 Progress instead: ${line.trim().slice(0, 120)}`);
+}
+
 const playbook = read("software-factory-all-in-one/02-DELIVERY.md");
 if (!playbook.includes("There is no MVP delivery mode")) {
   fail("software-factory-all-in-one/02-DELIVERY.md must state there is no MVP delivery mode");

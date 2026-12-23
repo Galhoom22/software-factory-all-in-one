@@ -133,6 +133,8 @@ Use with [`00-USAGE.md`](00-USAGE.md). Prefer this over asking the user to pick 
 
 > Run `npm run crawl` on a production build and Lighthouse on the main screens; fix every finding.
 
+> Audit this repository's code for technical debt, read-only, with `software-factory-all-in-one/07-judgment/codebase-health.md` § 2. Width: <touched files, one pattern, or whole repository>. Change nothing, start from a clean tree, and show that `HEAD` is the same and `git status` empty before and after. Look first for what an agent would copy. Give one row for each finding with its proof, the smallest fix and the risk, mark what you cannot prove as unproven, and stop. I choose what gets fixed.
+
 > Score the repository out of 100 as a planning repository with a prototype. List concrete findings only, then fix them until none remain.
 
 ## Context window (during any long session)

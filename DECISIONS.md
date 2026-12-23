@@ -1,6 +1,6 @@
 # Decisions — Software Factory All-in-One
 
-Why the kit is shaped the way it is. Lightweight ADRs in the same format the kit asks products to use ([`templates/docs/DECISIONS.md`](templates/docs/DECISIONS.md)). Cite them as `SF-NN`; the structure gate fails on any cited ID that is not defined here. Never edit an accepted decision — add a new one that supersedes it.
+Why the kit is shaped the way it is. Lightweight ADRs in the same format the kit asks products to use ([`templates/docs/DECISIONS.md`](templates/docs/DECISIONS.md)). Cite them as `SF-NN`; the structure gate fails on any cited ID that is not defined here. Never edit an accepted decision — add a new one that supersedes it. Every decision has its row in the index below; the integrity gate compares both.
 
 Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit decisions never use that prefix.
 
@@ -24,6 +24,53 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 | SF-14 | Forever generic, public, contributions upstream; vendored copies are read-only | Accepted |
 | SF-15 | Gates are zero-dependency, check-only and probe-tested | Accepted |
 | SF-16 | Releases follow SemVer from a vendored copy's point of view; tags never move | Accepted |
+| SF-17 | API client import packs derived from the contract | Accepted |
+| SF-18 | On-demand GoF design-pattern library | Accepted |
+| SF-19 | Public kit discoverability (SEO + GEO craft on the OSS home) | Accepted |
+| SF-20 | On-demand software architecture patterns library | Accepted |
+| SF-21 | English-only documentation language (kit) | Accepted |
+| SF-22 | On-demand system design library | Accepted |
+| SF-23 | On-demand human-language (locale) craft library | Accepted |
+| SF-24 | On-demand company role playbooks | Accepted |
+| SF-25 | One file per library pack | Accepted |
+| SF-26 | Best-home placement and reachability | Accepted |
+| SF-27 | The reader is the AI agent | Accepted |
+| SF-28 | First-contact tour | Accepted |
+| SF-29 | Most important actor first, UI-only prototype in one run, planning kept separate | Accepted |
+| SF-30 | Advise, adapt, and run each ask to the end | Accepted |
+| SF-31 | Progress the person can feel | Accepted |
+| SF-32 | Motivation lives in the conversation; artifacts stay professional | Accepted |
+| SF-33 | Payment gateways are chosen by market, from dated, verified facts | Accepted |
+| SF-34 | Business domains are classified early and loaded on demand | Accepted |
+| SF-35 | Every launch market gets a fit, legal and ethics check with a plain warning | Accepted |
+| SF-36 | One always-on, stack-neutral code-quality bar with on-demand topic packs | Accepted |
+| SF-37 | Nothing enters the kit without a trusted, relevant and current source | Accepted |
+| SF-38 | Data protection by design, a breach playbook and a full risk register | Accepted |
+| SF-39 | An actor is one complete scope, never split into phases | Accepted |
+| SF-40 | Freelance client projects: one workflow, platform packs and project-kind packs that grow with every listing | Accepted |
+| SF-41 | Everything in the kit stays inside the hosting platform's policies | Accepted |
+| SF-42 | Professionalism is a one-way ratchet | Accepted |
+| SF-43 | Autonomous CodeRabbit-to-Claude review failover fails closed and binds every verdict to head SHA | Accepted |
+| SF-44 | Review never stalls: failover keeps quality | Accepted |
+| SF-45 | Finished branches are deleted when their purpose is done | Accepted |
+| SF-46 | Finished PRs close and the repo stays clean | Accepted |
+| SF-47 | Absorb BMAD Method craft as lean instructions + change sizing (judgment only) | Accepted |
+| SF-48 | Absorb review-skills debate + babysit craft (judgment only) | Accepted |
+| SF-49 | Delete owner-handed absorb source folders before Done | Accepted |
+| SF-50 | Deepen agent-delegation judgment from delegate-skills (judgment only) | Accepted |
+| SF-51 | Absorb migratestore craft as application configuration migration (judgment only) | Accepted |
+| SF-52 | Absorb guard-skills craft as reactive diff guards (judgment only) | Accepted |
+| SF-53 | Absorb salt-shaker craft as session-secret rotation (judgment only) | Accepted |
+| SF-54 | Deepen Arabic pack with mixed Arabic–Latin bidi display craft | Accepted |
+| SF-55 | Deepen AI engineering with live/record/replay and locale-eval craft | Accepted |
+| SF-56 | Zero-dependency kit CLI preferred over raw seed invocations | Accepted |
+| SF-57 | Local MCP server for on-demand factory routing | Accepted |
+| SF-58 | Routing manifest and entry-file token budgets | Accepted |
+| SF-59 | Kit npm releases use Trusted Publishing (OIDC) | Accepted |
+| SF-60 | Engineering Execution Hub template and durable hub delegation | Accepted |
+| SF-61 | The Engineer is a role that can rotate between AI tools | Accepted |
+| SF-62 | Ideas come in, expression stays original, and a gate proves it | Accepted |
+| SF-63 | Existing code is evidence, not authority, and an audit never fixes | Accepted |
 
 ## Decisions
 
@@ -437,6 +484,16 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** Ship a zero-dependency stdio MCP server at `mcp/server.mjs` with tools `factory_route_task`, `factory_get_guide` and `factory_check_gate`. Config snippets live in harness packs. The server is optional; `ARCHITECTURE.md` remains the text router when MCP is off.
 - **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
 - **Related:** SF-03, SF-27, SF-56, SF-58.
+
+### SF-63 Existing code is evidence, not authority, and an audit never fixes
+
+- **Date:** 2026-12-23
+- **Status:** Accepted
+- **Context:** Agents copy the code they read. The kit said to write "the way the surrounding code does", and had no answer when that code does one job in several ways, no safe method to look for debt, and no step that finds the example behind a mistake that keeps coming back. A longer instruction does not help while the wrong example stays in the repository.
+- **Decision:** [`07-judgment/codebase-health.md`](07-judgment/codebase-health.md) is the home. A written decision, an enforced rule and the pinned version's documentation outrank the most common pattern. An audit is read-only, asked for, as narrow as the question, and reports only what it can prove. The owner chooses what is fixed, and each fix is its own task that keeps behavior and weakens no test. A repeated mistake is traced to the source that taught it.
+- **Rejected:** a register of approved patterns (a second home that goes stale; the decision log, linters and tests already hold them), debt scores (false precision), audits on a timer (cost without a question), a new CI gate that guesses whether a test was weakened (diff-guards and review already look for it), and a separate report template (one table in the guide is enough).
+- **Consequences:** ✅ Agents can explain which example they followed. ✅ Finding debt cannot turn into an unapproved rewrite. ❌ Proving that code is dead or a difference is accidental takes judgment, so some findings stay "unproven".
+- **Related:** SF-18, SF-37, SF-42.
 
 ### SF-62 Ideas come in, expression stays original, and a gate proves it
 

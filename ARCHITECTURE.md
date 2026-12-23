@@ -112,7 +112,7 @@ Then pass the **weak-agent test** before committing: the § 1 route row for the 
 |--------|--------|---------|
 | [`check-forever-generic.mjs`](scripts/check-forever-generic.mjs) | No mailboxes, secret-shaped tokens, private page URLs or user paths | Kit CI, maintainer sync |
 | [`check-originality.mjs`](scripts/check-originality.mjs) | No third-party licence notices or "copied / adapted from" credits; every image, font or binary has provenance; with `--against <folders>`, no sentence copied verbatim from a source being absorbed (SF-62) | Kit CI, npm publish, absorptions |
-| [`check-content-integrity.mjs`](scripts/check-content-integrity.mjs) | No tool artifacts written back; tables render on GitHub; links and anchors resolve | Kit CI, maintainer sync, seeded repos (`--product`) |
+| [`check-content-integrity.mjs`](scripts/check-content-integrity.mjs) | No tool artifacts written back; tables render on GitHub; links and anchors resolve; a decision log's index is complete | Kit CI, maintainer sync, seeded repos (`--product`) |
 | [`check-routing-manifest.mjs`](scripts/check-routing-manifest.mjs) | `routing-manifest.json` matches a fresh build; every indexed path exists (SF-58) | Kit CI |
 | [`check-token-budget.mjs`](scripts/check-token-budget.mjs) | Core entry files stay under Load-on-Demand token ceilings (SF-58) | Kit CI |
 | [`check-cli.mjs`](scripts/check-cli.mjs) | CLI help/init dry-run/doctor; the MCP server over spec stdio framing (one JSON message per line), version negotiation, `tools/list` and routing (SF-56 / SF-57) | Kit CI |
