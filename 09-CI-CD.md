@@ -33,7 +33,7 @@ Local tests catch most bugs. **GitHub Actions** catches “works on my machine,�
 | Layer | Where | Job |
 |-------|-------|-----|
 | **Planning CI** | Planning repository | Docs/rails intact, secret scan, prototype build/tests when `project-ui/` exists. Template: [`templates/.github/workflows/ci.yml`](templates/.github/workflows/ci.yml). |
-| **Implementation CI** | FE and BE repositories | Lint/format, unit/feature tests, secret scan, dependency audit as needed. Skeletons: [`templates/implementation/github-actions/`](templates/implementation/github-actions/). **Ship CI workflows first; leave deploy jobs commented or in a separate file until Phase B.** |
+| **Implementation CI** | FE and BE repositories | Lint/format, unit/feature tests, secret scan, dependency audit, weekly update file. Skeletons: [`templates/implementation/github-actions/`](templates/implementation/github-actions/). **Ship CI workflows first; leave deploy jobs commented or in a separate file until Phase B.** |
 | **CD** | Same FE/BE repos + host (e.g. Forge) | **Phase B+ only.** After CI green on `main`: auto-deploy **staging**; **production** only via manual approved workflow. Never deploy from a laptop. Rules live in product `docs/DEPLOYMENT.md` (DR-01 / DR-02). |
 
 ## Principles (do not weaken)
@@ -54,7 +54,7 @@ Minimum jobs (grow with the product):
 
 - Secret scan (e.g. gitleaks CLI).
 - Required docs exist; governing rules / delivery / agent-discovery / scope scripts.
-- **Automation (always):** `software-factory-all-in-one/scripts/check-content-integrity.mjs --root . --product` (table rendering, link resolution, no tool artifacts), `software-factory-all-in-one/scripts/check-requirements-activation.mjs` (factory wiring), and `scripts/check-planning-entry.mjs` (when root `my-project-requirements.md` exists, enforce agent activation rules and print planning progress; skip cleanly when the entry file is absent). The kit's own Factory CI exercises all three in freshly seeded repositories through `scripts/check-seed.mjs`.
+- **Automation (always):** `software-factory-all-in-one/scripts/check-content-integrity.mjs --root . --product` (table rendering, link resolution, a complete decision index, no tool artifacts), `software-factory-all-in-one/scripts/check-requirements-activation.mjs` (factory wiring), and `scripts/check-planning-entry.mjs` (when root `my-project-requirements.md` exists, enforce agent activation rules and print planning progress; skip cleanly when the entry file is absent). The kit's own Factory CI exercises all three in freshly seeded repositories through `scripts/check-seed.mjs`.
 - When `project-ui/` exists: install, lint, tests, build, UI anti-pattern detect.
 
 Agents: run the same scripts locally before every push; watch the Actions run after push; fix red CI in the same session.
@@ -64,7 +64,7 @@ Agents: run the same scripts locally before every push; watch the Actions run af
 ### Backend (typical Laravel)
 
 - Checkout → setup PHP (**version from `composer.lock` / platform pins**, not memorized “latest”) → `composer install` → app key for testing → format check (e.g. Pint `--test`) → `php artisan test` (or Pest).
-- **When the repo ships a container image** (a `Dockerfile` or Compose file): a separate `docker-image` job builds it from the PR and smokes it (no `.env`, tests or dev dependencies inside; `composer check-platform-reqs --no-dev`; the riskiest binary working as the runtime user). The test job's setup action has extensions the image may lack, so a green test job never proves the image builds. Template: `docker-image` in [`templates/implementation/github-actions/backend-ci.yml`](templates/implementation/github-actions/backend-ci.yml).
+- **When the repo ships a container image** (a `Dockerfile` or Compose file): a separate `docker-image` job builds it from the PR and smokes it (no `.env`, tests or dev dependencies inside; `composer check-platform-reqs --no-dev`; the riskiest binary working as the runtime user; when Compose mounts the code, no start on packages from another lock file). The test job's setup action has extensions the image may lack, so a green test job never proves the image builds. Template: `docker-image` in [`templates/implementation/github-actions/backend-ci.yml`](templates/implementation/github-actions/backend-ci.yml).
 - Prefer the same DB driver the test suite already uses in CI (often SQLite `:memory:` via `phpunit.xml`) so PRs stay fast. Use Compose Postgres in CI only when tests require it (pgvector features need Postgres or a documented fallback).
 - Optional later: static analysis, `composer audit`.
 - Format locally before push — a red Pint/prettier gate is a closeout failure, not a surprise.
@@ -82,7 +82,7 @@ Agents: run the same scripts locally before every push; watch the Actions run af
 - Fail the job on test failure; do not `continue-on-error` for the merge gate.
 - **Payments:** fake the provider in CI by default. If a sandbox is required, use a **CI-only** sandbox (never shared with local, never live keys). Cover bad webhook signatures and duplicate event ids when billing is in scope.
 
-Copy the YAML under [`templates/implementation/github-actions/`](templates/implementation/github-actions/) into each FE/BE repo’s `.github/workflows/`, then pin SHAs and match the stack versions. **Start with `backend-ci.yml` / `frontend-ci.yml` only (Phase A).** Add staging/production from `ci-with-staging-deploy.yml` / `deploy-production.yml` only when entering Phase B/C.
+Copy the YAML under [`templates/implementation/github-actions/`](templates/implementation/github-actions/) into each FE/BE repo’s `.github/workflows/`, then pin SHAs and match the stack versions. **Start with `backend-ci.yml` / `frontend-ci.yml` and the weekly update file they check for (Phase A, steps in the folder's [README](templates/implementation/github-actions/README.md)).** Add staging/production from `ci-with-staging-deploy.yml` / `deploy-production.yml` only when entering Phase B/C.
 
 ## CD (continuous delivery)
 

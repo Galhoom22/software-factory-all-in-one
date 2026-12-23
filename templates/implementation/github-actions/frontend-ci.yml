@@ -32,6 +32,17 @@ jobs:
       - name: Install
         run: npm ci
 
+      - name: Dependency audit
+        run: npm audit --audit-level=high --include=dev
+
+      # Alerts can learn of an advisory weeks late; the weekly update file brings the fix anyway.
+      # A rule that ignores every package ("*") may hold back majors only. It needs test(): after ==, yq reads "*" as any name.
+      - name: Weekly npm update file is in place
+        run: |
+          yq -e 'select(.version == 2) | .updates[]
+            | select(.package-ecosystem == "npm" and ([.directory, .directories[]] | any_c(. == "/")) and .schedule.interval == "weekly" and .open-pull-requests-limit != 0)
+            | select([.ignore[] | select((.dependency-name | test("^[*]+$")) and (.versions != null or (.update-types | join(",")) != "version-update:semver-major"))] | length == 0)' .github/dependabot.yml
+
       - name: Lint
         run: npm run lint
 

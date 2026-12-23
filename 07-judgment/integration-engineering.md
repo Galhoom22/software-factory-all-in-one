@@ -36,11 +36,11 @@ Run before coding and again before Done:
 4. **Adapter** — One module/client owns mapping; product code talks to our interface, not raw partner shapes everywhere.
 5. **Auth & secrets** — Server-only credentials; rotate path; least privilege; never `NEXT_PUBLIC_` for secrets.
 6. **Idempotency & unknown** — State-changing calls: idempotency key (or equivalent); timeouts are **unknown**, not automatic failure ([`enterprise-system-design.md`](enterprise-system-design.md)).
-7. **Retries** — Only retryable error classes; bounded backoff; same key after ambiguous timeout; no blind hammering.
-8. **Webhooks / async** — Verify signatures; dedupe by event id; reconcile with poll/status when delivery is at-least-once.
+7. **Retries** — Only retryable error classes; bounded backoff over minutes, because attempts within a second all meet the same outage; same key after ambiguous timeout; no blind hammering.
+8. **Webhooks / async** — Verify signatures; dedupe by event id; reconcile with poll/status when delivery is at-least-once. A message of ours that waits before it leaves is checked again at that moment: its link, date, record and the reader's choice still hold.
 9. **Fallback / degrade** — What happens when the partner is down? Feature flag or clear user error — not silent corruption.
 10. **Observability** — Correlate our request id with partner ids; log safe metadata (no secrets/PII dumps).
-11. **Test evidence** — Sandbox or fake in CI; contract/integration test for the critical path; staging smoke when phase requires ([`verification-engineering.md`](verification-engineering.md)).
+11. **Test evidence** — Sandbox or fake in CI, and one test with the partner unreachable; contract/integration test for the critical path; staging smoke when phase requires ([`verification-engineering.md`](verification-engineering.md)).
 12. **Change control** — Breaking partner or house-API changes need version story + consumer note (sibling/FE handoff).
 
 ## Day workflow hook

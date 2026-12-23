@@ -15,6 +15,8 @@ Visual authority stays with: `PRODUCT.md` · `DESIGN.md` · Impeccable (if used)
 - [ ] Meaningful icons and control borders reach 3:1 against what is next to them
 - [ ] Sticky headers, banners and overlays never hide the focused control
 - [ ] Every drag action has a single-click and a keyboard alternative
+- [ ] A box that scrolls on its own, such as a wide table or a tall preview, takes keyboard focus and has a name: `tabindex="0"`, a role and a label (WCAG 2.1.1)
+- [ ] No box that scrolls is hidden from screen readers while it is in use (a closed dialog, or the page behind an open one, stays hidden and out of the Tab order); inside it, hide only a decorative picture or content that is not in use, such as a closed panel, and give a picture that carries meaning its text alternative. The Tab key can stop on such a box anyway ([Chrome](https://developer.chrome.com/blog/keyboard-focusable-scrollers)), and a hidden stop says nothing (WCAG 4.1.2, [W3C](https://www.w3.org/WAI/standards-guidelines/act/rules/6cfa84/); both checked 2026-12-22)
 - [ ] Sign-in allows password managers and paste (one-time codes included); no puzzle-only step
 - [ ] Icon-only controls have an accessible name and announce pressed / expanded / selected state; decorative icons next to text are hidden from assistive tech
 - [ ] Dialogs move focus in on open, keep Tab inside, close on Escape and return focus to the opener

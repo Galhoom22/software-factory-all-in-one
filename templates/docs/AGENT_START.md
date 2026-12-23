@@ -1,6 +1,6 @@
 # Agent start (any AI)
 
-<!-- Copied to docs/AGENT_START.md by scripts/seed.mjs. Replace {{PRODUCT}}, {{CURRENT_ACTOR}} and {{REPLY_LANGUAGE}} (the language AGENTS.md sets). Use plain path names (no relative Markdown links) in this file. -->
+<!-- Copied to docs/AGENT_START.md by scripts/seed.mjs. Replace {{PRODUCT}} and {{REPLY_LANGUAGE}} (the language AGENTS.md sets). Use plain path names (no relative Markdown links) in this file. -->
 
 Read this file first if you are new to this repository. Then obey `AGENTS.md` in full. Platform-specific files (`.cursor/`, `.codex/`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.windsurf/`) only help discovery — they never replace `AGENTS.md`.
 
@@ -20,7 +20,7 @@ Read this file first if you are new to this repository. Then obey `AGENTS.md` in
 ## Hard rails (never break these)
 
 1. Do **not** add application code outside `project-ui/`.
-2. **There is no MVP delivery mode.** Actor-loop only: `docs/DELIVERY.md`. Finish the **current actor** ({{CURRENT_ACTOR}}) to production quality; do not stub or weaken it. Historical “MVP” wording in old decisions is not permission to ship incomplete work.
+2. **There is no MVP delivery mode.** Actor-loop only: `docs/DELIVERY.md`. Finish the **actor in focus** (`docs/DELIVERY.md` § 5 Progress shows which one) to production quality; do not stub or weaken it. Historical “MVP” wording in old decisions is not permission to ship incomplete work.
 3. Reply in **{{REPLY_LANGUAGE}}** (the language `AGENTS.md` sets).
 4. **Candor:** refuse/advise when an ask would lower professionalism (`OWNER_STANDING` § Candor).
 5. Never commit secrets, `.env` files, or **real** personal data.

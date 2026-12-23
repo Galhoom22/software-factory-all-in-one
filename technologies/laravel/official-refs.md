@@ -18,6 +18,9 @@ Re-verify on [laravel.com/docs](https://laravel.com/docs) when bumping. Prefer t
 | Queues | https://laravel.com/docs/13.x/queues | 2026-11-21 |
 | Sanctum | https://laravel.com/docs/13.x/sanctum | 2026-11-21 |
 | CORS (`config:publish cors`) | https://laravel.com/docs/13.x/routing#cors | 2026-11-30 |
+| Mail (Markdown escaping of user text) | https://laravel.com/docs/13.x/mail | 2026-12-22 |
+| CommonMark 0.31.2, HTML blocks (text that Markdown leaves alone) | https://spec.commonmark.org/0.31.2/#html-blocks | 2026-12-22 |
+| Signed URLs (what an expired link shows) | https://laravel.com/docs/13.x/urls#signed-urls | 2026-12-22 |
 | Email verification (listener auto-registered) | https://laravel.com/docs/13.x/verification | 2026-11-30 |
 | Localization (`lang:publish`) | https://laravel.com/docs/13.x/localization | 2026-11-30 |
 | HTTP tests | https://laravel.com/docs/13.x/http-tests | 2026-11-21 |

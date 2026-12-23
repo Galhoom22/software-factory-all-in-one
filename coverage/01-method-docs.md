@@ -53,6 +53,7 @@ Legend: ✅ / ⚠️ / ❌ · % per [`README.md`](README.md) rubric. Paths are u
 | ✅ | AI engineering | `07-judgment/ai-engineering.md` | **94** | Det/prob seam, admission, golden eval, practice level; dual-mode classical+AI; live/record/replay, injectable clock, locale evals |
 | ✅ | Agent delegation | `07-judgment/delegation.md` | **94** | Orchestrator→implementer: brief shape, gates, implementer sweep, multi-task queues, fleet consent; never vendor skill trees |
 | ✅ | Lean always-on agent instructions | `07-judgment/lean-agent-instructions.md` | **90** | Earn-a-place; no bloated AGENTS maps; trigger pointers | — |
+| ✅ | Codebase health (existing code as context, read-only debt audit) | `07-judgment/codebase-health.md` | **85** | Which pattern to follow when several exist; proof before a finding; audit apart from fix; repeated mistake traced to its source | Grows with the first product audit |
 | ✅ | Change sizing / delivery routes | `07-judgment/change-sizing.md` | **90** | Smallest safe route; one capability; human marks Done; goal-blind recon | — |
 | ✅ | Agent skills operating bar | `07-judgment/agent-skills.md` | **90** | Assumptions, thin slices, five-axis review; vet-before-install table (hidden directives, invisible text, excess agency, unpinned fetches) | Not a vendored skills OS |
 | ✅ | Threat modeling | `07-judgment/threat-modeling.md` + FEATURE module + `08` gate 12 | **88** | Four questions; STRIDE per touched boundary; abuse-case tests; depth by risk | — |
@@ -86,7 +87,7 @@ Legend: ✅ / ⚠️ / ❌ · % per [`README.md`](README.md) rubric. Paths are u
 | ✅ | Factory self-check scripts | `scripts/check-requirements-activation.mjs`, `scripts/check-seed.mjs` (runs the seeded `check-planning-entry.mjs`) | **92** | CI + local |
 | ✅ | Seed + smoke test | `scripts/seed.mjs`, `scripts/check-seed.mjs` | **92** | Fresh / activated / in-place / updated products (including hub and requirement owners) plus Scenarios F–H (`prove-test`, `review-failover`, `check-api-clients`); seeded repos pass their own gates on every change |
 | ✅ | Factory CI workflow | `.github/workflows/ci.yml` | **90** | Every gate + seed smoke test on each push and pull request |
-| ✅ | Content-integrity gate | `scripts/check-content-integrity.mjs` | **90** | Tool-artifact markers, GitHub table shape, links/anchors; kit + planning CI |
+| ✅ | Content-integrity gate | `scripts/check-content-integrity.mjs` | **90** | Tool-artifact markers, GitHub table shape, links/anchors, decision index; kit + planning CI |
 | ✅ | Excellence north star | `EXCELLENCE.md` | **95** | Ratchet + **why** (speed×quality single reference; vibe + professional) |
 | ✅ | Studio as a company | `07-judgment/studio-company.md` + `templates/docs/STUDIO_ORG.md` | **90** | Org seats; Paperclip judgment |
 | ✅ | Competitor recon / clean-room | `07-judgment/competitor-recon.md` | **88** | Matrix + evidence gaps; no clone OS |

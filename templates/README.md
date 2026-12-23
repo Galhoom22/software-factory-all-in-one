@@ -78,10 +78,12 @@ Planning repository for **{{PRODUCT}}**: {{ONE_LINE}}.
 
 One actor at a time, each finished from start to end before the next; no actor is split into phases.
 
-| Actor | Scope | Status |
-|-------|-------|--------|
-| {{CURRENT_ACTOR}} | requirements.md §7 | In progress |
-| {{NEXT_ACTOR}} | requirements.md §8 | Waiting its turn |
+| Actor | Scope |
+|-------|-------|
+| {{CURRENT_ACTOR}} | requirements.md §7 |
+| {{NEXT_ACTOR}} | requirements.md §8 |
+
+What each actor has reached: [`docs/DELIVERY.md`](docs/DELIVERY.md) § 5 Progress.
 
 ## License
 
