@@ -4,6 +4,28 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-24
+
+**The gates stop guessing.** The two checks that ask "does CI really run this?" accept one plain shape of workflow and explain whatever they refuse. A product seeded from the template stays green. What to do after the update:
+
+1. **Prototype CI:** when you take `scripts/check-scope.mjs` again, take `scripts/workflow-steps.mjs` with it; neither works with the older version of the other. The prototype steps of the template's `ci.yml` pass as they are. Steps of your own count when the workflow starts on every push or every pull request that touches `project-ui/` (a branch filter has to name `main` or `master`), the job and the step carry no condition, the step names its folder in `working-directory`, and its script is one plain command on each line. A matrix, a called workflow, `cd project-ui`, `--prefix project-ui`, `&&`, arguments behind a script's name (`npm test -- --run`), task runners such as `turbo` and `paths-ignore` counted before and no longer do; the message names the file and what to change.
+2. **Doctor:** it reads the workflows by the same rule, so it may name a gate that your CI runs in another shape. Give that gate a step of its own, as in the template.
+
+### Added
+
+- `technologies/rust/rust-1.101/`: the slice for Rust 1.101, released on 2026-12-24. New advice: `trim-paths` takes most of the build machine's paths out of a shipped binary, and `std::vec::from_elem` is on its way out. The 1.100 slice stays, marked as the previous line.
+
+### Changed
+
+- `templates/scripts/workflow-steps.mjs` and `check-scope.mjs` (SF-68): instead of working out what GitHub does with a workflow, they accept the shape they can judge for certain. An unknown case is now refused with its reason; before, it could pass as checked. A paths filter has to let all of `project-ui/` through, so no list of files is compared any more. A script counts by the program it starts (`"test": "eslint ."` tests nothing), and one that joins its commands with anything but `&&` counts for nothing.
+- `doctor`: when no workflow runs a gate, it says what stands in the way. A gate that runs only its `--self-test` no longer counts as run.
+
+### Fixed
+
+- `check-scope.mjs` added up checks that no single event brings: tests on a pull request and the build on a push. One of the two events now has to bring all four. It also took a workflow for `develop` alone for one that guards the default branch, and a job that checks out another `ref` for one that tests the change.
+- `check-scope.mjs` and `doctor` passed a step in which `npm test && npm run build` stood above another command. The shell goes on after such a line, so failing tests left the step green. They also passed `set +e` or `exit 0` before the checks, a shell of one's own without a stop at failures, and PowerShell, which reports only the last command.
+- `templates/scripts/check-planning-entry.mjs`: a comment that nothing closes hides its text up to the end of the file, so an entry file with only `<!-- your idea` in it says nothing yet. The gate took it for an idea.
+
 ## [3.0.0] - 2026-12-24
 
 **The kit works like an engine.** Agents find the right guide when they ask in plain words, at a fraction of the reading, and where the library ends they research the subject and work it by the same method. The `npx` commands work the way people type them, refuse what they do not understand, and never carry private files along. It is a major version ([SF-16](DECISIONS.md#sf-16-releases-and-immutable-tags)) because two checks below can turn a green product red. What such a product does after the update:
@@ -1474,7 +1496,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v3.0.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v3.1.0...HEAD
+[3.1.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v3.1.0
 [3.0.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v3.0.0
 [2.55.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.55.0
 [2.54.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.54.0

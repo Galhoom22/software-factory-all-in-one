@@ -72,6 +72,7 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 | SF-62 | Ideas come in, expression stays original, and a gate proves it | Accepted |
 | SF-63 | Existing code is evidence, not authority, and an audit never fixes | Accepted |
 | SF-64 | Routing is measured in the words people use, and a weak match says so | Accepted |
+| SF-68 | A gate that judges another tool's file accepts a few plain shapes and refuses the rest | Accepted |
 | SF-67 | The owner agrees once before an agent posts on the public factory | Accepted |
 | SF-66 | A handed-over source folder is deleted only when it is proved to be a copy | Accepted |
 | SF-65 | The kit is the engine: where its library ends, the agent researches and the method still drives | Accepted |
@@ -484,6 +485,16 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** Ship a zero-dependency stdio MCP server at `mcp/server.mjs` with tools `factory_route_task`, `factory_get_guide` and `factory_check_gate`. Config snippets live in harness packs. The server is optional; `ARCHITECTURE.md` remains the text router when MCP is off.
 - **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
 - **Related:** SF-03, SF-27, SF-56, SF-58.
+
+### SF-68 A gate that judges another tool's file accepts a few plain shapes and refuses the rest
+
+- **Date:** 2026-12-24
+- **Status:** Accepted
+- **Context:** `check-scope.mjs` and `doctor` ask whether a workflow really runs a check. Their reader imitated GitHub: matrices, called workflows, variables, subshells, path patterns. Four independent audits each found another case that it read wrongly, and a case read wrongly let an unchecked prototype pass.
+- **Decision:** The reader (`templates/scripts/workflow-steps.mjs`) counts only what stands in one plain shape, the shape of the template's `ci.yml`. Everything else counts as not run, and the message names the file, the reason and the accepted shape. So a gap in the reader costs a product one clear edit and never hides a missing check. The same rule holds for every later gate that reads a file whose real reader is another program.
+- **Rejected:** one more case per finding (no end to it), a full YAML and shell parser (a dependency in every product, and it still would not know what GitHub does with the result), and asking GitHub itself (needs a token and a pushed commit).
+- **Consequences:** ✅ Less code, and an unknown case is refused by design. ❌ A workflow that works in another shape has to be rewritten before it counts. The gate finds a CI that was left unfinished. It knows the program that a script starts, not each of its options, and it does not ask whether a job would succeed, because a job that fails shows itself. What a tool's own settings switch off, what somebody else's action does to the code, and an author who deceives the gate on purpose, are matters for review.
+- **Related:** SF-42.
 
 ### SF-67 The owner agrees once before an agent posts on the public factory
 

@@ -7,11 +7,11 @@ Re-verify on [doc.rust-lang.org/stable](https://doc.rust-lang.org/stable/) when 
 | Rust Documentation hub (stable) | https://doc.rust-lang.org/stable/ | 2026-11-23 |
 | The Rust Programming Language (the book) | https://doc.rust-lang.org/stable/book/ | 2026-11-23 |
 | Rust By Example | https://doc.rust-lang.org/stable/rust-by-example/ | 2026-11-23 |
-| Standard library (`std`) | https://doc.rust-lang.org/stable/std/ | 2026-11-23 |
-| Release notes / version history | https://doc.rust-lang.org/stable/releases.html | 2026-11-23 |
+| Standard library (`std`) | https://doc.rust-lang.org/stable/std/ | 2026-12-24 |
+| Release notes / version history | https://doc.rust-lang.org/stable/releases.html | 2026-12-24 |
 | Edition Guide | https://doc.rust-lang.org/stable/edition-guide/ | 2026-11-23 |
 | Creating a new project (edition default) | https://doc.rust-lang.org/stable/edition-guide/editions/creating-a-new-project.html | 2026-11-23 |
-| The Cargo Book | https://doc.rust-lang.org/stable/cargo/ | 2026-11-23 |
+| The Cargo Book | https://doc.rust-lang.org/stable/cargo/ | 2026-12-24 |
 | The rustc Book | https://doc.rust-lang.org/stable/rustc/ | 2026-11-23 |
 | The rustdoc Book | https://doc.rust-lang.org/stable/rustdoc/ | 2026-11-23 |
 | The Clippy Book | https://doc.rust-lang.org/stable/clippy/ | 2026-11-23 |
@@ -24,5 +24,5 @@ Re-verify on [doc.rust-lang.org/stable](https://doc.rust-lang.org/stable/) when 
 | rust-lang.org (product overview) | https://www.rust-lang.org/ | 2026-11-23 |
 
 **Owner source for this pack session:** https://doc.rust-lang.org/stable/  
-**Pinned stable toolchain at check:** **1.100.1** (2026-11-27) — confirm on Release notes before bumping.  
+**Pinned stable toolchain at check:** **1.101.0** (2026-12-24) — confirm on Release notes before bumping.  
 **Context7 library ID:** `/rust-lang/rust`

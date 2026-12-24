@@ -77,7 +77,7 @@ Affinity only. A language can serve many surfaces; a product still pins via stac
 | **Java** | Enterprise back ends, Android legacy | ✅ language | Java 25 LTS; Spring Boot is a separate pack |
 | **Python** | Data, ML, back ends, scripting | ✅ language | Python 3.15; Django and FastAPI are separate packs |
 | **Go** | APIs, CLI, infra | ✅ language | Go 1.27 |
-| **Rust** | CLI, systems, Tauri, WASM, embedded | ✅ language | Stable 1.100 + edition 2024; framework crates still separate packs |
+| **Rust** | CLI, systems, Tauri, WASM, embedded | ✅ language | Stable 1.101 + edition 2024; framework crates still separate packs |
 | **C / C++** | Native, games, embedded, OS | ❌ | Low studio priority unless product needs it |
 | **Ruby / Elixir / Scala / …** | Various | ❌ | Add on demand (owner pastes official docs) |
 
