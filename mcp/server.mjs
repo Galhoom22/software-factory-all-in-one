@@ -9,11 +9,15 @@ import fs from "node:fs";
 import path from "node:path";
 import readline from "node:readline";
 import { fileURLToPath } from "node:url";
+import { LIST, readList } from "../scripts/kit-files.mjs";
 
 const KIT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MANIFEST_PATH = path.join(KIT, "routing-manifest.json");
 const KIT_VERSION = JSON.parse(fs.readFileSync(path.join(KIT, "package.json"), "utf8")).version;
-// Handshake revisions this tools-only server speaks, newest first (MCP lifecycle: echo the client's if supported).
+// Two eras of MCP. Since this revision every request names its version in _meta and there is no handshake.
+const MODERN_VERSION = "2026-07-28";
+const META = "io.modelcontextprotocol/";
+// Before it, a client opened with initialize. These are the revisions spoken that way, newest first (echo the client's if supported).
 const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 let negotiated = PROTOCOL_VERSIONS[0]; // until initialize says otherwise
 
@@ -30,6 +34,18 @@ const STAGE_FILES = {
   "09": "09-CI-CD.md",
 };
 
+/** The sections that say when a stage is done, by the start of their headings; a step of 01 carries its own "Done" line. A heading that is gone is an error, not a shorter gate. */
+const GATES = {
+  "00": ["Quick checklist"],
+  "01": [],
+  "02": ["The only loop", "An actor is one complete scope", "Design the actor's UI in one run", "Going to production", "After production", "Production bar"],
+  "03": ["Rules for Both Tracks", "State Checklist", "Checks", "Screen Workflow", "What It Must Show"],
+  "04": ["Checklist", "Quality gate", "7. Verification", "8. Review & CI", "10. Definition of Done"],
+  "08": ["Always on", "Lesson capture", "Closeout", "Review in this pipeline", "Final reply shape"],
+  "09": ["Principles (do not weaken)", "Planning repository CI", "Backend", "Frontend", "Shared on every implementation PR", "CD (", "Foundations before the first production release", "Day closeout", "API readiness by environment", "Agent checklist"],
+};
+
+// What the guides link to and an agent may read: the packs, the templates and the kit's own documents at the root.
 const ALLOWED_ROOTS = [
   "07-judgment",
   "technologies",
@@ -45,11 +61,14 @@ const ALLOWED_ROOTS = [
   "freelance",
   "coverage",
   "mcp",
+  "templates",
+  "examples",
+  "scripts",
 ];
 
 function loadManifest() {
   if (!fs.existsSync(MANIFEST_PATH)) {
-    return { generated_at: null, entries: [] };
+    throw new Error("routing-manifest.json is missing, so this copy of the kit is incomplete. Restore it with: npx software-factory-all-in-one@latest update --in-place");
   }
   return JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
 }
@@ -70,85 +89,250 @@ function textResult(text, isError = false) {
 // "deployment", and ".net" still finds "asp.net" but not "api.example.net".
 // shortcut: a punctuation-led trigger accepts a 1–3 letter prefix ("asp", "vb"), so a bare
 // "foo.net" still matches; list such prefixes explicitly if that ever misroutes.
-function mentions(hay, needle, whole = needle.length <= 4) {
+// A phrase whose last word has one or two letters ends whole too: "log in" is not in "log inventory".
+function mentions(hay, needle, whole = needle.length <= 4 || / [a-z0-9]{1,2}$/.test(needle)) {
   const esc = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const start = /^[a-z0-9]/.test(needle) ? "(^|[^a-z0-9])" : "(^|[^a-z0-9.])(?:[a-z]{1,3})?";
   const end = whole ? "(?:s|es)?(?![a-z0-9])" : "";
   return new RegExp(`${start}${esc}${end}`).test(hay);
 }
 
+/** A plural trigger also fires on its singular: "seats" finds "seat". Words such as "css", "status" and "redis" are no plurals. */
+const mentionsOne = (hay, needle) => /^[a-z]{2,}[^\W_siuw]s$/.test(needle) && mentions(hay, needle.slice(0, -1), true);
+
+/**
+ * What makes a change sensitive, whatever guide its other words rank first: who gets in, what someone pays, whose data it is.
+ * Each kind brings the guide that knows it, and all of them the "Security- or money-sensitive change" row of ARCHITECTURE.md § 1.
+ */
+const PEOPLE = String.raw`(?:customer|user|patient|employee|member|subscriber|client|candidate|applicant|student|pupil|guest|donor|tenant|resident|driver|contact|lead|visitor|buyer|seller|staff|people|person|child|children|kid|account holder|teacher|parent|teammate|colleague|coworker)(?:'s|s'|s)?`;
+const SENSITIVE = [
+  ["07-judgment/threat-modeling.md", new RegExp(String.raw`\b(?:hid(?:e|es|ing|den) (?:[\w'-]+ ){1,5}from (?!(?:[\w-]+ ){0,2}(?:pages?|screens?|menus?|headers?|footers?|search|sitemaps?|google|mobile|phones?|views?|navigation|nav|sidebars?|urls?|lists?|tables?|home\w*|dashboards?|sites?|websites?|apps?)\b)|oauth ?2?|oidc|openid|saml|ldap|sso|single sign[- ]on|passkeys?|webauthn|mfa|multi-factor|otps?|one-time (?:codes?|passwords?)|magic links?|jwts?|(?:access|api|bearer|refresh|session) tokens?|auth|authn|authz|authenticat\w*|authori[sz]\w*|(?:sign|log)(?:s|ed|ged|ing|ging)?[- ]?(?:(?:in|up)s?\b(?! (?:sheets?|books?))|ons?\b(?! (?:the|a) )|outs?\b(?! (?:the|a|all|to|every) ))|two[- ](?:step|factor)|2fa|age (?:check|gate|verification)|verify (?:\w+(?:'s?)? ){1,3}(?:age|identity)|(?:private|secret|shareable|sharing|invite) links?|(?:manage|share|link|merge|own) (?:\w+(?:'s?)? ){0,2}accounts?|captcha|remember me|(?:stay|keep (?:me|users?|them|people)) (?:signed|logged) in|secret keys?|private keys?|signing keys?|permissions?|access (?:rights?|levels?|control|requests?)|guest access|(?:ban|suspend|block|deactivat|reactivat|invit|impersonat)\w* (?:an? |the |another |other |new )?(?:${PEOPLE}|friends?|accounts?)|(?:accounts?|profiles?) for (?:(?:our|the|my|all|new|other|every|each) )*(?:${PEOPLE}|minors|teens?|teenagers)|(?:kids'?|children's|child) accounts?|(?:my|your|his|her|their|card|door|security) pins?(?! (?:to|on|board))|pin codes?|(?:private|public|visible|hidden|restricted|read-only) (?:to|from) |(?:hide|show)\w* .* (?:for|from|to) (?:guests?|visitors?|members?|admins?|staff|strangers|anonymous)|(?:account|user) types?|only (?:\w+ ){1,3}(?:can|may|should|could) (?:see|view|read|edit|open|access|delete|remove|change|approve|download|export))\b`)],
+  ["07-judgment/payments.md", /\b(?:payments?|checkout|billing|money|free trials?|(?:multiple|multi|several|different|local|foreign)[- ]?currenc(?:y|ies)|donat\w*|crypto(?:currenc(?:y|ies))?|bitcoin|auctions?|(?:split|pay|settle)\w* (?:the |a |their |my |your )?bills?|(?:affiliate|referral) (?:\w+ )?(?:program(?:me)?s?|rewards?|links?|fees?)|cash(?! flow)|payroll|salar(?:y|ies)|wages?|earnings|payouts?|commissions?|(?:employee|staff|worker|driver|seller) (?:compensation|bonus(?:es)?|pay)|compensation (?:plans?|packages?|changes?)|(?:chang|updat|set|rais|lower|edit|increas|decreas|reduc|calculat|recalculat|comput|round|import|correct|convert|adjust|appl|add|fix|waiv)\w*\b.*\b(?:prices?|pricing|fees?|tax(?:es)?|vat|discounts?|account balances?|wallet balances?|currenc(?:y|ies)|exchange rates?|(?:order|cart|invoice|basket|grand) totals?)|gift cards?|store credit|loyalty points|deposits?|down payments?|instal?lments?|escrow|payouts?|cards? (?:is|was|are|were|gets?|got) (?:declined|refused|rejected|expired)|declined (?:cards?|payments?)|purchases?|receipts?|vouchers?|refunds?|ibans?|bank (?:accounts?|details|transfers?)|card (?:numbers?|details)|(?:wallet|account|outstanding|remaining) balances?|(?:free )?trial (?:period|ends?)|cash on delivery|tipping|tips? (?:options?|jars?|amounts?|(?:for|to) (?:the |a |an )?(?:driver|waiter|staff|courier|seller|creator)s?))\b/],
+  ["07-judgment/data-protection.md", new RegExp(String.raw`\b(?:${PEOPLE} (?:personal |private |full |home |email |mailing |contact |billing |shipping |search |browsing |order |purchase |medical |exam |test |first |last )*(?:names?|grades?|results?|e-?mails?|e-?mail addresses|phones?|phone numbers?|address(?:es)?|data|details|records?|lists?|profiles?|locations?|birthdays?|birth dates?|info|information|photos?|documents?|histor(?:y|ies))|(?:grades?|results?|records?|data|details|names?|photos?|address(?:es)?|profiles?|documents?|locations?) of (?:(?:the|their|our|your|my|all|other|every|each) )*${PEOPLE}|(?:e-?mail|home|postal|mailing|street|delivery|billing|shipping|residential|ip) address(?:es)?|(?:phone|mobile|telephone|whatsapp) numbers?|dates? of birth|birth ?da(?:y|te)s?|full names?|(?:my|your|his|her|their|our customers') (?:e-?mails?|address(?:es)?|profiles?|data|accounts?)|(?<!\bon )(?:my|your|his|her|their|our customers') phones?|(?:my|your|his|her|their|our|live|current|precise|exact|gps|real-time) (?:current |live |exact )?locations?|(?:private|direct) messages?|(?:chats?|messages|messaging) (?:between|with) |(?:phone|video|voice) calls?|record\w* (?:\w+ )?(?:calls?|conversations?)|(?:marketing|promotional) (?:e-?mails?|messages?|sms)|newsletters?|cookies? (?:consent|banners?|notices?|polic(?:y|ies)|settings?|tracking)|(?:tracking|session|third-party|login) cookies?|(?:google |web |visitor |user )analytics|chat histor(?:y|ies)|selfies?|personal(?:ly identifiable)? (?:data|details|info|information|records?|files?|documents?)|(?:upload|stor|pars|shar|delet|collect|read)\w*\b.*\b(?:cvs?|resumes?|contracts?(?! tests?)|signatures?|medical \w+|health \w+)|(?:export|import|download|shar|sync|migrat|copy|copi|scrap|collect|stor|track|anonymi[sz]|merg|delet|eras|sell)\w*\b.*\b${PEOPLE}(?! (?:interface|stor(?:y|ies)|guide|manual|experience|settings?|preferences?|components?|librar(?:y|ies)|code|side))|(?:blood|lab|dna|genetic|medical|drug) (?:tests?|results?|records?|reports?|histor(?:y|ies))|prescriptions?|passports?|national ids?|id cards?|social security|ssns?|biometric\w*|(?:face|facial|voice|iris) (?:recognition|scans?|scanning|id|login|unlock)|fingerprints?|gps|geofenc\w*|kyc|geolocation|locations? (?:track|shar)\w*|(?:track|shar|record|follow)\w* (?:the |a |every )?(?:location|whereabouts)s?|hipaa|ccpa)\b`)],
+];
+
+/** The company role a task is asked in: "as a product manager, …", "you are our QA engineer", "Frontend developer: …". A user story ("As a … I want") names a reader of the product. */
+const LEVEL = String.raw`(?:(?:an?|the|our|my|senior|lead|principal|staff|experienced|expert) )*`;
+const ROLES = [
+  ["product-manager", "product (?:manager|owner|lead)|pm"],
+  ["business-analyst", "(?:business|systems?|business systems?) analyst"],
+  ["ux-ui-designer", "(?:ux|ui|ux/ui|ui/ux|product|web|interaction|visual) designer|designer"],
+  ["software-architect", "(?:(?:software|solutions?|systems?|technical|cloud) )?architect"],
+  ["frontend-engineer", "(?:front[- ]?end|ui|react|web) (?:engineer|developer|dev)"],
+  ["backend-engineer", "(?:back[- ]?end|api|server) (?:engineer|developer|dev)"],
+  ["devops-engineer", "(?:devops|cloud|platform|infrastructure|site reliability) (?:engineer|developer|expert|specialist)|devops|sre"],
+  ["qa-engineer", "(?:qa|test|quality|quality assurance|test automation) (?:engineer|lead|analyst|specialist)|(?:software )?tester|qa"],
+  ["security-engineer", "(?:(?:app|application|information|cyber) ?)?security (?:engineer|expert|specialist|analyst|auditor|reviewer)|pen(?:etration)?[- ]?tester"],
+  ["growth-marketer", "(?:(?:growth|product|digital|content) )?marketer|(?:growth|marketing) (?:manager|lead|specialist|expert)"],
+  ["customer-success", "(?:customer (?:success|support|service)|support) (?:manager|agent|lead|specialist|representative|engineer)"],
+  ["finance-legal", "lawyer|legal (?:counsel|advis[eo]r)|accountant|(?:finance|financial) (?:manager|analyst|advis[eo]r)|cfo|(?:finance|financial|legal) director|head of (?:finance|legal)"],
+].map(([slug, names]) => [slug, new RegExp(String.raw`(?:\b(?:as|like|be|you are|you're|role of|role:|play|playing) ${LEVEL}(?:${names})\b|^\s*(?:${names})\s*[:,–—-] )(?!,? *(?:i|we) (?:want|need|can|could|should|would))`)]);
+
+/** Words that every application has a use for. They support a match and never make one: "add search to the orders page" is no SEO task. */
+const EVERYDAY = new Set(("account actions activity again allowed always answers asked based basics batch before behind better build building business category chain change changelog channels check choosing claim clean client clients collection comments company complete content context core country current customer customise data day decision decisions description design designing different domain domains education effects email exist existing extensions fields figures filters first fresh goals growing growth help home https human image images import improvement instructions intake items job jobs language large launch layer lessons level library line listing looks machine manager market measured media message method mobile modern multi network notes one operations order output outside owner package packages page pages paths person personal phone platform practices preparing prevent primary product professionalism project projects property proposal public quality quick reads release remember reply request requests review roles rounds rules running sales screen search selection separate service session settings settle shipping ships show site sites skill skills social software something stage standard start state states steps stock store stores stories studio subscriber success support system systems table tables team template templates text themes things time tool tools travel trigger unclear united upload user users view visual web window works writes writing written wrong").split(" "));
+
+/** Patterns named with an ordinary word: "prices in the visitor's currency" asks for no Visitor pattern. */
+const ORDINARY_NAMES = new Set(["bridge", "builder", "command", "communication", "mediator", "state", "strategy", "visitor"]);
+
+/** Words find a route, only the reader knows the meaning: each answer names the routes that the words did not bring, with what makes them necessary. */
+const ALSO_IF = {
+  prototype: "it designs or changes a screen that exists only as a clickable design in the planning repository",
+  prototype_bug: "it repairs such a screen (these two sections, in place of the whole implementation day)",
+  sensitive: "it changes who gets in or who sees what, what somebody pays or gets, or anything kept about a person",
+  implement: "it changes or repairs the code of an application, whatever words describe the fault",
+  cicd: "it builds, tests or publishes automatically, or puts a version in front of users",
+  plan: "it starts a new product",
+};
+
+/** "Leave closed" in ARCHITECTURE.md § 1: a task on one of these routes alone gets none of these files, whatever words it shares with them. */
+const CLOSED = {
+  plan: /^(?:04-|08-|coverage\/)/,
+  prototype: /^(?:08-|09-)/,
+  prototype_bug: /^(?:08-|09-|technologies\/)/,
+  implement: /^(?:01-|03-|coverage\/)/,
+  cicd: /^0[1-3]-/,
+};
+
 function routeTask(args) {
-  const task = String(args.task_description || args.task || "").toLowerCase();
+  if (![args.task_description, args.task].some((words) => typeof words === "string" && words.trim())) return textResult('factory_route_task needs task_description: the task in plain words, such as "add a login page"', true);
+  // People type "pls" and "can u" too.
+  const task = String(args.task_description || args.task || "").toLowerCase().replace(/\b(?:pls|plz)\b/g, "please").replace(/\b(can|could|would|will) u\b/g, "$1 you");
   const stack = String(args.stack || "").toLowerCase();
   const market = String(args.market || "").toLowerCase();
   // "How to react to an outage" names no technology; "move from React to Vue" does.
-  const hay = `${task} ${stack} ${market}`.replace(/\b(to|we|you|they|can|could|should|must|will) react(?= to\b)/g, "$1");
+  // "Go" is a verb too: it names the language with a capital inside a sentence, after "in", "with" or "using", or before a kind of program.
+  const namesGo = /^\s*go (?:rest|api|grpc|http|cli|web|backend|server|service|microservice|worker|module|package|library|program|code)\b/i.test(String(args.task_description || args.task || "")) || /(?<![.!?:]\s|^)\bGo\b(?! (?:to|back|through|over|live|ahead)\b)|\b(?:in|with|using) go\b(?! to\b)/.test(String(args.task_description || args.task || "").trim());
+  // A room is booked, cleaned and chatted in; the database of that name comes with Android, or with a capital inside a sentence.
+  const namesRoom = /\b(?:android|kotlin|dao)\b|\broom (?:database|entit(?:y|ies)|migrations?)\b/.test(`${task} ${stack}`) || /[^.!?:\s]\s+Room\b/.test(String(args.task_description || args.task || ""));
+  const hay = `${task} ${stack} ${market}${namesGo ? " golang" : ""}`.replace(/\b(to|we|you|they|can|could|should|must|will) react(?= to\b)/g, "$1").replace(/\bpay(?= (?:down|off|attention)\b)/g, ""); // "pay down technical debt" moves no money
+  const concerns = new Set(SENSITIVE.filter(([, asks]) => asks.test(task)).map(([guide]) => guide));
   const words = ` ${hay.replace(/[^a-z0-9]+/g, " ")} `;
+  const wholeTask = task.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}+#]+$/gu, "");
   const manifest = loadManifest();
   const scored = [];
   for (const e of manifest.entries || []) {
+    if (e.slug === "android-room" && !namesRoom) continue;
+    if (e.slug === "licensed-gambling-payment-integration" && !/\b(?:gambl\w*|casinos?|bet(?:s|ting)?|sportsbooks?|lotter(?:y|ies)|poker|wager\w*|igaming)\b/.test(task)) continue;
     let score = 0;
+    let named = false;
     const why = [];
     for (const t of e.triggers || []) {
       const needle = String(t).toLowerCase();
-      if (needle && mentions(hay, needle)) {
-        score += needle.length > 4 ? 3 : 1;
+      if (needle && (mentions(hay, needle) || mentionsOne(hay, needle))) {
+        // A short word is a chance word in a sentence, and the whole wish when it stands alone: "seo".
+        score += (needle.length > 4 || needle === wholeTask) && !EVERYDAY.has(needle) ? 3 : 1;
         why.push(t);
       }
+    }
+    // Everyday wording chosen for this guide says more than a word its title happens to share with the task.
+    for (const t of e.asked_as || []) {
+      if (!mentions(hay, t, e.category === "languages" || undefined)) continue; // "in German" is not in "in Germany"
+      score += 4;
+      named = true;
+      why.push(t);
+    }
+    if (concerns.has(e.path)) {
+      score += 4;
+      named = true;
+      why.push("sensitive");
     }
     // An edition pack never wins on what it shares with its parent ("laravel" must not pick laravel-go, ".net" not .NET MAUI).
     const shared = e.shared_with_parent || [];
     if (e.parent && why.every((t) => shared.includes(String(t).toLowerCase()))) score = 0;
+    else if (e.parent) named = true; // "Android app with Room": the task has the word only this edition owns
     if (stack && e.category === "technologies" && e.slug === stack) {
       score += 10;
+      named = true;
       why.push(`stack:${stack}`);
     }
-    // A technology the task names in full ("react", not "reactive"), by slug or by its product name ("ASP.NET Core"), outranks words its row shares with everyday tasks. "go" is left out: it is also a verb.
-    if (e.category === "technologies" && e.slug !== "go") {
+    // A pattern, language or market asked for by its folder name stays too: "retry", "throttling".
+    if (!["method", "agents"].includes(e.category) && e.slug.length > 4 && (!ORDINARY_NAMES.has(e.slug) || /\bpatterns?\b/.test(task)) && words.includes(` ${e.slug.replace(/-/g, " ")} `)) named = true;
+    // A technology the task names in full ("react", not "reactive"), by slug or by its product name ("ASP.NET Core"), outranks words its row shares with everyday tasks. "go" counts only as a name: it is also a verb.
+    if (e.category === "technologies" && (e.slug !== "go" || namesGo)) {
       const name = e.title.split(" — ")[0].replace(/\s*\(.*$/, "").toLowerCase();
-      if (words.includes(` ${e.slug.replace(/-/g, " ")} `) || mentions(hay, name, true)) score += 6;
+      if (words.includes(` ${e.slug.replace(/-/g, " ")} `) || mentions(hay, name, true)) {
+        score += 6;
+        named = true;
+      }
     }
     if (market && e.category === "markets" && e.slug === market) {
       score += 8;
+      named = true;
       why.push(`market:${market}`);
     }
-    if (score > 0) scored.push({ ...e, score, why: [...new Set(why)].slice(0, 6) });
+    if (score > 0) scored.push({ ...e, score, named, why: [...new Set(why)].slice(0, 6) });
   }
   const isTech = (e) => Number(e.category === "technologies");
   scored.sort((a, b) => b.score - a.score || isTech(b) - isTech(a));
 
-  const always = ["ARCHITECTURE.md", "07-judgment/README.md"];
+  const routes = [];
   // Whole words with their real inflections, so "debug" counts and "dayjs" or "planet" do not.
-  const day = /\b(?:implement(?:s|ed|ing|ation)?|(?:de)?bug(?:s|ged|ging)?|bugfix(?:es)?|refactor(?:s|ed|ing)?|features?|days?)\b/;
-  const planning = /\b(?:plan(?:s|ned|ning)?|requirements?|new product|seed(?:s|ed|ing)?|init|initiali[sz](?:e|ed|es|ing|ation))\b/;
-  const cicd = /\b(?:ci|cd|cicd|pipelines?|deploy(?:s|ed|ing|ment|ments)?)\b/;
-  if (day.test(task)) always.push("08-IMPLEMENTATION-DAY.md");
-  if (planning.test(task)) always.push("00-USAGE.md", "01-STEPS.md", "02-DELIVERY.md");
-  if (cicd.test(task)) always.push("09-CI-CD.md");
-  if (/\b(?:security|payments?|money|pii|compliance)\b/.test(task)) {
-    always.push("07-judgment/compliance-ethics-risk.md");
-  }
+  // A defect told in everyday words is one too, unless the thing to mend is a text, a price or a dispute.
+  const defect = /\b(?:fix(?:es|ing)?(?! (?:prices?|costs?|fees?|rates?|bids?|terms?|widths?|heights?|sizes?|positions?|budgets?)\b)|repair(?:s|ing)?|resolv(?:e|es|ing)|(?:de)?bug(?:s|ged|ging)?|crash(?:es|ed|ing)?(?! course)|regressions?(?! (?:analysis|models?))|broken(?! down)|not working|(?:does|do) ?(?:n't|nt|not) work|does nothing|not (?:sending|loading|showing|saving|opening|updating|responding|arriving|displaying|rendering|syncing|connecting|printing|playing)|stopped working|freez(?:es|ing))\b/;
+  // What a person sees when something is broken, without calling it a bug: "the page is blank after login", "emails arrive twice".
+  const symptom = /\b(?:(?:do|does|did|ca|wo|is|are)(?:n'?t| not)(?: \w+ly)? (?:load|show|open|sav|send|respond|display|render|appear|updat|submit|clos|start|sync|play|print|scroll|connect|arriv|refresh)(?:e|ing)?|(?:is|are|looks?|shows?|displays?|returns?|gives?|gets?|calculates?) (?:the |a |an |me )?(?:wrong|incorrect|blank|misaligned|garbled|cut off|stuck)|(?:users?|customers?|clients?|people|everyone|nobody|no one|i|we|they) (?:suddenly |still |now )?(?:cannot|can ?not|can'?t|can(?= (?:log|sign|pay|open|save|check))|(?:is|are|am) (?:un|not )able to) (?:\w+ )?(?:log|sign|pay|open|save|see|send|check|upload|download|submit|reach|access|find|use|order|book)\b.*\b(?:since|today|yesterday|anymore|any more|any longer|now|this (?:morning|week)|after)\b|(?:is|are) not (?:aligned|centered|centred|visible|clickable|responding|readable)|(?:blank|white) screen|(?:arriv|sent|send|charg|appear|show|fir|runs?|trigger|sav)\w* twice|loses? (?:my|the|their|its|all|user|form|data)\b|disappear(?:s|ed)|flickers?|hangs|(?:by itself|for no reason|unexpectedly)|(?:out|closes|fails|stops) randomly|jumps (?:when|while|on|around)|(?:get(?:s|ting)?|see(?:ing)?|throws?|throwing|returns?) (?:an? )?(?:\w+ )?(?:errors?|exceptions?|[45]\d\d)|(?:http|status|error) [45]\d\d|[45]\d\d errors?|(?:type|reference|syntax|range|key|value|attribute)error|undefined is not|null pointer|(?:one|an?|1) (?:day|hour|month) (?:early|earlier|late|later|off|behind|ahead)|(?<!\b(?:when|if|after|until) .*)(?:fails|failing))\b/;
+  const noCode = /\b(?:typos?|spelling|grammar|wording|readme|docs?|documents?|documentation|proposals?|contracts?|cvs?|resumes?|letters?|requirements|srs|prd|brd|polic(?:y|ies)|(?<!search )terms|merge conflicts?|conflicts?|disputes?|complaints?|disagreements?|pipelines?|ci)\b/;
+  const day = /\b(?:implement(?:s|ed|ing|ation)?|(?:de)?bug(?:s|ged|ging)?|bugfix(?:es)?|refactor(?:s|ed|ing)?|features?|(?:next|this|start|pick up|work on|finish) (?:(?:the|my|a|this|next) )*(?:ticket|user story|story|sprint)|day \d+|(?:finish|close|close out|end|wrap up) (?:(?:the|my|our|this|today'?s) )*day|(?:work|coding|working) day)\b/;
+  // "Change the subscription plan" is a payment task, not a plan to write.
+  // "Seed the database", "initialize the client" and "requirements.txt" are not the start of a product either.
+  const planning = /\b(?:(?:start|begin|continue|do|product|project|business|market) planning|planning (?:to (?:build|create|launch|start)|(?:an?|my|our|the|for) .*(?=\b(?:products?|apps?|applications?|platforms?|saas|websites?|startups?|business|marketplaces?|stores?|shops?|systems?|portals?)\b))|(?<!\b(?:subscription|pricing|price|paid|free|basic|premium|pro|billing|payment|annual|yearly|monthly|current|his|her|their|user'?s?'?) )plan(?:ned)?(?= .*\b(?:products?|apps?|applications?|platforms?|saas|websites?|sites?|startups?|business|marketplaces?|stores?|shops?|systems?|portals?)\b)|(?:write|draw up|draft|gather|collect|review|product|business|project|my)[ -](?:the |our |project[ -])?requirements\b(?!\.txt)|requirements for (?:my|our|the|a) new |(?:start|open|launch|plan|map out) (?:up )?(?:an? |my |our )?(?:new )?(?:online |own )*(?:business|company|startup|shop|store|marketplace)\b(?! (?:page|screen|settings|locator|details))|requirements (?:document|doc|gathering|analysis)|idea for|(?:app|product|startup|business) idea|^(?:i have an? )?(?:new )?idea\s*[:,–—-]\s*(?=\w)|\b(?:i|we) (?:want|would like) to (?:sell|offer|rent out|teach) (?:[\w'-]+ ){1,5}online\b|new (?:app|product|project|startup|website|saas)(?! (?:icons?|logos?|pages?|screens?|features?|buttons?|settings?|versions?|releases?|builds?|names?|titles?|descriptions?|colou?rs?|themes?|photos?|images?|pictures?|filters?|types?|fields?|categor(?:y|ies)|cards?|lists?|templates?|members?|managers?|permissions?|notifications?)\b)|(?:start|begin|create|build|make|scaffold|bootstrap|kick off|set up|generate|spin up) (?:an? |my |our )?(?:(?:new|fresh|greenfield|brand[- ]new) )+(?:(?!(?:pages?|screens?|features?|buttons?|forms?|components?|apis?|endpoints?|tests?|in|on|for|to|of|the|with|from|and|inside|our|this)\b)[\w'.#+-]+ ){1,4}(?:apps?|applications?|products?|projects?|startups?|websites?|sites?|saas|platforms?|marketplaces?|stores?|shops?)\b|(?:product|project|repo|repository) (?:init|initiali[sz]ation)|(?:seed|init|initiali[sz](?:e|ing)|seeding) (?:(?:a|the|our|my|this|new|private|planning) )*(?:product|project|repo|repository|kit|factory))\b/;
+  // Going live is CI/CD work too: "ship the release to production", but not "calculate shipping" or "write a press release".
+  const cicd = /\b(?:ci|cd(?! (?:prices?|players?|covers?|collections?|cases?|shops?|stores?|sales|roms?)\b)|cicd|(?:automatic(?:ally)?|nightly) (?:\w+ )?(?:builds?|publish\w*)|builds? every (?:night|day|commit|push)|continuous (?:integration|delivery|deployment)|(?<!data |etl |sales |hiring )pipelines?|deploy(?:s|ed|ing|ment|ments)?|(?<!press )releas(?:e|es|ed|ing)(?! (?:date|year|the (?:hold|funds?|money|payment|deposit|lock|memory|seats?|booking))\b)|(?:go|goes|going) live|to production|github actions?|(?:tests?|checks?|linters?|lint) (?:\w+ )?(?:on|for) every (?:push|commit|pull request|pr)|staging (?:servers?|environments?|sites?)|automat\w* (?:the |our |my )?(?:builds?|releases?|tests?)|(?:put|get|bring|take) (?:\w+ ){1,3}(?:online|live)|roll(?:ing)? ?back (?:to )?(?:the |a |our )?(?:last |previous |old |latest )*(?:versions?|build)|(?:to|on|in) the (?:app|play|google play) store)\b/;
+  // The screens of a planning repository, not the design pattern of the same name.
+  const prototypeUi = /\bproject-ui\b/.test(task) || /\b(?:mock-?ups?|wireframes?|clickable (?:design|demo|screens?|version))\b/.test(task) || /\bprototypes?\b/.test(task) && !/\b(?:pattern|clon(?:e|es|ing)|objects?|javascript prototype|prototype chain)\b/.test(task);
+  // A slip of the pen in a text the reader sees: no route and no guide, whatever subject the text has. A price, a legal text, a name in code or a value people act on (an account, an address, a date, a dose) is more than spelling.
+  const correction = /\b(?:(?:fix|correct|mend|repair|remove)\w* (?:(?:an?|the|some|this|that|these|all|any|few|my|our|two|three|\d+|small|little|minor|simple) )*(?:typos?|misspell\w*|spelling|punctuation|grammar)|there(?: is|'s| are) (?:an? |some )?(?:typos?|spelling mistakes?|misspell\w*))\b/.test(task);
+  // Other words in the same place are as small: "change the text on the login page". Words with which somebody buys, agrees or is warned are not, and neither are those that a search engine reads.
+  const rewording = /^(?:please )?(?:change|update|edit|reword|rewrite|rephrase|shorten|improve|polish|tweak|replace) (?:(?:the|our|my|an?|this|that|these|those|some|all|its) )*(?:(?!(?:and|or|of|in|on|for|to|from|that)\b)[\w'-]+ ){0,3}?(?:texts?(?! to speech)|wording|copy(?! to)|labels?|headlines?|(?:sub)?headings?|(?:sub)?titles?|captions?|taglines?|placeholders?|tooltips?|greetings?)(?= (?:on|in|of|at|for|to|from|under|above|below|inside|next|with)\b|[.!?]?$)|^(?:please )?rename (?:the |our |this )?(?:[\w'-]+ ){0,3}?(?:buttons?|links?|tabs?|menus?|menu items?|sections?) to \S/.test(task);
+  const translating = /^(?:please )?(?:translate|locali[sz]e)\b/.test(task);
+  const binding = /\b(?:check ?outs?|pay\w*|buy\w*|orders?|ordering|subscri\w*|purchas\w*|refunds?|billing|trials?|cancel\w*|cookies?|gdpr|opt[- ]?(?:in|out)|unsubscribe|newsletters?|errors?|warnings?|alerts?|medical|health|claims?|guarantees?|delet\w*|security|databases?|tables?|records?|seo|meta|search|google|h[1-6])\b/.test(task);
+  const small =
+    // A second wish in the same breath is work of its own: "fix a typo and deploy".
+    !/(?:\b(?:and|then|also|plus|before|after|while|so)\b|[,;:&+]|[.!?]\s)(?!\s*(?:(?:and|then|also|the|a|an|some|its|other|all|any|bad|wrong) )*(?:typos?|spelling|grammar|punctuation|misspell\w*|headers?|footers?|(?:sub)?titles?|headings?|labels?|texts?|menus?|buttons?|readme|docs)\b)/.test(task)
+    && !/\b(?:prices?|amounts?|fees?|totals?|rates?|privacy|legal|notices?|disclaimers?|warrant(?:y|ies)|licen[cs]es?|agreements?|polic(?:y|ies)|terms|contracts?|consent|code|functions?|variables?|quer(?:y|ies)|config\w*|conditions?|calculations?|rules?|logic|api|endpoints?|columns?|keys?|urls?|routes?|env|tests?|migrations?|class(?:es)?|methods?|commands?|scripts?)\b/.test(task)
+    // A value, and not the place that carries its name ("the account page").
+    && !/\b(?:salar(?:y|ies)|balances?|discounts?|coupons?|tax(?:es)?|vat|invoices?|payouts?|payees?|beneficiar(?:y|ies)|banks?|accounts?|iban|swift|bic|(?:sort|routing) codes?|wallets?|currenc(?:y|ies)|numbers?|figures?|percent\w*|quantit(?:y|ies)|limits?|dates?|deadlines?|expir\w*|opening hours|addresse?s?|domains?|(?:tele)?phone|contact details?|dos(?:e|es|ages?)|units?|allerg\w*|ids?|identifiers?|recipients?|receivers?|senders?|destinations?|instructions?|passwords?|passcodes?|secrets?|tokens?|permissions?|roles?)\b(?! (?:(?!(?:on|in|of|at|for|from)\b)\w+ ){0,2}(?:pages?|screens?|menus?|sections?|settings|tabs?|buttons?|links?|labels?|titles?|headers?|headings?|footers?|forms?|cards?|banners?|popups?|dialogs?|modals?|tooltips?|messages?|hints?|placeholders?|e-?mails?|area)\b)/.test(task);
+  const slip = small && (correction || (rewording && !binding && !scored.some((e) => e.score >= 4 && (e.path === "07-judgment/seo-geo.md" || (e.named && e.category === "technologies")))));
+  const broken = defect.test(task) || symptom.test(task);
+  const prototypeBug = prototypeUi && (broken || /\bfixed\b/.test(task));
+  // To size, split or order work is not to do it.
+  const sizing = /^(?:please )?(?:estimate|split|break down|prioriti[sz]e|plan)\b|^how long\b/.test(task) && !/\b(?:implement|build|fix|develop|code)\b/.test(task);
+  // "Build a prototype and implement the backend" is work in two repositories.
+  const besidePrototype = prototypeUi && task.split(/[,;]|[.!?]\s|\b(?:and|then|also|plus|before|after|while)\b/).some((wish) => !/\b(?:project-ui|prototypes?|mock-?ups?|wireframes?|clickable)\b/.test(wish) && (/\bimplement/.test(wish) || (/\b(?:build|develop|code|create|write|add|fix|set up|connect|refactor|start)\b/.test(wish) && /\b(?:back-?end|front-?end|apis?|endpoints?|servers?|databases?|migrations?|webhooks?|real (?:app|code|product)|production code|implementation)\b/.test(wish))));
+  if (prototypeUi) routes.push(prototypeBug ? "prototype_bug" : "prototype", ...(besidePrototype ? ["implement"] : []));
+  else if ((day.test(task) && !sizing) || (broken && !noCode.test(task) && !cicd.test(task))) routes.push("implement");
+  // "I want to build a dog walking app": the thing built is a whole product, and not a part of one that is there already.
+  const product = /\b(?:(?:i|we) (?:need|want|would like)|(?:i|we)'d like|(?:want|wants|would like|'d like|need|plan|planning|going|trying|help me|let'?s|how (?:do|can|would) i) (?:to )?(?:build|create|make|develop|launch|start)(?:ing)?|^(?:please )?(?:build|create|make|develop|launch|start)) (?:me |us )?(?:an?|my|our)(?: (?!page|screen|feature|button|form|component|api|test)[\w'#+-]+(?:\.[\w-]+)*){0,4}? (?:apps?|applications?|platforms?|marketplaces?|saas|websites?|web ?shops?|(?<!(?:redux|zustand|vuex|pinia|data|key|value|state|vector|session|feature|object) )stores?|shops?|startups?|games?|portals?|crm|erp)(?= (?:for|that|where|which|with|to|like|called|and|in|from|using)\b|[.,!?:]|$)/.test(task)
+    && !/\b(?:in|to|for|of|inside|on) (?:our|the|this|my existing|our existing) (?:\w+ )?(?:app|application|site|website|product|platform|project|codebase|repo|dashboard)\b/.test(task);
+  if (!prototypeBug && (planning.test(task) || product)) routes.push("plan");
+  if (cicd.test(task)) routes.push("cicd");
+  // Money and access are sensitive whatever words the task uses: "add Stripe checkout" as much as "take payments".
+  const sensitiveGuides = [...["payments", "payment-gateways", "threat-modeling", "data-protection"].map((slug) => `07-judgment/${slug}.md`), "code-quality/secure-coding/README.md"];
+  // How a thing looks changes no money and no access: "change the color of the checkout button".
+  const looks = /^(?:please )?(?:change|make|set|update|adjust|increase|reduce|use|align|cent(?:er|re)|move|round)\b(?=.*\b(?:buttons?|pages?|screens?|forms?|icons?|headers?|footers?|labels?|links?|cards?|banners?|modals?|menus?|titles?|badges?|tabs?|rows?)\b).*(?:\b(?:colou?rs?|fonts?|spacing|paddings?|margins?|borders?|shadows?|sizes?|width|height|bigger|smaller|larger|wider|narrower|bold|rounded|centered|centred|blue|red|green|black|white)\b)|^(?:please )?(?:align|cent(?:er|re)) /.test(task)
+    && !/\b(?:and|then|also|when|if|so|before|after|credit|debit|numbers?|store|save|sav(?:es|ing))\b|[,;&]/.test(task);
+  // The same words in another language change none of it either: "translate the login page".
+  const translates = translating && small && !binding;
+  // What it is painted on is a chance word too ("the payment button"): only the guides about looks, and a technology the task names, are left.
+  if (translates) scored.splice(0, scored.length, ...scored.filter((e) => /^(?:07-judgment\/languages\.md|languages\/)/.test(e.path) || (e.named && isTech(e))));
+  if (looks) scored.splice(0, scored.length, ...scored.filter((e) => /^(?:03-PROTOTYPE\.md|company\/ux-ui-designer\/|templates\/project-ui\/|technologies\/(?:css|tailwindcss)\/)/.test(e.path) || (e.named && isTech(e))));
+  if (!looks && !translates && /\b(?:security|payments?|checkout|billing|refunds?|money|pii|compliance)\b/.test(task) || (!looks && scored.some((e) => e.named && sensitiveGuides.includes(e.path)))) routes.push("sensitive");
 
+  // Words find a guide, not meaning. Saying so keeps an agent from reading "no match" as "no guide exists".
+  // "Add a refund button" builds something, so the guides for building come along.
+  const wish = task.trim().replace(/^(?:(?:please|now|next|then|also|so|ok(?:ay)?|hey|hi|hello|(?:can|could|would) (?:you|we)|(?:we|i) (?:need|want|have|would like) (?:you )?to|i'd like (?:you )?to|help me(?: to)?|let'?s|go ahead and)\b,? *)+/, "");
+  const builds = /^(?:add|set ?up|integrate|connect|build|create|make|enable|support|accept|take|wire|introduce|show|hide|extend|change|replace|remove|let|allow)\b/.test(wish);
+  // So does "add a search bar": a part that only an application has.
+  const part = /\b(?:apis?|endpoints?|webhooks?|pagination|infinite scroll|search (?:bar|box|page|field|filters?)|filters?|sorting|(?:csv|pdf|excel|xlsx|json) (?:exports?|imports?|files?|reports?|downloads?)|(?:export|import|download|upload|delete|save|share|back|submit) (?:button|page|screen|form|feature)|dark mode|dashboards?|pages?|screens?|forms?|buttons?|modals?|dialogs?|dropdowns?|menus?|tabs?|(?:push |email )?notifications?|file uploads?|caching|rate limit\w*|background jobs?|(?:database|db) (?:tables?|columns?|index(?:es)?)|migrations?|validation|comments? (?:section|feature)|roles?|audit logs?)\b/;
+  // "Add a wishlist", "let customers cancel their order": what these verbs add is code, unless it is a paper, a plan or a person.
+  const adds = /^(?:add|let(?! (?:me|us)\b)|allow(?! \d)|enable|show(?! (?:me|us|the team|how)\b)|hide|support|introduce)\b/.test(wish)
+    && !/\b(?:decisions?|adrs?|risks?|milestones?|lessons?|agents?|skills?|tasks?|tickets?|issues?|boards?|jira|notion|trello|team|meetings?|agendas?|diagrams?|figures?|screenshots?|(?:git|feature|release) branch(?:es)?|commits?|pull requests?|prs?|licen[cs]es?|changelog|roadmap|personas?|stor(?:y|ies)|backlog|sprints?|budgets?|competitors?|markets?|guides?|packs?|slides?|decks?|presentations?|videos?|posts?|articles?|slogans?|brand|colou?rs?|clients?|freelancers?|employees?|colleagues?|developers?|designers?|testers?|engineers?|dependenc(?:y|ies)|packages?|librar(?:y|ies)|tests?|rules?|languages?|countr(?:y|ies))\b/.test(task);
+  if (builds && !looks && !routes.some((id) => id !== "sensitive") && (routes.includes("sensitive") || part.test(task) || adds) && !noCode.test(task)) routes.unshift("implement");
+  const roles = ROLES.filter(([, asks]) => asks.test(task)).slice(0, 2).map(([slug]) => slug);
+  const routine = slip && !roles.length;
+  if (routine) routes.length = 0;
+  const matched = !routine && (routes.length > 0 || roles.length > 0 || scored[0]?.score >= 4);
+  // Behind a clear winner or a route, a guide that shares one chance word only costs the agent attention. A guide the task names stays.
+  const floor = matched ? Math.max(4, (scored[0]?.score ?? 0) / 2) : 0;
+  const estimates = new Map((manifest.entries || []).map((e) => [e.path, e.token_estimate]));
+  // The two general documents cost more than most guides, so only a task without a clear route is sent to them.
+  const roleDocs = roles.length ? [...manifest.routes.role, ...roles.flatMap((slug) => [{ path: `company/${slug}/README.md` }, { path: `company/${slug}/playbook.md` }])] : [];
+  const always = [...(matched || routine ? [] : [{ path: "07-judgment/README.md", section: "Router" }, { path: "ARCHITECTURE.md", section: "When the kit has no guide for it" }]), ...roleDocs, ...routes.flatMap((id) => manifest.routes[id])];
   const picked = [];
   const seen = new Set();
-  for (const p of always) {
-    if (seen.has(p)) continue;
+  for (const { path: p, section, in: where } of always) {
+    // Two sections of one document are two things to read; the whole document covers both.
+    if (picked.some((x) => x.path === p && (!x.section || x.section === section))) continue;
     seen.add(p);
-    picked.push({ path: p, why: "ARCHITECTURE route / always" });
+    // The estimate is for the whole document, so a route to one section leaves it out.
+    picked.push({ path: p, ...(where && { in: where }), ...(section ? { section } : where ? {} : { token_estimate: estimates.get(p) }), always: matched, why: "ARCHITECTURE.md § 1" });
   }
-  for (const e of scored) {
-    if (picked.length >= 8) break;
-    if (seen.has(e.path)) continue;
+  // The route's own documents never crowd out the subject: "plan and implement Stripe payments" still gets the payment guides.
+  const limit = matched ? Math.max(8, picked.length + 3) : picked.length + 3; // behind a weak match stand only chance words
+  for (const e of routine ? [] : scored) {
+    if (picked.length >= limit) break;
+    if (seen.has(e.path) || (routes.length && routes.every((id) => CLOSED[id]?.test(e.path))) || (e.score < Math.max(floor, 2) && !e.named) || (prototypeUi && !/\b(?:design|prototype) pattern\b/.test(task) && e.path === "design-patterns/prototype/README.md") || (!prototypeUi && e.path === "03-PROTOTYPE.md" && !/wireframe|mock-?up|clickable/.test(task))) continue;
     seen.add(e.path);
     picked.push({ path: e.path, why: e.why.join(", "), token_estimate: e.token_estimate });
   }
+
+  const where = ({ path: p, section, in: repo }) => `${p}${section ? ` § ${section}` : ""}${repo ? " (in the product's repository)" : ""}`;
+  const alsoIf = Object.entries(ALSO_IF)
+    .filter(([id]) => !routes.includes(id) && !(prototypeUi && ["prototype", "prototype_bug"].includes(id)))
+    .map(([id, when]) => ({ if: prototypeUi && id === "implement" ? "it also changes the product itself, not only its clickable design" : when, read: manifest.routes[id].map(where) }));
 
   return textResult(
     JSON.stringify(
       {
         protocol: "Load-on-Demand Budget (SF-58)",
-        next: "Open at most 2–3 matched packs after ARCHITECTURE.md; summarize into the product doc before the next step.",
+        match: routine ? "routine" : matched ? "strong" : "weak",
+        next: routine
+          ? "A small change of a text needs no guide: make it in every language that the text has, and run the checks of the repository it is in. Follow a row of also_if only if it is true of the task."
+          : matched
+          ? "Read the paths marked always first (only the section, where one is named; a path marked in product is a file of the product's own repository, not of this kit), then at most 2–3 of the others, the ones that fit the task by meaning; read one section of a long file with factory_get_guide's section argument. Summarize into the product doc before the next step. The match is by words, and you know the meaning: follow every row of also_if that is true of the task."
+          : "No guide clearly matches these words, but you know the meaning: first follow every row of also_if that is true of the task. Then read the section \"Router\" of 07-judgment/README.md and choose by meaning (\"Load only what the task needs\" in ARCHITECTURE.md has the routes for whole stages). If no trigger is true, a routine task needs no guide; for a subject the kit does not know, research it on official sources and work it through the same method (\"When the kit has no guide for it\" in ARCHITECTURE.md).",
         paths: picked,
+        also_if: alsoIf,
       },
       null,
       2,
@@ -163,6 +347,54 @@ function safeJoin(rel) {
   if (!abs.startsWith(KIT + path.sep) && abs !== KIT) return null;
   return { abs, rel: cleaned };
 }
+
+/** A link inside the kit must not lead out of it: compare where the file really is. */
+function leavesKit(abs) {
+  const rel = path.relative(fs.realpathSync(KIT), fs.realpathSync(abs));
+  return rel === ".." || rel.startsWith(`..${path.sep}`) || path.isAbsolute(rel);
+}
+
+/** The kit's own files. A file that somebody keeps beside them is no guide, whatever folder it lies in. */
+function shippedFiles() {
+  let list = null;
+  try {
+    list = readList(KIT);
+  } catch {} // damaged: the same answer as for a missing list
+  if (!list) throw new Error(`${LIST} is missing or damaged, so this copy of the kit cannot tell its guides from other files. Restore it with: npx software-factory-all-in-one@latest update --in-place`);
+  return [...list.keys()];
+}
+
+/** Where a path really is, from the kit root: its own spelling on disk, links followed. */
+const realName = (abs) => path.relative(fs.realpathSync.native(KIT), fs.realpathSync.native(abs)).split(path.sep).join("/");
+
+/** Markdown headings outside code fences: { line, level, text }. */
+function headingsOf(lines) {
+  let fence = "";
+  return lines.flatMap((l, line) => {
+    const f = l.match(/^\s*(`{3,}|~{3,})(.*)$/);
+    if (f && !fence) fence = f[1];
+    else if (f && f[1].startsWith(fence) && !f[2].trim()) fence = "";
+    const h = !fence && l.match(/^(#{1,6})\s+(.*?)\s*#*$/);
+    return h ? [{ line, level: h[1].length, text: h[2] }] : [];
+  });
+}
+
+/** The lines of the section whose heading holds the wanted words ("Router", "§ 5 Progress", "#5-progress"), down to the next heading of its level. */
+function sectionOf(text, wanted) {
+  const plain = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const lines = text.split(/\r?\n/);
+  const headings = headingsOf(lines);
+  const want = plain(wanted);
+  const at = [(h) => h === want, (h) => `${h} `.startsWith(`${want} `), (h) => ` ${h} `.includes(` ${want} `)]
+    .map((same) => headings.findIndex((h) => want && same(plain(h.text))))
+    .find((i) => i >= 0);
+  if (at === undefined) return { headings: headings.map((h) => `${"  ".repeat(h.level - 1)}- ${h.text}`) };
+  const end = headings.slice(at + 1).find((h) => h.level <= headings[at].level)?.line ?? lines.length;
+  return { start: headings[at].line, end };
+}
+
+/** Characters in one answer: about 15,000 tokens. */
+const MAX_PART = 60_000;
 
 function getGuide(args) {
   const category = String(args.category || "").replace(/\\/g, "/");
@@ -184,50 +416,87 @@ function getGuide(args) {
   const joined = safeJoin(rel);
   if (!joined) return textResult("Path refused (traversal)", true);
   const top = joined.rel.split("/")[0];
-  const methodOk = /^(00|01|02|03|04|05|06|08|09)-/.test(top) || top === "ARCHITECTURE.md" || top === "AGENTS.md";
-  if (!methodOk && !ALLOWED_ROOTS.includes(top) && top !== "07-judgment") {
-    return textResult(`Category root not allowlisted: ${top}`, true);
+  const rootDocument = joined.rel === top && /\.(?:md|txt)$/.test(top);
+  if (!rootDocument && !ALLOWED_ROOTS.includes(top)) {
+    return textResult(`${joined.rel} is a file of the kit's own machinery, not a guide. If the task needs it, read it from the kit folder on disk.`, true);
+  }
+  if (fs.existsSync(joined.abs) && leavesKit(joined.abs)) return textResult("Path refused (leads outside the kit)", true);
+  // Guides link to folders too: a folder opens its README, or lists what it holds.
+  if (fs.existsSync(joined.abs) && fs.statSync(joined.abs).isDirectory()) {
+    joined.rel = joined.rel.replace(/\/+$/, "");
+    const readme = path.join(joined.abs, "README.md");
+    if (!fs.existsSync(readme)) {
+      const folder = `${realName(joined.abs)}/`;
+      const names = [...new Set(shippedFiles().filter((f) => f.startsWith(folder)).map((f) => f.slice(folder.length).replace(/\/.*/, "/")))].map((name) => `- ${joined.rel}/${name}`);
+      if (!names.length) return textResult(`Not found: ${joined.rel} is not part of the kit. Ask factory_route_task for the path.`, true);
+      return textResult(`# ${joined.rel}/\n\n${names.join("\n")}`);
+    }
+    if (leavesKit(readme)) return textResult("Path refused (leads outside the kit)", true);
+    joined.abs = readme;
+    joined.rel += "/README.md";
   }
   if (!fs.existsSync(joined.abs) || !fs.statSync(joined.abs).isFile()) {
-    return textResult(`Not found: ${joined.rel}`, true);
+    return textResult(`Not found: ${joined.rel}. Ask factory_route_task for the path.`, true);
   }
+  if (!shippedFiles().includes(realName(joined.abs))) return textResult(`Not found: ${joined.rel} is not part of the kit. Ask factory_route_task for the path.`, true);
   const text = fs.readFileSync(joined.abs, "utf8");
-  const max = 120_000;
-  const body = text.length > max ? `${text.slice(0, max)}\n\n…[truncated for MCP payload]…` : text;
-  return textResult(`# ${joined.rel}\n\n${body}`);
+  const lines = text.split("\n");
+  const { start, end, headings } = args.section ? sectionOf(text, String(args.section)) : { start: 0, end: lines.length };
+  if (headings) return textResult(`No section "${args.section}" in ${joined.rel}. Its headings:\n${headings.join("\n")}`, true);
+  // Clients cap one answer, so a long file or section comes in parts of whole lines that join back to the exact text.
+  const from = args.from_line === undefined ? start + 1 : Number(args.from_line);
+  if (!Number.isInteger(from) || from <= start || from > end) return textResult(`from_line must be a whole number from ${start + 1} to ${end} for ${joined.rel}${args.section ? ` "${args.section}"` : ""}`, true);
+  let to = from - 1;
+  for (let size = 0; to < end && (to < from || size + lines[to].length < MAX_PART); to++) size += lines[to].length + 1;
+  const part = lines.slice(from - 1, to).join("\n");
+  const scope = args.section ? "one section, " : "";
+  if (from === start + 1 && to === end) return textResult(`# ${joined.rel}${args.section ? " (one section)" : ""}\n\n${args.section ? part.trimEnd() : part}`);
+  const next = args.section ? "the same section and " : "";
+  const rest = to < end ? `call again with ${next}from_line: ${to + 1} for the next part${!args.section && joined.rel.endsWith(".md") ? ", or with section for one heading" : ""}` : "this is the last part";
+  return textResult(`# ${joined.rel} (${scope}lines ${from}-${to} of ${lines.length}; ${rest})\n\n${part}`);
 }
 
 function checkGate(args) {
-  const stage = String(args.stage || "").replace(/^stage[-_]?/i, "");
-  const key = stage.padStart(2, "0").slice(0, 2);
+  const stage = String(args.stage ?? "").trim().replace(/^stage[-_ ]?/i, "");
+  const key = /^\d{1,2}$/.test(stage) ? stage.padStart(2, "0") : "";
   const file = STAGE_FILES[key];
   if (!file) return textResult(`Unknown stage "${args.stage}" — use 00..09`, true);
+  // Prompts, lessons and the guide router are read while working; nothing is finished there.
+  if (["05", "06", "07"].includes(key)) {
+    return textResult(`# Gate ${key} — ${file}\n\nThis document is a reference, not a stage of work, so it has no gate. Use 03 for a screen, 04 for a feature, 08 for a day and 09 for CI.`);
+  }
   const abs = path.join(KIT, file);
   if (!fs.existsSync(abs)) return textResult(`Missing ${file}`, true);
+  if (leavesKit(abs)) return textResult("Path refused (leads outside the kit)", true);
   const text = fs.readFileSync(abs, "utf8");
   const lines = text.split(/\r?\n/);
-  const bullets = [];
-  let capturing = false;
-  for (const line of lines) {
-    if (/^#{1,3} .*(Done|Definition of Done|Gate|Checklist|Before you finish|Acceptance)/i.test(line)) {
-      capturing = true;
-      bullets.push(line);
-      continue;
+  const headings = headingsOf(lines);
+  const lost = GATES[key].filter((name) => !headings.some((h) => h.text.startsWith(name)));
+  if (lost.length) return textResult(`${file} has no section "${lost.join('", "')}"; read the document with factory_get_guide`, true);
+  const gate = [];
+  const shown = new Set();
+  headings.forEach((h, i) => {
+    const section = lines.slice(h.line + 1, headings[i + 1]?.line);
+    const isGate = GATES[key].some((name) => h.text.startsWith(name));
+    // A step of the plan carries its own "Done" line instead of a section.
+    const kept = isGate ? section : section.filter((l) => /^\s*- \*\*Done:\*\*/.test(l));
+    if (!kept.some((l) => l.trim())) return;
+    // Two tracks may each have "Checks", so a gate keeps the headings above it.
+    for (let level = 2; level < h.level; level++) {
+      const above = headings.slice(0, i).findLast((x) => x.level <= level);
+      if (above?.level !== level || shown.has(above)) continue;
+      shown.add(above);
+      gate.push(`${"#".repeat(level)} ${above.text}`, "");
     }
-    if (capturing && /^#{1,3} /.test(line) && !/Done|Gate|Checklist|Acceptance/i.test(line)) {
-      if (bullets.length > 3) break;
-      capturing = false;
-    }
-    if (capturing && /^\s*[-*] /.test(line)) bullets.push(line.trim());
-  }
-  if (bullets.length < 3) {
-    // Fall back: first 80 lines after H1
-    const excerpt = lines.slice(0, 80).join("\n");
-    return textResult(`# Gate ${key} — ${file}\n\n_No dedicated Done section found; excerpt:_\n\n${excerpt}`);
-  }
-  return textResult(`# Gate ${key} — ${file}\n\n${bullets.join("\n")}`);
+    shown.add(h);
+    gate.push(`${"#".repeat(h.level)} ${h.text}`, kept.join("\n").trim(), "");
+  });
+  if (!gate.length) return textResult(`No gate found in ${file}; read it with factory_get_guide`, true);
+  return textResult(`# Gate ${key} — ${file}\n\n${gate.join("\n").trimEnd()}`);
 }
 
+// The tools only read files of this kit, so a client need not ask before each call.
+const annotations = { readOnlyHint: true, openWorldHint: false };
 const TOOLS = [
   {
     name: "factory_route_task",
@@ -242,19 +511,23 @@ const TOOLS = [
       },
       required: ["task_description"],
     },
+    annotations,
   },
   {
     name: "factory_get_guide",
     description:
-      "Fetch one judgment guide, technology/market/domain pack, or method doc. Prefer category+slug or a relative path from the kit root.",
+      "Fetch one guide, pack, template or method doc by its path from the kit root (or category + slug). Pass section to read one heading instead of the whole file. A long file comes in parts; each names the from_line of the next.",
     inputSchema: {
       type: "object",
       properties: {
         category: { type: "string" },
         slug: { type: "string" },
-        path: { type: "string" },
+        path: { type: "string", description: "For example 07-judgment/payments.md; a folder opens its README" },
+        section: { type: "string", description: "Words of a heading, for example Router; an unknown one returns the list of headings" },
+        from_line: { type: "integer", minimum: 1, description: "Where the next part of a long file starts, as the part before it says" },
       },
     },
+    annotations,
   },
   {
     name: "factory_check_gate",
@@ -264,8 +537,34 @@ const TOOLS = [
       properties: { stage: { type: "string" } },
       required: ["stage"],
     },
+    annotations,
   },
 ];
+
+const SERVER_INFO = { name: "software-factory-all-in-one", version: KIT_VERSION };
+const INSTRUCTIONS =
+  "Engineering method and guides for AI agents. At the start of a task call factory_route_task with the task in plain words, then open the paths it marks always and at most 2-3 of the others with factory_get_guide. Before you call a stage done, call factory_check_gate. The product's own AGENTS.md and documents win over this kit.";
+const errorReply = (id, code, message, data) => ({ jsonrpc: "2.0", id, error: { code, message, ...(data && { data }) } });
+
+/** A request that carries its own version, as clients send it since 2026-07-28. Nothing is remembered from one to the next. */
+function handleModern(msg) {
+  const { [`${META}protocolVersion`]: version, [`${META}clientCapabilities`]: capabilities } = msg.params._meta;
+  if (typeof version !== "string") return errorReply(msg.id, -32602, `_meta needs ${META}protocolVersion as a text`);
+  if (version !== MODERN_VERSION) return errorReply(msg.id, -32022, "Unsupported protocol version", { supported: [MODERN_VERSION], requested: version });
+  if (!capabilities || typeof capabilities !== "object") return errorReply(msg.id, -32602, `_meta needs ${META}clientCapabilities; {} is enough`);
+  const complete = (result) => ({ jsonrpc: "2.0", id: msg.id, result: { resultType: "complete", ...result, _meta: { [`${META}serverInfo`]: SERVER_INFO, ...result._meta } } });
+  // The tools are part of this version of the kit, so an answer stays right while the server runs.
+  const cacheable = { ttlMs: 3_600_000, cacheScope: "public" };
+  if (msg.method === "server/discover") return complete({ supportedVersions: [MODERN_VERSION], capabilities: { tools: {} }, instructions: INSTRUCTIONS, ...cacheable });
+  if (msg.method === "subscriptions/listen") {
+    // Nothing here ever changes: the server agrees to no kind of notification and ends the stream at once.
+    const _meta = { [`${META}subscriptionId`]: msg.id };
+    send({ jsonrpc: "2.0", method: "notifications/subscriptions/acknowledged", params: { _meta, notifications: {} } });
+    return complete({ _meta });
+  }
+  const reply = ["tools/list", "tools/call"].includes(msg.method) ? handle(msg) : errorReply(msg.id, -32601, `Method not found: ${msg.method}`);
+  return reply.error ? reply : complete({ ...reply.result, ...(msg.method === "tools/list" && cacheable) });
+}
 
 function handle(msg) {
   if (msg.method === "initialize") {
@@ -277,7 +576,8 @@ function handle(msg) {
       result: {
         protocolVersion: negotiated,
         capabilities: { tools: {} },
-        serverInfo: { name: "software-factory-all-in-one", version: KIT_VERSION },
+        serverInfo: SERVER_INFO,
+        instructions: INSTRUCTIONS,
       },
     };
   }
@@ -289,13 +589,13 @@ function handle(msg) {
   }
   if (msg.method === "tools/call") {
     const name = msg.params?.name;
-    const args = msg.params?.arguments || {};
+    const args = msg.params?.arguments ?? {};
+    const run = { factory_route_task: routeTask, factory_get_guide: getGuide, factory_check_gate: checkGate };
+    if (!Object.hasOwn(run, name ?? "")) return errorReply(msg.id, -32602, `Unknown tool: ${name}; there are ${Object.keys(run).join(", ")}`);
+    if (typeof args !== "object" || Array.isArray(args)) return errorReply(msg.id, -32602, "arguments is an object");
     let result;
     try {
-      if (name === "factory_route_task") result = routeTask(args);
-      else if (name === "factory_get_guide") result = getGuide(args);
-      else if (name === "factory_check_gate") result = checkGate(args);
-      else result = textResult(`Unknown tool: ${name}`, true);
+      result = run[name](args);
     } catch (err) {
       result = textResult(String(err?.message || err), true);
     }
@@ -305,11 +605,7 @@ function handle(msg) {
     return { jsonrpc: "2.0", id: msg.id, result: {} };
   }
   if (msg.id !== undefined) {
-    return {
-      jsonrpc: "2.0",
-      id: msg.id,
-      error: { code: -32601, message: `Method not found: ${msg.method}` },
-    };
+    return errorReply(msg.id, -32601, `Method not found: ${msg.method}`);
   }
   return null;
 }
@@ -357,11 +653,12 @@ function dispatch(msg) {
     return known ? { jsonrpc: "2.0", id: msg.id, error: { code: -32600, message: "Invalid Request" } } : idlessError(-32600, "Invalid Request");
   }
   try {
-    const reply = handle(msg);
-    if (msg.id === undefined) return null; // a notification never gets a reply
+    if (msg.id === undefined) return null; // a notification never gets a reply, and none asks for anything here
+    const isModern = msg.params?._meta && Object.hasOwn(Object(msg.params._meta), `${META}protocolVersion`);
+    const reply = isModern ? handleModern(msg) : handle(msg);
     // A request must get an answer: a notification-only method sent with an id is not a valid request.
     return reply ?? { jsonrpc: "2.0", id: msg.id, error: { code: -32600, message: "Invalid Request" } };
   } catch (err) {
-    return msg.id === undefined ? null : { jsonrpc: "2.0", id: msg.id, error: { code: -32603, message: String(err?.message || err) } };
+    return errorReply(msg.id, -32603, String(err?.message || err));
   }
 }

@@ -3,7 +3,7 @@
 **Pinned slice for new work in this pack:** **Laravel 13.x** (released 2026-03-17; docs current 2026-11-21).  
 **Official home:** [laravel.com/docs/13.x](https://laravel.com/docs/13.x) · [Releases](https://laravel.com/docs/13.x/releases) · [Upgrade](https://laravel.com/docs/13.x/upgrade)
 
-**PHP:** Laravel 13 requires **PHP 8.3–8.5** per the [support policy](https://laravel.com/docs/13.x/releases#support-policy). Also open [`../php/`](../php/README.md); do not assume PHP 8.6 until Laravel lists it.
+**PHP:** Laravel 13 supports **PHP 8.3–8.6** per the [support policy](https://laravel.com/docs/13.x/releases#support-policy) (checked 2026-12-23). Also open [`../php/`](../php/README.md); before a product moves to PHP 8.6, check that every Composer package it uses allows it.
 
 ## When to open this pack
 
@@ -32,4 +32,3 @@
 - PHP pack: [`../php/`](../php/README.md)
 - API readiness: `07-judgment/api-readiness.md`
 - Day pipeline: `08-IMPLEMENTATION-DAY.md`
-

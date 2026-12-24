@@ -4,7 +4,7 @@
 |--|--|
 | **Market** | United States |
 | **Covers** | The fifty states, the District of Columbia; territories need their own check |
-| **Last checked** | 2026-11-30 — verify every fact on the official source before use |
+| **Last checked** | 2026-11-30, laws on children and intimate images 2026-12-24 — verify every fact on the official source before use |
 
 Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names this pack. How to apply any pack is in [the library README](../README.md#applying-a-pack). Legal content is a starting list for a qualified lawyer, not legal advice. **Federal law plus fifty state laws**: a feature can be legal in one state and restricted in the next.
 
@@ -39,7 +39,7 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 |------|---------------|----------------------------|-----------|
 | Unfair or deceptive practices | FTC Act § 5 and FTC rules | No deceptive claims, fake reviews, hidden fees or dark patterns; honour privacy promises; reasonable data security. | Federal Trade Commission, state attorneys general |
 | Consumer privacy (state) | California Consumer Privacy Act as amended by the CPRA, and a growing list of state comprehensive privacy laws | Notices, rights to know, delete and correct, the right to opt out of sale or sharing and of targeted advertising, honouring opt-out signals, contracts with service providers, sensitive-data limits. Check the current list of states and thresholds. | State attorneys general, California Privacy Protection Agency |
-| Children | Children's Online Privacy Protection Rule (amended in 2025) and state children's online-safety laws | Verifiable parental consent before collecting data from children under 13; limits on retention and advertising; several states add age-assurance and design duties for minors. | FTC, state attorneys general |
+| Children | Children's Online Privacy Protection Rule (the 2025 amendments bind since 22 April 2026) and state children's online-safety laws | Verifiable parental consent before collecting data from children under 13; a written retention policy in the online notice; limits on advertising; in California, from 1 January 2027, an app asks the operating system or app store for the user's age bracket and then counts as knowing it (Digital Age Assurance Act, amended in 2026: read the current text); several states add age-assurance and design duties for minors. | FTC, state attorneys general |
 | Health data | HIPAA (covered entities and their business associates); state consumer health-data laws; the FTC Health Breach Notification Rule | Agreements before handling protected health information; consumer health apps outside HIPAA still face state and FTC rules. | HHS Office for Civil Rights, FTC, states |
 | Financial data and services | Gramm-Leach-Bliley Act; Fair Credit Reporting Act; Equal Credit Opportunity Act; state money-transmitter licensing; federal money-services registration | Safeguards for financial data; rules for background and credit checks; fair-lending explanations for credit decisions; licences to move money. | FTC, CFPB, state regulators, FinCEN |
 | Student data | FERPA and state student-privacy laws | School contracts control use; no selling or advertising with student data. | Department of Education, states |
@@ -49,8 +49,10 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 | Auto-renewal | State automatic-renewal laws | Clear terms before purchase, affirmative consent, reminders, online cancellation as easy as sign-up. | State attorneys general |
 | Accessibility | Americans with Disabilities Act (web guidance from the Department of Justice) and Section 508 for federal buyers | Accessible websites and apps; WCAG as the practical benchmark. | Department of Justice, courts |
 | Sales tax | State sales-tax laws: physical-presence nexus and economic-nexus thresholds | Register, collect and remit in every state where you have a physical presence (an office, staff, stock) and in states where sales pass the threshold; digital goods taxed differently by state. | State revenue departments |
+| Imports | Customs duty from the first dollar | The duty-free entry of parcels up to $800 is suspended for goods of all countries, and the law ends it on 1 July 2027: a shop that ships into the country includes the duty in the total before payment or says who pays it. | Customs and Border Protection |
 | Sanctions and export | OFAC sanctions; export controls on encryption | Block sanctioned countries and persons; check encryption export classification for distributed software. | Treasury (OFAC), Commerce (BIS) |
 | AI | State AI and automated-decision laws, FTC enforcement on AI claims, sector rules | Disclose AI use where required, avoid discriminatory automated decisions, substantiate AI claims. Check current state laws. | FTC, states |
+| Intimate images without consent | TAKE IT DOWN Act (enforced since 19 May 2026) | A service whose main purpose is content from its users: a plain, easy-to-find way to ask for removal, also for people without an account; the image and its known identical copies are gone within 48 hours of a valid request. Images made with AI count. Civil penalties for each violation. | FTC |
 | User content | Section 230; DMCA notice-and-takedown | Broad protection for hosting user content, but a registered agent and a takedown process are needed for copyright safe harbour. | Courts, Copyright Office |
 
 ## Restricted and licensed activities
@@ -67,6 +69,7 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 | Firearms and ammunition sales | Restricted | Federal and state rules; most payment providers refuse them. |
 | Marketing texts and calls | Restricted | Prior express written consent. |
 | Collecting data from children under 13 | Restricted | Verifiable parental consent. |
+| Uploads, messaging or image generation open to the public | Restricted | The 48-hour removal of intimate images above, and a test of the way in. |
 | Ordinary e-commerce, SaaS, education, productivity | Allowed | Privacy, consumer, tax and accessibility rules apply. |
 
 ## Infrastructure and delivery
@@ -109,6 +112,7 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 - [ ] Verdict, audience segments and capability classes recorded, including state-specific rows.
 - [ ] Privacy notice, rights flows and opt-out of sale or sharing in place; opt-out signals honoured.
 - [ ] Consent records for texts, calls, marketing and biometrics.
+- [ ] User content: a removal request for intimate images works without an account and is handled within 48 hours.
 - [ ] Children: age screening and parental consent if under-13s can use the product.
 - [ ] Auto-renewal terms, reminders and online cancellation meet state laws.
 - [ ] WCAG 2.2 AA verified on critical flows.
@@ -127,6 +131,9 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 | California Consumer Privacy Act (as amended by the CPRA) — https://oag.ca.gov/privacy/ccpa | 2026-11-30 |
 | FTC privacy and security business guidance — https://www.ftc.gov/business-guidance/privacy-security | 2026-11-30 |
 | FTC Children's Online Privacy Protection Rule — https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa | 2026-11-30 |
+| FTC, complying with the TAKE IT DOWN Act — https://www.ftc.gov/business-guidance/resources/complying-take-it-down-act | 2026-12-24 |
+| Suspension of the duty-free entry of small parcels — https://www.federalregister.gov/documents/2026/06/24/2026-12670/indefinite-suspension-of-the-de-minimis-exemption-for-merchandise-arriving-through-all-modes-other | 2026-12-24 |
+| Children's Online Privacy Protection Rule, 2025 amendments and compliance date — https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule | 2026-12-24 |
 | Department of Justice, guidance on web accessibility and the ADA — https://www.ada.gov/resources/web-guidance/ | 2026-11-30 |
 
-Also official, not confirmed automatically (the site refused the check); verify before relying: the FCC's telephone consumer protection rules (fcc.gov), HHS HIPAA pages (hhs.gov), and each state's privacy and auto-renewal statutes.
+Also official, not confirmed automatically (the site refused the check); verify before relying: the FCC's telephone consumer protection rules (fcc.gov), HHS HIPAA pages (hhs.gov), California's Digital Age Assurance Act (AB 1043 and AB 1856, leginfo.legislature.ca.gov), and each state's privacy and auto-renewal statutes.

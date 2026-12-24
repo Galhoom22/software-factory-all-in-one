@@ -53,6 +53,7 @@ Paste the Codex prompt from `software-factory-all-in-one/05-PROMPTS.md` if you w
 4. Open `/hooks` and trust project hooks again after `hooks.json` or scripts change.
 
 ## Do not
+
 - Put only boolean feature flags under `[features]`. Keys like `project_doc_fallback_filenames` and `developer_instructions` must be top-level, or Codex fails with `invalid type: sequence, expected a boolean in features`.
 
 - Start Codex in an untrusted copy of the repo and expect project rails.

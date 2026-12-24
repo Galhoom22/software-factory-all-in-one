@@ -2,7 +2,7 @@
 
 Absorb **distributed and cloud architecture pattern judgment** for consequential topology, messaging, data, and edge design. Keep the on-demand library in [`architecture-patterns/`](../architecture-patterns/README.md) — open it **only through this selector**, never paste packs into products, never force a named pattern on every feature (SF-20).
 
-Upstream reading (human only): [Azure Architecture Center — Cloud design patterns](https://learn.microsoft.com/en-us/azure/architecture/patterns/) (technology-agnostic catalog). Prefer the **behaviors** below; do not copy vendor sample domains into products ([`01-STEPS.md`](../01-STEPS.md) § Absorb outside references).
+Upstream reading (human only): [Azure Architecture Center — Cloud design patterns](https://learn.microsoft.com/en-us/azure/architecture/patterns/) (technology-agnostic catalog, checked 2026-12-24). Prefer the **behaviors** below; do not copy vendor sample domains into products ([`01-STEPS.md`](../01-STEPS.md) § Absorb outside references).
 
 Sibling large-scale method/fundamentals → [`system-design.md`](system-design.md) (SF-22).
 
@@ -111,7 +111,7 @@ All 44 catalog packs appear above.
 
 ## Architecture Decision Record
 
-```
+```text
 Architecture decision
 Problem:        <one sentence>
 Forces:         <latency, consistency, tenancy, cost, …>
@@ -128,7 +128,7 @@ Evidence:       <test / probe / load signal at risk boundary>
 
 ### 1) None — modular monolith export
 
-```
+```text
 Problem:        Export a CSV of orders for one tenant.
 Forces:         Simple, rare, same DB.
 Baseline:       Sync Artisan/HTTP job reading Eloquent — sufficient? yes.
@@ -137,7 +137,7 @@ Chosen:         none (baseline)
 
 ### 2) Queue-Based Load Leveling + Competing Consumers
 
-```
+```text
 Problem:        Image uploads spike and time out the API.
 Forces:         Accept upload fast; process steadily; scale workers.
 Baseline:       Inline image processing — fails under spike.
@@ -148,7 +148,7 @@ Evidence:       Upload returns 202; workers drain lag; duplicate-safe jobs
 
 ### 3) Strangler Fig + Anti-Corruption Layer
 
-```
+```text
 Problem:        Replace billing legacy without big-bang.
 Forces:         Dual-run; protect new domain language.
 Chosen:         Strangler Fig (route slices) + Anti-Corruption Layer (translate)
@@ -168,4 +168,4 @@ Evidence:       Feature flag routes; legacy DTO never imported in domain
 
 When the day introduces **consequential distributed topology** (new queue topology, gateway, multi-region, saga, strangler slice): complete the Architecture Decision Record. Surprising misuse → `docs/learning-from-mistakes/` + generic lesson in [`06-LESSONS.md`](../06-LESSONS.md) when professionalism rises.
 
-Monolith-first and the cost of services are distilled (ideas only) from Martin Fowler, [*Microservices*](https://martinfowler.com/articles/microservices.html) (2014), and Matt Ranney, *What I Wish I Had Known Before Scaling Uber to 1000 Services* (2016).
+Monolith-first and the cost of services are distilled (ideas only) from Martin Fowler, [*Microservices*](https://martinfowler.com/articles/microservices.html) (2014, checked 2026-12-24), and Matt Ranney, *What I Wish I Had Known Before Scaling Uber to 1000 Services* (2016).

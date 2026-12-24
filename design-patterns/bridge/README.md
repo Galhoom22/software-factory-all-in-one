@@ -110,7 +110,7 @@ classDiagram
 
 ### Pseudocode
 
-```
+```text
 alert = new AlertNotification(emailChannel)
 alert.send(user, payload)
   -> envelope = alert.compose(user, payload)

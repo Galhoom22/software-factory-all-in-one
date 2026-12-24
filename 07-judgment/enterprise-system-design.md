@@ -2,7 +2,7 @@
 
 Absorb **enterprise distributed-system and AI-control** craft as **judgment only**. Map it onto FEATURE Design/Security/Verification, `DECISIONS.md`, SECURITY/COMPLIANCE, AI.md, and the day pipeline — never vendor a cloud-vendor course tree, HPC networking encyclopedia, or a second architecture constitution beside BRD/PRD/SRS/ARCHITECTURE.
 
-**Upstream (human reading only, optional):** [DrHazemAli/enterprise-system-design](https://github.com/DrHazemAli/enterprise-system-design) — principles + foundation. Re-verify claims on primary sources before locking a product ADR.
+**Upstream (human reading only, optional):** [DrHazemAli/enterprise-system-design](https://github.com/DrHazemAli/enterprise-system-design) — principles + foundation (public, **no licence**, checked 2026-12-24; general ideas only, original wording, nothing reused). Re-verify claims on primary sources before locking a product ADR.
 
 **When this applies:** consequential boundaries (auth, money, PII, AI tools, irreversible writes, multi-tenant isolation), architecture reviews, High-risk FEATURE profiles, or days that change authority/promotion paths. Ordinary UI copy or low-risk CRUD: mark **N/A**.
 

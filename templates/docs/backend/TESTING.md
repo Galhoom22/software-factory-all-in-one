@@ -39,12 +39,12 @@
 | Object-level auth | Foreign IDs cannot read/write another user’s resources |
 | Privacy / AI | Outbound payloads have no direct identifiers (if the product uses AI) |
 | Money / limits | Plan, credits, webhooks, idempotency as applicable |
-| Payments / webhooks | Bad signature → reject; duplicate event id → no double entitlement; success URL without webhook → no upgrade; sandbox/fake only (never live keys) |
+| Payments / webhooks | Bad signature → reject; duplicate event id → no double entitlement; two event ids for one payment → one entitlement; success URL without webhook → no upgrade; sandbox/fake only (never live keys) |
 | Queue + DB | Job that loads a row created in the same request: prove dispatch-after-commit (sync queue must not race uncommitted rows) |
 | AI output | Fabrication guards (length / identity / numerics) + consent gate; suggestions do not mutate source records |
 | Authz | Second-user foreign ID → `404 not_found` JSON (not 403) |
 | Auth | Password and session rules from SECURITY |
-| Ways in | Every way in that the product offers (sign-in, sign-up, reset, confirmation links, social sign-in), each also tried with another letter case, an account in every state and a field of the wrong type (a validation error, never a server error); every link also expired, altered and already used |
+| Ways in | Every way in that the product offers (sign-in, sign-up, reset, confirmation links, social sign-in), each also tried with another letter case, an account in every state (a deleted one gets in nowhere, social sign-in included) and a field of the wrong type (a validation error, never a server error); every link also expired, altered and already used |
 | Malformed input | One test walks the generated endpoint list, as the caller each endpoint is for (the right account, or signed out for a page such as sign-up), and puts a wrong type, an oversized number, very long text and a broken ID in every field and address. Any refusal passes. A server error fails, and so does a sweep in which too few endpoints answer with a validation error, because values stopped by an access rule prove nothing. It runs on the production database engine too, which refuses values that SQLite accepts |
 | Text between people | Every email that shows one person's text to another is tested with a link, an image, bold and a list typed into it: all of it shows as typed, and none of it becomes a link, an image or formatting (pages: the frontend testing guide) |
 | Services switched off | Each outside service (mail, AI, storage, payments) is also tested unreachable, not only replaced by a fake that always works: the request answers as the contract says, sign-up and reset answer alike for every address, and queued work is repeated minutes later |

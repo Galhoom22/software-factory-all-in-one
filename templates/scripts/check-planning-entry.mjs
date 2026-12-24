@@ -4,8 +4,10 @@
  *
  * - If root `my-project-requirements.md` is absent: exit 0 (no bootstrap requested).
  * - If present: fail when agent activation wiring is missing or the entry file is empty;
- *   print a progress report of derived planning docs (CI checks required files separately).
+ *   print a progress report of derived planning docs (CI checks required files separately), and whether
+ *   the entry file changed since requirements.md was last reconciled with it, so a session need not reread it.
  */
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -37,8 +39,9 @@ if (!exists(entryRel)) {
 }
 
 const entry = read(entryRel).trim();
-if (entry.length < 80) {
-  fail(`${entryRel} exists but is too short to plan from (need real content).`);
+// One sentence is an idea to plan from; what is missing in it, the agent asks.
+if (!/\p{L}/u.test(entry.replace(/<!--[\s\S]*?-->/g, ""))) {
+  fail(`${entryRel} exists but says nothing yet. Write your idea into it, in any language; one sentence is enough.`);
 }
 
 const requiredWhenActivated = [
@@ -46,7 +49,7 @@ const requiredWhenActivated = [
   ["docs/AGENT_START.md", ["my-project-requirements.md", "requirements activation"]],
   [
     ".cursor/rules/requirements-activation.mdc",
-    ["alwaysApply: true", "my-project-requirements.md"],
+    ["my-project-requirements.md"],
   ],
 ];
 
@@ -58,6 +61,10 @@ for (const [rel, needles] of requiredWhenActivated) {
       fail(`${rel} must mention: ${n}`);
     }
   }
+}
+
+if (!/^alwaysApply: true\s*$/m.test(read(".cursor/rules/requirements-activation.mdc").split(/^---\s*$/m)[1] ?? "")) {
+  fail(".cursor/rules/requirements-activation.mdc must be alwaysApply: true");
 }
 
 const progress = [
@@ -73,18 +80,32 @@ const progress = [
   "project-ui/README.md",
 ];
 
+// The same for LF and CRLF checkouts.
+const version = createHash("sha256").update(read(entryRel).replaceAll("\r\n", "\n")).digest("hex").slice(0, 12);
+const mark = `Reconciled with ${entryRel}: ${version}`;
+const reconciled = exists("requirements.md") && read("requirements.md").includes(mark);
+
 const present = [];
+const unwritten = []; // still the template, at least in part
 const missing = [];
 for (const rel of progress) {
-  (exists(rel) ? present : missing).push(rel);
+  (!exists(rel) ? missing : /\{\{[A-Z][A-Z0-9_]*\}\}/.test(read(rel)) ? unwritten : present).push(rel);
 }
 
 console.log("check-planning-entry: activation OK (entry file present + agent wiring).");
 console.log(`  entry: ${entryRel} (${entry.length} chars)`);
 console.log(`  derived present (${present.length}): ${present.join(", ") || "(none)"}`);
+if (unwritten.length) {
+  console.log(`  with template placeholders still to fill in (${unwritten.length}): ${unwritten.join(", ")}`);
+}
 if (missing.length) {
   console.log(
     `  derived not yet (${missing.length}): ${missing.join(", ")} — planning CI checks required files separately.`,
   );
 }
+console.log(
+  reconciled
+    ? "  the entry file is unchanged since requirements.md was reconciled with it"
+    : `  the entry file is new or changed: reconcile the derived docs with it, then put this line in requirements.md in place of the old one: ${mark}`,
+);
 process.exit(0);

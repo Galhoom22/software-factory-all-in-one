@@ -6,10 +6,12 @@ Sources: [Documentation hub](https://symfony.com/doc), [Setup](https://symfony.c
 
 1. Meet **PHP 8.4+** for Symfony **8.2.*** (or PHP 8.2+ for LTS **7.4.***).
 2. Prefer Symfony CLI: `symfony check:requirements`, then:
+
    ```bash
    symfony new my_project_directory --version="8.2.*" --webapp   # traditional web
    symfony new my_project_directory --version="8.2.*"            # API / console / microservice
    ```
+
 3. Prefer `symfony server:start` / `symfony serve -d` for local HTTP.
 4. Prefer Flex recipes (`composer require logger`, packs like `debug`) — commit `symfony.lock`.
 5. Prefer Demo app for learning: `symfony new … --demo`.

@@ -60,5 +60,5 @@
 | Mistake | What goes wrong | Fix |
 |---------|-----------------|-----|
 | Memorizing “Laravel latest” | Wrong major docs | Open [docs/13.x](https://laravel.com/docs/13.x) / Context7 13.x this session |
-| Using PHP 8.6-only APIs in Laravel 13 app | Breaks on supported 8.3–8.5 | Check Laravel PHP support table |
+| Using PHP 8.6-only APIs in an app that still runs on PHP 8.3–8.5 | Fatal error on that server | Raise `php` in `composer.json` and on every server first; Laravel 13 supports 8.3–8.6 |
 | Skipping Pint / feature tests locally | Red CI | Local = CI commands |

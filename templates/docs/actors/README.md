@@ -18,4 +18,3 @@ Actor-##-Name/
 ```
 
 When the current actor’s screens change, update that actor’s `screens.md` / `flow.md` **and** the prototype screen index / flows in the same commit.
-

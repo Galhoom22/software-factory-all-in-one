@@ -117,7 +117,7 @@ Claim only what the platform documents: middleware *is* Chain of Responsibility 
 
 ### Pseudocode
 
-```
+```text
 head = auth.then(throttle).then(deliver)
 client.submit(request) -> head.handle(request)
   auth: if fail -> stop; else next.handle(request)

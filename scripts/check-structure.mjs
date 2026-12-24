@@ -576,14 +576,17 @@ const canonicalExpressions = (text) => {
   }
   return out + text.slice(last);
 };
+/** YAML allows the root mapping to be indented: measure it once, then read root keys relative to it. */
+function rootedLines(yaml) {
+  const raw = yaml.split(/\r?\n/);
+  const rootIndent = (raw.find((l) => l.trim() !== "" && !/^\s*#/.test(l)) ?? "").match(/^ */)[0].length;
+  return raw.map((l) => (l.startsWith(" ".repeat(rootIndent)) ? l.slice(rootIndent) : l));
+}
 // shortcut: a line scanner, not a YAML parser — it enforces the mechanical subset of 07-judgment/ci-hardening.md;
 // switch to a parser dependency only if a real workflow shape slips past it.
 function workflowHardeningIssues(yaml) {
   const issues = [];
-  // YAML allows the root mapping to be indented: measure it once, then read root keys relative to it.
-  const raw = yaml.split(/\r?\n/);
-  const rootIndent = (raw.find((l) => l.trim() !== "" && !/^\s*#/.test(l)) ?? "").match(/^ */)[0].length;
-  const lines = raw.map((l) => (l.startsWith(" ".repeat(rootIndent)) ? l.slice(rootIndent) : l));
+  const lines = rootedLines(yaml);
   if (lines.some((l) => /^jobs\s*:/.test(l)) && !lines.some((l) => /^permissions\s*:/.test(l))) issues.push('no top-level "permissions:" (deny by default, grant per job)');
   const sink = (lineNo) => issues.push(`line ${lineNo}: attacker-controllable \${{ }} inside a script — pass it through env:`);
   // A run:/script: value (block, quoted or plain) continues on more-indented lines and the runner reads it whole,
@@ -625,6 +628,14 @@ function workflowHardeningIssues(yaml) {
     if (key) body = { indent: key[1].length + (key[2] ? key[2].length : 0), first: i + 1, lines: [key[3]] };
   });
   if (body !== null) flush();
+  // Every step from its "- " to the next one of its level. No workflow of the kit pushes with git.
+  lines.forEach((line, i) => {
+    const step = line.match(/^( *)- /);
+    if (!step) return;
+    const end = lines.findIndex((l, j) => j > i && l.trim() && l.match(/^ */)[0].length <= step[1].length);
+    const text = lines.slice(i, end < 0 ? undefined : end).filter((l) => !/^\s*#/.test(l));
+    if (text.some((l) => /^ *(?:- +)?uses\s*:\s*["']?actions\/checkout@/.test(l)) && !text.some((l) => /^ +persist-credentials\s*:\s*["']?false\b/.test(l))) issues.push(`line ${i + 1}: checkout leaves the token on disk (persist-credentials: false)`);
+  });
   return issues;
 }
 if (
@@ -674,6 +685,11 @@ if (
     "line 1: pull_request_target trigger (runs fork code paths with a write token and secrets)"
 ) {
   fail("workflowHardeningIssues self-test failed");
+}
+{
+  const kept = (...step) => workflowHardeningIssues(["permissions: {}", "jobs:", "  a:", "    steps:", ...step, "      - run: echo persist-credentials: false"].join("\n")).filter((i) => i.includes("token on disk")).length;
+  const use = "uses: actions/checkout@0123456789012345678901234567890123456789 # v7.0.1";
+  if (kept(`      - ${use}`) !== 1 || kept("      - name: Get the code", `        ${use}`, "        with:", "          # persist-credentials: false", "          fetch-depth: 0") !== 1 || kept(`      - ${use}`, "        with:", "          fetch-depth: 0", "          persist-credentials: false") !== 0) fail("the checkout rule of workflowHardeningIssues failed its self-test");
 }
 // FR-W5: an expression containing "}" before the attacker context (format('{0}', …)) must still be flagged.
 {
@@ -744,7 +760,7 @@ if (
 // under an id; step conditions sit deeper (inside `- ` list items) and are allowed.
 function jobLevelHashFiles(yaml) {
   const issues = [];
-  const lines = yaml.split(/\r?\n/);
+  const lines = rootedLines(yaml);
   const indentOf = (line) => line.length - line.trimStart().length;
   let inJobs = false;
   let idIndent = -1;
@@ -778,6 +794,7 @@ function jobLevelHashFiles(yaml) {
 if (
   jobLevelHashFiles(["jobs:", "  a:", "    if: hashFiles('x') != ''", "    steps:", "      - if: hashFiles('x') != ''", "        run: echo"].join("\n")).join("|") !==
     `line 3: hashFiles() in a job-level "if" (allowed only in step conditions)` ||
+  jobLevelHashFiles(["  jobs:", "    a:", "      if: hashFiles('x') != ''", "      runs-on: x"].join("\n")).length !== 1 ||
   jobLevelHashFiles(["jobs:", " a:", "  runs-on: ubuntu-latest", "  steps:", "  - run: echo ok", "    if: hashFiles('x') != ''"].join("\n")).length !== 0 ||
   jobLevelHashFiles(["jobs:", " a:", "  if: hashFiles('x') != ''", " b:", "  runs-on: x"].join("\n")).join("|") !==
     `line 3: hashFiles() in a job-level "if" (allowed only in step conditions)` ||
@@ -879,6 +896,12 @@ if (!HIDDEN_CHAR.test(`a${chr(0x200b)}b`) || !HIDDEN_CHAR.test(chr(0x202e)) || H
       }
     }
   })(playbookRoot);
+  // A guide that leans on an outside page says when somebody last read it.
+  const undated = (text) => linksIn(text).length > 0 && !/\b20\d{2}-\d{2}-\d{2}\b/.test(text);
+  if (!undated("see https://example.com/a") || undated("see https://example.com/a, checked 2026-01-31") || undated("no link")) fail("undated self-test failed");
+  for (const f of fs.readdirSync(path.join(playbookRoot, "07-judgment"))) {
+    if (f.endsWith(".md") && undated(read(path.join(playbookRoot, "07-judgment", f)))) fail(`07-judgment/${f} links to an outside source without a check date (SF-37): read the source and add "checked YYYY-MM-DD"`);
+  }
 }
 
 // --- CHANGELOG: [Unreleased] first; releases "## [X.Y.Z] - YYYY-MM-DD", newest first, non-empty, with link references ---
@@ -903,7 +926,12 @@ if (!HIDDEN_CHAR.test(`a${chr(0x200b)}b`) || !HIDDEN_CHAR.test(chr(0x202e)) || H
     // link definitions (the footer or a section's own) are not visible release content
     const content = after.slice(0, next < 0 ? after.length : next).filter((l) => !/^\[[^\]]+\]:\s*\S/.test(l));
     if (!content.join("\n").trim()) fail(`CHANGELOG.md section ${v.name} is empty`);
+    const hollow = /^(### .+)\n+(?=### |$(?![^]))/m.exec(content.join("\n"));
+    if (hollow) fail(`CHANGELOG.md section ${v.name} has nothing under "${hollow[1]}"`);
   });
+  // npm, the tag and the notes carry one number (SF-56), and a pushed tag never moves, so they must agree before it.
+  const packageVersion = JSON.parse(read(path.join(playbookRoot, "package.json"))).version;
+  if (packageVersion !== versions[0]?.name) fail(`package.json is ${packageVersion} but the newest CHANGELOG.md release is ${versions[0]?.name}`);
   if (versions.length && !new RegExp(`^\\[Unreleased\\]: https://\\S+/compare/v${escapeRegExp(versions[0].name)}\\.\\.\\.HEAD$`, "m").test(cl)) {
     fail(`CHANGELOG.md [Unreleased] must compare from the newest release: …/compare/v${versions[0].name}...HEAD`);
   }
@@ -911,8 +939,50 @@ if (!HIDDEN_CHAR.test(`a${chr(0x200b)}b`) || !HIDDEN_CHAR.test(chr(0x202e)) || H
     const ref = new RegExp(`^\\[${escapeRegExp(h.name)}\\]: https://`, "m");
     if (!ref.test(cl)) fail(`CHANGELOG.md is missing the link reference for [${h.name}]`);
   }
+  // A link without its section is a published release whose entry was lost.
+  for (const [, name] of cl.matchAll(/^\[([^\]]+)\]: https:\/\/\S+\/releases\/tag\//gm)) if (!heads.some((h) => h.name === name)) fail(`CHANGELOG.md links the release ${name} but has no section for it`);
 }
 
+
+// --- "file.md § Heading" names a heading of that file (CHANGELOG and DECISIONS tell history and keep the names of their day) ---
+{
+  const words = (s) => s.toLowerCase().replace(/[`*]/g, "").trim().split(/\s+/);
+  const headings = new Map();
+  const pages = [];
+  (function walk(dir) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const abs = path.join(dir, ent.name);
+      if (ent.isDirectory() && ent.name !== "node_modules" && ent.name !== ".git") walk(abs);
+      else if (/\.mdc?$/.test(ent.name)) pages.push(path.relative(playbookRoot, abs).split(path.sep).join("/"));
+    }
+  })(playbookRoot);
+  for (const page of pages) headings.set(page, [...read(path.join(playbookRoot, page)).matchAll(/^#{1,6} (.+?)\r?$/gm)].map((m) => words(m[1])));
+  /** The words the name and a heading share count: "§ Modes teaches …" names "Modes", and "§ 5" or "§ 5 Progress" the fifth. */
+  const names = (text, heading) => {
+    const number = text.match(/^\d+/)?.[0];
+    if (number) return heading[0].replace(/[.)]$/, "") === number;
+    const said = words(text.split(/[,.;:()"\]·+→—]|\s\d/)[0]);
+    const title = /^\d+[.)]?$/.test(heading[0]) ? heading.slice(1) : heading;
+    const shared = title.findIndex((w, i) => w.replace(/[,.;:]$/, "") !== said[i]);
+    return (shared < 0 ? title.length : shared) >= Math.min(2, said.length, title.length);
+  };
+  const lost = (text) => [...text.matchAll(/([\w.\/-]+\.mdc?)[`"]*(?:\]\([^)\s]*\))? § ?(\w[^\n|]*)/g)].filter(([, file, name]) => {
+    const wanted = file.replace(/^(?:\.\.?\/)+/, "");
+    const same = pages.filter((p) => [p, `/${p}`.replace(".template.", ".")].some((at) => at === wanted || at.endsWith(`/${wanted}`)));
+    return same.length && !same.some((p) => headings.get(p).some((h) => names(name, h)));
+  });
+  if (lost("`00-USAGE.md` § No such heading | x").length !== 1 || lost("`02-DELIVERY.md` § 99 x").length !== 1) fail("the check of § names finds nothing");
+  for (const page of pages) {
+    if (page === "CHANGELOG.md" || page === "DECISIONS.md") continue;
+    for (const [, file, name] of lost(read(path.join(playbookRoot, page)))) fail(`${page}: ${file} has no heading "${name.slice(0, 60)}"`);
+  }
+}
+
+// --- The front pages name every launch market that has a pack ---
+for (const f of ["README.md", "llms.txt"]) {
+  const line = read(path.join(playbookRoot, f)).split(/\r?\n/).find((l) => l.includes("launch-market packs")) ?? "";
+  for (const slug of fs.readdirSync(path.join(playbookRoot, "markets")).filter((n) => !/^_|\.md$/.test(n))) if (!line.toLowerCase().replaceAll(" ", "-").includes(slug.split("-")[0])) fail(`${f}: the line about launch-market packs does not name ${slug}`);
+}
 
 // --- On-demand library packs: one README.md per pack ↔ index ↔ required sections ↔ Checked dates (SF-25) ---
 // Each pack is a single file so an agent reads one pattern or locale in one open; extra files fail.
@@ -1031,7 +1101,7 @@ for (const spec of packLibraries) {
     fs.writeFileSync(path.join(probeDir, "README.md"), "# probe\n\nexample `في`\n");
     if (packIssues(probeDir, { sections: [], englishOutsideCode: true }).some((i) => /English-only/.test(i))) fail("pack probe: Arabic inside a code span must be allowed");
   } finally {
-    fs.rmSync(probeDir, { recursive: true, force: true });
+    fs.rmSync(probeDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   }
 }
 
@@ -1071,15 +1141,14 @@ for (const spec of packLibraries) {
       if (!exists(path.join(companyRoot, m[1]))) fail(`company/README.md lists ${m[1]}/ but the folder is missing`);
     }
     {
-      const probeDir = path.join(companyRoot, "_structure-probe-missing-section");
-      fs.mkdirSync(probeDir, { recursive: true });
+      const probeDir = fs.mkdtempSync(path.join(os.tmpdir(), "role-probe-")); // never inside the kit: other gates copy it meanwhile
       let probed = false;
       try {
         fs.writeFileSync(path.join(probeDir, "README.md"), "# probe\n\n## Mission\n");
         const issues = roleIssues(probeDir);
         probed = issues.includes('README.md lacks "## Open when"') && issues.includes("missing playbook.md");
       } finally {
-        fs.rmSync(probeDir, { recursive: true, force: true });
+        fs.rmSync(probeDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
       }
       if (!probed) fail("company structure probe self-test failed");
     }
@@ -1133,7 +1202,7 @@ function unreachableDocs(root) {
     const found = unreachableDocs(probeRoot).join(",");
     if (found !== "lib/pack/orphan.md") fail(`reachability probe self-test failed: got "${found}"`);
   } finally {
-    fs.rmSync(probeRoot, { recursive: true, force: true });
+    fs.rmSync(probeRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   }
 }
 
@@ -1286,8 +1355,48 @@ function unreachableDocs(root) {
   if (!ci.includes("8. **A deploy is done when the new version is serving")) fail("09-CI-CD.md must keep principle 8 (a deploy is done when the new version is serving)");
   const prod = read(path.join(playbookRoot, "templates", "implementation", "github-actions", "deploy-production.yml"));
   if (!/cancel-in-progress: false/.test(prod) || !/EXPECTED_SHA/.test(prod)) fail("templates/implementation/github-actions/deploy-production.yml must serialize deploys and verify the serving commit");
+  // "Meets DP-02" must mean one rule: the two documents of red lines share no ID.
+  const ruleIds = (f) => [...read(path.join(playbookRoot, "templates", "docs", f)).matchAll(/^\| ([A-Z]{2,4}-\d+) \|/gm)].map((m) => m[1]);
+  const twice = ruleIds("COMPLIANCE.md").filter((id) => ruleIds("SECURITY.md").includes(id));
+  if (twice.length || !ruleIds("COMPLIANCE.md").length) fail(`templates/docs/COMPLIANCE.md and SECURITY.md both define ${twice.join(", ")}`);
+  // Production: configuration, main and green CI are all proved before the host is touched.
+  const at = (text, part) => text.indexOf(part);
+  const hook = at(prod, "name: Trigger host deploy hook");
+  for (const [part, why] of [["DEPLOY_HOOK_PRODUCTION is missing", "stop on a missing hook"], ["PRODUCTION_HEALTH_URL is missing", "stop on a missing health URL"], ['"$GITHUB_REF" = "refs/heads/main"', "refuse any branch but main"], ["&status=success", "ask for a green CI run of the commit"]]) {
+    if (at(prod, part) < 0 || at(prod, part) > hook) fail(`deploy-production.yml must ${why} before it calls the deploy hook`);
+  }
+  // Staging, put together as its comment says: it waits for every job of the CI workflow it is added to.
+  const staging = read(path.join(playbookRoot, "templates", "implementation", "github-actions", "ci-with-staging-deploy.yml"));
+  const needs = [...staging.matchAll(/\[([a-z][a-z, -]*)\]/g)].map((m) => m[1].split(", ").sort().join());
+  for (const f of ["backend-ci.yml", "frontend-ci.yml"]) {
+    const ciText = read(path.join(playbookRoot, "templates", "implementation", "github-actions", f));
+    const jobs = [...ciText.split(/^jobs:$/m)[1].matchAll(/^ {2}([a-z][a-z-]*):$/gm)].map((m) => m[1]).sort().join();
+    if (!needs.includes(jobs)) fail(`ci-with-staging-deploy.yml must show "needs" with every job of ${f}: ${jobs}`);
+    if (/^ {2}cancel-in-progress: true/m.test(ciText)) fail(`${f} must not cancel runs on main: one of them may be deploying`);
+  }
+  // One secret scan, word for word in every CI template: Dependabot updates none of them, and a copy left behind keeps an old scanner.
+  // The start page of a product lists what its CI runs, so "done" here is green there.
+  const start = read(path.join(playbookRoot, "templates", "docs", "AGENT_START.md"));
+  for (const [command] of read(path.join(playbookRoot, "templates", ".github", "workflows", "ci.yml")).matchAll(/node \S+\/(?!check-playbook-freshness)(?:check|verify)-[\w-]+\.mjs(?! --self-test)(?: --root \. --product| --ci)?/g)) {
+    if (!start.includes(`\n${command}\n`)) fail(`templates/docs/AGENT_START.md does not list a check that the product's CI runs: ${command}`);
+  }
+  const scans = [[".github", "workflows", "ci.yml"], ["implementation", "github-actions", "backend-ci.yml"], ["implementation", "github-actions", "frontend-ci.yml"]].map((f) => read(path.join(playbookRoot, "templates", ...f)).match(/fetch-depth: 0[^]*?( {6}- name: Scan for secrets\r?\n[^]*?\n)\r?\n/)?.[1]);
+  if (!scans[0] || new Set(scans).size > 1) fail("templates/.github/workflows/ci.yml, backend-ci.yml and frontend-ci.yml must hold the same step \"Scan for secrets\", on a checkout with the whole history (fetch-depth: 0)");
+  if (at(staging, "STAGING_HEALTH_URL is missing") < 0 || at(staging, "STAGING_HEALTH_URL is missing") > at(staging, "name: Trigger staging deploy hook")) fail("ci-with-staging-deploy.yml must check its configuration before it calls the deploy hook");
+  // A release runs the gates of CI, all of them: npm test, npm publish and the npm workflow share one command.
+  const { scripts } = JSON.parse(read(path.join(playbookRoot, "package.json")));
+  const publish = read(path.join(playbookRoot, ".github", "workflows", "publish-npm.yml"));
+  if (scripts.test !== "node scripts/verify.mjs" || scripts.prepublishOnly !== scripts.test || !runsGate(publish, "verify.mjs") || at(publish, "scripts/verify.mjs") > at(publish, "run: npm publish")) fail("npm test, prepublishOnly and publish-npm.yml must all run scripts/verify.mjs, before anything is published");
   if (!read(path.join(playbookRoot, "07-judgment", "languages.md")).split(/\r?\n/).includes("## Translation workflow (more than one shipped locale)")) fail("07-judgment/languages.md must keep § Translation workflow");
   if (!read(path.join(playbookRoot, "07-judgment", "human-code-review.md")).split(/\r?\n/).includes("## Instructing an AI reviewer")) fail("07-judgment/human-code-review.md must keep § Instructing an AI reviewer");
+}
+
+// --- A shipped script runs as it is: `doctor` would list a {{NAME}} in it as a blank for ever ---
+for (const dir of ["scripts", "implementation"]) {
+  for (const f of fs.readdirSync(path.join(playbookRoot, "templates", dir), { recursive: true }).filter((n) => /\.m?js$/.test(n))) {
+    const [blank] = read(path.join(playbookRoot, "templates", dir, f)).match(/\{\{[A-Z][A-Z0-9_]*\}\}/) ?? [];
+    if (blank) fail(`templates/${dir}/${f} holds ${blank}: a script has no blanks to fill in`);
+  }
 }
 
 // --- seed.mjs KIT_TOP must list exactly the kit's top-level entries (what --in-place moves) ---

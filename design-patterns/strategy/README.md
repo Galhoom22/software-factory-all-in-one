@@ -119,7 +119,7 @@ Verified claim: in modern PHP/JS, a function or container-bound interface usuall
 
 ### Pseudocode
 
-```
+```text
 interface ExportFormat:
   method write(rows) -> bytes
 

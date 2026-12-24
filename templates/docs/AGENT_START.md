@@ -4,10 +4,12 @@
 
 Read this file first if you are new to this repository. Then obey `AGENTS.md` in full. Platform-specific files (`.cursor/`, `.codex/`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.windsurf/`) only help discovery — they never replace `AGENTS.md`.
 
+Then read `docs/OWNER_STANDING.md`: the owner's lasting preferences hold in every session and every tool.
+
 ## First check — requirements activation
 
 1. Look for root **`my-project-requirements.md`**.
-2. If it **exists**: that file is the activation signal. Read it fully, then read `software-factory-all-in-one/00-USAGE.md` and run (or continue) factory planning per `AGENTS.md` § Requirements-driven activation. Do **not** wait for a separate “start planning” command. Do **not** overwrite the entry file.
+2. If it **exists**: that file is the activation signal. Run `node scripts/check-planning-entry.mjs` first: when it says that the file is unchanged and no derived document is missing, go on with the user's task. Otherwise read it fully, then read `software-factory-all-in-one/00-USAGE.md` and run (or continue) factory planning per `AGENTS.md` § Requirements-driven activation. Do **not** wait for a separate “start planning” command. Do **not** overwrite the entry file.
 3. If it is **absent**: do **not** bootstrap a new product unless the user explicitly asked. Continue with the user’s task under the rails below.
 4. Formal product truth, once written, lives in `requirements.md` (derived from the entry file). Keep both consistent when both exist.
 
@@ -61,10 +63,15 @@ Pick the one matching task row in `software-factory-all-in-one/ARCHITECTURE.md` 
 node scripts/check-delivery.mjs
 node scripts/check-agents.mjs
 node scripts/check-scope.mjs
+node scripts/check-srs-owners.mjs
 node scripts/check-planning-entry.mjs
+node scripts/check-hub.mjs
+node scripts/verify-codex-cli.mjs --ci
+node software-factory-all-in-one/scripts/check-content-integrity.mjs --root . --product
+node software-factory-all-in-one/scripts/check-requirements-activation.mjs
+node software-factory-all-in-one/scripts/check-lessons.mjs
+node software-factory-all-in-one/scripts/check-structure.mjs
 ```
-
-If this repository keeps a nested `software-factory-all-in-one/`, also run `node software-factory-all-in-one/scripts/check-requirements-activation.mjs` and `node software-factory-all-in-one/scripts/check-structure.mjs`.
 
 If you changed `project-ui/`, also run that package's `npm test`, `npm run check:ui`, and `npm run lint`.
 

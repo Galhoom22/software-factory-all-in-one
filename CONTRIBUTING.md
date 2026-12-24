@@ -11,6 +11,8 @@ CI runs `node scripts/check-forever-generic.mjs` on every push and pull request.
 
 Names of private products, people or organisations cannot be listed in a public denylist; maintainers block them with a private one before publishing (see § Maintainers).
 
+**An agent working in a product asks its owner once** before the first pull request here, because this repository is public and the pull request carries the owner's account name (SF-67). The product's `docs/OWNER_STANDING.md` keeps the answer.
+
 ## Sources and evidence (SF-37)
 
 Nothing enters the kit on memory or on a guess. Every fact you add (a version, an API, a default, a law, a figure, a best practice, a common mistake) must be correct, and a source must prove it.
@@ -55,7 +57,7 @@ Intake steps for any folder or clone handed over for absorption:
 1. Write the additions in original words in their best home ([`ARCHITECTURE.md`](ARCHITECTURE.md) § 5).
 2. Run `node scripts/check-originality.mjs --against <source folder>...`. It fails on any kit sentence of 70+ characters found verbatim in the source. Rewrite every hit; never allowlist one.
 3. Run the normal gates (`check-originality.mjs` without `--against` runs in CI) and say in the pull request which sources were absorbed and under which licence.
-4. Delete the source folder (SF-49).
+4. Delete the source folder once you have checked that it is only a copy ([`07-judgment/README.md`](07-judgment/README.md) Rule § 5, SF-49, SF-66).
 
 When an audit finds something the kit may not publish, replace it with an original of at least the same strength in the same change (SF-42); deleting alone is not enough.
 
@@ -96,9 +98,12 @@ Run this before inventing or "improving" a practice. The dimensions it must rais
 
 1. Fork and branch from `main`.
 2. Keep changes small and complete (callers, checks, atlas, changelog). Edit with exact replacements; never paste a tool's compressed or elided view of a file back into it, and review net deletions in your diff before committing.
-3. Run every gate — CI runs the same ones on your pull request:
+3. Run every gate with `node scripts/verify.mjs` (the same as `npm test`), or one at a time — CI runs the same ones on your pull request:
 
    ```bash
+   git add <your files>                 # by name: what git tracks is what the kit ships
+   node scripts/build-manifest.mjs      # rebuilds routing-manifest.json and the two records from it, after every change
+   git add routing-manifest.json scripts/kit-files.txt scripts/published-files.txt
    node scripts/check-forever-generic.mjs
    node scripts/check-originality.mjs
    node scripts/check-content-integrity.mjs
@@ -145,12 +150,12 @@ Versions follow [Semantic Versioning](https://semver.org/), read from a vendored
 | **PATCH** | Fixes and clarifications |
 
 1. Run `node scripts/list-stale-pins.mjs` and settle every pack it calls BEHIND first ([`07-judgment/playbook-freshness.md`](07-judgment/playbook-freshness.md) § When a pack is behind). It asks the official registries, so it is not a merge gate.
-2. Move the `## [Unreleased]` entries under `## [X.Y.Z] - YYYY-MM-DD` in [`CHANGELOG.md`](CHANGELOG.md) and update the link references at the bottom: add `[X.Y.Z]: …/releases/tag/vX.Y.Z` and point `[Unreleased]` at `…/compare/vX.Y.Z...HEAD` (the structure gate checks both).
+2. Set `version` in [`package.json`](package.json), move the `## [Unreleased]` entries under `## [X.Y.Z] - YYYY-MM-DD` in [`CHANGELOG.md`](CHANGELOG.md) and update the link references at the bottom: add `[X.Y.Z]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/vX.Y.Z` and point `[Unreleased]` at `https://github.com/Galhoom22/software-factory-all-in-one/compare/vX.Y.Z...HEAD` (the structure gate checks all of it). Then run `node scripts/build-manifest.mjs`: with nothing left under `[Unreleased]`, it puts every file of the release on record in `scripts/published-files.txt`, which is how the next update tells the kit's files from a person's (`check-routing-manifest.mjs` fails until it did).
 3. Merge, and wait for Factory CI on `main`.
-4. Publish from the commit you tag: check out `<main-sha>` (the CI-verified merge), run `node scripts/release-notes.mjs X.Y.Z > notes.md`, then `gh release create vX.Y.Z --target <main-sha> --title "vX.Y.Z" --notes-file notes.md` (creates the `vX.Y.Z` tag on the public kit).
-5. **npm via Trusted Publishing (preferred):** pushing the `v*` tag runs [`.github/workflows/publish-npm.yml`](.github/workflows/publish-npm.yml) (OIDC, no long-lived `NPM_TOKEN`). It re-runs forever-generic, content-integrity, seed, `npm publish --dry-run`, then `npm publish --provenance --access public`. Confirm `npm view software-factory-all-in-one version` matches `X.Y.Z` and `npx software-factory-all-in-one@X.Y.Z --help` works outside the kit tree. Manual fallback: `npm publish --access public --auth-type=web` (Passkey/2FA).
+4. Publish from the commit you tag: check out `<main-sha>` (the CI-verified merge), write the notes outside the package (`node scripts/release-notes.mjs X.Y.Z ../notes-X.Y.Z.md`: the script refuses a place inside the package, which would ship to npm, and writes the file itself, because `>` in Windows PowerShell saves UTF-16 and GitHub shows that as garbage), then `gh release create vX.Y.Z --target <main-sha> --title "vX.Y.Z" --notes-file ../notes-X.Y.Z.md` and delete that file (creates the `vX.Y.Z` tag on the public kit).
+5. **npm via Trusted Publishing (preferred):** pushing the `v*` tag runs [`.github/workflows/publish-npm.yml`](.github/workflows/publish-npm.yml) (OIDC, no long-lived `NPM_TOKEN`). It refuses any ref but the tag that matches `package.json` on a commit of `main` (to retry, start it by hand from that tag), re-runs forever-generic, content-integrity, seed, `npm publish --dry-run`, then `npm publish --provenance --access public`. Confirm `npm view software-factory-all-in-one version` matches `X.Y.Z` and `npx software-factory-all-in-one@X.Y.Z --help` works outside the kit tree. Manual fallback: `npm publish --access public --auth-type=web` (Passkey/2FA).
 6. **One-time npm binding:** on npmjs.com → package **software-factory-all-in-one** → Settings → Trusted Publisher → GitHub Actions: Organization/user `Galhoom22`, Repository `software-factory-all-in-one`, Workflow filename `publish-npm.yml` (filename only). Allow `npm publish`. First successful OIDC publish must land within two days of creating the binding ([Trusted publishers](https://docs.npmjs.com/trusted-publishers)).
-7. From a **public kit clone** (git root = this package), after CHANGELOG + `package.json` are ready you may also run `npm run release:patch` / `release:minor` / `release:major` (`scripts/release-npm.mjs`) to bump, tag, and push — that triggers the same workflow. Do **not** run those scripts from a nested planning checkout (they refuse when `.git` is missing beside `package.json`).
+7. From a **public kit clone** (git root = this package), you may instead run `npm run release:patch` / `release:minor` / `release:major` (`scripts/release-npm.mjs`) in place of steps 2 to 4. On an up-to-date `main` whose last commit has a green Factory CI, write the CHANGELOG section and links of the new version first, leave them uncommitted and leave `package.json` alone. The script raises the version, runs `npm test` on the result, commits both files, tags that commit and pushes the commit and that one tag together, which triggers the same workflow; the release page on GitHub is then left to you, with the two commands that the script prints. The workflow runs every gate again on the tagged commit before anything reaches npm. It refuses a version without notes, a tag that exists and any other uncommitted change, and a failed gate leaves nothing behind. Do **not** run those scripts from a nested planning checkout (they refuse when `.git` is missing beside `package.json`).
 8. Tags are never moved or deleted; a bad release is fixed by the next PATCH release.
 
 ## Conduct and security

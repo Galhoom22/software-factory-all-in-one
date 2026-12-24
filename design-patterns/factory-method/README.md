@@ -124,7 +124,7 @@ Verified claim (conceptual, Laravel 12/13 service container docs): the container
 
 ### Pseudocode
 
-```
+```text
 abstract class NotificationDispatch:
   method run(message):
     notifier = this.createNotifier()   // factory method
@@ -146,7 +146,7 @@ dispatch.run(message)
 
 Functional form (often smaller):
 
-```
+```text
 function run(message, createNotifier):
   createNotifier().send(message)
   audit(message)

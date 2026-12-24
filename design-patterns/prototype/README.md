@@ -109,7 +109,7 @@ Verified claim (conceptual): Laravel’s container should inject a `TemplateRegi
 
 ### Pseudocode
 
-```
+```text
 interface DocumentPrototype:
   clone() -> DocumentPrototype
 

@@ -11,7 +11,7 @@
 
 ## 2. One-Time Setup
 
-Runtime version (SRS §2), site, TLS, DNS, deploy hook stored as a CI secret.
+Runtime version (SRS §2), site, TLS, DNS, deploy hook stored as a CI secret, and how the hook is told which commit to deploy (`DEPLOY_COMMIT_PARAM`).
 
 ## 3. Environment Variables
 

@@ -5,5 +5,5 @@ and confidential. No permission is granted to use, copy, modify, merge, publish,
 distribute, sublicense, or sell any part of it without prior written permission from
 the copyright holders.
 
-Third-party components keep their own licenses (see their package metadata and
-.cursor/skills/THIRD_PARTY_NOTICES.md).
+Third-party components keep their own licenses (see their package metadata, and any
+THIRD_PARTY_NOTICES.md beside vendored files).

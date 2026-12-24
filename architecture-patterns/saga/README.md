@@ -24,6 +24,7 @@ Forces: eventual consistency vs user-visible partial states; compensation safety
 ## Solution
 
 Model the action as a sequence of **local transactions** plus either:
+
 - **Orchestration:** a supervisor advances steps and triggers compensations on failure, or
 - **Choreography:** each service emits events; peers react (see Choreography pack).
 

@@ -6,9 +6,9 @@ Apidog’s portable SoT for this kit is the committed, generated packs (OpenAPI 
 
 ## Import (runnable)
 
-1. Apidog → **Import** → **Postman** → select the generated collection **and** environment from [`../postman/`](../postman/README.md). Its request-level scripts (for example the CSRF token fetch) come along; an OpenAPI import cannot carry scripts, so it leaves the auth flow to manual steps.
-2. Select the **local** environment and Send — no hand-added headers. On the first unsafe Send, confirm `X-XSRF-TOKEN` appears under **Actual Request**; Apidog documents Postman script compatibility, and this one look proves it for your version.
-3. For docs/mocks only, also import [`../openapi/openapi.yaml`](../openapi/openapi.template.yaml) (product file: `openapi.yaml`); env names match [`environment.template.env`](environment.template.env).
+1. Apidog → **Import** → **Postman** → select the generated collection **and** environment from [`../postman/`](../postman/README.md). Its request-level scripts (the CSRF token, the stored login, the key of an attempt) come along; an OpenAPI import cannot carry scripts, so it leaves the auth flow to manual steps.
+2. Select the **local** environment and Send — no hand-added headers. On the first unsafe Send, confirm `X-XSRF-TOKEN` appears under **Actual Request**; Apidog documents Postman script compatibility, and this one look proves it for your version. Look at a webhook there as well: it must show no `Cookie`; if it does, clear the cookies of that host before you send it.
+3. For docs/mocks only, also import `../openapi/openapi.json` (example: [`openapi.template.json`](../openapi/openapi.template.json)); env names match [`environment.template.env`](environment.template.env).
 
 ## Best practices
 
@@ -30,4 +30,4 @@ Apidog’s portable SoT for this kit is the committed, generated packs (OpenAPI 
 |------|------|
 | [`environment.template.env`](environment.template.env) | Env var names for Apidog environments |
 | `../postman/*.json` | Runnable import (collection + environment) |
-| `../openapi/openapi.template.yaml` | Reviewable description (docs/mocks) |
+| `../openapi/openapi.json` | Reviewable description (docs/mocks) |

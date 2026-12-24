@@ -66,7 +66,6 @@ Before claiming an implementation slice Done:
 5. Evidence linked (tests, CI, golden set for AI) — not “looks fine”?
 6. If High-risk / AI side effects: six questions + practice level answered ([`enterprise-system-design.md`](enterprise-system-design.md))?
 
-
 ## Outcome-led skill authorship (when you write or review a skill)
 
 A skill is paid for on every run (tokens and attention). Hold what the model cannot work out itself — little else. Absorbs craft from [BMad Method — Write a Good Skill](https://docs.bmad-method.org/) (checked 2026-12-05); do not vendor their Toolsmith installer.

@@ -109,7 +109,7 @@ Only add an Adapter type when the translation will be reused or when you need a 
 
 ### Pseudocode
 
-```
+```text
 client.charge(amount, currency, key)
   -> adapter.charge(...)
        payload = mapToVendor(amount, currency, key)

@@ -122,7 +122,7 @@ Honest claim: Iterator is already baked into modern languages. The pack matters 
 
 ### Pseudocode
 
-```
+```text
 source = ExportSource(query)
 for item in source.createIterator():
   writer.write(item)

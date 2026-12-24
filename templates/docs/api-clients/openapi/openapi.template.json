@@ -1,0 +1,349 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Example API",
+    "version": "1.0.0",
+    "description": "Generated from docs/api-clients/inventory.json. docs/API_CONTRACT.md decides."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000",
+      "description": "local"
+    }
+  ],
+  "security": [
+    {
+      "session": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "example_session"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Auth"
+    },
+    {
+      "name": "Orders"
+    },
+    {
+      "name": "Webhooks"
+    }
+  ],
+  "paths": {
+    "/sanctum/csrf-cookie": {
+      "get": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Get the CSRF cookie",
+        "operationId": "getSanctumCsrfCookie",
+        "responses": {
+          "204": {
+            "description": "The cookie is set"
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Log in",
+        "operationId": "postApiV1AuthLogin",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password",
+                  "remember"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "example": "user@example.test"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "replace-locally-only"
+                  },
+                  "remember": {
+                    "type": "boolean",
+                    "example": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The signed-in user"
+          },
+          "401": {
+            "description": "Wrong email or password"
+          },
+          "422": {
+            "description": "A field is missing or malformed"
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/auth/user": {
+      "get": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Who am I",
+        "operationId": "getApiV1AuthUser",
+        "responses": {
+          "200": {
+            "description": "The signed-in user"
+          },
+          "401": {
+            "description": "Nobody is signed in"
+          }
+        }
+      }
+    },
+    "/api/v1/orders": {
+      "get": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "List orders",
+        "operationId": "getApiV1Orders",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One page of orders"
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{orderId}/payment": {
+      "post": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Pay an order",
+        "operationId": "postApiV1OrdersOrderIdPayment",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "method"
+                ],
+                "properties": {
+                  "method": {
+                    "type": "string",
+                    "example": "card"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The payment"
+          },
+          "409": {
+            "description": "The order is paid already"
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{orderId}": {
+      "patch": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Change an order",
+        "operationId": "patchApiV1OrdersOrderId",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "note"
+                ],
+                "properties": {
+                  "note": {
+                    "type": "string",
+                    "example": "Leave it at the door"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The order"
+          },
+          "404": {
+            "description": "No such order for this user"
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{orderId}/photos": {
+      "post": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Add a photo",
+        "operationId": "postApiV1OrdersOrderIdPhotos",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "photo",
+                  "caption"
+                ],
+                "properties": {
+                  "photo": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "caption": {
+                    "type": "string",
+                    "example": "Damaged corner"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The photo"
+          }
+        }
+      }
+    },
+    "/webhooks/payments": {
+      "post": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Payment event",
+        "operationId": "postWebhooksPayments",
+        "parameters": [
+          {
+            "name": "X-Signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "fictional"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "type"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "example": "evt_example"
+                  },
+                  "type": {
+                    "type": "string",
+                    "example": "payment.succeeded"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Received"
+          },
+          "400": {
+            "description": "Bad signature"
+          }
+        },
+        "security": []
+      }
+    }
+  }
+}

@@ -67,7 +67,8 @@ The order below is the order that worked, corrected with hindsight. In the refer
 ### 5. Business and product documents
 
 - **Output:** [`docs/BRD.md`](templates/docs/BRD.md) (why: problem, objectives, users, competitors, success metrics) and [`docs/PRD.md`](templates/docs/PRD.md) (what: features F-xx with stories, acceptance criteria, and the Definition of Ready).
-- **Done:** every business requirement (BR-xx) and every current-actor feature has a PRD feature.
+- **Also:** [`docs/STUDIO_ORG.md`](templates/docs/STUDIO_ORG.md): the measurable goal, taken from the BRD's success metrics, and who holds each seat. With one person and one agent, that person is the Board and the agent holds the other seats.
+- **Done:** every business requirement (BR-xx) and every current-actor feature has a PRD feature, and the studio's goal and seats are filled in.
 
 ### 6. Technical specification
 
@@ -78,7 +79,7 @@ The order below is the order that worked, corrected with hindsight. In the refer
 ### 7. Pricing and payments
 
 - **Output:** `requirements.md` §4: plans, prices, regional prices, one-time credits if any, renewal rules, and payment providers per market.
-- **Rules:** set prices only in US dollars and convert to local currency at payment time (local-currency prices go stale when exchange rates move); show only the main payment methods on public pages (too many confuse the user); hosted checkout only (no card data on the product); state which methods can renew automatically; keep the smallest payment well above the provider's fixed fee per payment (for one-time packs, give regional users more units for the same price instead of a lower price). Values not decided yet are written as "defined later" and shown as labelled samples.
+- **Rules:** show each price in the currency that the market's pack names, usually the local one ([`07-judgment/markets.md`](07-judgment/markets.md)), and charge exactly what was shown; give every price an owner and a review date, because a fixed price goes stale when the exchange rate moves; show only the main payment methods on public pages (too many confuse the user); hosted checkout only (no card data on the product); state which methods can renew automatically; keep the smallest payment well above the provider's fixed fee per payment (for one-time packs, give regional users more units for the same price instead of a lower price). Values not decided yet are written as "defined later" and shown as labelled samples.
 - **Also plan the rails (when the product charges):** entitlement only after verified provider webhooks; signature verification + idempotent event handling; current Checkout / Payment Intent / Setup Intent patterns (not deprecated Sources/Charges/Tokens for new work); separate local vs CI sandboxes or full fakes in CI; secret keys server-only. Expand `SECURITY.md` WH and `COMPLIANCE.md` CP; judgment in [`07-judgment/payments.md`](07-judgment/payments.md).
 - **Also plan the rails (when the product books scarce capacity):** inventory unit + hold TTL, recheck price/availability before confirm, idempotency + external reference, guarded booking states, cancel policy snapshot, supplier webhook/poll truth, sandbox before live (including travel MCP tools). Judgment: [`07-judgment/booking.md`](07-judgment/booking.md) (pair with payments when money moves).
 - **Done:** prices exist in one place; every other document links to it; payment security/compliance IDs exist when billing is in scope.
@@ -97,7 +98,7 @@ The order below is the order that worked, corrected with hindsight. In the refer
 
 ### 10. Decision log and AI sources
 
-- **Output:** [`docs/DECISIONS.md`](templates/docs/DECISIONS.md) from the first lasting decision (context, options considered, decision, honest consequences; optional impact sections when earned), FE/BE [`ARCHITECTURE.md`](templates/docs/frontend/ARCHITECTURE.md) C4 context/container views, [`docs/decision-logs/`](templates/docs/decision-logs/) for light forks, and [`docs/JUDGMENT.md`](templates/docs/JUDGMENT.md) when absorbing outside methods ([`07-judgment/sad-adr.md`](07-judgment/sad-adr.md)). Do **not** add a standalone SAD that duplicates BRD/PRD/SRS. *Optional:* [`docs/AI.md`](templates/docs/AI.md) if the product uses AI: at least ten free sources with their current models, and the rules a source must pass before it touches real data.
+- **Output:** [`docs/DECISIONS.md`](templates/docs/DECISIONS.md) from the first lasting decision (context, options considered, decision, honest consequences; optional impact sections when earned), FE/BE [`ARCHITECTURE.md`](templates/docs/frontend/ARCHITECTURE.md) C4 context/container views, [`docs/decision-logs/`](templates/docs/decision-logs/) for light forks, and [`docs/JUDGMENT.md`](templates/docs/JUDGMENT.md) when absorbing outside methods ([`07-judgment/sad-adr.md`](07-judgment/sad-adr.md)). Do **not** add a standalone SAD that duplicates BRD/PRD/SRS. *Optional:* [`docs/AI.md`](templates/docs/AI.md) if the product uses AI: the sources worth comparing with their current models and limits (a free tier is fine for development with fictional data), and the rules a source must pass before it touches real data.
 - **Rule:** never edit an accepted decision; add a new entry that supersedes it.
 - **Done:** every non-obvious choice in SRS §2 has an entry.
 
@@ -109,7 +110,7 @@ The order below is the order that worked, corrected with hindsight. In the refer
 - **Also:** a shared [`docs/DEPLOYMENT.md`](templates/docs/DEPLOYMENT.md) (hosting choice, options compared with dated prices, region, cost, environments, release flow, rollback) and a step-by-step `DEPLOYMENT.md` in each developer folder. Check every stack requirement (database version and extensions, workers, browser-based tools) against each host, and read the plan terms: some free tiers forbid commercial use.
 - **Also:** local containerization ([`docs/DOCKER.md`](templates/docs/DOCKER.md) plus FE/BE Docker guides and copyable `docker/` skeletons): Compose for database/mail/API on laptops; do not silently replace the production hosting decision with Docker on the server.
 - **Also:** if the team will use an AI PR reviewer (for example [CodeRabbit](https://www.coderabbit.ai/)), add a shared setup doc plus per-owner `coderabbit.yaml` and `CODERABBIT_GUIDELINES.md` to copy into each implementation repository ([templates](templates/docs/CODERABBIT.md)).
-- **Also:** if the team will use agentic live-app verification (for example [TestSprite](https://www.testsprite.com/)), add a shared setup doc plus per-owner guidelines, lean PRD/api-doc upload files, and optional FE plan samples ([templates](templates/docs/TESTSPRITE.md)). Keep it complementary to in-repo unit/E2E tests — staging proof, not a substitute for PR CI.
+- **Also:** if the team will use agentic live-app verification (for example [TestSprite](https://www.testsprite.com/)), add the shared setup doc and each owner's guidelines ([templates](templates/docs/TESTSPRITE.md)); the tests are planned from the actor pack and the API contract. Keep it complementary to in-repo unit/E2E tests — staging proof, not a substitute for PR CI.
 - **Also:** decide the working method for the implementation repositories (for example Spec Kit plus [`04-FEATURE_SDLC.md`](04-FEATURE_SDLC.md)) as a DECISIONS entry, with a line in each Definition of Done. Keep feature files and Spec Kit out of the planning repository. Record the testing split (FE vs BE tools and mandatory safety nets) in DECISIONS when it is product-specific.
 - **Done:** each developer can start from their own README without reading the other's, can deploy from their own deployment guide, and knows which tests they must write before coding.
 
@@ -143,7 +144,7 @@ Everything in this phase is detailed in [`03-PROTOTYPE.md`](03-PROTOTYPE.md).
 
 - Click through each flow from the landing page to the last success screen, as a first-time user and as a returning user.
 - Check that every success state offers the next action, every object offers the same actions wherever it appears, every button leads to the right screen, and a returning user is never asked again for data the product already has.
-- **Done:** no dead end and no missing step; One product’s owner found five such gaps by clicking.
+- **Done:** no dead end and no missing step. One product’s owner found five such gaps by clicking.
 
 ### 17. Quality pass
 
@@ -155,7 +156,7 @@ Everything in this phase is detailed in [`03-PROTOTYPE.md`](03-PROTOTYPE.md).
 ### 18. Keep everything current
 
 - Every change updates every affected document in the same commit; reread every line that counts or lists things; run the CI checks locally; push; confirm the CI run passes.
-- When a step here proves wrong or incomplete, open a pull request to the factory repository the same day (a vendored copy stays read-only).
+- When a step here proves wrong or incomplete, open a pull request to the factory repository the same day, once the owner has agreed to share there (SF-67; a vendored copy stays read-only).
 
 ### 19. Regular audits
 
@@ -167,17 +168,17 @@ Run these after every large batch of work (prompts in [`05-PROMPTS.md`](05-PROMP
 - Completeness: every screen, state, and flow for the main actor.
 - Score out of 100: fix until no concrete finding remains.
 
-### 20. Absorb outside references, then delete them
+### 20. Absorb outside references, then remove the copies
 
-- When a PDF, article, or course is used as input, move the useful rules into the right document and delete the source file. Reference files left in the repository go stale and confuse agents.
+- When a PDF, article, or course is used as input, write the useful rules into the right document in your own words and remove the copy from the repository: reference files left there go stale and confuse agents. A file that may be the owner's only one is not a copy; give it back or ask ([`07-judgment/README.md`](07-judgment/README.md) Rule § 5).
 
 ### 21. Hand over between chats
 
-- Before a chat gets long, ask for a handoff (template in [`05-PROMPTS.md`](05-PROMPTS.md#handoff-before-a-new-chat)) and start the next chat with it, then have the agent read the repository. During work, keep large tool outputs as **pointers** (path/summary), not paste-bombs — [`07-judgment/context-window.md`](07-judgment/context-window.md).
+- Before a chat gets long, ask for a handoff (template in [`05-PROMPTS.md`](05-PROMPTS.md#handoff-before-a-new-chat)) and start the next chat with it and the "Read the repository" prompt. During work, keep large tool outputs as **pointers** (path/summary), not paste-bombs — [`07-judgment/context-window.md`](07-judgment/context-window.md).
 
 ### 22. Hand over to implementation
 
-- **Output:** separate implementation repositories that read this one as their reference; a `docs/features/requirements-map.md` (and feature files) produced by the decomposition in [`04-FEATURE_SDLC.md`](04-FEATURE_SDLC.md); Spec Kit (or the chosen method) initialized with a constitution that cites planning rules by ID; optional Jira import from the planning repo’s `docs/jira/<actor>/` CSV pack for Epics → separate FE/BE Stories and sprint slicing — Jira remains a tracker, not the requirements SoT.
+- **Output:** separate implementation repositories that read this one as their reference; a `docs/features/requirements-map.md` (and feature files) produced by the decomposition in [`04-FEATURE_SDLC.md`](04-FEATURE_SDLC.md); Spec Kit (or the chosen method) initialized with a constitution that cites planning rules by ID; the actor's whole task list in the tracker, written first as the pack in `docs/jira/<actor>/` ([columns and card checklist](templates/docs/jira/current-actor/README.md)): Epics → separate FE/BE Stories, sliced into sprints. The tracker shows status; it is never a second source of requirements.
 - **How:** when every PRD feature meets the Definition of Ready (PRD §9), decompose the SRS into independently verifiable features once, then build each feature with an engineering profile (Lightweight / Standard / Comprehensive) matched to its risk. Keep planning docs as the single source of truth; feature files hold evidence and status, not a second copy of the SRS. Definition of Done, production release, and business-outcome validation stay separate milestones.
 - **Done:** every SRS requirement is mapped or explicitly unresolved; each developer can start a feature from the map, the API contract, and their Definition of Done without inventing scope.
 
@@ -188,6 +189,6 @@ Run these after every large batch of work (prompts in [`05-PROMPTS.md`](05-PROMP
 
 ### 24. Close the actor, then the next one, then production
 
-- **Output:** the actor integration-tested end to end on a test server; then the next actor back in this repository from step 15, until every actor is done; then production and its working life.
+- **Output:** the actor implemented, reviewed, merged and closed in the tracker, which opens the next actor back in this repository from step 15, until every actor is done; the integration test of each actor, run when the owner calls it; then production and its working life.
 - **How:** follow [`02-DELIVERY.md`](02-DELIVERY.md) § The only loop, § Going to production and § After production. Every later fix or feature re-enters the same loop.
-- **Done:** every actor has passed its integration test, production is live with owner approval, and post-production verification has a dated record.
+- **Done:** every actor is implemented and has passed its integration test (production never starts before that), production is live with owner approval, and post-production verification has a dated record.

@@ -61,7 +61,7 @@ Presented once to the owner and confirmed. Count: **20** deliverables.
 - [ ] `project-ui/` navigable end-to-end for Admin happy path + key failure paths.
 - [ ] API contract lists tenant-scoped resources; security checklist run per screen.
 - [ ] Hosted checkout + webhook entitlement described; card PAN never in our schema.
-- [ ] Actor 1 marked done in delivery progress **only** after design + FE/BE implement + integration test evidence ([`02-DELIVERY.md`](../../../02-DELIVERY.md) milestones).
+- [ ] Actor 1's *implemented* milestone reached **only** with evidence of the design, FE and BE work; its *integration-tested* milestone when the owner has called the test and it passed ([`02-DELIVERY.md`](../../../02-DELIVERY.md) milestones).
 
 ## Explicitly not stubbed
 

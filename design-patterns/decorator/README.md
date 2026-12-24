@@ -108,7 +108,7 @@ classDiagram
 
 ### Pseudocode
 
-```
+```text
 store = Audit(Gzip(Memory()))
 store.set(key, value)
   -> Audit logs

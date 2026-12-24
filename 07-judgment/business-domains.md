@@ -60,7 +60,7 @@ The vertical brings the domain's own entities, invariants, regulation and failur
 
 Write the classification as the **Domain** line in `requirements.md` § 1 and, when it shapes architecture, as an entry in the product's `docs/DECISIONS.md`:
 
-```
+```text
 Business domain decision
 Verticals:      <pack names, or "none of the packs">
 Core:           <sub-domain> — <one sentence: why it differentiates>
@@ -108,7 +108,7 @@ Packs are read, distilled into the product's own documents with their own IDs, a
 
 ### 1) Clinic appointment app
 
-```
+```text
 Verticals:      healthtech-medical, proptech-travel (calendar side) + booking.md
 Core:           scheduling — fills doctors' calendars with fewer no-shows
 Supporting:     clinic admin, reminders content
@@ -118,7 +118,7 @@ Domain rules:   patient data isolated per clinic; access logged; no double-booke
 
 ### 2) B2B expense tool
 
-```
+```text
 Verticals:      saas-b2b, fintech-banking (ledger side)
 Core:           policy engine — approves spend by company rules
 Supporting:     reports, receipt inbox
@@ -128,7 +128,7 @@ Domain rules:   tenant isolation on every query; amounts in integer minor units;
 
 ### 3) Neighbourhood bakery shop
 
-```
+```text
 Verticals:      ecommerce-retail
 Core:           same-day pre-order flow
 Supporting:     catalog admin

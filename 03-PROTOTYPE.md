@@ -111,7 +111,7 @@ npm test
 npm run lint
 npm run build
 npx tsc --noEmit
-npx -y impeccable@4.13.16 detect .
+npx -y impeccable@4.13.20 detect .
 ```
 
 After a batch of screens, on a production build (never the dev server: it is slower and shows a dev badge):

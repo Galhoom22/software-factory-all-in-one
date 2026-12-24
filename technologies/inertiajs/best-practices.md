@@ -12,16 +12,20 @@ Sources: [Introduction](https://laravel.com/inertia/docs/introduction), [Server-
 
 1. Meet prerequisites: **PHP 8.2+**, **Laravel 11+**, chosen client (React 19+ / Vue 3 / Svelte 5+), Vite **7+** for `@inertiajs/vite`.
 2. Server:
+
    ```bash
    composer require inertiajs/inertia-laravel
    php artisan inertia:middleware
    ```
+
    Append `HandleInertiaRequests` to the `web` group; use root `app.blade.php` with `<x-inertia::head />` and `<x-inertia::app />` + `@vite(...)`.
 3. Client (pick one):
+
    ```bash
    npm install @inertiajs/vue3 @inertiajs/vite
    # or @inertiajs/react / @inertiajs/svelte
    ```
+
    Add `inertia()` to Vite; boot with `createInertiaApp()` (plugin resolves pages under `./pages` or `./Pages`).
 4. Prefer Laravel **starter kits** for greenfield speed when they match the product.
 

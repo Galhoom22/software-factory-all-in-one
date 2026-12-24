@@ -17,12 +17,6 @@ Planning repository for **{{PRODUCT}}**: {{ONE_LINE}}.
 
 **There is no MVP delivery mode.** One actor at a time to production quality — see [`docs/DELIVERY.md`](docs/DELIVERY.md).
 
-## Current actor scope
-
-- One line per current-actor feature (requirements.md §7).
-
-**Later actors:** one line listing requirements.md §8, in the order of their turns.
-
 ## Documents
 
 > 📌 marks the source of truth · ⭐ marks where each developer starts
@@ -53,7 +47,7 @@ Planning repository for **{{PRODUCT}}**: {{ONE_LINE}}.
 - [`docs/frontend/ARCHITECTURE.md`](docs/frontend/ARCHITECTURE.md) — architecture proposal.
 - [`docs/frontend/TESTING.md`](docs/frontend/TESTING.md) — frontend testing guide.
 - [`docs/frontend/coderabbit.yaml`](docs/frontend/coderabbit.yaml) + [`CODERABBIT_GUIDELINES.md`](docs/frontend/CODERABBIT_GUIDELINES.md) — optional CodeRabbit copyables.
-- [`docs/frontend/TESTSPRITE_GUIDELINES.md`](docs/frontend/TESTSPRITE_GUIDELINES.md) + `testsprite.prd.md` — optional TestSprite FE copyables.
+- [`docs/frontend/TESTSPRITE_GUIDELINES.md`](docs/frontend/TESTSPRITE_GUIDELINES.md) — optional TestSprite rules for the frontend repository.
 - [`docs/frontend/DEPLOYMENT.md`](docs/frontend/DEPLOYMENT.md) — step-by-step deployment.
 - [`project-ui/`](project-ui/README.md) — prototype.
 
@@ -63,7 +57,7 @@ Planning repository for **{{PRODUCT}}**: {{ONE_LINE}}.
 - [`docs/backend/ARCHITECTURE.md`](docs/backend/ARCHITECTURE.md) — architecture proposal.
 - [`docs/backend/TESTING.md`](docs/backend/TESTING.md) — backend testing guide.
 - [`docs/backend/coderabbit.yaml`](docs/backend/coderabbit.yaml) + [`CODERABBIT_GUIDELINES.md`](docs/backend/CODERABBIT_GUIDELINES.md) — optional CodeRabbit copyables.
-- [`docs/backend/TESTSPRITE_GUIDELINES.md`](docs/backend/TESTSPRITE_GUIDELINES.md) + `testsprite.prd.md` + `testsprite.api-doc.md` — optional TestSprite BE copyables.
+- [`docs/backend/TESTSPRITE_GUIDELINES.md`](docs/backend/TESTSPRITE_GUIDELINES.md) — optional TestSprite rules for the backend repository.
 - [`docs/backend/DEPLOYMENT.md`](docs/backend/DEPLOYMENT.md) — step-by-step server setup and deployment.
 
 ## Prototype
@@ -80,10 +74,9 @@ One actor at a time, each finished from start to end before the next; no actor i
 
 | Actor | Scope |
 |-------|-------|
-| {{CURRENT_ACTOR}} | requirements.md §7 |
-| {{NEXT_ACTOR}} | requirements.md §8 |
+| {{ACTOR}} | {{ACTOR_SCOPE_IN_ONE_LINE}} |
 
-What each actor has reached: [`docs/DELIVERY.md`](docs/DELIVERY.md) § 5 Progress.
+The list tells who the product is for, in no order. Which actor is being built now, and what each has reached: [`docs/DELIVERY.md`](docs/DELIVERY.md) § 5 Progress.
 
 ## License
 

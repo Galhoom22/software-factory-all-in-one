@@ -71,6 +71,10 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 | SF-61 | The Engineer is a role that can rotate between AI tools | Accepted |
 | SF-62 | Ideas come in, expression stays original, and a gate proves it | Accepted |
 | SF-63 | Existing code is evidence, not authority, and an audit never fixes | Accepted |
+| SF-64 | Routing is measured in the words people use, and a weak match says so | Accepted |
+| SF-67 | The owner agrees once before an agent posts on the public factory | Accepted |
+| SF-66 | A handed-over source folder is deleted only when it is proved to be a copy | Accepted |
+| SF-65 | The kit is the engine: where its library ends, the agent researches and the method still drives | Accepted |
 
 ## Decisions
 
@@ -190,7 +194,7 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 
 - **Status:** Accepted
 - **Context:** Teams need Postman, Insomnia, or Apidog to verify APIs by hand, but three hand-edited collections drift from the contract and can hide secrets.
-- **Decision:** Ship `docs/api-clients/` with one inventory → **OpenAPI 3.1 hub** (JSON+YAML) derived from `API_CONTRACT`, then generate Postman v2.1, Insomnia export, and Apidog-ready OpenAPI. Bootstrap on the **first** API Story; regenerate in the **same** change as every route edit; CI drift + route-parity gate so packs stay always-current mid-build (not only at ship). Judgment: [`07-judgment/api-clients.md`](07-judgment/api-clients.md); templates: [`templates/docs/api-clients/`](templates/docs/api-clients/README.md). Collections complement Feature tests; they never replace them or become a second SoT.
+- **Decision:** Ship `docs/api-clients/` with one inventory → **OpenAPI 3.1 hub** (JSON; a YAML copy is optional) derived from `API_CONTRACT`, then generate Postman v2.1 (which Apidog imports too) and an Insomnia export; the kit ships the generator. Bootstrap on the **first** API Story; regenerate in the **same** change as every route edit; CI drift + route-parity gate so packs stay always-current mid-build (not only at ship). Judgment: [`07-judgment/api-clients.md`](07-judgment/api-clients.md); templates: [`templates/docs/api-clients/`](templates/docs/api-clients/README.md). Collections complement Feature tests; they never replace them or become a second SoT.
 - **Consequences:** ✅ One-click human verify. ✅ Same regenerate path for every tool. ❌ Inventory must stay matched to the contract on every API change.
 
 ### SF-18 On-demand GoF design-pattern library
@@ -436,7 +440,6 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Consequences:** ✅ Work keeps moving across reviewer outages without weakening the review bar. ❌ Alternate review evidence must be recorded; "skip review to go faster" stays forbidden ([SF-42](#sf-42-professionalism-is-a-one-way-ratchet)).
 - **Related:** SF-08, SF-12, SF-42, SF-43.
 
-
 ### SF-45 Finished branches are deleted when their purpose is done
 
 - **Date:** 2026-12-05
@@ -445,7 +448,6 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** A feature branch exists only while its purpose is unfinished. When that purpose is **fully** done — pull request merged (or superseded/closed because the work landed elsewhere) **and** default-branch CI is green — agents delete the branch immediately (remote + local + worktrees) without being asked and continue on the default branch. Do not delete early. Tags, releases, and files still need an explicit owner ask. Method: [`08-IMPLEMENTATION-DAY.md`](08-IMPLEMENTATION-DAY.md) closeout · [`agents/README.md`](agents/README.md) shared habits · OWNER_STANDING template § Git and remotes.
 - **Consequences:** ✅ Repositories stay default-branch-centric after finished work. ❌ Open-PR and still-needed unmerged branches stay.
 - **Related:** SF-08, SF-12, SF-16, SF-44.
-
 
 ### SF-46 Finished PRs close and the repo stays clean
 
@@ -456,7 +458,6 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Consequences:** ✅ Clean remotes; finished work does not linger. ❌ Do not close active unfinished PRs to "look clean."
 - **Related:** SF-16, SF-42, SF-44, SF-45.
 
-
 ### SF-47 Absorb BMAD Method craft as lean instructions + change sizing (judgment only)
 
 - **Date:** 2026-12-05
@@ -465,7 +466,6 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** Absorb the useful craft as forever-generic judgment: [`07-judgment/lean-agent-instructions.md`](07-judgment/lean-agent-instructions.md), [`07-judgment/change-sizing.md`](07-judgment/change-sizing.md), deepen [`agent-skills.md`](07-judgment/agent-skills.md) and [`context-window.md`](07-judgment/context-window.md). Do **not** vendor BMad’s installer, ticket tree, named specialist agents, Founder/Creative modules, or facilitation product. Product trackers and this kit remain SoT.
 - **Consequences:** ✅ Professionalism rises on agent instruction hygiene and delivery routing without ceremony lock-in. ❌ Agents must not paste BMad module trees into planning repos.
 - **Related:** SF-08, SF-09, SF-26, SF-42.
-
 
 ### SF-58 Routing manifest and entry-file token budgets
 
@@ -484,6 +484,46 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** Ship a zero-dependency stdio MCP server at `mcp/server.mjs` with tools `factory_route_task`, `factory_get_guide` and `factory_check_gate`. Config snippets live in harness packs. The server is optional; `ARCHITECTURE.md` remains the text router when MCP is off.
 - **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
 - **Related:** SF-03, SF-27, SF-56, SF-58.
+
+### SF-67 The owner agrees once before an agent posts on the public factory
+
+- **Date:** 2026-12-24
+- **Status:** Accepted
+- **Context:** [SF-14](#sf-14-forever-generic-public-contributions-upstream) sends improvements upstream as a pull request, and the templates told every product's agent to do so without asking. The factory repository is public. A pull request there carries the account name of the owner, who may work on something that nobody should know about yet.
+- **Decision:** Before the first pull request to the factory, the agent asks the product's owner once, in plain words. The answer stands in the product's `docs/OWNER_STANDING.md`. A yes covers every later pull request, so the pipeline stays automatic. Without a yes, the generic lesson stays in the product's own record and the work goes on.
+- **Rejected:** asking each time (the pipeline would wait for an answer every day), and never sending anything (the next product would repeat the mistake).
+- **Consequences:** ✅ Nothing appears in public under a person's name without their knowledge. ❌ An owner who does not answer keeps the lesson to one product.
+- **Related:** SF-14, SF-41, SF-42.
+
+### SF-66 A handed-over source folder is deleted only when it is proved to be a copy
+
+- **Date:** 2026-12-23
+- **Status:** Accepted
+- **Context:** [SF-49](#sf-49-delete-owner-handed-absorb-source-folders-before-done) deletes a folder handed over for absorption, so that no clone or extract stays behind. It did not say how the agent knows that the folder is a clone. The same words also covered a person's only copy, against the rule that files are deleted only when the person asks.
+- **Decision:** SF-49 stands, with a check before it. The agent looks inside: git status, unpushed commits, files that exist nowhere else. A copy that the agent made, or one that can be fetched again (a clone without local work, an extracted archive whose archive remains), is deleted in the same session. Anything else stays, uncommitted, and the agent names it and asks. The home of the rule is [`07-judgment/README.md`](07-judgment/README.md) Rule § 5; the other places point to it.
+- **Rejected:** always asking (the clean-up that SF-49 wants would wait for an answer each time), and always deleting (a lost original does not come back).
+- **Consequences:** ✅ The workspace stays clean and no original is lost. ❌ A folder that cannot be judged costs one question.
+- **Related:** SF-42, SF-49, SF-62.
+
+### SF-65 The kit is the engine, not the limit
+
+- **Date:** 2026-12-23
+- **Status:** Accepted
+- **Context:** The kit cannot hold every technology, industry and partner. For a missing technology or market pack it said what to do; for any other subject it said nothing, so an agent could stop, refuse, or answer from memory. The person expects the factory to drive any request to a professional result.
+- **Decision:** One rule in [`ARCHITECTURE.md`](ARCHITECTURE.md#when-the-kit-has-no-guide-for-it-hard--sf-65) § 1: name the gap in one line, research it on official and current sources in the same session, work it through the same stages, gates and proof, record it in the product, and propose it upstream when it will recur. The router's weak answer and the seeded `AGENTS.md` point to it.
+- **Rejected:** filling the kit in advance with thin packs for everything (they go stale and cost attention), and letting the agent use whatever it finds without the source rules (SF-37) or the vetting of new packages and tools.
+- **Consequences:** ✅ A gap in the library no longer ends the work, and its result meets the same bar. ❌ Research costs time in the first session; the record in the product spares the next one.
+- **Related:** SF-05, SF-30, SF-37, SF-64.
+
+### SF-64 Routing is measured in the words people use, and a weak match says so
+
+- **Date:** 2026-12-23
+- **Status:** Accepted
+- **Context:** The task router (SF-57) matches words from titles and router rows. Its checks asked for packs and guides mostly by name, so they passed while everyday requests found nothing: "write unit tests", "add login", "add an AI chat feature" and every task in Go. Of 65 such requests, 22 reached a fitting guide. An empty answer also looked like "the kit has no guide for this". The guide tool refused files that the guides themselves link to, and the gate tool returned the opening lines of six of the ten stage files as if they were a gate.
+- **Decision:** `ASKED_AS` in `scripts/build-manifest.mjs` is the one home for the everyday words of a guide; they go into the manifest as `asked_as` and outrank a word that a title happens to share. Every route says `match: strong` or `weak`, and a weak one sends the agent to the router table to choose by meaning. `factory_get_guide` opens every document a routed guide links to, a folder through its README, and one section on request. `factory_check_gate` returns real criteria, or says that the document is a reference. The server tells the client how to start, and that its tools only read. `scripts/check-cli.mjs` holds everyday tasks, tasks that need no guide, and every link.
+- **Rejected:** embeddings or a model call inside the server (a dependency, a cost and an answer nobody can test offline), adding the words to guide titles or router rows (titles are read by people, and longer ones already misrouted tasks), and returning the whole router on a weak match (about 4,000 tokens in every unclear call).
+- **Consequences:** ✅ An agent that asks in plain words arrives, and knows when it has not. ❌ Word lists never cover every wording: on 30 fresh tasks the first list found 17, and the corrected one 27. When a task misses, add its words to `ASKED_AS` and the task to the check.
+- **Related:** SF-15, SF-57, SF-58.
 
 ### SF-63 Existing code is evidence, not authority, and an audit never fixes
 
@@ -541,7 +581,6 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 
 ### SF-55 Deepen AI engineering with live/record/replay and locale-eval craft
 
-
 - **Date:** 2026-12-05
 - **Status:** Accepted
 - **Context:** [amElnagdy/curaloom-hackathon](https://github.com/amElnagdy/curaloom-hackathon) shows strong forever-generic AI demo craft: one provider layer with live/record/replay, request-hash fixtures, schema-as-strict-output, injectable clocks, code-made proposals, and Arabic locale golden evals with human spot-check. The factory already taught det/prob seams and golden sets but lacked these operational patterns.
@@ -597,7 +636,7 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 ### SF-49 Delete owner-handed absorb source folders before Done
 
 - **Date:** 2026-12-05
-- **Status:** Accepted
+- **Status:** Accepted; SF-66 puts a check before the deletion
 - **Context:** Owners often drop a local checkout, zip extract, or `@path` folder for agents to mine into the kit. After distillation, leaving that tree untracked clutters the workspace and risks accidental commit. The product standing rule already required deletion (2026-11-29); agents still left folders behind after absorb sessions.
 - **Decision:** When absorbing from an owner-handed **local folder**, completely delete that folder tree in the same session before the Done reply (recursive wipe after merge/sync/release, or immediately when nothing was worth adding). Never commit it; never leave it untracked. Judgment home: [`07-judgment/README.md`](07-judgment/README.md) Rule § 5. Product standing: `docs/OWNER_STANDING.md` § Automatic playbook improvement.
 - **Consequences:** ✅ Workspace stays clean after every absorb. ❌ Agents must not “save for later” the source tree inside the repo.
@@ -611,4 +650,3 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** Absorb the craft as forever-generic judgment in [`07-judgment/adversarial-pr-review.md`](07-judgment/adversarial-pr-review.md), wired from human-code-review, `08`, `09`, and the judgment router. Optional use of the upstream skills is allowed; product CodeRabbit / failover / human bar remain the default closeout path. Do **not** mandate `npx skills add` or delegate-skills as kit dependencies.
 - **Consequences:** ✅ Higher-rigor review option without a second constitution. ❌ Agents must not replace CI or human bar with debate theater alone.
 - **Related:** SF-12, SF-43, SF-44, SF-47.
-

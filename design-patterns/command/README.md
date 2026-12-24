@@ -121,7 +121,7 @@ Be honest: “we use Laravel jobs” satisfies Command’s *queue* force. It doe
 
 ### Pseudocode
 
-```
+```text
 cmd = ExportPdfCommand(exportService, docId, options)
 invoker.submit(cmd)   // UI or HTTP
 worker.runNext()      // or sync invoker.execute(cmd)

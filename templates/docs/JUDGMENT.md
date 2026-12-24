@@ -35,4 +35,3 @@ See factory [`07-judgment/`](../software-factory-all-in-one/07-judgment/README.m
 - [ ] Scope answers still match `docs/SCOPE_REJECTIONS.md`.
 - [ ] UI defects fixed + logged in `project-ui/DESIGN-ERRORS.md` when the owner reported them.
 - [ ] Engineering aha (if any) appended under `docs/learning-from-mistakes/`.
-

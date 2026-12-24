@@ -50,7 +50,7 @@ This document defines **why** the product exists: the business problem, objectiv
 
 ## 7. Scope
 
-- **In scope (current actor):** [`requirements.md`](../requirements.md) § 7 (Current Actor Scope).
+- **In scope now:** the whole scope of the actor that `docs/DELIVERY.md` § 5 Progress shows in focus: [`requirements.md`](../requirements.md) § 7 (Current Actor Scope).
 - **Later actors & unassigned ideas:** [`requirements.md`](../requirements.md) § 8 (Later Actors) and § 12 (Ideas Not Yet Assigned) — sequencing only; never split the current actor into phases.
 
 ## 8. Competitive Positioning
@@ -67,7 +67,7 @@ This document defines **why** the product exists: the business problem, objectiv
 
 ## 10. Assumptions and Constraints
 
-- Team: one frontend and one backend developer.
+- Team: {{TEAM}}
 
 ## 11. Risks
 

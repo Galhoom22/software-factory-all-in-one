@@ -70,7 +70,7 @@ Ethics findings are reported exactly like legal ones, with a safer alternative.
 
 Say it early, plainly, once, in the person's words, before more planning work:
 
-```
+```text
 Market check — <market>: <Go | Adapt | No-go>
 Why: <the factor or law, in one or two sentences, naming the law or regulator>
 What would make it work: <the change, the licence, the partner, or another market>
@@ -88,7 +88,7 @@ For each market, write 1–3 audience segments in the product's BRD: who they ar
 
 Write the **Market** line in `requirements.md` § 1 and the details in BRD (audience), COMPLIANCE (laws, with each market's rows and IDs) and DECISIONS (verdicts and adaptations):
 
-```
+```text
 Market decision
 Markets:          <country or region list>
 Verdicts:         <market: Go | Adapt (changes) | No-go (reason)>
@@ -130,7 +130,7 @@ Verified on:      <official sources and dates>; lawyer review: <pending | done, 
 
 ### 1) Sports-betting app for the Gulf
 
-```
+```text
 Market check — Saudi Arabia: No-go
 Why: gambling is prohibited; the capability is the product's core.
 What would make it work: a free-to-play prediction game with no stakes or prizes of value, after a local legal review; or other markets with a licensing regime.
@@ -138,7 +138,7 @@ What would make it work: a free-to-play prediction game with no stakes or prizes
 
 ### 2) Card-only monthly subscription for Egyptian consumers
 
-```
+```text
 Market check — Egypt: Adapt
 Why: price sensitivity and a large share of users without a card make a card-only subscription a weak fit.
 What would make it work: wallet and instant-transfer payments, prepaid passes or a lower local tier, a free tier that proves value first.
@@ -146,7 +146,7 @@ What would make it work: wallet and instant-transfer payments, prepaid passes or
 
 ### 3) Marketing text messages in the United States
 
-```
+```text
 Market check — United States: Adapt (legal)
 Why: automated marketing texts need the recipient's prior express written consent under the federal telephone consumer law, with heavy per-message penalties.
 What would make it work: an explicit, unchecked opt-in, stored proof of consent, STOP handling, quiet hours.

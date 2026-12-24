@@ -37,11 +37,10 @@ When a person asks "which payment gateway should I use?" or a product reaches it
 2. **Support the local method before adding more cards.** A national debit scheme, wallet or instant-payment rail often carries most online volume in its market.
 3. **Prefer one gateway that covers all launch markets** over one per country, until volume or coverage gaps justify a second.
 4. **Selling digital products or SaaS worldwide from a small team:** consider a merchant of record (MoR). The MoR sells to the customer in its own name and handles sales tax and VAT, invoices and many disputes, at a higher fee. A plain gateway leaves the tax registrations to the product.
-5. **Use the gateway's hosted checkout or embedded components** so card data never touches product servers ([`payments.md`](payments.md)).
+5. **Use the gateway's hosted checkout; embedded components need a recorded decision,** so card data never touches product servers ([`payments.md`](payments.md)).
 6. **Licensed only.** In regulated markets (for example, Saudi Arabia, Egypt, the GCC, India, the EU), confirm the provider is licensed by the central bank or regulator for that activity, from the regulator's own list when it publishes one.
 7. **Keep the gateway behind one narrow port in the billing module** (create checkout, verify webhook, refund, read status). Adding a second gateway is then one adapter, not a rewrite. Do not build multi-gateway routing (orchestration) before volume or coverage requires it.
 8. **High-risk and restricted merchant categories (gambling, adult, crypto, some supplements, etc.):** only integrate when the provider's **written underwriting** covers that exact business category (MCC / business type) for this merchant. Never disguise the category, route through a third party's "friendly" account, or tell the client to claim ordinary e-commerce. Without written approval, the recommendation is **do not build** ([`compliance-ethics-risk.md`](compliance-ethics-risk.md), Candor). Re-check the provider's restricted-businesses page in the same session — lists change.
-
 
 ---
 
@@ -99,7 +98,7 @@ A GCC-wide gateway (for example, Tap or MyFatoorah) can cover several of these w
 
 | Customers expect | Candidates | Notes |
 |------------------|------------|-------|
-| Cards with **Strong Customer Authentication** (3-D Secure 2 under PSD2); SEPA Direct Debit; local methods: iDEAL (Netherlands), Bancontact (Belgium), BLIK (Poland), Klarna; Apple Pay and Google Pay; in the UK, Bacs Direct Debit and pay-by-bank | Stripe, Adyen, Mollie, Checkout.com, Worldpay; GoCardless for direct debit; TrueLayer for UK pay-by-bank | iDEAL is moving to **Wero**: co-branding was required by 31 March 2026, technical migration starts from Q4 2026, and the scheme expects all merchants moved by the end of 2027. giropay closed in 2024 and Sofort was folded into Klarna; do not build new integrations on either. Digital sales to EU consumers owe VAT where the customer lives (the One-Stop Shop scheme), or use a merchant of record. |
+| Cards with **Strong Customer Authentication** (3-D Secure 2 under PSD2); SEPA Direct Debit; local methods: iDEAL (Netherlands), Bancontact (Belgium), BLIK (Poland), Klarna; Apple Pay and Google Pay; in the UK, Bacs Direct Debit and pay-by-bank | Stripe, Adyen, Mollie, Checkout.com, Worldpay; GoCardless for direct debit; TrueLayer for UK pay-by-bank | iDEAL is moving to **Wero**: co-branding was required by 31 March 2026, the technical migration began in October 2026, and the banks and providers aim to finish it by 31 December 2027 (Dutch Payments Association, checked 2026-12-24). Ask the provider for the merchant's own date. giropay closed in 2024 and Sofort was folded into Klarna; do not build new integrations on either. Digital sales to EU consumers owe VAT where the customer lives (the One-Stop Shop scheme), or use a merchant of record. |
 
 ### United States and Canada
 
@@ -111,7 +110,7 @@ A GCC-wide gateway (for example, Tap or MyFatoorah) can cover several of these w
 
 | Customers expect | Candidates | Notes |
 |------------------|------------|-------|
-| **UPI** first, then cards, net banking and wallets | Razorpay, Cashfree, PayU; Stripe in preview | Reserve Bank of India rules: merchants may not store card numbers (card-on-file tokenisation through the network or gateway), and recurring e-mandates need extra authentication above ₹15,000 per transaction. Use the gateway's mandate products for subscriptions. |
+| **UPI** first, then cards, net banking and wallets | Razorpay, Cashfree, PayU; Stripe in preview | Reserve Bank of India rules: merchants may not store card numbers (card-on-file tokenisation through the network or gateway), and recurring e-mandates need extra authentication above ₹15,000 per transaction, or above ₹1,00,000 for insurance premiums, mutual funds and credit card bills (E-mandate Framework, 2026, checked 2026-12-24). Use the gateway's mandate products for subscriptions. |
 
 ### East and Southeast Asia, Australia
 
@@ -165,7 +164,7 @@ A GCC-wide gateway (for example, Tap or MyFatoorah) can cover several of these w
 
 ## Best practices
 
-1. **Hosted checkout or embedded fields** for card entry; the product server sees tokens, never card numbers.
+1. **Hosted checkout** for card entry, or embedded fields with their recorded decision; the product server sees tokens, never card numbers.
 2. **The webhook is the source of truth**: signature verified, deduplicated by event id, safe to receive late, twice or out of order. The business effect is idempotent too: granting a plan or credits is keyed to the payment (or entitlement operation) it belongs to, because a provider can send distinct events for the same payment.
 3. **One `payments` record per attempt** with the provider's id, status, amount in minor units, currency and the idempotency key; state changes only forward, with the late-success recovery above as the one defined exception path.
 4. **Every create, capture and refund call carries an idempotency key** for that logical operation: the attempt id for its charge, and a separate stable id for each refund, so two partial refunds never share a key.
@@ -183,8 +182,8 @@ Before a gateway choice is recorded:
 1. The entity's country is on the provider's official coverage page, checked this session.
 2. The market's national or dominant methods are supported for this merchant.
 3. The provider is licensed where the market requires it.
-3a. If the product is gambling or another restricted category: written provider approval for that MCC/business type is on file (or the work stops).
-4. The billing model (one-off, recurring, marketplace payouts) is supported, with a sandbox and signed webhooks.
-5. Fees come from the provider's own page or a quote, including FX and payout timing.
-6. Tax handling for cross-border sales is decided (tax service, registrations, or a merchant of record).
-7. The pick, its reason and one alternative are in the product's `docs/DECISIONS.md`.
+4. If the product is gambling or another restricted category: written provider approval for that MCC/business type is on file (or the work stops).
+5. The billing model (one-off, recurring, marketplace payouts) is supported, with a sandbox and signed webhooks.
+6. Fees come from the provider's own page or a quote, including FX and payout timing.
+7. Tax handling for cross-border sales is decided (tax service, registrations, or a merchant of record).
+8. The pick, its reason and one alternative are in the product's `docs/DECISIONS.md`.

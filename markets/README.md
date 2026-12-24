@@ -20,7 +20,7 @@ Siblings: [`payment-gateways.md`](../07-judgment/payment-gateways.md) (providers
 | [`gulf-gcc/`](gulf-gcc/README.md) | Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman | High-income, near-universal internet, Arabic and English, strict content and data-residency rules that differ by country and free zone. |
 | [`united-states/`](united-states/README.md) | United States | A federal patchwork: sector privacy laws, state privacy and AI laws, strict consent for calls and texts, litigation risk on accessibility and auto-renewal. |
 | [`europe/`](europe/README.md) | European Union, EEA, United Kingdom, Switzerland | Rights-first regulation: GDPR, consumer withdrawal rights, cookie consent, accessibility, platform and AI rules, with the UK and Switzerland separate. |
-| [`india/`](india/README.md) | India | UPI-first, INR, DPDP Act 2023, state-by-state gambling/betting rules; phone-first mass market. |
+| [`india/`](india/README.md) | India | UPI-first, INR, DPDP Act 2023, a national ban on online games with stakes; phone-first mass market. |
 
 **Count:** 5 packs.
 
@@ -28,7 +28,7 @@ Siblings: [`payment-gateways.md`](../07-judgment/payment-gateways.md) (providers
 
 Each pack is **one file**: a dated market snapshot, the target audience, language and culture, payments and pricing, laws by area, restricted and licensed activities, infrastructure and delivery, ideas that fail here, best practices, common mistakes, a launch readiness checklist, kit homes and sources. What every pack shares lives here once.
 
-1. **Verify before you copy.** Each law you keep is checked on the official source; write the check date next to its COMPLIANCE row.
+1. **Verify before you copy.** Each law you keep is checked on the official source; write the check date next to its COMPLIANCE row. Then search for what the pack cannot know: laws passed or in force since its last check that touch the product (children, user content, AI, payments, subscriptions, games, data). Add what you find to the pack upstream.
 2. **Classify every capability** against the pack's restricted-activities table; any Prohibited row is a No-go for that capability in that market.
 3. **Write audience segments** from the pack's audience section, adjusted with the product's own research.
 4. **Turn "ideas that fail here" into questions** for the person when the product matches one.
