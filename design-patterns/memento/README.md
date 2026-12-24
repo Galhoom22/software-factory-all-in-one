@@ -129,7 +129,7 @@ Verified claim (conceptual): Memento earns its keep when the caretaker must be f
 
 ### Pseudocode
 
-```
+```text
 class CheckoutDraft:
   private taxRules, fraudHints, address
   method editAddress(a): address = a

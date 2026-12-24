@@ -117,7 +117,7 @@ Honest claim: middleware is Chain of Responsibility; jobs are Command; events ar
 
 ### Pseudocode
 
-```
+```text
 toolbar.onClick(Bold) -> mediator.notify(toolbar, SelectionStyleChanged)
 mediator -> preview.refresh(style)
 mediator -> autosave.markDirty()

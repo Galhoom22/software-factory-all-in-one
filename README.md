@@ -31,6 +31,7 @@ This factory gives the agent a **complete operating system for planning and deli
 | **One activation signal** | Drop `my-project-requirements.md` → the agent runs the factory. No template shopping. |
 | **Full planning spine** | Requirements → BRD/PRD/SRS-shaped docs → prototype → FEATURE_SDLC → day pipeline → CI/CD phases |
 | **Actor-loop delivery** | Finish one actor to production quality — **no MVP mode** that leaves screens stubbed |
+| **An engine, not a library** | Ask for something the factory has no guide for: the agent researches it on official sources, builds it by the same method and gates, and records what it learned |
 | **Judgment, not vibes** | 59 guides (code quality, codebase health, business domains, markets and laws by country, freelance client projects, payments, payment gateways by country, booking, mobile release engineering, hybrid desktop release, databases, verification, AI engineering, automated PR review failover, threat modeling, CI hardening, incidents, session-secret rotation, …) |
 | **Stack craft on demand** | 48 technology packs (Laravel, Next.js, React, Swift, Android, Flutter, React Native, Electron, WordPress, Shopify themes, …) with use/stop/mistakes |
 | **Harness drive-craft** | 13 agent/IDE packs (Cursor, Codex, Claude, Gemini, …) under one `AGENTS.md` rulebook |
@@ -68,7 +69,7 @@ If you searched for **software-factory**, **software factory all in one**, or **
 5. When planning for an actor is solid, implement in separate FE/BE repos using 08 + 09
 ```
 
-Optional: wire the kit MCP server ([`mcp/README.md`](mcp/README.md)) so the agent calls `factory_route_task` instead of bulk-reading pack folders.
+Optional: wire the kit MCP server ([`mcp/README.md`](mcp/README.md)) so the agent calls `factory_route_task` instead of bulk-reading pack folders; without MCP, `route "<task>"` gives the same answer in a shell.
 
 **One principle:** you provide requirements; the agent owns the planning factory. No manual “pick which template.”
 
@@ -79,7 +80,6 @@ Full walkthrough: [`00-USAGE.md`](00-USAGE.md) · ordered steps: [`01-STEPS.md`]
 A fictional multi-tenant B2B sample (**Northwind Desk**) shows the full path: one-page requirements → routed judgment → BRD/architecture/actor-loop → feature SDLC → honest Done evidence — with a **token audit** proving lazy loading.
 
 **Start here:** [`examples/end-to-end-showcase/README.md`](examples/end-to-end-showcase/README.md)
-
 
 ---
 
@@ -112,12 +112,27 @@ Industry-surface breadth (mobile/desktop/games/…) is tracked separately (~51%)
 
 ## Quick start
 
-1. **Seed a private planning repo (CLI preferred, SF-56)** — `npx software-factory-all-in-one@latest init ../erp-planning` (or from a [latest release](https://github.com/Galhoom22/software-factory-all-in-one/releases/latest) clone: `node bin/cli.mjs init ../erp-planning` / still-supported `node scripts/seed.mjs ../erp-planning`). Or **Use this template** (private), clone, then `init --in-place`.
+You need [Node.js](https://nodejs.org/) 20.12 or newer (it brings `npx`), [Git](https://git-scm.com/) and an AI coding agent.
+
+1. **Seed a private planning repo (CLI preferred, SF-56)** — `npx software-factory-all-in-one@latest init ../erp-planning` (or from a [latest release](https://github.com/Galhoom22/software-factory-all-in-one/releases/latest) clone: `node bin/cli.mjs init ../erp-planning` / still-supported `node scripts/seed.mjs ../erp-planning`). Then make the folder a git repository: `cd ../erp-planning`, `git init -b main`, and give it a **private** remote (for example `gh repo create erp-planning --private --source .`). Or **Use this template** (private), clone, and run `npx software-factory-all-in-one@latest init --in-place` inside the clone: that one is a repository already.
 2. You get the kit vendored read-only in `software-factory-all-in-one/` and [`templates/`](templates/) instantiated at the root (`AGENTS.md`, `docs/`, `.cursor/rules/`, `.codex/`, CI, …). The seed never overwrites existing files, and its CI is green before you write any requirements (proven on every change by `scripts/check-seed.mjs`).
 3. Add **root** `my-project-requirements.md` (start from [`examples/my-project-requirements.example.md`](examples/my-project-requirements.example.md)).
-4. Open Cursor / Codex / Claude Code / your agent and say you want planning started from that file.
+4. Open the repository in Cursor / Codex / Claude Code / your agent and say hello. That file is the instruction to start planning; you do not have to ask for it.
 5. Follow agent output; replace `{{PLACEHOLDERS}}` with your product facts in *your* private repo only.
-6. Later, refresh the vendored kit with `npx software-factory-all-in-one@latest update ../erp-planning` or `node scripts/seed.mjs --update ../erp-planning` (product files are never touched). Run `npx software-factory-all-in-one@latest doctor ../erp-planning` after seeding to catch leftover placeholders.
+6. Later, refresh the vendored kit: run `npx software-factory-all-in-one@latest update --in-place` inside your planning repository. Your product files are never touched.
+
+### Commands
+
+| Command (`npx software-factory-all-in-one@latest …`) | What it does |
+|---|---|
+| `init ../erp-planning` | Creates the folder of a planning repository (`git init` is yours) |
+| `init --in-place` | Turns a fresh clone of the GitHub template into one |
+| `update --in-place` | Refreshes the kit in the repository you are in; `update ../erp-planning` does it from outside |
+| `doctor` | Lists what is missing or still a placeholder, with its place |
+| `route "add a login page"` | Names the few documents an agent should open for a task |
+| `mcp` | Starts the kit's MCP server for an agent ([`mcp/README.md`](mcp/README.md)) |
+
+`init` and `update` take `--dry-run`. An option the CLI does not know is refused and changes nothing.
 
 Detailed seed steps and placeholder table: [`00-USAGE.md`](00-USAGE.md) and the section below.
 
@@ -154,7 +169,7 @@ Never put real product names, people, or tracker keys **back into this public ki
 09-CI-CD.md               CI/CD phases for honest Done
 EXCELLENCE.md             North star + upgrade ratchet
 ARCHITECTURE.md           Task routes (load only what you need), which instruction wins, owners
-DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-63)
+DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-67)
 CHANGELOG.md              What changed, and how to update a vendored copy
 AGENTS.md · CLAUDE.md     Rules for agents working on the kit itself
 llms.txt                  Optional map for AI systems that read it (not a Google Search requirement)
@@ -164,10 +179,10 @@ technologies/             Per-stack packs
 architecture-patterns/    On-demand cloud/distributed packs (open via 07-judgment/architecture-patterns.md only)
 system-design/            On-demand large-scale design packs (open via 07-judgment/system-design.md only)
 business-domains/         On-demand industry-vertical packs: fintech, e-commerce, health, logistics, ERP, edtech, telecom/media, property/travel, SaaS (open via 07-judgment/business-domains.md only)
-markets/                  On-demand launch-market packs: Egypt, Gulf (GCC), United States, Europe — audience, laws, restricted activities, what fails (open via 07-judgment/markets.md only)
+markets/                  On-demand launch-market packs: Egypt, Gulf (GCC), India, United States, Europe — audience, laws, restricted activities, what fails (open via 07-judgment/markets.md only)
 languages/               On-demand locale craft packs (open via 07-judgment/languages.md only; English instructions)
 design-patterns/          On-demand GoF packs (open via 07-judgment/design-patterns.md only)
-code-quality/             On-demand clean-code packs: naming, functions, errors, SOLID, separation of concerns, OOD, tests, refactoring, maintainability, scalability, concurrency, secure coding, logging and configuration (bar: 07-judgment/code-quality.md, always on)
+code-quality/             On-demand clean-code packs: naming, functions, comments, errors, SOLID, separation of concerns, coupling, state, OOD, tests, refactoring, maintainability, scalability, concurrency, secure coding, logging and configuration (bar: 07-judgment/code-quality.md, always on)
 company/                  On-demand role playbooks: PM, analyst, UX/UI, architect, FE, BE, DevOps, QA, security, growth, support, finance & legal
 freelance/                On-demand freelance packs: one per marketplace and one per kind of client project (open via 07-judgment/freelance.md only)
 templates/                Skeleton of a new planning repository
@@ -271,7 +286,7 @@ Open a **bug**, **idea**, or **question** from the Issues tab — blank issues a
 
 ## Contributing
 
-Improvements that **raise professionalism** are welcome. [`CONTRIBUTING.md`](CONTRIBUTING.md) has the procedure (atlas first, the excellence ratchet, the five gates CI runs) and how to propose a change from a product repository that vendors the kit.
+Improvements that **raise professionalism** are welcome. [`CONTRIBUTING.md`](CONTRIBUTING.md) has the procedure (atlas first, the excellence ratchet, the gates CI runs) and how to propose a change from a product repository that vendors the kit.
 
 ---
 

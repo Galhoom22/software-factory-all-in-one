@@ -127,6 +127,11 @@ const lineOf = (body, index) => body.slice(0, index).split("\n").length;
 const isInside = (p, dir) => samePathPrefix(p, dir + path.sep);
 
 // Intake sources: every folder named after --against must exist and be readable.
+// A misspelled option must not pass as "compared, nothing found".
+if (process.argv.length > 2 && process.argv[2] !== "--against") {
+  console.error("check-originality: usage: check-originality.mjs [--against <source folder>...]");
+  process.exit(1);
+}
 const againstIdx = process.argv.indexOf("--against");
 const sources = againstIdx === -1 ? [] : process.argv.slice(againstIdx + 1).map((d) => path.resolve(d));
 if (againstIdx !== -1 && sources.length === 0) {

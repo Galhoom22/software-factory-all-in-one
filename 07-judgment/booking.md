@@ -10,7 +10,7 @@ Absorb **booking / reservation** craft as **judgment only**. Map it onto product
 2. Sibling payments judgment [`payments.md`](payments.md) (webhook-first money; never confirm unpaid prepaid stays without a stated policy)
 3. Inventory + hold + state-machine designs (room-night / slot capacity; short-lived holds; guarded transitions)
 4. Supplier/OTA patterns: **recheck rate & availability immediately before commit**; client/external reference + idempotency keys; at-least-once webhooks with dedupe
-5. Optional AI/travel tool wiring (e.g. [Nuitée Connect MCP](https://nuitee.com/connect/mcp-server)): sandbox first; same tools as production API; **never skip price lock / recheck** because an agent “already searched”
+5. Optional AI/travel tool wiring (e.g. [Nuitée Connect](https://docs.nuitee.com/reference/overview)): sandbox first; same tools as production API; **never skip price lock / recheck** because an agent “already searched”
 
 ## Problem this prevents
 
@@ -45,7 +45,7 @@ Terminal / recovery: `EXPIRED`, `PAYMENT_FAILED`, `CANCELLED`, `REFUNDED`, plus 
 | **Recheck before commit** | Availability + price revalidated immediately before confirm; price-up → guest must accept or abort | API + FE |
 | **Idempotency + external ref** | Create/cancel/refund keyed; retries return the same booking; supplier client reference stops duplicates after timeouts | API + BE |
 | **Atomic inventory** | Hold/confirm/release for the full interval in one transaction (or equivalent CAS); search indexes are not the source of truth for decrement | BE |
-| **TTL + expiry worker** | Holds expire server-side; payment arriving after expiry is rejected or requires a new hold — never silent confirm | BE jobs |
+| **TTL + expiry worker** | Holds expire server-side; payment arriving after expiry needs a new hold on the same terms, or the captured money goes back at once and the guest is told — never a silent confirm, never money kept without a booking | BE jobs |
 | **Timezone honesty** | Store property/local rules explicitly; display guest TZ carefully; “night” boundaries use property local date | API + FE |
 | **Webhook / poll truth** | Supplier webhooks verified + deduped by event id; poll status after ambiguous failures; UI says “processing” until confirmed | BE + FE |
 | **Cancel path** | Quote penalty → show guest → cancel with new idempotency key; refunds tracked separately from inventory release | API + payments |
@@ -93,4 +93,4 @@ Closeout day summary: cite booking proof (or **N/A — no booking surfaces**).
 
 - [`payments.md`](payments.md) · [`compliance-ethics-risk.md`](compliance-ethics-risk.md) · [`api-readiness.md`](api-readiness.md)
 - Method: [`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md), [`04-FEATURE_SDLC.md`](../04-FEATURE_SDLC.md)
-- Optional vendor example (not a required dependency): [Nuitée Connect MCP](https://nuitee.com/connect/mcp-server) — search → lock price → book → manage; sandbox before live
+- Optional vendor example (not a required dependency): [Nuitée Connect](https://docs.nuitee.com/reference/overview) (checked 2026-12-24) — search, then a prebook step that confirms the rate is still available, then book; the sandbox mirrors production

@@ -86,7 +86,7 @@ All 22 classic packs appear at least once above.
 
 ## Pattern Decision Record (mandatory for consequential abstractions)
 
-```
+```text
 Pattern decision
 Problem:        <one sentence: what hurts today>
 Forces:         <what must stay true: extensibility, testability, performance, …>
@@ -106,7 +106,7 @@ Evidence:       <test at the risk boundary>
 
 ### 1) No pattern — export filename sanitizer
 
-```
+```text
 Pattern decision
 Problem:        Filenames for file export need illegal characters stripped.
 Forces:         Pure, fast, easy to test; no variants planned.
@@ -121,7 +121,7 @@ Evidence:       unit tests on edge filenames
 
 ### 2) Framework-native — HTTP cross-cutting checks
 
-```
+```text
 Pattern decision
 Problem:        Authenticate and rate-limit requests before controllers run.
 Forces:         Ordered pipeline; reusable across routes; matches framework lifecycle.
@@ -136,7 +136,7 @@ Evidence:       feature test: unauthenticated request never hits controller
 
 ### 3) Adapter — payment-provider SDK
 
-```
+```text
 Pattern decision
 Problem:        Domain billing port expects charge(Money); vendor SDK uses createPayment(array).
 Forces:         Keep domain free of vendor types; swap providers later.
@@ -151,7 +151,7 @@ Evidence:       fake adapter in unit tests; contract test against sandbox option
 
 ### 4) Strategy — notification channel
 
-```
+```text
 Pattern decision
 Problem:        Same notification content must send via email or push depending on user preference.
 Forces:         Add channels without editing the notifier core; test each channel alone.
@@ -166,7 +166,7 @@ Evidence:       notifier unit test with fake channel strategy
 
 ### 5) Observer — document editor autosave hint
 
-```
+```text
 Pattern decision
 Problem:       Many UI panels must refresh when the document model changes.
 Forces:        Decouple model from panels; avoid N-to-N panel calls.

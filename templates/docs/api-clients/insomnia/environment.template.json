@@ -1,11 +1,10 @@
 {
-  "name": "{{PRODUCT_NAME}} — local",
+  "name": "Example API — local",
   "data": {
     "baseUrl": "http://localhost:8000",
-    "acceptLanguage": "en",
-    "idempotencyKey": "",
-    "jobDescriptionId": "",
-    "tailoredResumeId": ""
+    "frontendUrl": "http://localhost:3000",
+    "orderId": "",
+    "attempt_postApiV1OrdersOrderIdPayment": ""
   },
-  "notes": "Mirror these keys in Insomnia's environment UI. Do not commit real secrets."
+  "notes": "The export holds this environment already. Use this file only when you import OpenAPI instead. Never commit real secrets."
 }

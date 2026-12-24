@@ -4,16 +4,51 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
-**The next release is a major version** ([SF-16](DECISIONS.md#sf-16-releases-and-immutable-tags)): two checks below can turn a green product red. What such a product does after the update:
+## [3.0.0] - 2026-12-24
+
+**The kit works like an engine.** Agents find the right guide when they ask in plain words, at a fraction of the reading, and where the library ends they research the subject and work it by the same method. The `npx` commands work the way people type them, refuse what they do not understand, and never carry private files along. It is a major version ([SF-16](DECISIONS.md#sf-16-releases-and-immutable-tags)) because two checks below can turn a green product red. What such a product does after the update:
 
 1. **Decision index:** add a row for every entry that `check-content-integrity.mjs` names. The check reads the table whose header says "Decision", "Title" or "Summary".
-2. **Actor in focus:** write the current actor into `docs/DELIVERY.md` § 5 Progress. Replace each other place that names it (`README.md`, `requirements.md`, `docs/AGENT_START.md`, `.codex/`, `PRD.md`, `SRS.md`) with a link to that section. Then take `scripts/check-delivery.mjs` from the template again, because `--update` does not touch product files.
+2. **Actor in focus:** the milestones in `docs/DELIVERY.md` § 5 Progress show it: it is the first actor whose "implemented" is not reached. Take a mark such as "(current actor)" out of that table, and replace each other place that names the actor (`README.md`, `requirements.md`, `docs/AGENT_START.md`, `.codex/`, `PRD.md`, `SRS.md`, `STUDIO_ORG.md`) with a link to that section. The same number for two decisions fails too. The gate reads every document under `docs/` except the decision records, the lessons, the actor folders and the Jira cards, and all of `docs/DELIVERY.md` too. Then take `scripts/check-delivery.mjs` from the template again, because `--update` does not touch product files.
+3. **Your own scripts:** the CLI and `seed.mjs` now stop at an option they do not know. Write `--harness=<slug>` with the equals sign. `--in-place` means the folder you are in, so it takes no folder name: go there first, or use `update <dir>`. `prove-test.mjs` calls a test proven only when an assertion it recognises failed, whatever `--expect` names; to prove a new module, commit an empty version of it first and pass that commit as the base.
+4. **Deploy workflows:** when you take the new `deploy-production.yml` or the staging job, add the variable `DEPLOY_COMMIT_PARAM` (the deploy hook's parameter for the commit; the file names it for Render and Forge) and limit the `production` environment to `main`. The health endpoint must answer `{"status": "ok", "commit": "<sha>"}` with the running build's own full commit.
+5. **Requirement owners:** when you take the template's `ci.yml` again, take `scripts/check-srs-owners.mjs` with it.
+6. **Reply language and required files:** when you take `scripts/check-agents.mjs` again, take `scripts/required-files.txt` with it (put the documents of your own CI loop there and delete the loop), remove the reply language from `docs/OWNER_STANDING.md` (`AGENTS.md` sets it) and add the line of the template's `docs/AGENT_START.md` that sends every agent to that file.
+7. **Rule IDs:** the data rules of `docs/COMPLIANCE.md` are now `PD-01` to `PD-04`, because `docs/SECURITY.md` has its own `DP-01` to `DP-04`. Rename them in your copy and in the documents that cite them.
+8. **Backend CI:** `backend-ci.yml` runs the tests a second time on the production database engine. When you take it, name your engine and version there, and add the job to the `needs` of a staging deploy. In a new `docker/smoke-image.sh`, write the command that tries your riskiest program after `probe=`, or `none`; until then it stops.
+9. **Start of a session:** when you take `scripts/check-planning-entry.mjs`, take the "Requirements-driven activation" section of the template's `AGENTS.md` with it, and put the line that the script prints into `requirements.md`.
+10. **Payments:** compare `docs/SECURITY.md` WH-03 and `docs/backend/TESTING.md` with the templates: one payment grants once, even when two different events describe it.
+11. **Milestones:** when you take `scripts/check-delivery.mjs` again, write each status in `docs/DELIVERY.md` § 5 as "Reached", or "Not reached" with a note if you like, and give every reached one its evidence, the proof alone with no words beside it: a link named after what it opens, a number such as #12 or v1.0.0, the path of a file in that repository or a date as 2026-01-31. The table needs "Requirements agreed", "Production live" and three rows for each actor ("Buyer — UI approved", "— implemented", "— integration-tested"), each with exactly that name and a remark in a column of its own, and nothing is reached before what it builds on; the actors stand in the order of their turns. The three rows of an actor stand directly below each other, in that order: above "Production live", or below it for one who joined after the first release, whose work starts once production is live. Struck-through text counts as gone, a file that proves something lies inside the repository, and each column stands there once.
+12. **API clients:** when you take `check-api-clients.mjs` again, the generator must write `openapi/openapi.json`, and every client you keep must hold every request of the inventory. Take a client your team does not use out of `generatedGlobs`. Every environment must give the address of every request, and the same path in each: an address is the host alone. The kit now ships the generator too (`templates/implementation/scripts/generate-api-clients.mjs`); keep your own if it passes. The check no longer writes into your files, so a generator of your own takes `--out <folder>` and writes there. The description names the type of every body as the clients send it, a request marked `webhook` goes out without cookies and sign-in (a path that speaks of a webhook says `true` or `false`), an example that does not fit the `schema` beside it is refused, and a file that the generator does not write leaves the folder; an environment of your own may stay.
+13. **Hub history:** when you take `scripts/check-hub.mjs` again, take the `HUB_BASE` line and the `concurrency` block of the template's `ci.yml` with it, so that a push of several commits is read whole. The newest run report of a task that is IMPLEMENTED, in REVIEW or DONE must claim IMPLEMENTED and say what was checked and which criteria are met, and every row under "Done" in its `progress.md` is `[x]`; the newest review of a DONE task names what was read and the newest run report (`RUN-02`). Claim and verdict are one word, as in the template. Every field of a `STATUS.md` stands there once and says something, and a BLOCKED task names its blocker. A task finished before the upgrade passes as it is, and the gate's last line names it when its records say less; once its state, progress or records change, it is judged like any other. Then add a new record where an old one says less; never edit it.
+14. **Prototype CI:** when you take `scripts/check-scope.mjs` again, take `scripts/workflow-steps.mjs` with it; a `project-ui/` with a `package.json` needs its lockfile, and workflows that install, test, lint and build it on every pull request or push, whichever of its files changed: a `paths` filter must let all of them through. The program that runs counts, so an `npm run` needs its script in that `package.json`.
+15. **Sharing with the public factory:** copy the line of that name from the template's `docs/OWNER_STANDING.md` into yours and write the owner's answer there (SF-67).
 
 ### Added
 
+- `templates/implementation/scripts/generate-api-clients.mjs`: the Insomnia export is as ready to run as the Postman collection. It stores the token of a login and sets the CSRF token, and its requests stand in the order of the inventory. Both packs were run against a strict test server, with newman and with Insomnia's own runner.
+- Laws that came into force since the market packs were written. `markets/europe/README.md`: the online withdrawal function that shops owe EU consumers since 19 June 2026, the UK subscription rules of 1 January 2027, the dates of the Cyber Resilience Act and the new Product Liability Directive, what an online offer of goods must show, the new credit, platform-work and health-record rules, the resilience act for financial firms, and the end of duty-free small parcels (also in `markets/united-states/README.md`). `markets/gulf-gcc/README.md`: the UAE's child digital safety law and its e-invoicing dates. `markets/united-states/README.md`: the 48-hour removal of intimate images, and the dates of the children's privacy and age-signal rules. `markets/egypt/README.md`: the data-protection regulations and the end of their grace period.
+- Release rules that changed, each at its guide. `07-judgment/mobile-release.md`: Android's developer verification, Apple's 27 SDKs from April 2027. `07-judgment/desktop-release.md`: 460 days for a signing certificate. `templates/docs/backend/DEPLOYMENT.md`: certificates that renew on their own, because their longest life falls to 100 and then 47 days. `07-judgment/seo-geo.md`: Google shows no FAQ results any more.
+- `mcp/server.mjs` (SF-64): `factory_route_task` finds guides by the words people use ("add login", "write unit tests", "a REST API in Go") and says whether the match is strong or weak. `factory_get_guide` opens every guide, pack, template and script the guides link to (not CI files and the index itself), a folder through its README, and a single section on request. The server tells the client how to start, and that its tools only read. A clear task gets the one or two guides it needs and is no longer sent to `ARCHITECTURE.md` and the router first, about 10,000 tokens less. Stages of work bring the documents that `ARCHITECTURE.md` § 1 says to always read, taken from that table when the index is built, so the two cannot disagree. A task whose words speak of money, access or personal data brings the product's own `docs/SECURITY.md` and `docs/COMPLIANCE.md`, whatever else it is about; words can miss such a task, so every answer also says when to follow that row by meaning. A task given in a company role ("as a product manager, …") brings that role's card and playbook.
+- `mcp/server.mjs` speaks MCP 2026-07-28, which has no handshake, beside the four versions that open with `initialize`. `07-judgment/api-design.md` says what that means for a product's own server.
+- `scripts/list-stale-pins.mjs` also watches the MCP version that the kit's server speaks, and the runtimes, the database and the actions that its workflows use. `backend-ci.yml` moved to PHP 8.6 and PostgreSQL 19 with it. `07-judgment/api-clients.md` says why the hub stays on OpenAPI 3.1 while 3.2 is out.
+- `DECISIONS.md` SF-67: an agent asks the owner once before it opens a pull request on the public factory. Until now the templates told it to do so without asking.
+- `DECISIONS.md` SF-66: a source folder handed over for absorption is deleted only after a check that it is a copy; an original stays and the agent asks. `07-judgment/README.md` Rule § 5 is its home.
+- `factory_route_task` and `route`: every answer now ends with `also_if`, the routes that the words of the task did not bring, each with the condition that makes it necessary. In a trial with 60 everyday requests that its rules had never seen, words alone brought the right route for 28; the agent knows what a task means, so it decides the rest, and a safeguard is never missing without a word.
+- `templates/implementation/scripts/generate-api-clients.mjs`: writes the OpenAPI 3.1 file, the Postman collection and environment, the Insomnia export and the Apidog variables from one `inventory.json`, for cookie sessions, bearer tokens or no sign-in. Until now a product had to write this script itself. `templates/docs/api-clients/inventory.example.json` shows a cookie-session API, the README beside it explains every field, and the example files beside it are the script's own output (`openapi.template.yaml` is now `openapi.template.json`).
+- `07-judgment/api-clients.md`: a table of which client can run which sign-in. The guide promised for Insomnia what only the Postman pack does.
+- `ARCHITECTURE.md` § 1: a row for designing or changing a prototype screen, and the router follows it.
+- `ARCHITECTURE.md` § 1 (SF-65): what an agent does when the kit has no guide for a subject. It says so, researches official sources, works by the same stages and gates, records what it learned, and proposes it upstream.
+- `bin/cli.mjs`: `update --in-place` (or `update` alone) refreshes the kit in the repository you are in. `route "<task>"` prints the documents to open for a task, `mcp` starts the MCP server from npm, and `version` prints the version.
+- `.github/workflows/ci.yml`: the commands, the npm package, seeding and updating are also tested on Windows with Node 20.12, the oldest version the kit supports (`package.json`).
+- `scripts/check-content-integrity.mjs`: a file whose line breaks are written twice (CR CR LF) fails in the kit and warns in a product. Git treats such a file as binary and hides its changes from review.
+- `templates/scripts/check-srs-owners.mjs`: every requirement names its owner. It reads tables as GitHub does; the shell line it replaces missed a row written without spaces or outer pipes.
+- `scripts/check-seed.mjs` runs its independent parts side by side, and one alone by name.
+- `scripts/check-cli.mjs`: more than 100 everyday tasks must reach their guide, tasks without a guide must say so, every linked document must open, and the CLI, the seeder and the index builder must refuse options they do not know.
+- `scripts/check-structure.mjs`: `package.json` and the newest release in this file carry the same version.
 - `07-judgment/codebase-health.md` (SF-63): which pattern to follow when the code shows several, a read-only audit that proves each finding and changes nothing, limits for a clean-up, and how to find the example behind a repeated mistake. `05-PROMPTS.md` § Audits has the ready request; `07-judgment/code-quality.md` and `08-IMPLEMENTATION-DAY.md` § Lesson capture link to it.
 - `templates/project-ui/PRE-DELIVERY-UX.md` and `03-PROTOTYPE.md`: a box that scrolls on its own, down or sideways, takes keyboard focus, has a name and is never hidden from screen readers, with a unit test that checks it.
-- `templates/implementation/github-actions/backend-ci.yml` and `frontend-ci.yml`: a dependency audit, and a step that fails unless `.github/dependabot.yml` has a weekly entry for the repository's own packages that is not switched off and does not ignore every update.
+- `templates/implementation/github-actions/backend-ci.yml` and `frontend-ci.yml`: the secret scan of the whole history (until now a sentence in their README asked you to add it), a dependency audit, and a step that fails unless `.github/dependabot.yml` has a weekly entry for the repository's own packages that is not switched off and does not ignore every update.
 - `templates/docs/backend/TESTING.md`, `templates/docs/frontend/TESTING.md`, `templates/docs/SECURITY.md` IV-03 and `06-LESSONS.md`: every sentence a screen or email says about a feature gets a test, every way in is tried the hard way, one test breaks every field and ID of every endpoint, text one person types shows as typed in another person's email or page, and a request that overlaps a password change never wins.
 - `technologies/laravel/laravel-13/common-mistakes.md`: Markdown in mail, letter case in addresses on PostgreSQL, and expired signed links.
 - `templates/docs/backend/TESTING.md`, `templates/docs/SECURITY.md` AU-05 and `06-LESSONS.md`: outside services tested switched off, waiting messages checked again when they leave, emails read as delivered, a deletion proved by searching for the data, and emailed links that change nothing until a button is pressed.
@@ -22,6 +57,126 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 - `scripts/check-content-integrity.mjs`: the index of a `DECISIONS.md` lists every entry, and nothing else. After an update, a product whose index misses rows fails this gate; add the rows from the entries' headings.
 - `templates/docs/frontend/TESTING.md` and `06-LESSONS.md`: a test holds the approved sentence for each promise about consent, personal data, deletion, refunds and prices, in every language. `07-judgment/languages.md`: these sentences are read in every language side by side, against the rule.
 - `templates/implementation/docker/entrypoint.sh`, with its proof in `smoke-image.sh`, `templates/docs/DOCKER.md` and `06-LESSONS.md`: the application refuses to start on packages from another lock file.
+- `templates/docs/jira/current-actor/README.md`: the columns of `backlog.csv` with an example, how to import it so that Stories stay under their Epics, and the format of the two JSON files. `01-STEPS.md` step 22 writes the pack; until now an agent had to guess all of it.
+
+### Fixed
+
+- `markets/india/README.md` and the freelance pack on gambling payments called online games with stakes a matter for each state. A national law bans them, their advertising and their payments since 1 May 2026, and both say so now. The pack also has the dates of the data-protection rules, and `07-judgment/payment-gateways.md` the limits of the 2026 e-mandate framework.
+- `bin/cli.mjs` and `scripts/seed.mjs` ignored an unknown option and ran for real: `init <dir> --dryrun` seeded, `update <dir> --dryrun` replaced the kit, and `init --harness cursor <dir>` seeded a folder named `cursor`. They now stop and change nothing.
+- `mcp/server.mjs`: `factory_check_gate` returned the opening lines of six stage files as if they were a gate, and left the Definition of Done out of stage 04. It returns the real criteria, or says that the document is a reference.
+- **Privacy:** `scripts/seed.mjs` copied every file beside the kit into the new product, a local `.env` included. It now copies only the files on the kit's own list (`scripts/kit-files.txt`, which the package ships and a gate keeps exact). The list carries the number of files and a fingerprint of each, so a list that was cut short is refused, and so is one that names a key, a log or a `.env` file. `init --in-place` stops and moves nothing when a file of yours lies inside a kit folder.
+- **Release safety:** `.github/workflows/publish-npm.yml` could publish from a branch when started by hand. It now publishes only from the tag that matches `package.json`, on a commit of `main`.
+- `mcp/server.mjs`: a link inside the kit that leads out of it is refused, and `factory_check_gate` refuses a stage that does not exist and says which track each check belongs to.
+- `templates/implementation/scripts/prove-test.mjs` called a test proven when it only failed to load. It now needs a failed assertion in the runner's own words; `--expect` can only ask for more, and a crash or a missing file is not one. The assertion must be the changed test's own: one that the passing run prints too, or that fails without the changed test as well, proves nothing, and the verdict quotes the one it counts. On Windows it changed arguments such as `login|refund`, and gave files back with other line endings. Both arrive unchanged now, and no patch file stays behind. `--self-test` runs 44 real runner outputs through it.
+- `templates/scripts/check-delivery.mjs` missed "the current actor is Buyer" and a name behind the link to the progress table. It also read only nine of the instruction files; it now reads those of every agent.
+- `templates/docs/SECURITY.md`, `templates/docs/COMPLIANCE.md`, `07-judgment/payments.md` and `payment-gateways.md`: one rule for card entry. The provider's hosted page is the default, and embedded fields need a recorded decision.
+- `scripts/release-npm.mjs` asked for a changelog that its own gate and `npm version` refuse, and pushed every local tag. It now raises the version, runs the gates, makes one commit and pushes that commit with that one tag.
+- `templates/implementation/scripts/review-failover.test.mjs` failed once installed in a repository's `scripts/` folder.
+- **Production deploys:** `templates/implementation/github-actions/deploy-production.yml` ran from any branch and called the host before it read its own settings. It now needs `main`, a green CI run of that commit and complete settings first, and tells the host which commit to deploy, so a newer one that nobody checked cannot ship in its place. Both deploy workflows took the commit anywhere in the health answer for success; they now need HTTP 200, a healthy status and the running commit itself.
+- **Staging deploys:** `ci-with-staging-deploy.yml` waited for the tests but not for the image check, checked its settings too late, and left the host to pick the commit. Both CI templates now cancel older runs on pull requests only, because a run on `main` may be deploying.
+- `templates/implementation/docker/entrypoint.sh` guarded `php artisan` only. It now stops every command on foreign packages except the `composer` commands that repair them and an open shell. A shell that is given something to run (`sh -c "php artisan …"`) and `composer run` are stopped too; `smoke-image.sh` proves it.
+- `bin/cli.mjs` `doctor` called a product healthy that had lost `docs/SECURITY.md` or did not ignore `.env`. It now checks every document the product's CI requires, and asks git about `.env`, one that git already tracks included, and says so when it has no git to ask. It finds a missing script that the product's CI runs, and names the files of the vendored kit that were changed or lost, its file list included. It only reads the folder: before, it ran two scripts that lay in it. A folder in a document's place does not count.
+- `scripts/seed.mjs` replaced a complete kit with an incomplete copy and called it an update. It now refuses a copy with missing files and leaves the installed kit alone. It also deleted a file of yours that lay inside the kit folder: it now moves such files to a folder of their own beside the kit (`.software-factory-all-in-one.kept-…/yours`) and says so, a `node_modules` folder, links, copies of kit files under a name of your own and kit files you had changed included. It compares the installed kit with the fingerprints of everything ever published, each at its place (`scripts/published-files.txt`), so neither a name nor a content alone proves that a file is the kit's. Your change inside a kit file is kept there too, also when you rebuilt the kit's own list after it, and `doctor` names it. Git ignores the folder with your files, so a log or a key that it did not see before the update stays unseen. It does not touch a kit folder that is a git repository of its own or that no seeded product surrounds. A file you committed inside a kit folder stops `init --in-place` like any other file of yours.
+- Two updates of one product at the same moment could take the kit folder from each other. The second one now stops, says so and changes nothing, and Ctrl-C lets a running update finish instead of leaving half a kit.
+- `init --in-place` ran whatever `scripts/seed.mjs` the folder held. It now uses the kit's own seeder, which first checks that the folder is a clone of the template, and puts everything back when a step fails.
+- `templates/docs/AGENT_START.md` did not send agents to `docs/OWNER_STANDING.md`, and that file fixed the reply language to English whatever the product chose. `scripts/check-agents.mjs` checks both.
+- `templates/README.md` asked for the current and the next actor, a second home beside `docs/DELIVERY.md` § 5. It now lists the actors in no order. `templates/requirements.md`, `business-domains/README.md` and the showcase still made an integration test hold back the next actor; the owner sets its time (`02-DELIVERY.md`).
+- `templates/scripts/check-scope.mjs` missed an application more than four folders deep, one with only a `package.json`, one in a folder called `project-ui` elsewhere, and every Python, Flutter, .NET, Swift, Deno and Elixir project. `check-srs-owners.mjs` missed a requirement cut down to its ID, or whose ID is a link with emphasis in it.
+- `check-delivery.mjs`, `check-planning-entry.mjs`, `check-agents.mjs` and `verify-codex-cli.mjs` of the template accepted a setting that only a comment or another key mentioned. They read the setting itself.
+- `bin/cli.mjs` `doctor` could start a `git.exe` that lay in the folder it examines (Windows looks there first), or a program that the repository's git settings name. It can do neither now.
+- `templates/implementation/scripts/review-failover.mjs` ignored an option it did not know (`--dryrun` reviewed for real), wrote a stray number into redacted text, and turned a passed review into a blocked one when its result came as a single object.
+- `templates/implementation/scripts/prove-test.mjs` took the log line of a crashed Go test, or an error that only quotes the word AssertionError, for a failed assertion, and did not know most failures of testify.
+- `templates/implementation/scripts/check-api-clients.mjs` asked for a `Content-Type` that Postman must write itself on a file upload.
+- `templates/implementation/docker/entrypoint.sh` still refused the application after `composer install` had repaired the packages. It does not take packages for its own that Composer was told to install elsewhere.
+- The weekly-update check of `backend-ci.yml` and `frontend-ci.yml` accepted an update file whose `allow` list names one package only.
+- `templates/implementation/scripts/check-api-clients.mjs` called the packs current when the generator wrote nothing or left a request out, and wanted a `Content-Type` that Postman writes itself for a URL-encoded form. `backend-ci.yml` skipped that check once the inventory was gone.
+- `templates/scripts/check-srs-owners.mjs` missed a requirement whose ID stands in another column than the first. `check-delivery.mjs` accepted a reached milestone without evidence. `check-agents.mjs` missed a second reply language behind "respond", "answer" or "use".
+- `templates/scripts/check-hub.mjs` accepted a `DONE` task without a run report or an approving review, two tasks with one number, and two rows for one task.
+- `templates/scripts/check-hub.mjs` compared a push to `main` only with the commit before its last one, so a review edited earlier in the same push went unseen; `ci.yml` now says where the push started and lets no newer push cancel the check.
+- `templates/scripts/check-delivery.mjs` accepted production live before anything was implemented, a table without an actor, a second "Production live" row, and any words as evidence. It now reads the table as GitHub shows it, and evidence is the proof alone.
+- `templates/implementation/scripts/check-api-clients.mjs` refused the kit's own Postman example, accepted a request whose address no environment gives, and took any request with `/webhooks/` in its query for a webhook. It also overlooked a collection that nobody generates any more, a body whose type is not the one of the description, a webhook that takes the session or a sign-in along, and a path such as `/api/%2e%2e/x`, which every client changes.
+- `doctor` listed double braces of other tools and of the product's own mail texts as "not written yet".
+- `doctor` stayed quiet when no workflow ran the product's gates or their step was switched off, and trusted ignore rules that only one computer has (`.git/info/exclude`).
+- `factory_check_gate` left out the loop of `02-DELIVERY.md`, the principles of `09-CI-CD.md` and most of `08-IMPLEMENTATION-DAY.md`. Each stage now names its sections, and a missing one is an error.
+- `check-lessons.mjs` accepted a mistake record whose sections were empty, and `check-planning-entry.mjs` called an untouched template a document that is present.
+- `backend-ci.yml` skipped an image file outside `docker/Dockerfile` without a word, and `smoke-image.sh` said that the riskiest program works while that check was a comment.
+- `check-hub.mjs` refused a record that came with an ordinary merge, and missed one that was added and deleted within the first push. It took a quoted verdict for the verdict, and read a state, a task row or a verdict out of a comment or code block that was never closed.
+- `check-api-clients.mjs` overwrote changes in the generated files before it reported them, and took files with Windows line ends for stale.
+- `review-failover.yml` loaded its review plugin from whatever the marketplace held that day, beside the sign-in token. It is now one fixed commit.
+- `check-srs-owners.mjs` took an owner that is struck through (with `~~` or a tag such as `<del>`) for an owner, and missed two IDs in one cell. `check-hub.mjs` counted struck-through words of a record as well, and a field that says only "none yet".
+- `mcp/server.mjs` answered a call without a task as if no guide matched, and an unknown tool as a result of that tool. Both are errors that say what is missing.
+- `factory_route_task` took "change the color of the checkout button" for a change of payments, "change the text on the login page" for one of access, and "fix a typo and deploy" for a spelling fix. It sent "add a search bar" nowhere, and "add a refund button" missed the guides for building.
+- The router answered plain wishes ("add a wishlist", "can you let customers export their orders") as if it knew no route, sent an estimate through the whole implementation day, and took words that stand in dozens of titles ("pack", "judgment") for a match. It now also knows more everyday names, among them ranking on Google, a chat bot, a 500 error and a declined card.
+- Settings of the user's own git broke two scripts: `prove-test.mjs` could not take a fix back under `diff.external`, `diff.noprefix` or coloured output, nor a renamed file at all, and the self-tests failed where commits are signed or global hooks run. Started from a git hook, those tests can no longer reach the repository of that hook.
+- A new product's start page listed seven of the eleven checks its CI runs, so work that was called done could still fail there. It lists all of them, and the structure check compares the two.
+- `01-STEPS.md` step 7, its prompt and its lesson told every product to price in US dollars only, which the packs of Egypt, the Gulf and India name as a mistake. Now a price stands in the currency that the market's pack names, the buyer pays exactly what was shown, and each price has a review date.
+- `templates/docs/API_CONTRACT.md` listed error codes without saying what an error looks like, and had no rule for lists, repeated requests, lost updates, input limits or caching, although `07-judgment/api-design.md` says to pin them there. It has them now, and `templates/docs/SRS.md` has a response-time and a recovery target.
+- `05-PROMPTS.md`: the prompt for the start of a chat made the agent read the whole kit and all documents, against `ARCHITECTURE.md` § 1. It now loads the task's own row. The day prompt no longer repeats the pipeline that it names, and three prompts that would have edited the read-only kit are gone.
+- `08-IMPLEMENTATION-DAY.md` listed four duties, such as running the golden set after a prompt change, under "Pause only when". They stand on their own now, so no agent stops for them.
+- Four pages sent the agent to a section that does not exist. The structure check now compares every "`file.md` § Heading" with the headings of that file.
+- The task hub contradicted itself in five places: who may write a verdict, who starts a run, when a Worker stops, when it may edit planning files, and a report section the protocol asks for and the template lacked.
+- `doctor` and `init` did not recognise a product's Claude Code file, took another tool's folder for Trae's, and did not know Tongyi Lingma and OpenCode.
+- `check-hub.mjs` reads a task title or step that holds an escaped `\|`.
+- The checks a planning repository gets no longer raise false alarms in GitHub's code scanning: a removed HTML comment leaves a space, so what stood around it never joins.
+- The section of 2.31.0 had been lost from this file, and the pages of four releases on GitHub showed garbage: `>` in Windows PowerShell writes UTF-16. `scripts/release-notes.mjs` now writes the file itself, and the structure check misses no section that has a link.
+- `README.md` and `llms.txt` did not name the India market pack, and 14 rows of the coverage atlas lacked their last cell. Two checks see both.
+- `templates/implementation/scripts/review-failover.mjs` did not black out GitHub's current workflow tokens (`ghs_<app id>_<JWT>`) in what it logs and posts, and `finalize-fallback` took a missing exit code for success. The option `blockSeverities`, which never had an effect, is gone: every finding blocks, as before.
+- `templates/implementation/github-actions/review-failover.yml` took a text of several lines for a commit when one of the lines was one.
+- The README and `00-USAGE.md` did not say that the commands need Node.js 20.12 or newer and Git.
+- `check-forever-generic.mjs` skipped a file that it could not read, every text saved as UTF-16 and any folder called `dist`, and knew only older shapes of keys. It now stops at an unreadable file, reads the rest, and also knows npm, AWS, Google, Stripe and newer AI provider keys, private key blocks, more mailbox providers and macOS and Linux user paths. `check-content-integrity.mjs` reports a text file that is not UTF-8 instead of skipping it.
+- `check-hub.mjs` read nothing of a history whose list of files is longer than one megabyte, and passed: a deleted review in it went unseen. It reads the whole list now, and a git command that fails stops the check.
+- `check-hub.mjs` accepted an empty run report, a finished task with open rows, and a wrong task number in `TASKS.md`. The product's `.gitignore` left key files open and hid `.env.example`.
+- "I want to build a dog walking app" did not reach the planning steps.
+- `templates/scripts/check-planning-entry.mjs` refused an idea of one sentence, although `00-USAGE.md` says that an incomplete one is fine. Only a file without words fails now.
+- `templates/implementation/docker/smoke-image.sh` said that an image holds no secrets after it had looked for `.env` alone. It now also finds `.env.production`, key files, `auth.json` and `.npmrc`, and says what it looked for.
+- `scripts/release-npm.mjs` left a release without its page on GitHub and did not say so. Its last lines are now the two commands that create it.
+- The router answered a spelling mistake on a payment page with the whole security reading, and brought unrelated guides because of words such as "core", "help" and "writes".
+- `doctor` called a product healthy that had lost its CI workflow, a Codex hook or a file of the execution hub, or whose `.gitignore` left `.env.production` open. A test now removes every file outside `required-files.txt` and expects the product's gates to pass.
+- `factory_check_gate` left the planning, backend, frontend and delivery requirements out of stage 09.
+- The router called an ordinary search box an SEO task. Words that every application uses no longer make a match, and a weak answer brings at most three guesses. A tool named in a task ("Grok", "Copilot") brings its page. The test against agent pages in ordinary tasks compared a list with half a path, so it could never fail.
+- `ARCHITECTURE.md` § 1 said to pick one route, while money and access rules join any other. It now says so, as the router does.
+- `09-CI-CD.md` and the planning `ci.yml` started the prototype's CI steps with a folder that exists from day one. They start with its `package.json` and lockfile, and `scripts/check-scope.mjs` fails while a prototype that runs has no step in any workflow.
+- Eight links showed another path than the one they open. `check-content-integrity.mjs` now refuses that in the kit.
+- The kit's own tests say when git or npm is missing, instead of blaming the code under test.
+- `bin/cli.mjs` `init --harness=<slug>` took any word and did nothing with it. It now names the page of that tool, and refuses one the kit has no page for.
+- An agent reread the whole planning method at the start of every session of a planned product. `scripts/check-planning-entry.mjs` now says whether `my-project-requirements.md` changed since `requirements.md` was reconciled with it, and when it did not, the agent starts with your task.
+- `templates/.github/workflows/ci.yml` left the repository token on the runner's disk. The structure gate now refuses that in every workflow of the kit.
+- `09-CI-CD.md` and `backend-ci.yml` tested on SQLite only, against the kit's own lesson and testing guide. The new job also proves that the tests really used the production engine.
+- The day pipeline asked for one pull request whatever the day held, against the kit's own sizing rule; separate outcomes now get one each at closeout. Four documents told every implementer never to commit, also in hub mode, where the Worker commits each row.
+- The hub's rules left an owner with one tool, or with every Worker's quota used up, without a way on. The Engineer may now take the Worker seat with the owner's go-ahead, and somebody else reviews.
+- The backend CI's production-database job says what to do while no test uses the database, as in a new Laravel project. The kit's own CI has room for a slow Windows runner.
+- **Privacy:** `seed.mjs` refuses a kit whose own files were changed, because text written into a template would travel into every new product. `factory_get_guide` opens and lists only the kit's own files, not one that somebody keeps beside them.
+- `templates/implementation/scripts/prove-test.mjs` took any message of a failing Go test, such as "database unavailable", for a failed assertion. It now needs a comparison of two values.
+- `doctor` missed files that only a gate of the product asks for. The product now has one list, `templates/scripts/required-files.txt`, which `check-agents.mjs` and `doctor` read; the loop in `ci.yml` is gone.
+- `check-delivery.mjs` accepted a `docs/DELIVERY.md` without its progress table, the one home of the actor in focus. `check-agents.mjs` accepted "Hindi or English" where `AGENTS.md` says Hindi.
+- The router sent a defect in a mockup to the whole implementation day, and any task that named the planning repository to five planning documents. `also_if` now names the two prototype routes as well.
+- `07-judgment/realtime.md` left out the `Origin` check of a WebSocket handshake; `07-judgment/database-engineering.md` stored future appointments as UTC instants, which move when a country changes its clock rules; `07-judgment/booking.md` did not say what happens to money captured after a hold has expired.
+- `review-failover.mjs` gave up when Windows refused a lock name that was still being deleted. It now waits for it until the deadline, and a timeout names its cause.
+- The kit's own tests retry a cleanup that Windows refuses for a moment, and a failing test shows the end of its output, where a test runner names the failure.
+- The seeded `AGENTS.md` told an agent to do only what was asked and also to repair whatever it met. Repairs now stay inside what the task touches; anything else is recorded for the owner. Breach-notice duties per market have one home, `docs/COMPLIANCE.md` PD-04.
+- `check-delivery.mjs` failed while an agent kept a second checkout under `.claude/worktrees/`.
+- `factory_check_gate` left the secret scan and the foundations of the first production release out of stage 09.
+- `scripts/check-structure.mjs` wrote a test folder into the kit, which could fail another gate that ran at the same time.
+- `templates/.github/workflows/ci.yml` called gitleaks by a command that it has deprecated since v8.19.
+- `09-CI-CD.md` called the dependency audit and the secret scan optional, against the templates and the testing guides. Both are merge gates.
+- A misspelled option of `check-originality.mjs`, `check-content-integrity.mjs`, `check-lessons.mjs`, `list-stale-pins.mjs` or `check-hub.mjs` was ignored, so `--agianst` reported a comparison that never ran. Each now stops.
+- `init` into a path that is a file ended in a stack trace, and a seed that failed halfway left its files behind. It now says what is wrong and takes back what it wrote.
+- `07-judgment/payments.md`, `templates/docs/SECURITY.md` WH-03 and `templates/docs/backend/TESTING.md`: a grant is keyed to the payment, not only to the event, because a provider can send two events for one payment.
+- `mcp/server.mjs` cut a long file off with no way to read the rest. `factory_get_guide` now gives a file or a section in parts, each naming the `from_line` of the next.
+- `npm test`, `npm publish` and `.github/workflows/publish-npm.yml` ran fewer gates than CI. All three now run `scripts/verify.mjs`, which runs every gate.
+- `templates/LICENSE.template` pointed to a notices file that a new product does not have.
+- `CONTRIBUTING.md` § Releasing wrote the release notes into the package folder, where npm would have shipped them.
+- `bin/cli.mjs` `doctor` looked for placeholders in two files. It now reads every product document and names each place.
+- `01-STEPS.md` step 24 and `templates/docs/DELIVERY.md`: they put the integration test before the next actor, against `02-DELIVERY.md`. All three now say that the owner sets its time and that it never holds back the next actor.
+- `technologies/laravel/` and `technologies/php-laravel-compositions.md`: Laravel 13 supports PHP 8.6.
+- `scripts/seed.mjs --update` on Windows: a folder in use for a moment is tried again, and one that stays in use gives a clear message instead of a stack trace.
+- `07-judgment/competitor-recon.md`, `templates/docs/competitor-recon.md` and `review-failover.test.mjs` had their line breaks written twice.
+- `scripts/release-npm.mjs` could not start npm on Windows and stopped without a word. It works there, and refuses a version that has no notes in this file.
+- `docs/STUDIO_ORG.md` was filled by no step, and `00-USAGE.md` gave it to the person, whose only input is the requirements file. The agent fills it in `01-STEPS.md` step 5.
+- `07-judgment/` cited a personal site, two blogs, a vendor's marketing guide and two vendor articles, against SF-37. Primary sources stand there now (Anthropic, Google, NIST). Ten guides did not say when their sources were read; they do now, with each licence, and `scripts/check-structure.mjs` asks for the date.
+- `templates/docs/TESTSPRITE.md` and both owners' guidelines used commands that the tool no longer has and named upload files the kit never shipped. The setup is now the current command line, step by step, and the tests are planned from the documents a product already has.
+- The search checklists asked for a `robots.txt` that matches the allow-list, which hides a private page's `noindex` from the crawler, and called JSON-LD as a script's text child safe, which React 18 breaks. Both say what works now, and how to prove it on the served page.
+- `06-LESSONS.md` said that npm never publishes a `.gitignore`. It leaves out the nested ones and renames the root one on install.
 
 ### Changed
 
@@ -250,8 +405,6 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 - `07-judgment/ai-engineering.md` (free-tier quota row): the daily allocation is per provider account, so the live acceptance run gets an account nothing else uses (or a paid tier with a spend cap) and one cheap call before it starts; pricing source added.
 
-### Fixed
-
 ## [2.45.1] - 2026-12-11
 
 ### Added
@@ -366,10 +519,6 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 - `npm run release:patch|minor|major` → `scripts/release-npm.mjs` (public kit git root only).
 - SF-59 Trusted Publishing decision; CONTRIBUTING releasing steps updated.
 
-### Changed
-
-### Fixed
-
 ## [2.39.3] - 2026-12-06
 
 **npm-only install docs:** drop legacy `npx github:` install paths from user-facing quick starts.
@@ -378,8 +527,6 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 - README, `00-USAGE`, `llms.txt`, and CLI help use `npx software-factory-all-in-one@latest init|update|doctor` only (no GitHub specifier).
 - README badge row adds the live npm version shield.
-
-### Fixed
 
 ## [2.39.2] - 2026-12-06
 
@@ -390,8 +537,6 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 - README, `00-USAGE`, `llms.txt`, CLI header, and FAQ prefer `npx software-factory-all-in-one@latest` (GitHub `npx` remains a fallback).
 - SF-56 decision text records the live npm package; CONTRIBUTING releasing adds the npm publish + verify step.
 - Coverage surfaces row notes the kit is published on npm.
-
-### Fixed
 
 ## [2.39.1] - 2026-12-06
 
@@ -414,10 +559,6 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 - **End-to-end showcase** (`examples/end-to-end-showcase/`): fictional Northwind Desk — requirements → BRD/architecture/actor-loop/feature SDLC → Done evidence, plus a lazy-load token audit; linked from root README and `llms.txt`.
 
-### Changed
-
-### Fixed
-
 ## [2.38.0] - 2026-12-05
 
 **Developer experience:** zero-dependency CLI, local MCP router, routing manifest and entry token budgets.
@@ -432,8 +573,6 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 - Preferred install path documents the CLI; raw `node scripts/seed.mjs` remains supported.
 
-### Fixed
-
 ## [2.37.0] - 2026-12-05
 
 **System design:** absorb five-page cheat-sheet craft into existing packs.
@@ -441,10 +580,6 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 ### Added
 
 - **System-design five-page absorb:** practice rules on scaling/caching/async/consistency/CAP/SQL-NoSQL/availability/latency packs + README topic map → packs (owner-handed cheat sheet as topic map only; Azure Cache-Aside / Queue-Based Load Leveling / Well-Architected scale guidance cited; circuit breaker reached via architecture-patterns selector). Screenshots not vendored.
-
-### Changed
-
-### Fixed
 
 ## [2.36.0] - 2026-12-05
 
@@ -460,8 +595,6 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 ### Changed
 
 - Coverage: Antigravity **42→75**, Trae **38→72**, Lingma **36→70**; harness breadth **~53%→~60%**. Mobile iOS/Android/cross **70–72→82–84**; extensions **70→78**; CLI **50→72**; libraries **45→68**; desktop-native **18→48**; realtime **22→52**; data pipelines **10→42**; industry-surface breadth **~41%→~50%**. Technology packs **38→44**. Closable agent/mobile/extension/judgment gaps marked Done or evidence-gated Partial; games/OS/AR/web3 remain intentional exclusions.
-
-### Fixed
 
 ## [2.35.0] - 2026-12-05
 
@@ -499,6 +632,14 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 - **Platform `freelancer`:** Freelancer.com fees (client 3%/$3, freelancer 10%/$5, hourly Milestone timing), Milestone Payments, off-platform penalty, bid checklist from official Fees and Charges + User Agreement; listing-page gates marked as observations.
 - **Project kind `software-startup-ops-partner`:** bounded weekly ops/PM/light-BD retainers framed as "business partner"; duty/hours/pay questions; Milestone-backed stipend; anonymised Freelancer harvest. Indexes: 2 platforms, 3 project kinds. Coverage freelance row **65 → 72**.
+
+## [2.31.0] - 2026-12-05
+
+**Freelance project kind:** Next.js / React frontend platform UI (Mostaql harvest).
+
+### Added
+
+- **Project kind `nextjs-react-frontend-platform`:** design-system-first App Router UI for new platforms (home, browse, profiles, forms); API stubs; SEO/performance; recurring-cycle scoping; anonymised Mostaql listing harvest. Index count 2. Mostaql platform pack notes recurring contracts and cycle-scoped proposals.
 
 ## [2.30.1] - 2026-12-05
 
@@ -654,9 +795,6 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 - The learning-from-mistakes record template gains **Automated verification** (test the failure case; "none possible" only with the reason), and its four starter records that lacked one gain a **Prevention** section too. `08-IMPLEMENTATION-DAY.md` § Lesson capture names both and the gate.
 - The prototype dependency audit covers the full tree: `npm audit --audit-level=high` replaces `--omit=dev` in `03-PROTOTYPE.md`, the planning CI template and the `project-ui` README template. Migration: change the same command in your CI and pull request template.
-
-### Fixed
-
 
 ## [2.17.0] - 2026-12-02
 
@@ -1116,12 +1254,13 @@ API client packs are runnable on import: import → local environment → Send w
 2. Optional: add `"auth": "cookie-session"` to `docs/api-clients/inventory.json` if your product uses cookie sessions, regenerate, and copy the updated `check-api-clients.mjs`. Existing green repositories stay green until they opt in, apart from the generic `Content-Type`-on-body check.
 
 ## [1.4.1] - 2026-11-28
+
 ### Added
 
 - Docker Compose / Laravel local trap: `templates/docs/learning-from-mistakes/laravel-serve-strips-compose-env.md` — default `artisan serve` strips Compose `DB_HOST` so a mounted host `.env` (`127.0.0.1`) wins inside the container; HTTP fails while CLI looks fine. Fix: `serve --no-reload` on the Compose API command/CMD. Wired into `templates/docs/DOCKER.md`, `templates/docs/backend/DOCKER.md`, and `06-LESSONS.md`.
 
-
 ### Migration (vendored copies)
+
 1. From a fresh clone of the v1.4.1 release: `node scripts/seed.mjs --update <your-planning-repo>`.
 2. No product-file edits required for green CI. Optional: copy the new learning-from-mistakes sample and Docker checklist lines into implementation Docker docs if you maintain them by hand.
 
@@ -1178,6 +1317,7 @@ On-demand craft libraries and English-only kit docs: architecture patterns, syst
 1. From a fresh clone of the v1.3.0 release: `node scripts/seed.mjs --update <your-planning-repo>`.
 2. No product-file edits are required for green CI. Open new on-demand libraries only through their judgment selectors (`architecture-patterns`, `system-design`, `languages`) when a change earns them.
 3. If the product uses TypeScript, open `technologies/typescript/` and keep the product `typescript` pin under SRS/ADR (do not silent-bump).
+
 ## [1.2.0] - 2026-11-27
 
 Supply-chain pinning is now enforced: every action in the kit's CI and in the workflow templates is pinned to a commit SHA (container actions to an image digest), and the structure gate fails on any that is not. Seeded repositories that were green stay green.
@@ -1334,7 +1474,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v2.55.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v3.0.0...HEAD
+[3.0.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v3.0.0
 [2.55.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.55.0
 [2.54.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.54.0
 [2.53.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.53.0

@@ -63,7 +63,7 @@ A **steady retainer** at modest weekly pay usually fits **~5–10 focused hours/
 ## Best practices
 
 1. **Write the job before living it** — a one-page duty list beats "partner" vibes; revisit every two weeks.
-2. **Milestone the retainer on the marketplace** — e.g. weekly Milestone = weekly stipend; do not deliver weeks unpaid ([`../platforms/freelancer/`](../../platforms/freelancer/README.md)).
+2. **Milestone the retainer on the marketplace** — e.g. weekly Milestone = weekly stipend; do not deliver weeks unpaid ([`../../platforms/freelancer/`](../../platforms/freelancer/README.md)).
 3. **Separate ops hours from engineering hours** — if both appear, two line items or two people.
 4. **Measure throughput the client can see** — tasks closed, cycle time, pipeline stages moved — never fabricated social proof ([`compliance-ethics-risk.md`](../../../07-judgment/compliance-ethics-risk.md)).
 5. **Decline equity theatre** until counsel and written terms exist.
@@ -74,7 +74,7 @@ A **steady retainer** at modest weekly pay usually fits **~5–10 focused hours/
 - **Accepting $150+/week language against a small fixed card with no Milestone plan** — unpaid labour or fee fights → align stipend ↔ Milestones in writing.
 - **Boiling the ocean in week one** — new ClickUp taxonomy nobody uses → fix the existing board first.
 - **Acting as an uncredited co-founder** — legal and scope blow-ups → stay inside the written duty list.
-- **Off-platform payment to "save fees"** — platform penalties ([`../platforms/freelancer/`](../../platforms/freelancer/README.md)).
+- **Off-platform payment to "save fees"** — platform penalties ([`../../platforms/freelancer/`](../../platforms/freelancer/README.md)).
 
 ## Acceptance checklist
 

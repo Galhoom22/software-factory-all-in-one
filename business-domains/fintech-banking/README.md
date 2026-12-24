@@ -40,7 +40,7 @@ Open only after [`07-judgment/business-domains.md`](../../07-judgment/business-d
 
 ## Compliance and security traps
 
-- **Licensing** — holding customer funds, issuing cards or lending usually needs a licence or a licensed partner in each market. Decide the model (own licence, partner bank, payments processor only) before design; it changes the architecture. Blocking question.
+- **Licensing** — holding customer funds, issuing cards or lending usually needs a licence or a licensed partner in each market. Decide the model (own licence, partner bank, payments processor only) before design; it changes the architecture. Blocking question. In the EU, paying later through a third party is credit too, and financial firms owe their regulator a register of technology suppliers ([`markets/europe/`](../../markets/europe/README.md)).
 - **KYC / AML** — customer due diligence before the account can transact above limits, sanctions and politically-exposed-person screening, ongoing transaction monitoring, suspicious-activity reporting through the regulator's channel, and record retention for the period the market's law sets. Follow the FATF risk-based approach as transposed in each market's law.
 - **Card data (PCI DSS)** — never store, log or transmit full card numbers or security codes through your own systems; use the processor's hosted fields or tokenisation to reduce card-data scope. The page that embeds them still stays in PCI DSS scope (and must be protected against script tampering), so confirm the applicable requirements with the acquirer or a qualified assessor.
 - **Strong customer authentication** — markets that require it apply it to sign-in and to payment approval; design step-up authentication into the flow, not as a later patch.

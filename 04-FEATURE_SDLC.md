@@ -200,7 +200,7 @@ Build, lint, tests, security / dependency checks, secret scanning, required revi
 
 **AI engineering (when model/prompt/RAG/agent paths):** det/prob seam, admission, golden eval, practice level — [`07-judgment/ai-engineering.md`](07-judgment/ai-engineering.md).
 
-**Agent delegation (when a separate implementer is used):** self-contained brief, no implementer commit, orchestrator gates+land — [`07-judgment/delegation.md`](07-judgment/delegation.md).
+**Agent delegation (when a separate implementer is used):** self-contained brief, no implementer commit outside hub mode, orchestrator gates+land — [`07-judgment/delegation.md`](07-judgment/delegation.md).
 
 **Integration quality gate**
 
@@ -378,7 +378,7 @@ Copy into the implementation repository's `docs/features/<epic>/<feature>.md` an
 
 After a major SRS change, re-run Project Decomposition and update `requirements-map.md` before cutting more features.
 
-## References (verify current publication status when standards matter)
+## References (checked 2026-12-24; verify current publication status when standards matter)
 
 - [Scrum Guide (2020)](https://scrumguides.org/scrum-guide.html) — incremental delivery and Definition of Done
 - [Agile Manifesto principles](https://agilemanifesto.org/principles) — simplicity and feedback

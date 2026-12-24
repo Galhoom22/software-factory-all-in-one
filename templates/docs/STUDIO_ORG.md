@@ -17,7 +17,7 @@ Every implementation day and Story must stay traceable to this goal (goal ancest
 | Seat | Person / agent | Reports to | Job (one line) | Checkout (owns) |
 |------|----------------|------------|----------------|-----------------|
 | Board / Owner | {{OWNER_NAME}} | — | Goals, Candor, strategy, tool/role hires, budgets | Consequential approvals |
-| Planning | Agent in planning repo | Board | Requirements, prototype, Jira pack, factory sync | Planning stages |
+| Planning | Agent in planning repo | Board | Requirements, prototype, tracker pack, factory refresh | Planning stages |
 | Backend engineer | {{BE_NAME}} (+ BE day agent) | Board | API Stories to production quality | BE calendar day / Story |
 | Frontend engineer | {{FE_NAME}} (+ FE day agent) | Board | UI Stories to production quality | FE calendar day / Story |
 | Reviewer | CI + a non-builder reviewer (human, separate agent session or AI PR reviewer) | Board | Merge evidence; not product ownership | PR review only |
@@ -61,4 +61,4 @@ Skip stages honestly for tiny work (proportional). Never skip independent review
 
 ## Optional multi-agent control plane
 
-Paperclip (or similar) may be used **only** if the owner explicitly opts in. It does **not** replace this file, Jira, Notion, or GitHub as sources of truth by default.
+Paperclip (or similar) may be used **only** if the owner explicitly opts in. It does **not** replace this file, the tracker, the day pages or the Git host as sources of truth by default.

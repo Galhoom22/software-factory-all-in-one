@@ -107,7 +107,7 @@ classDiagram
 
 ### Pseudocode
 
-```
+```text
 section.add(paragraphA)
 section.add(paragraphB)
 total = section.wordCount()

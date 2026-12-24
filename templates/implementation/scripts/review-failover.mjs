@@ -92,23 +92,21 @@ const DEFAULT_CONFIG = Object.freeze({
   includeDrafts: false,
   triggerFallbackOnSkipped: true,
   allowApiBilling: false,
-  blockSeverities: ["critical", "high", "medium"],
 });
 
 const SECRET_PATTERNS = [
-  /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{12,}/g,
+  /\bgh[pousr]_[\w.-]{12,}/g, // the token of a workflow is ghs_<app id>_<JWT>
   /\bgithub_pat_[A-Za-z0-9_]{16,}/g,
-  /\bsk-ant-[A-Za-z0-9_-]{12,}/g,
-  /\bsk-[A-Za-z0-9]{16,}/g,
+  /\bsk-[\w-]{16,}/g,
   /\bxox[baprs]-[A-Za-z0-9-]{10,}/g,
   /(Authorization\s*:\s*Bearer\s+)[^\s"']+/gi,
-  /(CLAUDE_CODE_OAUTH_TOKEN|ANTHROPIC_API_KEY|GITHUB_TOKEN|GH_TOKEN)=[^\s"']+/gi,
+  /((?:CLAUDE_CODE_OAUTH_TOKEN|ANTHROPIC_API_KEY|GITHUB_TOKEN|GH_TOKEN)=)[^\s"']+/gi,
 ];
 
 export function redactSecrets(input) {
   let out = String(input ?? "");
   for (const re of SECRET_PATTERNS) {
-    out = out.replace(re, (_, prefix) => (prefix ? `${prefix}[REDACTED]` : "[REDACTED]"));
+    out = out.replace(re, (_, prefix) => `${typeof prefix === "string" ? prefix : ""}[REDACTED]`);
   }
   return out;
 }
@@ -568,7 +566,7 @@ export function parseCodeRabbitFindings(snapshot, expectedHeadSha) {
   for (const c of inlineComments) {
     const f = normalizeFinding(
       {
-        severity: /\b(critical|security)\b/i.test(c.body) ? "critical" : /\bmajor|bug\b/i.test(c.body) ? "high" : "medium",
+        severity: /\b(critical|security)\b/i.test(c.body) ? "critical" : /\b(major|bug)\b/i.test(c.body) ? "high" : "medium",
         confidence: "high",
         file: c.path,
         line: c.line ?? c.original_line ?? 1,
@@ -944,7 +942,7 @@ export function detectClaudeOutcome(claudeResult, expectedHeadSha, snapshot = {}
         prInlineComments.map((c) =>
           normalizeFinding(
             {
-              severity: /\bcritical|security\b/i.test(c.body) ? "critical" : "high",
+              severity: /\b(critical|security)\b/i.test(c.body) ? "critical" : "high",
               confidence: "high",
               file: c.path,
               line: c.line ?? c.original_line ?? 1,
@@ -1078,7 +1076,8 @@ function minimizedVerdictText(resultText) {
 export function sanitizeClaudeExecutionPayload(rawText) {
   const messages = parseExecutionMessages(rawText);
   const initMsg = messages.find((message) => message?.type === "system" && message?.subtype === "init");
-  const resultMsg = [...messages].reverse().find((message) => message?.type === "result");
+  // The same shapes that detectClaudeOutcome accepts: a list with a result, or the bare result object.
+  const resultMsg = [...messages].reverse().find((message) => message?.type === "result") || (messages.length === 1 && messages[0]?.subtype && messages[0].type === undefined ? messages[0] : undefined);
   const payload = [];
   if (initMsg) {
     const pluginErrors = Array.isArray(initMsg.plugin_errors)
@@ -1167,10 +1166,9 @@ export function formatFailoverStateMarker(state) {
   return `${STATE_MARKER_PREFIX}${JSON.stringify(payload)}${STATE_MARKER_SUFFIX}`;
 }
 
-export function computeMergeGateVerdict(status, findings = [], options = {}) {
-  const blockSeverities = new Set(options.blockSeverities ?? DEFAULT_CONFIG.blockSeverities);
-  const blockingFindings = findings.filter((f) => blockSeverities.has(f.severity));
-  if (status === REVIEW_STATUS.PASSED && blockingFindings.length === 0) {
+/** Every finding blocks, whatever its severity: a reviewer that calls a real bug "low" must not open the gate. */
+export function computeMergeGateVerdict(status, findings = []) {
+  if (status === REVIEW_STATUS.PASSED && findings.length === 0) {
     return { mergeEligible: true, checkConclusion: "success", summaryState: REVIEW_STATUS.PASSED };
   }
   if (status === REVIEW_STATUS.INELIGIBLE) {
@@ -1179,7 +1177,7 @@ export function computeMergeGateVerdict(status, findings = [], options = {}) {
   if (status === REVIEW_STATUS.PENDING) {
     return { mergeEligible: false, checkConclusion: "neutral", summaryState: REVIEW_STATUS.PENDING };
   }
-  if (status === REVIEW_STATUS.CHANGES_REQUESTED || blockingFindings.length > 0) {
+  if (status === REVIEW_STATUS.CHANGES_REQUESTED || findings.length > 0) {
     return { mergeEligible: false, checkConclusion: "failure", summaryState: REVIEW_STATUS.CHANGES_REQUESTED };
   }
   return { mergeEligible: false, checkConclusion: "failure", summaryState: REVIEW_STATUS.BLOCKED };
@@ -1430,7 +1428,7 @@ export async function orchestrateReview(deps, options = {}) {
   }
 
   if (evaluation.duplicateEvent) {
-    const gate = computeMergeGateVerdict(evaluation.status, [], cfg);
+    const gate = computeMergeGateVerdict(evaluation.status, []);
     const expectedState = evaluation.status === REVIEW_STATUS.PENDING ? "pending" : gate.mergeEligible ? "success" : "failure";
     const latestOwnedStatus = latestByTime(
       (snapshot.statuses ?? []).filter((s) => s.context === FAILOVER_CHECK_NAME),
@@ -1464,7 +1462,7 @@ export async function orchestrateReview(deps, options = {}) {
   }
 
   if (!evaluation.shouldInvokeClaude) {
-    const gate = computeMergeGateVerdict(evaluation.status, evaluation.findings, cfg);
+    const gate = computeMergeGateVerdict(evaluation.status, evaluation.findings);
     let mergeEligible = gate.mergeEligible;
     if (deps.github.publishResult && evaluation.status !== REVIEW_STATUS.INELIGIBLE && evaluation.status !== REVIEW_STATUS.STALE_HEAD) {
       const published = await deps.github.publishResult({
@@ -1493,7 +1491,7 @@ export async function orchestrateReview(deps, options = {}) {
 
   const authCheck = (deps.checkAuth ?? defaultAuthCheck)(deps.env ?? process.env, cfg);
   if (!authCheck.ok) {
-    const gate = computeMergeGateVerdict(REVIEW_STATUS.BLOCKED, [], cfg);
+    const gate = computeMergeGateVerdict(REVIEW_STATUS.BLOCKED, []);
     let mergeEligible = gate.mergeEligible;
     if (deps.github.publishResult) {
       const published = await deps.github.publishResult({
@@ -1548,7 +1546,7 @@ export async function orchestrateReview(deps, options = {}) {
   // Verify the live PR head did not advance while Claude ran; never attribute B's review to superseded SHA A.
   const latestSnapshot = await deps.github.getPrSnapshot();
   if (latestSnapshot?.pullRequest?.headSha && latestSnapshot.pullRequest.headSha !== evaluation.primary.headSha) {
-    const staleGate = computeMergeGateVerdict(REVIEW_STATUS.STALE_HEAD, [], cfg);
+    const staleGate = computeMergeGateVerdict(REVIEW_STATUS.STALE_HEAD, []);
     log("stale_head_during_fallback", {
       expectedHeadSha: evaluation.primary.headSha,
       liveHeadSha: latestSnapshot.pullRequest.headSha,
@@ -1571,7 +1569,7 @@ export async function orchestrateReview(deps, options = {}) {
   if (latestSnapshot) {
     const freshPrimary = evaluateFailover({ snapshot: latestSnapshot, options: { expectedHeadSha: evaluation.primary.headSha, sharedHead: cfg.sharedHead === true } });
     if (freshPrimary.action === "COMPLETE_PRIMARY") {
-      const gate = computeMergeGateVerdict(freshPrimary.status, freshPrimary.findings, cfg);
+      const gate = computeMergeGateVerdict(freshPrimary.status, freshPrimary.findings);
       let mergeEligible = gate.mergeEligible;
       if (deps.github.publishResult) {
         const published = await deps.github.publishResult({
@@ -1603,7 +1601,7 @@ export async function orchestrateReview(deps, options = {}) {
     claudeOutcome = detectClaudeOutcome(lastRawRun, evaluation.primary.headSha, latestSnapshot);
   }
 
-  const gate = computeMergeGateVerdict(claudeOutcome.status, claudeOutcome.findings, cfg);
+  const gate = computeMergeGateVerdict(claudeOutcome.status, claudeOutcome.findings);
   let mergeEligible = gate.mergeEligible;
   if (deps.github.publishResult) {
     const published = await deps.github.publishResult({
@@ -1952,18 +1950,19 @@ export async function withShaPublishLock(lockKey, fn, options = {}) {
     const deadline = Date.now() + timeoutMs;
     let acquired = false;
     let ownerToken = "";
-    while (!acquired) {
+    for (;;) {
       ownerToken = `${process.pid}:${crypto.randomBytes(8).toString("hex")}`;
       const tmpPath = path.join(lockDir, `.${digest}.${process.pid}.${crypto.randomBytes(4).toString("hex")}.tmp`);
-      let heldByOther = false;
+      let refusal = null;
       try {
         fs.writeFileSync(tmpPath, `${ownerToken}\n`, { flag: "wx" });
         try {
           fs.linkSync(tmpPath, lockPath);
           acquired = true;
         } catch (err) {
-          if (err?.code !== "EEXIST") throw err;
-          heldByOther = true;
+          // Windows answers EPERM, EACCES or EBUSY while a released lock is still being deleted.
+          if (!["EEXIST", "EPERM", "EACCES", "EBUSY"].includes(err?.code)) throw err;
+          refusal = err;
         }
       } finally {
         try {
@@ -1973,15 +1972,13 @@ export async function withShaPublishLock(lockKey, fn, options = {}) {
         }
       }
       if (acquired) break;
-      if (!heldByOther) continue;
       const owner = readLockRecord(lockPath);
-      if (!owner) continue;
-      if (owner.complete && !pidIsAlive(owner.pid)) {
+      if (owner?.complete && !pidIsAlive(owner.pid)) {
         // Reclaim under a claim file, then delete only the renamed dead record. A waiter must not unlink a replacement lock.
         if (reclaimDeadLock(lockPath, owner)) continue;
       }
       if (Date.now() >= deadline) {
-        throw new Error(`Timed out waiting for review publish lock (${lockKey})`);
+        throw new Error(`Timed out waiting for review publish lock (${lockKey})`, { cause: refusal });
       }
       await new Promise((r) => setTimeout(r, pollMs));
     }
@@ -1990,7 +1987,8 @@ export async function withShaPublishLock(lockKey, fn, options = {}) {
     } finally {
       try {
         const current = fs.readFileSync(lockPath, "utf8").trim();
-        if (current === ownerToken) fs.unlinkSync(lockPath);
+        // Only the recursive form retries a delete that Windows refuses for a moment.
+        if (current === ownerToken) fs.rmSync(lockPath, { recursive: true, force: true, maxRetries: 5, retryDelay: 20 });
       } catch {
         // Ignore already cleaned lock file
       }
@@ -2399,7 +2397,7 @@ export function createLocalClaudeRunner({ commentOnPr = false, pluginDir = null,
           exitCode: 1,
           rawJson: "",
           stdout: verRes.stdout || "",
-          stderr: `Failed to verify Claude Code CLI version: ${verRes.error.message}`,
+          stderr: `Failed to verify Claude Code CLI version: ${verRes.error.message}${process.platform === "win32" ? " (on Windows this needs claude.exe of the native build; the npm shim claude.cmd cannot take the review prompt)" : ""}`,
           transientError: false,
         };
       }
@@ -2432,6 +2430,37 @@ export function createLocalClaudeRunner({ commentOnPr = false, pluginDir = null,
   };
 }
 
+const CLI_SWITCHES = {
+  "--wait": "wait",
+  "--dry-run": "dryRun",
+  "--defer-publish": "deferPublish",
+  "--comment": "commentOnPr",
+  "--recover-blocked": "recoverBlocked",
+};
+const CLI_VALUES = {
+  "--mode": "mode",
+  "--repo": "repo",
+  "--pr": "prRaw",
+  "--head-sha": "headSha",
+  "--execution-file": "executionFile",
+  "--forced-status": "forcedStatus",
+  "--forced-reason": "forcedReason",
+  "--plugin-dir": "pluginDir",
+  "--bundle-dir": "bundleDir",
+  "--download-outcome": "downloadOutcome",
+  "--workflow-run-event": "workflowRunEvent",
+  "--workflow-run-head-sha": "workflowRunHeadSha",
+  "--workflow-run-head-branch": "workflowRunHeadBranch",
+  "--default-branch": "defaultBranch",
+  "--workflow-run-path": "workflowRunPath",
+  "--workflow-run-workflow-id": "workflowRunWorkflowId",
+  "--workflow-run-display-title": "workflowRunDisplayTitle",
+  "--workflow-run-action": "workflowRunAction",
+  "--workflow-run-pr-number": "workflowRunPrNumber",
+  "--publish-lock-sha": "publishLockSha",
+  "--sanitized-output": "sanitizedOutput",
+};
+
 function parseCliArgs(argv) {
   const opts = {
     wait: false,
@@ -2456,34 +2485,13 @@ function parseCliArgs(argv) {
     maxPolls: process.env.FAILOVER_MAX_POLLS ? Number(process.env.FAILOVER_MAX_POLLS) : DEFAULT_CONFIG.maxPolls,
     pollIntervalMs: process.env.FAILOVER_POLL_INTERVAL_MS ? Number(process.env.FAILOVER_POLL_INTERVAL_MS) : DEFAULT_CONFIG.pollIntervalMs,
   };
+  // A flag that is ignored changes what runs ("--dryrun" would review for real), so an unknown one stops here.
   for (let i = 0; i < argv.length; i++) {
-    const a = argv[i];
-    if (a === "--wait") opts.wait = true;
-    else if (a === "--dry-run") opts.dryRun = true;
-    else if (a === "--defer-publish") opts.deferPublish = true;
-    else if (a === "--comment") opts.commentOnPr = true;
-    else if (a === "--recover-blocked") opts.recoverBlocked = true;
-    else if (a === "--mode" && argv[i + 1]) opts.mode = argv[++i];
-    else if (a === "--repo" && argv[i + 1]) opts.repo = argv[++i];
-    else if (a === "--pr" && argv[i + 1]) opts.prRaw = argv[++i];
-    else if (a === "--head-sha" && argv[i + 1]) opts.headSha = argv[++i];
-    else if (a === "--execution-file" && argv[i + 1]) opts.executionFile = argv[++i];
-    else if (a === "--forced-status" && argv[i + 1]) opts.forcedStatus = argv[++i];
-    else if (a === "--forced-reason" && argv[i + 1]) opts.forcedReason = argv[++i];
-    else if (a === "--plugin-dir" && argv[i + 1]) opts.pluginDir = argv[++i];
-    else if (a === "--bundle-dir" && argv[i + 1]) opts.bundleDir = argv[++i];
-    else if (a === "--download-outcome" && argv[i + 1]) opts.downloadOutcome = argv[++i];
-    else if (a === "--workflow-run-event" && argv[i + 1]) opts.workflowRunEvent = argv[++i];
-    else if (a === "--workflow-run-head-sha" && argv[i + 1]) opts.workflowRunHeadSha = argv[++i];
-    else if (a === "--workflow-run-head-branch" && argv[i + 1]) opts.workflowRunHeadBranch = argv[++i];
-    else if (a === "--default-branch" && argv[i + 1]) opts.defaultBranch = argv[++i];
-    else if (a === "--workflow-run-path" && argv[i + 1]) opts.workflowRunPath = argv[++i];
-    else if (a === "--workflow-run-workflow-id" && argv[i + 1]) opts.workflowRunWorkflowId = argv[++i];
-    else if (a === "--workflow-run-display-title" && argv[i + 1]) opts.workflowRunDisplayTitle = argv[++i];
-    else if (a === "--workflow-run-action" && argv[i + 1]) opts.workflowRunAction = argv[++i];
-    else if (a === "--workflow-run-pr-number" && argv[i + 1]) opts.workflowRunPrNumber = argv[++i];
-    else if (a === "--publish-lock-sha" && argv[i + 1]) opts.publishLockSha = argv[++i];
-    else if (a === "--sanitized-output" && argv[i + 1]) opts.sanitizedOutput = argv[++i];
+    const flag = argv[i];
+    if (Object.hasOwn(CLI_SWITCHES, flag)) opts[CLI_SWITCHES[flag]] = true;
+    else if (!Object.hasOwn(CLI_VALUES, flag)) throw new Error(`unknown option ${flag}`);
+    else if (argv[i + 1] === undefined || Object.hasOwn(CLI_SWITCHES, argv[i + 1]) || Object.hasOwn(CLI_VALUES, argv[i + 1])) throw new Error(`${flag} needs a value`);
+    else opts[CLI_VALUES[flag]] = argv[++i] || opts[CLI_VALUES[flag]]; // workflows pass empty text for what they do not know
   }
   return opts;
 }
@@ -2930,7 +2938,13 @@ async function runRecomputeFormerHead({ repo, prNumber, token, opts }) {
 }
 
 async function main() {
-  const opts = parseCliArgs(process.argv.slice(2));
+  let opts;
+  try {
+    opts = parseCliArgs(process.argv.slice(2));
+  } catch (err) {
+    console.error(`review-failover: ${err.message}; nothing was run`);
+    process.exit(2);
+  }
   if (opts.mode === "sanitize-execution") {
     if (!opts.executionFile || !fs.existsSync(opts.executionFile)) {
       console.error("sanitize-execution requires an existing --execution-file");
@@ -2955,7 +2969,7 @@ async function main() {
     (headSha && !HEX40_SHA_RE.test(headSha)) ||
     (!token && !opts.dryRun)
   ) {
-    console.error("usage: review-failover.mjs --repo <owner/repo> --pr <number> [--head-sha <40-hex-sha>] [--mode evaluate-primary|run-local|finalize-fallback|publish-workflow-run|recompute-former-head]");
+    console.error("usage: review-failover.mjs --repo <owner/repo> --pr <number> [--head-sha <40-hex-sha>] [--mode evaluate-primary|run-local|finalize-fallback|publish-workflow-run|recompute-former-head] | --mode sanitize-execution --execution-file <file> [--sanitized-output <file>]");
     process.exit(2);
   }
   if (opts.mode === "run-local" && opts.dryRun && opts.commentOnPr) {
@@ -3116,7 +3130,7 @@ async function main() {
       outcome = { ok: false, status: REVIEW_STATUS.BLOCKED, reason: "claude_invalid_review_output", detail: "Claude execution output file missing", findings: [] };
     } else {
       const rawJson = fs.readFileSync(opts.executionFile, "utf8");
-      outcome = detectClaudeOutcome({ exitCode: Number(process.env.CLAUDE_EXIT_CODE || 0), rawJson }, sha, snapshot);
+      outcome = detectClaudeOutcome({ exitCode: Number(process.env.CLAUDE_EXIT_CODE || NaN), rawJson }, sha, snapshot); // an unknown exit code is no success
     }
     const gate = computeMergeGateVerdict(outcome.status, outcome.findings);
     const published = await github.publishResult({

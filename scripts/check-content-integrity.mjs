@@ -6,11 +6,14 @@
  *   1. Tool-output artifacts written back into files (elided / compressed / redacted views).
  *   2. Markdown tables GitHub cannot render: a blank line inside a table, pipe rows without a
  *      delimiter row, a delimiter row narrower or wider than its header, body rows with more
- *      cells than the header (GitHub silently drops the extra cells).
+ *      cells than the header (GitHub silently drops the extra cells). In the kit also a row with fewer cells.
  *   3. Broken relative links or anchors, and links that escape the checked root (also via symlink).
  *   4. A decision log (DECISIONS.md) whose index misses an entry, or lists one that does not exist.
  *      The index is the table whose header names the decision, title or summary.
- * Warning only: Markdown files that look double-spaced (more than 45% blank lines), symlinks skipped,
+ *   5. Line breaks written twice (CR CR LF), which hide a file's changes from review.
+ *   6. A link whose visible text is a relative path (`../x/`) other than the one it opens: an agent copies the text.
+ *      Kit only.
+ * Warning only: rule 5 in a product, Markdown files that look double-spaced (more than 45% blank lines), symlinks skipped,
  * and rules 2 and 3 in saved hub reviews and evidence, which nobody may edit any more.
  *
  * Usage:
@@ -46,6 +49,8 @@ function optionValue(name) {
   if (!v || v.startsWith("--")) usage(`${name} needs a directory operand`);
   return v;
 }
+const strange = args.filter((a, i) => !["--root", "--product", "--artifacts-only"].includes(a) && args[i - 1] !== "--root");
+if (strange.length) usage(`unknown argument ${strange.join(" ")}; use --root <directory>, --product and --artifacts-only`);
 const rootArg = optionValue("--root");
 const PRODUCT = args.includes("--product");
 const ARTIFACTS_ONLY = args.includes("--artifacts-only");
@@ -55,6 +60,7 @@ if (!fs.existsSync(ROOT) || !fs.statSync(ROOT).isDirectory()) usage(`root is not
 const ROOT_REAL = fs.realpathSync(ROOT);
 
 const SKIP_DIRS = new Set([".git", "node_modules", ".next", "dist", "vendor"]);
+const TEXT = /\.(md|mdc|txt|json|ya?ml|toml|[cm]?[jt]sx?|html|css|svg|sh|ps1|py|php)$/i;
 const BINARY = /\.(png|jpe?g|gif|webp|ico|woff2?|ttf|otf|pdf|zip|gz|tgz|7z|exe|dll|so|dylib|bin)$/i;
 const DOC = /\.(md|mdc)$/i;
 const EOL = /\r?\n/;
@@ -78,6 +84,10 @@ const ARTIFACTS = [
 ];
 for (const r of ARTIFACTS) selfTest(`artifact rule ${r.id}`, r.re.test(r.probe) && !r.re.test(r.near));
 selfTest("artifact rule elided-view-marker (counted form, long name)", ARTIFACTS[0].re.test("[too" + "l: 34 lines elided]") && ARTIFACTS[0].re.test("[mcp__server/read_" + "large_document: compressed 3 lines]"));
+
+// A line break written twice (CR CR LF) makes Git store the file as binary: its diff is then hidden from every reviewer.
+const DOUBLED_LINE_BREAK = /\r\r\n/;
+selfTest("doubled line break", DOUBLED_LINE_BREAK.test("a\r\r\nb") && !DOUBLED_LINE_BREAK.test("a\r\n\r\nb"));
 
 // --- Code mask (CommonMark): fenced blocks (same fence char, closing run at least as long, no info
 // string; in a list, at most 3 spaces past the item's text, and over when the item is) and indented
@@ -200,6 +210,7 @@ function tableFindings(lines, mask = codeMask(lines)) {
       if (isDelimiterRow(lines[j])) out.push({ line: j + 1, issue: "stray delimiter row inside a table body — GitHub renders it as a row of dashes" });
       const c = cellCount(lines[j]);
       if (c > width) out.push({ line: j + 1, issue: `row has ${c} cells but header has ${width} — GitHub drops the extra cells` });
+      if (c < width && !PRODUCT) out.push({ line: j + 1, issue: `row has ${c} cells but header has ${width} — say "—" where there is nothing to say` });
     }
     i = j - 1;
   }
@@ -215,6 +226,7 @@ function tableFindings(lines, mask = codeMask(lines)) {
 selfTest("blank line inside table", tableFindings(["| a | b |", "", "|---|---|", "| 1 | 2 |"]).length > 0);
 selfTest("stray delimiter row in body", tableFindings(["| a | b |", "|---|---|", "| 1 | 2 |", "|---|---|", "| 3 | 4 |"]).length > 0);
 selfTest("row wider than header", tableFindings(["| a | b |", "|---|---|", "| 1 | 2 | 3 |"]).length > 0);
+selfTest("row narrower than header", tableFindings(["| a | b |", "|---|---|", "| 1 |"]).length === (PRODUCT ? 0 : 1));
 selfTest("delimiter narrower than header", tableFindings(["| a | b |", "| --- |", "| 1 | 2 |"]).length > 0);
 selfTest("table without leading pipes", tableFindings(["A | B", "--- | ---", "1 | 2 | 3"]).length > 0);
 selfTest("table ends where a heading begins", tableFindings(["A | B", "--- | ---", "# One | Two | Three"]).length === 0);
@@ -296,6 +308,13 @@ function linkTargets(lines, mask = codeMask(lines)) {
   });
   return out.map((t) => ({ ...t, raw: t.raw.startsWith("<") && t.raw.endsWith(">") ? t.raw.slice(1, -1) : t.raw }));
 }
+/** A folder may be shown for the README in it; any other relative path shown must be the one that opens, and a file name shown alone must be its name. */
+function misleadingLinks(lines, mask = codeMask(lines)) {
+  return lines.flatMap((l, i) => (mask[i] ? [] : [...l.matchAll(/\[`?(\.\.?\/[^\]`\s]*|[\w-]+\.(?:md|mjs|json|yml|txt))`?\]\(([^)#\s]+)[^)]*\)/g)]
+    .filter(([, shown, opens]) => (shown.includes("/") ? ![opens, opens.replace(/README\.md$/, "")].some((o) => o.replace(/^\.\//, "") === shown.replace(/^\.\//, "").replace(/#.*$/, "")) : !/^https?:/.test(opens) && path.posix.basename(opens) !== shown))
+    .map(([, shown, opens]) => ({ line: i + 1, issue: `shows ${shown} but opens ${opens}` }))));
+}
+selfTest("a link shows the path it opens", misleadingLinks(["[`../a/`](../../a/README.md) [`../b/`](../b/README.md) [`../c.md`](../c.md#d) [e](../e.md) [`f.md`](docs/f.md) [`02-g.md`](g.md)"]).length === 2);
 selfTest(
   "link extraction",
   JSON.stringify(linkTargets(["[a](<b c.md>) and `[x](y.md)`", "[r]: ref.md", '<img src="z.svg">', "[t](u.md \"title\")"]).map((t) => t.raw)) ===
@@ -315,6 +334,8 @@ selfTest("text after a nested list closes the inner item", linkTargets(["- Outer
 function decisionIndexFindings(lines, mask = codeMask(lines)) {
   const rows = new Map();
   const entries = new Map();
+  const twice = [];
+  const note = (map, id, line, where) => (map.has(id) ? twice.push({ line, issue: `${id} stands twice ${where} (first on line ${map.get(id)})` }) : map.set(id, line));
   let inEntry = false; // a decision may hold a table of its own
   let inIndex = false; // the file may hold other tables, so the index is one that names its decisions
   lines.forEach((l, i) => {
@@ -323,16 +344,18 @@ function decisionIndexFindings(lines, mask = codeMask(lines)) {
     else if (!hasPipe(l)) inIndex = false;
     const row = inIndex && l.match(/^ {0,3}\|?\s*\[?([A-Z]+-\d+)(?:\]\([^)]*\))?\s*\|/);
     const entry = l.match(/^ {0,3}###\s+([A-Z]+-\d+)\b/);
-    if (entry) entries.set(entry[1], i + 1);
+    if (entry) note(entries, entry[1], i + 1, "as an entry");
     inEntry = entry ? true : inEntry && !/^ {0,3}#{1,2}\s/.test(l);
-    if (row && !inEntry) rows.set(row[1], i + 1);
+    if (row && !inEntry) note(rows, row[1], i + 1, "in the index");
   });
   const missing = (from, to, issue) => [...from].filter(([id]) => !to.has(id)).map(([id, line]) => ({ line, issue: `${id} ${issue}` }));
-  return [...missing(entries, rows, "has no row in the index"), ...missing(rows, entries, "is in the index but has no entry")];
+  return [...twice, ...missing(entries, rows, "has no row in the index"), ...missing(rows, entries, "is in the index but has no entry")];
 }
 const decisionLog = (rows, entries) => ["| ID | Decision |", "|----|----|", ...rows.map((id) => `| ${id} | x |`), "", ...entries.map((id) => `### ${id} Title`)];
 selfTest("decision without an index row", decisionIndexFindings(decisionLog(["X-1"], ["X-1", "X-2"])).length === 1);
 selfTest("index row without a decision", decisionIndexFindings(decisionLog(["X-1", "X-2"], ["X-2"])).length === 1);
+selfTest("one number for two decisions", decisionIndexFindings(decisionLog(["X-1"], ["X-1", "X-1"])).length === 1);
+selfTest("one number in two index rows", decisionIndexFindings(decisionLog(["X-1", "X-1"], ["X-1"])).length === 1);
 selfTest("complete index in any order", decisionIndexFindings(decisionLog(["X-1", "X-2"], ["X-2", "X-1"])).length === 0);
 selfTest("index without outer pipes", decisionIndexFindings(["ID | Decision", "--- | ---", "X-1 | x", "", "### X-1 Title"]).length === 0);
 selfTest("indented index with linked IDs", decisionIndexFindings(["  | ID | Decision |", "  |---|---|", "  | [X-1](#x-1-title) | x |", "", " ### X-1 Title"]).length === 0);
@@ -404,13 +427,18 @@ for (const abs of all) {
     findings.push({ file: r, line: 0, rule: "unreadable-file", sample: err.code || String(err) });
     continue;
   }
-  if (body.includes("\u0000")) continue;
+  if (body.includes("\u0000")) {
+    if (TEXT.test(r)) findings.push({ file: r, line: 0, rule: "not-utf8", sample: "zero bytes in a text file: save it as UTF-8" });
+    continue;
+  }
   scanned++;
 
   for (const rule of ARTIFACTS) {
     const m = body.match(rule.re);
     if (m) findings.push({ file: r, line: body.slice(0, m.index).split(EOL).length, rule: rule.id, sample: m[0].slice(0, 80) });
   }
+  // Kits before 3.0.0 seeded such a file, so a product is told and its CI stays green.
+  if (DOUBLED_LINE_BREAK.test(body)) (PRODUCT ? warnings : findings).push({ file: r, line: 1, rule: "doubled-line-break", sample: "lines end in CR CR LF; save the file with normal line endings" });
   if (!DOC.test(abs)) continue;
 
   const report = ARTIFACTS_ONLY || SAVED_RECORD.test(r) ? warnings : findings;
@@ -424,6 +452,8 @@ for (const abs of all) {
   if (lines.length > 40 && blank / lines.length > 0.45) {
     warnings.push({ file: r, rule: "double-spaced", sample: `${blank}/${lines.length} blank lines` });
   }
+
+  if (!PRODUCT) for (const t of misleadingLinks(lines, mask)) report.push({ file: r, line: t.line, rule: "link-text", sample: t.issue });
 
   if (!linkScope(r)) continue;
   for (const { raw, line } of linkTargets(lines, mask)) {

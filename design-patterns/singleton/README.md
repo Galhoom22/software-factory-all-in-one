@@ -127,7 +127,7 @@ Verified claim (conceptual, Laravel service container): the container is the sup
 
 Preferred:
 
-```
+```text
 # composition root / provider
 container.singleton(CacheStore, InMemoryCache)
 
@@ -141,7 +141,7 @@ worker = container.get(ReportWorker)
 
 Classical (avoid — literacy / removal target only):
 
-```
+```text
 class ClassicalCache:
   static instance = null
   private ctor()

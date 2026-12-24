@@ -4,7 +4,7 @@
 |--|--|
 | **Market** | Egypt |
 | **Covers** | Egypt (consumer and business products) |
-| **Last checked** | 2026-11-30 — verify every fact on the official source before use |
+| **Last checked** | 2026-11-30, data protection 2026-12-24 — verify every fact on the official source before use |
 
 Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names this pack. How to apply any pack is in [the library README](../README.md#applying-a-pack). Legal content is a starting list for a qualified lawyer, not legal advice.
 
@@ -40,7 +40,7 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 
 | Area | Law or regime | What it means for software | Authority |
 |------|---------------|----------------------------|-----------|
-| Personal data | Personal Data Protection Law No. 151 of 2020 | Consent or another lawful basis, purpose limits, data-subject rights, breach notification, extra rules for sensitive data (health, financial, biometric, children, religious and political views) and for marketing; cross-border transfer and licensing duties. Check whether its executive regulations and licensing are in force for the product's activity. | Personal Data Protection Center |
+| Personal data | Personal Data Protection Law No. 151 of 2020 | Consent or another lawful basis, purpose limits, data-subject rights, breach notification, extra rules for sensitive data (health, financial, biometric, children, religious and political views) and for marketing; cross-border transfer and licensing duties. Its executive regulations came at the end of 2025 and their year of grace has run out, so plan as if every duty is in force: a licence or permit from the Center for the kinds of processing it names, among them sensitive data, direct electronic marketing and transfers abroad. Confirm the product's licence class with the Center or a lawyer before launch. | Personal Data Protection Center |
 | Cybercrime and content | Anti-Cyber and Information Technology Crimes Law No. 175 of 2018 | Duties on service providers to retain user and traffic data and cooperate with authorities; criminal liability for content and for sites that harm national security or public morals; blocking of websites. | Public prosecution, telecom regulator |
 | Consumer protection | Consumer Protection Law No. 181 of 2018 | Clear Arabic information about the seller, the product, the full price and delivery; return and exchange rights for goods; rules for distance selling and advertising. | Consumer Protection Agency |
 | Electronic signature | Electronic Signature Law No. 15 of 2004 | Legal weight of e-signatures depends on licensed certification; plain click-to-accept may not be enough for some contracts. | Information Technology Industry Development Agency |
@@ -98,7 +98,7 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 |---------|---------------|------------|
 | Launching with cards only | Most of the audience cannot pay | Wallets, instant transfers and cash on delivery in scope |
 | Pricing copied from another market | No conversions | Local price research; EGP tiers |
-| Ignoring the data law because enforcement seems light | Fines, licence problems, lost B2B deals | Data map, consent records, transfer checks |
+| Ignoring the data law because its regulations were missing for years | Fines, licence problems, lost B2B deals | Data map, consent records, transfer checks |
 | Building a payments or lending feature without a licensed partner | Shut down at launch | Licence route as a blocking question |
 | Desktop-first, heavy pages | High bounce on typical phones | Performance budget on a mid-range Android device |
 | Machine-translated Arabic | Users distrust the product | Native copywriters and review |
@@ -125,4 +125,4 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 | DataReportal, *Digital 2027: Egypt* — https://datareportal.com/reports/digital-2027-egypt | 2026-12-22 |
 | Information Technology Industry Development Agency — https://itida.gov.eg/English/Pages/default.aspx | 2026-11-30 |
 
-Also official, not confirmed automatically (the site refused the check or the page did not mention the law); verify before relying: the Central Bank of Egypt (cbe.org.eg), the Personal Data Protection Center, the National Telecom Regulatory Authority, the Egyptian Tax Authority and the Consumer Protection Agency, plus the official gazette text of each law listed above.
+Also official, not confirmed automatically (the site refused the check or the page did not mention the law); verify before relying: the Central Bank of Egypt (cbe.org.eg), the Personal Data Protection Center (pdpc.gov.eg; the end of the grace period is known here from several law firms, not from the Center itself), the National Telecom Regulatory Authority, the Egyptian Tax Authority and the Consumer Protection Agency, plus the official gazette text of each law listed above.

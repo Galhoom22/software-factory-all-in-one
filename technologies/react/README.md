@@ -32,5 +32,3 @@
 - Design patterns / verification: factory `07-judgment/` (human-code-review, context7-docs).
 
 ---
-
-

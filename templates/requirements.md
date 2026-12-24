@@ -4,7 +4,9 @@
 
 > 💡 Idea: {{ONE_LINE}}
 
-<!-- Write every point as one line starting with User:, System:, Rule:, Product:, Actor:, or Idea:. One fact per line. -->
+<!-- When these requirements follow from my-project-requirements.md, the line that `node scripts/check-planning-entry.mjs` prints goes here. -->
+
+<!-- Write every point as one line that starts with its kind, as the lines below do (User:, System:, Rule:, Problem:, …). One fact per line. -->
 
 ---
 
@@ -57,7 +59,7 @@
 ## 8. Later Actors
 
 - Actor: Each later actor, in the order of their turns, with its own complete scope when its turn comes.
-- Rule: Work moves to the next actor only when every task of the current actor is designed, implemented, integration-tested, and verified.
+- Rule: Work moves to the next actor only when every task of the current actor is designed, implemented and verified. Integration testing runs when the owner calls it and holds back no actor (`docs/DELIVERY.md`).
 
 ## 9. Product Differentiators
 

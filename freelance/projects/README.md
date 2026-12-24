@@ -16,5 +16,3 @@ One pack per **kind** of client project. Open only after [`07-judgment/freelance
 Each row summarises its pack; the dated sources behind it are in that pack's Sources section (NPHIES: its official FHIR implementation guide, `portal.nphies.sa/ig`, checked 2026-12-02; Next.js frontend platform, software-startup ops partner, multi-tenant HRMS SaaS and licensed gambling payment integration: anonymised platform intake + official docs, checked 2026-12-05; CMS site and theme: WordPress and Shopify official developer documentation, checked 2026-12-08).
 
 **Count:** 6 packs. New kinds are added from [`_pack-template/`](_pack-template/README.md).
-
-

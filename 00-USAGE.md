@@ -6,7 +6,6 @@ You do **not** need to learn the internal folder layout, pick templates by hand,
 
 **You never have to read this kit.** It is written for your AI agent, which reads it, does the work and explains in plain words what it did and what it needs from you, whether you are technical or not. Talk to your agent; this page is the only one written for you ([`EXCELLENCE.md`](EXCELLENCE.md#who-reads-this-factory)). The first time you talk to it, your agent opens with a one-minute tour of what the factory is and how it helps you ([`EXCELLENCE.md`](EXCELLENCE.md#first-contact-the-tour)).
 
-
 ## Why bother (speed × quality)
 
 AI agents are fast by default. **Quality** only stays high when requirements, rails, contracts, stack craft, day loops, and lessons live in **one** loadable reference — this factory (vendored read-only in your repository, maintained upstream). Use it for hands-off agent coding and for professional products alike. North star: [`EXCELLENCE.md`](EXCELLENCE.md) § Why this factory exists.
@@ -19,6 +18,7 @@ After planning is ready enough, you create separate **implementation** repositor
 
 ## What you need before starting
 
+- [Node.js](https://nodejs.org/) 20.12 or newer (it brings `npx`) and [Git](https://git-scm.com/). Not sure? Ask your agent to check and install them.
 - A GitHub account (private repos recommended).
 - An AI coding agent that can read this repo (Cursor, Codex, Claude, …).
 - Your product idea in any language (incomplete is fine).
@@ -26,11 +26,12 @@ After planning is ready enough, you create separate **implementation** repositor
 ## Step 1 — Create a Planning Repository
 
 1. Seed a private planning repository — pick one:
-   - **CLI (preferred, SF-56):** `npx software-factory-all-in-one@latest init ../<product>-planning` (bins `software-factory-all-in-one` / `sfaio`; update: `npx software-factory-all-in-one@latest update ../<product>-planning`; doctor: `npx software-factory-all-in-one@latest doctor ../<product>-planning`; from a clone: `node bin/cli.mjs init …`)
+   - **CLI (preferred, SF-56):** `npx software-factory-all-in-one@latest init ../<product>-planning` (bins `software-factory-all-in-one` / `sfaio`; later, inside that repository: `npx software-factory-all-in-one@latest update --in-place` and `npx software-factory-all-in-one@latest doctor`; from a clone: `node bin/cli.mjs init …`)
    - **Raw seed (supported):** `node scripts/seed.mjs ../<product>-planning`
-   - **GitHub template:** **Use this template** (private), clone, then `init --in-place` / `node scripts/seed.mjs --in-place`
+   - **GitHub template:** **Use this template** (private), clone, then inside the clone `npx software-factory-all-in-one@latest init --in-place` (or `node scripts/seed.mjs --in-place`)
+   The first two create a folder, not yet a repository: run `git init -b main` in it and connect a **private** remote before the first commit.
 2. The seed vendors the kit into `software-factory-all-in-one/` (read-only — improve it upstream with a pull request) and instantiates `templates/` at the root: `AGENTS.template.md` → `AGENTS.md`, `LICENSE.template` → `LICENSE`, `cursor-rules/` → `.cursor/rules/`, `codex/` → `.codex/`, `agent-discovery/` pointers → root. It never overwrites an existing file. `templates/implementation/` stays in the kit for your implementation repositories.
-3. The seeded checks (`.github/workflows/ci.yml`) are green before you write any requirements; `sfaio update <repo>` or `node scripts/seed.mjs --update <repo>` refreshes only the vendored kit. The update refuses to replace a link, a file or a directory missing the kit markers (`ARCHITECTURE.md` and `scripts/seed.mjs`). `sfaio doctor <repo>` checks placeholders, spine files and harness markers.
+3. The seeded checks (`.github/workflows/ci.yml`) are green before you write any requirements; `update --in-place` (or `node scripts/seed.mjs --update <repo>`) refreshes only the vendored kit. The update refuses to replace a link, a file or a directory missing the kit markers (`ARCHITECTURE.md` and `scripts/seed.mjs`). `doctor` lists every placeholder still open with its line, fails on the product facts among them, and checks spine files and harness markers.
 4. Open the repo in your AI agent from the git root. Follow the Load-on-Demand Budget in [`ARCHITECTURE.md`](ARCHITECTURE.md) (or kit MCP — [`mcp/README.md`](mcp/README.md)).
 
 This repo is the **planning workspace** only.
@@ -102,7 +103,6 @@ Edit `my-project-requirements.md` again. On the next session the agent reconcile
 - [ ] Factory method + `templates/` seeded at root  
 - [ ] `my-project-requirements.md` written at root  
 - [ ] Agent opened on the repo (it should start from that file)  
-- [ ] Fill `docs/STUDIO_ORG.md` (seats + company goal)
 - [ ] Review generated planning docs; answer only blocking questions  
 - [ ] Later: create implementation repos and build  
 
@@ -110,7 +110,7 @@ Edit `my-project-requirements.md` again. On the next session the agent reconcile
 
 ## Studio org seats
 
-After seeding templates, fill `docs/STUDIO_ORG.md` (company seats, goals, exclusive checkout, factory line). Methods: [`07-judgment/studio-company.md`](07-judgment/studio-company.md) + [`07-judgment/software-factory.md`](07-judgment/software-factory.md).
+While planning, your agent fills `docs/STUDIO_ORG.md` (company seats, goals, exclusive checkout, factory line) from what you told it. Methods: [`07-judgment/studio-company.md`](07-judgment/studio-company.md) + [`07-judgment/software-factory.md`](07-judgment/software-factory.md).
 
 ## Excellence trajectory
 
@@ -121,6 +121,6 @@ This factory improves forever via [`EXCELLENCE.md`](EXCELLENCE.md) (north star +
 Planning CI runs these without a manual step:
 
 - `software-factory-all-in-one/scripts/check-requirements-activation.mjs` — factory still wires activation.
-- `scripts/check-planning-entry.mjs` — if `my-project-requirements.md` exists, agent rules must be wired; prints derived-doc progress. If the file is absent, the check skips.
+- `scripts/check-planning-entry.mjs` — if `my-project-requirements.md` exists, agent rules must be wired; prints derived-doc progress, and whether the entry file changed since `requirements.md` was reconciled with it (when it did not, an agent goes straight to its task). If the file is absent, the check skips.
 
 This kit's own CI runs `scripts/check-seed.mjs`, which seeds the templates into temporary repositories (fresh, activated, in-place, updated) and runs exactly these product checks, so a template change that would break a new repository fails before it merges.

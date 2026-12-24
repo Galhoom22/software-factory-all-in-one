@@ -6,7 +6,7 @@
 
 ## How agents must use this file
 
-1. **Read** this file at session start (from `AGENT_START.md`).
+1. **Read** this file at session start (`AGENT_START.md` sends every agent here).
 2. When the user states a **lasting** working preference, **append or update a bullet here in the same session**.
 3. Prefer editing an existing section over duplicating.
 4. Date the change in the **Changelog** below.
@@ -21,8 +21,8 @@
 
 ## Language and communication
 
-- Always reply to the human in **English**, even when they write in another language.
-- **Repository documentation language (SF-21):** English only — rules, playbook, templates, judgment, and any future language/i18n craft folders keep **instructions in English**. Product UI may ship other locales; instruction text agents load stays English.
+- The reply language and the documentation language have one home: `AGENTS.md` (§ Communication and § Protecting the Requirements). When the owner changes one, change it there and in the files that repeat it (search for the old language's name).
+- The vendored kit's own instructions stay English (SF-21), whatever language the product uses.
 
 ## Candor with the owner (hard rule)
 
@@ -51,12 +51,15 @@ Default for implementation chats. Full method: `software-factory-all-in-one/08-I
 
 ## Factory stays generic and read-only (hard rule)
 
-- The vendored `software-factory-all-in-one/` folder is **read-only** and **generic forever**: practices only, never this product's names, people, tracker keys, or page URLs. Those belong in this OWNER_STANDING file and other product docs. Refresh it with `node <kit-clone>/scripts/seed.mjs --update <this-repo>`; improve it upstream with a pull request to the factory repository.
+- The vendored `software-factory-all-in-one/` folder is **read-only** and **generic forever**: practices only, never this product's names, people, tracker keys, or page URLs. Those belong in this OWNER_STANDING file and other product docs. Refresh it with `npx software-factory-all-in-one@latest update --in-place` in this repository; improve it upstream with a pull request to the factory repository.
+
+- **Sharing with the public factory:** not asked yet <!-- the agent writes "yes, YYYY-MM-DD" or "no, YYYY-MM-DD" -->. The factory repository is public, and a pull request there carries the owner's account name. So the agent asks once, in plain words, before the first one (kit SF-67). After a yes, every later one goes out without asking again. Until then, and after a no, the generic lesson stays in `docs/learning-from-mistakes/` and the work goes on. "Pull request to the factory" below always means: with that yes.
 
 ## Automatic factory improvement (hard rule)
-- **Owner hands a source to mine:** add only what raises professionalism (or add nothing). When the source is a **local folder**, **completely delete that folder tree** in the same session before Done (after merge/sync/release, or immediately if nothing was absorbed). Never commit it; never leave it untracked. Method: `software-factory-all-in-one/07-judgment/README.md` Rule § 5 · kit SF-49.
 
-- Whenever any session finds a mistake (defect, failed build or check, wrong assumption, teammate or reviewer report) or a useful discovery, agents **automatically** (no owner ask) write `docs/learning-from-mistakes/` and put the generic lesson **plus its prevention** (gate, test, checklist or template fix) into the factory as a pull request the same session, so the next product starts already knowing it. Deepen duplicates; skip only typos and noise. Method: `software-factory-all-in-one/08-IMPLEMENTATION-DAY.md` § Lesson capture.
+- **Owner hands a source to mine:** add only what raises professionalism (or add nothing). When the source is a **local folder**, delete it in the same session before Done **once you have checked that it is only a copy**; an original, or a folder you cannot judge, stays and you ask. Never commit it. Method: `software-factory-all-in-one/07-judgment/README.md` Rule § 5 · kit SF-49, SF-66.
+
+- Whenever any session finds a mistake (defect, failed build or check, wrong assumption, teammate or reviewer report) or a useful discovery, agents **automatically** write `docs/learning-from-mistakes/` and, with the yes above, put the generic lesson **plus its prevention** (gate, test, checklist or template fix) into the factory as a pull request the same session, so the next product starts already knowing it. Deepen duplicates; skip only typos and noise. Method: `software-factory-all-in-one/08-IMPLEMENTATION-DAY.md` § Lesson capture.
 - When the owner says to **add something to the factory / a template**, write it as a pull request to the factory repository in the same session — no second ask; the vendored folder stays read-only. Quality bar: only changes that raise professionalism; forever-generic. If the request would **lower** professionalism or weaken the day/workflow, **refuse and advise** per Candor (do not propose a bad change upstream).
 - **Requirements-driven stack selection (hard rule):** there is **no** universal default stack (not TALL, not MERN, not “always Next”). When the owner asks what to use, or when activating from `my-project-requirements.md`, agents **advise** from **this** product’s requirements (options → recommendation → full specification including architecture and earned patterns) per `software-factory-all-in-one/07-judgment/stack-selection.md`, then pin lasting choices in `DECISIONS.md` + SRS. `software-factory-all-in-one/technologies/` packs are craft after the pin — never the reason to pick a stack.
 - **Integration engineering (hard rule):** when connecting any external partner, run the integration checklist — `software-factory-all-in-one/07-judgment/integration-engineering.md`.
@@ -66,7 +69,7 @@ Default for implementation chats. Full method: `software-factory-all-in-one/08-I
 - **Context7 / current docs (hard rule):** before non-trivial library/framework code, query Context7 MCP (or official vendor pages) for the **product-pinned** line this session — `software-factory-all-in-one/07-judgment/context7-docs.md`. Memory is not “latest.”
 - **Technologies packs:** when coding a stack, open `software-factory-all-in-one/technologies/<slug>/` (`best-practices` + `quality` + version slice) and **automatically** re-check official docs/Context7 for the pinned line. Modern syntax + Clean Code + architecture + earned patterns. Product SRS owns the product pin.
 - **AI agent harnesses:** consult `software-factory-all-in-one/coverage/08-ai-agents.md` + `software-factory-all-in-one/agents/` for Cursor/Codex/Claude/Gemini/ChatGPT/Antigravity/Trae/… % and drive-craft; never fork AGENTS.md.
-- **Factory Always-Current (hard rule):** after refreshing the vendored folder (`seed.mjs --update`) or proposing a factory change, follow `software-factory-all-in-one/07-judgment/playbook-freshness.md` and run `node software-factory-all-in-one/scripts/check-structure.mjs` before Done. Stale packs, percentages or pins are a professionalism failure — fix them upstream.
+- **Factory Always-Current (hard rule):** after refreshing the vendored folder or proposing a factory change, follow `software-factory-all-in-one/07-judgment/playbook-freshness.md` and run `node software-factory-all-in-one/scripts/check-structure.mjs` before Done. Stale packs, percentages or pins are a professionalism failure — fix them upstream.
 - **Owner names a stack → auto-refresh (hard rule):** when the owner says they will use/work on a technology (e.g. Laravel), the agent **immediately** (no ask) searches official docs/Context7 for the latest stable line, compares it to `software-factory-all-in-one/technologies/<slug>/`, and, if anything is stale or missing, proposes the pack update upstream as a pull request the same session (the vendored copy stays read-only). The factory is a living starting point. Do not silently bump a product SRS pin — propose an ADR if the pack moves ahead. Method: `software-factory-all-in-one/technologies/README.md` § Owner names a stack (SF-05).
 - **Booking / reservations (when the product books capacity):** `software-factory-all-in-one/07-judgment/booking.md` (holds, recheck, idempotency, inventory, cancel snapshots; SF-10). Pair with payments when money moves.
 - **Packages over reinvention (hard rule):** language-agnostic. For **non-trivial** work, search and prefer a **verified** package when it saves time/money and raises professionalism; recommend it and use it. Do **not** add a package for trivial helpers. Verify fit, maintenance, license, security, and architecture before adopting. Method: `software-factory-all-in-one/07-judgment/packages.md` (SF-06).

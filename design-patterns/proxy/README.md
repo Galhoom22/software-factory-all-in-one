@@ -123,7 +123,7 @@ Verified claim (conceptual): if the only “proxy” work is HTTP auth or loggin
 
 ### Pseudocode
 
-```
+```text
 interface DocumentBlob:
   open(id) -> bytes
 

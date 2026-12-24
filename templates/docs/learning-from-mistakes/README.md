@@ -54,7 +54,7 @@ CI runs `node software-factory-all-in-one/scripts/check-lessons.mjs`: it fails a
 
 ## Promote to the factory (same session — automatic)
 
-Agents promote **without waiting for the owner**, the same session, whenever the **Lesson** would help the **next** product:
+The factory is public. Once the owner has said yes to sharing (`docs/OWNER_STANDING.md` § Factory stays generic and read-only; asked once), agents promote **without waiting for the owner**, the same session, whenever the **Lesson** would help the **next** product:
 
 1. Add one bullet to the matching section of the factory's `06-LESSONS.md` (forever-generic — no product names, people, or ticket keys) **and** put the **Prevention** in its natural home: a gate or self-test in a template script, a CI job in the CI templates, a checklist line in TESTING / SECURITY / DOCKER, or a fixed template. Work in a checkout of the factory repository (or the maintainer's source copy), never in a vendored copy.
 2. Ship it as a pull request to the factory repository the same session; with the maintainer's standing approval it goes on through sync and release.

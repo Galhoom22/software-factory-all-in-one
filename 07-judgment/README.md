@@ -74,7 +74,7 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 2. **Write** a short judgment note (this folder or `docs/JUDGMENT.md` in the product repo) that names what was adopted and what is forbidden.
 3. **Converge** at the end of a slice: fix drift in the canonical file; do not add a parallel `specs/` or `constitution.md` tree.
 4. Upstream material stays **human reading only** unless the owner explicitly names that tool as the process for a **new implementation** repository.
-5. **Completely delete** owner-handed local source folders (clones, zip extracts, `@path` trees) in the same session before Done — after merge/sync/release, or immediately when nothing was absorbed. Never commit them; never leave them untracked.
+5. **Leave no source copy behind (SF-49, SF-66).** Look inside first (git status, unpushed commits, files that exist nowhere else). A copy you made, or one that can be fetched again (a clone without local work, an extract whose archive remains), is deleted completely in the same session before Done: after merge/sync/release, or at once when nothing was absorbed. Anything else may be the owner's original: never delete it unasked; name it and ask. Never commit either.
 6. **Original words only (SF-62).** Take ideas, never text or code. Before committing, compare the text you wrote with the source and rewrite every verbatim hit: for kit changes run `node scripts/check-originality.mjs --against <source folder>` from the kit; for a product's own documents run `ORIGINALITY_ROOT=<product docs folder> node software-factory-all-in-one/scripts/check-originality.mjs --against <source folder>` from the product root ([`CONTRIBUTING.md`](../CONTRIBUTING.md#absorbing-outside-sources-sf-62)).
 
 ## Adopt vs forbid (default)
@@ -97,4 +97,3 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 Product templates: [`templates/docs/JUDGMENT.md`](../templates/docs/JUDGMENT.md).
 
 Prototype craft checklists distilled from external skills (checklist only): `project-ui/PRE-DELIVERY-UX.md`, `project-ui/ANTI-SLOP.md`.
-

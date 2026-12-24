@@ -29,8 +29,15 @@ This document is the single agreement between the frontend and backend. Any chan
 | Versioning | Breaking changes need `/api/v2`; additive changes are allowed, and the frontend ignores unknown fields. |
 | Resource paths | Plural nouns for collections (`/jobs`, `/jobs/{id}`); nest only for real ownership; no RPC verbs in paths (`/createJob` ❌). |
 | HTTP semantics | GET/HEAD safe (no side effects); PUT/DELETE idempotent; POST for non-idempotent creates; PATCH for partial updates. |
+| Lists | Every list is paginated, and the server enforces a maximum page size. Default: an opaque `next` cursor. Page numbers only for small lists that change slowly. |
+| Repeated requests | Payments, job starts and other requests that must not run twice take an `Idempotency-Key` header; the same key returns the first result. |
+| Lost updates | A record that people edit returns an `ETag`; its update sends `If-Match`. |
+| Input limits | Every string, array and number in a request states its maximum. |
+| Caching | A response with personal data sends `Cache-Control: no-store`. |
 | Consumer tasks | Each endpoint group states which consumer tasks it enables (API-as-UI). |
 | Docs currency | This file is the agreement; keep it current the same day as the change. Optional OpenAPI is a **view** of this contract — never a second SoT. |
+
+The rows on lists, repeated requests, lost updates, limits and caching are defaults (factory [`07-judgment/api-design.md`](../software-factory-all-in-one/07-judgment/api-design.md) § Wire conventions). Change one here when this product needs another, then apply it to every endpoint.
 
 ### 1.1 Response Envelope
 
@@ -38,11 +45,26 @@ Use the framework's default resource format; no custom envelope.
 
 ### 1.2 Errors
 
+Every error has one shape, `application/problem+json` ([RFC 9457](https://www.rfc-editor.org/rfc/rfc9457)). The frontend decides by `code`, never by the text; `errors` appears only with `422`, one entry per field.
+
+```json
+{
+  "type": "about:blank",
+  "title": "Unprocessable Content",
+  "status": 422,
+  "detail": "Check the marked fields.",
+  "code": "validation_failed",
+  "errors": [{ "field": "email", "code": "required", "message": "Enter your email address." }]
+}
+```
+
 | HTTP | `code` | When |
 |------|--------|------|
 | 401 | `unauthenticated` | Not signed in or session expired. |
 | 403 | `forbidden` | Not allowed. |
 | 404 | `not_found` | Does not exist or is not visible to the user. |
+| 409 | `conflict` | The record's state does not allow it, for example an order that is paid already. |
+| 412 | `precondition_failed` | Someone else changed the record first; load it again. |
 | 422 | `validation_failed` | Field validation errors. |
 | 429 | `rate_limited` | Too many requests; respect `Retry-After`. |
 | 500 | `server_error` | Unexpected error; show a retry option. |

@@ -127,7 +127,7 @@ Verified claim (conceptual): Laravel’s service container wires dependencies; i
 
 ### Pseudocode
 
-```
+```text
 interface ExportBuilder:
   withHeader(title)
   addSection(name, body)

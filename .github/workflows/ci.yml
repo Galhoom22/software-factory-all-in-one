@@ -18,7 +18,7 @@ concurrency:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -57,3 +57,22 @@ jobs:
 
       - name: Structure (packs, judgment index, README facts)
         run: node scripts/check-structure.mjs
+
+  # People run the npx commands on Windows too, and package.json promises Node 20.12.
+  commands-on-windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 20.12.0
+
+      - name: CLI, npm package and MCP server
+        run: node scripts/check-cli.mjs
+
+      - name: Seed, update and in-place conversion
+        run: node scripts/check-seed.mjs

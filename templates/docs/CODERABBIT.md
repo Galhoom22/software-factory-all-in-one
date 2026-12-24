@@ -2,7 +2,7 @@
 
 > ⚠️ **Planning only.** Copy the owner yaml and guidelines into each **implementation** repository. Default to the **Free** plan until the owner explicitly pays.
 
-> Product: [CodeRabbit](https://www.coderabbit.ai/). Docs: [configuration reference](https://docs.coderabbit.ai/reference/configuration) · [path instructions](https://docs.coderabbit.ai/configuration/path-instructions) · [code guidelines](https://docs.coderabbit.ai/knowledge-base/code-guidelines).
+> Product: [CodeRabbit](https://www.coderabbit.ai/). Docs: [configuration reference](https://docs.coderabbit.ai/reference/configuration) · [path instructions](https://docs.coderabbit.ai/pr-reviews/review-instructions) · [code guidelines](https://docs.coderabbit.ai/knowledge-base/code-guidelines).
 
 | Field | Value |
 |-------|-------|
@@ -36,7 +36,7 @@ Closeout: **must-finish 100% → PR → CI green → human code-review bar** (re
 1. Stay on **Free** — do not start paid trials, usage-based reviews, Deep Scan, or Agent unless the owner asks.
 2. Create a CodeRabbit account (GitHub login). Connect the product org and install the GitHub App on both implementation repos (enables **PR summarization** on Free).
 3. Commit `.coderabbit.yaml` and `CODERABBIT_GUIDELINES.md` (+ `AGENTS.md`) in each implementation repo.
-4. Install/auth the **CLI** (`coderabbit auth login`) and optionally the Cursor/VS Code extension — this is the **full-review merge gate** on Free (3 IDE + 3 CLI reviews/dev/hour).
+4. Install/auth the **CLI** (`coderabbit auth login`) and optionally the Cursor/VS Code extension — this is the **full-review merge gate** on Free. The number of reviews is limited: see the [current table](https://docs.coderabbit.ai/management/plans#rate-limits), and `coderabbit usage` for what is left.
 5. Smoke: on a day branch run `coderabbit review` (or IDE review); open a small PR and confirm a **summary** posts on GitHub.
 6. Never put real personal data in branches CodeRabbit sees.
 

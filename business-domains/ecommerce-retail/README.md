@@ -41,9 +41,10 @@ Open only after [`07-judgment/business-domains.md`](../../07-judgment/business-d
 
 ## Compliance and security traps
 
-- **Card data** — hosted checkout or tokenised fields only; the product never touches full card numbers (PCI DSS scope).
-- **Consumer law** — distance-selling withdrawal rights, clear total price before payment (taxes, shipping, fees), honest discount reference prices, cancellation and refund timelines. They differ by market; verify each launch market's official text.
-- **Tax** — the rate depends on product type, seller and buyer location; adopt a tax service or a maintained table, and store the tax charged per line.
+- **Card data** — hosted checkout by default, tokenised fields only with a recorded decision; the product never touches full card numbers (PCI DSS scope).
+- **Consumer law** — distance-selling withdrawal rights (in the EU with a withdrawal function in the shop itself: [`markets/europe/`](../../markets/europe/README.md)), clear total price before payment (taxes, shipping, fees), honest discount reference prices, cancellation and refund timelines. They differ by market; verify each launch market's official text.
+- **Product data the law asks for** — in the EU every offer names the maker and a responsible person with their addresses, and shows the identifier and the warnings: catalog fields from the first day, not a later migration ([`markets/europe/`](../../markets/europe/README.md), *Goods sold online*).
+- **Tax** — the rate depends on product type, seller and buyer location; adopt a tax service or a maintained table, and store the tax charged per line. Goods that cross a border owe customs duty as well, small parcels included: show it before payment.
 - **Fraud and abuse** — card testing on checkout (rate-limit and bot-check payment attempts), promo-code abuse, fake returns, account takeover with saved addresses.
 - **Marketplace duties** — seller identity verification and transparency rules in some markets; payouts may need a licensed payments partner.
 - **Price and stock manipulation** — never accept a price, discount or total from the client.
@@ -105,6 +106,7 @@ Open only after [`07-judgment/business-domains.md`](../../07-judgment/business-d
 - A search index and a cache are the first earned additions; split services only when a module's load or team ownership forces it ([`system-design.md`](../../07-judgment/system-design.md)).
 
 ## Kit homes
+
 - [`config-migration.md`](../../07-judgment/config-migration.md) — store **settings** between sites/environments (shipping, tax, email); never dump customers/orders/secrets.
 
 - [`payments.md`](../../07-judgment/payments.md) · [`payment-gateways.md`](../../07-judgment/payment-gateways.md) — checkout money and provider choice.

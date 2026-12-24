@@ -2,7 +2,7 @@
 
 Absorb **staff-level AI system design** ideas as planning judgment. Do **not** vendor interview banks, model price tables, framework deep-dives, or voice/multimodal chapters into the planning tree.
 
-Upstream reading (human only, optional): [ombharatiya/ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide) (MIT). Patterns change; re-verify before locking a product decision.
+Upstream reading (human only, optional): [ombharatiya/ai-system-design-guide](https://github.com/ombharatiya/ai-system-design-guide) (MIT, checked 2026-12-24; ideas only, original wording). Patterns change; re-verify before locking a product decision.
 
 ## Adopt (map onto existing docs)
 

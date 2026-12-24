@@ -11,7 +11,7 @@ Rules for AI agents working **on this kit**: its own repository, or the vendored
 
 ## Load little
 
-Start at [`ARCHITECTURE.md`](ARCHITECTURE.md) § 1 (**Load-on-Demand Budget**, SF-58) and follow one route — or call the kit MCP `factory_route_task` ([`mcp/README.md`](mcp/README.md)). **Never** bulk-read `07-judgment/`, `technologies/`, `markets/`, or `company/`. Open a judgment guide only when its trigger in [`07-judgment/README.md`](07-judgment/README.md) applies, only the pinned stack's technology pack, and only the harness pack you are driving (max 2–3 packs per turn). Summarize into the product doc before the next step. § 2 there says which document wins.
+Start at [`ARCHITECTURE.md`](ARCHITECTURE.md) § 1 (**Load-on-Demand Budget**, SF-58) and follow the row that names the work, with every other row that is also true of it — or call the kit MCP `factory_route_task` ([`mcp/README.md`](mcp/README.md)). **Never** bulk-read `07-judgment/`, `technologies/`, `markets/`, or `company/`. Open a judgment guide only when its trigger in [`07-judgment/README.md`](07-judgment/README.md) applies, only the pinned stack's technology pack, and only the harness pack you are driving (max 2–3 packs per turn). Summarize into the product doc before the next step. § 2 there says which document wins.
 
 ## Hard rules
 
@@ -26,6 +26,8 @@ Start at [`ARCHITECTURE.md`](ARCHITECTURE.md) § 1 (**Load-on-Demand Budget**, S
 9. **Professionalism only rises** ([SF-42](DECISIONS.md#sf-42-professionalism-is-a-one-way-ratchet)): a change either makes the kit stronger or is not made. Never remove or loosen a gate, rule, check, section, source or fact unless the same change replaces it with something at least as strong, or the removal corrects a wrong claim or a fact no current trusted source confirms ([`EXCELLENCE.md`](EXCELLENCE.md#ratchet-protocol)).
 
 ## Before you finish
+
+All at once: `node scripts/verify.mjs`. One at a time:
 
 ```bash
 node scripts/check-forever-generic.mjs

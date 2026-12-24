@@ -13,6 +13,7 @@ Use this before planning, automating, signing, submitting or troubleshooting any
 ## 1. iOS release pipeline
 
 ### 1.1 Identity and signing architecture
+
 - **Bundle Identifier (`CFBundleIdentifier`) and App ID:** uniquely identify the app in Apple Developer and App Store Connect. Treat the production Bundle Identifier as permanent once the app record is created for distribution. Register separate Bundle Identifiers for non-production environments (for example `com.example.app.staging` vs `com.example.app`) so test builds install side-by-side.
 - **Shared Apple resource boundaries (environment isolation):** separate Bundle Identifiers alone do **not** isolate apps from the same development team that share entitlements. Where a project actually uses these capabilities (do not add capabilities the app does not need), configure distinct non-production and production values for:
   - **App Group identifiers** (`com.apple.security.application-groups`): apps sharing an App Group share its container, shared keychain access groups and IPC ([App Groups entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.application-groups)).
@@ -23,16 +24,19 @@ Use this before planning, automating, signing, submitting or troubleshooting any
 - **Automatic vs manual CI signing:** Xcode's cloud-managed automatic signing works cleanly for Xcode Cloud and local development; headless third-party CI runners generally require explicit certificate + provisioning profile management (or App Store Connect API–backed signing automation) with deterministic failure when a profile or entitlement drifts.
 
 ### 1.2 Build, archive, export and upload lifecycle
+
 - Build with the Release configuration, archive to an `.xcarchive` (`xcodebuild archive` or Xcode Organizer), export a signed `.ipa` using an explicit export options configuration, and preserve **dSYM** symbol files for crash symbolication (upload privately to the product's crash tracker per product `docs/DEPLOYMENT.md`).
 - Upload binaries to App Store Connect using Xcode, `altool`, Transporter (GUI or CLI authenticated with App Store Connect API JWTs) or Xcode Cloud ([Upload builds](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/)).
-- **Check current SDK and Xcode minimums before every release:** App Store Connect enforces minimum Xcode and SDK versions (at last check: Xcode 26 or later for iOS, iPadOS, watchOS, tvOS and visionOS uploads, and iOS 13+ deployment target for iOS/iPadOS — [Upload builds](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/), [Upcoming requirements](https://developer.apple.com/support/upcoming-requirements/)). Re-read the official requirements page before cutting a release.
+- **Check current SDK and Xcode minimums before every release:** App Store Connect enforces minimum Xcode and SDK versions (at last check: Xcode 26 or later for iOS, iPadOS, watchOS, tvOS and visionOS uploads, and iOS 13+ deployment target for iOS/iPadOS; from April 2027 the 27 SDKs and an iOS/iPadOS 15+ deployment target ([Submitting](https://developer.apple.com/app-store/submitting/), checked 2026-12-24) — [Upload builds](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/), [Upcoming requirements](https://developer.apple.com/support/upcoming-requirements/)). Re-read the official requirements page before cutting a release.
 
 ### 1.3 Version and build numbers
+
 - **`CFBundleShortVersionString`** (marketing version): user-visible string of three period-separated integers (`[Major].[Minor].[Patch]`, numeric `0-9` and `.`) ([CFBundleShortVersionString](https://developer.apple.com/documentation/bundleresources/information-property-list/cfbundleshortversionstring)).
 - **`CFBundleVersion`** (build string): machine-readable string of one to three period-separated integers (`0-9` and `.`) that uniquely identifies each uploaded build in App Store Connect ([CFBundleVersion](https://developer.apple.com/documentation/bundleresources/information-property-list/cfbundleversion), [Upload builds](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/)).
 - **Rule:** generate monotonically increasing build numbers (for example tied to a monotonic CI counter or release tag sequence) and never reuse a build number already uploaded to the same version train.
 
 ### 1.4 TestFlight internal and external testing
+
 Source: [TestFlight overview](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/), [Invite external testers](https://developer.apple.com/help/app-store-connect/test-a-beta-version/invite-external-testers/).
 
 - **Internal testing:** up to **100** App Store Connect users with access to the app. Builds uploaded as *TestFlight Internal Only* from Xcode or Xcode Cloud can only be distributed to internal groups.
@@ -41,6 +45,7 @@ Source: [TestFlight overview](https://developer.apple.com/help/app-store-connect
 - **Build lifetime:** each TestFlight build remains available for testing for up to **90 days**. Complete export compliance information before distributing builds.
 
 ### 1.5 App Store Connect submission and phased release
+
 - Wait for App Store Connect binary processing to finish before attaching the build to a release version. Confirm metadata, screenshots, age rating, export compliance, App Privacy disclosures aligned with `PrivacyInfo.xcprivacy` and App Review checklist items ([`technologies/swiftui/best-practices.md`](../technologies/swiftui/best-practices.md) § 5).
 - **Phased release (updates):** releases an approved update gradually over **7 days** to a random sample of users with automatic updates enabled — **Day 1: 1%, Day 2: 2%, Day 3: 5%, Day 4: 10%, Day 5: 20%, Day 6: 50%, Day 7: 100%** ([Release a version update in phases](https://developer.apple.com/help/app-store-connect/update-your-app/release-a-version-update-in-phases/)).
   - Any user can still manually download the update from the App Store at any time during phased release.
@@ -53,10 +58,12 @@ Source: [TestFlight overview](https://developer.apple.com/help/app-store-connect
 ## 2. Android release pipeline
 
 ### 2.1 Application identity and release build configuration
+
 - **`applicationId` vs `namespace`:** `applicationId` uniquely identifies the app on Android devices and Google Play and **must never change once published** — Google Play treats a different `applicationId` as a brand-new app ([Configure the app module](https://developer.android.com/build/configure-app-module?hl=en)). Keep `namespace` decoupled from `applicationId`, and use `applicationIdSuffix` on debug/staging build types so test builds install side-by-side with production.
 - **Release build hardening:** configure the Gradle `release` buildType with code shrinking/obfuscation enabled (R8 full mode — [`technologies/android/best-practices.md`](../technologies/android/best-practices.md) § 4), `debuggable = false`, and verify `targetSdk` against Google Play's current target API deadline. Archive and upload the R8 `mapping.txt` and native debug symbols to Play Console for readable crash/ANR stack traces.
 
 ### 2.2 Android signing architecture and Play App Signing
+
 Source: [Sign your app](https://developer.android.com/studio/publish/app-signing?hl=en), [Use Play App Signing](https://support.google.com/googleplay/android-developer/answer/9842756?hl=en).
 
 - **Two-key architecture:** Google Play requires new apps to publish as Android App Bundles (`.aab`) enrolled in **Play App Signing** (admin permission required to configure):
@@ -68,6 +75,7 @@ Source: [Sign your app](https://developer.android.com/studio/publish/app-signing
   - *Legacy non-enrolled apps:* losing a self-managed app signing key outside Play App Signing permanently prevents shipping updates under that `applicationId`.
 
 ### 2.3 AAB generation, local validation (`bundletool`) and Play distribution testing
+
 - Build release bundles with Gradle (`./gradlew bundleRelease`), which is mandatory for new Google Play apps since August 2021 (and TV apps since June 2023); the maximum compressed download size for a base module generated from an AAB is **500 MB**, and the maximum cumulative compressed download any individual device receives is **4 GB**; apps and games that need more than the 500 MB base-module limit use Play Feature Delivery or Play Asset Delivery ([Android App Bundle FAQ](https://developer.android.com/guide/app-bundle/faq), checked 2026-12-05).
 - **Local AAB and split validation (`bundletool`):** devices cannot install `.aab` files directly. Use `bundletool build-apks` (passing `--ks`, `--ks-pass`, `--ks-key-alias`, `--key-pass` so the generated APK set is signed with your local/upload key rather than a debug key) and `bundletool install-apks` on a connected device or emulator to validate split APKs, dynamic features, resource shrinking and R8 rules locally ([bundletool](https://developer.android.com/tools/bundletool?hl=en)). **Do not treat local `bundletool` validation as proof of production Play signing identity:** when Play App Signing uses a separate Upload Key, locally generated APKs carry the local/upload signature rather than Google Play's App Signing Key signature, cannot test an in-place upgrade over a Play-installed app, and can behave differently with certificate-bound APIs.
 - **Play distribution verification (internal testing track):** before promoting to closed/open/production tracks, validate the actual Play-signed artifact through Google Play:
@@ -77,12 +85,14 @@ Source: [Sign your app](https://developer.android.com/studio/publish/app-signing
   4. Test an **in-place upgrade** over a previously Play-distributed version to confirm data migration, signing continuity and `versionCode` progression.
 
 ### 2.4 Versioning (`versionCode` and `versionName`)
+
 Source: [Version your app](https://developer.android.com/studio/publish/versioning?hl=en).
 
 - **`versionCode`:** positive integer used internally by Android and Google Play to determine upgrade order and **prevent downgrades** (Android refuses to install an APK with a lower `versionCode` than the installed version). Each successive release must use a greater value; you cannot reuse an already-uploaded `versionCode`, and Google Play's maximum allowed value is **`2100000000`**.
 - **`versionName`:** user-visible version string (for example Semantic Versioning). Keep it aligned with product release notes and crash-reporting release tags.
 
 ### 2.5 Google Play testing tracks and production rollout
+
 Source: [Set up an open, closed, or internal test](https://support.google.com/googleplay/android-developer/answer/9845334?hl=en), [App testing requirements for new personal developer accounts](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en), [Release app updates with staged rollouts](https://support.google.com/googleplay/android-developer/answer/6346149?hl=en), [Android vitals](https://developer.android.com/google/play/vitals?hl=en).
 
 - **Testing tracks:**
@@ -90,6 +100,7 @@ Source: [Set up an open, closed, or internal test](https://support.google.com/go
   - **Closed testing:** controlled tester groups (email lists or Google Groups) for pre-release validation.
   - **New personal account prerequisite:** developers with **personal Google Play Console accounts created after November 13, 2023** must run a **closed test with a minimum of 12 testers opted in continuously for at least 14 days**, then apply for production access on the Play Console Dashboard (answering app design, testing and production-readiness questions). Account for this 14-day window in launch schedules — internal testing does not satisfy it.
   - **Open testing:** public opt-in beta track.
+- **Verified developer:** since 30 September 2026 an app of a developer who has not proved their identity and registered the app cannot be installed from the participating stores, Google Play among them, in Brazil, Indonesia, Singapore and Thailand; in 2027 this extends to all apps on certified Android devices worldwide, those from your own site included ([Android developer verification](https://developer.android.com/developer-verification), checked 2026-12-24). Register every `applicationId` with its signing key before launch; an organisation needs a D-U-N-S number first, which can take 28 days.
   - **Production:** public release track.
 - **Staged rollout and monitoring:**
   - Staged rollouts apply to **app updates only** — never to an app's first production publish (including pre-registration launches).
@@ -123,6 +134,7 @@ Cross-platform frameworks streamline building shared UI/business logic and orche
 | **Testing & rollout** | Shared QA scripts & crash-tracker tagging | TestFlight (internal/external + first-build-of-version review) & Apple 7-day phased release vs Play tracks & manual staged rollouts |
 
 ### Framework-specific release rules
+
 - **Flutter** ([Android deployment](https://docs.flutter.dev/deployment/android), [iOS deployment](https://docs.flutter.dev/deployment/ios), [Continuous delivery](https://docs.flutter.dev/deployment/cd)):
   - Never commit `android/key.properties` or the `.jks` upload keystore to version control; inject them in CI from encrypted secrets.
   - Pair `flutter build appbundle` and `flutter build ipa` with explicit `--build-name` and `--build-number` values sourced from the release pipeline rather than manual edits.
@@ -172,6 +184,7 @@ Extend [`09-CI-CD.md`](../09-CI-CD.md) Principle 8 to mobile stores: **an upload
 ## 6. Failure handling, diagnostics and rollback constraints
 
 ### Hard mobile rollback constraint
+
 Neither the Apple App Store nor Google Play can remotely downgrade or uninstall an app binary already installed on user devices (Android enforces `versionCode` monotonicity at install time, and halting a Play staged rollout leaves already-updated users on that version; pausing an Apple phased release leaves updated users on that version and still permits manual downloads). **Mobile recovery is always forward-only:** stop new exposure, mitigate server-side where possible, and ship a fixed build with a higher `CFBundleVersion` / `versionCode`.
 
 ### Failure scenarios and recovery decisions
@@ -188,7 +201,7 @@ Neither the Apple App Store nor Google Play can remotely downgrade or uninstall 
 
 ## 7. Sources (checked 2026-12-04)
 
-All facts in this guide were verified directly against primary Tier-1 official documentation on **2026-12-04** ([SF-37](../DECISIONS.md#sf-37-nothing-enters-the-kit-without-a-trusted-relevant-and-current-source)). Re-verify store deadlines, review rules and SDK minimums on these official pages before every release.
+All facts in this guide were verified directly against primary Tier-1 official documentation on **2026-12-04**, or on the later date written beside them ([SF-37](../DECISIONS.md#sf-37-nothing-enters-the-kit-without-a-trusted-relevant-and-current-source)). Re-verify store deadlines, review rules and SDK minimums on these official pages before every release.
 
 | Platform | Topic | Official URL | Checked |
 |----------|-------|--------------|---------|

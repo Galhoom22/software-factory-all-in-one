@@ -60,7 +60,6 @@ Use this when building or changing **batch or ETL** work: scheduled imports, war
 
 ---
 
-
 ## Sources
 
 | Claim area | Official URL | Checked |
@@ -70,6 +69,7 @@ Use this when building or changing **batch or ETL** work: scheduled imports, war
 | NIST SP 800-188 (PII minimization) | https://csrc.nist.gov/pubs/sp/800/188/final | 2026-12-05 |
 
 ## Kit homes
+
 - [`database-engineering.md`](database-engineering.md) · [`data-protection.md`](data-protection.md)
 - [`dsa-performance.md`](dsa-performance.md) · [`enterprise-system-design.md`](enterprise-system-design.md)
 - [`realtime.md`](realtime.md) — live streams vs batch

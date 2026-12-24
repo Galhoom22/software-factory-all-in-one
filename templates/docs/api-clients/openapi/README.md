@@ -4,14 +4,14 @@
 
 **Import anywhere:**
 
-- [Swagger Editor](https://editor.swagger.io/) — paste or open `openapi.json` / `openapi.yaml`
+- [Swagger Editor](https://editor.swagger.io/) — paste or open `openapi.json` (example: [`openapi.template.json`](openapi.template.json))
 - Swagger UI — point at the committed Description URL or local file
 - Postman / Insomnia / Apidog — Import → OpenAPI
 
 ## Rules
 
 - Paths and schemas must match `docs/API_CONTRACT.md`.
-- Prefer generating this file; do not hand-edit generated output.
+- `generate-api-clients.mjs` writes `openapi.json` from the inventory; do not hand-edit it. A YAML copy is optional.
 - Declare path parameters for every `{id}` segment.
 - Keep `servers` for local (and staging when it exists); no secrets in the file.
 - Bootstrap on the **first** landed route; regenerate in the **same** change as every route edit (always-current).

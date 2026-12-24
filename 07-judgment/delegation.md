@@ -125,6 +125,7 @@ that take turns on the same run, one at a time.
 - **Cost tiering.** The Engineer never does what a Worker can.
   - Engineer-only: judgment, specs, `progress.md` run rows, reviews and verdicts, merge, release and tracker status, and tools no Worker has.
   - Review findings become numbered rows of the next Worker run; the Engineer does not patch them itself (a one-line fix inside a file the Engineer owns is the only exception).
+  - No Worker can run (no other tool, or every quota used up): work does not stop. With the owner's go-ahead, once or as a standing rule, the Engineer takes the Worker seat for that run, and somebody who did not write the code reviews it.
   - Batch small items into one run so the delegation tax is paid once.
   - Reconcile with `Delegate every one-liner`: in hub mode one-liners are batched into a Worker run, not done by the Engineer.
 

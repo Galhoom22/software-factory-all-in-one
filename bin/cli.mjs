@@ -4,13 +4,14 @@
  * Wraps scripts/seed.mjs for init/update; doctor checks a planning repo or kit root.
  *
  *   npx software-factory-all-in-one@latest init ../acme-planning
- *   sfaio update ../acme-planning
+ *   npx software-factory-all-in-one@latest update --in-place
  *   sfaio doctor .
  */
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { LIST, RECORDS, fingerprint, kitVersion, placedPrint, publishedPrints, readList } from "../scripts/kit-files.mjs";
 
 const KIT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SEED = path.join(KIT, "scripts", "seed.mjs");
@@ -18,17 +19,29 @@ const KIT_DIR = "software-factory-all-in-one";
 
 const HARNESS_MARKERS = [
   [".cursor", "cursor"],
+  ["CLAUDE.md", "claude-code"],
   [".claude", "claude-code"],
   [".codex", "openai-codex"],
   [".gemini", "gemini"],
   [".windsurf", "windsurf"],
   [".github/copilot-instructions.md", "github-copilot"],
-  [".agent", "trae"],
+  [".trae", "trae"],
+  [".lingma", "tongyi-lingma"],
+  ["opencode.json", "opencode"],
+  ["opencode.jsonc", "opencode"],
 ];
 
 function die(msg) {
   console.error(`sfaio: ${msg}`);
   process.exit(1);
+}
+
+/** What a list rebuilt after a change hides: files that no kit up to this one ever published. A newer or unreleased copy is not this one's to judge. */
+function neverPublished(vendored, list) {
+  const version = kitVersion(vendored);
+  if (vendored === KIT || !/^v[\d.]+$/.test(version) || version.localeCompare(kitVersion(KIT), "en", { numeric: true }) > 0) return [];
+  const [published, current] = [publishedPrints(KIT), readList(KIT)];
+  return [...list].filter(([f, print]) => !RECORDS.includes(f) && current.get(f) !== print && !published.has(placedPrint(f, print))).map(([f]) => f);
 }
 
 function usage() {
@@ -39,29 +52,48 @@ Usage:
   sfaio <command> [options]
 
 Commands:
-  init [target-dir]     Seed a new planning repository (default: copy kit into target)
+  init <target-dir>     Seed a new planning repository in that folder
   init --in-place       Convert a fresh GitHub-template clone into a seeded planning repo
-  update <target-dir>   Refresh only the vendored ${KIT_DIR}/ folder
+  update [target-dir]   Refresh only the vendored ${KIT_DIR}/ folder (default: the current directory)
+  update --in-place     The same, for the repository you are in (without a folder name)
   doctor [target-dir]   Health-check a planning repo or this kit (default: .)
+  route "<task>"        Which kit documents to open for a task, in plain words (for agents)
+  mcp                   Start the kit's MCP server on stdin/stdout (for agents)
+  version               Show the version of this kit
   help                  Show this help
 
 Options:
   --dry-run             Plan only (init/update)
-  --harness=<slug>      Hint which agents/<slug> pack applies (printed; templates still seed all)
+  --harness=<slug>      Name your AI tool and see which agents/<slug> page it reads (the templates serve every tool)
 
 Install:
   npx software-factory-all-in-one@latest init ../my-planning
+  npx software-factory-all-in-one@latest update --in-place      (inside your planning repository)
   npx software-factory-all-in-one@latest update ../my-planning
   npx software-factory-all-in-one@latest doctor ../my-planning
 `);
 }
 
-function detectHarnesses(dir) {
-  const found = [];
-  for (const [rel, slug] of HARNESS_MARKERS) {
-    if (fs.existsSync(path.join(dir, rel))) found.push(slug);
+/** Splits a command's arguments. An ignored option would run for real ("--dryrun"), so anything unknown stops here. */
+function parseArgs(argv, options = []) {
+  if (argv.some((a) => a === "--help" || a === "-h")) {
+    usage();
+    process.exit(0);
   }
-  return found;
+  const unknown = argv.filter((a) => a.startsWith("-") && !options.some((o) => (o.endsWith("=") ? a.startsWith(o) && a.length > o.length : a === o)));
+  const cut = options.find((o) => unknown.some((a) => o === `${a}=` || o === a)); // "--harness claude"
+  if (cut) die(`${cut} takes its value directly behind the equals sign, for example ${cut}claude-code; nothing was changed`);
+  if (unknown.length) die(`unknown option ${unknown.join(", ")}; nothing was changed. Try: sfaio help`);
+  const twice = options.find((o) => o.endsWith("=") && argv.filter((a) => a.startsWith(o)).length > 1);
+  if (twice) die(`${twice} is given more than once; nothing was changed`);
+  const positional = argv.filter((a) => !a.startsWith("-"));
+  if (argv.includes("--in-place") && positional.length) die(`--in-place works in the folder you are in, and you named ${positional[0]}; nothing was changed. Leave out one of the two, or go to that folder first`);
+  if (positional.length > 1) die(`one directory expected, got: ${positional.join(", ")}; nothing was changed`);
+  return positional[0];
+}
+
+function detectHarnesses(dir) {
+  return [...new Set(HARNESS_MARKERS.filter(([rel]) => fs.existsSync(path.join(dir, rel))).map(([, slug]) => slug))];
 }
 
 function runSeed(args, seed = SEED) {
@@ -72,39 +104,44 @@ function runSeed(args, seed = SEED) {
   process.exit(r.status ?? 1);
 }
 
+/** Where the tool named with --harness= finds its page; a tool without one is refused before anything is written. */
+function harnessPage(argv) {
+  const slug = argv.find((a) => a.startsWith("--harness="))?.slice("--harness=".length);
+  if (!slug) return "";
+  const known = fs.readdirSync(path.join(KIT, "agents"), { withFileTypes: true }).filter((e) => e.isDirectory() && !e.name.startsWith("_")).map((e) => e.name);
+  if (!known.includes(slug)) die(`the kit has no page for --harness=${slug}; nothing was changed. It has: ${known.join(", ")}. Every other tool starts at AGENTS.md and needs no option`);
+  return ` · ${slug} reads ${KIT_DIR}/agents/${slug}/README.md`;
+}
+
 function cmdInit(argv) {
+  const dir = parseArgs(argv, ["--dry-run", "--in-place", "--harness="]);
+  const page = harnessPage(argv);
   const dry = argv.includes("--dry-run");
   const inPlace = argv.includes("--in-place");
-  const harnessFlag = argv.find((a) => a.startsWith("--harness="));
-  const positional = argv.filter((a) => !a.startsWith("-"));
-  const target = positional[0] ? path.resolve(positional[0]) : null;
+  const target = dir ? path.resolve(dir) : null;
 
   if (inPlace) {
-    const root = target || process.cwd();
+    const root = process.cwd();
     const detected = detectHarnesses(root);
-    const hint = harnessFlag ? harnessFlag.slice("--harness=".length) : null;
     console.log(
       `sfaio: init --in-place at ${root}` +
         (detected.length ? ` · detected harness markers: ${detected.join(", ")}` : " · no harness markers yet") +
-        (hint ? ` · --harness=${hint}` : ""),
+        page,
     );
-    // --in-place converts the template clone itself, so run that clone's own seed script, never this CLI's copy.
-    const cloneSeed = path.join(root, "scripts", "seed.mjs");
-    if (!fs.existsSync(cloneSeed)) die(`${root} is not a fresh clone of the template (scripts/seed.mjs missing)`);
-    const args = ["--in-place"];
+    // Our own seed script converts the clone and first checks what it is: a script found in that folder is never run.
+    const args = ["--in-place", root];
     if (dry) args.push("--dry-run");
-    runSeed(args, cloneSeed);
+    runSeed(args);
   }
 
-  if (!target) die("init needs a target directory, or pass --in-place");
+  if (!target) die("init needs a target directory, for example: init ../my-planning (or, in a clone of the template, init --in-place)");
   const parent = path.dirname(target);
   const detected = detectHarnesses(parent).concat(detectHarnesses(process.cwd()));
   const unique = [...new Set(detected)];
-  const hint = harnessFlag ? harnessFlag.slice("--harness=".length) : null;
   console.log(
     `sfaio: init → ${target}` +
       (unique.length ? ` · nearby harness markers: ${unique.join(", ")}` : "") +
-      (hint ? ` · --harness=${hint}` : ""),
+      page,
   );
   const args = [target];
   if (dry) args.push("--dry-run");
@@ -112,10 +149,13 @@ function cmdInit(argv) {
 }
 
 function cmdUpdate(argv) {
+  const root = path.resolve(parseArgs(argv, ["--dry-run", "--in-place"]) || ".");
   const dry = argv.includes("--dry-run");
-  const positional = argv.filter((a) => !a.startsWith("-"));
-  if (!positional[0]) die("update needs a target planning-repo directory");
-  const args = ["--update", path.resolve(positional[0])];
+  if (!fs.existsSync(path.join(root, KIT_DIR))) {
+    if (path.basename(root) === KIT_DIR) die(`${root} is the kit folder itself; run the update one folder up, at the root of your repository. Nothing was changed`);
+    die(`no ${KIT_DIR}/ folder in ${root}; run the update at the root of a seeded repository, or name it: update <dir>. Nothing was changed`);
+  }
+  const args = ["--update", root];
   if (dry) args.push("--dry-run");
   runSeed(args);
 }
@@ -130,33 +170,121 @@ function resolveDoctorRoot(dir) {
   die(`${abs} is neither the kit root nor a seeded planning repo (${KIT_DIR}/ missing)`);
 }
 
-function cmdDoctor(argv) {
-  const positional = argv.filter((a) => !a.startsWith("-"));
-  const { kind, root, vendored } = resolveDoctorRoot(positional[0] || ".");
+/** Placeholders left in the product's files: facts asked for in the two files every agent opens first, and content of later documents. */
+function openPlaceholders(root, vendored) {
+  const PLACEHOLDER = /\{\{[A-Z0-9_]+\}\}/g;
+  const read = (p) => (fs.existsSync(p) ? fs.readFileSync(p, "utf8") : "");
+  // Double braces with another name belong to the product or to a tool in it, such as the variables of a mail text.
+  const templates = path.join(vendored, "templates");
+  const names = new Set((fs.existsSync(templates) ? fs.readdirSync(templates, { recursive: true }) : []).flatMap((f) => (isFile(path.join(templates, f)) ? read(path.join(templates, f)).match(PLACEHOLDER) || [] : [])));
+  const factNames = new Set(["AGENTS.template.md", "README.md"].flatMap((f) => read(path.join(vendored, "templates", f)).match(PLACEHOLDER) || []));
+  const skip = new Set([".git", "node_modules", ".next", "dist", "vendor", KIT_DIR]);
+  const factPlaces = new Map();
+  const content = [];
+  const walk = (dir) => {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory() && !skip.has(ent.name) && !ent.name.startsWith(`.${KIT_DIR}.kept-`)) walk(p);
+      if (!ent.isFile() || !/(\.(md|mdc|txt|json|ya?ml|toml|mjs)|LICENSE|CODEOWNERS)$/.test(ent.name)) continue;
+      const rel = path.relative(root, p).split(path.sep).join("/");
+      const open = new Map();
+      // The decision log ends with an empty entry, the shape to copy; its lines are the template's own.
+      const shape = new Set(rel === "docs/DECISIONS.md" ? read(path.join(vendored, "templates", rel)).split(/\r?\n/).slice(3).filter((l) => l.includes("{{")) : []);
+      read(p).split(/\r?\n/).forEach((line, i) => {
+        const found = shape.has(line) ? [] : (line.match(PLACEHOLDER) || []).filter((n) => names.has(n));
+        for (const name of new Set(found.filter((n) => factNames.has(n)))) {
+          factPlaces.set(name, [...(factPlaces.get(name) || []), `${rel}:${i + 1}`]);
+        }
+        for (const name of new Set(found.filter((n) => !factNames.has(n)))) open.set(name, [...(open.get(name) || []), i + 1]);
+      });
+      if (open.size) content.push(`${rel}: ${[...open].map(([name, lines]) => `${name} ${lines.join(",")}`).join(" · ")}`);
+    }
+  };
+  walk(root);
+  return { facts: [...factPlaces].map(([name, places]) => `${name} in ${places.join(", ")}`), content };
+}
+
+/** A folder or a dead link in a document's place is no document. */
+const isFile = (p) => fs.statSync(p, { throwIfNoEntry: false })?.isFile() ?? false;
+
+/** Git about an examined folder. Windows looks for git.exe in cwd first, and a repository's own settings can start a program (fsmonitor): neither may run. */
+const gitAbout = (root, ...args) => spawnSync("git", ["-c", "core.fsmonitor=false", "-C", root, ...args], { cwd: KIT, encoding: "utf8", maxBuffer: 1 << 26 });
+
+/** The names that hold real values on somebody's machine: `.env` alone in .gitignore leaves the others open. */
+const ENV_FILES = [".env", ".env.local", ".env.production", ".env.staging", ".env.development.local"];
+
+/** An environment file with values; an example without them may be in git. */
+const isEnvFile = (f) => /(^|\/)\.env(\.[^/]+)?$/i.test(f) && !/\.(example|sample|template|dist)$/i.test(f);
+
+/** Those git would take into a commit, the usual names and every one that is there: git's own answer; without git, the last line of .gitignore that names each. */
+function openEnvFiles(root, notes) {
+  const { status, stdout } = gitAbout(root, "check-ignore", "--no-index", "--verbose", ...ENV_FILES);
+  if (status === 0 || status === 1) {
+    // "<file with the rule>:<line>:<rule>\t<name>". A rule outside the repository's .gitignore files protects only this computer.
+    const shared = new Set(stdout.split(/\r?\n/).filter((l) => /^(?![a-z]:|\/|~)(?:[^:]*\/)?\.gitignore:\d+:(?!!)/i.test(l)).map((l) => l.split("\t")[1]));
+    return [...new Set([...ENV_FILES.filter((f) => !shared.has(f)), ...envFilesGitSees(root, "--others", "--exclude-per-directory=.gitignore")])];
+  }
+  notes.push("git could not be asked here (no git, or no repository yet), so .env files were judged by the lines of .gitignore alone, and files already in git were not checked. Run doctor again after git init");
+  const lines = fs.readFileSync(path.join(root, ".gitignore"), "utf8").split(/\r?\n/).map((l) => l.trim()).filter((l) => /^!?(?:(?:\*\*)?\/)?[\w.*-]+$/.test(l));
+  const names = (line, file) => new RegExp(`^${line.replace(/^!?(?:(?:\*\*)?\/)?/, "").replaceAll(".", "\\.").replace(/\*+/g, ".*")}$`).test(file);
+  const there = fs.readdirSync(root).filter(isEnvFile);
+  return [...new Set([...ENV_FILES, ...there])].filter((file) => lines.filter((l) => names(l, file)).at(-1)?.startsWith("!") !== false);
+}
+
+/** Environment files among those git lists: the tracked ones, for which an ignore rule does nothing, or the ones its options ask for. */
+function envFilesGitSees(root, ...options) {
+  const { status, stdout } = gitAbout(root, "ls-files", "-z", ...options);
+  return status === 0 ? stdout.split("\0").filter(isEnvFile) : [];
+}
+
+async function cmdDoctor(argv) {
+  const { kind, root, vendored } = resolveDoctorRoot(parseArgs(argv) || ".");
   const issues = [];
   const notes = [];
 
   const spine = ["ARCHITECTURE.md", "00-USAGE.md", "AGENTS.md", "DECISIONS.md"];
   for (const f of spine) {
-    if (!fs.existsSync(path.join(vendored, f))) issues.push(`missing kit spine: ${f}`);
+    if (!isFile(path.join(vendored, f))) issues.push(`missing kit spine: ${f}`);
   }
 
   if (kind === "product") {
-    for (const f of ["AGENTS.md", "README.md"]) {
-      const p = path.join(root, f);
-      if (!fs.existsSync(p)) {
-        issues.push(`missing product file: ${f}`);
-        continue;
-      }
-      const text = fs.readFileSync(p, "utf8");
-      if (/\{\{[A-Z0-9_]+\}\}/.test(text)) {
-        issues.push(`${f} still contains {{PLACEHOLDERS}} — replace them`);
-      }
+    // The product's own list names what it cannot do without. One seeded before that list existed has a loop in its CI instead; without either, the template's list counts.
+    const workflow = path.join(root, ".github", "workflows", "ci.yml");
+    const ci = isFile(workflow) ? fs.readFileSync(workflow, "utf8").replace(/^\s*#.*$/gm, "").replace(/\\\r?\n\s*/g, " ") : "";
+    const listed = (dir) => {
+      const file = path.join(dir, "scripts", "required-files.txt");
+      return isFile(file) ? fs.readFileSync(file, "utf8").split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#")) : null;
+    };
+    const own = listed(root);
+    const whole = !own || ["AGENTS.md", "docs/AGENT_START.md", "docs/OWNER_STANDING.md"].every((f) => own.includes(f)); // the least that check-agents.mjs asks of it
+    if (!whole) issues.push("scripts/required-files.txt is empty or cut short, so it cannot tell what is missing; the list of the vendored kit was used. Restore yours from git, or from software-factory-all-in-one/templates/scripts/");
+    const documents = (whole && own) || (whole && ci.match(/^\s*for f in ([^;]+?\.md[^;]*?)\s*(?:;|\n)\s*do\b/m)?.[1].trim().split(/\s+/)) || listed(path.join(vendored, "templates")) || [];
+    const scripts = [...ci.matchAll(/\bnode (scripts\/[\w./-]+)/g)].map((m) => m[1]);
+    for (const f of new Set(["AGENTS.md", "README.md", ...documents, ...scripts])) {
+      if (!isFile(path.join(root, f))) issues.push(`missing product file: ${f}`);
     }
-    if (!fs.existsSync(path.join(root, ".gitignore"))) {
+    // Any workflow may run the gates the product's list names; one that none runs checks nothing.
+    const { workflowsOf } = await import("../templates/scripts/workflow-steps.mjs"); // only here, so a damaged kit can still say what is wrong
+    const run = new Set(workflowsOf(root)
+      .filter(({ starts }) => ["AGENTS.md", "requirements.md", "docs/PRD.md"].every((f) => starts(f))) // a paths filter would leave the other documents unchecked
+      .flatMap(({ commands }) => commands)
+      .flatMap(({ command, cwd }) => (cwd === "." && command.match(/^node (?:\.\/)?(scripts\/[\w./-]+)/)?.[1]) || []));
+    const idle = (whole && own ? own : []).filter((f) => /^scripts\/check-[\w-]+\.mjs$/.test(f) && !run.has(f)).sort();
+    if (idle.length) issues.push(`no workflow runs ${idle.join(", ")}, so nothing checks what they check — take those steps from ${KIT_DIR}/templates/.github/workflows/ci.yml`);
+    const { facts, content } = openPlaceholders(root, vendored);
+    if (facts.length) issues.push(`{{PLACEHOLDERS}} for product facts are not filled in:\n${facts.map((l) => `    ${l}`).join("\n")}`);
+    if (content.length) notes.push(`not written yet, with line numbers (fill each document when its step comes, 01-STEPS):\n${content.map((l) => `    ${l}`).join("\n")}`);
+    let openEnv;
+    if (!isFile(path.join(root, ".gitignore"))) {
       issues.push(`missing .gitignore (.env files are not ignored) — run "npx software-factory-all-in-one@latest update ${root}", then copy ${path.join(root, KIT_DIR, "templates", "gitignore.template")} to ${path.join(root, ".gitignore")}`);
+    } else if ((openEnv = openEnvFiles(root, notes)).length) {
+      issues.push(`.gitignore does not ignore ${openEnv.join(", ")}, so a secret could be committed — add the lines of ${path.join(root, KIT_DIR, "templates", "gitignore.template")}`);
     }
-    if (!fs.existsSync(path.join(root, "my-project-requirements.md"))) {
+    const secrets = envFilesGitSees(root);
+    if (secrets.length) {
+      issues.push(`git tracks ${secrets.join(", ")}, which .gitignore cannot undo — run "git rm --cached <file>", commit, and replace every key that was in it: anyone with the repository can read the old ones`);
+    }
+    if (!isFile(path.join(root, "my-project-requirements.md"))) {
       notes.push("my-project-requirements.md not found — create it to activate planning (00-USAGE)");
     }
     const harnesses = detectHarnesses(root);
@@ -169,16 +297,30 @@ function cmdDoctor(argv) {
     notes.push("doctor running on kit repository (not a product planning repo)");
   }
 
-  // Kit self-checks when doctor is on kit or when product wants a quick vendored sanity pass
-  const checks = ["check-forever-generic.mjs", "check-structure.mjs"];
-  for (const script of checks) {
-    const scriptPath = path.join(vendored, "scripts", script);
-    if (!fs.existsSync(scriptPath)) {
-      issues.push(`missing ${script}`);
-      continue;
+  // Doctor only reads what it examines: a script that lies in another folder is never run.
+  try {
+    const list = readList(vendored);
+    if (!list) {
+      // Only a version that says so makes it an old kit; early ones had no package.json.
+      const read = (f) => (isFile(path.join(vendored, f)) ? fs.readFileSync(path.join(vendored, f), "utf8") : "");
+      const major = (read("package.json").match(/"version": "(\d+)\./) ?? read("CHANGELOG.md").match(/^## \[(\d+)\./m))?.[1];
+      if (!(Number(major) < 3)) throw new Error(`the kit has lost ${LIST}, so its files cannot be compared`);
+      notes.push("this kit is older than 3.0.0 and has no file list to compare; update it");
     }
-    const r = spawnSync(process.execPath, [scriptPath], {
-      cwd: vendored,
+    const missing = [...(list?.keys() ?? [])].filter((f) => !isFile(path.join(vendored, f)));
+    const edited = [...(list ?? [])].filter(([f, print]) => f !== LIST && !missing.includes(f) && fingerprint(path.join(vendored, f)) !== print).map(([f]) => f);
+    const changed = [...new Set([...edited, ...neverPublished(vendored, list ?? [])])];
+    const some = (files) => `${files.slice(0, 10).join(", ")}${files.length > 10 ? ` and ${files.length - 10} more` : ""}`;
+    const repair = kind === "product" ? "the kit folder is read-only: move your own text into the product's documents, then run \"npx software-factory-all-in-one@latest update --in-place\"" : "run node scripts/build-manifest.mjs after a change";
+    if (missing.length) issues.push(`the kit has lost files: ${some(missing)} — ${repair}`);
+    if (changed.length) issues.push(`the kit's files were changed: ${some(changed)} — ${repair}`);
+    if (list && !missing.length && !changed.length) notes.push(`the kit is complete and unchanged (${list.size} files)`);
+  } catch (err) {
+    issues.push(`${err.message} — run "npx software-factory-all-in-one@latest update --in-place" in the product`);
+  }
+  for (const script of vendored === KIT ? ["check-forever-generic.mjs", "check-structure.mjs"] : []) {
+    const r = spawnSync(process.execPath, [path.join(KIT, "scripts", script)], {
+      cwd: KIT,
       encoding: "utf8",
     });
     if (r.status !== 0) {
@@ -197,6 +339,35 @@ function cmdDoctor(argv) {
   console.log("  ok");
 }
 
+/** For commands without options: "version --wrong" must not look like a success. */
+function refuseArguments(argv, command) {
+  if (argv.length) die(`${command} takes no arguments; got ${argv.join(" ")}. Try: sfaio help`);
+}
+
+/** The MCP server's own answer for one task, printed for an agent that has a shell but no MCP client. */
+function cmdRoute(argv) {
+  // After "--" everything is the task, also a word that starts with a dash.
+  const split = argv.indexOf("--");
+  const options = (split < 0 ? argv : argv.slice(0, split)).filter((a) => /^-\S*$/.test(a));
+  if (options.length) die(`unknown option ${options.join(", ")}; for a task that starts with a dash: sfaio route -- "<task>"`);
+  const task = argv.filter((_, i) => i !== split).join(" ").trim();
+  if (!task) die('route needs the task in plain words, for example: sfaio route "add a login page"');
+  const call = { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "factory_route_task", arguments: { task_description: task } } };
+  const r = spawnSync(process.execPath, [path.join(KIT, "mcp", "server.mjs")], { input: `${JSON.stringify(call)}\n`, encoding: "utf8" });
+  if (r.status !== 0) die(`the router did not answer: ${r.stderr || r.error?.message}`);
+  const { isError, content } = JSON.parse(r.stdout).result;
+  if (isError) die(content[0].text);
+  const { match, next, paths, also_if: alsoIf } = JSON.parse(content[0].text);
+  // Through npx this kit sits in npm's cache. A repository with the same kit gets the paths of its own copy.
+  const own = path.join(process.cwd(), KIT_DIR);
+  // Only when every document named here is there as this kit has it; the list alone does not show a lost or changed one.
+  const named = [LIST, ...paths.filter((p) => !p.in).map((p) => p.path), ...alsoIf.flatMap((row) => row.read).filter((p) => !p.endsWith("repository)")).map((p) => p.split(" § ")[0])];
+  const same = (f) => isFile(path.join(own, f)) && fingerprint(path.join(own, f)) === fingerprint(path.join(KIT, f));
+  const start = named.every(same) ? own : KIT;
+  const differs = start === KIT && KIT !== own && fs.existsSync(own) ? `\nThe copy in ${own} is another version or was changed, so these are not its paths; "sfaio doctor" there says what is wrong with it` : "";
+  console.log(`match: ${match}${paths.map((p) => `\n  ${p.path}${p.section ? `  (only the section "${p.section}")` : p.in ? "  (in your product's repository)" : p.token_estimate ? `  (~${p.token_estimate} tokens)` : ""}${p.always ? "  always" : ""}`).join("")}\nalso_if:\n${alsoIf.map((row) => `  if ${row.if}: ${row.read.join(", ")}`).join("\n")}\nPaths start at ${start}${differs}\n${next.replace("factory_get_guide's section argument", "a search for its heading")}`);
+}
+
 const argv = process.argv.slice(2);
 const cmd = argv[0];
 const rest = argv.slice(1);
@@ -206,7 +377,23 @@ if (!cmd || cmd === "help" || cmd === "-h" || cmd === "--help") {
   process.exit(0);
 }
 
+if (rest[0] === "--help" || rest[0] === "-h") {
+  usage();
+  process.exit(0);
+}
+
+if (cmd === "version" || cmd === "--version" || cmd === "-v") {
+  refuseArguments(rest, "version");
+  console.log(JSON.parse(fs.readFileSync(path.join(KIT, "package.json"), "utf8")).version);
+  process.exit(0);
+}
+
 if (cmd === "init") cmdInit(rest);
 else if (cmd === "update") cmdUpdate(rest);
-else if (cmd === "doctor") cmdDoctor(rest);
-else die(`unknown command "${cmd}" — try: sfaio help`);
+else if (cmd === "doctor") await cmdDoctor(rest);
+else if (cmd === "route") cmdRoute(rest);
+else if (cmd === "mcp") {
+  refuseArguments(rest, "mcp");
+  await import("../mcp/server.mjs");
+}
+else die(`unknown command "${cmd}". The commands are init, update, doctor, route, mcp, version and help; an option stands behind its command: sfaio update --in-place`);

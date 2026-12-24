@@ -27,14 +27,14 @@ Treat every item as a release gate for the actor in focus. Each line names its s
 | **Backups** | Offline (or immutable), encrypted backups of critical data; regularly test that they can be restored; keep "golden images" of critical systems. | [CISA #StopRansomware Guide](https://www.cisa.gov/stopransomware/ransomware-guide) |
 | **Prove it** | Threat-model each new trust boundary; test authorisation and tenant isolation; add the controls above to the product's `SECURITY.md` checklist. | [`threat-modeling.md`](threat-modeling.md) |
 
-**Encryption also changes the response.** Under the GDPR, notifying individuals of a high-risk breach is not required when the data was protected by measures that make it unintelligible to anyone not authorised to access it, for example state-of-the-art encryption or tokenisation ([EDPB Guidelines 9/2022](https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-92022-personal-data-breach-notification-under_en), on Art. 34(3)(a)). Strong encryption with a key that was not exposed is both prevention and damage limitation.
+**Encryption also changes the response.** Under the GDPR, notifying individuals of a high-risk breach is not required when the data was protected by measures that make it unintelligible to anyone not authorised to access it, for example state-of-the-art encryption or tokenisation ([EDPB Guidelines 9/2022](https://www.edpb.europa.eu/documents/guidelines/guidelines-92022-on-personal-data-breach-notification-under-gdpr_en), on Art. 34(3)(a)). Strong encryption with a key that was not exposed is both prevention and damage limitation.
 
 ## 2. Prepare — decide before anything happens
 
 NIST treats preparation as part of everyday risk management: GOVERN, IDENTIFY and PROTECT prevent some incidents and prepare for the rest, while DETECT, RESPOND and RECOVER handle them; lessons from every activity feed improvement ([NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final), April 2025). Before launch, the product records in `docs/SECURITY.md`:
 
 - **Who decides:** an incident lead, a deputy, the person who talks to regulators and users, and the qualified legal adviser to call. Contact details kept outside the systems that may be down.
-- **Which laws apply:** the breach-notice rule and deadline of every launch market, taken from the market pack and checked on the official text ([`markets.md`](markets.md)). Legal output stays a draft for a qualified lawyer.
+- **Which laws apply:** the breach-notice rule and deadline of every launch market, taken from the market pack and checked on the official text ([`markets.md`](markets.md)). These go in `docs/COMPLIANCE.md` (PD-04). Legal output stays a draft for a qualified lawyer.
 - **Processors:** each contract makes the processor notify you without undue delay when it becomes aware of a breach — under the GDPR it must do so without first assessing the risk itself (EDPB Guidelines 9/2022, on Art. 33(2)).
 - **A playbook** with the steps in § 3, exercised at least once before launch; NIST notes that procedures can be tested or exercised periodically and that playbooks give people actionable steps (SP 800-61 Rev. 3).
 - **A breach register** (see § 4).
@@ -65,7 +65,7 @@ Under the GDPR the controller documents **every** personal data breach — facts
 - [ ] Object-level and tenant authorisation tested on every read, write and export.
 - [ ] Logs free of tokens, passwords, keys, card data and sensitive personal data; security events alert a person.
 - [ ] Offline or immutable encrypted backups with a tested restore.
-- [ ] Roles, contacts, applicable breach-notice deadlines and processor duties recorded in `SECURITY.md`; playbook exercised once.
+- [ ] Roles, contacts and processor duties recorded in `SECURITY.md`, breach-notice duties per market in `COMPLIANCE.md`; playbook exercised once.
 - [ ] Breach register ready.
 
 ## Anti-patterns
@@ -84,7 +84,7 @@ Under the GDPR the controller documents **every** personal data breach — facts
 
 - NIST SP 800-61 Rev. 3, *Incident Response Recommendations and Considerations for Cybersecurity Risk Management* (April 2025): https://csrc.nist.gov/pubs/sp/800/61/r3/final
 - NIST Cybersecurity Framework 2.0 (CSWP 29, 2024-02-26): https://doi.org/10.6028/NIST.CSWP.29
-- EDPB Guidelines 9/2022 on personal data breach notification under GDPR, version 2.0 (2023-04-04), quoting GDPR Articles 33 and 34: https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-92022-personal-data-breach-notification-under_en
+- EDPB Guidelines 9/2022 on personal data breach notification under GDPR, version 2.0 (2023-04-04), quoting GDPR Articles 33 and 34: https://www.edpb.europa.eu/documents/guidelines/guidelines-92022-on-personal-data-breach-notification-under-gdpr_en
 - OWASP Top 10:2025: https://top10.owasp.org/2025/
 - OWASP Cheat Sheets — Secrets Management, Logging, Cryptographic Storage: https://cheatsheetseries.owasp.org/
 - CISA #StopRansomware Guide: https://www.cisa.gov/stopransomware/ransomware-guide

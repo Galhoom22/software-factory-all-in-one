@@ -49,7 +49,7 @@ First estimate — one senior full-stack engineer with AI assistance, **mileston
 | 4. Subscription stub | Plans/entitlements in code; billing provider optional later | 2–3 days |
 | 5. Hardening | Rate limits per tenant, export gates, backup/restore drill notes | 2–3 days |
 
-**Milestone 1 ≈ 3–5 weeks.** Adding recruitment + full reports + **production payroll for one country** (via a provider) is typically **another 4–8+ weeks**. A marketplace card in the **very low hundreds** of local currency cannot buy that product — skip or renegotiate scope and Milestones ([`../platforms/freelancer/`](../../platforms/freelancer/README.md)).
+**Milestone 1 ≈ 3–5 weeks.** Adding recruitment + full reports + **production payroll for one country** (via a provider) is typically **another 4–8+ weeks**. A marketplace card in the **very low hundreds** of local currency cannot buy that product — skip or renegotiate scope and Milestones ([`../../platforms/freelancer/`](../../platforms/freelancer/README.md)).
 
 ## Ready building blocks
 
@@ -73,7 +73,7 @@ First estimate — one senior full-stack engineer with AI assistance, **mileston
 - **Building payroll/tax rules in-house** — wrong pay, fines → provider per country.
 - **Tenant ID only when the developer remembers** — cross-company data leak → enforced scope + tests.
 - **Promising every FE tag on the card** — thrash → lock one FE and one BE.
-- **Starting unpaid before a funded Milestone** — fee and dispute risk → [`../platforms/freelancer/`](../../platforms/freelancer/README.md).
+- **Starting unpaid before a funded Milestone** — fee and dispute risk → [`../../platforms/freelancer/`](../../platforms/freelancer/README.md).
 
 ## Acceptance checklist
 

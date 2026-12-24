@@ -106,7 +106,7 @@ classDiagram
 
 ### Pseudocode
 
-```
+```text
 facade.export(id, "csv")
   template = templates.get(id)
   rows = query.fetch(id)

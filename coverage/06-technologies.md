@@ -129,6 +129,3 @@ Paths under `software-factory-all-in-one/technologies/`.
 | Add Laravel / Next.js | Create `technologies/<slug>/` from README template; pin official version |
 | A beta pack's vendor ships a stable line | Graduate it the same session: `technologies/README.md` § Beta packs and graduation |
 | Product still on older PHP / CSS / JS engines | Keep SRS pin; use pack as upgrade guide, not silent bump |
-
-
-

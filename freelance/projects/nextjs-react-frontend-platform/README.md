@@ -77,7 +77,7 @@ A first milestone of this shape takes about **5–8 working days**. A whole mult
 - **Screenshot-only portfolio** — listing asks for live links → use the platform portfolio with working demos.
 - **Ignoring RTL until the end** — layout bugs cost days → set `dir` and logical CSS from the shell.
 - **Pricing the quarter as if it were a full platform** — under-delivery or unpaid overtime → scope the cycle and backlog the rest.
-- **External links or off-platform contact in the proposal** — platform suspension risk → portfolio and on-platform messages only ([`../platforms/mostaql/`](../../platforms/mostaql/README.md)).
+- **External links or off-platform contact in the proposal** — platform suspension risk → portfolio and on-platform messages only ([`../../platforms/mostaql/`](../../platforms/mostaql/README.md)).
 
 ## Acceptance checklist
 

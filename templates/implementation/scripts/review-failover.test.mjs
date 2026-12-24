@@ -5,7 +5,7 @@
  * without calling live Claude or CodeRabbit APIs.
  */
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
@@ -22,6 +22,7 @@ import {
   REVIEW_STATUS,
   buildLocalClaudeArgs,
   combineSharedHeadStatusState,
+  computeMergeGateVerdict,
   detectClaudeOutcome,
   deduplicateFindings,
   evaluateFailover,
@@ -48,6 +49,11 @@ import {
   ownedCommitStatusMatches,
   parseTrustedDispatchPrNumber,
 } from "./review-failover.mjs";
+
+// Every run has its own lock folder, so two runs on one machine never wait for each other.
+const runLockDir = fs.mkdtempSync(path.join(os.tmpdir(), "rf-run-locks-"));
+process.env.REVIEW_FAILOVER_LOCK_DIR = runLockDir;
+test.after(() => fs.rmSync(runLockDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
 
 const SHA_A = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
 const SHA_B = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
@@ -358,6 +364,17 @@ test("Security invariants: no --bare in OAuth local CLI args, read-only disallow
   const redacted = redactSecrets(`auth ${fakeGh} and ${fakeAnt}`);
   assert.ok(!redacted.includes(fakeGh));
   assert.ok(!redacted.includes(fakeAnt));
+  assert.equal(redacted, "auth [REDACTED] and [REDACTED]");
+  for (const token of [["ghs", "123456", "eyJhbGciOi.eyJpc3Mi_x.c2ln-bmF0"].join("_"), ["sk", "proj", "C".repeat(20)].join("-")]) assert.equal(redactSecrets(`with ${token} in it`), "with [REDACTED] in it");
+  assert.equal(redactSecrets("GITHUB_TOKEN=secretvalue Authorization: Bearer abc"), "GITHUB_TOKEN=[REDACTED] Authorization: Bearer [REDACTED]");
+
+  // A misspelled or cut-off option stops before anything runs.
+  const script = fileURLToPath(new URL("./review-failover.mjs", import.meta.url));
+  for (const [flags, says] of [[["--dryrun"], /unknown option --dryrun/], [["constructor"], /unknown option constructor/], [["--mode", "sanitize-execution", "--execution-file", "toString"], /existing --execution-file/], [["--mode", "sanitize-execution", "--execution-file", "run.json", "--sanitized-output"], /--sanitized-output needs a value/], [["--repo", "--pr", "1"], /--repo needs a value/]]) {
+    const refused = spawnSync(process.execPath, [script, ...flags], { encoding: "utf8" });
+    assert.equal(refused.status, 2);
+    assert.match(refused.stderr, says);
+  }
 
   const snap = baseSnapshot({
     checkRuns: [{ name: "CodeRabbit", app: CR_APP, head_sha: SHA_A, status: "completed", conclusion: "neutral", output: { title: "Review rate limited" } }],
@@ -544,6 +561,10 @@ test("CLI integration via HTTP mock GitHub API exercises pagination, commit stat
     assert.equal(postedComments.length, 1);
     openPulls = [{ number: 7, state: "open", draft: false, head: { sha: SHA_A, repo: { id: 1 } }, base: { repo: { id: 1 } } }];
 
+    // A clean review whose exit code nobody recorded does not pass.
+    const unknownExit = await runCli(["--mode", "finalize-fallback", "--dry-run", "--repo", "org/app", "--pr", "7", "--head-sha", SHA_A, "--execution-file", execPass], { GITHUB_API_URL: apiUrl, GITHUB_TOKEN: "test-tok" });
+    assert.equal(unknownExit.status, 1);
+
     // Rerunning finalize-fallback patches the owned comment on page 2 rather than posting a duplicate comment.
     const blockedRun = await runCli(["--mode", "finalize-fallback", "--repo", "org/app", "--pr", "7", "--head-sha", SHA_A, "--execution-file", execQuota], {
       GITHUB_API_URL: apiUrl,
@@ -700,7 +721,7 @@ test("CLI integration via HTTP mock GitHub API exercises pagination, commit stat
     assert.equal(evilLinkRun.status, 1);
     assert.match(evilLinkRun.stderr, /Refusing external GitHub pagination target/);
   } finally {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
+    fs.rmSync(tmpDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
     server.closeAllConnections?.();
     server.close();
   }
@@ -932,6 +953,10 @@ test("CodeRabbit review fixes: untrusted markers ignored, walkthrough phrasing s
   );
   assert.equal(droppedFindings.ok, false);
   assert.equal(droppedFindings.status, REVIEW_STATUS.BLOCKED);
+
+  // A finding of any severity keeps the gate closed.
+  for (const severity of ["critical", "info"]) assert.equal(computeMergeGateVerdict(REVIEW_STATUS.PASSED, [{ severity }]).mergeEligible, false);
+  assert.equal(computeMergeGateVerdict(REVIEW_STATUS.PASSED).mergeEligible, true);
 
   // 7. recoverBlocked allows rerunning previously BLOCKED SHA (e.g. post-renewal workflow_dispatch) while normal duplicates preserve BLOCKED.
   const blockedMarker = formatFailoverStateMarker({
@@ -1294,6 +1319,26 @@ test("PR #93 review fixes: bot identity, observation clock, clean verdict, bundl
   }, { lockDir, timeoutMs: 2_000 });
   assert.equal(fs.existsSync(lockPathFor(swapKey)), true);
 
+  // Windows refuses a name that is still being deleted: wait for it, but never past the deadline.
+  const realLink = fs.linkSync;
+  let refusals = 0;
+  try {
+    fs.linkSync = (...args) => {
+      if (refusals++ < 2) throw Object.assign(new Error("operation not permitted"), { code: "EPERM" });
+      return realLink(...args);
+    };
+    assert.equal(await withShaPublishLock("refused-twice", async () => "ran", { lockDir, timeoutMs: 2_000, pollMs: 5 }), "ran");
+    fs.linkSync = () => {
+      throw Object.assign(new Error("operation not permitted"), { code: "EPERM" });
+    };
+    await assert.rejects(
+      () => withShaPublishLock("always-refused", async () => {}, { lockDir, timeoutMs: 80, pollMs: 20 }),
+      (err) => /Timed out waiting/.test(err.message) && err.cause?.code === "EPERM",
+    );
+  } finally {
+    fs.linkSync = realLink;
+  }
+
   const passedSnap = baseSnapshot({
     checkRuns: [{ name: "CodeRabbit", app: { slug: "coderabbitai" }, head_sha: SHA_A, status: "completed", conclusion: "success", output: { title: "Review completed" }, completed_at: "2026-12-04T10:01:00Z" }],
   });
@@ -1303,7 +1348,7 @@ test("PR #93 review fixes: bot identity, observation clock, clean verdict, bundl
   assert.equal(aggregate.status, REVIEW_STATUS.PASSED);
   assert.equal(aggregate.gate.mergeEligible, true);
   assert.equal(aggregate.mergeEligible, false);
-  fs.rmSync(lockDir, { recursive: true, force: true });
+  fs.rmSync(lockDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
 });
 
 test("dispatch publication resolves the run title when the handoff bundle is missing", async () => {
@@ -1389,7 +1434,7 @@ test("dispatch publication resolves the run title when the handoff bundle is mis
     assert.match(published.stderr, /evaluated head SHA is unavailable|not publishing a terminal verdict/);
     assert.equal(writes.length, 0);
   } finally {
-    fs.rmSync(bundleDir, { recursive: true, force: true });
+    fs.rmSync(bundleDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
     server.closeAllConnections?.();
     server.close();
   }
@@ -1542,6 +1587,10 @@ test("PR #95 review fixes: shared evidence, final section, sibling block, invent
   assert.match(publishYml, /needs\.resolve-lock\.outputs\.lock_key/);
   assert.match(publishYml, /--publish-lock-sha/);
   assert.match(reviewYml, /git merge-base/);
+  // The plugin runs beside the token, so it comes from a fixed commit and never from a live marketplace.
+  assert.match(reviewYml, /repository: anthropics\/claude-plugins-official\n +ref: [0-9a-f]{40} /);
+  assert.match(reviewYml, /--plugin-dir \$\{\{ github\.workspace \}\}\/\.review-failover-plugin\/plugins\/code-review/);
+  assert.doesNotMatch(reviewYml, /^ *plugin_marketplaces:|^ *plugins:/m);
   assert.match(reviewYml, /sanitize-execution/);
   assert.match(reviewYml, /\.review-failover-sanitized-execution\.json/);
   const sanitizedAt = reviewYml.indexOf("path: .review-failover-sanitized-execution.json");
@@ -1634,7 +1683,7 @@ test("dispatch publication does not attach an unknown or moved SHA to the live h
     assert.doesNotMatch(lockMismatch.stderr, /does not match the live head/);
     assert.equal(writes.length, 0);
   } finally {
-    fs.rmSync(bundleDir, { recursive: true, force: true });
+    fs.rmSync(bundleDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
     server.closeAllConnections?.();
     server.close();
   }
@@ -1778,7 +1827,7 @@ test("a sibling pending primary is not terminal-blocked, and the previous head i
     assert.equal(former.some((entry) => entry.body.state === "success" && /Reconciled success/.test(entry.body.description)), true);
     assert.equal(recompute.status, 0, recompute.stderr);
   } finally {
-    fs.rmSync(bundleDir, { recursive: true, force: true });
+    fs.rmSync(bundleDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
     server.closeAllConnections?.();
     server.close();
   }
@@ -1891,68 +1940,70 @@ test("PR #96 review fixes: shared no-files, contradictory final, unfinished JSON
   assert.equal(sanitized.includes("SECRET_TOKEN"), false);
   assert.equal(sanitized.includes("supersecretvalue"), false);
   assert.equal(detectClaudeOutcome({ exitCode: 0, rawJson: sanitized }, SHA_A, {}).status, REVIEW_STATUS.PASSED);
+  const bare = JSON.stringify({ subtype: "success", is_error: false, result: "No issues found. Checked for bugs and CLAUDE.md compliance." });
+  assert.equal(detectClaudeOutcome({ exitCode: 0, rawJson: sanitizeClaudeExecutionPayload(bare) }, SHA_A, {}).status, REVIEW_STATUS.PASSED);
   const limited = sanitizeClaudeExecutionPayload(JSON.stringify([
     { type: "result", subtype: "error", is_error: true, result: "hit your session limit while reading sk-ant-secretvalue" },
   ]));
   assert.equal(limited.includes("sk-ant"), false);
   assert.equal(detectClaudeOutcome({ exitCode: 1, rawJson: limited }, SHA_A, {}).reason, "claude_usage_exhausted");
 
-  const olderFailure = baseSnapshot({
-    statuses: [{ context: "CodeRabbit", state: "failure", description: "Review failed", created_at: "2026-12-04T10:00:00Z", updated_at: "2026-12-04T10:00:00Z", creator: { login: "coderabbitai[bot]", type: "Bot" } }],
-    checkRuns: [{ name: "CodeRabbit", app: CR_APP, head_sha: SHA_A, status: "completed", conclusion: "success", completed_at: "2026-12-04T10:10:00Z", output: { title: "Review completed" } }],
-  });
-  assert.equal(inspectCodeRabbitStatus(olderFailure, { expectedHeadSha: SHA_A }).state, CODERABBIT_STATES.PASSED);
-  const newerFailure = baseSnapshot({
-    statuses: [{ context: "CodeRabbit", state: "failure", description: "Review failed", created_at: "2026-12-04T10:10:00Z", updated_at: "2026-12-04T10:10:00Z", creator: { login: "coderabbitai[bot]", type: "Bot" } }],
-    checkRuns: [{ name: "CodeRabbit", app: CR_APP, head_sha: SHA_A, status: "completed", conclusion: "success", completed_at: "2026-12-04T10:00:00Z", output: { title: "Review completed" } }],
-  });
-  assert.equal(inspectCodeRabbitStatus(newerFailure, { expectedHeadSha: SHA_A }).state, CODERABBIT_STATES.PROVIDER_FAILURE);
-  const unstampedFailure = baseSnapshot({
-    statuses: [{ context: "CodeRabbit", state: "failure", description: "Review failed", creator: { login: "coderabbitai[bot]", type: "Bot" } }],
-    checkRuns: [{ name: "CodeRabbit", app: CR_APP, head_sha: SHA_A, status: "completed", conclusion: "success", completed_at: "2026-12-04T10:10:00Z", output: { title: "Review completed" } }],
-  });
-  assert.equal(inspectCodeRabbitStatus(unstampedFailure, { expectedHeadSha: SHA_A }).state, CODERABBIT_STATES.PROVIDER_FAILURE);
-
-  const emptyChanges = parseCodeRabbitFindings(baseSnapshot({
-    reviews: [{ user: { login: "coderabbitai[bot]", type: "Bot" }, commit_id: SHA_A, state: "CHANGES_REQUESTED", body: "" }],
-  }), SHA_A);
-  assert.equal(emptyChanges.length, 1);
-  const emptyComment = parseCodeRabbitFindings(baseSnapshot({
-    reviews: [{ user: { login: "coderabbitai[bot]", type: "Bot" }, commit_id: SHA_A, state: "COMMENTED", body: "" }],
-  }), SHA_A);
-  assert.equal(emptyComment.length, 0);
-
-  const incompleteSanitized = sanitizeClaudeExecutionPayload(JSON.stringify([
-    { type: "result", subtype: "success", is_error: false, result: `${JSON.stringify({ verdict: "passed", findings: [] })}\nunable to review the diff` },
-  ]));
-  assert.equal(detectClaudeOutcome({ exitCode: 0, rawJson: incompleteSanitized }, SHA_A, {}).status, REVIEW_STATUS.BLOCKED);
-  const cleanStructured = sanitizeClaudeExecutionPayload(JSON.stringify([
-    { type: "result", subtype: "success", is_error: false, result: JSON.stringify({ verdict: "passed", findings: [] }) },
-  ]));
-  assert.equal(detectClaudeOutcome({ exitCode: 0, rawJson: cleanStructured }, SHA_A, {}).status, REVIEW_STATUS.PASSED);
-  const otherHead = "c".repeat(40);
-  const keptHead = sanitizeClaudeExecutionPayload(JSON.stringify([
-    { type: "result", subtype: "success", is_error: false, result: JSON.stringify({ verdict: "changes_requested", findings: [{ severity: "high", confidence: "high", file: "src/app.js", line: 4, headSha: otherHead, explanation: "Missing null check" }] }) },
-  ]));
-  assert.equal(keptHead.includes(otherHead), true);
-  assert.equal(detectClaudeOutcome({ exitCode: 0, rawJson: keptHead }, SHA_A, {}).status, REVIEW_STATUS.BLOCKED);
-  const proseSanitized = sanitizeClaudeExecutionPayload(JSON.stringify([
-    { type: "result", subtype: "success", is_error: false, result: "### High\nFile: `src/app.js:4`\nMissing null check" },
-  ]));
-  assert.equal(detectClaudeOutcome({ exitCode: 0, rawJson: proseSanitized }, SHA_A, {}).status, REVIEW_STATUS.CHANGES_REQUESTED);
-
-  const republished = evaluateFailover({
-    snapshot: baseSnapshot({
-      checkRuns: [{ name: "CodeRabbit", app: CR_APP, head_sha: SHA_A, status: "completed", conclusion: "success", output: { title: "Review completed" } }],
-      comments: primaryComment,
-      reviewComments: [{ user: { login: "coderabbitai[bot]", type: "Bot" }, commit_id: SHA_A, path: "src/app.js", line: 4, body: "bug: missing check" }],
-    }),
-    priorState: parseFailoverStateMarker(primaryComment),
-    options: { expectedHeadSha: SHA_A, forceReevaluate: true },
-  });
-  assert.equal(republished.action, "COMPLETE_PRIMARY");
-  assert.equal(republished.status, REVIEW_STATUS.CHANGES_REQUESTED);
-
+  const olderFailure = baseSnapshot({
+    statuses: [{ context: "CodeRabbit", state: "failure", description: "Review failed", created_at: "2026-12-04T10:00:00Z", updated_at: "2026-12-04T10:00:00Z", creator: { login: "coderabbitai[bot]", type: "Bot" } }],
+    checkRuns: [{ name: "CodeRabbit", app: CR_APP, head_sha: SHA_A, status: "completed", conclusion: "success", completed_at: "2026-12-04T10:10:00Z", output: { title: "Review completed" } }],
+  });
+  assert.equal(inspectCodeRabbitStatus(olderFailure, { expectedHeadSha: SHA_A }).state, CODERABBIT_STATES.PASSED);
+  const newerFailure = baseSnapshot({
+    statuses: [{ context: "CodeRabbit", state: "failure", description: "Review failed", created_at: "2026-12-04T10:10:00Z", updated_at: "2026-12-04T10:10:00Z", creator: { login: "coderabbitai[bot]", type: "Bot" } }],
+    checkRuns: [{ name: "CodeRabbit", app: CR_APP, head_sha: SHA_A, status: "completed", conclusion: "success", completed_at: "2026-12-04T10:00:00Z", output: { title: "Review completed" } }],
+  });
+  assert.equal(inspectCodeRabbitStatus(newerFailure, { expectedHeadSha: SHA_A }).state, CODERABBIT_STATES.PROVIDER_FAILURE);
+  const unstampedFailure = baseSnapshot({
+    statuses: [{ context: "CodeRabbit", state: "failure", description: "Review failed", creator: { login: "coderabbitai[bot]", type: "Bot" } }],
+    checkRuns: [{ name: "CodeRabbit", app: CR_APP, head_sha: SHA_A, status: "completed", conclusion: "success", completed_at: "2026-12-04T10:10:00Z", output: { title: "Review completed" } }],
+  });
+  assert.equal(inspectCodeRabbitStatus(unstampedFailure, { expectedHeadSha: SHA_A }).state, CODERABBIT_STATES.PROVIDER_FAILURE);
+
+  const emptyChanges = parseCodeRabbitFindings(baseSnapshot({
+    reviews: [{ user: { login: "coderabbitai[bot]", type: "Bot" }, commit_id: SHA_A, state: "CHANGES_REQUESTED", body: "" }],
+  }), SHA_A);
+  assert.equal(emptyChanges.length, 1);
+  const emptyComment = parseCodeRabbitFindings(baseSnapshot({
+    reviews: [{ user: { login: "coderabbitai[bot]", type: "Bot" }, commit_id: SHA_A, state: "COMMENTED", body: "" }],
+  }), SHA_A);
+  assert.equal(emptyComment.length, 0);
+
+  const incompleteSanitized = sanitizeClaudeExecutionPayload(JSON.stringify([
+    { type: "result", subtype: "success", is_error: false, result: `${JSON.stringify({ verdict: "passed", findings: [] })}\nunable to review the diff` },
+  ]));
+  assert.equal(detectClaudeOutcome({ exitCode: 0, rawJson: incompleteSanitized }, SHA_A, {}).status, REVIEW_STATUS.BLOCKED);
+  const cleanStructured = sanitizeClaudeExecutionPayload(JSON.stringify([
+    { type: "result", subtype: "success", is_error: false, result: JSON.stringify({ verdict: "passed", findings: [] }) },
+  ]));
+  assert.equal(detectClaudeOutcome({ exitCode: 0, rawJson: cleanStructured }, SHA_A, {}).status, REVIEW_STATUS.PASSED);
+  const otherHead = "c".repeat(40);
+  const keptHead = sanitizeClaudeExecutionPayload(JSON.stringify([
+    { type: "result", subtype: "success", is_error: false, result: JSON.stringify({ verdict: "changes_requested", findings: [{ severity: "high", confidence: "high", file: "src/app.js", line: 4, headSha: otherHead, explanation: "Missing null check" }] }) },
+  ]));
+  assert.equal(keptHead.includes(otherHead), true);
+  assert.equal(detectClaudeOutcome({ exitCode: 0, rawJson: keptHead }, SHA_A, {}).status, REVIEW_STATUS.BLOCKED);
+  const proseSanitized = sanitizeClaudeExecutionPayload(JSON.stringify([
+    { type: "result", subtype: "success", is_error: false, result: "### High\nFile: `src/app.js:4`\nMissing null check" },
+  ]));
+  assert.equal(detectClaudeOutcome({ exitCode: 0, rawJson: proseSanitized }, SHA_A, {}).status, REVIEW_STATUS.CHANGES_REQUESTED);
+
+  const republished = evaluateFailover({
+    snapshot: baseSnapshot({
+      checkRuns: [{ name: "CodeRabbit", app: CR_APP, head_sha: SHA_A, status: "completed", conclusion: "success", output: { title: "Review completed" } }],
+      comments: primaryComment,
+      reviewComments: [{ user: { login: "coderabbitai[bot]", type: "Bot" }, commit_id: SHA_A, path: "src/app.js", line: 4, body: "bug: missing check" }],
+    }),
+    priorState: parseFailoverStateMarker(primaryComment),
+    options: { expectedHeadSha: SHA_A, forceReevaluate: true },
+  });
+  assert.equal(republished.action, "COMPLETE_PRIMARY");
+  assert.equal(republished.status, REVIEW_STATUS.CHANGES_REQUESTED);
+
 
   const scriptDir = path.dirname(fileURLToPath(import.meta.url));
   const productRoot = fs.mkdtempSync(path.join(os.tmpdir(), "rf-actions-"));
@@ -1963,11 +2014,11 @@ test("PR #96 review fixes: shared no-files, contradictory final, unfinished JSON
   fs.writeFileSync(path.join(productWorkflows, "review-failover.yml"), "name: AI Review Failover\n");
   fs.writeFileSync(path.join(productWorkflows, "review-failover-publish.yml"), "name: AI Review Failover Publish\n");
   try {
-    assert.equal(resolveReviewFailoverActionsDir(productScripts), productWorkflows);
+    assert.equal(resolveReviewFailoverActionsDir(productScripts, {}), productWorkflows);
     assert.equal(resolveReviewFailoverActionsDir(scriptDir, { REVIEW_FAILOVER_ACTIONS_DIR: productWorkflows }), productWorkflows);
-    assert.equal(path.basename(resolveReviewFailoverActionsDir(scriptDir)), "github-actions");
+    assert.ok(["github-actions", "workflows"].includes(path.basename(resolveReviewFailoverActionsDir(scriptDir, {})))); // in the kit, or installed in a repository
   } finally {
-    fs.rmSync(productRoot, { recursive: true, force: true });
+    fs.rmSync(productRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   }
 });
 
@@ -2007,7 +2058,7 @@ test("dead-owner reclaim does not let a second waiter delete the replacement loc
     assert.equal(first.status, 0, first.err);
     assert.equal(second.status, 0, second.err);
   } finally {
-    fs.rmSync(lockDir, { recursive: true, force: true });
+    fs.rmSync(lockDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   }
 });
 test("PR #96 races: former-head reread excludes forks, and a stale run rolls back its marker", async () => {
@@ -2213,80 +2264,80 @@ test("PR #96 races: former-head reread excludes forks, and a stale run rolls bac
       "--workflow-run-pr-number", "7",
       "--publish-lock-sha", SHA_B,
     ]);
-    const duringPublish = formerWrites.filter((entry) => entry.url === `/repos/org/app/statuses/${SHA_A}`);
-    assert.equal(former.status, 0, former.stderr);
-    assert.equal(duringPublish.length, 0);
-    const reconciled = await publish(formerServer, [
-      "--mode", "recompute-former-head",
-      "--repo", "org/app",
-      "--pr", "7",
-      "--head-sha", SHA_A,
-      "--publish-lock-sha", SHA_A,
-    ]);
-    const formerStatuses = formerWrites.filter((entry) => entry.url === `/repos/org/app/statuses/${SHA_A}`);
-    assert.equal(reconciled.status, 0, reconciled.stderr);
-    assert.equal(formerStatuses[0]?.body?.state, "success");
-    assert.equal(formerStatuses.at(-1)?.body?.state, "pending");
-    assert.ok(formerStatuses.length >= 2);
-
-    const pendingWrites = [];
-    const pendingServer = http.createServer((req, res) => {
-      let body = "";
-      req.on("data", (chunk) => {
-        body += chunk;
-      });
-      req.on("end", () => {
-        res.setHeader("Content-Type", "application/json");
-        const url = req.url || "";
-        if (req.method === "POST") {
-          pendingWrites.push(JSON.parse(body));
-          res.end(JSON.stringify({ id: pendingWrites.length }));
-          return;
-        }
-        if (url === "/user") {
-          res.statusCode = 403;
-          res.end("{}");
-          return;
-        }
-        if (url === "/repos/org/app/actions/workflows/review-failover.yml") {
-          res.end(JSON.stringify({ id: 42, path: TRUSTED_FAILOVER_WORKFLOW_PATH }));
-          return;
-        }
-        if (url.startsWith("/repos/org/app/pulls?")) {
-          res.end(JSON.stringify([sameRepo(8, SHA_A)]));
-          return;
-        }
-        if (url === "/repos/org/app/pulls/8") {
-          res.end(JSON.stringify(sameRepo(8, SHA_A)));
-          return;
-        }
-        if (url.includes("/issues/8/comments")) {
-          res.end(JSON.stringify([{ id: 8, user: { login: "github-actions[bot]" }, created_at: "2026-12-04T10:05:00Z", body: passedMarker }]));
-          return;
-        }
-        if (url.includes("/commits/") && url.includes("/statuses")) {
-          res.end(JSON.stringify([{ context: FAILOVER_CHECK_NAME, state: "pending", created_at: "2099-01-01T00:00:00Z", updated_at: "2099-01-01T00:00:00Z" }]));
-          return;
-        }
-        res.end("[]");
-      });
-    });
-    await new Promise((resolve) => pendingServer.listen(0, "127.0.0.1", resolve));
-    try {
-      const guarded = await publish(pendingServer, [
-        "--mode", "recompute-former-head",
-        "--repo", "org/app",
-        "--pr", "8",
-        "--head-sha", SHA_A,
-        "--publish-lock-sha", SHA_A,
-      ]);
-      assert.equal(guarded.status, 0, guarded.stderr);
-      assert.ok(pendingWrites.length >= 1);
-      assert.equal(pendingWrites.every((entry) => entry.state === "pending"), true);
-    } finally {
-      pendingServer.closeAllConnections?.();
-      pendingServer.close();
-    }
+    const duringPublish = formerWrites.filter((entry) => entry.url === `/repos/org/app/statuses/${SHA_A}`);
+    assert.equal(former.status, 0, former.stderr);
+    assert.equal(duringPublish.length, 0);
+    const reconciled = await publish(formerServer, [
+      "--mode", "recompute-former-head",
+      "--repo", "org/app",
+      "--pr", "7",
+      "--head-sha", SHA_A,
+      "--publish-lock-sha", SHA_A,
+    ]);
+    const formerStatuses = formerWrites.filter((entry) => entry.url === `/repos/org/app/statuses/${SHA_A}`);
+    assert.equal(reconciled.status, 0, reconciled.stderr);
+    assert.equal(formerStatuses[0]?.body?.state, "success");
+    assert.equal(formerStatuses.at(-1)?.body?.state, "pending");
+    assert.ok(formerStatuses.length >= 2);
+
+    const pendingWrites = [];
+    const pendingServer = http.createServer((req, res) => {
+      let body = "";
+      req.on("data", (chunk) => {
+        body += chunk;
+      });
+      req.on("end", () => {
+        res.setHeader("Content-Type", "application/json");
+        const url = req.url || "";
+        if (req.method === "POST") {
+          pendingWrites.push(JSON.parse(body));
+          res.end(JSON.stringify({ id: pendingWrites.length }));
+          return;
+        }
+        if (url === "/user") {
+          res.statusCode = 403;
+          res.end("{}");
+          return;
+        }
+        if (url === "/repos/org/app/actions/workflows/review-failover.yml") {
+          res.end(JSON.stringify({ id: 42, path: TRUSTED_FAILOVER_WORKFLOW_PATH }));
+          return;
+        }
+        if (url.startsWith("/repos/org/app/pulls?")) {
+          res.end(JSON.stringify([sameRepo(8, SHA_A)]));
+          return;
+        }
+        if (url === "/repos/org/app/pulls/8") {
+          res.end(JSON.stringify(sameRepo(8, SHA_A)));
+          return;
+        }
+        if (url.includes("/issues/8/comments")) {
+          res.end(JSON.stringify([{ id: 8, user: { login: "github-actions[bot]" }, created_at: "2026-12-04T10:05:00Z", body: passedMarker }]));
+          return;
+        }
+        if (url.includes("/commits/") && url.includes("/statuses")) {
+          res.end(JSON.stringify([{ context: FAILOVER_CHECK_NAME, state: "pending", created_at: "2099-01-01T00:00:00Z", updated_at: "2099-01-01T00:00:00Z" }]));
+          return;
+        }
+        res.end("[]");
+      });
+    });
+    await new Promise((resolve) => pendingServer.listen(0, "127.0.0.1", resolve));
+    try {
+      const guarded = await publish(pendingServer, [
+        "--mode", "recompute-former-head",
+        "--repo", "org/app",
+        "--pr", "8",
+        "--head-sha", SHA_A,
+        "--publish-lock-sha", SHA_A,
+      ]);
+      assert.equal(guarded.status, 0, guarded.stderr);
+      assert.ok(pendingWrites.length >= 1);
+      assert.equal(pendingWrites.every((entry) => entry.state === "pending"), true);
+    } finally {
+      pendingServer.closeAllConnections?.();
+      pendingServer.close();
+    }
 
 
     const stale = await publish(markerServer, [
@@ -2303,7 +2354,7 @@ test("PR #96 races: former-head reread excludes forks, and a stale run rolls bac
     assert.match(markerEdits[0].body.body, /PASSED/);
     assert.equal(markerEdits.at(-1).body.body, blockedMarker);
   } finally {
-    fs.rmSync(bundleDir, { recursive: true, force: true });
+    fs.rmSync(bundleDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
     formerServer.closeAllConnections?.();
     markerServer.closeAllConnections?.();
     formerServer.close();

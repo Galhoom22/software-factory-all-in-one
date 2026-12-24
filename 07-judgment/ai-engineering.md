@@ -47,7 +47,6 @@ Run before coding and again before Done:
 12. **Cost & routing** — Task-appropriate model; cache stable prefixes when supported; do not max effort on every call.
 13. **Evidence** — Link golden-set run or assert smoke + admission path proof (or honest N/A for pure classical day).
 
-
 ## Provider modes, schemas, time, and locale evals
 
 Absorbs forever-generic craft from [amElnagdy/curaloom-hackathon](https://github.com/amElnagdy/curaloom-hackathon) (hackathon AI course coach with live/record/replay demos; checked 2026-12-05). Do **not** vendor the app, its Muse wiring, or fixture dumps.
@@ -162,4 +161,4 @@ Sources: Gemini API [model deprecations](https://aistudio.google.com/docs/deprec
 
 - Method: [`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md) · [`04-FEATURE_SDLC.md`](../04-FEATURE_SDLC.md)  
 - Patterns: [`ai-system-design.md`](ai-system-design.md) · product `docs/AI.md`  
-- Optional human reading: [Agentic SDLC — deterministic/probabilistic boundary](https://danielmeppiel.github.io/agentic-sdlc-handbook/handbook/ch16-deterministic-probabilistic-boundary.html); [Chip Huyen — Agents](https://huyenchip.com/2025/01/07/agents.html); GenAIOps eval practice (Microsoft Learn / industry) — re-verify; do not copy vendor trees into the repo.
+- Further reading: [Anthropic — building effective agents](https://www.anthropic.com/engineering/building-effective-agents) (start with the simplest design; fixed workflows for well-defined tasks, agents where flexibility is needed; checked 2026-12-24).

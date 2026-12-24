@@ -5,6 +5,7 @@ A figure earns its place when it makes a reader understand a mechanism faster th
 **When this applies:** a doc, article, landing page, onboarding step or handout must explain how a system, rule, algorithm or device works; someone asks for a diagram, an illustration, an interactive explainer, or an SVG, canvas or WebGL visual.
 
 **When it does not apply:**
+
 - a chart of data: follow the tables and charts checks in the product's `PRE-DELIVERY-UX.md`;
 - a picture of the product's own interface: use a real screenshot ([`03-PROTOTYPE.md`](../03-PROTOTYPE.md) § Landing Page). An invented screen is never an illustration;
 - decoration. If the page explains just as well with the figure removed, remove it.

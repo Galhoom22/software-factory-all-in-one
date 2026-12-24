@@ -22,9 +22,9 @@ Every page, component, endpoint, and job must satisfy this file and [`COMPLIANCE
 | SR-02 | Never return or change a record without checking that it belongs to the signed-in user. |
 | SR-03 | Never put a secret in code, the repository, the frontend bundle, or logs. |
 | SR-04 | Never send personal data to third parties (AI providers, analytics, logs) beyond what the user consented to. |
-| SR-05 | Never render user or external text as HTML; no `dangerouslySetInnerHTML`, `eval`, `new Function`, or `javascript:` URLs. |
+| SR-05 | Never render user or external text as HTML; no `dangerouslySetInnerHTML` (one exception: the product's own JSON-LD, [`frontend/SEO.md`](frontend/SEO.md)), `eval`, `new Function`, or `javascript:` URLs. |
 | SR-06 | Never build SQL, shell commands, file paths, or URLs by joining untrusted strings. |
-| SR-07 | Never store or process card data; payments stay on the provider's hosted page. |
+| SR-07 | Never store or process card data; the buyer pays on the provider's hosted page (any exception: § 12). |
 | SR-08 | Never show internal details to users: no stack traces, SQL, file paths, or debug pages in production. |
 | SR-09 | Never add a dependency, script, font, or service without review. |
 | SR-10 | Never disable a security control (CSRF, CSP, rate limit, HTTPS, signature check) to make a feature work. |
@@ -123,13 +123,13 @@ Upload parsing for AI ingest also follows §6 (content type by bytes, size caps 
 
 ## 12. Payments and Webhooks (WH)
 
-*Optional — delete this section if the product takes no payments.* Card data never touches product servers (`SR-07`). Prefer the provider's hosted checkout or Elements to keep raw card numbers off product systems and reduce PCI DSS scope; the page that embeds them stays in scope, so confirm the applicable requirements with the acquirer. Judgment: factory [`07-judgment/payments.md`](../software-factory-all-in-one/07-judgment/payments.md).
+*Optional — delete this section if the product takes no payments.* Card data never touches product servers (`SR-07`). The default is the provider's hosted checkout page, which keeps raw card numbers and most PCI DSS scope off the product. The provider's embedded fields (for example Elements) are allowed only with an accepted decision in `DECISIONS.md` that names the reason, the PCI DSS requirements the acquirer confirmed for the page that embeds them, and the changed `SR-07` and `RL-03`. Judgment: factory [`07-judgment/payments.md`](../software-factory-all-in-one/07-judgment/payments.md).
 
 | ID | Rule | Owner |
 |----|------|-------|
 | WH-01 | Never store, log, or transmit raw card numbers, CVCs, or full PANs; only provider tokens / last-four metadata the API returns as safe. | Both |
 | WH-02 | Verify every webhook (or event destination) signature; reject missing or invalid signatures fail-closed. | BE |
-| WH-03 | Process each provider event at most once (persist event id); tolerate duplicates, delays, and out-of-order delivery. | BE |
+| WH-03 | Process each provider event at most once (persist event id), and grant each payment at most once (key the grant to the payment or entitlement operation: two events can describe one payment); tolerate duplicates, delays, and out-of-order delivery. | BE |
 | WH-04 | Grant, change, or revoke paid entitlement only from verified provider events (or an equivalent server-side confirm) — never from a browser success redirect or client "paid" flag alone. | BE |
 | WH-05 | Secret API keys and webhook signing secrets stay server-side; publishable keys only in the browser; rotate before first live charge. | BE |
 | WH-06 | New integrations use current Checkout Session / Payment Intent / Setup Intent patterns (or the provider's current equivalent); do not introduce deprecated Sources / Charges-first / Tokens flows for new work. | Both |
@@ -170,7 +170,7 @@ Method and sources: factory [`07-judgment/data-protection.md`](../software-facto
 | DP-03 | Every read, write and export checks object-level and tenant authorisation; admin and console access uses multi-factor authentication. | BE |
 | DP-04 | Backups are encrypted and offline or immutable, and a restore is tested before launch and on a schedule. | BE |
 | DP-05 | Breach roles and contacts: incident lead {{INCIDENT_LEAD}}, deputy {{DEPUTY}}, regulator and user communication {{COMMS_OWNER}}, legal adviser {{LEGAL_CONTACT}} — kept outside the product's own systems. | Both |
-| DP-06 | Breach-notice duties per launch market: {{MARKET}} — notify {{AUTHORITY}} within {{DEADLINE}}; tell affected people when {{CONDITION}}. Taken from the official text and reviewed by a qualified lawyer. | Both |
+| DP-06 | The playbook follows the breach-notice duties of every launch market. Their one home is [`COMPLIANCE.md`](COMPLIANCE.md) PD-04. | Both |
 | DP-07 | Every processor contract requires notice to us without undue delay when the processor becomes aware of a breach. | Both |
 | DP-08 | A breach playbook (confirm and start the clock → preserve evidence → contain → assess risk to people → notify → recover → learn) has been exercised at least once. | Both |
 | DP-09 | Every breach is recorded in the private breach register — facts, effects, decisions with times, notifications, remedial actions — whether or not it was notified. | Both |
@@ -191,6 +191,6 @@ Method and sources: factory [`07-judgment/data-protection.md`](../software-facto
 | OWASP ASVS | {{VERSION}} | [asvs.owasp.org](https://asvs.owasp.org/) |
 | OWASP API Security Top 10 | {{VERSION}} | [api-security.owasp.org](https://api-security.owasp.org/) |
 | NIST SP 800-63B | {{VERSION}} | [pages.nist.gov/800-63-4/sp800-63b](https://pages.nist.gov/800-63-4/sp800-63b/) |
-| OWASP Top 10 for LLM Applications | {{VERSION}} | [owasp.org/www-project-top-10-for-large-language-model-applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) |
+| OWASP Top 10 for LLM Applications | {{VERSION}} | [owasp.org/projects/top-10-for-large-language-model-applications](https://owasp.org/projects/top-10-for-large-language-model-applications) |
 | NIST SP 800-61 Rev. 3 (incident response) | April 2025 | [csrc.nist.gov/pubs/sp/800/61/r3/final](https://csrc.nist.gov/pubs/sp/800/61/r3/final) |
-| EDPB Guidelines 9/2022 (personal data breach notification) | 2.0 | [edpb.europa.eu](https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-92022-personal-data-breach-notification-under_en) |
+| EDPB Guidelines 9/2022 (personal data breach notification) | 2.0 | [edpb.europa.eu](https://www.edpb.europa.eu/documents/guidelines/guidelines-92022-on-personal-data-breach-notification-under-gdpr_en) |

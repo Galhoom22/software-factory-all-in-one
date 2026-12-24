@@ -8,7 +8,7 @@
 | Product | {{PRODUCT}} |
 | Status | Draft |
 | Source of truth | [`requirements.md`](../requirements.md) |
-| Related | [`BRD.md`](BRD.md), [`PRD.md`](PRD.md), [`02-DELIVERY.md`](DELIVERY.md) |
+| Related | [`BRD.md`](BRD.md), [`PRD.md`](PRD.md), [`DELIVERY.md`](DELIVERY.md) |
 
 ---
 
@@ -16,7 +16,7 @@
 
 ### 1.1 Purpose
 
-This document specifies **how** the product must work technically for each actor, at production quality ([`02-DELIVERY.md`](DELIVERY.md)): architecture, functional and non-functional requirements, data model, and API outline. There is no MVP delivery mode.
+This document specifies **how** the product must work technically for each actor, at production quality ([`DELIVERY.md`](DELIVERY.md)): architecture, functional and non-functional requirements, data model, and API outline. There is no MVP delivery mode.
 
 ### 1.2 Definitions
 
@@ -36,6 +36,7 @@ This table is the **single source of truth for versions and official documentati
 | Database | {{DATABASE}} | {{VERSION}} | {{OFFICIAL_DOCS_URL}} | BE |
 
 Version notes (verified {{MONTH_YEAR}}):
+
 - Why each version was chosen, and when to move to the next one.
 - Pin CI (`actions/setup-node`, `impeccable@x.y.z`, and similar) to the same lines; Dependabot updates pins afterwards.
 - Libraries proposed in the architecture documents are proposals until they are added here with a verified version.
@@ -67,6 +68,8 @@ Each requirement traces to a PRD feature (F-xx). **Owner**: **BE** = backend dev
 | NFR-02 | Logs never contain passwords, tokens, or personal data. | BE |
 | NFR-03 | Every screen meets WCAG 2.2 AA. | FE |
 | NFR-04 | The interface is available in {{UI_LANGUAGES}}, with a language switch on every screen when there is more than one. | FE |
+| NFR-05 | Under {{EXPECTED_LOAD}}, 95% of requests to {{CRITICAL_ENDPOINTS}} are answered within {{RESPONSE_TARGET}} (measured by the load test in [`backend/TESTING.md`](backend/TESTING.md)). | BE |
+| NFR-06 | After a lost server, at most {{DATA_LOSS_TARGET}} of data is missing and the product is back within {{DOWNTIME_TARGET}} (measured by the restore test, `SECURITY.md` DP-04). | BE |
 
 ## 6. Data Model (Conceptual)
 

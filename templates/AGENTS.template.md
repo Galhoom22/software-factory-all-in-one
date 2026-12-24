@@ -10,19 +10,18 @@ Instructions for AI coding agents working in this repository. These rules overri
 
 Root file **`my-project-requirements.md`** is the user's project entry and the **activation signal**.
 
-When you start or inspect this repository:
+When you start or inspect this repository, run `node scripts/check-planning-entry.mjs`. When it says that the entry file is **unchanged** and lists no derived document as missing, planning has already followed it: do the user's task and skip the steps below, unless the task is planning. Otherwise:
 
 1. If root `my-project-requirements.md` **exists**, treat that as the instruction to run (or continue) factory planning — do **not** wait for "start planning" / "initialize".
 2. Read the whole file. Do **not** overwrite, delete, or empty it.
-3. Read `software-factory-all-in-one/00-USAGE.md` and `software-factory-all-in-one/01-STEPS.md`. Apply **80/20**: smallest complete planning set for this project's complexity; skip work that does not apply. Keep every file in the **Required docs exist** step of [planning CI](.github/workflows/ci.yml). Record why a topic does not apply in its required file.
+3. Read `software-factory-all-in-one/00-USAGE.md` and `software-factory-all-in-one/01-STEPS.md`. Apply **80/20**: smallest complete planning set for this project's complexity; skip work that does not apply. Keep every file that [`scripts/required-files.txt`](scripts/required-files.txt) names; CI fails without one of them. Record why a topic does not apply in its required file.
 4. Derive formal [`requirements.md`](requirements.md) and other planning assets from the entry file (and later reconciliations). Keep `my-project-requirements.md` as the human entry; keep `requirements.md` as the structured product source of truth once it exists.
 5. Ask only **blocking** questions. Record assumptions and their impact. Do not re-ask facts already in the file.
-6. On re-runs: reconcile derived docs; preserve accepted decisions unless the new requirements justify revisiting them; list incomplete work. Do not duplicate whole documents from scratch.
+6. On re-runs: reconcile derived docs; preserve accepted decisions unless the new requirements justify revisiting them; list incomplete work. Do not duplicate whole documents from scratch. When every derived document agrees with the entry file, put the line that the script prints into `requirements.md`, so the next session starts with its own task.
 7. Never contaminate `software-factory-all-in-one/` method docs or generic templates with product names, people, tracker IDs, or URLs.
 8. Do **not** create implementation repositories unless the user explicitly authorizes that. Never mix production application code into this planning repo.
 
 If root `my-project-requirements.md` is **absent**, do **not** assume a new-project bootstrap was requested. Follow the user's explicit task and the rest of this file.
-
 
 ## Agent platforms
 
@@ -46,7 +45,7 @@ Keep this file short. Every always-loaded line must change agent behavior; do no
 
 ## Before any edit
 
-1. Open the matching task route in [`software-factory-all-in-one/ARCHITECTURE.md`](software-factory-all-in-one/ARCHITECTURE.md#1-load-only-what-the-task-needs) (§ 1) so you load only the factory docs the task needs.
+1. Open the matching task route in [`software-factory-all-in-one/ARCHITECTURE.md`](software-factory-all-in-one/ARCHITECTURE.md#1-load-only-what-the-task-needs) (§ 1) so you load only the factory docs the task needs. With a shell, `node software-factory-all-in-one/bin/cli.mjs route "<the task>"` names them. When the factory has no guide for the subject, do not stop: research it on official sources and work it through the same method (same section, *When the kit has no guide for it*).
 2. Confirm the task belongs in this **planning** repo (docs / prototype). Real FE/BE implementation is out of scope here.
 3. Read [`docs/DELIVERY.md`](docs/DELIVERY.md) when the change touches scope, screens, actors, or “later / MVP” framing.
 4. For prototype work: read its PRODUCT.md, DESIGN.md, and `.cursor/rules/project-ui-design.mdc` before editing.
@@ -56,14 +55,14 @@ Keep this file short. Every always-loaded line must change agent behavior; do no
 
 - **Candor:** if the owner asks for something that would lower professionalism, weaken a working workflow, violate COMPLIANCE/SECURITY/ethics, or create unmanaged High risk, say **no** clearly, explain why, and propose a safer alternative scenario or skip (`docs/OWNER_STANDING.md` § Candor; `07-judgment/compliance-ethics-risk.md`).
 - Always reply to the user in **{{REPLY_LANGUAGE}}**, whatever language the user writes in.
-- **You read the factory; the owner does not.** The owner may not be technical. Read `software-factory-all-in-one/` and the product docs yourself, make the calls they already settle, and explain what you did, why, and what you need in the owner's words, defining any term you must use. Never send the owner a file to read in your place. Ask only questions whose answer changes the work, each with a recommended default ([`EXCELLENCE.md`](software-factory-all-in-one/EXCELLENCE.md#who-reads-this-factory)).
+- **You read the factory; the owner does not.** The owner may not be technical. Read what the task needs of `software-factory-all-in-one/` and the product docs yourself, make the calls they already settle, and explain what you did, why, and what you need in the owner's words, defining any term you must use. Never send the owner a file to read in your place. Ask only questions whose answer changes the work, each with a recommended default ([`EXCELLENCE.md`](software-factory-all-in-one/EXCELLENCE.md#who-reads-this-factory)).
 - **Tour first.** Your first reply to a person new to the factory opens with the one-minute tour in [`EXCELLENCE.md`](software-factory-all-in-one/EXCELLENCE.md#first-contact-the-tour), then record it in `docs/OWNER_STANDING.md` § Factory tour. Show it again whenever someone asks what this is.
 - **Advise, adapt, run to the end.** At every step recommend, give the reason and one alternative, then follow the owner's choice; refuse only what Candor refuses (a red line, a weakened working workflow, lower professionalism). Give a newcomer a clear recommendation and a technical owner a discussion of trade-offs. Ask what changes the work before starting, finish the whole ask without partial check-ins, then report once ([`EXCELLENCE.md`](software-factory-all-in-one/EXCELLENCE.md#advise-adapt-and-run-each-ask-to-the-end)).
 - **Show progress, in your replies only.** Keep `docs/DELIVERY.md` § Progress current from evidence as a neutral status record. In your replies to the owner, end every report with one progress line and mark each milestone with one short level-up line, using at most one emoji per reply. Never put that tone in any file, commit, pull request or tracker item, and never use points, badges or streaks ([`EXCELLENCE.md`](software-factory-all-in-one/EXCELLENCE.md#progress-the-person-can-feel)).
 
 ## Professionalism bar
 
-- Every pass must leave the repository **measurably more professional** than before: fix defects found on the way (and log them), leave a guard or check when a contract changed, delete dead weight you uncover, verify every interface language and text direction that the change touches, and report concretely what improved. A pass that only adds without improving quality is incomplete.
+- Every pass must leave the repository **measurably more professional** than before: fix the defects and delete the dead weight in what the task touches (and log them), record any other one for the owner instead of widening the change, leave a guard or check when a contract changed, verify every interface language and text direction that the change touches, and report concretely what improved. A pass that only adds without improving quality is incomplete.
 - Factory/template edits follow factory `EXCELLENCE.md`: ratchet toward the best reusable method; raise an excellence dimension; deepen-over-duplicate via `software-factory-all-in-one/coverage/`; never propose a bar-lowering change upstream.
 
 ## Borrowing from outside
@@ -94,14 +93,14 @@ Lazy means efficient, not careless. Before writing anything new: skip if unneede
 - Booking/reservation products: follow `software-factory-all-in-one/07-judgment/booking.md` (holds, recheck-before-commit, idempotency; SF-10). Pair with `07-judgment/payments.md` when money moves.
 - [`docs/frontend/TESTING.md`](docs/frontend/TESTING.md) and [`docs/backend/TESTING.md`](docs/backend/TESTING.md) define how each owner verifies the product. Keep them split; prefer risk-matched tests over coverage theater.
 - [`docs/CODERABBIT.md`](docs/CODERABBIT.md) (if present) defines how an AI PR reviewer is configured for implementation repos. Keep FE/BE yaml and guidelines in sync with SECURITY and the API contract.
-- [`docs/TESTSPRITE.md`](docs/TESTSPRITE.md) (if present) defines how agentic live-app verification is configured for staging. Keep FE/BE guidelines and PRD/api-doc uploads in sync with the product contract; never use real personal data.
+- [`docs/TESTSPRITE.md`](docs/TESTSPRITE.md) (if present) defines how agentic live-app verification is configured for staging. Keep FE/BE guidelines in sync with the product contract, and attach the current actor pack or contract when planning tests; never use real personal data.
 - [`docs/DECISIONS.md`](docs/DECISIONS.md) records why each lasting decision was made. When a change makes or reverses one, add a new entry (never edit an accepted one).
 - [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) is the shared hosting setup, with step-by-step guides in `docs/frontend/` and `docs/backend/`. Re-verify prices and plans on the official pages before relying on them.
 - [`docs/DOCKER.md`](docs/DOCKER.md) (and FE/BE `DOCKER.md`) defines local containerization for implementation repos. Never bake secrets into images; do not replace the chosen production host with Docker unless a decision says so.
 - [`docs/SEO.md`](docs/SEO.md) and [`docs/frontend/SEO.md`](docs/frontend/SEO.md) define launch search readiness: index public marketing and legal only; keep the signed-in app `noindex`; metadata in every UI language, robots/sitemap, honest structured data, plus GEO craft for AI answer surfaces — never fake authority. Day gate: factory `07-judgment/seo-geo.md`.
 - **Official references only:** versions and documentation links live in [SRS §2](docs/SRS.md#2-technology-stack). Use the latest **stable / Active LTS** of each listed line (not RCs). Verify on the official site before changing a version. Pin CI tools (Node, `impeccable@x.y.z`) to the same lines.
 - [`notes.md`](notes.md) holds ideas, not requirements. An idea enters `requirements.md` only when the user decides it, and leaves `notes.md` once it is built.
-- `software-factory-all-in-one/` holds the reusable method behind this repository. When a change creates a practice worth repeating in the next product (a document, a check, a rule, a lesson), propose it upstream to the factory as a pull request in generic wording; never edit the vendored folder in place. `software-factory-all-in-one/04-FEATURE_SDLC.md` is for **implementation** repositories (feature decomposition and adaptive depth); do not create `docs/features/` in the planning repository. `software-factory-all-in-one/08-IMPLEMENTATION-DAY.md` is the owner↔agent **day pipeline** (run-through → closeout → Pareto + handoff). Lasting cadence changes update `docs/OWNER_STANDING.md`; their generic form goes upstream to the factory as a pull request (the vendored folder stays read-only).
+- `software-factory-all-in-one/` holds the reusable method behind this repository. When a change creates a practice worth repeating in the next product (a document, a check, a rule, a lesson), propose it upstream to the factory as a pull request in generic wording. The factory is public: before the first one, the owner says yes once (`docs/OWNER_STANDING.md`). Never edit the vendored folder in place. `software-factory-all-in-one/04-FEATURE_SDLC.md` is for **implementation** repositories (feature decomposition and adaptive depth); do not create `docs/features/` in the planning repository. `software-factory-all-in-one/08-IMPLEMENTATION-DAY.md` is the owner↔agent **day pipeline** (run-through → closeout → Pareto + handoff). Lasting cadence changes update `docs/OWNER_STANDING.md`; their generic form goes upstream to the factory as a pull request (the vendored folder stays read-only).
 
 ## Git Safety (Mandatory)
 
@@ -114,6 +113,7 @@ Lazy means efficient, not careless. Before writing anything new: skip if unneede
 - **Never force-push** or rewrite pushed history (`reset --hard`, `rebase`, `commit --amend`, `filter-*`).
 - Never delete tags, releases or files unless the user explicitly asks. Never delete a branch that holds unmerged work.
 - **Standing exceptions** for finished branches ([SF-45](software-factory-all-in-one/DECISIONS.md#sf-45-finished-branches-are-deleted-when-their-purpose-is-done)) and finished PRs ([SF-46](software-factory-all-in-one/DECISIONS.md#sf-46-finished-prs-close-and-the-repo-stays-clean)) apply only when the PR is merged or superseded, all its work has landed and default-branch CI is green. Without asking, close any remaining finished PR, remove its clean worktrees, delete its feature branch locally and remotely, and return to the default branch. See [Git and remotes](docs/OWNER_STANDING.md#git-and-remotes).
+- **One more exception:** a source folder handed over for absorption is deleted after use, but only when you have checked that it is a copy ([Rule § 5](software-factory-all-in-one/07-judgment/README.md#rule)); an original stays, and you ask.
 - **Never change** the remote URL, repository visibility, or repository settings.
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/): `type(scope): summary` (for example `feat(prototype): add billing screen states`).
 
@@ -134,7 +134,7 @@ In the same commit as every change:
 1. Search the repository for the feature, screen ID, route, number, or term that changed, and update every document that mentions it.
 2. For prototype work, also update the screen index, the user flows, the Screen Index paragraph in `project-ui/README.md`, and the current actor’s `docs/actors/.../screens.md` / `flow.md`; `npm test` fails if a prototype index entry is missing.
 3. Owner-reported UI defects: fix in the same turn and append `project-ui/DESIGN-ERRORS.md`. Every mistake found (defect, failed build or check, wrong assumption, teammate or reviewer report) is captured the same session under `docs/learning-from-mistakes/`, and its generic lesson plus prevention goes to the factory ([`08-IMPLEMENTATION-DAY.md`](software-factory-all-in-one/08-IMPLEMENTATION-DAY.md) § Lesson capture).
-4. Fix any outdated statement you notice, or tell the user if it needs their decision.
+4. Fix every statement that your change made outdated. Name any other one you notice to the user.
 5. Reread every summary line that counts or lists things and correct it.
 
 ## Protecting the Requirements

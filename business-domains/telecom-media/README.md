@@ -41,7 +41,7 @@ Open only after [`07-judgment/business-domains.md`](../../07-judgment/business-d
 
 - **Content licensing and geo-rules** — rights windows are contractual; enforce territory by a reliable signal, and log decisions for audits.
 - **Lawful-interception, data-retention and number-portability duties** for telecom operators are market-specific law; they are blocking questions when the product is an operator.
-- **Platform and content moderation duties** for social feeds (illegal content reports, transparency, minors' protection) vary by market; verify current law.
+- **Platform and content moderation duties** for social feeds (illegal content reports, transparency, minors' protection, removal of intimate images within 48 hours in the United States) vary by market; the [market packs](../../markets/README.md) name them, verify current law.
 - **Token leakage** — playback URLs shared publicly; keep tokens short-lived, bound to the session, and watermark premium content when licences require it.
 - **Account sharing** — device and concurrent-stream limits, honest messaging, no silent throttling.
 - **Usage data** is personal and revealing (what someone watches, whom they call); minimise, restrict, set retention.

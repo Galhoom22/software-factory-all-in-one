@@ -139,7 +139,7 @@ Verified claim (conceptual, Laravel service container / providers): providers ar
 
 ### Pseudocode
 
-```
+```text
 interface ChargeClient: charge(amount)
 interface WebhookVerifier: verify(payload)
 

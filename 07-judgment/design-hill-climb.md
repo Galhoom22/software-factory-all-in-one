@@ -3,12 +3,14 @@
 Absorb the **design hill-climb** method as judgment. It improves a screen in rounds: independent image-capable models score screenshots against an agreed brief, the builder fixes what they find, and a change that does not win is reverted. It turns "make it look better" into a decision backed by evidence, and stops an agent from grading its own design.
 
 **When this applies:**
+
 - the owner or a reviewer says a screen looks wrong, cluttered or unprofessional, and one round of `critique` → `polish` ([`03-PROTOTYPE.md`](../03-PROTOTYPE.md) § Screen Workflow) has not settled it;
 - a high-visibility screen (landing, pricing, sign-up, the core flow's main screen) must reach a stated bar before a launch;
 - a redesign must be shown to be better, not just different;
 - someone asks for a design council, a hill-climb, or an independent design review.
 
 **When it does not apply:**
+
 - a defect with a programmatic check: fix it and test it;
 - a single named layout fix;
 - a one-off mock-up;
@@ -19,6 +21,7 @@ Do those first.
 ## Deterministic gates come before any judge
 
 A model's opinion is never spent on what a script can prove ([`verification-engineering.md`](verification-engineering.md)). Before every scoring call the candidate passes:
+
 - the project's fast tests and lint;
 - `impeccable detect` (or the project's design linter);
 - WCAG contrast;
@@ -95,8 +98,8 @@ A capture that fails a gate is fixed, not judged.
 
 ## Sources (method, credited)
 
-- [amElnagdy/design-hillclimb](https://github.com/amElnagdy/design-hillclimb) (MIT; method only, the scale and reply shape above are written independently): a council of models, a double baseline with a noise floor, a blind A/B keep-or-revert rule, pausing after two lost rounds, and a behavior pass.
-- [jernejk/jkstack `skills/design-hill-climb`](https://github.com/jernejk/jkstack/blob/main/skills/design-hill-climb/SKILL.md) (MIT): deterministic gates before review, reference screens, a stop bar of 9 with a four-round cap, zero paid spend by default, and the "reviewers reward removal" warning.
-- [doublesharp/dsstack `skills/ds-ux`](https://github.com/doublesharp/dsstack/blob/HEAD/skills/ds-ux/SKILL.md) (MIT): a fixed viewport and stress matrix, judges hidden from desired scores, and a finish that restores only unaccepted changes.
+- [amElnagdy/design-hillclimb](https://github.com/amElnagdy/design-hillclimb) (MIT, checked 2026-12-24; method only, the scale and reply shape above are written independently): a council of models, a double baseline with a noise floor, a blind A/B keep-or-revert rule, pausing after two lost rounds, and a behavior pass.
+- [jernejk/jkstack `skills/design-hill-climb`](https://github.com/jernejk/jkstack/blob/main/skills/design-hill-climb/SKILL.md) (MIT, checked 2026-12-24): deterministic gates before review, reference screens, a stop bar of 9 with a four-round cap, zero paid spend by default, and the "reviewers reward removal" warning.
+- [doublesharp/dsstack `skills/ds-ux`](https://github.com/doublesharp/dsstack/blob/HEAD/skills/ds-ux/SKILL.md) (MIT, checked 2026-12-24): a fixed viewport and stress matrix, judges hidden from desired scores, and a finish that restores only unaccepted changes.
 
 To install the upstream skill itself, vet it first and pin it to a commit ([`agent-skills.md`](agent-skills.md) § Vetting). It sends screenshots to the judge services.

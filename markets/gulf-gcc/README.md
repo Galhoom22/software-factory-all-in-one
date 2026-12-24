@@ -4,7 +4,7 @@
 |--|--|
 | **Market** | Gulf Cooperation Council countries |
 | **Covers** | Saudi Arabia, the United Arab Emirates (federal law plus the financial free zones), Qatar, Kuwait, Bahrain, Oman |
-| **Last checked** | 2026-11-30 — verify every fact on the official source before use |
+| **Last checked** | 2026-11-30, UAE rules on children and e-invoicing 2026-12-24 — verify every fact on the official source before use |
 
 Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names this pack. How to apply any pack is in [the library README](../README.md#applying-a-pack). Legal content is a starting list for a qualified lawyer, not legal advice. **Six countries, six legal systems**: classify every capability per country, and inside the UAE check whether the business sits onshore or in a free zone with its own rules.
 
@@ -42,10 +42,11 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 | Personal data — UAE (onshore) | Federal Decree-Law No. 45 of 2021 (in force from 2 January 2022) | Consent-based processing with listed exceptions, rights, breach notification, transfer rules; check the status of its executive regulations. | UAE Data Office |
 | Personal data — UAE free zones | Financial free zones have their own data-protection laws and commissioners | A company registered there follows the free zone's law instead of the federal one. | The free zone's data commissioner |
 | Personal data — Qatar, Bahrain, Oman, Kuwait | Qatar Law No. 13 of 2016; Bahrain Law No. 30 of 2018; Oman Royal Decree No. 6 of 2022; Kuwait's data-privacy regulation from the telecom regulator | Similar consent, rights and transfer duties; each has its own regulator and details. | National regulators |
+| Children online — UAE | Federal Decree-Law No. 26 of 2025 on child digital safety (in force since 1 January 2026, with one year to comply); Cabinet Resolution No. 106 of 2026 on social media | Every platform that serves users in the UAE, also from abroad: age checks that fit its risk class, private settings by default, parental controls, time limits, easy reporting, and immediate reports of child sexual abuse material. No data of a child under 13 without a parent's proven consent, and never for targeted advertising. No personal social-media account under 15. | Telecommunications and Digital Government Regulatory Authority, Child Digital Safety Council |
 | Cybercrime and content | Each country's cybercrime law (for example Saudi Arabia's Anti-Cyber Crime Law and the UAE's Federal Decree-Law No. 34 of 2021) | Criminal liability for content that offends religion, public morals, national unity, rulers or privacy, for defamation and for unlicensed publication; platforms must remove unlawful content and cooperate with authorities. | Public prosecution, telecom and media regulators |
 | Media and advertising | Media laws require licences for some online media and for paid influencer advertising in several countries | Influencer and advertising features need the advertiser's licence checks; news and streaming services may need media licences. | National media regulators |
 | E-commerce and consumers | Saudi E-Commerce Law (2019) and consumer-protection laws (for example UAE Federal Law No. 15 of 2020) | Seller identity, full price, delivery, cancellation and return rules, Arabic contract language in many cases. | Ministries of commerce, consumer-protection authorities |
-| Tax and e-invoicing | VAT in Saudi Arabia, the UAE, Bahrain and Oman (Kuwait and Qatar had not introduced it when checked); Saudi Arabia's mandatory e-invoicing in phases; the UAE is introducing e-invoicing | VAT registration, VAT-inclusive consumer pricing, compliant invoice data and integration with the tax authority's systems. | Tax authorities |
+| Tax and e-invoicing | VAT in Saudi Arabia, the UAE, Bahrain and Oman (Kuwait and Qatar had not introduced it when checked); Saudi Arabia's mandatory e-invoicing in phases; UAE e-invoicing between businesses and to government from 1 January 2027 for a yearly revenue of AED 50 million or more, from 1 July 2027 for other businesses | VAT registration, VAT-inclusive consumer pricing, compliant invoice data and integration with the tax authority's systems (in the UAE through an accredited service provider). | Tax authorities |
 | Cloud and residency | National cybersecurity and cloud frameworks; sector rules for government, health and finance | Government, critical and regulated-sector data often must stay in the country on approved cloud providers. | National cybersecurity authorities, sector regulators |
 | Financial services | Central-bank and financial-regulator licensing; virtual-asset regimes differ by country and free zone | Payments, wallets, lending, insurance, investment and crypto need licences or licensed partners. | Central banks, capital-market authorities, virtual-asset regulators |
 | Telecom | Telecom regulators license telecom and internet-calling services | Internet calling and SMS services may be restricted or need licences. | National telecom regulators |
@@ -109,6 +110,7 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 - [ ] Data law per country (and free zone) checked: basis, transfers, residency, registration.
 - [ ] Licences or licensed partners for every regulated capability.
 - [ ] VAT and e-invoicing obligations implemented per country.
+- [ ] UAE: age checks, defaults and reporting for children fit the platform's risk class.
 - [ ] Arabic and English complete; content and marketing reviewed for local norms.
 - [ ] Moderation policy and takedown process for user content.
 
@@ -121,6 +123,8 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 | Source | Checked |
 |--------|---------|
 | UAE data protection laws (Federal Decree-Law No. 45 of 2021, in force 2 January 2022) — https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws | 2026-11-30 |
+| UAE government portal, children's digital safety — https://u.ae/en/information-and-services/social-affairs/Priority-groups/children/Childrens-digital-safety | 2026-12-24 |
+| UAE Ministry of Finance, e-invoicing dates as amended in 2026 — https://mof.gov.ae/en/news/ministry-of-finance-announces-targeted-amendments-to-einvoicing-system-decisions/ | 2026-12-24 |
 | Saudi Personal Data Protection portal (law issued 2021) — https://dgp.sdaia.gov.sa/wps/portal/pdp/home | 2026-11-30 |
 | DataReportal, *Digital 2027: Saudi Arabia* — https://datareportal.com/reports/digital-2027-saudi-arabia | 2026-12-22 |
 | Saudi Central Bank — https://www.sama.gov.sa/en-US/Pages/default.aspx | 2026-11-30 |

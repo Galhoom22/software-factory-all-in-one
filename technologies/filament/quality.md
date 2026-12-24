@@ -36,4 +36,3 @@ Before non-trivial Filament work:
 
 - Laravel + Livewire + Tailwind packs
 - Coverage: `coverage/06-technologies.md`
-
