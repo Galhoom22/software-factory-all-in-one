@@ -128,7 +128,7 @@ Verified claim (conceptual): Flyweight pays off when intrinsic payload size × d
 
 ### Pseudocode
 
-```
+```text
 factory = StyleFactory()
 
 for glyph in page.glyphs:

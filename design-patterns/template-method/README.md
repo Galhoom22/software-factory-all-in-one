@@ -115,7 +115,7 @@ Honest claim: sealed skeletons are valuable; inheritance is optional. Prefer hoo
 
 ### Pseudocode
 
-```
+```text
 abstract class ExportRecipe:
   final method export(input):
     this.validate(input)

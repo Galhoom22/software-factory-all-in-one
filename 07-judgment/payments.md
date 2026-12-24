@@ -10,9 +10,9 @@ Upstream reading (human only, optional): the chosen provider’s **Agents / AI**
 
 | Idea | Lands in |
 |------|----------|
-| Hosted checkout or provider UI components so PAN never touches the product server (low PCI surface) | `SECURITY.md` SR-07 / WH · `COMPLIANCE.md` RL-03 · `requirements.md` §4 |
+| Hosted checkout by default, so PAN never touches the product server (low PCI surface); the provider's embedded fields only with a recorded decision that also changes RL-03 and SR-07 | `SECURITY.md` SR-07 / WH · `COMPLIANCE.md` RL-03 · `requirements.md` §4 |
 | Entitlement and plan changes only after **verified** provider events (webhooks), never from a browser “success” redirect alone | `SECURITY.md` WH · `API_CONTRACT.md` billing errors · BE TESTING |
-| Verify webhook signatures; fail closed; process each event **once** (idempotency by event id) | `SECURITY.md` WH · BE TESTING · CodeRabbit BE guidelines |
+| Verify webhook signatures; fail closed; process each event **once** (by event id), **and grant each payment once**: the grant is keyed to the payment or entitlement operation, because a provider can send two different events for one payment ([Stripe: handle duplicate events](https://docs.stripe.com/webhooks#handle-duplicate-events), checked 2026-12-23) | `SECURITY.md` WH · BE TESTING · CodeRabbit BE guidelines |
 | Prefer current Payment Intent / Checkout Session / Setup Intent style APIs; save methods with Setup Intent — not deprecated Sources / Charges / Tokens for new work | Implementation FEATURE design · agent prompts · CodeRabbit |
 | Separate sandbox/test credentials for **local** vs **CI** so automated runs do not poison shared test data | `09-CI-CD.md` · BE TESTING · DEPLOYMENT |
 | Pin SDK versions from the registry (or lockfile), not from model memory; re-verify before go-live | SRS §2 · REFERENCES · supply-chain SC |
@@ -37,9 +37,9 @@ Upstream reading (human only, optional): the chosen provider’s **Agents / AI**
 
 Before claiming a payments / billing slice Done:
 
-1. Card data never on product servers (hosted page or provider Elements)?
+1. Card data never on product servers (hosted page, or embedded fields with their recorded decision)?
 2. Plan / credits / entitlement change only from verified webhook (or equivalent server confirm) with idempotency proof?
-3. Signature-failure and duplicate-event tests exist and fail closed?
+3. Tests exist for a bad signature, the same event twice, and two event ids for one payment (one grant)?
 4. Sandbox/test keys isolated from live; CI uses its own sandbox or full fakes?
 5. Public UI shows full price, period, renewal, and a cancel path as easy as start (`COMPLIANCE` CP / RL-05)?
 6. Agent used official provider docs (MCP/skills or `.md` URLs) — not memorized API shapes?

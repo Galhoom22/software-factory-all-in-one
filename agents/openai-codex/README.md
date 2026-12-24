@@ -39,7 +39,7 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 - Start from repo root; trust project; approve hooks if prompted (`.codex/hooks.json`).
 - Obey SessionStart rails; run verify script when documented.
 - Small stages + Conventional Commits on planning repos.
-- Use prompts in `05-PROMPTS.md` § Codex for first-session ok cue.
+- For the first session, use the prompt "OpenAI Codex CLI (first session)" in `05-PROMPTS.md`: a bare "ok" shows that the rails were read.
 
 ## Stop using
 

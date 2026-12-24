@@ -127,7 +127,7 @@ Verified claim (Laravel 13 events / Eloquent docs; Node.js `events` module): pre
 
 ### Pseudocode
 
-```
+```text
 class DocumentBuffer:
   observers = []
   method attach(o): observers.add(o)

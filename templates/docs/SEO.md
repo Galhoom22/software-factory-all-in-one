@@ -27,7 +27,7 @@ Public pages are crawlable, indexable, honest, fast, and **clear enough to cite*
 
 - [ ] Localized title and description on every public page
 - [ ] Canonical + locale alternates (`hreflang` or equivalent + `x-default`)
-- [ ] `robots.txt` + XML sitemap matching the allow-list
+- [ ] XML sitemap with the indexable URLs only; private pages kept out by sign-in and `noindex`, never by a `robots.txt` block, which hides the `noindex` ([Google](https://developers.google.com/search/docs/crawling-indexing/block-indexing), checked 2026-12-24)
 - [ ] Honest JSON-LD only (no AggregateRating / fake reviews) — same facts users see
 - [ ] Analytics only after cookie consent; never send private user content to analytics
 - [ ] Search Console verified; sitemap submitted on go-live
@@ -41,4 +41,4 @@ Public pages are crawlable, indexable, honest, fast, and **clear enough to cite*
 - [ ] No `llms.txt` / AI-only markup **required** for Google; optional files for other systems must not replace the HTML truth
 - [ ] After launch: monitor Search Console (including Generative AI performance when available); optional spot-checks on major AI assistants — citations are a signal, not a Done gate
 
-Map useful fundamentals from a public SEO learning path (for example [roadmap.sh/seo](https://roadmap.sh/seo)) into the rows above — keep technical and on-page; skip spammy off-page tactics. Dual-opt overview (optional): [Frase SEO + GEO guide](https://www.frase.io/resources/seo-geo-guide) — discard anything that conflicts with Google Search Central or product COMPLIANCE.
+Map useful fundamentals from a public SEO learning path (for example [roadmap.sh/seo](https://roadmap.sh/seo)) into the rows above — keep technical and on-page; skip spammy off-page tactics. Where advice conflicts, Google Search Central and the product's COMPLIANCE win.

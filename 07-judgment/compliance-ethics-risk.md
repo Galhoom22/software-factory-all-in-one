@@ -7,10 +7,8 @@ Absorb **regulatory compliance**, **professional ethics**, and **risk management
 1. Product `COMPLIANCE.md` + `SECURITY.md` + Governing Product Rules (binding for *this* product)
 2. [IEEE-CS / ACM Software Engineering Code of Ethics](https://www.computer.org/education/code-of-ethics) (public interest first; refuse unethical asks)
 3. Official market regulators for launch markets (e.g. GDPR / ICO privacy-by-design, national data-protection laws in each launch market, sector rules when applicable)
-4. Risk process primers: identify → assess → treat → monitor ([IBM risk management overview](https://www.ibm.com/think/topics/risk-management); software-project framing such as project / technical / business risk)
-5. Compliant SDLC craft: compliance is a **floor**; risk judgment closes gaps standards have not named yet ([Sonar — software regulatory compliance / compliant SDLC](https://www.sonarsource.com/resources/library/software-regulatory-compliance-a-developers-guide-to-compliant-sdlc/))
-
-Optional study only (not a required vendor): general SE risk articles (e.g. GeeksforGeeks risk-management overview) — discard anything that conflicts with (1)–(5).
+4. The risk process: frame the risk, assess it, respond to it, and keep monitoring it ([NIST SP 800-39](https://csrc.nist.gov/pubs/sp/800/39/final), checked 2026-12-24), applied here to project, technical and business risk
+5. Compliant SDLC craft: compliance is a **floor**; risk judgment closes gaps standards have not named yet; the secure practices every lifecycle takes in are in the [NIST Secure Software Development Framework, SP 800-218](https://csrc.nist.gov/pubs/sp/800/218/final) (checked 2026-12-24)
 
 ## Problem this prevents
 

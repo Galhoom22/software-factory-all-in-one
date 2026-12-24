@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Compares the version each technology pack pins with the latest stable release in its official registry.
+ * Compares the version each technology pack pins, and every version the kit's own code and workflows use, with the latest stable release in the official registry.
  *
  *   node scripts/list-stale-pins.mjs              ask the registries; exit 1 when a pack is behind or a registry did not answer
  *   node scripts/list-stale-pins.mjs --self-test  offline: the comparison works and every pack is listed below
@@ -74,6 +74,26 @@ const SOURCES = {
   wordpress: [2, async () => (await get("https://api.wordpress.org/core/version-check/1.7/")).offers[0].version],
 };
 
+// What the kit's own code and workflows use beside the packs: [how they name the version, the newest one].
+const latestTag = (repo) => async () => (await get(`https://api.github.com/repos/${repo}/releases/latest`)).tag_name.replace(/^v/, "");
+const IN_USE = {
+  "Model Context Protocol": [/MODERN_VERSION = "([\d-]+)"/g, latestTag("modelcontextprotocol/modelcontextprotocol")],
+  "Node.js in workflows": [/node-version: "?(\d+)"?\s*$/gm, SOURCES.nodejs[1]], // 20.12.0 in ci.yml is the oldest version the kit supports, on purpose
+  "PHP in workflows": [/php-version: "?([\d.]+)/g, SOURCES.php[1]],
+  "PostgreSQL in workflows": [/image: postgres:([\d.]+)/g, async () => (await get("https://www.postgresql.org/versions.json")).find((v) => v.current).major],
+  "gitleaks/gitleaks": [/gitleaks\/releases\/download\/v([\d.]+)/g, latestTag("gitleaks/gitleaks")],
+};
+const KIT = path.join(PACKS, "..");
+const workflows = [".github", "templates"].flatMap((dir) => fs.readdirSync(path.join(KIT, dir), { recursive: true }).map((f) => path.join(KIT, dir, String(f)))).filter((f) => /\.ya?ml$/.test(f));
+const ownText = [path.join(KIT, "mcp", "server.mjs"), ...workflows].map((f) => fs.readFileSync(f, "utf8")).join("\n");
+for (const [, action] of ownText.matchAll(/uses: ([\w-]+\/[\w.-]+)@/g)) IN_USE[action] ??= [new RegExp(`uses: ${action}@[0-9a-f]{40} # v?([\\d.]+)`, "g"), latestTag(action)];
+const inUse = (name) => [...new Set([...ownText.matchAll(IN_USE[name][0])].map((m) => m[1]))];
+/** Compared as far as both say it: "26" is 26.15.1, and "7.0.1" is not 7.0.2. */
+const isSame = (a, b) => {
+  const [x, y] = [a.split("."), b.split(".")];
+  return x.slice(0, y.length).join() === y.slice(0, x.length).join();
+};
+
 // No single registry number decides these pins; check them on the vendor's own pages.
 const BY_HAND = {
   "aspnet-core": "pinned to the .NET LTS",
@@ -118,9 +138,15 @@ function selfTest() {
   if (newest(["1.9.0", "1.10.0", "2.0.0-beta"]) !== "1.10.0") problems.push("newest() must sort by number and skip prereleases");
   for (const slug of slugs) if (!(slug in SOURCES) && !(slug in BY_HAND)) problems.push(`technologies/${slug}/ is in neither SOURCES nor BY_HAND`);
   for (const slug of [...Object.keys(SOURCES), ...Object.keys(BY_HAND)]) if (!slugs.includes(slug)) problems.push(`${slug} is listed but technologies/${slug}/ does not exist`);
+  for (const name of Object.keys(IN_USE)) if (!inUse(name).length) problems.push(`no file of the kit says which version of ${name} it uses`);
+  for (const [a, b, expected] of [["26", "26.15.1", true], ["7.0.1", "7.0.2", false], ["1.0.298", "1", true], ["8.4", "8.6.1", false], ["2025-11-25", "2026-07-28", false]]) if (isSame(a, b) !== expected) problems.push(`${a} against ${b}: expected ${expected}`);
   return problems;
 }
 
+if (process.argv.length > 2 && process.argv.slice(2).join() !== "--self-test") {
+  console.error("list-stale-pins: usage: list-stale-pins.mjs [--self-test]");
+  process.exit(2);
+}
 if (process.argv.includes("--self-test")) {
   const problems = selfTest();
   if (problems.length) {
@@ -142,9 +168,13 @@ if (process.argv.includes("--self-test")) {
       }
     }),
   );
+  for (const [slug, [, latest]] of Object.entries(IN_USE)) {
+    const version = await latest().catch((error) => `? (${error.message})`);
+    results.push({ slug, version, state: version.startsWith("?") ? "NO ANSWER" : inUse(slug).every((used) => isSame(used, version)) ? "current" : "BEHIND" });
+  }
   for (const { slug, version, state } of results) if (state !== "current") console.log(`${state}  ${slug}  latest ${version || "unknown"}`);
   const current = results.filter((r) => r.state === "current").length;
-  console.log(`list-stale-pins: ${current}/${results.length} packs name the latest release`);
+  console.log(`list-stale-pins: ${current}/${results.length} packs, standards and workflow versions are the latest release`);
   console.log(`Check by hand: ${Object.entries(BY_HAND).map(([slug, why]) => `${slug} (${why})`).join(", ")}`);
   if (current < results.length) process.exitCode = 1;
 }

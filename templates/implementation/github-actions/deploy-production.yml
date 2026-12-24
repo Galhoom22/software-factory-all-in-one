@@ -1,8 +1,16 @@
 # Copy to: <fe-or-be-repo>/.github/workflows/deploy-production.yml
 # Requires a GitHub Environment named "production" with required reviewers.
 # Secret: DEPLOY_HOOK_PRODUCTION — never commit the URL.
-# Variable: PRODUCTION_HEALTH_URL — a health endpoint whose response includes the deployed commit SHA.
-# The host deploy hook must deploy the head of the branch this workflow runs on.
+# Variable: PRODUCTION_HEALTH_URL — a health endpoint that answers {"status": "ok", "commit": "<sha>"}: "ok" only when the
+# application can serve (its database included), and "commit" the running build's own full commit, set when it was built.
+# Variable: DEPLOY_COMMIT_PARAM — the hook's query parameter that names the commit to deploy. Render: `ref`. Forge: `commit`,
+# and the site's deploy script checks out $FORGE_VAR_COMMIT (Forge's own forge_deploy_commit is only a label in its history).
+# A hook that can only deploy "whatever main is now" may ship a commit nobody checked: use the host's API or CLI with the
+# commit instead. Sources, checked 2026-12-23: https://render.com/docs/deploy-hooks and
+# https://forge.laravel.com/docs/sites/deployments (Using query parameters).
+# The environment allows deployments from `main` only (Settings → Environments → production → Deployment branches).
+# The steps below check the same again.
+# CI_WORKFLOW is the file name of the CI workflow that must be green for this commit.
 name: Deploy production
 
 on:
@@ -10,6 +18,10 @@ on:
 
 permissions:
   contents: read
+  actions: read # reads the CI result of the commit
+
+env:
+  CI_WORKFLOW: ci.yml
 
 # One production deploy at a time; never cancel one that is running (09-CI-CD § Principles 8).
 concurrency:
@@ -21,7 +33,22 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      # The hook deploys the branch head; if it moved after this run started, the check below would wait for the wrong commit.
+      # Everything is checked before the first request to the host (09-CI-CD § Principles 8).
+      - name: Confirm the configuration is complete
+        env:
+          HOOK: ${{ secrets.DEPLOY_HOOK_PRODUCTION }}
+          HEALTH_URL: ${{ vars.PRODUCTION_HEALTH_URL }}
+          COMMIT_PARAM: ${{ vars.DEPLOY_COMMIT_PARAM }}
+        run: |
+          [ -n "$COMMIT_PARAM" ] || { echo "::error::The variable DEPLOY_COMMIT_PARAM is missing."; exit 1; }
+          [ -n "$HOOK" ] || { echo "::error::The secret DEPLOY_HOOK_PRODUCTION is missing in the production environment."; exit 1; }
+          [ -n "$HEALTH_URL" ] || { echo "::error::The variable PRODUCTION_HEALTH_URL is missing."; exit 1; }
+
+      - name: Confirm this is main
+        run: |
+          [ "$GITHUB_REF" = "refs/heads/main" ] || { echo "::error::Production deploys only from main, not from $GITHUB_REF."; exit 1; }
+
+      # An old run started again must not take production back. If main moves later, this commit still ships: the hook names it.
       - name: Confirm this run's commit is still the branch head
         env:
           GH_TOKEN: ${{ github.token }}
@@ -34,12 +61,22 @@ jobs:
             exit 1
           fi
 
-      - name: Trigger host deploy hook
-        run: curl -fsS --max-time 30 -X POST "$HOOK"
+      - name: Confirm CI passed on this commit
         env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          green=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$CI_WORKFLOW/runs?head_sha=$EXPECTED_SHA&branch=main&event=push&status=success" --jq .total_count)
+          [ "$green" -gt 0 ] || { echo "::error::$CI_WORKFLOW has no successful run on main for $EXPECTED_SHA; wait for it or fix it first."; exit 1; }
+
+      - name: Trigger host deploy hook
+        run: curl -fsS --max-time 30 -X POST --url-query "$COMMIT_PARAM=$EXPECTED_SHA" "$HOOK"
+        env:
+          COMMIT_PARAM: ${{ vars.DEPLOY_COMMIT_PARAM }}
+          EXPECTED_SHA: ${{ github.sha }}
           HOOK: ${{ secrets.DEPLOY_HOOK_PRODUCTION }}
 
-      # A deploy hook returns when the deploy is queued; Done is the new commit answering the health check.
+      # A deploy hook returns when the deploy is queued; Done is the new commit itself saying that it is healthy.
       - name: Verify the new version is serving
         timeout-minutes: 6
         env:
@@ -48,7 +85,7 @@ jobs:
         run: |
           deadline=$((SECONDS + 300))
           while [ "$SECONDS" -lt "$deadline" ]; do
-            if curl -fsS --max-time 10 "$HEALTH_URL" | grep -q "$EXPECTED_SHA"; then
+            if curl -sS --max-time 10 -w '\n%{http_code}' "$HEALTH_URL" | node -e 'const [, body, code] = require("fs").readFileSync(0, "utf8").match(/^([^]*)\n(\d+)$/); const h = JSON.parse(body); process.exit(code === "200" && h.status === "ok" && h.commit === process.env.EXPECTED_SHA ? 0 : 1)' 2> /dev/null; then
               echo "Serving $EXPECTED_SHA"
               exit 0
             fi

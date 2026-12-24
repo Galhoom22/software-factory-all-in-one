@@ -1,0 +1,41 @@
+{
+  "title": "Example API",
+  "version": "1.0.0",
+  "auth": "cookie-session",
+  "baseUrl": "http://localhost:8000",
+  "frontendUrl": "http://localhost:3000",
+  "csrfPath": "/sanctum/csrf-cookie",
+  "sessionCookie": "example_session",
+  "folders": [
+    {
+      "name": "Auth",
+      "requests": [
+        { "name": "Get the CSRF cookie", "method": "GET", "path": "/sanctum/csrf-cookie", "public": true, "responses": { "204": "The cookie is set" } },
+        {
+          "name": "Log in",
+          "method": "POST",
+          "path": "/api/v1/auth/login",
+          "public": true,
+          "body": { "email": "user@example.test", "password": "replace-locally-only", "remember": false },
+          "responses": { "200": "The signed-in user", "401": "Wrong email or password", "422": "A field is missing or malformed" }
+        },
+        { "name": "Who am I", "method": "GET", "path": "/api/v1/auth/user", "responses": { "200": "The signed-in user", "401": "Nobody is signed in" } }
+      ]
+    },
+    {
+      "name": "Orders",
+      "requests": [
+        { "name": "List orders", "method": "GET", "path": "/api/v1/orders", "query": { "page": 1 }, "responses": { "200": "One page of orders" } },
+        { "name": "Pay an order", "method": "POST", "path": "/api/v1/orders/{orderId}/payment", "headers": { "Idempotency-Key": "@attempt" }, "body": { "method": "card" }, "responses": { "201": "The payment", "409": "The order is paid already" } },
+        { "name": "Change an order", "method": "PATCH", "path": "/api/v1/orders/{orderId}", "body": { "note": "Leave it at the door" }, "responses": { "200": "The order", "404": "No such order for this user" } },
+        { "name": "Add a photo", "method": "POST", "path": "/api/v1/orders/{orderId}/photos", "form": { "photo": "@file", "caption": "Damaged corner" }, "responses": { "201": "The photo" } }
+      ]
+    },
+    {
+      "name": "Webhooks",
+      "requests": [
+        { "name": "Payment event", "method": "POST", "path": "/webhooks/payments", "webhook": true, "headers": { "X-Signature": "fictional" }, "body": { "id": "evt_example", "type": "payment.succeeded" }, "responses": { "200": "Received", "400": "Bad signature" } }
+      ]
+    }
+  ]
+}

@@ -186,11 +186,11 @@ jobs:
           TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if ! printf '%s' "$BASE_SHA" | grep -Eq '^[0-9a-fA-F]{40}$'; then
+          if ! [[ "$BASE_SHA" =~ ^[0-9a-fA-F]{40}$ ]]; then
             echo "Prepared review requires the base SHA"
             exit 1
           fi
-          if ! printf '%s' "$HEAD_SHA" | grep -Eq '^[0-9a-fA-F]{40}$'; then
+          if ! [[ "$HEAD_SHA" =~ ^[0-9a-fA-F]{40}$ ]]; then
             echo "Prepared review requires the head SHA"
             exit 1
           fi
@@ -205,12 +205,23 @@ jobs:
             git -c http.extraheader="AUTHORIZATION: bearer ${TOKEN}" fetch --no-tags --deepen="$depth" origin "$HEAD_SHA" "$BASE_SHA"
             depth=$((depth * 2))
           done
-          if ! printf '%s' "$merge_base" | grep -Eq '^[0-9a-fA-F]{40}$'; then
+          if ! [[ "$merge_base" =~ ^[0-9a-fA-F]{40}$ ]]; then
             echo "Prepared review cannot resolve the merge base of the pinned commits"
             exit 1
           fi
           # When the base tip is already an ancestor, merge_base is that tip and the diff is unchanged.
           git diff --no-ext-diff --no-color "$merge_base" "$HEAD_SHA" > "$GITHUB_WORKSPACE/.review-failover-prepared.diff"
+
+      # The reviewer runs with the token in reach, so its plugin is one commit that somebody read, not whatever the marketplace holds today.
+      # To update: read the changes of plugins/code-review, then put the new commit here.
+      - name: Checkout the review plugin at a fixed commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: anthropics/claude-plugins-official
+          ref: c9308d8f85c0dd11919e9c9620743e5246980241 # 2026-12-18, code-review 1.0.1
+          path: .review-failover-plugin
+          sparse-checkout: plugins/code-review
+          persist-credentials: false
 
       - name: Check Claude OAuth subscription token availability
         id: auth
@@ -228,10 +239,9 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # Explicit scoped token: omit causes OIDC exchange for a Claude App token with write permissions.
           github_token: ${{ github.token }}
-          plugin_marketplaces: "https://github.com/anthropics/claude-plugins-official.git"
-          plugins: "code-review@claude-plugins-official"
           prompt: "/code-review:code-review ${{ github.repository }}/pull/${{ needs.prepare.outputs.pr_number }} (commit SHA ${{ needs.prepare.outputs.head_sha }}; review only the workspace file .review-failover-prepared.diff, the diff from the merge base of base ${{ needs.prepare.outputs.base_sha }} and that prepared SHA to the prepared SHA; do not use gh pr diff and do not read the live pull request head; override Step 1 prior-comment/trivial-diff skips and always return final JSON findings or clean verdict)"
           claude_args: >-
+            --plugin-dir ${{ github.workspace }}/.review-failover-plugin/plugins/code-review
             --permission-mode dontAsk
             --max-turns 25
             --allowedTools 'Read,Glob,Grep,Agent,Bash(gh issue view:*),Bash(gh issue list:*),Bash(gh search:*),Bash(gh pr view:*),Bash(gh pr list:*)'

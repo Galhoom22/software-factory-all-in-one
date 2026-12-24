@@ -15,7 +15,7 @@ Use this before packaging, signing, notarizing or shipping an **Electron** or **
 ## 1. Rules that apply on every platform
 
 1. **Sign every artifact users download** (installer and app binary). Treat unsigned distribution as a prototype only.
-2. **Secrets stay in CI secret stores** — never in the repo, never in chat. Prefer cloud HSM / Azure Trusted Signing / App Store Connect API keys over long-lived exported `.pfx` on disk when the org can.
+2. **Secrets stay in CI secret stores** — never in the repo, never in chat. Prefer cloud HSM / Azure Artifact Signing (formerly Trusted Signing) / App Store Connect API keys over long-lived exported `.pfx` on disk when the org can.
 3. **One publisher identity across releases** so SmartScreen / Gatekeeper reputation can accumulate; rotating certificates without a plan resets trust.
 4. **Auto-update verifies signatures** — ship update feeds only after signed installers verify on a clean machine.
 5. **Test the install path** on a machine that has never seen the cert (VM): warning dialogs, Gatekeeper, SmartScreen, uninstall.
@@ -26,7 +26,7 @@ Use this before packaging, signing, notarizing or shipping an **Electron** or **
 
 Official / tooling: [Electron — Code signing](https://www.electronjs.org/docs/latest/tutorial/code-signing) · [electron-builder Windows signing](https://www.electron.build/docs/features/code-signing/code-signing-win/) · [Tauri — Windows code signing](https://v2.tauri.app/distribute/sign/windows/).
 
-- Obtain a code-signing certificate from a public CA (OV or EV). After mid-2023 industry changes, many CAs issue keys only on hardware tokens / cloud HSM — follow the **issuer’s** current guide; do not assume a software `.pfx` is still available.
+- Obtain a code-signing certificate from a public CA (OV or EV). After mid-2023 industry changes, many CAs issue keys only on hardware tokens / cloud HSM — follow the **issuer’s** current guide; do not assume a software `.pfx` is still available. A certificate issued since 1 March 2026 lives at most 460 days ([CA/Browser Forum](https://cabforum.org/working-groups/code-signing/requirements/), checked 2026-12-24): plan its renewal, and keep the publisher name the same.
 - Sign **every** produced `.exe` / installer (NSIS, MSI, AppX/MSIX as used). Dual SHA-1+SHA-256 is common for broader Windows coverage where the tool supports it; MSI/AppX often SHA-256-only.
 - **SmartScreen:** a new publisher may show warnings until reputation builds; EV no longer guarantees an immediate clean reputation (Microsoft Trusted Root changes — re-check [SmartScreen guidance for developers](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/) / issuer notes). Submit for Microsoft file reputation review when needed.
 - **Windows 11 Smart App Control** can block unknown unsigned apps even outside the browser download path — unsigned is not a viable production strategy.

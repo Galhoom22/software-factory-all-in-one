@@ -37,7 +37,7 @@ Each pack is **one file**: a typical classification, core entities, critical wor
 5. **Turn each trap into a SECURITY row** with an owner, and each bottleneck into an NFR with a number when load is known.
 6. **Plan the best practices that fit** the product into its PRD, SRS and design; skipping one is a recorded choice, not an omission.
 7. **Turn each common mistake into a prevention** the product actually carries: a test, a rule, a review item or a SECURITY row.
-8. **Copy the production readiness checklist** into the product's actor integration-test evidence; an actor in this vertical is not done until every item that applies is checked with evidence.
+8. **Copy the production readiness checklist** into the product's actor integration-test evidence; an actor in this vertical has not passed its integration test, and does not go to production, until every item that applies is checked with evidence.
 9. **Keep the architecture default** unless a written force rejects it; record any departure as an ADR.
 
 **Common misuse:** treating every line as mandatory scope, importing another vertical's rules, quoting a law from memory, adding microservices because the vertical is "big".

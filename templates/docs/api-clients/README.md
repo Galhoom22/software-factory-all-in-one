@@ -13,8 +13,8 @@
 ```text
 docs/api-clients/
   README.md
-  inventory.json            ← edit this (or generate OpenAPI first)
-  openapi/                  ← OpenAPI 3.1 hub (JSON + YAML) — Swagger/Postman/Insomnia/Apidog
+  inventory.json            ← edit this; start from inventory.example.json
+  openapi/                  ← OpenAPI 3.1 hub (`openapi.json`) — Swagger/Postman/Insomnia/Apidog
   postman/                  ← Collection v2.1 + environment
   insomnia/                 ← export format 4 + environment
   apidog/                   ← imports the Postman pack (scripts) + env notes
@@ -22,7 +22,25 @@ docs/api-clients/
 
 ## Runnable on import
 
-Import → pick **local** → Send works, auth flow included. The server answers JSON on API paths without an `Accept` header; packs set `Content-Type`, `Origin`/`Referer` (`frontendUrl`) and fetch the CSRF token per unsafe request. Humans type only `baseUrl` and `frontendUrl` when theirs differ (`frontendUrl` must be an origin, with port, in the server's stateful-domains list, for example `http://localhost:5173` for a Vite frontend), fictional credentials and resource IDs. Set `"auth": "cookie-session"` in `inventory.json` for Sanctum-style SPAs so `check-api-clients` enforces it. Judgment: [`api-clients.md` § Runnable on import](../../software-factory-all-in-one/07-judgment/api-clients.md#runnable-on-import).
+In Postman and Insomnia: import → pick **local** → Send works, auth flow included; what each client leaves to you is in [the sign-in table](../../software-factory-all-in-one/07-judgment/api-clients.md#which-client-can-run-which-sign-in). The server answers JSON on API paths without an `Accept` header; packs set `Content-Type`, `Origin`/`Referer` (`frontendUrl`), the CSRF token of each unsafe request and the key of each attempt. Humans type only `baseUrl` and `frontendUrl` when theirs differ (`frontendUrl` must be an origin, with port, in the server's stateful-domains list, for example `http://localhost:5173` for a Vite frontend), fictional credentials and resource IDs. Set `"auth": "cookie-session"` in `inventory.json` for Sanctum-style SPAs so `check-api-clients` enforces it. Judgment: [`api-clients.md` § Runnable on import](../../software-factory-all-in-one/07-judgment/api-clients.md#runnable-on-import).
+
+## The inventory
+
+Copy [`inventory.example.json`](inventory.example.json) to `inventory.json` and list your own requests; `generate-api-clients.mjs` writes every other file from it. The `*.template.*` files in the folders are what the generator makes of the example, so you can see the result before you have a route.
+
+| Field | Meaning |
+|-------|---------|
+| `auth` | `cookie-session`, `bearer` or `none`; what each client can do with it: [which client can run which sign-in](../../software-factory-all-in-one/07-judgment/api-clients.md#which-client-can-run-which-sign-in) |
+| `baseUrl`, `frontendUrl` | The local addresses, without a path (`http://localhost:8000`) |
+| `csrfPath`, `sessionCookie` | Cookie sessions only: where the CSRF cookie comes from, and the name of the session cookie |
+| `folders[].requests[]` | `name`, `method` and `path` (`{orderId}` for a parameter; it becomes a variable to fill in; `{token}` and `{user-id}` become `path_token` and `path_user_id`) |
+| `query`, `headers` | Example values, as an object. The header value `"@attempt"` is for an `Idempotency-Key`: one UUID for one attempt, sent again on a retry until the server has decided (no answer, 202, 408, 409, 425, 429 and 5xx leave that open); it stands in an `attempt_…` variable, and emptying that starts a new attempt. `"@uuid"` is a new UUID on every send, for a request ID. `Authorization`, `Cookie` and the CSRF headers are refused: `auth` signs in, and this file is committed. So are `Host` and `Content-Length`, which the client writes |
+| `body` or `form` | A JSON body, or the fields of a form, where `"@file"` marks a file to upload. In every example value, `{{orderId}}` is the variable of that name in the environment, such as the one that the path parameter `{orderId}` makes; any other text, `{{name}}` included, arrives as you wrote it. A JSON type of your own (`application/vnd.api+json`) goes into `headers` as `Content-Type`, and the description takes it over |
+| `responses` | Status and what it means; `schema` replaces the schema that is worked out from the example body (from every element of a list, so show each kind of element that the API takes). The example must fit it: every word of JSON Schema that limits a value is compared, except formats such as `email`, references and `unevaluatedProperties`; a field of a form counts as text and as the number or the true or false that it spells, and `tags[]`, `tags[0]` and `user[name]` as the list and the object that the server makes of them |
+| `public` | No sign-in needed. `webhook`: `true` for a request that a provider sends, so it goes out without cookies and tokens; the provider's own signature header stands in `headers`, with a fictional value. A path that speaks of a webhook needs it, with `false` when a person who signed in calls it, such as a list of webhooks. With `bearer`, `{{token}}` is refused in the values of both, and in every `query`, because an address stays in logs |
+| `tokenFrom` | Bearer only, on the login request: where the token stands in the answer, such as `data.token` |
+
+Any other field is refused, so a misspelt one cannot be left out without a word. A name that starts with `_` or `$` is yours, for a note.
 
 ## Cadence (non-negotiable)
 
@@ -34,7 +52,7 @@ Import → pick **local** → Send works, auth flow included. The server answers
 
 ## How to use
 
-1. Regenerate: `node scripts/generate-api-clients.mjs` (product API repo).
+1. Once, copy [`generate-api-clients.mjs`](../../software-factory-all-in-one/templates/implementation/scripts/generate-api-clients.mjs) and [`check-api-clients.mjs`](../../software-factory-all-in-one/templates/implementation/scripts/check-api-clients.mjs) into `scripts/` of the API repository. After that, regenerate with `node scripts/generate-api-clients.mjs`. The check writes nothing into this folder: it generates into a temporary one (`--out <folder>`) and compares both ways, so a file that nobody generates any more fails too. An environment file of your own (staging) may stay.
 2. Import the file for your tool (see each folder README), or open `openapi/openapi.json` in [Swagger Editor](https://editor.swagger.io/).
 3. Select the **local** environment; never commit real secrets.
 

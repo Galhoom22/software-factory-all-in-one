@@ -31,4 +31,4 @@ Sources: [upgrade guide](https://laravel.com/docs/13.x/upgrade), [releases](http
 
 ## PHP version note
 
-Do not write Laravel app code that **requires PHP 8.6-only** syntax until Laravel’s support policy lists 8.6 — stick to 8.3–8.5 features for portable Laravel 13 apps (see [releases](https://laravel.com/docs/13.x/releases#support-policy)).
+Laravel 13 supports PHP 8.3–8.6 ([support policy](https://laravel.com/docs/13.x/releases#support-policy), checked 2026-12-23). Do not write **8.6-only** syntax in an app or package that must still run on 8.3–8.5: use it once `composer.json`, CI and every server require 8.6.

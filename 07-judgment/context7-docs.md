@@ -69,4 +69,4 @@ None replaces another. A green pack file dated last month is not enough without 
 
 - [`technologies/README.md`](../technologies/README.md) · pack `official-refs.md` / `quality.md`
 - [`human-code-review.md`](human-code-review.md) · [`agent-skills.md`](agent-skills.md) · [`stack-selection.md`](stack-selection.md)
-- Method: [`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md) · Product: Context7 MCP / [context7.com](https://context7.com/)
+- Method: [`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md) · Product: Context7 MCP / [context7.com](https://context7.com/) (checked 2026-12-24)

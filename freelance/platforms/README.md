@@ -12,4 +12,3 @@ One pack per marketplace. Open only after [`07-judgment/freelance.md`](../../07-
 Each row summarises its pack; the dated sources behind it are in that pack's Sources section (Mostaql: the platform's own site, checked 2026-12-02; Freelancer.com: Fees and Charges + User Agreement, checked 2026-12-05).
 
 **Count:** 2 packs. New platforms are added from [`_pack-template/`](_pack-template/README.md).
-

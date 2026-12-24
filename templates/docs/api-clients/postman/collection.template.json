@@ -1,54 +1,59 @@
 {
   "info": {
-    "_postman_id": "00000000-0000-4000-8000-000000000001",
-    "name": "{{PRODUCT_NAME}} API",
-    "description": "Generated from the product API contract. Regenerate on contract change. Fictional sample bodies only. Runnable on import: session requests send Origin/Referer from frontendUrl; unsafe methods fetch their own CSRF token. Bearer products drop those and capture the token in a login test script instead.",
-    "schema": "https://schema.postman.com/json/collection/v2.1.0/collection.json"
+    "_postman_id": "daf2d693-8310-490b-8ec9-0e55271a5f18",
+    "name": "Example API",
+    "description": "Generated from docs/api-clients/inventory.json. docs/API_CONTRACT.md decides.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
-  "variable": [
-    { "key": "baseUrl", "value": "{{baseUrl}}" },
-    { "key": "acceptLanguage", "value": "en" },
-    { "key": "frontendUrl", "value": "http://localhost:3000" }
-  ],
   "item": [
     {
       "name": "Auth",
       "item": [
         {
-          "name": "GET sanctum/csrf-cookie",
+          "name": "Get the CSRF cookie",
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Origin", "value": "{{frontendUrl}}" },
-              { "key": "Referer", "value": "{{frontendUrl}}/" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Origin",
+                "value": "{{frontendUrl}}"
+              },
+              {
+                "key": "Referer",
+                "value": "{{frontendUrl}}/"
+              }
             ],
-            "url": "{{baseUrl}}/sanctum/csrf-cookie",
-            "description": "Optional to send by hand: unsafe requests fetch it in their pre-request script. Skip if the product uses Bearer tokens."
+            "url": {
+              "raw": "{{baseUrl}}/sanctum/csrf-cookie",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sanctum",
+                "csrf-cookie"
+              ]
+            },
+            "description": "204: The cookie is set"
           }
         },
         {
-          "name": "POST /api/v1/auth/login",
+          "name": "Log in",
           "event": [
             {
               "listen": "prerequest",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "// Generated: fetch a fresh XSRF token for this session (login rotates it, so never cache it).",
-                  "const frontendUrl = pm.variables.replaceIn('{{frontendUrl}}');",
-                  "pm.sendRequest({",
-                  "  url: pm.variables.replaceIn('{{baseUrl}}/sanctum/csrf-cookie'),",
-                  "  method: 'GET',",
-                  "  header: { Accept: 'application/json', Origin: frontendUrl, Referer: frontendUrl + '/' },",
-                  "}, (err, res) => {",
-                  "  if (err) { console.error('csrf-cookie failed', err); return; }",
-                  "  const cookieName = 'XSRF-TOKEN';",
-                  "  let token = res.cookies && res.cookies.get ? res.cookies.get(cookieName) : undefined;",
-                  "  if (!token) res.headers.each((h) => {",
-                  "    const pair = h.value.split(';')[0];",
-                  "    if (/^set-cookie$/i.test(h.key) && pair.startsWith(cookieName + '=')) token = pair.slice(cookieName.length + 1);",
-                  "  });",
+                  "const origin = pm.variables.replaceIn('{{frontendUrl}}');",
+                  "pm.sendRequest({ url: pm.variables.replaceIn(\"{{baseUrl}}/sanctum/csrf-cookie\"), method: 'GET', header: { Accept: 'application/json', Origin: origin, Referer: origin + '/' } }, (err, res) => {",
+                  "  if (err) { console.error('the CSRF cookie could not be fetched', err); return; }",
+                  "  const cookie = 'XSRF-TOKEN';",
+                  "  let token = res.cookies.get(cookie);",
+                  "  if (!token) res.headers.each((h) => { if (/^set-cookie$/i.test(h.key) && h.value.startsWith(cookie + '=')) token = h.value.split(';')[0].slice(cookie.length + 1); });",
                   "  if (token) pm.request.headers.upsert({ key: 'X-XSRF-TOKEN', value: decodeURIComponent(token) });",
                   "});"
                 ]
@@ -58,31 +63,398 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Accept-Language", "value": "{{acceptLanguage}}" },
-              { "key": "Origin", "value": "{{frontendUrl}}" },
-              { "key": "Referer", "value": "{{frontendUrl}}/" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Origin",
+                "value": "{{frontendUrl}}"
+              },
+              {
+                "key": "Referer",
+                "value": "{{frontendUrl}}/"
+              }
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"user@example.test\",\n  \"password\": \"replace-locally-only\",\n  \"remember\": false\n}"
+              "raw": "{\n  \"email\": \"user@example.test\",\n  \"password\": \"replace-locally-only\",\n  \"remember\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             },
-            "url": "{{baseUrl}}/api/v1/auth/login",
-            "description": "Expected 200 User. Use fictional credentials from local seed only."
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "200: The signed-in user\n401: Wrong email or password\n422: A field is missing or malformed"
           }
         },
         {
-          "name": "GET /api/v1/auth/user",
+          "name": "Who am I",
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Accept", "value": "application/json" },
-              { "key": "Accept-Language", "value": "{{acceptLanguage}}" },
-              { "key": "Origin", "value": "{{frontendUrl}}" },
-              { "key": "Referer", "value": "{{frontendUrl}}/" }
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Origin",
+                "value": "{{frontendUrl}}"
+              },
+              {
+                "key": "Referer",
+                "value": "{{frontendUrl}}/"
+              }
             ],
-            "url": "{{baseUrl}}/api/v1/auth/user"
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/user",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "user"
+              ]
+            },
+            "description": "200: The signed-in user\n401: Nobody is signed in"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "List orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Origin",
+                "value": "{{frontendUrl}}"
+              },
+              {
+                "key": "Referer",
+                "value": "{{frontendUrl}}/"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/orders?page=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "200: One page of orders"
+          }
+        },
+        {
+          "name": "Pay an order",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const origin = pm.variables.replaceIn('{{frontendUrl}}');",
+                  "pm.sendRequest({ url: pm.variables.replaceIn(\"{{baseUrl}}/sanctum/csrf-cookie\"), method: 'GET', header: { Accept: 'application/json', Origin: origin, Referer: origin + '/' } }, (err, res) => {",
+                  "  if (err) { console.error('the CSRF cookie could not be fetched', err); return; }",
+                  "  const cookie = 'XSRF-TOKEN';",
+                  "  let token = res.cookies.get(cookie);",
+                  "  if (!token) res.headers.each((h) => { if (/^set-cookie$/i.test(h.key) && h.value.startsWith(cookie + '=')) token = h.value.split(';')[0].slice(cookie.length + 1); });",
+                  "  if (token) pm.request.headers.upsert({ key: 'X-XSRF-TOKEN', value: decodeURIComponent(token) });",
+                  "});",
+                  "// One key for one attempt. To start a new one before the server has decided, empty the variable.",
+                  "if (!pm.environment.get('attempt_postApiV1OrdersOrderIdPayment')) pm.environment.set('attempt_postApiV1OrdersOrderIdPayment', pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 500 && ![202, 408, 409, 425, 429].includes(pm.response.code)) pm.environment.set('attempt_postApiV1OrdersOrderIdPayment', ''); // decided: the next send is a new attempt"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Origin",
+                "value": "{{frontendUrl}}"
+              },
+              {
+                "key": "Referer",
+                "value": "{{frontendUrl}}/"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{attempt_postApiV1OrdersOrderIdPayment}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"method\": \"card\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/orders/:orderId/payment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders",
+                ":orderId",
+                "payment"
+              ],
+              "variable": [
+                {
+                  "key": "orderId",
+                  "value": "{{orderId}}"
+                }
+              ]
+            },
+            "description": "201: The payment\n409: The order is paid already"
+          }
+        },
+        {
+          "name": "Change an order",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const origin = pm.variables.replaceIn('{{frontendUrl}}');",
+                  "pm.sendRequest({ url: pm.variables.replaceIn(\"{{baseUrl}}/sanctum/csrf-cookie\"), method: 'GET', header: { Accept: 'application/json', Origin: origin, Referer: origin + '/' } }, (err, res) => {",
+                  "  if (err) { console.error('the CSRF cookie could not be fetched', err); return; }",
+                  "  const cookie = 'XSRF-TOKEN';",
+                  "  let token = res.cookies.get(cookie);",
+                  "  if (!token) res.headers.each((h) => { if (/^set-cookie$/i.test(h.key) && h.value.startsWith(cookie + '=')) token = h.value.split(';')[0].slice(cookie.length + 1); });",
+                  "  if (token) pm.request.headers.upsert({ key: 'X-XSRF-TOKEN', value: decodeURIComponent(token) });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Origin",
+                "value": "{{frontendUrl}}"
+              },
+              {
+                "key": "Referer",
+                "value": "{{frontendUrl}}/"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"Leave it at the door\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/orders/:orderId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders",
+                ":orderId"
+              ],
+              "variable": [
+                {
+                  "key": "orderId",
+                  "value": "{{orderId}}"
+                }
+              ]
+            },
+            "description": "200: The order\n404: No such order for this user"
+          }
+        },
+        {
+          "name": "Add a photo",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const origin = pm.variables.replaceIn('{{frontendUrl}}');",
+                  "pm.sendRequest({ url: pm.variables.replaceIn(\"{{baseUrl}}/sanctum/csrf-cookie\"), method: 'GET', header: { Accept: 'application/json', Origin: origin, Referer: origin + '/' } }, (err, res) => {",
+                  "  if (err) { console.error('the CSRF cookie could not be fetched', err); return; }",
+                  "  const cookie = 'XSRF-TOKEN';",
+                  "  let token = res.cookies.get(cookie);",
+                  "  if (!token) res.headers.each((h) => { if (/^set-cookie$/i.test(h.key) && h.value.startsWith(cookie + '=')) token = h.value.split(';')[0].slice(cookie.length + 1); });",
+                  "  if (token) pm.request.headers.upsert({ key: 'X-XSRF-TOKEN', value: decodeURIComponent(token) });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Origin",
+                "value": "{{frontendUrl}}"
+              },
+              {
+                "key": "Referer",
+                "value": "{{frontendUrl}}/"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "caption",
+                  "value": "Damaged corner",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/orders/:orderId/photos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders",
+                ":orderId",
+                "photos"
+              ],
+              "variable": [
+                {
+                  "key": "orderId",
+                  "value": "{{orderId}}"
+                }
+              ]
+            },
+            "description": "201: The photo"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Webhooks",
+      "item": [
+        {
+          "name": "Payment event",
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Signature",
+                "value": "fictional"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"evt_example\",\n  \"type\": \"payment.succeeded\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/webhooks/payments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "webhooks",
+                "payments"
+              ]
+            },
+            "description": "200: Received\n400: Bad signature"
           }
         }
       ]

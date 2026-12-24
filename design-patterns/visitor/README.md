@@ -130,7 +130,7 @@ Verified claim (conceptual): Visitor trades easy new *operations* for painful ne
 
 ### Pseudocode
 
-```
+```text
 interface ExportVisitor:
   visitSection(SectionNode)
   visitTable(TableNode)

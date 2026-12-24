@@ -31,9 +31,9 @@
 - [architecture-patterns/](architecture-patterns/README.md): on-demand cloud/distributed architecture packs — open via [07-judgment/architecture-patterns.md](07-judgment/architecture-patterns.md) (SF-20)
 - [system-design/](system-design/README.md): on-demand large-scale system design packs — open via [07-judgment/system-design.md](07-judgment/system-design.md) (SF-22)
 - [languages/](languages/README.md): on-demand locale craft (ar/en/de/fr/es starter); English instructions only — open via [07-judgment/languages.md](07-judgment/languages.md) (SF-23)
-- [code-quality/](code-quality/README.md): stack-neutral clean-code packs (naming, functions, errors, SOLID, separation of concerns, OOD, tests, refactoring, maintainability, scalability, concurrency, secure coding, logging) — the always-on bar is [07-judgment/code-quality.md](07-judgment/code-quality.md) (SF-36)
+- [code-quality/](code-quality/README.md): stack-neutral clean-code packs (naming, functions, comments, errors, SOLID, separation of concerns, coupling, state, OOD, tests, refactoring, maintainability, scalability, concurrency, secure coding, logging) — the always-on bar is [07-judgment/code-quality.md](07-judgment/code-quality.md) (SF-36)
 - [business-domains/](business-domains/README.md): industry-vertical packs (fintech, e-commerce, health, logistics, ERP, edtech, telecom/media, property/travel, SaaS) — open only via [07-judgment/business-domains.md](07-judgment/business-domains.md) (SF-34)
-- [markets/](markets/README.md): launch-market packs (Egypt, Gulf, United States, Europe): audience, laws by area, restricted activities, ideas that fail — open only via [07-judgment/markets.md](07-judgment/markets.md) (SF-35)
+- [markets/](markets/README.md): launch-market packs (Egypt, Gulf, India, United States, Europe): audience, laws by area, restricted activities, ideas that fail — open only via [07-judgment/markets.md](07-judgment/markets.md) (SF-35)
 - [company/](company/README.md): role playbooks (PM, analyst, UX/UI, architect, FE, BE, DevOps, QA, security, growth, support, finance & legal) — open one via [07-judgment/studio-company.md](07-judgment/studio-company.md) § Role playbooks (SF-24)
 - [freelance/](freelance/README.md): freelance marketplace packs and client project-kind packs (plan, estimate, questions, building blocks, acceptance checklist) — open only via [07-judgment/freelance.md](07-judgment/freelance.md) (SF-40)
 - [technologies/](technologies/README.md): stack packs
@@ -43,8 +43,9 @@
 ## Seed and contribute
 
 - CLI (preferred): `npx software-factory-all-in-one@latest init ../your-planning-repo` (SF-56)
-- Update: `npx software-factory-all-in-one@latest update ../your-planning-repo`
-- Doctor: `npx software-factory-all-in-one@latest doctor ../your-planning-repo`
+- Update (inside the planning repository): `npx software-factory-all-in-one@latest update --in-place`
+- Doctor (inside the planning repository): `npx software-factory-all-in-one@latest doctor`
+- Which documents to open for a task: `npx software-factory-all-in-one@latest route "add a login page"`
 - Seed (supported): `node scripts/seed.mjs ../your-planning-repo` (see README / 00-USAGE)
 - Doctor: `node bin/cli.mjs doctor .`
 - [CONTRIBUTING](CONTRIBUTING.md) · [CHANGELOG](CHANGELOG.md) · [DECISIONS](DECISIONS.md) · [LICENSE](LICENSE)

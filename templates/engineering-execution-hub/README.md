@@ -6,7 +6,7 @@ Permanent, version-controlled home of every planned engineering task in this pro
 
 | Role | Who | Owns | Never |
 |------|-----|------|-------|
-| **Planning Authority** | The Engineer — a paid planning agent | This hub's policies, task folders, `progress.md` rows, `reviews/`, `evidence/`, the task index, and (by default) every planning and product document | Implementation code, Worker review verdicts, deploys, and merges unless the project's rules delegate them (hub mode: the Engineer merges after review — see `software-factory-all-in-one/07-judgment/delegation.md` § Durable hub mode) |
+| **Planning Authority** | The Engineer — a paid planning agent | This hub's policies, task folders, `progress.md` rows, `reviews/`, `evidence/`, the task index, and (by default) every planning and product document | Implementation code (except rule 1 of the AI cost policy), deploys, and merges unless the project's rules delegate them (hub mode: the Engineer merges after review — see `software-factory-all-in-one/07-judgment/delegation.md` § Durable hub mode) |
 | **Execution Worker** | Free or cheaper implementer CLIs the owner starts, one at a time, handing off through `progress.md` | Only the rows and files its instructions name, inside the allowed paths | Planning files (unless the row says so), the product's protected rulebooks, destructive git, merges and releases |
 
 The Engineer's verification is **evidence-based acceptance**, not an independent review: the Engineer checks the diff, the checks and the reports, and says so honestly in `reviews/`. A real second reviewer (a paid reviewer agent, a human, or a second harness) may be added later without changing this structure.
@@ -24,7 +24,7 @@ flowchart LR
 
 - One **Engineer**, one **Worker** at a time (the owner starts it). Workers hand off cleanly through `progress.md`; a new session resumes from the last ticked row, not from memory.
 - The Engineer writes task folders and instructions; the Worker executes them and reports. Neither may silently change the other's files.
-- **No Engineer implementation by default.** The Engineer edits only planning and governance files, the hub's own tooling (`scripts/check-hub.mjs`) and task folders — never product code, unless the owner explicitly asks for that one change.
+- **No Engineer implementation by default.** The Engineer edits only planning and governance files, the hub's own tooling (`scripts/check-hub.mjs`) and task folders — never product code, except as rule 1 of the AI cost policy below allows.
 
 ## AI cost policy
 
@@ -39,7 +39,7 @@ The Engineer is the owner's paid planning agent. Every Worker is a free or cheap
 
 Rules:
 
-1. **No Engineer implementation by default.** If a task needs code, the Engineer writes or updates the Worker instructions and lets a Worker run it. The Engineer may touch code only when the owner asks for that specific change.
+1. **No Engineer implementation by default.** If a task needs code, the Engineer writes or updates the Worker instructions and lets a Worker run it. The Engineer may touch code only when the owner asks for that specific change, or lets it take the Worker seat because no Worker can run (`ENGINEER-PROTOCOL.md`).
 2. **Workers are interchangeable.** Instructions must be self-contained: goal, scope, allowed paths, steps, checks, stop conditions. A different CLI must be able to resume from `progress.md` alone.
 3. **Handoffs are the contract.** A Worker that stops early writes its run report with a claim (`IMPLEMENTED`, `HANDOFF`, `BLOCKED`) and leaves the tree in a committable state. The next Worker or the Engineer continues from the last ticked row.
 4. **Cost visibility.** Each run report states which CLI ran, roughly how much work it did, and what it cost if known. The Engineer summarizes spend in `reviews/` so the owner can see the paid/free split.
@@ -98,13 +98,13 @@ If the product uses a spec-kit style toolkit, its `spec.md` / `plan.md` / `tasks
 
 ## Enforcement
 
-Some of this is social convention; some is mechanically enforced. `scripts/check-hub.mjs` (run in CI) enforces the checkable parts: every `tasks/TASK-*/` has `STATUS.md`, `worker-instructions.md`, `progress.md`, `reviews/`, `evidence/`; `progress.md` and `reviews/` are never empty; `TASKS.md` state matches `STATUS.md`. The rest is enforced by harness permissions the owner installs (for example a Claude Code `.claude/settings.json` prepared-rules block, an OpenCode `opencode.json`, or the equivalent in the Worker's own harness) and by the trust boundary below.
+Some of this is social convention; some is mechanically enforced. `scripts/check-hub.mjs` (run in CI) enforces the checkable parts: every `tasks/TASK-*/` has `STATUS.md`, `worker-instructions.md`, `progress.md`, `reviews/`, `evidence/`; `progress.md` and `reviews/` are never empty; `TASKS.md` state matches `STATUS.md`; a state that claims work has its run report, its ticked rows and, for `DONE`, its approving review; `BLOCKED` names its blocker; no saved review or run report is changed or deleted. Only what a reader of the page sees counts, never a comment or a code block. A finished task that a change leaves alone is not judged again; when its records say less than a task needs today, the gate's last line names it. The rest is enforced by harness permissions the owner installs (for example a Claude Code `.claude/settings.json` prepared-rules block, an OpenCode `opencode.json`, or the equivalent in the Worker's own harness) and by the trust boundary below.
 
 | Rule | Enforced by |
 |------|-------------|
-| Worker edits planning files only with owner consent | Worker protocol + harness permissions; planning repo's own rules (no application code outside its prototype folder) |
+| Worker edits planning files only when its instructions name them | Worker protocol + harness permissions; planning repo's own rules (no application code outside its prototype folder) |
 | No force-push, rebase of shared branches, or deleting task folders | Worker protocol + git hooks / CI where configured |
-| Task shape and status/index consistency | `scripts/check-hub.mjs` in CI — **required** |
+| Task shape, status/index consistency, records behind a state, append-only history | `scripts/check-hub.mjs` in CI — **required** |
 | Only the Engineer changes `STATUS.md` state and `TASKS.md` | Engineer protocol + review trail in `reviews/` |
 | Workers cannot approve their own work | Engineer verification is separate; independent reviewer where required |
 | Secrets, real personal data, product-private paths stay out of the kit template | Harness + `check-forever-generic`-style gates upstream; product repos keep their own secrets policy |

@@ -12,6 +12,7 @@
 - **Next action:** who does what
 
 ## Iteration log
+
 | # | Date | Event | Link |
 |---|------|-------|------|
 | 1 | YYYY-MM-DD | Planned | worker-instructions.md |

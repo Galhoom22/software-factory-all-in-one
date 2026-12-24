@@ -2,7 +2,7 @@
 
 **Released:** 2026-03-17 ([release notes](https://laravel.com/docs/13.x/releases))  
 **Docs:** [13.x](https://laravel.com/docs/13.x) · [Upgrade from 12.x](https://laravel.com/docs/13.x/upgrade)  
-**PHP:** 8.3–8.5 (official support table)
+**PHP:** 8.3–8.6 ([support policy](https://laravel.com/docs/13.x/releases#support-policy), checked 2026-12-23)
 
 | File | Purpose |
 |------|---------|

@@ -42,7 +42,7 @@ Open only after [`07-judgment/business-domains.md`](../../07-judgment/business-d
 - **Health data is special-category personal data** in many regimes (for example HIPAA protected health information in the United States, special-category data under GDPR in the EU). Requirements include a lawful basis or consent, the minimum necessary data, access controls, audit controls, encryption, breach notification and data-processing agreements with every processor that touches it. Verify the current text for each market; national health-data laws often add data-residency rules.
 - **Processors** — email, SMS, video, analytics and AI providers must sign the agreement the law requires (a business associate agreement under HIPAA) before they receive health data; many do not offer one on free tiers.
 - **Analytics and AI** — no health data in product analytics, error trackers or AI prompts unless the processor is covered and the data is minimised; strip identifiers before any external processing.
-- **Medical-device rules** — software that diagnoses, recommends treatment or calculates doses may be regulated as a medical device. Decide the intended use early; it is a blocking question.
+- **Medical-device rules** — software that diagnoses, recommends treatment or calculates doses may be regulated as a medical device. Decide the intended use early; it is a blocking question. In the EU, software that holds patient records has rules of its own with dates ([`markets/europe/`](../../markets/europe/README.md), *Health records*).
 - **Notifications** — lock-screen text and email subjects must not reveal diagnoses or appointment types.
 - **Insider snooping** — staff viewing records of colleagues or famous patients; detect with access-log review.
 

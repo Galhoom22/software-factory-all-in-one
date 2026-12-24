@@ -40,11 +40,11 @@ Open only after [`07-judgment/business-domains.md`](../../07-judgment/business-d
 
 ## Compliance and security traps
 
-- **Driver location is personal data** — collect only during shifts or active jobs, state the purpose, set retention, and let drivers see what is collected. Verify the employment and privacy rules of each market.
+- **Driver location is personal data** — collect only during shifts or active jobs, state the purpose, set retention, and let drivers see what is collected. Verify the employment and privacy rules of each market; in the EU they also limit automated decisions about couriers and drivers ([`markets/europe/`](../../markets/europe/README.md), *Platform work*).
 - **Recipient privacy** — share a live map with the recipient only for their own delivery, for a limited window, through an unguessable link that expires.
 - **Proof photos** — may capture people and homes; restrict access and retention.
 - **Regulated goods** — hazardous materials, pharmaceuticals, alcohol and age-restricted items need checks at handover; model them as shipment attributes with required evidence.
-- **Customs and cross-border** — declarations and duties belong to a carrier or customs broker integration, not hand-built rules.
+- **Customs and cross-border** — declarations and duties belong to a carrier or customs broker integration, not hand-built rules. Small parcels are no longer duty-free in the EU and the United States: the shop needs the duty before the customer pays ([`markets/`](../../markets/README.md)).
 - **Spoofed devices** — fake GPS apps; compare speed and jumps, flag impossible movement.
 
 ## Scaling and concurrency bottlenecks

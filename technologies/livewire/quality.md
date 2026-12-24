@@ -37,4 +37,3 @@ Before non-trivial Livewire work:
 
 - Laravel + Alpine + Tailwind packs
 - Coverage: `coverage/06-technologies.md`
-

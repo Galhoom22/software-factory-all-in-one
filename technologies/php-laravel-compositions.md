@@ -20,7 +20,7 @@ Every Blade, Livewire, Vue, or Inertia page still emits **HTML + CSS + JS**. Ope
 | Concern | Pack | Notes |
 |---------|------|-------|
 | PHP language | [`php/`](php/README.md) (slice **8.6**) | Modern syntax / stop-using |
-| Laravel | [`laravel/`](laravel/README.md) (slice **13**) | Requires PHP **8.3–8.5** per Laravel support — do not assume 8.6 until Laravel lists it |
+| Laravel | [`laravel/`](laravel/README.md) (slice **13**) | Supports PHP **8.3–8.6** ([support policy](https://laravel.com/docs/13.x/releases#support-policy), checked 2026-12-23); check the product's Composer packages before moving to 8.6 |
 | Symfony | [`symfony/`](symfony/README.md) (slice **8**) | Broader PHP ecosystem / components; **not** a silent Laravel replacement |
 
 ## TALL stack (Tailwind · Alpine · Laravel · Livewire)

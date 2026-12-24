@@ -30,7 +30,7 @@ Stolen session cookies stay useful for months because signing secrets never chan
 
 ## Rules
 
-1. **Secrets live outside the repo.** Env / secret manager / protected config file — never committed, never in images ([`data-protection.md`](data-protection.md) § Secrets).
+1. **Secrets live outside the repo.** Env / secret manager / protected config file — never committed, never in images ([`data-protection.md`](data-protection.md) § 1, the row Secrets).
 2. **Generate with enough entropy.** Use the platform’s recommended generator (or CSPRNG); fail closed if keys are missing or empty — do not run auth with blank salts.
 3. **Know the blast radius before rotating.** Changing signing secrets typically **invalidates all existing sessions and remember-me cookies**. Tell operators and, when user-facing, document the outage (everyone re-authenticates). Prefer a maintenance window for scheduled rotation on large populations.
 4. **Manual + optional schedule.** Support an immediate rotate path for incidents; optional cadence (e.g. weekly/monthly) when the product’s risk accepts mass logout. Cadence is a product decision recorded in SECURITY / DEPLOYMENT — not every app needs auto-shake.

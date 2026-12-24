@@ -1,6 +1,6 @@
 # TestSprite Guidelines — Frontend
 
-Copy into the frontend implementation repository. Paste into MCP/agent prompts when generating TestSprite runs.
+Copy into the frontend implementation repository. Attach it with `--file` when you ask TestSprite for tests ([setup](../TESTSPRITE.md)).
 
 ## Hard constraints
 
@@ -19,4 +19,4 @@ Copy into the frontend implementation repository. Paste into MCP/agent prompts w
 
 ## Plans
 
-One JSON object per file; `type: "frontend"`; plain-language actions and assertions. Validate with `testsprite test create --plan-from … --dry-run`.
+Ask for one journey at a time, in plain words: the action and what the person must see afterwards. Read the proposed steps (`testsprite status --wait --steps`) before `testsprite apply`: a step that only checks that a page opened proves nothing.

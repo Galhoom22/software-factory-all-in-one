@@ -6,7 +6,7 @@ Absorb dual search visibility as **judgment only**. Map it onto planning `docs/S
 
 1. [Google Search Central — optimizing for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) (official for Google Search / AI Overviews / AI Mode)
 2. Product COMPLIANCE / SECURITY (claims, consent, no fake authority)
-3. Industry dual-opt craft that **does not** contradict (1)–(2) — e.g. clear Q&A structure, headings, citeable facts ([Frase SEO + GEO overview](https://www.frase.io/resources/seo-geo-guide) is optional reading, not a required vendor)
+3. Page craft that serves both kinds of search: content written for people, original facts, and headings that say what follows ([Google — helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content), checked 2026-12-24). A vendor's SEO or GEO guide is never a source
 
 ## Problem this prevents
 
@@ -28,10 +28,10 @@ Agents shipping FE marketing days without an SEO+GEO checklist leave the next pr
 
 | Practice | Pass when | Where |
 |----------|-----------|--------|
-| **Index allow-list** | Only marketing/legal (and other deliberately public) URLs are indexable; app/auth/billing stay `noindex` | `docs/SEO.md`, FE robots/sitemap |
+| **Index allow-list** | Only marketing/legal (and other deliberately public) URLs are indexable; app/auth/billing stay `noindex` and are **not** blocked in `robots.txt`: a blocked page is never read, so its `noindex` is never seen ([Google](https://developers.google.com/search/docs/crawling-indexing/block-indexing), checked 2026-12-24) | `docs/SEO.md`, FE robots/sitemap |
 | **Technical foundations** | Localized title/description, canonical, locale alternates, HTTPS, crawlable HTML, honest JSON-LD when used | FE SEO guide + launch checklist |
 | **People-first, non-commodity copy** | Public copy answers real user intents with unique, truthful product value — not AI-slop rewrites of common tips | Landing/FAQ/legal |
-| **Structure for humans and extraction** | One H1; descriptive H2/H3; short paragraphs; lists where they help; FAQ that mirrors visible Q&A; lead with the direct answer then detail | On-page craft |
+| **Structure for humans and extraction** | One H1; descriptive H2/H3; short paragraphs; lists where they help; FAQ whose markup, if any, mirrors the visible Q&A (Google has shown no FAQ results since 7 May 2026: [updates](https://developers.google.com/search/updates), checked 2026-12-24); lead with the direct answer then detail | On-page craft |
 | **Citeable claims** | Stats and product facts are true, dated when needed, and match visible copy + schema (no invented reviews/ratings) | COMPLIANCE + JSON-LD |
 | **Measure after launch** | Search Console (coverage, CWV, queries); use Google’s Generative AI performance report when available; optional manual spot-checks on major AI assistants | Ops section of SEO.md |
 | **Day gate (public pages)** | Any must-finish that ships or changes indexable URLs / metadata / schema / public FAQ runs the SEO+GEO checklist before Done | [`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md) |

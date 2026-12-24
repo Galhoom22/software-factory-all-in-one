@@ -39,7 +39,7 @@ Do **not** fork a “vibe” factory and a “serious” factory. One method; ri
 **The reader is the AI agent, not the person** (hard — [SF-27](DECISIONS.md#sf-27-the-reader-is-the-ai-agent)). People, technical or not, never have to open the kit: they talk to their agent, and the agent reads the factory, turns it into decisions and finished work, and explains to the person what matters. Any agent, even a weak model, should come out of the factory working like an organised company: it knows which route to take, which rule wins, what done means and what to ask.
 
 - **For authors** (any agent or person adding to the kit): write every document as instructions to an agent. Lead with when to use it, give the action and the exact path, state the bar it must meet, say each thing once and link the rest ([`ARCHITECTURE.md`](ARCHITECTURE.md) § 4–5). Prose that only persuades or decorates a human page is dead weight for the agent.
-- **For the agent serving a person:** read the factory and the product docs yourself, then act. Never hand the person a kit path to read, or a decision the factory already makes. Explain what you did, why, and what you need, in the person's words, defining any term you must use. Ask only questions whose answer changes the work, each with a recommended default. Pitch it to the person in front of you, technical or not.
+- **For the agent serving a person:** read what the task needs of the factory and the product docs yourself, then act. Never hand the person a kit path to read, or a decision the factory already makes. Explain what you did, why, and what you need, in the person's words, defining any term you must use. Ask only questions whose answer changes the work, each with a recommended default. Pitch it to the person in front of you, technical or not.
 - **Human-facing pages are the exception:** the GitHub landing in [`README.md`](README.md) and the start in [`00-USAGE.md`](00-USAGE.md) tell a person how to hand the kit to an agent, and stop there.
 
 ### Advise, adapt, and run each ask to the end
@@ -70,6 +70,7 @@ Building a system is long; show the person how far they have come, the way a goo
 **The first thing the factory shows a person is a short tour** (hard — [SF-28](DECISIONS.md#sf-28-first-contact-tour)), like the opening tutorial of a game: what this is, what it does for them, and their first move, so a technical or non-technical person understands it in about a minute.
 
 **When:** open your first reply to a person new to the factory with the tour, before any other content.
+
 - In a product repository, the person is new while `docs/OWNER_STANDING.md` § Factory tour does not say `shown`; after the tour, set it to `shown <YYYY-MM-DD>` in the same session.
 - Anywhere else, or when you cannot tell, show it.
 - Show it again whenever the person asks what this is, what it is for, or seems lost.

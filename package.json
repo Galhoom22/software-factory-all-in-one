@@ -1,11 +1,11 @@
 {
   "name": "software-factory-all-in-one",
-  "version": "2.55.0",
+  "version": "3.0.0",
   "description": "Forever-generic software factory for AI coding agents: seed a planning repo, judgment guides, stack packs, day loops.",
   "type": "module",
   "license": "MIT",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.12"
   },
   "bin": {
     "software-factory-all-in-one": "bin/cli.mjs",
@@ -47,7 +47,13 @@
     "mcp",
     "cursor",
     "claude-code",
-    "codex"
+    "codex",
+    "gemini-cli",
+    "github-copilot",
+    "agents-md",
+    "scaffold",
+    "requirements",
+    "prd"
   ],
   "repository": {
     "type": "git",
@@ -64,8 +70,8 @@
     "check:cli": "node scripts/check-cli.mjs",
     "check:originality": "node scripts/check-originality.mjs",
     "doctor": "node bin/cli.mjs doctor .",
-    "test": "node scripts/check-forever-generic.mjs && node scripts/check-originality.mjs && node scripts/check-content-integrity.mjs && node scripts/check-structure.mjs && node scripts/check-cli.mjs",
-    "prepublishOnly": "node scripts/check-forever-generic.mjs && node scripts/check-originality.mjs && node scripts/check-content-integrity.mjs && node scripts/check-structure.mjs && node scripts/check-cli.mjs",
+    "test": "node scripts/verify.mjs",
+    "prepublishOnly": "node scripts/verify.mjs",
     "release:patch": "node scripts/release-npm.mjs patch",
     "release:minor": "node scripts/release-npm.mjs minor",
     "release:major": "node scripts/release-npm.mjs major"

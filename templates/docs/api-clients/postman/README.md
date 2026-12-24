@@ -14,8 +14,8 @@
 
 - Collection v2.1 only (v1 unsupported).
 - Folders match contract sections.
-- Collection-level `Accept` / `Accept-Language`; override per request when needed.
-- Runnable on import: `Origin`/`Referer` = `{{frontendUrl}}` on session requests, and a request-level pre-request script on each unsafe method that fetches the CSRF cookie and sets the token header (the template login request shows it). Keep scripts small and generated, never hand-edited.
+- Every request sends `Accept`; put a language or another header of your API into the request's `headers` in the inventory.
+- Runnable on import: `Origin`/`Referer` = `{{frontendUrl}}` on session requests, and a request-level pre-request script on each unsafe method that fetches the CSRF cookie and sets the token header (the template login request shows it). A payment keeps its `Idempotency-Key` until the server has decided, and a webhook goes out without the cookie jar. Keep scripts small and generated, never hand-edited.
 - Tests tab: assert status + optional `code` for business errors; do not duplicate the whole Feature suite.
 
 ## Common mistakes
@@ -32,5 +32,5 @@
 
 | File | Role |
 |------|------|
-| [`collection.template.json`](collection.template.json) | Importable Collection v2.1 skeleton |
-| [`environment.template.json`](environment.template.json) | Local environment skeleton |
+| [`collection.template.json`](collection.template.json) | Collection v2.1, generated from the example inventory |
+| [`environment.template.json`](environment.template.json) | Its local environment |

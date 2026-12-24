@@ -3,6 +3,80 @@
   "generated_by": "scripts/build-manifest.mjs",
   "decision": "SF-58",
   "entry_count": 276,
+  "routes": {
+    "plan": [
+      {
+        "path": "00-USAGE.md"
+      },
+      {
+        "path": "01-STEPS.md"
+      },
+      {
+        "path": "02-DELIVERY.md"
+      },
+      {
+        "path": "07-judgment/business-domains.md"
+      },
+      {
+        "path": "07-judgment/markets.md"
+      }
+    ],
+    "prototype": [
+      {
+        "path": "03-PROTOTYPE.md"
+      }
+    ],
+    "prototype_bug": [
+      {
+        "path": "04-FEATURE_SDLC.md",
+        "section": "5. Implementation"
+      },
+      {
+        "path": "08-IMPLEMENTATION-DAY.md",
+        "section": "Lesson capture"
+      }
+    ],
+    "implement": [
+      {
+        "path": "08-IMPLEMENTATION-DAY.md"
+      },
+      {
+        "path": "07-judgment/code-quality.md"
+      }
+    ],
+    "sensitive": [
+      {
+        "path": "docs/SECURITY.md",
+        "in": "product"
+      },
+      {
+        "path": "docs/COMPLIANCE.md",
+        "in": "product"
+      },
+      {
+        "path": "07-judgment/compliance-ethics-risk.md"
+      },
+      {
+        "path": "07-judgment/markets.md",
+        "section": "2. Legal check (mandatory per launch market)"
+      },
+      {
+        "path": "07-judgment/markets.md",
+        "section": "3. Ethics check (always, even where the law allows it)"
+      }
+    ],
+    "cicd": [
+      {
+        "path": "09-CI-CD.md"
+      }
+    ],
+    "role": [
+      {
+        "path": "07-judgment/studio-company.md",
+        "section": "Role playbooks (selector for `company/`)"
+      }
+    ]
+  },
   "entries": [
     {
       "path": "00-USAGE.md",
@@ -15,11 +89,9 @@
         "use",
         "software",
         "factory",
-        "00",
-        "gate",
-        "stage"
+        "00"
       ],
-      "token_estimate": 2402,
+      "token_estimate": 2529,
       "dependencies": [
         "EXCELLENCE.md",
         "ARCHITECTURE.md",
@@ -37,6 +109,12 @@
         "07-judgment/studio-company.md",
         "07-judgment/software-factory.md",
         "coverage/README.md"
+      ],
+      "asked_as": [
+        "how do i start",
+        "where do i start",
+        "get started",
+        "getting started"
       ]
     },
     {
@@ -50,11 +128,9 @@
         "idea",
         "complete",
         "plan",
-        "01",
-        "gate",
-        "stage"
+        "01"
       ],
-      "token_estimate": 6013,
+      "token_estimate": 6256,
       "dependencies": [
         "00-USAGE.md",
         "05-PROMPTS.md",
@@ -80,6 +156,7 @@
         "templates/.github",
         "templates/docs/BRD.md",
         "templates/docs/PRD.md",
+        "templates/docs/STUDIO_ORG.md",
         "templates/docs/SRS.md",
         "07-judgment/payments.md",
         "07-judgment/booking.md",
@@ -94,8 +171,16 @@
         "07-judgment/sad-adr.md",
         "templates/docs/AI.md",
         "templates/docs/frontend",
-        "templates/docs/backend",
-        "templates/docs/DEPLOYMENT.md"
+        "templates/docs/backend"
+      ],
+      "asked_as": [
+        "prd",
+        "brd",
+        "srs",
+        "requirements document",
+        "new repository",
+        "new repo",
+        "product idea"
       ]
     },
     {
@@ -111,9 +196,7 @@
         "loop",
         "planning",
         "repositories",
-        "02",
-        "gate",
-        "stage"
+        "02"
       ],
       "token_estimate": 2919,
       "dependencies": [
@@ -140,9 +223,7 @@
         "product",
         "before",
         "building",
-        "03",
-        "gate",
-        "stage"
+        "03"
       ],
       "token_estimate": 4362,
       "dependencies": [
@@ -151,6 +232,13 @@
         "07-judgment/competitor-recon.md",
         "07-judgment/design-hill-climb.md",
         "01-STEPS.md"
+      ],
+      "asked_as": [
+        "prototype",
+        "wireframe",
+        "mockup",
+        "mock-up",
+        "clickable"
       ]
     },
     {
@@ -166,11 +254,9 @@
         "adaptive",
         "delivery",
         "implementation",
-        "04",
-        "gate",
-        "stage"
+        "04"
       ],
-      "token_estimate": 6885,
+      "token_estimate": 6894,
       "dependencies": [
         "02-DELIVERY.md",
         "08-IMPLEMENTATION-DAY.md",
@@ -196,6 +282,11 @@
         "system-design/README.md",
         "07-judgment/languages.md",
         "languages/README.md"
+      ],
+      "asked_as": [
+        "definition of done",
+        "acceptance criteria",
+        "feature spec"
       ]
     },
     {
@@ -207,13 +298,10 @@
         "05-prompts",
         "prompts",
         "ask",
-        "agent",
         "step",
-        "05",
-        "gate",
-        "stage"
+        "05"
       ],
-      "token_estimate": 5409,
+      "token_estimate": 4719,
       "dependencies": [
         "01-STEPS.md",
         "08-IMPLEMENTATION-DAY.md",
@@ -239,11 +327,9 @@
         "once",
         "doesn",
         "again",
-        "06",
-        "gate",
-        "stage"
+        "06"
       ],
-      "token_estimate": 17770,
+      "token_estimate": 20093,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "02-DELIVERY.md",
@@ -294,7 +380,6 @@
       "title": "Judgment — Adversarial PR review (debate + babysit loop)",
       "triggers": [
         "adversarial-pr-review",
-        "judgment",
         "adversarial",
         "review",
         "debate",
@@ -319,6 +404,10 @@
         "07-judgment/delegation.md",
         "08-IMPLEMENTATION-DAY.md",
         "09-CI-CD.md"
+      ],
+      "asked_as": [
+        "merge conflict",
+        "review comments"
       ]
     },
     {
@@ -328,14 +417,11 @@
       "title": "Judgment — production agent engineering skills",
       "triggers": [
         "agent-skills",
-        "judgment",
         "production",
-        "agent",
         "engineering",
         "skills",
         "absorbing",
         "outside",
-        "pack",
         "workflow",
         "writing",
         "reviewing",
@@ -370,7 +456,6 @@
       "title": "Judgment — AI engineering (deterministic + probabilistic systems)",
       "triggers": [
         "ai-engineering",
-        "judgment",
         "engineering",
         "deterministic",
         "probabilistic",
@@ -378,12 +463,10 @@
         "model",
         "prompt",
         "rag",
-        "agent",
         "eval",
-        "code",
         "paths"
       ],
-      "token_estimate": 5674,
+      "token_estimate": 5646,
       "dependencies": [
         "07-judgment/ai-system-design.md",
         "07-judgment/enterprise-system-design.md",
@@ -394,6 +477,20 @@
         "07-judgment/context7-docs.md",
         "08-IMPLEMENTATION-DAY.md",
         "04-FEATURE_SDLC.md"
+      ],
+      "asked_as": [
+        "ai",
+        "llm",
+        "gpt",
+        "with claude",
+        "with gemini",
+        "chatbot",
+        "chat bot",
+        "train a model",
+        "fine-tun",
+        "machine learning",
+        "embedding",
+        "language model"
       ]
     },
     {
@@ -403,9 +500,7 @@
       "title": "Judgment — AI system design (production patterns)",
       "triggers": [
         "ai-system-design",
-        "judgment",
         "system",
-        "design",
         "production",
         "patterns",
         "planning",
@@ -413,11 +508,19 @@
         "agents",
         "evals"
       ],
-      "token_estimate": 938,
+      "token_estimate": 950,
       "dependencies": [
         "07-judgment/enterprise-system-design.md",
         "07-judgment/ai-engineering.md",
         "08-IMPLEMENTATION-DAY.md"
+      ],
+      "asked_as": [
+        "ai",
+        "llm",
+        "gpt",
+        "chatbot",
+        "chat bot",
+        "language model"
       ]
     },
     {
@@ -427,7 +530,6 @@
       "title": "Judgment — API description + clients (OpenAPI · Swagger · Postman · Insomnia · Apidog)",
       "triggers": [
         "api-clients",
-        "judgment",
         "api",
         "description",
         "clients",
@@ -440,9 +542,12 @@
         "packs",
         "http"
       ],
-      "token_estimate": 2166,
+      "token_estimate": 3037,
       "dependencies": [
+        "templates/docs/api-clients/insomnia/README.md",
         "templates/docs/api-clients/README.md",
+        "templates/implementation/scripts/generate-api-clients.mjs",
+        "templates/implementation/scripts/check-api-clients.mjs",
         "templates/implementation/github-actions/backend-ci.yml",
         "07-judgment/api-design.md",
         "07-judgment/api-readiness.md",
@@ -458,13 +563,10 @@
       "title": "Judgment — API design (consumer-first REST and agent-tool craft)",
       "triggers": [
         "api-design",
-        "judgment",
         "api",
-        "design",
         "consumer",
         "first",
         "rest",
-        "agent",
         "tool",
         "craft",
         "designing",
@@ -474,7 +576,7 @@
         "mcp",
         "server"
       ],
-      "token_estimate": 3677,
+      "token_estimate": 3869,
       "dependencies": [
         "07-judgment/api-readiness.md",
         "07-judgment/cross-surface-compatibility.md",
@@ -485,6 +587,28 @@
         "07-judgment/agent-skills.md",
         "08-IMPLEMENTATION-DAY.md",
         "06-LESSONS.md"
+      ],
+      "asked_as": [
+        "endpoint",
+        "rest api",
+        "pagination",
+        "status code",
+        "graphql",
+        "rate limit",
+        "openapi",
+        "swagger",
+        "api docs",
+        "api documentation",
+        "document our api",
+        "document my api",
+        "documentation for the api",
+        "document the api",
+        "docs for the api",
+        "public api",
+        "an api for",
+        "api for partners",
+        "throttl",
+        "how many requests"
       ]
     },
     {
@@ -494,7 +618,6 @@
       "title": "Judgment — API readiness across environments",
       "triggers": [
         "api-readiness",
-        "judgment",
         "api",
         "readiness",
         "across",
@@ -520,7 +643,6 @@
       "title": "Judgment — software architecture patterns (distributed / cloud)",
       "triggers": [
         "architecture-patterns",
-        "judgment",
         "software",
         "architecture",
         "patterns",
@@ -528,7 +650,7 @@
         "cloud",
         "pattern"
       ],
-      "token_estimate": 3206,
+      "token_estimate": 3220,
       "dependencies": [
         "architecture-patterns/README.md",
         "01-STEPS.md",
@@ -538,6 +660,10 @@
         "07-judgment/integration-engineering.md",
         "07-judgment/incident-response.md",
         "06-LESSONS.md"
+      ],
+      "asked_as": [
+        "monolith",
+        "microservice"
       ]
     },
     {
@@ -547,7 +673,6 @@
       "title": "Judgment — booking and reservations",
       "triggers": [
         "booking",
-        "judgment",
         "reservations",
         "scarce",
         "capacity",
@@ -556,13 +681,26 @@
         "appointments",
         "seats"
       ],
-      "token_estimate": 1774,
+      "token_estimate": 1819,
       "dependencies": [
         "07-judgment/payments.md",
         "07-judgment/compliance-ethics-risk.md",
         "07-judgment/api-readiness.md",
         "08-IMPLEMENTATION-DAY.md",
         "04-FEATURE_SDLC.md"
+      ],
+      "asked_as": [
+        "reservation",
+        "reserve",
+        "booked",
+        "double-book",
+        "time slot",
+        "calendar",
+        "can book",
+        "can't book",
+        "book a",
+        "book the same",
+        "appointment"
       ]
     },
     {
@@ -572,7 +710,6 @@
       "title": "Judgment — business domains (what kind of business is this?)",
       "triggers": [
         "business-domains",
-        "judgment",
         "business",
         "domains",
         "kind",
@@ -587,7 +724,7 @@
         "stock",
         "health"
       ],
-      "token_estimate": 3342,
+      "token_estimate": 3346,
       "dependencies": [
         "business-domains/README.md",
         "01-STEPS.md",
@@ -622,7 +759,6 @@
       "title": "Judgment — Change sizing and delivery routes",
       "triggers": [
         "change-sizing",
-        "judgment",
         "change",
         "sizing",
         "delivery",
@@ -645,6 +781,18 @@
         "02-DELIVERY.md",
         "04-FEATURE_SDLC.md",
         "07-judgment/software-factory.md"
+      ],
+      "asked_as": [
+        "estimate",
+        "estimation",
+        "story point",
+        "user stor",
+        "split",
+        "break down",
+        "epic",
+        "how long",
+        "sprint",
+        "backlog"
       ]
     },
     {
@@ -654,7 +802,6 @@
       "title": "Judgment — CI workflow hardening (GitHub Actions)",
       "triggers": [
         "ci-hardening",
-        "judgment",
         "workflow",
         "hardening",
         "github",
@@ -664,11 +811,15 @@
         "workflows",
         "reusable"
       ],
-      "token_estimate": 2015,
+      "token_estimate": 2074,
       "dependencies": [
         "09-CI-CD.md",
         "07-judgment/verification-engineering.md",
         "07-judgment/human-code-review.md"
+      ],
+      "asked_as": [
+        "github actions",
+        "workflow file"
       ]
     },
     {
@@ -678,7 +829,6 @@
       "title": "Judgment — CLI tools (exit codes, streams, help, secrets)",
       "triggers": [
         "cli-tools",
-        "judgment",
         "cli",
         "tools",
         "exit",
@@ -701,6 +851,11 @@
         "07-judgment/ci-hardening.md",
         "09-CI-CD.md",
         "technologies/README.md"
+      ],
+      "asked_as": [
+        "write a script",
+        "command line tool",
+        "command-line tool"
       ]
     },
     {
@@ -710,8 +865,6 @@
       "title": "Judgment — code quality (clean code a person reads in one pass)",
       "triggers": [
         "code-quality",
-        "judgment",
-        "code",
         "quality",
         "clean",
         "person",
@@ -725,7 +878,6 @@
         "concerns",
         "object",
         "oriented",
-        "design",
         "testability"
       ],
       "token_estimate": 2417,
@@ -758,6 +910,12 @@
         "07-judgment/codebase-health.md",
         "08-IMPLEMENTATION-DAY.md",
         "06-LESSONS.md"
+      ],
+      "asked_as": [
+        "refactor",
+        "clean code",
+        "readable",
+        "simplify"
       ]
     },
     {
@@ -767,11 +925,9 @@
       "title": "Judgment — Codebase health (existing code as context, read-only debt audits)",
       "triggers": [
         "codebase-health",
-        "judgment",
         "codebase",
         "health",
         "existing",
-        "code",
         "context",
         "read",
         "only",
@@ -800,6 +956,24 @@
         "07-judgment/verification-engineering.md",
         "08-IMPLEMENTATION-DAY.md",
         "05-PROMPTS.md"
+      ],
+      "asked_as": [
+        "dead code",
+        "unused code",
+        "technical debt",
+        "tech debt",
+        "clean the code",
+        "clean up the code",
+        "clean up our code",
+        "messy code",
+        "code is messy",
+        "code is a mess",
+        "spaghetti code",
+        "legacy code",
+        "duplicated code",
+        "duplicate code",
+        "same mistake",
+        "repeated mistake"
       ]
     },
     {
@@ -809,7 +983,6 @@
       "title": "Judgment — Competitor recon & clean-room parity",
       "triggers": [
         "competitor-recon",
-        "judgment",
         "competitor",
         "recon",
         "clean",
@@ -819,13 +992,17 @@
         "competitors",
         "claiming"
       ],
-      "token_estimate": 1253,
+      "token_estimate": 1242,
       "dependencies": [
         "templates/docs/competitor-recon.md",
         "01-STEPS.md",
         "03-PROTOTYPE.md",
         "07-judgment/compliance-ethics-risk.md",
         "EXCELLENCE.md"
+      ],
+      "asked_as": [
+        "competitor",
+        "competition"
       ]
     },
     {
@@ -835,7 +1012,6 @@
       "title": "Judgment — Compliance, ethics, and risk",
       "triggers": [
         "compliance-ethics-risk",
-        "judgment",
         "compliance",
         "ethics",
         "risk",
@@ -845,7 +1021,7 @@
         "unmanaged",
         "high"
       ],
-      "token_estimate": 2785,
+      "token_estimate": 2748,
       "dependencies": [
         "07-judgment/markets.md",
         "07-judgment/data-protection.md",
@@ -857,6 +1033,20 @@
         "04-FEATURE_SDLC.md",
         "07-judgment/booking.md",
         "07-judgment/api-readiness.md"
+      ],
+      "asked_as": [
+        "privacy policy",
+        "terms of service",
+        "gdpr",
+        "legal",
+        "the terms for",
+        "terms and conditions",
+        "terms of use",
+        "scrape",
+        "scraping",
+        "copy the design",
+        "copy another",
+        "copy their"
       ]
     },
     {
@@ -866,7 +1056,6 @@
       "title": "Judgment — application configuration migration",
       "triggers": [
         "config-migration",
-        "judgment",
         "application",
         "configuration",
         "migration",
@@ -894,7 +1083,6 @@
       "title": "Judgment — Context window hygiene (agents)",
       "triggers": [
         "context-window",
-        "judgment",
         "context",
         "window",
         "hygiene",
@@ -912,6 +1100,11 @@
         "08-IMPLEMENTATION-DAY.md",
         "05-PROMPTS.md",
         "06-LESSONS.md"
+      ],
+      "asked_as": [
+        "new chat",
+        "next session",
+        "handoff"
       ]
     },
     {
@@ -921,7 +1114,6 @@
       "title": "Judgment — Context7 / current library docs",
       "triggers": [
         "context7-docs",
-        "judgment",
         "context7",
         "current",
         "library",
@@ -933,7 +1125,7 @@
         "pinned",
         "stack"
       ],
-      "token_estimate": 1415,
+      "token_estimate": 1421,
       "dependencies": [
         "technologies/README.md",
         "07-judgment/human-code-review.md",
@@ -949,7 +1141,6 @@
       "title": "Judgment — cross-surface compatibility (FE ↔ BE ↔ services)",
       "triggers": [
         "cross-surface-compatibility",
-        "judgment",
         "cross",
         "surface",
         "compatibility",
@@ -970,6 +1161,10 @@
         "07-judgment/studio-company.md",
         "08-IMPLEMENTATION-DAY.md",
         "04-FEATURE_SDLC.md"
+      ],
+      "asked_as": [
+        "web and mobile",
+        "mobile and web"
       ]
     },
     {
@@ -979,7 +1174,6 @@
       "title": "Judgment — data pipelines (ETL / batch)",
       "triggers": [
         "data-pipelines",
-        "judgment",
         "data",
         "pipelines",
         "etl",
@@ -1000,6 +1194,15 @@
         "07-judgment/dsa-performance.md",
         "07-judgment/enterprise-system-design.md",
         "09-CI-CD.md"
+      ],
+      "asked_as": [
+        "csv",
+        "excel",
+        "spreadsheet",
+        "bulk import",
+        "import data",
+        "export",
+        "etl"
       ]
     },
     {
@@ -1009,7 +1212,6 @@
       "title": "Judgment — data protection: prevent leaks, and respond to a breach correctly",
       "triggers": [
         "data-protection",
-        "judgment",
         "data",
         "protection",
         "prevent",
@@ -1027,13 +1229,50 @@
         "leak",
         "suspected"
       ],
-      "token_estimate": 3509,
+      "token_estimate": 3518,
       "dependencies": [
         "07-judgment/threat-modeling.md",
         "07-judgment/compliance-ethics-risk.md",
         "07-judgment/incident-response.md",
         "07-judgment/session-secret-rotation.md",
         "07-judgment/markets.md"
+      ],
+      "asked_as": [
+        "privacy",
+        "gdpr",
+        "encrypt",
+        "delete account",
+        "delete their account",
+        "account deletion",
+        "delete my account",
+        "personal data",
+        "personal information",
+        "phone number",
+        "medical record",
+        "health data",
+        "date of birth",
+        "a cookie",
+        "in cookies",
+        "use cookies",
+        "consent",
+        "backup",
+        "back up",
+        "leaked",
+        "hacked",
+        "breach",
+        "old records",
+        "old data",
+        "retention",
+        "restore the data",
+        "restore data",
+        "restore yesterday",
+        "recover deleted",
+        "undelete",
+        "database password",
+        "rotate the key",
+        "rotate our key",
+        "rotate the secret",
+        "rotate our secret"
       ]
     },
     {
@@ -1043,7 +1282,6 @@
       "title": "Judgment — database engineering (schema, migrations, transactions, indexes)",
       "triggers": [
         "database-engineering",
-        "judgment",
         "database",
         "engineering",
         "schema",
@@ -1059,7 +1297,7 @@
         "growing",
         "tables"
       ],
-      "token_estimate": 2479,
+      "token_estimate": 2552,
       "dependencies": [
         "07-judgment/dsa-performance.md",
         "07-judgment/api-design.md",
@@ -1067,6 +1305,34 @@
         "technologies/README.md",
         "company/backend-engineer/README.md",
         "07-judgment/config-migration.md"
+      ],
+      "asked_as": [
+        "seed the database",
+        "sample data",
+        "seed data",
+        "migration",
+        "slow query",
+        "query",
+        "postgres",
+        "mysql",
+        "sql",
+        "index the",
+        "an index",
+        "deadlock",
+        "race condition",
+        "a column",
+        "database column",
+        "rename the column",
+        "drop the column",
+        "without downtime",
+        "same record",
+        "same row",
+        "overwrite each other",
+        "overwriting each other",
+        "each other's changes",
+        "time zone",
+        "timezone",
+        "daylight saving"
       ]
     },
     {
@@ -1076,13 +1342,11 @@
       "title": "Judgment — agent delegation (orchestrator → implementer)",
       "triggers": [
         "delegation",
-        "judgment",
-        "agent",
         "orchestrator",
         "implementer",
         "separate"
       ],
-      "token_estimate": 4766,
+      "token_estimate": 4825,
       "dependencies": [
         "07-judgment/studio-company.md",
         "07-judgment/software-factory.md",
@@ -1093,6 +1357,13 @@
         "08-IMPLEMENTATION-DAY.md",
         "04-FEATURE_SDLC.md",
         "07-judgment/human-code-review.md"
+      ],
+      "asked_as": [
+        "subagent",
+        "sub-agent",
+        "another agent",
+        "parallel agents",
+        "second agent"
       ]
     },
     {
@@ -1102,8 +1373,6 @@
       "title": "Judgment — design hill-climb (measured UI improvement)",
       "triggers": [
         "design-hill-climb",
-        "judgment",
-        "design",
         "hill",
         "climb",
         "measured",
@@ -1120,7 +1389,7 @@
         "settle",
         "launch"
       ],
-      "token_estimate": 2357,
+      "token_estimate": 2373,
       "dependencies": [
         "03-PROTOTYPE.md",
         "07-judgment/verification-engineering.md",
@@ -1135,15 +1404,13 @@
       "title": "Judgment — object-oriented design patterns",
       "triggers": [
         "design-patterns",
-        "judgment",
         "object",
         "oriented",
-        "design",
         "patterns",
         "abstraction",
         "pattern"
       ],
-      "token_estimate": 3476,
+      "token_estimate": 3482,
       "dependencies": [
         "design-patterns/README.md",
         "07-judgment/architecture-patterns.md",
@@ -1159,7 +1426,6 @@
       "title": "Judgment — native desktop vs hybrid shells",
       "triggers": [
         "desktop-native",
-        "judgment",
         "native",
         "desktop",
         "hybrid",
@@ -1187,7 +1453,6 @@
       "title": "Judgment — hybrid desktop release (signing, installers, notarization)",
       "triggers": [
         "desktop-release",
-        "judgment",
         "hybrid",
         "desktop",
         "release",
@@ -1200,7 +1465,7 @@
         "electron",
         "tauri"
       ],
-      "token_estimate": 1878,
+      "token_estimate": 1941,
       "dependencies": [
         "09-CI-CD.md",
         "07-judgment/ci-hardening.md",
@@ -1216,15 +1481,12 @@
       "title": "Judgment — reactive diff guards (AI output before it ships)",
       "triggers": [
         "diff-guards",
-        "judgment",
         "reactive",
         "diff",
         "guards",
         "output",
         "before",
         "ships",
-        "agent",
-        "code",
         "tests",
         "docs",
         "commit",
@@ -1256,7 +1518,6 @@
         "dsa",
         "algorithmic",
         "performance",
-        "judgment",
         "only",
         "hot",
         "paths",
@@ -1269,7 +1530,54 @@
         "jobs"
       ],
       "token_estimate": 964,
-      "dependencies": []
+      "dependencies": [],
+      "asked_as": [
+        "slow",
+        "bundle is",
+        "bundle size",
+        "too much memory",
+        "web vitals",
+        "lighthouse score",
+        "page speed",
+        "loading time",
+        "memory leak",
+        "memory keeps growing",
+        "out of memory",
+        "performance",
+        "faster",
+        "speed up",
+        "optimize",
+        "optimise",
+        "images are too big",
+        "large images",
+        "image size",
+        "compress",
+        "n+1",
+        "load test",
+        "traffic spike",
+        "peak traffic",
+        "friday traffic",
+        "more traffic",
+        "heavy traffic",
+        "high traffic",
+        "thousands of users",
+        "millions of users",
+        "too many users",
+        "many users at",
+        "users at the same time",
+        "slowly",
+        "laggy",
+        "lagging",
+        "sluggish",
+        "takes forever",
+        "taking forever",
+        "takes ages",
+        "too long to load",
+        "too long to open",
+        "too long to respond",
+        "seconds to load",
+        "seconds to open"
+      ]
     },
     {
       "path": "07-judgment/enterprise-system-design.md",
@@ -1278,10 +1586,8 @@
       "title": "Judgment — enterprise system design (boundary / verification craft)",
       "triggers": [
         "enterprise-system-design",
-        "judgment",
         "enterprise",
         "system",
-        "design",
         "boundary",
         "verification",
         "craft",
@@ -1294,7 +1600,7 @@
         "retries",
         "timeouts"
       ],
-      "token_estimate": 2064,
+      "token_estimate": 2089,
       "dependencies": [
         "07-judgment/ai-system-design.md",
         "07-judgment/ai-engineering.md",
@@ -1321,7 +1627,6 @@
       "title": "Judgment — explanatory figures (show how something works)",
       "triggers": [
         "explanatory-figures",
-        "judgment",
         "explanatory",
         "figures",
         "show",
@@ -1384,6 +1689,14 @@
         "07-judgment/code-quality.md",
         "07-judgment/verification-engineering.md",
         "CONTRIBUTING.md"
+      ],
+      "asked_as": [
+        "freelanc",
+        "upwork",
+        "fiverr",
+        "client proposal",
+        "a proposal",
+        "bid on"
       ]
     },
     {
@@ -1393,9 +1706,7 @@
       "title": "Judgment — human code review (senior / tech-lead bar)",
       "triggers": [
         "human-code-review",
-        "judgment",
         "human",
-        "code",
         "review",
         "senior",
         "tech",
@@ -1403,7 +1714,7 @@
         "bar",
         "written"
       ],
-      "token_estimate": 2570,
+      "token_estimate": 2569,
       "dependencies": [
         "07-judgment/code-quality.md",
         "code-quality/README.md",
@@ -1417,6 +1728,16 @@
         "07-judgment/review-failover.md",
         "07-judgment/adversarial-pr-review.md",
         "07-judgment/diff-guards.md"
+      ],
+      "asked_as": [
+        "pull request",
+        "code review",
+        "review this pr",
+        "review the pr",
+        "review a pr",
+        "review my",
+        "review the code",
+        "before i merge"
       ]
     },
     {
@@ -1426,7 +1747,6 @@
       "title": "Judgment — incident response and blameless postmortems",
       "triggers": [
         "incident-response",
-        "judgment",
         "incident",
         "response",
         "blameless",
@@ -1440,6 +1760,39 @@
         "06-LESSONS.md",
         "07-judgment/verification-engineering.md",
         "07-judgment/data-protection.md"
+      ],
+      "asked_as": [
+        "incident",
+        "outage",
+        "hacked",
+        "breach",
+        "production is down",
+        "site is down",
+        "website is down",
+        "app is down",
+        "server is down",
+        "api is down",
+        "site down",
+        "website down",
+        "app down",
+        "server down",
+        "api down",
+        "went down",
+        "goes down",
+        "data loss",
+        "lost our data",
+        "lost the data",
+        "postmortem",
+        "roll back",
+        "rollback",
+        "monitoring",
+        "alerting",
+        "error tracking",
+        "crash report",
+        "alert me",
+        "alert us",
+        "an alert when",
+        "tell me when something breaks"
       ]
     },
     {
@@ -1449,7 +1802,6 @@
       "title": "Judgment — integration engineering (any external connection) — Firebase, Firestore, FCM",
       "triggers": [
         "integration-engineering",
-        "judgment",
         "integration",
         "engineering",
         "any",
@@ -1480,6 +1832,58 @@
         "08-IMPLEMENTATION-DAY.md",
         "04-FEATURE_SDLC.md",
         "technologies/flutter/best-practices.md"
+      ],
+      "asked_as": [
+        "third-party",
+        "third party",
+        "sms",
+        "send email",
+        "welcome email",
+        "confirmation email",
+        "email notification",
+        "email digest",
+        "daily email",
+        "weekly email",
+        "monthly email",
+        "an email when",
+        "push notification",
+        "oauth",
+        "webhook",
+        "whatsapp",
+        "telegram",
+        "instagram",
+        "facebook page",
+        "tiktok",
+        "text message",
+        "slack message",
+        "salesforce",
+        "integrate with",
+        "sync with",
+        "sign in with",
+        "log in with",
+        "connect the app to",
+        "connect to",
+        "sync our",
+        "notify me",
+        "notify us",
+        "shipping label",
+        "s3",
+        "add a map",
+        "a map with",
+        "on a map",
+        "google maps",
+        "connect our",
+        "zoom",
+        "google meet",
+        "discord",
+        "slack bot",
+        "to spam",
+        "spam folder",
+        "email not",
+        "emails not",
+        "mail not",
+        "emails do not",
+        "emails don't"
       ]
     },
     {
@@ -1489,7 +1893,6 @@
       "title": "Judgment — human languages (locale craft)",
       "triggers": [
         "languages",
-        "judgment",
         "human",
         "locale",
         "craft",
@@ -1501,6 +1904,16 @@
       "dependencies": [
         "languages/README.md",
         "templates/docs/frontend/TESTING.md"
+      ],
+      "asked_as": [
+        "translate",
+        "translation",
+        "right-to-left",
+        "rtl",
+        "i18n",
+        "locali",
+        "multilingual",
+        "bilingual"
       ]
     },
     {
@@ -1510,10 +1923,8 @@
       "title": "Judgment — Lean always-on agent instructions",
       "triggers": [
         "lean-agent-instructions",
-        "judgment",
         "lean",
         "always",
-        "agent",
         "instructions",
         "editing",
         "agents.md",
@@ -1536,7 +1947,6 @@
       "title": "Judgment — publishing libraries and SDKs",
       "triggers": [
         "library-publishing",
-        "judgment",
         "publishing",
         "libraries",
         "sdks",
@@ -1558,6 +1968,13 @@
         "07-judgment/ci-hardening.md",
         "09-CI-CD.md",
         "07-judgment/integration-engineering.md"
+      ],
+      "asked_as": [
+        "publish a package",
+        "npm publish",
+        "to npm",
+        "to pypi",
+        "sdk"
       ]
     },
     {
@@ -1567,7 +1984,6 @@
       "title": "Judgment — markets, audiences and the law (will this work *there*, and is it allowed?)",
       "triggers": [
         "markets",
-        "judgment",
         "audiences",
         "law",
         "work",
@@ -1585,7 +2001,7 @@
         "decisions",
         "user"
       ],
-      "token_estimate": 3013,
+      "token_estimate": 3018,
       "dependencies": [
         "markets/README.md",
         "01-STEPS.md",
@@ -1599,6 +2015,15 @@
         "markets/united-states/README.md",
         "markets/europe/README.md",
         "markets/_pack-template/README.md"
+      ],
+      "asked_as": [
+        "privacy policy",
+        "gdpr",
+        "new country",
+        "launch in",
+        "customers in",
+        "expand to",
+        "sell in"
       ]
     },
     {
@@ -1608,7 +2033,6 @@
       "title": "Judgment — mobile release engineering (iOS, Android and cross-platform)",
       "triggers": [
         "mobile-release",
-        "judgment",
         "mobile",
         "release",
         "engineering",
@@ -1626,7 +2050,7 @@
         "play",
         "flutter"
       ],
-      "token_estimate": 10639,
+      "token_estimate": 10842,
       "dependencies": [
         "09-CI-CD.md",
         "07-judgment/ci-hardening.md",
@@ -1641,6 +2065,11 @@
         "technologies/kotlin-multiplatform/best-practices.md",
         "technologies/flutter/best-practices.md",
         "DECISIONS.md"
+      ],
+      "asked_as": [
+        "app store",
+        "play store",
+        "testflight"
       ]
     },
     {
@@ -1650,7 +2079,6 @@
       "title": "Judgment — packages over reinvention (when they earn it)",
       "triggers": [
         "packages",
-        "judgment",
         "over",
         "reinvention",
         "they",
@@ -1659,13 +2087,29 @@
         "trivial",
         "package"
       ],
-      "token_estimate": 1220,
+      "token_estimate": 1228,
       "dependencies": [
         "06-LESSONS.md",
         "07-judgment/integration-engineering.md",
         "07-judgment/stack-selection.md",
         "07-judgment/design-patterns.md",
         "07-judgment/architecture-patterns.md"
+      ],
+      "asked_as": [
+        "dependency",
+        "dependencies",
+        "outdated package",
+        "outdated librar",
+        "npm outdated",
+        "npm package",
+        "composer package",
+        "a package for",
+        "add a package",
+        "install a package",
+        "which library",
+        "upgrade",
+        "license",
+        "licence"
       ]
     },
     {
@@ -1675,7 +2119,6 @@
       "title": "Judgment: choosing and running payment gateways in any country",
       "triggers": [
         "payment-gateways",
-        "judgment",
         "choosing",
         "running",
         "payment",
@@ -1688,7 +2131,7 @@
         "person",
         "fits"
       ],
-      "token_estimate": 4892,
+      "token_estimate": 4963,
       "dependencies": [
         "07-judgment/payments.md",
         "07-judgment/integration-engineering.md",
@@ -1698,6 +2141,13 @@
         "EXCELLENCE.md",
         "07-judgment/playbook-freshness.md",
         "07-judgment/booking.md"
+      ],
+      "asked_as": [
+        "stripe",
+        "paypal",
+        "apple pay",
+        "google pay",
+        "wallet"
       ]
     },
     {
@@ -1707,7 +2157,6 @@
       "title": "Judgment — payments, billing, and provider agents",
       "triggers": [
         "payments",
-        "judgment",
         "billing",
         "provider",
         "agents",
@@ -1717,11 +2166,50 @@
         "payment",
         "webhooks"
       ],
-      "token_estimate": 1165,
+      "token_estimate": 1266,
       "dependencies": [
         "07-judgment/payment-gateways.md",
         "04-FEATURE_SDLC.md",
         "08-IMPLEMENTATION-DAY.md"
+      ],
+      "asked_as": [
+        "stripe",
+        "paypal",
+        "apple pay",
+        "google pay",
+        "money back",
+        "subscription",
+        "invoice",
+        "coupon",
+        "pay for",
+        "credit card",
+        "refund",
+        "pricing plan",
+        "their plan",
+        "user's plan",
+        "pay",
+        "payout",
+        "payroll",
+        "bank transfer",
+        "transfer money",
+        "chargeback",
+        "withdraw",
+        "donation",
+        "in euros",
+        "to euros",
+        "in dollars",
+        "to dollars",
+        "charge a",
+        "charge the",
+        "charge customers",
+        "charge users",
+        "charged",
+        "overcharge",
+        "double charge",
+        "paid twice",
+        "unpaid",
+        "not paid",
+        "late fee"
       ]
     },
     {
@@ -1741,7 +2229,7 @@
         "atlas",
         "templates"
       ],
-      "token_estimate": 1513,
+      "token_estimate": 1585,
       "dependencies": [
         "EXCELLENCE.md",
         "coverage/README.md",
@@ -1760,7 +2248,6 @@
       "title": "Judgment — Playwright E2E (browser quality)",
       "triggers": [
         "playwright-e2e",
-        "judgment",
         "playwright",
         "e2e",
         "browser",
@@ -1774,6 +2261,12 @@
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "06-LESSONS.md"
+      ],
+      "asked_as": [
+        "e2e",
+        "end-to-end",
+        "end to end",
+        "browser test"
       ]
     },
     {
@@ -1782,7 +2275,6 @@
       "slug": "router",
       "title": "07 — Judgment only (absorb outside methods)",
       "triggers": [
-        "judgment",
         "only",
         "absorb",
         "outside",
@@ -1790,7 +2282,7 @@
         "router",
         "trigger"
       ],
-      "token_estimate": 3892,
+      "token_estimate": 3948,
       "dependencies": [
         "07-judgment/verification-engineering.md",
         "07-judgment/context-window.md",
@@ -1841,14 +2333,13 @@
       "title": "Judgment — realtime (WebSockets, SSE)",
       "triggers": [
         "realtime",
-        "judgment",
         "websockets",
         "sse",
         "live",
         "push",
         "channels"
       ],
-      "token_estimate": 1100,
+      "token_estimate": 1212,
       "dependencies": [
         "07-judgment/api-design.md",
         "07-judgment/api-readiness.md",
@@ -1856,6 +2347,27 @@
         "07-judgment/enterprise-system-design.md",
         "07-judgment/cross-surface-compatibility.md",
         "07-judgment/integration-engineering.md"
+      ],
+      "asked_as": [
+        "websocket",
+        "real time",
+        "real-time",
+        "live update",
+        "live chat",
+        "chat between",
+        "group chat",
+        "in-app chat",
+        "message each other",
+        "badge live",
+        "updates live",
+        "update live",
+        "without refreshing",
+        "without reloading",
+        "typing indicator",
+        "who is online",
+        "online status",
+        "video call",
+        "voice call"
       ]
     },
     {
@@ -1865,18 +2377,16 @@
       "title": "Judgment — Autonomous AI PR Review Failover (CodeRabbit → Claude Code)",
       "triggers": [
         "review-failover",
-        "judgment",
         "autonomous",
         "review",
         "failover",
         "coderabbit",
         "claude",
-        "code",
         "automated",
         "primary",
         "fallback"
       ],
-      "token_estimate": 6028,
+      "token_estimate": 6086,
       "dependencies": [
         "DECISIONS.md",
         "09-CI-CD.md",
@@ -1895,7 +2405,6 @@
       "title": "Judgment — SAD / ADR best practices, glossary and decisions",
       "triggers": [
         "sad-adr",
-        "judgment",
         "sad",
         "adr",
         "best",
@@ -1914,6 +2423,12 @@
         "08-IMPLEMENTATION-DAY.md",
         "07-judgment/architecture-patterns.md",
         "07-judgment/system-design.md"
+      ],
+      "asked_as": [
+        "adr",
+        "record why",
+        "decision record",
+        "architecture decision"
       ]
     },
     {
@@ -1923,7 +2438,6 @@
       "title": "Judgment — SEO + GEO (public surfaces)",
       "triggers": [
         "seo-geo",
-        "judgment",
         "seo",
         "geo",
         "public",
@@ -1934,12 +2448,35 @@
         "search",
         "answers"
       ],
-      "token_estimate": 1522,
+      "token_estimate": 1635,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "06-LESSONS.md",
         "README.md",
         "llms.txt"
+      ],
+      "asked_as": [
+        "seo",
+        "google search",
+        "show up in google",
+        "show up on google",
+        "appear in google",
+        "appear on google",
+        "rank higher",
+        "rank in google",
+        "rank on google",
+        "rank first",
+        "google ranking",
+        "site is not on google",
+        "website is not on google",
+        "find our website",
+        "find our site",
+        "find my website",
+        "find my site",
+        "search engine",
+        "sitemap",
+        "meta tag",
+        "landing page"
       ]
     },
     {
@@ -1949,7 +2486,6 @@
       "title": "Judgment — session and auth signing-secret rotation",
       "triggers": [
         "session-secret-rotation",
-        "judgment",
         "session",
         "auth",
         "signing",
@@ -1965,7 +2501,7 @@
         "remember",
         "keys"
       ],
-      "token_estimate": 2062,
+      "token_estimate": 2065,
       "dependencies": [
         "07-judgment/data-protection.md",
         "07-judgment/mobile-release.md",
@@ -1975,6 +2511,13 @@
         "07-judgment/threat-modeling.md",
         "07-judgment/ci-hardening.md",
         "templates/docs/SECURITY.md"
+      ],
+      "asked_as": [
+        "signing key",
+        "signing secret",
+        "session secret",
+        "app key",
+        "jwt secret"
       ]
     },
     {
@@ -1984,17 +2527,15 @@
       "title": "Judgment — Software Factory + multi-agent line",
       "triggers": [
         "software-factory",
-        "judgment",
         "software",
         "factory",
         "multi",
-        "agent",
         "line",
         "intake",
         "review",
         "agents"
       ],
-      "token_estimate": 5394,
+      "token_estimate": 5475,
       "dependencies": [
         "07-judgment/studio-company.md",
         "07-judgment/delegation.md",
@@ -2018,7 +2559,6 @@
       "title": "Judgment — requirements-driven stack selection",
       "triggers": [
         "stack-selection",
-        "judgment",
         "requirements",
         "driven",
         "stack",
@@ -2031,6 +2571,23 @@
         "technologies/php-laravel-compositions.md",
         "07-judgment/sad-adr.md",
         "00-USAGE.md"
+      ],
+      "asked_as": [
+        "which framework",
+        "what framework",
+        "best framework",
+        "best stack",
+        "best database",
+        "best programming language",
+        "which stack",
+        "what stack",
+        "tech stack",
+        "which programming language",
+        "what programming language",
+        "which database should",
+        "what database should",
+        "which technology",
+        "which technologies"
       ]
     },
     {
@@ -2040,7 +2597,6 @@
       "title": "Judgment — Studio as a company (org operating model)",
       "triggers": [
         "studio-company",
-        "judgment",
         "studio",
         "company",
         "org",
@@ -2058,7 +2614,7 @@
         "backend",
         "devops"
       ],
-      "token_estimate": 1591,
+      "token_estimate": 1602,
       "dependencies": [
         "07-judgment/context-window.md",
         "EXCELLENCE.md",
@@ -2075,9 +2631,7 @@
       "title": "Judgment — system design (large-scale)",
       "triggers": [
         "system-design",
-        "judgment",
         "system",
-        "design",
         "large",
         "scale",
         "sketching",
@@ -2085,7 +2639,7 @@
         "edge",
         "data"
       ],
-      "token_estimate": 1905,
+      "token_estimate": 1920,
       "dependencies": [
         "system-design/README.md",
         "01-STEPS.md",
@@ -2104,7 +2658,6 @@
       "title": "Judgment — test and staging servers (free or throwaway hosts)",
       "triggers": [
         "test-environments",
-        "judgment",
         "test",
         "staging",
         "servers",
@@ -2126,6 +2679,18 @@
         "technologies/README.md",
         "technologies/laravel/best-practices.md",
         "07-judgment/ci-hardening.md"
+      ],
+      "asked_as": [
+        "docker",
+        "container",
+        "staging",
+        "local development",
+        "new laptop",
+        "new computer",
+        "new machine",
+        "https",
+        "certificate",
+        "ssl"
       ]
     },
     {
@@ -2135,7 +2700,6 @@
       "title": "Judgment — threat modeling (lightweight, per change)",
       "triggers": [
         "threat-modeling",
-        "judgment",
         "threat",
         "modeling",
         "lightweight",
@@ -2161,6 +2725,74 @@
         "07-judgment/data-protection.md",
         "07-judgment/compliance-ethics-risk.md",
         "07-judgment/session-secret-rotation.md"
+      ],
+      "asked_as": [
+        "login",
+        "audit log",
+        "audit trail",
+        "log in",
+        "sign in",
+        "sign up",
+        "password",
+        "authentication",
+        "authorization",
+        "permission",
+        "upload",
+        "access control",
+        "admin page",
+        "admin panel",
+        "admin dashboard",
+        "admin area",
+        "their own",
+        "his own",
+        "her own",
+        "who changed",
+        "who edited",
+        "who deleted",
+        "change history",
+        "two-factor",
+        "2fa",
+        "oauth",
+        "single sign-on",
+        "sso",
+        "passkey",
+        "jwt",
+        "roles",
+        "user role",
+        "admin role",
+        "grant",
+        "revoke",
+        "access to",
+        "who can see",
+        "who can edit",
+        "only admins",
+        "only the owner",
+        "api key",
+        "user session",
+        "login session",
+        "session cookie",
+        "session timeout",
+        "log users out",
+        "logs users out",
+        "logs them out",
+        "logs people out",
+        "logs me out",
+        "logged them out",
+        "logged me out",
+        "sign out",
+        "another user's",
+        "another customer's",
+        "someone else's",
+        "each other's",
+        "public link",
+        "share link",
+        "impersonat",
+        "invite user",
+        "invite member",
+        "from bots",
+        "block spam",
+        "spam account",
+        "spam comment"
       ]
     },
     {
@@ -2170,7 +2802,6 @@
       "title": "Judgment — verification engineering (prove AI-written change), debugging and TDD",
       "triggers": [
         "verification-engineering",
-        "judgment",
         "verification",
         "engineering",
         "prove",
@@ -2187,7 +2818,7 @@
         "intermittent",
         "failure"
       ],
-      "token_estimate": 5672,
+      "token_estimate": 5823,
       "dependencies": [
         "04-FEATURE_SDLC.md",
         "07-judgment/software-factory.md",
@@ -2199,6 +2830,13 @@
         "09-CI-CD.md",
         "07-judgment/enterprise-system-design.md",
         "07-judgment/diff-guards.md"
+      ],
+      "asked_as": [
+        "flaky",
+        "fails sometimes",
+        "sometimes fails",
+        "reproduce",
+        "regression"
       ]
     },
     {
@@ -2212,12 +2850,9 @@
         "day",
         "pipeline",
         "owner",
-        "agent",
-        "08",
-        "gate",
-        "stage"
+        "08"
       ],
-      "token_estimate": 9046,
+      "token_estimate": 9169,
       "dependencies": [
         "09-CI-CD.md",
         "07-judgment/cross-surface-compatibility.md",
@@ -2272,11 +2907,9 @@
         "gates",
         "planning",
         "implementation",
-        "09",
-        "gate",
-        "stage"
+        "09"
       ],
-      "token_estimate": 4615,
+      "token_estimate": 4945,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "07-judgment/test-environments.md",
@@ -2298,6 +2931,21 @@
         ".github/workflows/publish-npm.yml",
         "07-judgment/packages.md",
         "07-judgment/api-readiness.md"
+      ],
+      "asked_as": [
+        "github actions",
+        "build pipeline",
+        "roll back",
+        "rollback",
+        "build is red",
+        "build is failing",
+        "build fails",
+        "failing build",
+        "broken build",
+        "build takes",
+        "slow build",
+        "slow builds",
+        "build is slow"
       ]
     },
     {
@@ -2306,10 +2954,7 @@
       "slug": "chatgpt",
       "title": "ChatGPT — agent harness pack",
       "triggers": [
-        "chatgpt",
-        "agent",
-        "harness",
-        "pack"
+        "chatgpt"
       ],
       "token_estimate": 508,
       "dependencies": [
@@ -2322,11 +2967,7 @@
       "slug": "claude-code",
       "title": "Claude Code — agent harness pack",
       "triggers": [
-        "claude",
-        "code",
-        "agent",
-        "harness",
-        "pack"
+        "claude"
       ],
       "token_estimate": 1289,
       "dependencies": [
@@ -2334,6 +2975,9 @@
         "DECISIONS.md",
         "07-judgment/review-failover.md",
         "mcp/README.md"
+      ],
+      "asked_as": [
+        "claude code"
       ]
     },
     {
@@ -2342,14 +2986,14 @@
       "slug": "codebuddy",
       "title": "CodeBuddy — agent harness pack",
       "triggers": [
-        "codebuddy",
-        "agent",
-        "harness",
-        "pack"
+        "codebuddy"
       ],
       "token_estimate": 426,
       "dependencies": [
         "agents/README.md"
+      ],
+      "asked_as": [
+        "codebuddy"
       ]
     },
     {
@@ -2359,16 +3003,22 @@
       "title": "Cursor (Grok) — agent harness pack",
       "triggers": [
         "cursor",
-        "grok",
-        "agent",
-        "harness",
-        "pack"
+        "grok"
       ],
       "token_estimate": 1229,
       "dependencies": [
         "agents/README.md",
         "DECISIONS.md",
         "mcp/README.md"
+      ],
+      "asked_as": [
+        "grok build",
+        "for grok",
+        "configure grok",
+        "use grok",
+        "cursor rules",
+        "cursor ide",
+        "for cursor"
       ]
     },
     {
@@ -2377,10 +3027,7 @@
       "slug": "deepseek",
       "title": "DeepSeek — agent harness pack",
       "triggers": [
-        "deepseek",
-        "agent",
-        "harness",
-        "pack"
+        "deepseek"
       ],
       "token_estimate": 609,
       "dependencies": [
@@ -2393,15 +3040,15 @@
       "slug": "gemini",
       "title": "Gemini — agent harness pack",
       "triggers": [
-        "gemini",
-        "agent",
-        "harness",
-        "pack"
+        "gemini"
       ],
       "token_estimate": 635,
       "dependencies": [
         "agents/README.md",
         "agents/google-antigravity/README.md"
+      ],
+      "asked_as": [
+        "gemini cli"
       ]
     },
     {
@@ -2411,14 +3058,14 @@
       "title": "GitHub Copilot — agent harness pack",
       "triggers": [
         "github",
-        "copilot",
-        "agent",
-        "harness",
-        "pack"
+        "copilot"
       ],
       "token_estimate": 515,
       "dependencies": [
         "agents/README.md"
+      ],
+      "asked_as": [
+        "copilot"
       ]
     },
     {
@@ -2428,14 +3075,14 @@
       "title": "Google Antigravity — agent harness pack",
       "triggers": [
         "google",
-        "antigravity",
-        "agent",
-        "harness",
-        "pack"
+        "antigravity"
       ],
       "token_estimate": 1395,
       "dependencies": [
         "agents/README.md"
+      ],
+      "asked_as": [
+        "antigravity"
       ]
     },
     {
@@ -2445,16 +3092,16 @@
       "title": "OpenAI Codex — agent harness pack",
       "triggers": [
         "openai",
-        "codex",
-        "agent",
-        "harness",
-        "pack"
+        "codex"
       ],
-      "token_estimate": 1053,
+      "token_estimate": 1071,
       "dependencies": [
         "agents/README.md",
         "DECISIONS.md",
         "mcp/README.md"
+      ],
+      "asked_as": [
+        "codex"
       ]
     },
     {
@@ -2463,14 +3110,14 @@
       "slug": "opencode",
       "title": "OpenCode — agent harness pack",
       "triggers": [
-        "opencode",
-        "agent",
-        "harness",
-        "pack"
+        "opencode"
       ],
       "token_estimate": 1574,
       "dependencies": [
         "agents/README.md"
+      ],
+      "asked_as": [
+        "opencode"
       ]
     },
     {
@@ -2481,14 +3128,14 @@
       "triggers": [
         "tongyi",
         "lingma",
-        "qoder",
-        "agent",
-        "harness",
-        "pack"
+        "qoder"
       ],
       "token_estimate": 1137,
       "dependencies": [
         "agents/README.md"
+      ],
+      "asked_as": [
+        "lingma"
       ]
     },
     {
@@ -2497,14 +3144,14 @@
       "slug": "trae",
       "title": "Trae — agent harness pack",
       "triggers": [
-        "trae",
-        "agent",
-        "harness",
-        "pack"
+        "trae"
       ],
       "token_estimate": 987,
       "dependencies": [
         "agents/README.md"
+      ],
+      "asked_as": [
+        "trae"
       ]
     },
     {
@@ -2514,14 +3161,15 @@
       "title": "Windsurf (Devin) — agent harness pack",
       "triggers": [
         "windsurf",
-        "devin",
-        "agent",
-        "harness",
-        "pack"
+        "devin"
       ],
       "token_estimate": 571,
       "dependencies": [
         "agents/README.md"
+      ],
+      "asked_as": [
+        "windsurf",
+        "devin"
       ]
     },
     {
@@ -3069,7 +3717,6 @@
       "title": "Scheduler Agent Supervisor",
       "triggers": [
         "scheduler",
-        "agent",
         "supervisor"
       ],
       "token_estimate": 646,
@@ -3196,7 +3843,7 @@
         "load-on-demand",
         "budget"
       ],
-      "token_estimate": 6208,
+      "token_estimate": 6877,
       "dependencies": [
         "scripts/seed.mjs",
         "07-judgment/README.md",
@@ -3214,6 +3861,7 @@
         "03-PROTOTYPE.md",
         "07-judgment/stack-selection.md",
         "templates/README.md",
+        "company/ux-ui-designer/README.md",
         "04-FEATURE_SDLC.md",
         "08-IMPLEMENTATION-DAY.md",
         "07-judgment/code-quality.md",
@@ -3236,8 +3884,7 @@
         "07-judgment/ai-engineering.md",
         "07-judgment/enterprise-system-design.md",
         "templates/implementation/github-actions/README.md",
-        "07-judgment/api-readiness.md",
-        "07-judgment/studio-company.md"
+        "07-judgment/api-readiness.md"
       ]
     },
     {
@@ -3249,10 +3896,11 @@
         "commerce",
         "retail"
       ],
-      "token_estimate": 2616,
+      "token_estimate": 2752,
       "dependencies": [
         "07-judgment/business-domains.md",
         "business-domains/README.md",
+        "markets/europe/README.md",
         "07-judgment/payments.md",
         "07-judgment/system-design.md",
         "07-judgment/config-migration.md",
@@ -3269,8 +3917,7 @@
       "slug": "edtech",
       "title": "Education technology",
       "triggers": [
-        "education",
-        "technology"
+        "education"
       ],
       "token_estimate": 2242,
       "dependencies": [
@@ -3313,10 +3960,11 @@
         "fintech",
         "banking"
       ],
-      "token_estimate": 2919,
+      "token_estimate": 2967,
       "dependencies": [
         "07-judgment/business-domains.md",
         "business-domains/README.md",
+        "markets/europe/README.md",
         "07-judgment/payments.md",
         "07-judgment/architecture-patterns.md",
         "07-judgment/integration-engineering.md",
@@ -3337,10 +3985,11 @@
         "health",
         "medical"
       ],
-      "token_estimate": 2534,
+      "token_estimate": 2572,
       "dependencies": [
         "07-judgment/business-domains.md",
         "business-domains/README.md",
+        "markets/europe/README.md",
         "07-judgment/booking.md",
         "07-judgment/compliance-ethics-risk.md",
         "07-judgment/threat-modeling.md",
@@ -3358,10 +4007,12 @@
         "supply",
         "chain"
       ],
-      "token_estimate": 2350,
+      "token_estimate": 2426,
       "dependencies": [
         "07-judgment/business-domains.md",
         "business-domains/README.md",
+        "markets/europe/README.md",
+        "markets/README.md",
         "07-judgment/integration-engineering.md",
         "system-design/asynchronism/README.md",
         "system-design/consistency-models/README.md",
@@ -3379,7 +4030,7 @@
         "property",
         "travel"
       ],
-      "token_estimate": 2436,
+      "token_estimate": 2620,
       "dependencies": [
         "07-judgment/business-domains.md",
         "business-domains/README.md",
@@ -3423,10 +4074,11 @@
         "telecom",
         "media"
       ],
-      "token_estimate": 2269,
+      "token_estimate": 2299,
       "dependencies": [
         "07-judgment/business-domains.md",
         "business-domains/README.md",
+        "markets/README.md",
         "system-design/activity-feed/README.md",
         "system-design/cdn/README.md",
         "system-design/asynchronism/README.md",
@@ -3441,7 +4093,6 @@
       "slug": "code-smells-and-refactoring",
       "title": "Code smells and refactoring",
       "triggers": [
-        "code",
         "smells",
         "refactoring"
       ],
@@ -3530,6 +4181,14 @@
         "code-quality/secure-coding/README.md",
         "code-quality/logging-and-configuration/README.md",
         "07-judgment/api-design.md"
+      ],
+      "asked_as": [
+        "exception",
+        "error code",
+        "error message",
+        "retry",
+        "retries",
+        "crash"
       ]
     },
     {
@@ -3586,6 +4245,11 @@
         "code-quality/secure-coding/README.md",
         "07-judgment/incident-response.md",
         "07-judgment/test-environments.md"
+      ],
+      "asked_as": [
+        "logging",
+        "environment variable",
+        "config file"
       ]
     },
     {
@@ -3630,8 +4294,7 @@
       "title": "Object-oriented design",
       "triggers": [
         "object",
-        "oriented",
-        "design"
+        "oriented"
       ],
       "token_estimate": 1069,
       "dependencies": [
@@ -3650,8 +4313,7 @@
       "title": "Scalability and performance in code",
       "triggers": [
         "scalability",
-        "performance",
-        "code"
+        "performance"
       ],
       "token_estimate": 1032,
       "dependencies": [
@@ -3680,6 +4342,15 @@
         "code-quality/error-handling/README.md",
         "code-quality/logging-and-configuration/README.md",
         "07-judgment/ai-engineering.md"
+      ],
+      "asked_as": [
+        "injection",
+        "xss",
+        "csrf",
+        "sanitize",
+        "sanitise",
+        "password",
+        "vulnerab"
       ]
     },
     {
@@ -3736,6 +4407,16 @@
         "07-judgment/playwright-e2e.md",
         "code-quality/immutability-and-state/README.md",
         "code-quality/solid/README.md"
+      ],
+      "asked_as": [
+        "unit test",
+        "write a test",
+        "add a test",
+        "test coverage",
+        "write tests",
+        "add tests",
+        "tdd",
+        "mocking"
       ]
     },
     {
@@ -3787,6 +4468,13 @@
         "templates/docs/SRS.md",
         "templates/docs/PRD.md",
         "templates/docs/API_CONTRACT.md"
+      ],
+      "asked_as": [
+        "brd",
+        "srs",
+        "business requirement",
+        "acceptance criteria",
+        "user stor"
       ]
     },
     {
@@ -3807,6 +4495,16 @@
         "07-judgment/payments.md",
         "06-LESSONS.md",
         "templates/docs/COMPLIANCE.md"
+      ],
+      "asked_as": [
+        "help center",
+        "help centre",
+        "faq",
+        "support ticket",
+        "onboard",
+        "feedback",
+        "bad review",
+        "customer review"
       ]
     },
     {
@@ -3833,6 +4531,32 @@
         "templates/implementation/docker",
         "templates/docs/DEPLOYMENT.md",
         "templates/docs/DOCKER.md"
+      ],
+      "asked_as": [
+        "docker",
+        "container",
+        "kubernetes",
+        "server",
+        "vps",
+        "nginx",
+        "infrastructure",
+        "aws",
+        "azure",
+        "hosting",
+        "buy a domain",
+        "domain name",
+        "subdomain",
+        "domain for",
+        "domain does not",
+        "domain doesn't",
+        "domain is not",
+        "domain expired",
+        "my domain",
+        "our domain",
+        "connect the domain",
+        "connect a domain",
+        "point the domain",
+        "dns"
       ]
     },
     {
@@ -3856,6 +4580,18 @@
         "templates/docs/COMPLIANCE.md",
         "templates/docs/BRD.md",
         "templates/LICENSE.template"
+      ],
+      "asked_as": [
+        "pricing",
+        "price",
+        "tax",
+        "contract with",
+        "contract for",
+        "should we charge",
+        "should i charge",
+        "how much to charge",
+        "terms of service",
+        "investor"
       ]
     },
     {
@@ -3881,6 +4617,17 @@
         "templates/docs/frontend/TESTING.md",
         "templates/docs/frontend/ARCHITECTURE.md",
         "technologies/README.md"
+      ],
+      "asked_as": [
+        "component library",
+        "design system",
+        "reusable component",
+        "work offline",
+        "works offline",
+        "offline mode",
+        "without internet",
+        "progressive web app",
+        "pwa"
       ]
     },
     {
@@ -3903,6 +4650,25 @@
         "templates/docs/SEO.md",
         "templates/docs/frontend/SEO.md",
         "templates/docs/competitor-recon.md"
+      ],
+      "asked_as": [
+        "marketing",
+        "analytics",
+        "a/b test",
+        "newsletter",
+        "cold email",
+        "email digest",
+        "weekly email",
+        "monthly email",
+        "email campaign",
+        "mailing list",
+        "bulk email",
+        "unsubscribe",
+        "blog post",
+        "social media",
+        "run ads",
+        "ads on",
+        "conversion"
       ]
     },
     {
@@ -3926,6 +4692,13 @@
         "templates/requirements.md",
         "templates/docs/PRD.md",
         "templates/docs/BRD.md"
+      ],
+      "asked_as": [
+        "prd",
+        "roadmap",
+        "backlog",
+        "prioriti",
+        "pricing"
       ]
     },
     {
@@ -3937,7 +4710,7 @@
         "test",
         "engineer"
       ],
-      "token_estimate": 793,
+      "token_estimate": 795,
       "dependencies": [
         "company/qa-engineer/playbook.md",
         "07-judgment/verification-engineering.md",
@@ -3973,6 +4746,13 @@
         "07-judgment/incident-response.md",
         "templates/docs/SECURITY.md",
         "templates/docs/COMPLIANCE.md"
+      ],
+      "asked_as": [
+        "security review",
+        "security audit",
+        "security of",
+        "penetration test",
+        "pentest"
       ]
     },
     {
@@ -4019,6 +4799,68 @@
         "07-judgment/seo-geo.md",
         "07-judgment/explanatory-figures.md",
         "templates/project-ui"
+      ],
+      "asked_as": [
+        "accessib",
+        "keyboard navigation",
+        "with the keyboard",
+        "without a mouse",
+        "color contrast",
+        "colour contrast",
+        "a11y",
+        "wcag",
+        "screen reader",
+        "blind people",
+        "blind user",
+        "blind person",
+        "color blind",
+        "colour blind",
+        "colorblind",
+        "deaf",
+        "ui",
+        "ux",
+        "user interface",
+        "confusing",
+        "hard to use",
+        "usability",
+        "design system",
+        "onboarding flow",
+        "onboarding screen",
+        "user flow",
+        "empty state",
+        "buttons bigger",
+        "bigger button",
+        "text bigger",
+        "font size",
+        "look nicer",
+        "look better",
+        "look modern",
+        "looks ugly",
+        "looks bad",
+        "looks old",
+        "looks outdated",
+        "new icon",
+        "design an icon",
+        "app icon",
+        "create a logo",
+        "design a logo",
+        "new logo",
+        "redesign",
+        "layout",
+        "dark mode",
+        "dark theme",
+        "small screen",
+        "tablet",
+        "phones",
+        "wireframe",
+        "figma",
+        "which color",
+        "what color",
+        "color palette",
+        "which font",
+        "what font",
+        "brand color",
+        "brand colour"
       ]
     },
     {
@@ -4030,7 +4872,7 @@
         "abstract",
         "factory"
       ],
-      "token_estimate": 3459,
+      "token_estimate": 3460,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "design-patterns/factory-method",
@@ -4049,7 +4891,7 @@
       "triggers": [
         "adapter"
       ],
-      "token_estimate": 2614,
+      "token_estimate": 2615,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "design-patterns/facade/README.md",
@@ -4069,7 +4911,7 @@
       "triggers": [
         "bridge"
       ],
-      "token_estimate": 2418,
+      "token_estimate": 2419,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "design-patterns/adapter/README.md",
@@ -4087,7 +4929,7 @@
       "triggers": [
         "builder"
       ],
-      "token_estimate": 3195,
+      "token_estimate": 3196,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "design-patterns/prototype",
@@ -4107,7 +4949,7 @@
         "chain",
         "responsibility"
       ],
-      "token_estimate": 2880,
+      "token_estimate": 2881,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "design-patterns/decorator/README.md",
@@ -4122,7 +4964,7 @@
       "triggers": [
         "command"
       ],
-      "token_estimate": 2725,
+      "token_estimate": 2726,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "design-patterns/strategy/README.md",
@@ -4137,7 +4979,7 @@
       "triggers": [
         "composite"
       ],
-      "token_estimate": 2180,
+      "token_estimate": 2181,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "design-patterns/decorator/README.md",
@@ -4155,7 +4997,7 @@
       "triggers": [
         "decorator"
       ],
-      "token_estimate": 2174,
+      "token_estimate": 2175,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "design-patterns/adapter/README.md",
@@ -4174,7 +5016,7 @@
       "triggers": [
         "facade"
       ],
-      "token_estimate": 2034,
+      "token_estimate": 2035,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "design-patterns/adapter/README.md",
@@ -4194,7 +5036,7 @@
         "factory",
         "method"
       ],
-      "token_estimate": 3428,
+      "token_estimate": 3430,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "technologies/laravel",
@@ -4212,7 +5054,7 @@
       "triggers": [
         "flyweight"
       ],
-      "token_estimate": 3595,
+      "token_estimate": 3596,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "technologies/laravel",
@@ -4231,7 +5073,7 @@
       "triggers": [
         "iterator"
       ],
-      "token_estimate": 2507,
+      "token_estimate": 2508,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "design-patterns/composite/README.md",
@@ -4246,7 +5088,7 @@
       "triggers": [
         "mediator"
       ],
-      "token_estimate": 2713,
+      "token_estimate": 2714,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "design-patterns/observer/README.md",
@@ -4261,7 +5103,7 @@
       "triggers": [
         "memento"
       ],
-      "token_estimate": 3650,
+      "token_estimate": 3651,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "technologies/laravel",
@@ -4279,7 +5121,7 @@
       "triggers": [
         "observer"
       ],
-      "token_estimate": 3012,
+      "token_estimate": 3013,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "technologies/laravel",
@@ -4296,7 +5138,7 @@
       "triggers": [
         "prototype"
       ],
-      "token_estimate": 2772,
+      "token_estimate": 2773,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "technologies/laravel",
@@ -4314,7 +5156,7 @@
       "triggers": [
         "proxy"
       ],
-      "token_estimate": 3440,
+      "token_estimate": 3441,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "design-patterns/decorator",
@@ -4334,7 +5176,7 @@
       "triggers": [
         "singleton"
       ],
-      "token_estimate": 3482,
+      "token_estimate": 3484,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "technologies/laravel",
@@ -4353,7 +5195,7 @@
       "triggers": [
         "state"
       ],
-      "token_estimate": 2738,
+      "token_estimate": 2739,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "technologies/laravel",
@@ -4370,7 +5212,7 @@
       "triggers": [
         "strategy"
       ],
-      "token_estimate": 2680,
+      "token_estimate": 2681,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "technologies/javascript",
@@ -4389,7 +5231,7 @@
         "template",
         "method"
       ],
-      "token_estimate": 2586,
+      "token_estimate": 2587,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "technologies/laravel",
@@ -4406,7 +5248,7 @@
       "triggers": [
         "visitor"
       ],
-      "token_estimate": 3605,
+      "token_estimate": 3606,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "technologies/laravel",
@@ -4482,12 +5324,13 @@
         "gateway",
         "integration"
       ],
-      "token_estimate": 2411,
+      "token_estimate": 2547,
       "dependencies": [
         "07-judgment/freelance.md",
         "07-judgment/payments.md",
         "07-judgment/payment-gateways.md",
         "07-judgment/compliance-ethics-risk.md",
+        "markets/india/README.md",
         "07-judgment/markets.md",
         "07-judgment/integration-engineering.md",
         "technologies/README.md",
@@ -4505,7 +5348,7 @@
         "hrms",
         "saas"
       ],
-      "token_estimate": 2496,
+      "token_estimate": 2498,
       "dependencies": [
         "07-judgment/freelance.md",
         "business-domains/saas-b2b/README.md",
@@ -4532,7 +5375,7 @@
         "frontend",
         "platform"
       ],
-      "token_estimate": 2868,
+      "token_estimate": 2869,
       "dependencies": [
         "07-judgment/freelance.md",
         "07-judgment/api-design.md",
@@ -4580,7 +5423,7 @@
         "business",
         "partner"
       ],
-      "token_estimate": 2640,
+      "token_estimate": 2642,
       "dependencies": [
         "07-judgment/freelance.md",
         "company/finance-legal/README.md",
@@ -4611,6 +5454,15 @@
         "technologies/README.md",
         "07-judgment/packages.md",
         "07-judgment/ai-engineering.md"
+      ],
+      "asked_as": [
+        "support arabic",
+        "add arabic",
+        "in arabic",
+        "to arabic",
+        "into arabic",
+        "arabic version",
+        "arabic translation"
       ]
     },
     {
@@ -4625,6 +5477,15 @@
       "dependencies": [
         "07-judgment/languages.md",
         "technologies/README.md"
+      ],
+      "asked_as": [
+        "support english",
+        "add english",
+        "in english",
+        "to english",
+        "into english",
+        "english version",
+        "english translation"
       ]
     },
     {
@@ -4639,6 +5500,15 @@
       "dependencies": [
         "07-judgment/languages.md",
         "technologies/README.md"
+      ],
+      "asked_as": [
+        "support french",
+        "add french",
+        "in french",
+        "to french",
+        "into french",
+        "french version",
+        "french translation"
       ]
     },
     {
@@ -4653,6 +5523,15 @@
       "dependencies": [
         "07-judgment/languages.md",
         "technologies/README.md"
+      ],
+      "asked_as": [
+        "support german",
+        "add german",
+        "in german",
+        "to german",
+        "into german",
+        "german version",
+        "german translation"
       ]
     },
     {
@@ -4667,6 +5546,15 @@
       "dependencies": [
         "07-judgment/languages.md",
         "technologies/README.md"
+      ],
+      "asked_as": [
+        "support spanish",
+        "add spanish",
+        "in spanish",
+        "to spanish",
+        "into spanish",
+        "spanish version",
+        "spanish translation"
       ]
     },
     {
@@ -4677,7 +5565,7 @@
       "triggers": [
         "egypt"
       ],
-      "token_estimate": 3033,
+      "token_estimate": 3135,
       "dependencies": [
         "07-judgment/markets.md",
         "markets/README.md",
@@ -4695,7 +5583,7 @@
       "triggers": [
         "europe"
       ],
-      "token_estimate": 3227,
+      "token_estimate": 4564,
       "dependencies": [
         "07-judgment/markets.md",
         "markets/README.md",
@@ -4714,7 +5602,7 @@
         "gulf",
         "gcc"
       ],
-      "token_estimate": 3182,
+      "token_estimate": 3518,
       "dependencies": [
         "07-judgment/markets.md",
         "markets/README.md",
@@ -4732,13 +5620,13 @@
       "triggers": [
         "india"
       ],
-      "token_estimate": 2455,
+      "token_estimate": 2826,
       "dependencies": [
         "07-judgment/markets.md",
         "markets/README.md",
         "07-judgment/payment-gateways.md",
-        "freelance/projects/licensed-gambling-payment-integration/README.md",
         "07-judgment/data-protection.md",
+        "freelance/projects/licensed-gambling-payment-integration/README.md",
         "languages/README.md"
       ]
     },
@@ -4751,7 +5639,7 @@
         "united",
         "states"
       ],
-      "token_estimate": 3093,
+      "token_estimate": 3575,
       "dependencies": [
         "07-judgment/markets.md",
         "markets/README.md",
@@ -4819,6 +5707,15 @@
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
+      ],
+      "asked_as": [
+        "background job",
+        "queue",
+        "cron",
+        "scheduled job",
+        "worker",
+        "nightly",
+        "every night"
       ]
     },
     {
@@ -4850,6 +5747,9 @@
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
+      ],
+      "asked_as": [
+        "cache"
       ]
     },
     {
@@ -4922,7 +5822,6 @@
       "title": "System design method",
       "triggers": [
         "system",
-        "design",
         "method"
       ],
       "token_estimate": 573,
@@ -5080,8 +5979,7 @@
       "triggers": [
         "security",
         "basics",
-        "system",
-        "design"
+        "system"
       ],
       "token_estimate": 492,
       "dependencies": [
@@ -5140,9 +6038,7 @@
       "slug": "alpinejs",
       "title": "Alpine.js — technology pack",
       "triggers": [
-        "alpine.js",
-        "technology",
-        "pack"
+        "alpine.js"
       ],
       "token_estimate": 356,
       "dependencies": [
@@ -5161,8 +6057,6 @@
       "triggers": [
         "android",
         "room",
-        "technology",
-        "pack",
         "android-room",
         "android room"
       ],
@@ -5192,8 +6086,6 @@
       "triggers": [
         "android",
         "workmanager",
-        "technology",
-        "pack",
         "android-workmanager",
         "android workmanager"
       ],
@@ -5223,9 +6115,7 @@
       "triggers": [
         "android",
         "jetpack",
-        "compose",
-        "technology",
-        "pack"
+        "compose"
       ],
       "token_estimate": 973,
       "dependencies": [
@@ -5249,9 +6139,7 @@
       "slug": "angular",
       "title": "Angular — technology pack",
       "triggers": [
-        "angular",
-        "technology",
-        "pack"
+        "angular"
       ],
       "token_estimate": 422,
       "dependencies": [
@@ -5270,9 +6158,7 @@
       "title": "ASP.NET Core — technology pack",
       "triggers": [
         "asp.net",
-        "core",
-        "technology",
-        "pack"
+        "core"
       ],
       "token_estimate": 460,
       "dependencies": [
@@ -5290,10 +6176,7 @@
       "category": "technologies",
       "slug": "csharp",
       "title": "C# — technology pack",
-      "triggers": [
-        "technology",
-        "pack"
-      ],
+      "triggers": [],
       "token_estimate": 617,
       "dependencies": [
         "technologies/csharp/official-refs.md",
@@ -5311,9 +6194,7 @@
       "slug": "css",
       "title": "CSS — technology pack",
       "triggers": [
-        "css",
-        "technology",
-        "pack"
+        "css"
       ],
       "token_estimate": 474,
       "dependencies": [
@@ -5332,9 +6213,7 @@
       "slug": "dart",
       "title": "Dart — technology pack",
       "triggers": [
-        "dart",
-        "technology",
-        "pack"
+        "dart"
       ],
       "token_estimate": 580,
       "dependencies": [
@@ -5354,9 +6233,7 @@
       "slug": "django",
       "title": "Django — technology pack",
       "triggers": [
-        "django",
-        "technology",
-        "pack"
+        "django"
       ],
       "token_estimate": 597,
       "dependencies": [
@@ -5377,8 +6254,6 @@
       "triggers": [
         ".net",
         "maui",
-        "technology",
-        "pack",
         "dotnet-maui",
         ".net maui"
       ],
@@ -5405,9 +6280,7 @@
       "slug": "dotnet",
       "title": ".NET — technology pack",
       "triggers": [
-        ".net",
-        "technology",
-        "pack"
+        ".net"
       ],
       "token_estimate": 629,
       "dependencies": [
@@ -5428,9 +6301,7 @@
       "slug": "electron",
       "title": "Electron — technology pack",
       "triggers": [
-        "electron",
-        "technology",
-        "pack"
+        "electron"
       ],
       "token_estimate": 671,
       "dependencies": [
@@ -5454,9 +6325,7 @@
       "slug": "fastapi",
       "title": "FastAPI — technology pack",
       "triggers": [
-        "fastapi",
-        "technology",
-        "pack"
+        "fastapi"
       ],
       "token_estimate": 451,
       "dependencies": [
@@ -5475,9 +6344,7 @@
       "slug": "filament",
       "title": "Filament — technology pack",
       "triggers": [
-        "filament",
-        "technology",
-        "pack"
+        "filament"
       ],
       "token_estimate": 423,
       "dependencies": [
@@ -5498,8 +6365,6 @@
       "title": "Flutter — technology pack (FlutterFire)",
       "triggers": [
         "flutter",
-        "technology",
-        "pack",
         "flutterfire"
       ],
       "token_estimate": 697,
@@ -5522,10 +6387,7 @@
       "category": "technologies",
       "slug": "go",
       "title": "Go — technology pack",
-      "triggers": [
-        "technology",
-        "pack"
-      ],
+      "triggers": [],
       "token_estimate": 467,
       "dependencies": [
         "technologies/go/official-refs.md",
@@ -5536,6 +6398,9 @@
         "technologies/laravel-go/README.md",
         "07-judgment/packages.md",
         "coverage/07-software-surfaces.md"
+      ],
+      "asked_as": [
+        "golang"
       ]
     },
     {
@@ -5544,9 +6409,7 @@
       "slug": "html",
       "title": "HTML — technology pack",
       "triggers": [
-        "html",
-        "technology",
-        "pack"
+        "html"
       ],
       "token_estimate": 455,
       "dependencies": [
@@ -5565,9 +6428,7 @@
       "slug": "inertiajs",
       "title": "Inertia.js — technology pack",
       "triggers": [
-        "inertia.js",
-        "technology",
-        "pack"
+        "inertia.js"
       ],
       "token_estimate": 495,
       "dependencies": [
@@ -5584,9 +6445,7 @@
       "slug": "java",
       "title": "Java — technology pack",
       "triggers": [
-        "java",
-        "technology",
-        "pack"
+        "java"
       ],
       "token_estimate": 687,
       "dependencies": [
@@ -5605,9 +6464,7 @@
       "slug": "javascript",
       "title": "JavaScript — technology pack",
       "triggers": [
-        "javascript",
-        "technology",
-        "pack"
+        "javascript"
       ],
       "token_estimate": 520,
       "dependencies": [
@@ -5627,8 +6484,6 @@
       "triggers": [
         "kotlin",
         "multiplatform",
-        "technology",
-        "pack",
         "kotlin-multiplatform",
         "kotlin multiplatform"
       ],
@@ -5658,9 +6513,7 @@
       "slug": "kotlin",
       "title": "Kotlin — technology pack",
       "triggers": [
-        "kotlin",
-        "technology",
-        "pack"
+        "kotlin"
       ],
       "token_estimate": 920,
       "dependencies": [
@@ -5683,8 +6536,6 @@
       "title": "Laravel for Go — technology pack",
       "triggers": [
         "laravel",
-        "technology",
-        "pack",
         "laravel-go",
         "laravel for go"
       ],
@@ -5720,8 +6571,6 @@
       "triggers": [
         "laravel",
         "rust",
-        "technology",
-        "pack",
         "laravel-rust",
         "laravel for rust"
       ],
@@ -5755,11 +6604,9 @@
       "slug": "laravel",
       "title": "Laravel — technology pack",
       "triggers": [
-        "laravel",
-        "technology",
-        "pack"
+        "laravel"
       ],
-      "token_estimate": 417,
+      "token_estimate": 432,
       "dependencies": [
         "technologies/php/README.md",
         "technologies/laravel/official-refs.md",
@@ -5776,9 +6623,7 @@
       "slug": "livewire",
       "title": "Livewire — technology pack",
       "triggers": [
-        "livewire",
-        "technology",
-        "pack"
+        "livewire"
       ],
       "token_estimate": 402,
       "dependencies": [
@@ -5797,9 +6642,7 @@
       "slug": "nextjs",
       "title": "Next.js — technology pack",
       "triggers": [
-        "next.js",
-        "technology",
-        "pack"
+        "next.js"
       ],
       "token_estimate": 467,
       "dependencies": [
@@ -5816,9 +6659,7 @@
       "slug": "nodejs",
       "title": "Node.js — technology pack",
       "triggers": [
-        "node.js",
-        "technology",
-        "pack"
+        "node.js"
       ],
       "token_estimate": 626,
       "dependencies": [
@@ -5839,9 +6680,7 @@
       "slug": "php",
       "title": "PHP — technology pack",
       "triggers": [
-        "php",
-        "technology",
-        "pack"
+        "php"
       ],
       "token_estimate": 340,
       "dependencies": [
@@ -5856,9 +6695,7 @@
       "slug": "python",
       "title": "Python — technology pack",
       "triggers": [
-        "python",
-        "technology",
-        "pack"
+        "python"
       ],
       "token_estimate": 561,
       "dependencies": [
@@ -5881,8 +6718,6 @@
       "triggers": [
         "react",
         "native",
-        "technology",
-        "pack",
         "react-native",
         "react native"
       ],
@@ -5914,9 +6749,7 @@
       "slug": "react",
       "title": "React — technology pack",
       "triggers": [
-        "react",
-        "technology",
-        "pack"
+        "react"
       ],
       "token_estimate": 422,
       "dependencies": [
@@ -5935,9 +6768,7 @@
       "slug": "rust",
       "title": "Rust — technology pack",
       "triggers": [
-        "rust",
-        "technology",
-        "pack"
+        "rust"
       ],
       "token_estimate": 694,
       "dependencies": [
@@ -5958,9 +6789,7 @@
       "title": "Shopify themes — technology pack",
       "triggers": [
         "shopify",
-        "themes",
-        "technology",
-        "pack"
+        "themes"
       ],
       "token_estimate": 531,
       "dependencies": [
@@ -5984,9 +6813,7 @@
       "title": "Spring Boot — technology pack",
       "triggers": [
         "spring",
-        "boot",
-        "technology",
-        "pack"
+        "boot"
       ],
       "token_estimate": 558,
       "dependencies": [
@@ -6006,9 +6833,7 @@
       "title": "SvelteKit (with Svelte 5) — technology pack",
       "triggers": [
         "sveltekit",
-        "svelte",
-        "technology",
-        "pack"
+        "svelte"
       ],
       "token_estimate": 468,
       "dependencies": [
@@ -6026,9 +6851,7 @@
       "slug": "swift",
       "title": "Swift — technology pack",
       "triggers": [
-        "swift",
-        "technology",
-        "pack"
+        "swift"
       ],
       "token_estimate": 886,
       "dependencies": [
@@ -6048,9 +6871,7 @@
       "slug": "swiftdata",
       "title": "SwiftData — technology pack",
       "triggers": [
-        "swiftdata",
-        "technology",
-        "pack"
+        "swiftdata"
       ],
       "token_estimate": 434,
       "dependencies": [
@@ -6069,11 +6890,9 @@
       "slug": "swiftui",
       "title": "SwiftUI — technology pack",
       "triggers": [
-        "swiftui",
-        "technology",
-        "pack"
+        "swiftui"
       ],
-      "token_estimate": 936,
+      "token_estimate": 980,
       "dependencies": [
         "technologies/swift/README.md",
         "technologies/swiftui/official-refs.md",
@@ -6093,9 +6912,7 @@
       "slug": "symfony",
       "title": "Symfony — technology pack",
       "triggers": [
-        "symfony",
-        "technology",
-        "pack"
+        "symfony"
       ],
       "token_estimate": 448,
       "dependencies": [
@@ -6114,9 +6931,7 @@
       "title": "Tailwind CSS — technology pack",
       "triggers": [
         "tailwind",
-        "css",
-        "technology",
-        "pack"
+        "css"
       ],
       "token_estimate": 358,
       "dependencies": [
@@ -6132,9 +6947,7 @@
       "slug": "tauri",
       "title": "Tauri — technology pack",
       "triggers": [
-        "tauri",
-        "technology",
-        "pack"
+        "tauri"
       ],
       "token_estimate": 636,
       "dependencies": [
@@ -6156,9 +6969,7 @@
       "slug": "typescript",
       "title": "TypeScript — technology pack",
       "triggers": [
-        "typescript",
-        "technology",
-        "pack"
+        "typescript"
       ],
       "token_estimate": 557,
       "dependencies": [
@@ -6178,9 +6989,7 @@
       "slug": "uikit",
       "title": "UIKit — technology pack",
       "triggers": [
-        "uikit",
-        "technology",
-        "pack"
+        "uikit"
       ],
       "token_estimate": 508,
       "dependencies": [
@@ -6200,9 +7009,7 @@
       "slug": "vue",
       "title": "Vue.js — technology pack",
       "triggers": [
-        "vue.js",
-        "technology",
-        "pack"
+        "vue.js"
       ],
       "token_estimate": 426,
       "dependencies": [
@@ -6221,9 +7028,7 @@
       "triggers": [
         "browser",
         "extensions",
-        "webextensions",
-        "technology",
-        "pack"
+        "webextensions"
       ],
       "token_estimate": 803,
       "dependencies": [
@@ -6238,6 +7043,12 @@
         "technologies/swiftui/README.md",
         "code-quality/secure-coding/README.md",
         "coverage/07-software-surfaces.md"
+      ],
+      "asked_as": [
+        "chrome extension",
+        "browser extension",
+        "firefox extension",
+        "edge extension"
       ]
     },
     {
@@ -6246,9 +7057,7 @@
       "slug": "wordpress",
       "title": "WordPress — technology pack",
       "triggers": [
-        "wordpress",
-        "technology",
-        "pack"
+        "wordpress"
       ],
       "token_estimate": 692,
       "dependencies": [

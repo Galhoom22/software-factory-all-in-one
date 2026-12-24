@@ -40,7 +40,6 @@ Treat Arabic as a first-class locale, not an English layout flipped at the end.
 3. Do strings fit without clipping after translation expansion?
 4. Are digits and optional diacritics consistent with DESIGN?
 
-
 ## Mixed Arabic–Latin display (bidi)
 
 When a line mixes Arabic with English words, paths, or code, many UIs and terminals pick direction from the **first strong letter**. A line that starts with Latin (e.g. `React بيستخدم useState…`) is laid out LTR and reads scrambled; even Arabic-first lines can flip tokens (`.env` → `env.`, `init()` → `()init`).

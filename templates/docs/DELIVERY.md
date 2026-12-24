@@ -15,10 +15,10 @@ Do not build “an MVP first, then the real product.” Do not omit, stub, or we
 2. **Discuss** — settle business and product rules for that actor, and ask every blocking question now.
 3. **Design production-ready in `project-ui/`, UI and UX only** — every screen, state, and rule at the same bar as production (millimetre-accurate), clickable and navigable end to end, with no logic. Build the whole actor's UI in one run, **without stopping** for partial approvals, then hand it over once for review. **Production bar:** millimetre-accurate to what ships.
 4. **Implement elsewhere** — after the UI is approved, the implementation repositories finish that actor from it.
-5. **Integration-test** — the actor's whole flow on a test server, frontend and backend together, with fictional data. The test server never decides where production runs.
-6. **Return here** — open the next actor and repeat until every actor is done.
+5. **Integration-test when the owner calls it** — after this actor, after several, or after all of them: the actor's whole flow on a test server, frontend and backend together, with fictional data. It never holds back step 6. The test server never decides where production runs.
+6. **Return here once step 4 is done** — open the next actor and repeat until every actor is done.
 
-**Then production:** once every actor has passed the loop, choose and record the production host, finish the production foundations, and release with owner approval. **After production:** verify, operate, measure outcomes, and send every fix or new feature back through this same loop (`software-factory-all-in-one/02-DELIVERY.md` § Going to production, § After production).
+**Then production:** once every actor is implemented and has passed its integration test, choose and record the production host, finish the production foundations, and release with owner approval. **After production:** verify, operate, measure outcomes, and send every fix or new feature back through this same loop (`software-factory-all-in-one/02-DELIVERY.md` § Going to production, § After production).
 
 **Repositories:** this planning repository always stays separate from implementation: 2 repositories for one application, 3 for a separate frontend and backend. The chosen shape is recorded in `docs/DECISIONS.md`.
 
@@ -32,7 +32,7 @@ Deferred lists and other actors wait their turn. That never means the current ac
 
 ## 5. Progress
 
-The agent keeps this table current and reports progress from it (`software-factory-all-in-one/EXCELLENCE.md` § Progress the person can feel). A milestone counts only when its evidence exists. Add three rows for each actor once the actors are known.
+The agent keeps this table current and reports progress from it (`software-factory-all-in-one/EXCELLENCE.md` § Progress the person can feel). A milestone counts only when its evidence exists: write **Reached** and, under Evidence, the proof alone, with no words beside it: a link that opens and is named after what it opens (`[PR 12](https://…)`, `[report](reports/x.md)`), a number such as `#12`, `backend#53` or `v1.0.0`, the path of a file from the root of this repository, or the date of the approval (`2026-01-31`). Until then it is **Not reached**, with a note if you like. A milestone keeps its exact name from the table below, with the actor's name in front; a remark goes into a column of its own. Take back a milestone by writing **Not reached** again: what is struck through does not count. `scripts/check-delivery.mjs` refuses a milestone without its evidence, and one that is reached before the milestones it builds on: an actor's UI needs the requirements, the implementation needs that UI, the integration test needs that implementation, the next actor's UI needs this actor's implementation, and production needs every row above it. The script checks the form: that a proof stands there and that a file it names exists. Whether it proves the milestone is for the person who reviews the change. Add the same three rows for each actor once the actors are known, directly below each other and in this order, the actors in the order of their turns: above "Production live" for an actor of the first release, below it for one who joins later, whose work starts after that release.
 
 | # | Milestone | Status | Evidence |
 |---|-----------|--------|----------|

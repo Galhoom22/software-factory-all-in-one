@@ -6,11 +6,13 @@ Sources: [Getting started](https://filamentphp.com/docs/5.x/getting-started), [I
 
 1. Prerequisites: **PHP 8.2+**, **Laravel 11.28+**, **Tailwind CSS 4.1+**.
 2. Panel path (most apps):
+
    ```bash
    composer require filament/filament:"^5.0"
    php artisan filament:install --panels
    php artisan make:filament-user
    ```
+
    (PowerShell: use `"~5.0"` — `^` is ignored.)
 3. Confirm `AdminPanelProvider` (or your panel provider) is registered in `bootstrap/providers.php`.
 4. Sign in at `/admin` (default) and build via **Resources**.

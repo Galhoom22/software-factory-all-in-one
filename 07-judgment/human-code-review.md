@@ -51,7 +51,7 @@ Source: Archon's [boundary review](https://github.com/coleam00/Archon/blob/50d67
 |------|------|
 | **Human code-review bar (this file)** | Builder (agent) acts as senior: readability + modern syntax + best practices before claiming the slice Done |
 | **CI** | Clean-runner proof (tests, lint/format, secret scan) |
-| **AI PR reviewer** (for example CodeRabbit, if used) | Mechanical second pass; fix **blocking** findings | 
+| **AI PR reviewer** (for example CodeRabbit, if used) | Mechanical second pass; fix **blocking** findings |
 
 None replaces another. When the product uses an AI PR reviewer (for example CodeRabbit Free CLI), it is the closeout review assist ([`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md)). A green CodeRabbit run does **not** waive unreadable or outdated code the agent can see.
 

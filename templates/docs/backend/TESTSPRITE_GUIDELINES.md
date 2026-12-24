@@ -1,15 +1,15 @@
 # TestSprite Guidelines — Backend
 
-Copy into the backend implementation repository. Paste into MCP/agent prompts when generating TestSprite API runs.
+Copy into the backend implementation repository. Attach it with `--file` when you ask TestSprite for tests ([setup](../TESTSPRITE.md)).
 
-Upload a lean PRD (`--role prd`) and api-doc or OpenAPI summary (`--role api-doc`) before generation.
+Attach the OpenAPI file or `docs/API_CONTRACT.md` as well, so that the tests use the real shapes.
 
 ## Hard constraints
 
 - Assert authorization: user A cannot access user B resources.
 - Webhooks and payments fail closed on bad signatures.
 - Fictional fixtures only; never production secrets in the TestSprite env.
-- Prefer status codes and stable `error.code` fields from the API contract.
+- Assert the status and the stable `code` field from the API contract's error shape, never the message text.
 
 ## P0 themes (adapt to the product)
 

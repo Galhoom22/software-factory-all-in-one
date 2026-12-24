@@ -124,7 +124,7 @@ Honest claim: most products store status as a column and enforce transitions in 
 
 ### Pseudocode
 
-```
+```text
 class PaymentIntent:
   state = DraftState()
   method capture(): state.capture(this)

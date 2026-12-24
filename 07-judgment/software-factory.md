@@ -13,7 +13,7 @@ A studio with **seats** (who) but no **line** (how work moves) still thrash: age
 
 Together: **specialized roles on a governed assembly line**, humans own judgment gates.
 
-When a build step uses a **separate implementer** (another CLI/session/subagent), apply [`delegation.md`](delegation.md): self-contained brief, implementer never commits, orchestrator re-runs gates and lands. That is the portable craft behind optional tools such as [delegate-skills](https://github.com/amElnagdy/delegate-skills) — judgment only; do not vendor the package.
+When a build step uses a **separate implementer** (another CLI/session/subagent), apply [`delegation.md`](delegation.md): self-contained brief, implementer never commits outside hub mode, orchestrator re-runs gates and lands. That is the portable craft behind optional tools such as [delegate-skills](https://github.com/amElnagdy/delegate-skills) — judgment only; do not vendor the package.
 
 ## Sources (judgment only)
 
@@ -25,7 +25,7 @@ Absorb patterns (do **not** vendor frameworks as AGENTS):
 
 - [Warp Factories](https://docs.warp.dev/factories/how-factories-work/) (foreman, skippable stages, human handoff)
 
-- Multi-agent craft: one convergence owner, bounded contracts, independent review ([SalarsNet multi-agent coding team](https://salars.net/ai/multi-agent-software-development) and similar handbook patterns)
+- [Anthropic — how its multi-agent research system was built](https://www.anthropic.com/engineering/multi-agent-research-system) (one lead agent plans and hands out the work; each helper gets an objective, an output format, its sources and tools, and clear limits, or helpers repeat each other's work; several agents cost many times the tokens of one) and [Claude Code best practices](https://code.claude.com/docs/en/best-practices) (the reviewer has not seen how the code was written), both checked 2026-12-24
 
 - [Factory.com — Software Factory product](https://factory.com/product/software-factory) (model routing, full-SDLC stages, quality gates + human judgment, outcome metrics, trust/control)
 

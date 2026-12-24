@@ -57,7 +57,6 @@ Use this when choosing **how** a desktop product is built: fully native (WinUI /
 
 ---
 
-
 ## Sources
 
 | Claim area | Official URL | Checked |
@@ -67,6 +66,7 @@ Use this when choosing **how** a desktop product is built: fully native (WinUI /
 | GNOME HIG | https://developer.gnome.org/hig/ | 2026-12-05 |
 
 ## Kit homes
+
 - **Signing / notarization / installers:** [`desktop-release.md`](desktop-release.md)
 - [`stack-selection.md`](stack-selection.md)
 - [`technologies/electron/`](../technologies/electron/README.md) · [`technologies/tauri/`](../technologies/tauri/README.md)

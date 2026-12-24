@@ -13,6 +13,7 @@ When coding in an implementation repo (see also [08-IMPLEMENTATION-DAY.md](08-IM
 5. Pre-merge: correctness, readability, architecture, security, performance (CI, plus the product's AI PR reviewer if it uses one).
 
 ## Technologies packs
+
 Use with [`technologies/README.md`](technologies/README.md).
 
 > Open `software-factory-all-in-one/technologies/<stack>/` for the stack I am using (start with `php/` + `php-8.6` for PHP). Follow official-refs, best-practices, **quality.md**, use-these, stop-using, and common-mistakes. **Automatically** re-check official docs/Context7 for the pinned line (no separate search ask). Enforce modern syntax + Clean Code + architecture + earned patterns. Do not dump the full vendor manual. Do not change the product’s SRS version pin without an ADR. If the pack is missing or stale, create or refresh it from `technologies/_pack-template/` in a checkout of the factory repository (never in the vendored copy), update coverage there and open a pull request; refresh the vendored copy with `seed.mjs --update` after it merges.
@@ -42,15 +43,11 @@ Use with [`00-USAGE.md`](00-USAGE.md). Prefer this over asking the user to pick 
 
 > I updated `my-project-requirements.md`. Reconcile derived planning docs (`requirements.md`, BRD/PRD/SRS, and anything stale). Preserve accepted decisions unless the new text justifies revisiting them. List what is still incomplete. Do not duplicate whole documents from scratch.
 
-**Read the repository (start of every chat — detect entry file):**
-
-> First check for root `my-project-requirements.md`. If it exists, follow `AGENTS.md` § Requirements-driven activation and `software-factory-all-in-one/00-USAGE.md`. Also read `docs/AGENT_START.md`, `AGENTS.md`, `README.md`, `requirements.md` (if present), `.cursor/rules/`, `.codex/`, `.github/`, `docs/`, `software-factory-all-in-one/`, and `project-ui/`. Then continue the user's task (or planning if the entry file just activated work).
-
 ## Starting
 
 **Read the repository (start of every chat):**
 
-> Check for root `my-project-requirements.md` first (activation). Then read `docs/AGENT_START.md`, `AGENTS.md`, `README.md`, `requirements.md` (if present), `.cursor/rules/`, `.codex/`, `.github/copilot-instructions.md`, `GEMINI.md`, `.windsurf/rules/`, `.github/`, `docs/`, `software-factory-all-in-one/`, and `project-ui/`, then reply only "ok".
+> Check for root `my-project-requirements.md` first; if it is there, follow `AGENTS.md` § Requirements-driven activation. Read `docs/AGENT_START.md` and `AGENTS.md`. Then open only what the task needs: the row of `software-factory-all-in-one/ARCHITECTURE.md` § 1 that names it and the documents of that row (`npx software-factory-all-in-one@latest route "<the task in my words>"` finds them). Never read the whole kit or the whole of `docs/`. My task: `<task>`. When I give none, reply only "ok".
 
 **Any AI (including a weak or unfamiliar harness):**
 
@@ -78,19 +75,15 @@ Use with [`00-USAGE.md`](00-USAGE.md). Prefer this over asking the user to pick 
 
 > Create the BRD, PRD, and SRS from `requirements.md`. Every FR and NFR has an Owner (FE / BE / Both) and appears in SRS §10 traceability. Write the stack in SRS §2 with versions checked today on each official site.
 
-> Absorb GoF-style design-pattern judgment (problem → naive → blueprint; composition; shared language; forbid pattern-for-show) into FEATURE_SDLC and `07-judgment/design-patterns.md`. Do not dump a pattern catalog into the repo.
-
-> Absorb Pareto DSA / Big-O habits (name `n`, Time/Space, Brute→better, edges; hot-path check in the day loop) into `07-judgment/dsa-performance.md`, FEATURE Performance module, and `08-IMPLEMENTATION-DAY.md`. Do not dump LeetCode problem catalogs or solution trees into the product.
-
 > Review `<workflow files>` against `software-factory-all-in-one/07-judgment/ci-hardening.md`: triggers and trust, attacker-set `${{ }}` in scripts, least-privilege `permissions:`, pins, `persist-credentials`, secrets, OIDC. Report a severity table first, then each finding with the exact line and a corrected YAML snippet. Do not auto-apply.
 
 > Threat-model `<change>` with `software-factory-all-in-one/07-judgment/threat-modeling.md`: the four questions, STRIDE only on the boundaries this change touches, one abuse case per kept threat, and the test that proves each mitigation.
 
 > Write a blameless postmortem for `<incident>` with `software-factory-all-in-one/07-judgment/incident-response.md` from the evidence I paste only: timeline in UTC, fishbone then 5 whys on confirmed branches, typed Detect / Mitigate / Prevent actions with one owner each. Unknowns stay open questions.
 
-> Absorb Playwright official intro / best practices / CI / accessibility into the FE TESTING guide and CI templates (short critical list, user-facing locators, web-first asserts, mocked PR API, axe, traces on retry). Update factory `07-judgment/playwright-e2e.md` if missing. Do not grow a flaky mega-suite.
+> Write `docs/frontend/TESTING.md` with `software-factory-all-in-one/07-judgment/playwright-e2e.md`: a short list of critical journeys, user-facing locators, web-first assertions, a mocked API on pull requests, an axe check, traces on retry. No large flaky suite.
 
-> Research the payment providers and methods for `<markets>`. Prices only in US dollars, regional prices for `<regions>`, only the main methods on public pages, hosted checkout only. Plan webhook-first entitlement, signature verification, idempotent events, separate local/CI sandboxes (or fakes), and current Checkout/Payment Intent/Setup Intent patterns (no deprecated Sources/Charges/Tokens for new work). Update `requirements.md` §4, expand `SECURITY.md` WH and `COMPLIANCE.md` CP, and every document that mentions pricing. Use the provider's official Agents/docs (MCP/skills or `.md` URLs) — not memorized API shapes. Judgment: `software-factory-all-in-one/07-judgment/payments.md`.
+> Research the payment providers and methods for `<markets>`. Prices in the currency that each market's pack names, regional prices for `<regions>`, only the main methods on public pages, hosted checkout only. Plan webhook-first entitlement, signature verification, idempotent events, separate local/CI sandboxes (or fakes), and current Checkout/Payment Intent/Setup Intent patterns (no deprecated Sources/Charges/Tokens for new work). Update `requirements.md` §4, expand `SECURITY.md` WH and `COMPLIANCE.md` CP, and every document that mentions pricing. Use the provider's official Agents/docs (MCP/skills or `.md` URLs) — not memorized API shapes. Judgment: `software-factory-all-in-one/07-judgment/payments.md`.
 > If this product reserves scarce capacity (hotels, appointments, seats, slots): design the booking lifecycle (quote → hold → pay/confirm → cancel) with inventory units, hold TTL, recheck-before-commit, idempotency + external reference, policy snapshots, timezone rules, and supplier webhook/poll handling. Sandbox before live. If using a travel MCP (e.g. Nuitée Connect), mirror official API tool order (search → lock price → book → manage) and never invent confirmation numbers. Update API contract + TESTING. Judgment: `software-factory-all-in-one/07-judgment/booking.md` (+ `payments.md` when money moves).
 
 > Write `docs/COMPLIANCE.md` covering the data protection, consumer protection, payment, marketing, accessibility, and AI laws of `<markets>` (every launch market plus a global baseline), from official sources. List the UI each law requires. Include ethics (IEEE-CS/ACM spirit) and a short risk-management section. Judgment: `software-factory-all-in-one/07-judgment/compliance-ethics-risk.md`.
@@ -105,7 +98,7 @@ Use with [`00-USAGE.md`](00-USAGE.md). Prefer this over asking the user to pick 
 
 > *(Handoff to implementation)* Using `software-factory-all-in-one/04-FEATURE_SDLC.md`, decompose the approved SRS into epics and independently verifiable features. Write `docs/features/requirements-map.md` so every FR/NFR is mapped or explicitly unresolved, flag conflicts, and create one short feature file per feature from the skeleton. Choose Lightweight / Standard / Comprehensive from risk (profile ≠ ASVS level). Keep Definition of Ready, verification matrix, quality gates, and completion decision honest — a filled template is not Done. Do not copy the SRS into those files.
 
-> *(AI products)* Write `docs/AI.md`: at least ten free AI sources with an API, their current models per task, and the rules a source must pass before it handles real data.
+> *(AI products)* Write `docs/AI.md`: the sources worth comparing for each task, with their current models, limits and terms from the official pages, and the rules a source must pass before it handles real data.
 
 ## Phase 4
 
@@ -170,7 +163,7 @@ Use with [`08-IMPLEMENTATION-DAY.md`](08-IMPLEMENTATION-DAY.md). One fresh chat 
 
 ### Start the day
 
-> Start today’s tasks. Work the whole must-finish list for this calendar day end-to-end (day run-through). Do not pause for mid-day continue cues. When every checkbox is proven, run automatic closeout (PR → CI green → AI PR reviewer if used → merge → verify on main → CD when configured → tracker → day page → **automatically** capture surprising root causes / useful discoveries in `docs/learning-from-mistakes/` and propose reusable high-bar rules upstream for the factory's `06-LESSONS.md` — no owner ask), then reply with Pareto 20% and the new-chat handoff only. On code days enforce the **human code-review bar** (readability + modern pinned-line syntax + best practices) before any AI PR reviewer runs — `07-judgment/human-code-review.md`. Before non-trivial library/framework code, run the **Context7 / current-docs** gate — `07-judgment/context7-docs.md`. On code days apply **verification engineering** (criteria→evidence; author≠judge) — `07-judgment/verification-engineering.md`. When touching any external partner, apply **integration engineering** — `07-judgment/integration-engineering.md`. On AI/model/prompt/RAG/agent days apply **AI engineering** (det/prob seam, admission, golden eval) — `07-judgment/ai-engineering.md`. When dispatching to a separate implementer (CLI/Task/subagent), apply **agent delegation** (self-contained brief; implementer never commits; you re-run gates and land) — `07-judgment/delegation.md`. Follow factory `08-IMPLEMENTATION-DAY.md` (including § Proportional — SF-08; § Context window — SF-09; § Studio company seats — SF-12; § Software Factory line — SF-12: goal + seat + checkout + stage; independent review via CI plus a non-builder reviewer) and `09-CI-CD.md`. On backend/API days also enforce the **API readiness gate** (contract parity + local HTTP + CI; staging/prod smoke per phase) — `07-judgment/api-readiness.md` (includes **API design bar** — `07-judgment/api-design.md`). On any day that changes a shared contract/payload, enforce the **cross-surface compatibility gate** (read sibling expectations; write only this seat; honest handoff) — `07-judgment/cross-surface-compatibility.md`. On High-risk / AI-tool days also run **enterprise system-design** six questions + practice level — `07-judgment/enterprise-system-design.md`. On frontend/public-page days also enforce the **SEO + GEO gate** (index allow-list, metadata, honest schema, people-first/Q&A craft) — `07-judgment/seo-geo.md`; mark N/A when no public surfaces changed.
+> Start today’s tasks. Follow `software-factory-all-in-one/08-IMPLEMENTATION-DAY.md` and `software-factory-all-in-one/09-CI-CD.md` from start to end. Confirm goal, seat and checkout, then work the whole must-finish list without stopping for a "continue". Check the current official documentation before non-trivial library code. At each gate of § Day run-through that today touches, open the guide it names; mark the others N/A with the reason. When every checkbox is proven, run § Closeout to its end, lesson capture included, then reply only with Pareto 20% and the new-chat handoff.
 
 ### End-of-day reply shape (agent — after closeout)
 
@@ -198,4 +191,3 @@ Use with [`08-IMPLEMENTATION-DAY.md`](08-IMPLEMENTATION-DAY.md). One fresh chat 
 ```
 
 Planning-repo handoffs (long planning chats) still use the section above; implementation days use this shape.
-

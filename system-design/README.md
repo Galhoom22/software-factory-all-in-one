@@ -42,7 +42,6 @@ Siblings: [`architecture-patterns/`](../architecture-patterns/README.md) (named 
 
 **Count:** 24 packs (16 concept · 8 exercise).
 
-
 ## Five-page topic map
 
 Owner-handed cheat sheets titled “System Design in five pages” (2026-11-28) compress interview basics. **Do not vendor the images.** Open the matching packs instead (selector first):

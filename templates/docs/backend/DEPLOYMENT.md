@@ -12,7 +12,7 @@ Accounts with two-factor sign-in and DPAs, server size and region, runtime and d
 
 ## 3. Sites, Domains, and TLS
 
-Site, DNS, TLS, trusting only the edge's IP ranges, and no edge challenge on API or webhook paths.
+Site, DNS, TLS, trusting only the edge's IP ranges, and no edge challenge on API or webhook paths. Certificates renew on their own, with an alert when one has less than a third of its life left: a public one lives at most 200 days now, 100 from 15 March 2027 and 47 from 15 March 2029 ([CA/Browser Forum](https://cabforum.org/working-groups/server/baseline-requirements/requirements/), checked 2026-12-24), so a renewal by hand will be missed.
 
 ## 4. Environment Variables
 

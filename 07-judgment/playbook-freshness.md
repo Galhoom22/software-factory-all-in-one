@@ -28,7 +28,7 @@ Agents run this checklist whenever the rule fires. Skip a line only with an expl
 | 1 | **Excellence** | At least one dimension up; none down ([`EXCELLENCE.md`](../EXCELLENCE.md)) |
 | 2 | **Atlas** | Matching `coverage/` row(s) and **%** updated; surfaces file if industry/language changed ([`07-software-surfaces.md`](../coverage/07-software-surfaces.md)) |
 | 3 | **No orphans** | Counts, file maps, pack tables, and cross-links match what exists (no “Next slot empty” lies; no missing pack rows) |
-| 4 | **Official freshness** | For every **touched** `technologies/<slug>/`: re-open official docs and/or Context7 **this session**; set `official-refs.md` **Checked** dates to today; bump pin only with evidence. `node scripts/list-stale-pins.mjs`, from the factory repository, lists the packs whose pin is behind the official registry |
+| 4 | **Official freshness** | For every **touched** `technologies/<slug>/`: re-open official docs and/or Context7 **this session**; set `official-refs.md` **Checked** dates to today; bump pin only with evidence. `node scripts/list-stale-pins.mjs`, from the factory repository, lists the packs whose pin is behind the official registry, and what the kit's own code and workflows use in an older version (MCP, runtimes, database, actions) |
 | 5 | **Owner-names / URL paste** | If the owner named a stack or pasted docs: refresh/create pack same session (SF-05) — no “we’ll update later” |
 | 6 | **Templates** | If the practice belongs in seed templates, update `templates/` the same change (generic only) |
 | 7 | **Prompts / lessons** | One-line wire in `05-PROMPTS` / `06-LESSONS` when agents must discover the rule |
@@ -54,6 +54,7 @@ Agents run this checklist whenever the rule fires. Skip a line only with an expl
 |-------|----------------|
 | Method / judgment | Text matches how agents must work **today**; no superseded MVP/day-loop advice left standing |
 | Technologies packs | Pin + edition/line match **today’s stable** official docs for that pack; Checked dates honest |
+| Market packs | Every line still holds **and** a search found no newer law for the market since the last check. Checking the lines that stand there never finds a law that is missing |
 | Coverage % | Reflects files that exist **now**; two-numbers rule (craft vs industry) intact |
 | Templates | Seed a new planning repo without teaching abandoned procedures |
 | Upstream | The change is merged in the factory repository; vendored copies are refreshed with `seed.mjs --update` |

@@ -64,7 +64,6 @@ Use this when **shipping** a reusable library, SDK or shared package to a regist
 
 ---
 
-
 ## Sources
 
 | Claim area | Official URL | Checked |
@@ -74,6 +73,7 @@ Use this when **shipping** a reusable library, SDK or shared package to a regist
 | PyPI Trusted Publishers | https://docs.pypi.org/trusted-publishers/ | 2026-12-05 |
 
 ## Kit homes
+
 - [`packages.md`](packages.md) — **consume** judgment (do not merge the two)
 - [`cli-tools.md`](cli-tools.md) — CLI contract when a binary ships
 - [`ci-hardening.md`](ci-hardening.md) · [`09-CI-CD.md`](../09-CI-CD.md)

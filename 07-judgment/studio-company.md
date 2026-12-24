@@ -6,7 +6,7 @@ A planning + FE/BE studio that feels like **one chat with a bot** does not scale
 
 ## Source (judgment only)
 
-Absorb operating ideas from [Paperclip](https://github.com/paperclipai/paperclip) (“If OpenClaw is an *employee*, Paperclip is the *company*”) and its docs ([what is Paperclip](https://docs.paperclip.ing/guides/welcome/what-is-paperclip/), [org structure](https://docs.paperclip.ing/guides/org/org-structure/), [approvals](https://docs.paperclip.ing/guides/day-to-day/approvals/), glossary: atomic checkout / goals). Log the borrow in product `docs/REFERENCES.md`.
+Absorb operating ideas from [Paperclip](https://github.com/paperclipai/paperclip) (“If OpenClaw is an *employee*, Paperclip is the *company*”) and its docs ([what is Paperclip](https://docs.paperclip.ing/guides/welcome/what-is-paperclip/), [org structure](https://docs.paperclip.ing/guides/org/org-structure/), [approvals](https://docs.paperclip.ing/guides/day-to-day/approvals/), glossary: atomic checkout / goals; MIT, checked 2026-12-24, original wording). Log the borrow in product `docs/REFERENCES.md`.
 
 **Do not** install Paperclip as a second constitution, replace Jira/Notion/GitHub as sources of truth, or require its server for day closeout. Optional CLI: `paperclipai` / `npx paperclipai@latest` for owners who want a multi-agent control-plane experiment — disable telemetry if undesired (`PAPERCLIP_TELEMETRY_DISABLED=1` or `DO_NOT_TRACK=1`).
 

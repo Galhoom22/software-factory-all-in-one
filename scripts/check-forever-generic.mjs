@@ -1,6 +1,7 @@
 /**
  * Forever-generic hard gate for this public kit.
- * Scans for structural private leakage (mailboxes, secrets, day URLs, user paths).
+ * Scans every file that is not a picture, a font or an archive for structural private leakage (mailboxes, secrets,
+ * day URLs, user paths). A file that cannot be read stops the check.
  * Extend scripts/forever-generic-denylist.json for structural rules only.
  * Product/person names are blocked at planning sync time (never listed here).
  *
@@ -16,7 +17,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(process.env.FOREVER_GENERIC_ROOT || path.join(HERE, ".."));
 const DENYLIST_PATH = path.join(HERE, "forever-generic-denylist.json");
 
-const SKIP_DIRS = new Set([".git", "node_modules", ".next", "dist", "coverage-tmp"]);
+const SKIP_DIRS = new Set([".git", "node_modules"]);
 const BINARY_EXT = /\.(png|jpg|jpeg|gif|webp|ico|woff2?|pdf|zip|gz|tgz|7z|exe|dll|so|dylib|bin)$/i;
 
 const { rules } = JSON.parse(fs.readFileSync(DENYLIST_PATH, "utf8"));
@@ -54,18 +55,10 @@ const findings = [];
 
 for (const file of files) {
   if (BINARY_EXT.test(file)) continue;
-  const base = path.basename(file);
-  if (base === "forever-generic-denylist.json" || base === "check-forever-generic.mjs") continue;
-
-  let body;
-  try {
-    body = fs.readFileSync(file, "utf8");
-  } catch {
-    continue;
-  }
-  if (body.includes("\u0000")) continue;
-
   const rel = path.relative(ROOT, file).split(path.sep).join("/");
+  if (rel === "scripts/forever-generic-denylist.json") continue;
+  // UTF-16 puts a zero byte beside every Latin letter; without them its text reads like any other.
+  const body = fs.readFileSync(file, "utf8").replaceAll("\0", "");
   for (const rule of compiled) {
     rule.re.lastIndex = 0;
     const m = body.match(rule.re);

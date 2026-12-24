@@ -2,7 +2,7 @@
 
 Absorb **system design judgment** for capacity, edge, data, and reliability sketches. Keep the on-demand library in [`system-design/`](../system-design/README.md) — open it **only through this selector**, never paste packs into products, never force interview topology on every feature (SF-22).
 
-Upstream reading (human only): [https://github.com/donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer). Prefer the **behaviors** below; do not copy third-party sample brands into products ([`01-STEPS.md`](../01-STEPS.md) § Absorb outside references). Kit language: English only (SF-21).
+Upstream reading (human only): [donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer) (CC BY 4.0, checked 2026-12-24; ideas only, original wording). Prefer the **behaviors** below; do not copy third-party sample brands into products ([`01-STEPS.md`](../01-STEPS.md) § Absorb outside references). Kit language: English only (SF-21).
 
 Sibling locales → [`languages.md`](languages.md) (SF-23).
 
@@ -81,7 +81,7 @@ Siblings: cloud pattern names → [`architecture-patterns.md`](architecture-patt
 
 ## Architecture Decision Record
 
-```
+```text
 Architecture decision (system design)
 Problem:        <one sentence>
 Forces:         <latency, consistency, tenancy, cost, …>
@@ -97,7 +97,7 @@ Evidence:       <test / probe / load signal>
 
 ### 1) None — modular monolith
 
-```
+```text
 Problem:        CRUD for one tenant's settings.
 Numbers:        <100 QPS
 Baseline:       sufficient? yes
@@ -106,7 +106,7 @@ Chosen:         none (baseline)
 
 ### 2) URL shortener reads
 
-```
+```text
 Problem:        Hot redirects melt the primary DB.
 Numbers:        50k QPS reads, tiny writes
 Baseline:       SQL only — fails
@@ -115,7 +115,7 @@ Chosen:         url-shortener + caching
 
 ### 3) Feed at scale
 
-```
+```text
 Problem:        Celebrity posts timeout fan-out.
 Chosen:         activity-feed + asynchronism + consistency-models
 ```

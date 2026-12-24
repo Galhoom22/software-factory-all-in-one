@@ -55,7 +55,6 @@ Apply continuously during [`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.
 
 - [ ] Next chat: paste handoff → re-read repo → verify claims against git
 
-
 ## Long documents agents must work from
 
 When a planning or vendor document agents edit or cite repeatedly grows past **~50 KB (~8,000 words)**, prefer one of:

@@ -30,4 +30,3 @@ node scripts/verify-codex-cli.mjs
 - Skip document cascade or CI-equivalent checks after a change
 
 Full delivery method: `docs/DELIVERY.md`.
-

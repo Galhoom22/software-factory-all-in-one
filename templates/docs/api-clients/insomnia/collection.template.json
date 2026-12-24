@@ -1,77 +1,308 @@
 {
   "_type": "export",
   "__export_format": 4,
-  "__export_date": "2026-11-28T00:00:00.000Z",
-  "__export_source": "software-factory.api-clients.template",
+  "__export_source": "generate-api-clients.mjs",
   "resources": [
     {
-      "_id": "wrk_template001",
+      "_id": "wrk_13ff3209ff1c88daa39a39bbead6e94b",
       "_type": "workspace",
-      "name": "{{PRODUCT_NAME}} API",
-      "description": "Generated from the product API contract. Regenerate on contract change."
+      "parentId": null,
+      "name": "Example API",
+      "description": "Generated from docs/api-clients/inventory.json. docs/API_CONTRACT.md decides."
     },
     {
-      "_id": "env_template001",
+      "_id": "env_5675f8d708c6f1f0e1c820e1d4a5232a",
       "_type": "environment",
-      "parentId": "wrk_template001",
+      "parentId": "wrk_13ff3209ff1c88daa39a39bbead6e94b",
       "name": "local",
       "data": {
         "baseUrl": "http://localhost:8000",
-        "acceptLanguage": "en",
-        "frontendUrl": "http://localhost:3000"
+        "frontendUrl": "http://localhost:3000",
+        "orderId": "",
+        "attempt_postApiV1OrdersOrderIdPayment": ""
       }
     },
     {
-      "_id": "fld_auth001",
+      "_id": "fld_d3601438aba58b098496c7f6bc6c285f",
       "_type": "request_group",
-      "parentId": "wrk_template001",
-      "name": "Auth"
+      "parentId": "wrk_13ff3209ff1c88daa39a39bbead6e94b",
+      "name": "Auth",
+      "metaSortKey": 0
     },
     {
-      "_id": "req_csrf001",
+      "_id": "req_2535b227dca4c00d3720985b9c43782f",
       "_type": "request",
-      "parentId": "fld_auth001",
-      "name": "GET sanctum/csrf-cookie",
+      "parentId": "fld_d3601438aba58b098496c7f6bc6c285f",
+      "name": "Get the CSRF cookie",
+      "metaSortKey": 0,
       "method": "GET",
       "url": "{{ _.baseUrl }}/sanctum/csrf-cookie",
+      "parameters": [],
       "headers": [
-        { "name": "Origin", "value": "{{ _.frontendUrl }}" },
-        { "name": "Referer", "value": "{{ _.frontendUrl }}/" }
-      ]
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Origin",
+          "value": "{{ _.frontendUrl }}"
+        },
+        {
+          "name": "Referer",
+          "value": "{{ _.frontendUrl }}/"
+        }
+      ],
+      "authentication": {},
+      "body": {}
     },
     {
-      "_id": "req_login001",
+      "_id": "req_c49af172907aa34225e5ab0394a5062b",
       "_type": "request",
-      "parentId": "fld_auth001",
-      "name": "POST /api/v1/auth/login",
-      "description": "Cookie-session products: needs an X-XSRF-TOKEN header this export cannot fetch. Run the session flow in Postman or Apidog, or set the header by hand (see README).",
+      "parentId": "fld_d3601438aba58b098496c7f6bc6c285f",
+      "name": "Log in",
+      "metaSortKey": 1,
       "method": "POST",
       "url": "{{ _.baseUrl }}/api/v1/auth/login",
+      "parameters": [],
       "headers": [
-        { "name": "Accept", "value": "application/json" },
-        { "name": "Content-Type", "value": "application/json" },
-        { "name": "Accept-Language", "value": "{{ _.acceptLanguage }}" },
-        { "name": "Origin", "value": "{{ _.frontendUrl }}" },
-        { "name": "Referer", "value": "{{ _.frontendUrl }}/" }
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Origin",
+          "value": "{{ _.frontendUrl }}"
+        },
+        {
+          "name": "Referer",
+          "value": "{{ _.frontendUrl }}/"
+        }
       ],
+      "authentication": {},
       "body": {
         "mimeType": "application/json",
         "text": "{\n  \"email\": \"user@example.test\",\n  \"password\": \"replace-locally-only\",\n  \"remember\": false\n}"
-      }
+      },
+      "preRequestScript": "const host = insomnia.variables.replaceIn('{{baseUrl}}').replace(/^\\w+:\\/\\/|:\\d+$/g, '');\nconst cookie = insomnia.cookies.all().filter((c) => c.key === 'XSRF-TOKEN' && (host === c.domain || host.endsWith('.' + c.domain))).pop();\nif (cookie) insomnia.request.headers.upsert({ key: 'X-XSRF-TOKEN', value: decodeURIComponent(cookie.value) }); else console.error(\"no CSRF cookie yet: send GET /sanctum/csrf-cookie first\");"
     },
     {
-      "_id": "req_user001",
+      "_id": "req_0cb8a9a55db68cd8a66cb678b6459a1c",
       "_type": "request",
-      "parentId": "fld_auth001",
-      "name": "GET /api/v1/auth/user",
+      "parentId": "fld_d3601438aba58b098496c7f6bc6c285f",
+      "name": "Who am I",
+      "metaSortKey": 2,
       "method": "GET",
       "url": "{{ _.baseUrl }}/api/v1/auth/user",
+      "parameters": [],
       "headers": [
-        { "name": "Accept", "value": "application/json" },
-        { "name": "Accept-Language", "value": "{{ _.acceptLanguage }}" },
-        { "name": "Origin", "value": "{{ _.frontendUrl }}" },
-        { "name": "Referer", "value": "{{ _.frontendUrl }}/" }
-      ]
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Origin",
+          "value": "{{ _.frontendUrl }}"
+        },
+        {
+          "name": "Referer",
+          "value": "{{ _.frontendUrl }}/"
+        }
+      ],
+      "authentication": {},
+      "body": {}
+    },
+    {
+      "_id": "fld_9f96fc9cce145caa5f10e29664843153",
+      "_type": "request_group",
+      "parentId": "wrk_13ff3209ff1c88daa39a39bbead6e94b",
+      "name": "Orders",
+      "metaSortKey": 1
+    },
+    {
+      "_id": "req_eb96b35db60bf6a5fe2ba3cf5371fee0",
+      "_type": "request",
+      "parentId": "fld_9f96fc9cce145caa5f10e29664843153",
+      "name": "List orders",
+      "metaSortKey": 0,
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/api/v1/orders",
+      "parameters": [
+        {
+          "name": "page",
+          "value": "1"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Origin",
+          "value": "{{ _.frontendUrl }}"
+        },
+        {
+          "name": "Referer",
+          "value": "{{ _.frontendUrl }}/"
+        }
+      ],
+      "authentication": {},
+      "body": {}
+    },
+    {
+      "_id": "req_ccff8d04bd3966185beb319021cb5baa",
+      "_type": "request",
+      "parentId": "fld_9f96fc9cce145caa5f10e29664843153",
+      "name": "Pay an order",
+      "metaSortKey": 1,
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/api/v1/orders/{{ _.orderId }}/payment",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Origin",
+          "value": "{{ _.frontendUrl }}"
+        },
+        {
+          "name": "Referer",
+          "value": "{{ _.frontendUrl }}/"
+        },
+        {
+          "name": "Idempotency-Key",
+          "value": "{{ _.attempt_postApiV1OrdersOrderIdPayment }}"
+        }
+      ],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"method\": \"card\"\n}"
+      },
+      "preRequestScript": "const host = insomnia.variables.replaceIn('{{baseUrl}}').replace(/^\\w+:\\/\\/|:\\d+$/g, '');\nconst cookie = insomnia.cookies.all().filter((c) => c.key === 'XSRF-TOKEN' && (host === c.domain || host.endsWith('.' + c.domain))).pop();\nif (cookie) insomnia.request.headers.upsert({ key: 'X-XSRF-TOKEN', value: decodeURIComponent(cookie.value) }); else console.error(\"no CSRF cookie yet: send GET /sanctum/csrf-cookie first\");\n// One key for one attempt. To start a new one before the server has decided, empty the variable.\nif (!insomnia.environment.get('attempt_postApiV1OrdersOrderIdPayment')) insomnia.environment.set('attempt_postApiV1OrdersOrderIdPayment', insomnia.variables.replaceIn('{{$guid}}'));",
+      "afterResponseScript": "if (insomnia.response.code < 500 && ![202, 408, 409, 425, 429].includes(insomnia.response.code)) insomnia.environment.set('attempt_postApiV1OrdersOrderIdPayment', ''); // decided: the next send is a new attempt"
+    },
+    {
+      "_id": "req_be61e44cd28b040e395114229fcb24e8",
+      "_type": "request",
+      "parentId": "fld_9f96fc9cce145caa5f10e29664843153",
+      "name": "Change an order",
+      "metaSortKey": 2,
+      "method": "PATCH",
+      "url": "{{ _.baseUrl }}/api/v1/orders/{{ _.orderId }}",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Origin",
+          "value": "{{ _.frontendUrl }}"
+        },
+        {
+          "name": "Referer",
+          "value": "{{ _.frontendUrl }}/"
+        }
+      ],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"note\": \"Leave it at the door\"\n}"
+      },
+      "preRequestScript": "const host = insomnia.variables.replaceIn('{{baseUrl}}').replace(/^\\w+:\\/\\/|:\\d+$/g, '');\nconst cookie = insomnia.cookies.all().filter((c) => c.key === 'XSRF-TOKEN' && (host === c.domain || host.endsWith('.' + c.domain))).pop();\nif (cookie) insomnia.request.headers.upsert({ key: 'X-XSRF-TOKEN', value: decodeURIComponent(cookie.value) }); else console.error(\"no CSRF cookie yet: send GET /sanctum/csrf-cookie first\");"
+    },
+    {
+      "_id": "req_45ab789261bde7be980e1dd25415caee",
+      "_type": "request",
+      "parentId": "fld_9f96fc9cce145caa5f10e29664843153",
+      "name": "Add a photo",
+      "metaSortKey": 3,
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/api/v1/orders/{{ _.orderId }}/photos",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Origin",
+          "value": "{{ _.frontendUrl }}"
+        },
+        {
+          "name": "Referer",
+          "value": "{{ _.frontendUrl }}/"
+        }
+      ],
+      "authentication": {},
+      "body": {
+        "mimeType": "multipart/form-data",
+        "params": [
+          {
+            "name": "photo",
+            "type": "file",
+            "fileName": ""
+          },
+          {
+            "name": "caption",
+            "value": "Damaged corner"
+          }
+        ]
+      },
+      "preRequestScript": "const host = insomnia.variables.replaceIn('{{baseUrl}}').replace(/^\\w+:\\/\\/|:\\d+$/g, '');\nconst cookie = insomnia.cookies.all().filter((c) => c.key === 'XSRF-TOKEN' && (host === c.domain || host.endsWith('.' + c.domain))).pop();\nif (cookie) insomnia.request.headers.upsert({ key: 'X-XSRF-TOKEN', value: decodeURIComponent(cookie.value) }); else console.error(\"no CSRF cookie yet: send GET /sanctum/csrf-cookie first\");"
+    },
+    {
+      "_id": "fld_c92b4ca396a747b20734c5dec4aa82dd",
+      "_type": "request_group",
+      "parentId": "wrk_13ff3209ff1c88daa39a39bbead6e94b",
+      "name": "Webhooks",
+      "metaSortKey": 2
+    },
+    {
+      "_id": "req_31d4850ad85995e4401a7856fd8da8be",
+      "_type": "request",
+      "parentId": "fld_c92b4ca396a747b20734c5dec4aa82dd",
+      "name": "Payment event",
+      "metaSortKey": 0,
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/webhooks/payments",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "X-Signature",
+          "value": "fictional"
+        }
+      ],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id\": \"evt_example\",\n  \"type\": \"payment.succeeded\"\n}"
+      },
+      "settingSendCookies": false,
+      "settingStoreCookies": false
     }
   ]
 }

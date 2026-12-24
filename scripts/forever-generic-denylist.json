@@ -4,14 +4,14 @@
     {
       "id": "personal-email",
       "name": "personal mailbox",
-      "pattern": "[a-z0-9._%+-]+@(gmail|outlook|hotmail|yahoo|icloud)\\.[a-z]{2,}",
+      "pattern": "[a-z0-9._%+-]+@(gmail|googlemail|outlook|hotmail|live|yahoo|icloud|proton|protonmail|gmx|aol|yandex|zoho)\\.[a-z]{2,}",
       "flags": "i",
       "probe": "someone@gmail.com"
     },
     {
       "id": "secret-shaped",
       "name": "secret-shaped token",
-      "pattern": "\\b(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]+)\\b",
+      "pattern": "\\b(gh[opusr]_[A-Za-z0-9_.-]{20,}|github_pat_[A-Za-z0-9_]{20,}|npm_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9_-]{20,}|[rs]k_live_[A-Za-z0-9]{16,}|xox[abeoprs]-[A-Za-z0-9-]+|AIza[A-Za-z0-9_-]{35}|(AKIA|ASIA)[A-Z0-9]{16}|BEGIN [A-Z ]*PRIVATE KEY)\\b",
       "flags": "",
       "probe": "ghp_abcdefghijklmnopqrstuvwxyz12"
     },
@@ -23,9 +23,9 @@
       "probe": "https://notion.so/workspace/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     },
     {
-      "id": "windows-user-path",
-      "name": "absolute Windows user path",
-      "pattern": "[A-Za-z]:\\\\Users\\\\[^\\\\\\s\"']+",
+      "id": "user-path",
+      "name": "absolute path of a person's folder",
+      "pattern": "[A-Za-z]:[\\\\/]+Users[\\\\/]+[^\\\\/\\s\"']+|(?<![\\w.}])/(Users|home)/[\\w.-]+/",
       "flags": "",
       "probe": "C:\\Users\\ExampleUser"
     },

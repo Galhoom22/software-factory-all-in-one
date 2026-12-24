@@ -3,6 +3,7 @@
 **When this applies:** a change adds or alters tables, columns, constraints or indexes; writes a migration or a data backfill; adds a write that two requests can race on; or adds a query on a path that grows with data. Read-only copy or UI changes with no data access: mark **N/A**.
 
 Pairs with:
+
 - [`dsa-performance.md`](dsa-performance.md) — name `n` and the query class first; this guide says how to make the database do it well
 - [`api-design.md`](api-design.md) § Wire conventions — list pagination and lost-update protection at the HTTP edge
 - [`enterprise-system-design.md`](enterprise-system-design.md) — side effects, retries after timeouts
@@ -20,7 +21,7 @@ Code that passes every test on a small, single-user database and then fails in p
 | **"Only one" is a unique constraint** | One active subscription, one booking per slot, one email per account: a unique index (a partial one when only some rows count), never a "check then insert" in code. |
 | **Index the referencing side of a foreign key** | Joins and cascading deletes stay fast. PostgreSQL does not create this index automatically. |
 | **Money is exact** | Integer minor units or a fixed-point decimal column with the currency stored beside it. Never a binary float. |
-| **Time is an instant** | Store UTC instants (a time-zone-aware type where the engine has one); convert to local time only for display. |
+| **Time is an instant** | Store what has happened as a UTC instant (a time-zone-aware type where the engine has one); convert to local time only for display. An appointment in the future is a promise in local time: store its local date and time with the IANA zone (`Europe/Berlin`, never `+01:00`) and compute the instant from them, because governments change offsets. A birthday or a due date is a plain date without a zone. |
 | **Deletion matches the retention rule** | Soft delete only when the product needs undo or audit; personal data still has a hard-delete path for erasure requests. A soft-deleted table that must stay unique needs a partial unique index over live rows. |
 
 ## Migrations: every change survives the previous release

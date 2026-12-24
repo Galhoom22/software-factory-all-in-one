@@ -30,7 +30,7 @@ A dependency that needs a language extension or system binary is only done when 
 - `software-factory-all-in-one/templates/implementation/github-actions/backend-ci.yml` job `docker-image` (build + smoke).
 - `docker/smoke-image.sh` (from `software-factory-all-in-one/templates/implementation/docker/smoke-image.sh`) fails on: `/app/.env`, `tests/` or dev dependencies inside the image; `composer check-platform-reqs --no-dev`; the browser not rendering as the runtime user.
 - `docker/entrypoint.sh` (from `software-factory-all-in-one/templates/implementation/docker/entrypoint.sh`) refuses to start the application on packages from another lock file, because a later upgrade left out the documented `-V`. The smoke proves the refusal.
-- The template's runtime-binary (browser) check ships **commented out**, because only the product knows its executable. The product turns it on before the `docker-image` job covers that last failure; copy the script and stop, and a browser that cannot render still passes.
+- Only the product knows its riskiest executable, so the template's `smoke-image.sh` stops until `probe=` names the command that tries it, or says `none`. Its last line tells which checks ran.
 - [`../DOCKER.md`](../DOCKER.md) § Rules + Checklist.
 
 ## Automated verification

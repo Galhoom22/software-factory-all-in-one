@@ -78,4 +78,3 @@ Use the path to the kit you have open (repository root or vendored folder). Tool
 - **Single rulebook:** product `AGENTS.md` (+ `docs/AGENT_START.md`) remains the only full constitution. This pack teaches **how to drive Claude Code** so it obeys that rulebook.
 - Discovery pointer: Root `CLAUDE.md` → `@docs/AGENT_START.md` + `@AGENTS.md`.
 - Do not fork a second rulebook inside this pack.
-

@@ -28,7 +28,7 @@ Give the team honest evidence about quality: what was tested, how, what passed, 
 | Requirement → test traceability and results | Implementation feature files (verification matrix) |
 | Automated tests | Frontend and backend repositories |
 | Bug reports | Tracker, with steps, expected vs actual, evidence and severity |
-| Optional live-app agent plans | `docs/TESTSPRITE.md` and its plans |
+| Optional live-app agent tests | `docs/TESTSPRITE.md` (setup and commands) |
 
 ## Hand-offs
 

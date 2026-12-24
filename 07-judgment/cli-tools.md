@@ -77,7 +77,6 @@ Source checked 2026-12-21: [wrong-nebula/sculta](https://github.com/wrong-nebula
 
 ---
 
-
 ## Sources
 
 | Claim area | Official URL | Checked |
@@ -87,6 +86,7 @@ Source checked 2026-12-21: [wrong-nebula/sculta](https://github.com/wrong-nebula
 | SemVer for CLI versioning | https://semver.org/ | 2026-12-05 |
 
 ## Kit homes
+
 - [`packages.md`](packages.md) — when to consume a CLI package instead of DIY
 - [`library-publishing.md`](library-publishing.md) — when publishing the CLI / SDK
 - [`ci-hardening.md`](ci-hardening.md) · [`09-CI-CD.md`](../09-CI-CD.md)

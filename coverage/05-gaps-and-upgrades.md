@@ -1,6 +1,5 @@
 # Coverage — gaps, intentional exclusions, upgrade backlog
 
-
 **North star:** upgrades exist to ratchet toward [`EXCELLENCE.md`](../EXCELLENCE.md) — prefer closing ⚠️ / low-% rows over inventing parallel domains. One prompt never finishes the dream.
 Honest weak spots. **Intentional exclusions are not defects.** Upgrade only when professionalism rises for the *next* product.
 
@@ -8,8 +7,8 @@ Scoring of a gap uses the same rubric as [`README.md`](README.md): how covered t
 
 ---
 
+Recently closed: kit CLI + MCP + routing manifest / token budgets (v2.38.0, SF-56/57/58); everyday-word routing, the route for subjects without a guide, and `update --in-place` (v3.0.0, SF-64/65).
 
-Recently closed: kit CLI + MCP + routing manifest / token budgets (v2.38.0, SF-56/57/58).
 ## Intentional exclusions (do not “fix” by dumping product stuff here)
 
 | Topic | Factory % | Why excluded | Where it lives instead |
