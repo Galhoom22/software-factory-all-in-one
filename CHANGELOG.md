@@ -4,6 +4,26 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-12-25
+
+**The API client template is proved, not guessed.** Its generator reads a JSON Schema as the standard does, and the standard's own test suite checks that on every change. Seeded repositories stay green: `--update` does not touch the scripts that an API repository copied. When you take `generate-api-clients.mjs` again, it can refuse a `schema` that the older one took: write out what stands behind a `$ref`, name every field in `properties` where `unevaluatedProperties` stood, with `"additionalProperties": false` beside them (that word does not see the fields inside an `allOf`), and correct a word that it calls unknown. The message names the place and what to write.
+
+### Added
+
+- `scripts/prove-json-schema.mjs` and a job in Factory CI (SF-69): the generator runs on all 1,402 cases for JSON Schema 2020-12 of the official suite. It takes 605 good examples, refuses 379 wrong ones, and turns the other 418 away with a reason, because they use a word or a number that it does not compare.
+
+### Changed
+
+- `templates/implementation/scripts/generate-api-clients.mjs`: a word in a `schema` that it does not compare is refused with its place and what to write in its stead. Before, `$ref` to another file, `unevaluatedProperties`, `nullable` and misspelt words such as `requried` were passed over, so a wrong example went through. A word with a value of the wrong kind (`"minimum": "1"`, `"type": "strng"`) is refused too, because no client could read that description.
+- In a form with a `schema`, two fields for one place (`tags[]` beside `tags[0]`, `user` beside `user[name]`) are refused; one of the two was lost without a word.
+
+### Fixed
+
+- The generator refused correct examples: a text with a variable (`"{{orderId}}"`) beside a `pattern` or a `minLength`, a file to upload beside a length, and `-0` where the schema says `0`. Of a variable and of a file, it now compares only the type.
+- It refused a form with fields under IDs (`qty[42]`) beside an object, and it rounded long numbers of a form before it compared them.
+- Postman left out the body of a GET or a HEAD request; the collection now tells it to send that body. A number that no JSON reader can hold (`1e400`) is refused; it went out as `null`.
+- It accepted wrong ones: two fitting choices of `oneOf` when a field was called `format`, and a missing partner in `dependentRequired` whose name is empty.
+
 ## [4.0.0] - 2026-12-24
 
 **The gates stop guessing.** The two checks that ask "does CI really run this?" accept one plain shape of workflow and explain whatever they refuse. A product whose CI still has the template's steps stays green. It is a major version ([SF-16](DECISIONS.md#sf-16-releases-and-immutable-tags)) because `doctor` can turn red for a product that runs a gate in another shape. What to do after the update:
@@ -1496,7 +1516,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.0.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.1.0...HEAD
+[4.1.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.1.0
 [4.0.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.0.0
 [3.0.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v3.0.0
 [2.55.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v2.55.0

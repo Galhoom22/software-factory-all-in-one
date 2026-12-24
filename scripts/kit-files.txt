@@ -1,4 +1,4 @@
-887 files
+888 files
 027db69f4a003624 .gitattributes
 c3eb2115cbb34136 .github/ISSUE_TEMPLATE/bug.md
 49760e298f15c090 .github/ISSUE_TEMPLATE/config.yml
@@ -6,7 +6,7 @@ a5017fd5cb51d0c1 .github/ISSUE_TEMPLATE/enhancement.md
 46e82c18193f1fbc .github/ISSUE_TEMPLATE/question.md
 df6add37b583b0ba .github/dependabot.yml
 25e3ec276a4b9075 .github/pull_request_template.md
-b033bae6fb0ab4f4 .github/workflows/ci.yml
+38573ac5656a53a4 .github/workflows/ci.yml
 d57e70e0cc9faf81 .github/workflows/publish-npm.yml
 9a339d2edb91bec8 .gitignore
 f584bea8d13bc55e 00-USAGE.md
@@ -15,7 +15,7 @@ a9957e601ed7086d 01-STEPS.md
 3a130a9efa01a6d7 03-PROTOTYPE.md
 872b9559ff567f01 04-FEATURE_SDLC.md
 19765c1bbb9162bf 05-PROMPTS.md
-5e113f75b51eab55 06-LESSONS.md
+0f1537457b2c3129 06-LESSONS.md
 20af034acbd57553 07-judgment/README.md
 0d536dcb6fbca42c 07-judgment/adversarial-pr-review.md
 575e1b725bffda2e 07-judgment/agent-skills.md
@@ -80,14 +80,14 @@ e2feb0e8d6e281f1 07-judgment/session-secret-rotation.md
 f0a5ae9bc3d97e2a 09-CI-CD.md
 972630735c515142 AGENTS.md
 a944d57910d8db4b ARCHITECTURE.md
-dec65d3e80195082 CHANGELOG.md
+7f2d2419c006ab8c CHANGELOG.md
 8676f7ee926d854c CLAUDE.md
 9c5e5c8a5bf230ce CODE_OF_CONDUCT.md
-20511db735bc397e CONTRIBUTING.md
-ffb0b5868e29f1e2 DECISIONS.md
+9ce134f8a5eeded1 CONTRIBUTING.md
+13fbf52e794442ad DECISIONS.md
 7ef6a4c4c911b14e EXCELLENCE.md
 39cae980211dab9a LICENSE
-189b5ae4f66874f3 README.md
+fbbf0d345ddb7ec6 README.md
 d90f64c9f3cfd4b8 SECURITY.md
 9bd2f8323e431128 agents/README.md
 bff79997b470fd87 agents/_pack-template/README.md
@@ -212,7 +212,7 @@ fb64d987bb26c8b6 company/ux-ui-designer/playbook.md
 d588b1491e2a0c3e coverage/01-method-docs.md
 bc9a6e1fa31d2054 coverage/02-templates-docs.md
 74b54cdd4690d8d6 coverage/03-agents-ci-tooling.md
-92ead32320d079f6 coverage/04-workflows.md
+62b494531c3f1583 coverage/04-workflows.md
 b6673a3017b5fdfd coverage/05-gaps-and-upgrades.md
 a4ac7d3bf45301f5 coverage/06-technologies.md
 eb9f1af74c7f3b29 coverage/07-software-surfaces.md
@@ -280,8 +280,8 @@ b4272c3c6e41bd9e markets/europe/README.md
 e38525f8824faafa markets/united-states/README.md
 4dd4274511101402 mcp/README.md
 3a470c3a4aca0180 mcp/server.mjs
-195924ebecb89864 package.json
-be8c7c71829bb922 routing-manifest.json
+e5e244dfaef57608 package.json
+f2912aad1d6823cd routing-manifest.json
 f844a02cdfb4be77 scripts/build-manifest.mjs
 3c740188f64028d1 scripts/check-cli.mjs
 341f71f32f904838 scripts/check-content-integrity.mjs
@@ -291,7 +291,7 @@ a2610dc550ba0d11 scripts/check-originality.mjs
 b547c4879973604a scripts/check-playbook-freshness.mjs
 bcceff9b4b15f373 scripts/check-requirements-activation.mjs
 af684f8c657233a3 scripts/check-routing-manifest.mjs
-1bab3b06bc0e42fe scripts/check-seed.mjs
+b6ed82c18e7bebe9 scripts/check-seed.mjs
 ab69e1f8793bbec0 scripts/check-structure.mjs
 3e5e0db171ce912d scripts/check-token-budget.mjs
 299b99c755b6df10 scripts/forever-generic-denylist.json
@@ -299,7 +299,8 @@ ab69e1f8793bbec0 scripts/check-structure.mjs
 ---------------- scripts/kit-files.txt
 878c5d45823acce0 scripts/list-stale-pins.mjs
 da814a7531da79b0 scripts/originality-allowlist.json
-3d06bb0fe0932d3b scripts/published-files.txt
+8faa49defe11f1bf scripts/prove-json-schema.mjs
+faf5262bd8722789 scripts/published-files.txt
 e7f955020b222bdd scripts/release-notes.mjs
 15abf545502f6f1d scripts/release-npm.mjs
 423a610a1d9d4ef0 scripts/seed.mjs
@@ -801,7 +802,7 @@ e0c9390c208b6340 templates/docs/actors/Actor-01-CurrentActor/README.md
 8a6de3acdcdbb00b templates/docs/actors/Actor-01-CurrentActor/flow.md
 d1e7bd81062d6c60 templates/docs/actors/Actor-01-CurrentActor/screens.md
 f8c473aa297f0534 templates/docs/actors/README.md
-4caaae6448f9ac8b templates/docs/api-clients/README.md
+b971a91741f9ae30 templates/docs/api-clients/README.md
 ed42603100a3b3f9 templates/docs/api-clients/apidog/README.md
 a4b453c3f61c3e03 templates/docs/api-clients/apidog/environment.template.env
 6fd720a525619b82 templates/docs/api-clients/insomnia/README.md
@@ -867,7 +868,7 @@ a80edbd5885f8c70 templates/implementation/github-actions/deploy-production.yml
 2bca21220c01a0f0 templates/implementation/github-actions/review-failover-publish.yml
 c9b70f70c08c41cf templates/implementation/github-actions/review-failover.yml
 193658efc71194c8 templates/implementation/scripts/check-api-clients.mjs
-92cc56ef1ab68a15 templates/implementation/scripts/generate-api-clients.mjs
+946befc852c773ce templates/implementation/scripts/generate-api-clients.mjs
 4e716700d0c784e3 templates/implementation/scripts/prove-test.mjs
 945de6f92f4e3b5f templates/implementation/scripts/review-failover.mjs
 688fa9ed77bbfd4e templates/implementation/scripts/review-failover.test.mjs

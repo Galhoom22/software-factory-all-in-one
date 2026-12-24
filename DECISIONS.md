@@ -72,6 +72,7 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 | SF-62 | Ideas come in, expression stays original, and a gate proves it | Accepted |
 | SF-63 | Existing code is evidence, not authority, and an audit never fixes | Accepted |
 | SF-64 | Routing is measured in the words people use, and a weak match says so | Accepted |
+| SF-69 | A template that reads a standard is proved with the standard's own tests | Accepted |
 | SF-68 | A gate that judges another tool's file accepts a few plain shapes and refuses the rest | Accepted |
 | SF-67 | The owner agrees once before an agent posts on the public factory | Accepted |
 | SF-66 | A handed-over source folder is deleted only when it is proved to be a copy | Accepted |
@@ -485,6 +486,16 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** Ship a zero-dependency stdio MCP server at `mcp/server.mjs` with tools `factory_route_task`, `factory_get_guide` and `factory_check_gate`. Config snippets live in harness packs. The server is optional; `ARCHITECTURE.md` remains the text router when MCP is off.
 - **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
 - **Related:** SF-03, SF-27, SF-56, SF-58.
+
+### SF-69 A template that reads a standard is proved with the standard's own tests
+
+- **Date:** 2026-12-25
+- **Status:** Accepted
+- **Context:** The API client template compares each example request with the JSON Schema beside it. Four independent audits each found another case that it read wrongly, and each repair added a case. Tried on the official JSON Schema suite, it passed over many words without saying so: an example that broke `$ref` or `unevaluatedProperties` went through.
+- **Decision:** The generator compares every word that limits a value and refuses any other word with its reason (the rule of SF-68). It decides in three ways: fits, breaks, or cannot be known from the inventory (a file, a variable, a form field that reads as two kinds), and refuses only a certain break. `scripts/prove-json-schema.mjs` runs it on every 2020-12 case of the official suite, in Factory CI, on a pinned commit. When the kit reads another standard that has an official suite, it is proved the same way.
+- **Rejected:** a validator as a dependency (an API repository in PHP, Go or Python would need an npm install before its gate, and forms and variables would still need code of their own), and comparing fewer words (a renamed field inside a `oneOf` would go through again).
+- **Consequences:** ✅ The standard's own cases decide what is right, no longer the next audit. ❌ A schema has to be written out, without references, and a recursive one stops at `{}`.
+- **Related:** SF-42, SF-68.
 
 ### SF-68 A gate that judges another tool's file accepts a few plain shapes and refuses the rest
 
