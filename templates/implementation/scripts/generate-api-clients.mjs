@@ -12,7 +12,6 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { isDeepStrictEqual } from "node:util";
 
 const clients = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "docs", "api-clients");
 const fail = (msg) => {
@@ -26,7 +25,7 @@ if (option !== undefined && (option !== "--out" || target === clients || more.le
 let inventory;
 try {
   inventory = JSON.parse(fs.readFileSync(path.join(clients, "inventory.json"), "utf8"), (name, value) => {
-    if (Number.isInteger(value) && !Number.isSafeInteger(value)) throw new Error(`${name} is about ${value}, a number with more digits than JSON readers keep, so another one would go out; write it as a text`);
+    if (value === Infinity || value === -Infinity || (Number.isInteger(value) && !Number.isSafeInteger(value))) throw new Error(`${name} is about ${value}, a number with more digits than JSON readers keep, so another one would go out; write it as a text`);
     return value;
   });
 } catch (err) {
@@ -67,122 +66,6 @@ for (const f of folders) {
 const names = folders.map((f) => f.name);
 if (names.some((name, i) => !isText(name) || names.indexOf(name) !== i)) fail("every folder needs a name of its own");
 if (!folders.some((f) => f.requests?.length)) fail("the inventory lists no request (folders[].requests[])");
-const kindOf = (value) => (value === null ? "null" : Array.isArray(value) ? "array" : typeof value);
-/** Counted in whole steps: as a division, 1000000.19 / 0.01 leaves a rest that is not there. */
-function isMultiple(value, step) {
-  const [a, b] = [value, step].map((number) => {
-    const [digits, exponent = 0] = String(number).split("e");
-    const [whole, fraction = ""] = digits.split(".");
-    return { units: BigInt(whole + fraction), places: fraction.length - Number(exponent) };
-  });
-  const places = Math.max(a.places, b.places);
-  const inUnits = ({ units, places: own }) => units * 10n ** BigInt(places - own);
-  return inUnits(a) % inUnits(b) === 0n;
-}
-/** What a schema says of one kind of value; it says nothing of another kind. */
-const LIMITS = {
-  minimum: ["number", (v, limit) => v >= limit],
-  maximum: ["number", (v, limit) => v <= limit],
-  exclusiveMinimum: ["number", (v, limit) => v > limit],
-  exclusiveMaximum: ["number", (v, limit) => v < limit],
-  minLength: ["string", (v, limit) => [...v].length >= limit],
-  maxLength: ["string", (v, limit) => [...v].length <= limit],
-  pattern: ["string", (v, pattern) => new RegExp(pattern, "u").test(v)],
-  minItems: ["array", (v, limit) => v.length >= limit],
-  maxItems: ["array", (v, limit) => v.length <= limit],
-  uniqueItems: ["array", (v, wanted) => !wanted || v.every((item, i) => v.findIndex((other) => isDeepStrictEqual(other, item)) === i)],
-  multipleOf: ["number", isMultiple],
-  minProperties: ["object", (v, limit) => Object.keys(v).length >= limit],
-  maxProperties: ["object", (v, limit) => Object.keys(v).length <= limit],
-};
-/** A form sends text, so 5 and "5" are the same there: each field is whatever its schema can read it as. */
-class Field {
-  constructor(value) {
-    this.readings = [value, String(value), /^(?:true|false|-?(?:0|[1-9]\d*)(?:\.\d+)?)$/.test(value) ? JSON.parse(value) : value];
-  }
-}
-/** The words that are not compared. What holds as far as it was read may still break one of them. */
-const UNREAD = /"(?:format|\$ref|\$dynamicRef|unevaluated\w+)":/;
-/** True only when nothing is left open: no word unread, and no field of a form that fits in one reading only. */
-function surelyFits(value, schema) {
-  return !UNREAD.test(JSON.stringify(schema)) && [0, 1, 2].every((i) => !misfit(readAs(value, i), schema, ""));
-}
-/** The value with every field of a form in one of its three readings. */
-function readAs(value, i) {
-  if (value instanceof Field) return value.readings[i];
-  if (Array.isArray(value)) return value.map((item) => readAs(item, i));
-  return isMap(value) ? Object.fromEntries(Object.entries(value).map(([name, item]) => [name, readAs(item, i)])) : value;
-}
-/** The names of the fields that a schema has or requires, at any depth. */
-function namesIn(schema) {
-  if (schema === null || typeof schema !== "object") return [];
-  const own = isMap(schema) ? [...Object.keys(isMap(schema.properties) ? schema.properties : {}), ...(Array.isArray(schema.required) ? schema.required : [])] : [];
-  return [...own, ...Object.values(schema).flatMap(namesIn)];
-}
-/** A form as the server reads it: "tags[]" and "tags[0]" are elements of a list, "user[name]" is a field of an object. A name that the schema writes with its brackets stays whole. */
-function fieldsOf(form, schema) {
-  const written = namesIn(schema);
-  const root = {};
-  for (const [name, value] of Object.entries(form)) {
-    const isWhole = written.includes(name) || !/^[^[\]]+(?:\[[^[\]]*\])+$/.test(name);
-    const steps = isWhole ? [name] : name.split("[").map((step) => step.replace(/\]$/, ""));
-    let at = root;
-    for (const [i, step] of steps.entries()) {
-      const key = step || String(Object.keys(at).length);
-      if (i === steps.length - 1) at[key] = new Field(value);
-      else at = Object.hasOwn(at, key) && !(at[key] instanceof Field) ? at[key] : (at[key] = {});
-    }
-  }
-  const withLists = (part) => {
-    if (part instanceof Field) return part;
-    const inside = Object.entries(part).map(([key, item]) => [key, withLists(item)]);
-    return inside.every(([key]) => /^\d+$/.test(key)) ? inside.map(([, item]) => item) : Object.fromEntries(inside);
-  };
-  return Object.fromEntries(Object.entries(root).map(([name, part]) => [name, withLists(part)]));
-}
-const listOf = (value) => [value ?? []].flat();
-/** The first place where an example breaks the schema written for it, or "". Formats and references stay with the tests of the API. */
-function misfit(value, schema, at) {
-  if (schema === false) return `${at} is not in the schema`;
-  if (!isMap(schema)) return "";
-  if (value instanceof Field) {
-    const found = value.readings.map((reading) => misfit(reading, schema, at));
-    return found.includes("") ? "" : found[0];
-  }
-  const kind = kindOf(value);
-  const types = listOf(schema.type);
-  if (types.length && !types.some((type) => type === kind || (type === "integer" && Number.isInteger(value)))) return `${at} is of type ${kind}, but the schema says ${types.join(" or ")}`;
-  const isSame = (other) => [0, 1, 2].some((i) => isDeepStrictEqual(other, readAs(value, i)));
-  if ((schema.enum && !listOf(schema.enum).some(isSame)) || (Object.hasOwn(schema, "const") && !isSame(schema.const))) return `${at} is none of the values in the schema`;
-  const broken = Object.entries(LIMITS).find(([word, [of, holds]]) => schema[word] !== undefined && of === kind && !holds(value, schema[word]));
-  if (broken) return `${at} breaks ${broken[0]} ${schema[broken[0]]} of the schema`;
-  if (["anyOf", "oneOf"].some((word) => schema[word] && !listOf(schema[word]).some((choice) => !misfit(value, choice, at)))) return `${at} fits none of the choices in the schema`;
-  if (listOf(schema.oneOf).filter((choice) => surelyFits(value, choice)).length > 1) return `${at} fits more than one choice of oneOf in the schema`;
-  if (schema.not !== undefined && surelyFits(value, schema.not)) return `${at} is what the schema rules out with "not"`;
-  const inside = listOf(schema.allOf).map((part) => [value, part, at]);
-  if (schema.if !== undefined) {
-    if (misfit(value, schema.if, at)) inside.push([value, schema.else, at]);
-    else if (surelyFits(value, schema.if)) inside.push([value, schema.then, at]);
-  }
-  if (kind === "array") {
-    const { prefixItems = [], items, contains, minContains = 1, maxContains = Infinity } = schema;
-    inside.push(...value.map((item, i) => [item, i < prefixItems.length ? prefixItems[i] : items, `${at}[${i}]`]));
-    if (contains !== undefined && (value.filter((item) => !misfit(item, contains, at)).length < minContains || value.filter((item) => surelyFits(item, contains)).length > maxContains)) return `${at} breaks contains of the schema`;
-  }
-  if (kind === "object") {
-    const absent = listOf(schema.required).find((name) => !Object.hasOwn(value, name));
-    if (absent !== undefined) return `${at} has no "${absent}", which the schema requires`;
-    const { properties = {}, patternProperties = {}, additionalProperties, propertyNames, dependentRequired = {}, dependentSchemas = {} } = schema;
-    for (const [name, item] of Object.entries(value)) {
-      const says = [...(Object.hasOwn(properties, name) ? [properties[name]] : []), ...Object.entries(patternProperties).filter(([pattern]) => new RegExp(pattern, "u").test(name)).map(([, part]) => part)];
-      inside.push(...(says.length ? says : [additionalProperties]).map((part) => [item, part, `${at}.${name}`]), [name, propertyNames, `the name ${at}.${name}`]);
-      const partner = Object.hasOwn(dependentRequired, name) && listOf(dependentRequired[name]).find((other) => !Object.hasOwn(value, other));
-      if (partner) return `${at} has "${name}" without "${partner}", which the schema requires beside it`;
-      if (Object.hasOwn(dependentSchemas, name)) inside.push([value, dependentSchemas[name], at]);
-    }
-  }
-  return inside.map((part) => misfit(...part)).find(Boolean) ?? "";
-}
 
 const seen = new Set();
 const shapes = new Map();
@@ -210,14 +93,6 @@ for (const folder of folders) {
     if (r.schema !== undefined) {
       if (!isMap(r.schema)) fail(`${key}: schema is a JSON Schema object`);
       if (r.body === undefined && !r.form) fail(`${key}: schema describes a body or a form, and this request has none`);
-      if (/"\$ref":"#/.test(JSON.stringify(r.schema))) fail(`${key}: "$ref" leads to a part that openapi.json does not have; write the schema out`);
-      let problem;
-      try {
-        problem = r.body !== undefined ? misfit(r.body, r.schema, "body") : misfit(fieldsOf(r.form, r.schema), r.schema, "form");
-      } catch (err) {
-        problem = `the schema cannot be read (${err.message})`;
-      }
-      if (problem) fail(`${key}: ${problem}. The example and the schema describe the same request, so correct the wrong one`);
     }
     const headers = Object.keys(r.headers ?? {}).map((name) => name.toLowerCase());
     if (headers.some((name, i) => !/^[!#$%&'*+.^_`|~\w-]+$/.test(name) || headers.indexOf(name) !== i)) fail(`${key}: a header has a name without spaces, and stands there once`);
@@ -274,6 +149,274 @@ const ids = [...variableNames.values()].sort();
 const attempts = [...operationIds.keys()].flatMap((r) => attemptOf(r) ?? []).sort();
 const variables = { baseUrl, ...(auth === "cookie-session" && { frontendUrl }), ...(auth === "bearer" && { token: "" }), ...Object.fromEntries([...ids, ...attempts].map((name) => [name, ""])) };
 const isVariable = (name) => Object.hasOwn(variables, name);
+/** Counted in whole steps: as a division, 1000000.19 / 0.01 leaves a rest that is not there. */
+function isMultiple(value, step) {
+  const [a, b] = [value, step].map((number) => {
+    const [digits, exponent = 0] = String(number).split("e");
+    const [whole, fraction = ""] = digits.split(".");
+    return { units: BigInt(whole + fraction), places: fraction.length - Number(exponent) };
+  });
+  const places = Math.max(a.places, b.places);
+  const inUnits = ({ units, places: own }) => units * 10n ** BigInt(places - own);
+  return inUnits(a) % inUnits(b) === 0n;
+}
+/** What a schema says of one kind of value; it says nothing of another kind. */
+const LIMITS = {
+  minimum: ["number", (v, limit) => v >= limit],
+  maximum: ["number", (v, limit) => v <= limit],
+  exclusiveMinimum: ["number", (v, limit) => v > limit],
+  exclusiveMaximum: ["number", (v, limit) => v < limit],
+  multipleOf: ["number", isMultiple],
+  minLength: ["string", (v, limit) => [...v].length >= limit],
+  maxLength: ["string", (v, limit) => [...v].length <= limit],
+  pattern: ["string", (v, pattern) => new RegExp(pattern, "u").test(v)],
+  minItems: ["array", (v, limit) => v.length >= limit],
+  maxItems: ["array", (v, limit) => v.length <= limit],
+  minProperties: ["object", (v, limit) => Object.keys(v).length >= limit],
+  maxProperties: ["object", (v, limit) => Object.keys(v).length <= limit],
+};
+/** The words that hold schemas: one, a list of them, or one for each name. */
+const HOLDS = {
+  one: ["items", "contains", "additionalProperties", "propertyNames", "not", "if", "then", "else", "contentSchema"],
+  list: ["allOf", "anyOf", "oneOf", "prefixItems"],
+  named: ["properties", "patternProperties", "dependentSchemas"],
+};
+const isPattern = (value) => {
+  try {
+    return typeof value === "string" && Boolean(new RegExp(value, "u"));
+  } catch {
+    return false;
+  }
+};
+const areNames = (value) => Array.isArray(value) && value.every((name, i) => typeof name === "string" && value.indexOf(name) === i);
+const areTypes = (value) => areNames(value) && value.length > 0 && value.every((type) => ["null", "boolean", "object", "array", "number", "integer", "string"].includes(type));
+const isCount = [(value) => Number.isInteger(value) && value >= 0, "a whole number from 0"];
+const isNumber = [(value) => typeof value === "number", "a number"];
+/** Every word that is compared, with the values it takes. */
+const WORDS = {
+  type: [(value) => areTypes([value].flat()), "a type of JSON Schema or a list of them"],
+  enum: [Array.isArray, "a list"],
+  const: [() => true],
+  required: [areNames, "a list of names, each once"],
+  dependentRequired: [(value) => isMap(value) && Object.values(value).every(areNames), "a list of names for each name"],
+  uniqueItems: [(value) => typeof value === "boolean", "true or false"],
+  pattern: [isPattern, 'a regular expression that JavaScript reads with its flag "u", where signs such as "-" and "@" take no backslash'],
+  multipleOf: [(value) => typeof value === "number" && value > 0, "a number above 0"],
+  ...Object.fromEntries(["minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum"].map((word) => [word, isNumber])),
+  ...Object.fromEntries(["minLength", "maxLength", "minItems", "maxItems", "minProperties", "maxProperties", "minContains", "maxContains"].map((word) => [word, isCount])),
+  ...Object.fromEntries(HOLDS.one.map((word) => [word, [() => true]])),
+  ...Object.fromEntries(HOLDS.list.map((word) => [word, [(value) => Array.isArray(value) && value.length > 0, "a list with at least one schema"]])),
+  ...Object.fromEntries(HOLDS.named.map((word) => [word, [isMap, "a schema for each name"]])),
+  patternProperties: [(value) => isMap(value) && Object.keys(value).every(isPattern), "a schema for each regular expression"],
+};
+/** The words that limit nothing. "format" is one in JSON Schema 2020-12 too, but it can tell two choices apart, so judge() leaves it open. */
+const NOTES = {
+  ...Object.fromEntries(["title", "description", "$comment", "format", "contentEncoding", "contentMediaType"].map((word) => [word, [(value) => typeof value === "string", "a text"]])),
+  ...Object.fromEntries(["deprecated", "readOnly", "writeOnly"].map((word) => [word, [(value) => typeof value === "boolean", "true or false"]])),
+  ...Object.fromEntries(["discriminator", "externalDocs", "xml"].map((word) => [word, [isMap, "an object of OpenAPI"]])),
+  ...Object.fromEntries(["default", "example"].map((word) => [word, [() => true]])),
+  examples: [Array.isArray, "a list"],
+};
+const DIALECT = "https://json-schema.org/draft/2020-12/schema";
+const INSTEAD = [
+  [/^(?:\$(?:ref|id|anchor|defs|dynamic\w+|recursive\w+)|definitions)$/, "write out the part that it stands for, because it would lead nowhere in openapi.json"],
+  [/^unevaluated/, 'name every field in "properties" and say "additionalProperties": false beside them, or for a list "items": false beside "prefixItems"'],
+  [/^dependencies$/, 'its names today are "dependentRequired" and "dependentSchemas"'],
+  [/^additionalItems$/, 'its name today is "items", beside "prefixItems"'],
+  [/^nullable$/, 'OpenAPI 3.1 says it with "type": ["string", "null"]'],
+  [/^\$schema$/, `the schema is of ${DIALECT}`],
+];
+/** Every schema right inside this one, with its place. */
+const partsOf = (schema) =>
+  Object.entries(isMap(schema) ? schema : {}).flatMap(([word, value]) => {
+    if (HOLDS.one.includes(word)) return [[word, value]];
+    return HOLDS.list.includes(word) || HOLDS.named.includes(word) ? Object.entries(value).map(([name, part]) => [`${word}.${name}`, part]) : [];
+  });
+/** The first word that cannot be compared as it stands, or "". A word that is passed over would let a wrong example through, and a misspelt one too. */
+function unreadable(schema, at = "schema") {
+  if (typeof schema === "boolean") return "";
+  if (!isMap(schema)) return `${at} is an object, true or false, not ${JSON.stringify(schema)}`;
+  for (const [word, value] of Object.entries(schema)) {
+    if (word.startsWith("x-") || (word === "$schema" && value === DIALECT)) continue;
+    const known = [WORDS, NOTES].find((words) => Object.hasOwn(words, word));
+    if (!known) return `${at} has the word "${word}", which is not compared: ${INSTEAD.find(([like]) => like.test(word))?.[1] ?? `the words are ${Object.keys(WORDS).join(", ")}, and for people ${Object.keys(NOTES).join(", ")} and names with "x-" in front`}`;
+    const [holds, wants] = known[word];
+    if (!holds(value)) return `${at}.${word} is ${wants}, not ${JSON.stringify(value)}`;
+  }
+  return partsOf(schema).map(([place, part]) => unreadable(part, `${at}.${place}`)).find(Boolean) ?? "";
+}
+
+/** A value of which only the kind is known: a file to upload, or a text with a variable in it. */
+class Unknown {
+  constructor(kind) {
+    this.kind = kind;
+  }
+}
+/** What a server may read in more than one way; the text stands there when it is known. */
+class Field {
+  constructor(readings, text) {
+    this.readings = readings;
+    this.text = text;
+  }
+}
+const kindOf = (value) => (value instanceof Unknown ? value.kind : value === null ? "null" : Array.isArray(value) ? "array" : typeof value === "bigint" ? "number" : typeof value);
+const withVariables = (text, value) => text.replace(/\{\{([\w-]+)\}\}/g, (all, name) => (isVariable(name) ? value : all));
+const hasVariable = (text) => withVariables(text, "") !== text;
+const SPELT = /^(?:true|false|-?(?:0|[1-9]\d*)(?:\.\d+)?)$/;
+/** A form sends text, so 5 and "5" are the same there: a field is whatever its schema can read it as. */
+function fieldOf(value) {
+  if (isFile(value)) return new Unknown("string");
+  const text = String(value);
+  if (hasVariable(text)) {
+    const isAlone = withVariables(text, "") === "";
+    const mayBeNumber = isAlone || ["", "1", ".1"].some((value) => SPELT.test(withVariables(text, value)));
+    return new Field(["string", ...(mayBeNumber ? ["number"] : []), ...(isAlone ? ["boolean"] : [])].map((kind) => new Unknown(kind)));
+  }
+  const read = SPELT.test(text) ? JSON.parse(text) : text;
+  // A server may read more digits than a number keeps here.
+  return new Field([value, text, /^-?\d+$/.test(text) && Number.isInteger(read) && !Number.isSafeInteger(read) ? BigInt(text) : read], text);
+}
+/** A body with every text open that holds a variable, because its value stands in the environment. */
+function bodyOf(value) {
+  if (typeof value === "string") return hasVariable(value) ? new Unknown("string") : value;
+  if (Array.isArray(value)) return value.map(bodyOf);
+  return isMap(value) ? Object.fromEntries(Object.entries(value).map(([name, item]) => [name, bodyOf(item)])) : value;
+}
+/** The names of the fields that a schema has or requires, at any depth. */
+const namesIn = (schema) => [...Object.keys(schema.properties ?? {}), ...(schema.required ?? []), ...partsOf(schema).flatMap(([, part]) => namesIn(part))];
+/** A form as the server reads it: "tags[]" and "tags[0]" are elements of a list, "user[name]" is a field of an object. A name that the schema writes with its brackets stays whole. */
+function fieldsOf(form, schema) {
+  const written = namesIn(schema);
+  const isIndex = (key) => /^\d+$/.test(key);
+  const root = new Map();
+  for (const [name, value] of Object.entries(form)) {
+    const isWhole = written.includes(name) || !/^[^[\]]+(?:\[[^[\]]*\])+$/.test(name);
+    const steps = isWhole ? [name] : name.split("[").map((step) => step.replace(/\]$/, ""));
+    let at = root;
+    for (const [i, step] of steps.entries()) {
+      const key = step || String(Math.max(-1, ...[...at.keys()].filter(isIndex).map(Number)) + 1);
+      const isLast = i === steps.length - 1;
+      if (at.has(key) && (isLast || !(at.get(key) instanceof Map))) throw new Error(`the form fills the place of "${name}" twice, and a server keeps one of the two`);
+      if (isLast) at.set(key, fieldOf(value));
+      else at = at.get(key) ?? at.set(key, new Map()).get(key);
+    }
+  }
+  const plain = (part, isRoot) => {
+    if (!(part instanceof Map)) return part;
+    const named = Object.fromEntries([...part].map(([key, item]) => [key, plain(item)]));
+    if (isRoot || ![...part.keys()].every(isIndex)) return named;
+    const list = [...part].sort(([a], [b]) => a - b).map(([key]) => named[key]);
+    return list.every((_, i) => part.has(String(i))) ? list : new Field([list, named]); // with a gap, the numbers may be the IDs of things
+  };
+  return plain(root, true);
+}
+
+/** A verdict is "" for "fits", the reason for "breaks", and OPEN where the inventory does not tell. Only a certain break is refused. */
+const OPEN = null;
+const together = (verdicts) => verdicts.find(Boolean) ?? (verdicts.includes(OPEN) ? OPEN : "");
+/** true, false, or OPEN where a form or a variable leaves it open. */
+function isSame(a, b) {
+  if (b instanceof Field || b instanceof Unknown) [a, b] = [b, a];
+  if (a instanceof Field) {
+    if (b instanceof Field && a.text !== undefined && a.text === b.text) return true;
+    if (b instanceof Field) return a.readings.every((one) => b.readings.every((other) => isSame(one, other) === false)) ? false : OPEN;
+    const found = a.readings.map((reading) => isSame(reading, b));
+    return found.every((same) => same === found[0]) ? found[0] : OPEN;
+  }
+  if (a instanceof Unknown) return kindOf(a) === kindOf(b) ? OPEN : false;
+  if (kindOf(a) !== kindOf(b) || a === null || typeof a !== "object") return a === b;
+  const names = Object.keys(a);
+  if (names.length !== Object.keys(b).length || !names.every((name) => Object.hasOwn(b, name))) return false;
+  const found = names.map((name) => isSame(a[name], b[name]));
+  return found.includes(false) ? false : found.includes(OPEN) ? OPEN : true;
+}
+/** Whether an example fits the schema written for it, by the rules of JSON Schema 2020-12. unreadable() has let the schema through. */
+function judge(value, schema, at) {
+  if (schema === false) return `${at} is not in the schema`;
+  if (schema === true || schema === undefined) return "";
+  if (value instanceof Field) {
+    const found = value.readings.map((reading) => judge(reading, schema, at));
+    // Of the reasons, the one about the content says more than the one about the kind.
+    return found.every(Boolean) ? (found.find((reason) => !reason.startsWith(`${at} is of type`)) ?? found[0]) : together(found.map((verdict) => (verdict ? OPEN : verdict)));
+  }
+  const kind = kindOf(value);
+  const isOpen = value instanceof Unknown;
+  const verdicts = [schema.format === undefined ? "" : OPEN];
+  const say = (isBroken, reason) => verdicts.push(isBroken ? `${at} ${reason}` : "");
+  const types = [schema.type ?? []].flat();
+  const isWhole = kind === "number" && !types.includes(kind) && types.includes("integer");
+  if (isWhole && isOpen) verdicts.push(OPEN);
+  else say(types.length && !types.includes(kind) && !(isWhole && (typeof value === "bigint" || Number.isInteger(value))), `is of type ${kind}, but the schema says ${types.join(" or ")}`);
+  for (const choices of [schema.enum, Object.hasOwn(schema, "const") ? [schema.const] : undefined].filter(Boolean)) {
+    const found = choices.map((choice) => isSame(value, choice));
+    if (!found.includes(true) && found.includes(OPEN)) verdicts.push(OPEN);
+    else say(!found.includes(true), "is none of the values in the schema");
+  }
+  for (const [word, [of, holds]] of Object.entries(LIMITS)) {
+    if (schema[word] === undefined || of !== kind) continue;
+    if (isOpen) verdicts.push(OPEN);
+    else say(!holds(value, schema[word]), `breaks ${word} ${schema[word]} of the schema`);
+  }
+  const { allOf = [], anyOf, oneOf, not } = schema;
+  verdicts.push(...allOf.map((part) => judge(value, part, at)));
+  for (const choices of [anyOf, oneOf].filter(Boolean)) {
+    const found = choices.map((choice) => judge(value, choice, at));
+    const fitting = found.filter((verdict) => verdict === "").length;
+    if (found.every(Boolean)) say(true, "fits none of the choices in the schema");
+    else if (choices === oneOf && fitting > 1) say(true, "fits more than one choice of oneOf in the schema");
+    else verdicts.push(fitting && (choices === anyOf || !found.includes(OPEN)) ? "" : OPEN);
+  }
+  if (not !== undefined) {
+    const verdict = judge(value, not, at);
+    if (verdict === OPEN) verdicts.push(OPEN);
+    else say(verdict === "", 'is what the schema rules out with "not"');
+  }
+  if (schema.if !== undefined) {
+    const condition = judge(value, schema.if, at);
+    const [yes, no] = [schema.then, schema.else].map((branch) => judge(value, branch, at));
+    verdicts.push(condition ? no : condition === "" ? yes : yes === no || (yes && no) ? yes : OPEN);
+  }
+  if (kind === "array") {
+    const { prefixItems = [], items, contains, minContains = 1, maxContains = Infinity, uniqueItems } = schema;
+    verdicts.push(...value.map((item, i) => judge(item, i < prefixItems.length ? prefixItems[i] : items, `${at}[${i}]`)));
+    if (uniqueItems) {
+      const pairs = value.flatMap((item, i) => value.slice(0, i).map((other) => isSame(item, other)));
+      if (!pairs.includes(true) && pairs.includes(OPEN)) verdicts.push(OPEN);
+      else say(pairs.includes(true), "breaks uniqueItems of the schema");
+    }
+    if (contains !== undefined) {
+      const found = value.map((item) => judge(item, contains, at));
+      const sure = found.filter((verdict) => verdict === "").length;
+      const possible = found.filter((verdict) => !verdict).length;
+      if (possible < minContains || sure > maxContains) say(true, "breaks contains of the schema");
+      else verdicts.push(sure >= minContains && possible <= maxContains ? "" : OPEN);
+    }
+  }
+  if (kind === "object") {
+    const { required = [], properties = {}, patternProperties = {}, additionalProperties, propertyNames, dependentRequired = {}, dependentSchemas = {} } = schema;
+    for (const name of required) say(!Object.hasOwn(value, name), `has no "${name}", which the schema requires`);
+    for (const [name, item] of Object.entries(value)) {
+      const says = [...(Object.hasOwn(properties, name) ? [properties[name]] : []), ...Object.entries(patternProperties).filter(([pattern]) => new RegExp(pattern, "u").test(name)).map(([, part]) => part)];
+      verdicts.push(...(says.length ? says : [additionalProperties]).map((part) => judge(item, part, `${at}.${name}`)), judge(name, propertyNames, `the name ${at}.${name}`));
+      for (const partner of Object.hasOwn(dependentRequired, name) ? dependentRequired[name] : []) say(!Object.hasOwn(value, partner), `has "${name}" without "${partner}", which the schema requires beside it`);
+      if (Object.hasOwn(dependentSchemas, name)) verdicts.push(judge(value, dependentSchemas[name], at));
+    }
+  }
+  return together(verdicts);
+}
+for (const r of folders.flatMap((folder) => folder.requests ?? []).filter((request) => request.schema !== undefined)) {
+  const key = `${r.method} ${r.path}`;
+  const unread = unreadable(r.schema);
+  if (unread) fail(`${key}: ${unread}`);
+  let problem;
+  try {
+    problem = r.body !== undefined ? judge(bodyOf(r.body), r.schema, "body") : judge(fieldsOf(r.form, r.schema), r.schema, "form");
+  } catch (err) {
+    fail(`${key}: ${err.message}`);
+  }
+  if (problem) fail(`${key}: ${problem}. The example and the schema describe the same request, so correct the wrong one`);
+}
+
 const inPostman = (name) => `{{${name}}}`;
 const inInsomnia = (name) => `{{ _.${name} }}`;
 /** "{{orderId}}" in a value is the variable of that name; every other text arrives as it stands. Insomnia reads "{{", "{%" and "{#" as its own signs, so they are quoted for it: "{%" whole, or it would read the result once more, and the others brace by brace, or "{# … #}" would vanish as a comment. */
@@ -396,6 +539,7 @@ const postmanBody = (r) => {
   const mode = isUpload(r) ? "formdata" : "urlencoded";
   return { mode, [mode]: Object.entries(r.form).map(([key, value]) => (isFile(value) ? { key, type: "file", src: [] } : { key, value: String(value), type: "text" })) };
 };
+const prunesBody = (r) => ["GET", "HEAD"].includes(r.method) && Boolean(postmanBody(r));
 const postman = {
   info: { _postman_id: uuid(title, "collection"), name: title, description: openapi.info.description, schema: "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
   ...(auth === "bearer" && { auth: { type: "bearer", bearer: [{ key: "token", value: inPostman("token"), type: "string" }] } }),
@@ -411,7 +555,8 @@ const postman = {
       return {
         name: r.name,
         ...(event.length && { event }),
-        ...(r.webhook && { protocolProfileBehavior: { disableCookies: true } }), // a provider has no session
+        // A provider has no session, and Postman leaves out the body of these two methods unless it is told not to.
+        ...((r.webhook || prunesBody(r)) && { protocolProfileBehavior: { ...(r.webhook && { disableCookies: true }), ...(prunesBody(r) && { disableBodyPruning: true }) } }),
         request: {
           method: r.method,
           ...(auth === "bearer" && !withToken(r) && { auth: { type: "noauth" } }),

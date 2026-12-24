@@ -58,6 +58,30 @@ jobs:
       - name: Structure (packs, judgment index, README facts)
         run: node scripts/check-structure.mjs
 
+  # The request generator reads JSON Schemas; the official suite says whether it reads them right.
+  json-schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: kit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          repository: json-schema-org/JSON-Schema-Test-Suite
+          ref: 5010d028b8ad1ae1cce4ee85e495730cd38f374a # main on 2026-12-21
+          path: suite
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+
+      - name: The API client generator against the official JSON Schema suite (SF-69)
+        run: node kit/scripts/prove-json-schema.mjs suite
+
   # People run the npx commands on Windows too, and package.json promises Node 20.12.
   commands-on-windows:
     runs-on: windows-latest

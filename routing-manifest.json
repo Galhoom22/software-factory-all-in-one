@@ -329,7 +329,7 @@
         "again",
         "06"
       ],
-      "token_estimate": 20288,
+      "token_estimate": 20430,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "02-DELIVERY.md",

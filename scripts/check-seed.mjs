@@ -687,8 +687,30 @@ fs.writeFileSync(path.join(out, "postman/api.postman_collection.json"), JSON.str
     ["a form with both of two choices", /form fits more than one choice of oneOf/, { form: { email: "a@example.com", phone: "1" }, schema: { oneOf: [{ required: ["email"] }, { required: ["phone"] }] } }],
     ["a part of allOf", /body has no "id"/, { body: {}, schema: { allOf: [{ type: "object" }, order] } }],
     ["a field of a form", /form\.id is of type string/, { form: { id: "one" }, schema: order }],
-    ["a pattern that is none", /the schema cannot be read/, { body: "a", schema: { type: "string", pattern: "(" } }],
-    ["a reference to nothing", /"\$ref" leads to a part/, { body: {}, schema: { $ref: "#/components/schemas/Order" } }],
+    ["a pattern that is none", /schema\.pattern is a regular expression/, { body: "a", schema: { type: "string", pattern: "(" } }],
+    ["a reference to nothing", /schema has the word "\$ref", which is not compared: write out/, { body: {}, schema: { $ref: "#/components/schemas/Order" } }],
+    ["a reference deep inside a schema", /schema\.properties\.a\.anyOf\.1 has the word "\$ref"/, { body: {}, schema: { properties: { a: { anyOf: [{ type: "null" }, { $ref: "order.json" }] } } } }],
+    ["a misspelt word in a schema", /schema\.properties\.a has the word "requried", which is not compared: the words are type, /, { body: {}, schema: { properties: { a: { requried: ["b"] } } } }],
+    ["the word of an older OpenAPI", /"nullable", which is not compared: OpenAPI 3\.1 says it with/, { body: null, schema: { type: "string", nullable: true } }],
+    ["a type that there is not", /schema\.properties\.a\.type is a type of JSON Schema/, { body: {}, schema: { properties: { a: { type: "strng" } } } }],
+    ["a limit written as a text", /schema\.minimum is a number, not "1"/, { body: 1, schema: { minimum: "1" } }],
+    ["a missing partner without a name", /body has "card" without ""/, { body: { card: 1 }, schema: { dependentRequired: { card: [""] } } }],
+    ["two choices beside a field called format", /body fits more than one choice of oneOf/, { body: { format: "a4" }, schema: { oneOf: [{ properties: { format: { type: "string" } } }, { required: ["format"] }] } }],
+    ["a variable for a number", /body\.id is of type string/, { path: "/try/{tryId}", body: { id: "{{tryId}}" }, schema: { properties: { id: { type: "integer" } } } }],
+    ["a text that only looks like a variable", /body\.id breaks pattern/, { body: { id: "{{nobody}}" }, schema: { properties: { id: { pattern: "^[a-z]+$" } } } }],
+    ["a file where the schema has a number", /form\.photo is of type string/, { form: { photo: "@file" }, schema: { properties: { photo: { type: "integer" } } } }],
+    ["a reference inside the schema of a text", /schema\.contentSchema has the word "\$ref"/, { body: "{}", schema: { contentMediaType: "application/json", contentSchema: { $ref: "#/components/schemas/X" } } }],
+    ["a note of the wrong kind", /schema\.title is a text, not 5/, { body: 1, schema: { title: 5 } }],
+    ["a pattern with a backslash that Unicode mode does not know", /take no backslash/, { body: "5-1", schema: { pattern: "^\\d\\-\\d$" } }],
+    ["a text around a variable for a number", /form\.v is of type string/, { path: "/try/{tryId}", form: { v: "order-{{tryId}}" }, schema: { properties: { v: { type: "integer" } } } }],
+    ["two different fields that fit both choices", /form\.v fits more than one choice of oneOf/, { form: { "v[0]": "a", "v[1]": "b" }, schema: { properties: { v: { oneOf: [{ uniqueItems: true }, { minItems: 1 }] } } } }],
+    ["the same field twice in a list", /form\.v breaks uniqueItems/, { form: { "v[0]": "a", "v[1]": "a" }, schema: { properties: { v: { uniqueItems: true } } } }],
+    ["a long number of a form above its limit", /form\.v breaks maximum 100/, { form: { v: "12345678901234567890" }, schema: { properties: { v: { type: "integer", maximum: 100 } } } }],
+    ["a long number of a form between two steps", /form\.v breaks multipleOf 10/, { form: { v: "12345678901234567891" }, schema: { properties: { v: { type: "integer", multipleOf: 10 } } } }],
+    ["digits around a variable that never make a number", /form\.v is of type string/, { path: "/try/{tryId}", form: { v: "2026-{{tryId}}" }, schema: { properties: { v: { type: "integer" } } } }],
+    ["a wrong value under an ID", /form\.qty\.42 is of type string, but the schema says integer/, { form: { "qty[42]": "x" }, schema: { properties: { qty: { type: "object", additionalProperties: { type: "integer" } } } } }],
+    ["a form that fills one place twice", /fills the place of "tags\[0\]" twice/, { form: { "tags[]": "a", "tags[0]": "b" }, schema: {} }],
+    ["a form with a field that is a text and an object", /fills the place of "user\[name\]" twice/, { form: { user: "a", "user[name]": "b" }, schema: {} }],
     ["a schema without a body", /this request has none/, { schema: order }],
     ["a webhook that does not say who calls it", /say "webhook": true/, { path: "/stripe/webhook", body: {} }, { auth: "bearer" }],
   ]) {
@@ -704,6 +726,17 @@ fs.writeFileSync(path.join(out, "postman/api.postman_collection.json"), JSON.str
     ...[[0.29, 0.01], [1000000.19, 0.01], [9007199254740991, 1], [123456789012, 2], [3e-7, 1e-7], [-1.5, 0.5], [0, 0.01]].map(([body, multipleOf]) => [`${body} in steps of ${multipleOf}`, { body, schema: { multipleOf } }]),
     ["a text of digits in a form", { form: { code: "007", zip: "00123", floor: "0" }, schema: { properties: { code: { type: "string", pattern: "^\\d{3}$" }, zip: { type: "string" }, floor: { type: "integer" } } } }],
     ["a number of a form that a part or a pattern describes", { form: { age: "5", x_size: "7" }, schema: { allOf: [{ properties: { age: { type: "integer" } } }], patternProperties: { "^x_": { type: "integer" } } } }],
+    ["0 for -0", { body: -0, schema: { enum: [0] } }],
+    ["the notes of OpenAPI in a schema", { body: { a: 1 }, schema: { title: "A", "x-order": 1, properties: { a: { type: "integer", format: "int64", example: 1, readOnly: false } } } }],
+    ["fields that are called like words of JSON Schema", { body: { $ref: "a", nullable: true }, schema: { required: ["$ref"], properties: { $ref: { type: "string" }, nullable: { type: "boolean" } } } }],
+    ["a variable in a text, whose value stands in the environment", { path: "/try/{tryId}", body: { id: "{{tryId}}" }, schema: { properties: { id: { type: "string", pattern: "^[0-9a-f-]{36}$", minLength: 36 } } } }],
+    ["a variable in a form for a number", { path: "/try/{tryId}", form: { id: "{{tryId}}" }, schema: { properties: { id: { type: "integer", minimum: 1 } } } }],
+    ["a file, whose content nobody knows", { form: { photo: "@file" }, schema: { properties: { photo: { type: "string", format: "binary", minLength: 100 } } } }],
+    ["fields under IDs as an object, and as a list with a gap", { form: { "qty[42]": "3", "tags[2]": "a" }, schema: { properties: { qty: { type: "object", additionalProperties: { type: "integer" } }, tags: { type: "array", maxItems: 1 } } } }],
+    ["a long number of a form", { form: { v: "12345678901234567890" }, schema: { properties: { v: { type: "integer", multipleOf: 3 } } } }],
+    ["the longest number that JSON readers keep, in a form", { form: { v: "9007199254740991" }, schema: { properties: { v: { const: 9007199254740991 } } } }],
+    ["digits around a variable for a number", { path: "/try/{tryId}", form: { v: "1{{tryId}}" }, schema: { properties: { v: { type: "integer" } } } }],
+    ["elements of a list after one with a number", { form: { "tags[1]": "a", "tags[]": "b" }, schema: { properties: { tags: { minItems: 2 } } } }],
     ["a form whose choices read one field differently", { form: { ref: "5" }, schema: { oneOf: [{ properties: { ref: { type: "integer" } } }, { properties: { ref: { type: "string" } } }] } }],
   ]) check(`H: the generator takes ${says}`, asking(request));
   check("H: a number in a form may be written as a text", asking({ form: { id: "2", state: "open" }, schema: order }));
@@ -722,6 +755,13 @@ fs.writeFileSync(path.join(out, "postman/api.postman_collection.json"), JSON.str
   check("H: a description that names a field with its brackets changes nothing", asking({ form: { "tags[]": "one" }, schema: { description: "tags[]", required: ["tags"], properties: { tags: { type: "array" } } } }));
   check("H: a schema may write a field with its brackets", asking({ form: { "tags[]": "one" }, schema: { required: ["tags[]"], properties: { "tags[]": { type: "string" } }, additionalProperties: false } }));
   check("H: a webhook that a person calls keeps the session", fact(asking({ path: "/api/v1/webhooks", method: "GET", webhook: false }).status === 0 && !JSON.parse(fs.readFileSync(postman, "utf8")).item[1].item.at(-1).protocolProfileBehavior, "it was taken for one of a provider"));
+  const behaviorOf = (request) => (asking({ path: "/find", ...request }), JSON.parse(fs.readFileSync(postman, "utf8")).item[1].item.at(-1).protocolProfileBehavior ?? {});
+  const [withBody, withForm, without] = [behaviorOf({ method: "GET", body: { q: "a" } }), behaviorOf({ method: "HEAD", form: { q: "a" }, webhook: true }), behaviorOf({ method: "GET" })];
+  check("H: Postman sends the body of a GET and a HEAD", fact(withBody.disableBodyPruning && !withBody.disableCookies && withForm.disableBodyPruning && withForm.disableCookies && !Object.keys(without).length, JSON.stringify([withBody, withForm, without])));
+  const endless = structuredClone(example);
+  endless.folders[1].requests.push({ name: "Try", method: "POST", path: "/try", body: { a: "ENDLESS" } });
+  write("docs/api-clients/inventory.json", JSON.stringify(endless).replace('"ENDLESS"', "1e400"));
+  check("H: the generator refuses a number that is none in JSON readers", refusal(node(repo, "scripts/generate-api-clients.mjs")));
   asking({ body: { x: "@file" } });
   const literal = JSON.parse(fs.readFileSync(path.join(clients, "openapi", "openapi.json"), "utf8")).paths;
   const photo = literal["/api/v1/orders/{orderId}/photos"].post.requestBody.content["multipart/form-data"].schema.properties.photo;

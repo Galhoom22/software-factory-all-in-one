@@ -116,6 +116,8 @@ Run this before inventing or "improving" a practice. The dimensions it must rais
    node scripts/check-lessons.mjs --dir templates/docs/learning-from-mistakes
    ```
 
+   After a change to `templates/implementation/scripts/generate-api-clients.mjs`, also run `node scripts/prove-json-schema.mjs <clone of json-schema-org/JSON-Schema-Test-Suite>` (SF-69).
+
 4. Open a pull request that says **why** the change raises professionalism.
 
 ## From a product repository
