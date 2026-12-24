@@ -17,7 +17,7 @@
  * Each seeded repo also passes the template CI's required-docs list and a product-coordinate
  * content-integrity check (tables + links as the product will see them).
  * The scenarios do not depend on each other, so they run side by side; `node scripts/check-seed.mjs <part>` runs one
- * (products, copies, in-place, prove-test, deploy, review-failover, api-clients). Exit 0 = every scenario passes.
+ * (products, scope, copies, in-place, prove-test, deploy, review-failover, api-clients). Exit 0 = every scenario passes.
  */
 import fs from "node:fs";
 import os from "node:os";
@@ -733,6 +733,174 @@ fs.writeFileSync(path.join(out, "postman/api.postman_collection.json"), JSON.str
   }
 }
 
+/** The scope gate alone, in a repository with nothing but it and the template's workflow; the products run it whole. */
+function scopeScenarios() {
+  const fresh = path.join(tmp, "scope");
+  for (const f of ["scripts/check-scope.mjs", "scripts/workflow-steps.mjs", ".github/workflows/ci.yml"]) fs.cpSync(path.join(KIT, "templates", f), path.join(fresh, f), { recursive: true });
+  for (const dir of ["docs", "project-ui"]) fs.mkdirSync(path.join(fresh, dir));
+
+  // One application here, the prototype: no other, however deep it lies or whatever its folder is called.
+  for (const f of ["package.json", "service/package.json", "project-ui-old/go.mod", "one/two/three/four/five/composer.json", "other/project-ui/go.mod", "service/pyproject.toml", "mobile/pubspec.yaml", "api/Api.csproj", "docs/software-factory-all-in-one/go.mod", ".backend/composer.json"]) {
+    const file = path.join(fresh, f);
+    const top = path.join(fresh, f.split("/")[0]);
+    const existed = fs.existsSync(top);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, "{}\n");
+    const found = node(fresh, "scripts/check-scope.mjs");
+    check(`B: check-scope finds ${f}`, fact(found.status === 1 && found.stderr.includes(path.basename(f)), found.stdout + found.stderr));
+    fs.rmSync(existed ? path.join(fresh, ...f.split("/").slice(0, 2)) : top, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  }
+
+  // The prototype's CI steps wait as comments; a prototype that runs without them fails.
+  const ciFile = path.join(fresh, ".github", "workflows", "ci.yml");
+  const ciText = fs.readFileSync(ciFile, "utf8");
+  const prototypePackage = path.join(fresh, "project-ui", "package.json");
+  const scripts = { "check:ui": "node scripts/check-ui.mjs", test: "vitest run", lint: "eslint .", build: "next build" };
+  // The program that runs decides what a command checks, never a word among its arguments and never the name of a script alone.
+  const more = { ...scripts, verify: "vitest run && eslint . && next build", types: "tsc --noEmit", "lint:types": "tsc --noEmit", "test:types": "tsc --noEmit", "build:types": "tsc -p .", later: "echo later", fake: "npm install vitest eslint", loop: "npm run loop", "test:posing": "eslint .", "build:posing": "vitest run", "test:nothing": "node -e 0", "test:own": "node run-all.mjs", own: "node run-all.mjs", "test:both": "npm run lint && vitest run", "test:through": "npm run own", "test:swallowed": "vitest run || true", "test:piped": "vitest run | tee log", "test:behind": "vitest run & eslint .", "test:row": "vitest run; eslint .", "test:said": 'echo "a && vitest run"', "test:noted": "eslint . # && vitest run", "test:away": "cd ../site && vitest run", "test:version": "vitest --version", "test:list": "vitest list", "test:cache": "jest --clearCache", "test:config": "jest --show-config", "lint:forgiven": "eslint . --suppress-all", "test:jest": "jest --ci", "test:open": "vitest $TEST_ARGS", "build:format": "prettier --check .", "lint:format": "prettier --check .", "test:copied": "node scripts/build.mjs", "build:latest": "node scripts/build-latest.mjs", "build:away": "npm run build --prefix ../site", "test:rooms": "npm run test --workspaces --if-present", "test:env": "cross-env CI=1 vitest run", "lint:globs": 'eslint "src/**/*.{ts,tsx}"', "test:browsers": "playwright install && playwright test", "test:node": "node --experimental-strip-types --test" };
+  const misread = [
+    ["npm ci", "install"], ["npm install", "install"], ["npm ci --ignore-scripts", "install"], ["yarn", "install"], ["yarn --immutable", "install"], ["pnpm install --frozen-lockfile", "install"], ["bun install", "install"], ["npm install vitest eslint", ""], ["npm install -g", ""], ["npm ci --dry-run", ""], ["npm ci --prefix ../site", ""],
+    ["npm test", "test"], ["npm t", "test"], ["npm run lint --silent", "lint"], ["npm run verify", "build lint test"], ["pnpm lint", "lint"], ["yarn build", "build"], ["yarn run build", "build"], ["bun run test", "test"], ["bun test", "test"], ["npm lint", ""], ["bun build", ""], ["npm run", ""], ["npm run gone", ""], ["npm run constructor", ""], ["npm run gone --if-present", ""], ["npm run --if-present test", ""], ["npm test --help", ""], ["npm run lint -- --version", ""],
+    ["npm run types", ""], ["npm run lint:types", "lint"], ["npm run test:types", ""], ["npm run build:types", "build"], ["npm run later", ""], ["npm run fake", ""], ["npm run loop", ""], ["npm run test:posing", "lint"], ["npm run build:posing", "test"], ["npm run test:nothing", ""], ["npm run test:own", "test"], ["npm run own", ""], ["npm run test:through", "test"], ["npm run test:both", "lint test"],
+    ["npm run test:swallowed", ""], ["npm run test:piped", ""], ["npm run test:behind", ""], ["npm run test:row", ""], ["npm run test:said", ""], ["npm run test:noted", ""], ["npm run test:away", ""], ["npm run test:version", ""], ["npm run test:list", ""], ["npm run test:cache", ""], ["npm run test:config", ""], ["npm run lint:forgiven", ""], ["npm run test:jest", "test"], ["npm run test:copied", ""], ["npm run test:open", ""], ["npm run build:format", ""], ["npm run lint:format", "lint"], ["npm run build:latest", "build"], ["npm run build:away", ""], ["npm run test:rooms", ""], ["bun lint", "lint"], ["npm clean-install", "install"], ["npm run test:env", "test"], ["npm run lint:globs", "lint"], ["npm run test:browsers", "test"], ["npm run test:node", "test"],
+    ["npm audit --audit-level=high", ""], ["npx playwright install --with-deps", ""], ["npx playwright test", "test"], ["npx -y eslint .", "lint"], ["npx eslint --version", ""], ["npx tsc --noEmit", ""], ["node --test", "test"], ["node scripts/test.mjs", ""],
+  ].map(([command, want]) => [command, checksOf(command, more).checks.sort().join(" "), want]).filter(([, got, want]) => got !== want);
+  check("B: check-scope knows what a command checks", fact(!misread.length, misread.map(([command, got, want]) => `${command}: "${got}" instead of "${want}"`).join("\n")));
+  fs.writeFileSync(prototypePackage, JSON.stringify({ scripts }));
+  const scope = () => node(fresh, "scripts/check-scope.mjs");
+  const refuses = (run, ...says) => fact(run.status === 1 && says.every((words) => run.stderr.includes(words)), run.stdout + run.stderr);
+  const allFour = "no workflow is sure to install, test, lint, build it";
+  check("B: check-scope finds a prototype that no workflow runs", refuses(scope(), allFour, "Uncomment the prototype steps"));
+  const lockfile = path.join(fresh, "project-ui", "package-lock.json");
+  fs.writeFileSync(ciFile, ciText.replace(/^( *)# (?=(?:- |  ))/gm, "$1"));
+  check("B: check-scope finds a prototype without a lockfile", refuses(scope(), "lockfile"));
+  fs.writeFileSync(lockfile, "{}\n");
+  check("B: check-scope accepts the prototype once its steps are uncommented", scope());
+  fs.writeFileSync(ciFile, ciText);
+
+  // Everything else stands in a workflow of its own. What is not in the accepted shape is refused, and the message says what is in the way.
+  const ownCi = path.join(path.dirname(ciFile), "prototype.yml");
+  const lines = (depth, ...rows) => rows.map((row) => `${" ".repeat(depth)}${row}\n`).join("");
+  const four = ["npm ci", "npm test", "npm run lint", "npm run build"];
+  const head = "on: [push, pull_request]\n";
+  const job = (...keys) => `jobs:\n  ui:\n${lines(4, "runs-on: ubuntu-latest", ...keys)}`;
+  const steps = (...rows) => `${job()}    steps:\n${lines(6, ...rows)}`;
+  const step = (script, ...keys) => steps("- name: Prototype", "  working-directory: project-ui", ...keys.map((key) => `  ${key}`), "  run: |", ...script.map((line) => `    ${line}`));
+  const later = "  later:\n    needs: ui\n    runs-on: ubuntu-latest\n    defaults:\n      run:\n        working-directory: project-ui\n    steps:\n      - run: npm run build\n";
+  const three = step(four.slice(0, 3));
+  const folderOf = (value) => head + step(four).replace("working-directory: project-ui", `working-directory: ${value}`);
+  for (const [says, text] of [
+    ["in one step", head + step(four)],
+    ["in one step with notes and empty lines", head + step(["# first", "npm ci # as locked", "", ...four.slice(1)])],
+    ["in a step for each", head + steps(...four.flatMap((run) => [`- run: ${run}`, "  working-directory: ./project-ui/"]))],
+    ["with the folder in the defaults of the job", `${head}${job("defaults:", "  run:", "    working-directory: project-ui")}    steps:\n    - uses: actions/checkout@v7\n      with:\n        ref: \${{ github.event.pull_request.head.sha }}\n        fetch-depth: 0\n    - uses: actions/setup-node@v7\n      with: { node-version: 26 }\n${lines(4, ...four.map((run) => `- run: "${run}"`))}`],
+    ["with the folder in the defaults of the workflow", `${head}defaults:\n  run:\n    working-directory: project-ui\n    shell: bash\n${steps(...four.map((run) => `- run: '${run}'`))}`],
+    ["in a job that waits for an accepted one", head + three + later],
+    ["on Windows in bash", head + step(four, "shell: bash").replace("ubuntu-latest", "windows-latest")],
+    ["on a runner of the team", head + step(four).replace("ubuntu-latest", "[self-hosted, linux]")],
+    ["with Windows line ends", (head + step(four)).replaceAll("\n", "\r\n")],
+    ["after a document mark", `# Prototype\n---\n${head}${step(four)}`],
+    ["after a git command that only reads", head + step(four).replace("      - name", "      - run: git merge-base origin/main HEAD\n      - name")],
+    ["in a folder written with a dot", folderOf("project-ui/.")],
+    ["beside a step that this gate does not know", `${head}${step(four)}      - run: |\n          for f in a b; do\n            test -f "$f" || exit 1\n          done\n`],
+    ...["push", "\n  pull_request:", "\n  push:\n    branches: [main]\n  workflow_dispatch:", "\n  pull_request:\n    paths:\n      - 'project-ui/**'\n      - .github/workflows/prototype.yml", "\n  push:\n    branches: [main, 'release/**']\n    tags: ['v*']", "\n  pull_request:\n    branches:\n    - main\n    - develop\n    types: [opened, synchronize, reopened]", "\n  push:\n    paths: [docs/**]\n  pull_request:"].map((on) => [`on ${JSON.stringify(on)}`, `on: ${on}\n${step(four)}`.replace("on: \n", "on:\n")]),
+  ]) {
+    fs.writeFileSync(ownCi, text);
+    check(`B: check-scope accepts the checks ${says}`, scope());
+  }
+  for (const [why, text, ...says] of [
+    ["only says hello", head + step(["echo hello"]), allFour, 'the line "echo hello"'],
+    ["names the steps in a comment", head + step(["npm ci # npm test, npm run lint, npm run build"]), "sure to test, lint, build it"],
+    ["never builds", head + three, "sure to build it"],
+    ["swallows a failure", head + step([...four.slice(0, 3), "npm run build || true"]), allFour, 'the line "npm run build || true"'],
+    // "bash -e" goes on after a list whose first part failed.
+    ["joins commands before another line", head + step(["npm ci", "npm test && npm run lint", "npm run build"]), allFour, 'the line "npm test && npm run lint"'],
+    ["pipes a check away", head + step([...four.slice(0, 3), "npm run build | tee log"]), allFour],
+    ["leaves a check running behind it", head + step([...four.slice(0, 3), "npm run build &"]), allFour],
+    ["ends before the checks", head + step(["npm ci", "exit 0", ...four.slice(1)]), allFour, 'the line "exit 0"'],
+    ["takes the stop at a failure back", head + step(["set +e", ...four]), allFour, 'the line "set +e"'],
+    ["prints the steps", head + step(["cat <<END", ...four, "END"]), allFour],
+    ["continues a line", head + step(["npm ci \\", ...four.slice(1)]), allFour],
+    ["folds the lines into one", head + step(four).replace("run: |", "run: >"), allFour, "not read"],
+    ["has a step that is switched off", head + step(four, "if: false"), allFour, 'the step "Prototype" of "ui" has "if"'],
+    ["has a step that may fail", head + step(four, "continue-on-error: true"), allFour, 'has "continue-on-error"'],
+    ["has a step in a shell of its own", head + step(four, "shell: bash {0}"), allFour, 'name "shell: bash"'],
+    ["runs in PowerShell", head + step(four).replace("ubuntu-latest", "windows-latest"), allFour, 'name "shell: bash"'],
+    ["runs on an unknown system", head + step(four).replace("ubuntu-latest", "${{ matrix.os }}"), allFour, 'name "shell: bash"'],
+    ...["if: github.event_name == 'workflow_dispatch'", "continue-on-error: true", "strategy:\n      matrix:\n        app: [site, project-ui]"].map((key) => [`has a job with ${key.split(":")[0]}`, head + step(four).replace("    steps:", `    ${key}\n    steps:`), allFour, `the job "ui" has "${key.split(":")[0]}"`]),
+    ["calls another workflow", `${head}jobs:\n  ui:\n    uses: ./.github/workflows/shared.yml\n`, allFour, 'the job "ui" has "uses"'],
+    ["waits for a job that never runs", head + three.replace("    steps:", "    if: false\n    steps:") + later, allFour, 'the job "later" waits for "ui"'],
+    ["waits for a job that is not there", head + three + later.replace("needs: ui", "needs: [ui, gone]"), "sure to build it", 'waits for "gone"'],
+    ["checks another folder", folderOf("site"), allFour],
+    ...["project-ui-old", "project-ui/../other", "./other", '"project-ui old"', "/project-ui"].map((dir) => [`works in ${dir}`, folderOf(dir), allFour]),
+    ["has its folder in a variable", `${folderOf("${{ env.UI }}")}env:\n  UI: project-ui\n`, allFour, "write working-directory out"],
+    ["goes into the folder in its script", head + steps("- run: |", ...["cd project-ui", ...four].map((line) => `    ${line}`)), allFour, 'the line "cd project-ui"'],
+    ...["ref: ${{ github.event.pull_request.base.sha }}", "ref: main", "ref: ${{ github.head_ref }}", "repository: example/site", "path: site"].map((setting) => [`checks out with ${setting}`, head + step(four).replace("      - name", `      - uses: actions/checkout@v7\n        with:\n          ${setting}\n      - name`), allFour, "may not bring the change into the root"]),
+    ["goes to another branch behind a fetch", head + step(four).replace("      - name", "      - run: git fetch origin main && git checkout main\n      - name"), allFour, "changes the code with git"],
+    ["goes to another branch by itself", head + steps("- run: git checkout main", ...four.flatMap((run) => [`- run: ${run}`, "  working-directory: project-ui"])), allFour, "changes the code with git"],
+    ["names the folder in the command", head + steps(...four.map((run) => `- run: ${run} --prefix project-ui`)), allFour, 'prototype.yml: "npm ci --prefix project-ui" runs in "."'],
+    ["has its steps in an action", `${head}${steps("- uses: ./.github/actions/check-ui")}`, allFour, "reads no steps in another file"],
+    ["starts a task runner", head + step(["npm ci", "npx turbo run test lint build"]), "sure to test, lint, build it", 'prototype.yml: "npx turbo run test lint build" is no install, test, lint or build that this gate knows'],
+    ["has checkout settings in braces", head + step(four).replace("      - name", "      - uses: actions/checkout@v7\n        with: { ref: main }\n      - name"), allFour, "a line of its own"],
+    ["puts an option in front", head + step([...four.slice(0, 2), "npm --silent run lint", four[3]]), "sure to lint it", "write the option behind it"],
+    ["starts for tags only", `on:\n  push:\n    tags: ['v*']\n${step(four)}`, allFour, "starts for tags only"],
+    ["starts by hand", `on: workflow_dispatch\n${step(four)}`, allFour, "neither push nor pull_request starts it"],
+    ...["gh-pages", "develop"].map((branch) => [`starts for ${branch} alone`, `on:\n  push:\n    branches: [${branch}]\n${step(four)}`, allFour, "without main or master"]),
+    ["sets the depth of its script by a number", (head + step(four)).replace("run: |", "run: |2"), allFour, "line 8 sets the depth of its text by a number"],
+    ["has a script that GitHub cannot read", (head + step(four)).replace("  npm ci", "    npm ci"), allFour, "line 10 stands further left"],
+    ["starts for a label", `on:\n  pull_request:\n    types: [labeled]\n${step(four)}`, allFour, "without opened and synchronize"],
+    ["starts for some files", `on:\n  pull_request:\n    paths: ['project-ui/**.ts', 'project-ui/**.json']\n${step(four)}`, allFour, 'without "project-ui/**"'],
+    ["takes files back", `on:\n  pull_request:\n    paths: ['project-ui/**', '!project-ui/src/**']\n${step(four)}`, allFour, 'takes something back with "!"'],
+    ["leaves files out", `on:\n  push:\n    paths-ignore: ['**/*.md']\n${step(four)}`, allFour, 'is filtered by "paths-ignore"'],
+    ["leaves branches out", `on:\n  push:\n    branches-ignore: [main]\n${step(four)}`, allFour, 'is filtered by "branches-ignore"'],
+    ["starts in braces", `on: { push: { branches: [main] } }\n${step(four)}`, allFour, "give each event a line of its own"],
+    ["has its steps in braces", `${head}${job()}    steps:\n      - { run: npm ci, working-directory: project-ui }\n`, allFour, "is written in a way this gate does not read"],
+    ["uses an anchor", `${head}${step(four).replace("- name", "- &all\n        name")}`, allFour, "uses an anchor"],
+    ["is indented with tabs", `${head}${step(four)}\t\tenv: x\n`, allFour, "indented with a tab"],
+    ["names a key twice", `${head}${step(four)}        working-directory: site\n`, allFour, 'names "working-directory" a second time'],
+    ["is no workflow", "project-ui\n", allFour],
+  ]) {
+    fs.writeFileSync(ownCi, text);
+    check(`B: check-scope refuses a CI that ${why}`, refuses(scope(), ...says));
+  }
+  // A folder that is named like a workflow is none.
+  fs.mkdirSync(path.join(path.dirname(ciFile), "archive.yml"));
+  fs.writeFileSync(ownCi, head + step(four));
+  check("B: check-scope passes over a folder named like a workflow", scope());
+  fs.rmdirSync(path.join(path.dirname(ciFile), "archive.yml"));
+  // The checks may stand in several workflows: each one is sure to run.
+  fs.writeFileSync(ownCi, head + three);
+  const lacking = scope();
+  check("B: check-scope does not name a command that does its work", fact(lacking.status === 1 && !lacking.stderr.includes('"npm test"'), lacking.stderr));
+  const besideIt = path.join(path.dirname(ciFile), "beside.yml");
+  fs.writeFileSync(besideIt, head + step(["npm run build"]));
+  check("B: check-scope adds up the checks of two workflows", scope());
+  // A push that skips the tests and a pull request that skips the build check nothing whole.
+  fs.writeFileSync(ownCi, `on: pull_request\n${step(["npm ci", "npm test"])}`);
+  fs.writeFileSync(besideIt, `on: push\n${step(["npm ci", "npm run lint", "npm run build"])}`);
+  check("B: check-scope wants all checks from one event", refuses(scope(), "sure to test it", "split between events or branches", "beside.yml runs on push to main"));
+  for (const [file, branch, scripts] of [[ownCi, "main", ["npm ci", "npm test"]], [besideIt, "master", ["npm ci", "npm run lint", "npm run build"]]]) fs.writeFileSync(file, `on:\n  push:\n    branches: [${branch}]\n${step(scripts)}`);
+  check("B: check-scope wants all checks on one branch", refuses(scope(), "beside.yml runs on push to master"));
+  fs.rmSync(besideIt);
+  // npm passes over a script that is not there when it is told to, and the run stays green; a script may also do nothing, or something else.
+  fs.writeFileSync(ownCi, head + step(["npm ci", ...four.slice(1).map((run) => `${run} --if-present`)]));
+  check("B: check-scope finds scripts that need not be there", refuses(scope(), "sure to test, lint, build it", "takes arguments"));
+  fs.writeFileSync(ownCi, head + step(four));
+  for (const [own, ...says] of [[{}, "sure to test, lint, build it", 'has no script "test"'], [{ ...scripts, test: "eslint ." }, "sure to test it", '"npm test" runs "eslint .", which only does lint'], [{ ...scripts, lint: "echo later" }, "sure to lint it", 'runs "echo later"']]) {
+    fs.writeFileSync(prototypePackage, JSON.stringify({ scripts: own }));
+    check(`B: check-scope reads the scripts ${JSON.stringify(own)}`, refuses(scope(), ...says));
+  }
+  fs.writeFileSync(prototypePackage, JSON.stringify({ scripts: { verify: "vitest run && eslint . && next build" } }));
+  fs.writeFileSync(ownCi, head + step(["npm ci", "npm run verify"]));
+  check("B: check-scope reads the one script that CI runs for the prototype", scope());
+  const github = path.join(fresh, ".github", "workflows");
+  fs.renameSync(github, `${github}-away`);
+  const none = scope();
+  fs.renameSync(`${github}-away`, github);
+  check("B: check-scope finds a prototype in a repository without workflows", refuses(none, allFour));
+  for (const f of [ownCi, lockfile, prototypePackage]) fs.rmSync(f);
+}
+
 function productScenarios() {
   const nested = node(KIT, "scripts/seed.mjs", "..hidden", "--dry-run");
   check("A: reject a nested target starting with two dots", fact(nested.status === 1 && /outside this kit/.test(nested.stderr), nested.stdout + nested.stderr));
@@ -771,7 +939,7 @@ function productScenarios() {
   const requirementsBefore = fs.readFileSync(rootRequirements, "utf8");
   const entryState = () => node(fresh, "scripts/check-planning-entry.mjs").stdout;
   const ideaBefore = fs.readFileSync(entryFile, "utf8");
-  for (const [idea, ok] of [["Bookings for Cairo barbers.", true], ["تطبيق حجز للحلاقين", true], [" \n", false], ["<!-- write your idea here -->\n---\n", false]]) {
+  for (const [idea, ok] of [["Bookings for Cairo barbers.", true], ["تطبيق حجز للحلاقين", true], [" \n", false], ["<!-- write your idea here -->\n---\n", false], ["`<!--` marks a placeholder.", true], ["<!-- a ` b --> A shop with `slots`", true], ["<!-- a `b`\n", false], ["<!-- write your idea here\n", false], ["<!-- a <!-- b -->\n1. <!-- c", false], ["<!-- your idea: --> Bookings", true], ["Bookings <!-- for whom?", true]]) {
     fs.writeFileSync(entryFile, idea);
     const run = node(fresh, "scripts/check-planning-entry.mjs");
     check(`B: the planning entry ${ok ? "takes a short idea" : "asks for an idea"}: ${JSON.stringify(idea)}`, fact((run.status === 0) === ok && (ok || /one sentence is enough/.test(run.stderr)), run.stdout + run.stderr));
@@ -908,163 +1076,6 @@ function productScenarios() {
   fs.cpSync(path.join(fresh, "scripts"), worktree, { recursive: true });
   check("B: check-delivery leaves an agent's worktree alone", node(fresh, "scripts/check-delivery.mjs"));
   fs.rmSync(path.join(fresh, ".claude", "worktrees"), { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
-
-  // One application here, the prototype: no other, however deep it lies or whatever its folder is called.
-  for (const f of ["package.json", "service/package.json", "project-ui-old/go.mod", "one/two/three/four/five/composer.json", "other/project-ui/go.mod", "service/pyproject.toml", "mobile/pubspec.yaml", "api/Api.csproj", "docs/software-factory-all-in-one/go.mod", ".backend/composer.json"]) {
-    const file = path.join(fresh, f);
-    const top = path.join(fresh, f.split("/")[0]);
-    const existed = fs.existsSync(top);
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, "{}\n");
-    const found = node(fresh, "scripts/check-scope.mjs");
-    check(`B: check-scope finds ${f}`, fact(found.status === 1 && found.stderr.includes(path.basename(f)), found.stdout + found.stderr));
-    fs.rmSync(existed ? path.join(fresh, ...f.split("/").slice(0, 2)) : top, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
-  }
-
-  // The prototype's CI steps wait as comments; a prototype that runs without them fails.
-  const ciFile = path.join(fresh, ".github", "workflows", "ci.yml");
-  const ciText = fs.readFileSync(ciFile, "utf8");
-  const prototypePackage = path.join(fresh, "project-ui", "package.json");
-  const scripts = { "check:ui": "node scripts/check-ui.mjs", test: "vitest run", lint: "eslint .", build: "next build" };
-  // The program that runs decides what a command checks, never a word among its arguments.
-  const more = { ...scripts, verify: "vitest run && eslint . && next build", all: "run-s lint test build", types: "tsc --noEmit", "lint:types": "tsc --noEmit", later: "echo later", fake: "npm install vitest eslint", loop: "npm run loop", "test:posing": "eslint .", "build:posing": "vitest run", "test:types": "tsc --noEmit", "test:browsers": "playwright install && eslint .", "test:nothing": "node -e 0", "test:own": "node run-all.mjs", "build:types": "tsc -p .", "test:both": "npm run lint && vitest run" };
-  const misread = [
-    ["npm ci", "install"], ["yarn --immutable", "install"], ["npm install vitest eslint", "install"], ["npm install -g eslint", ""], ["npm run gone", ""], ["npm run gone --if-present", ""], ["npm run --if-present test", "test"], ["npm t", "test"], ["npm run --silent verify", "build lint test"],
-    ["npm run all", "build lint test"], ["npm run types", "reading"], ["npm run lint:types", "lint reading"], ["npm run later", ""], ["npm run fake", "install"], ["npm run loop", ""], ["npm run lint -- build", "lint"], ["npm audit --audit-level=high", ""], ["npx playwright install --with-deps", "setup"], ["npx playwright test", "test"],
-    ["npx -y eslint .", "lint"], ["npx eslint --version", ""], ["pnpm exec eslint .", "lint"], ["pnpm vitest run", "test"], ["bun test", "test"], ["turbo run lint test build", "build lint test"], ["doppler run -- npm test", "test"], ["cross-env CI=1 next build", "build"], ["node --test", "test"], ["./scripts/lint.sh", "lint"], ["rimraf build", ""], ["echo npm test", ""], ["npm run test:posing", "lint"], ["npm run build:posing", "test"], ["npm run test:types", "reading"], ["npm run test:browsers", "lint setup"], ["npm run test:nothing", ""], ["npm run test:own", "other test"], ["npm run build:types", "build reading"], ["npm run test:both", "lint test"], ["bash -c 'npm test'", "test"], ["make verify", "other"],
-  ].map(([command, want]) => [command, [...new Set(checksOf(command, more))].sort().join(" "), want]).filter(([, got, want]) => got !== want);
-  check("B: check-scope knows what a command checks", fact(!misread.length, misread.map(([command, got, want]) => `${command}: "${got}" instead of "${want}"`).join("\n")));
-  fs.writeFileSync(prototypePackage, JSON.stringify({ scripts }));
-  const unchecked = node(fresh, "scripts/check-scope.mjs");
-  check("B: check-scope finds a prototype that no workflow runs", fact(unchecked.status === 1 && /uncomment the prototype steps/.test(unchecked.stderr), unchecked.stdout + unchecked.stderr));
-  const lockfile = path.join(fresh, "project-ui", "package-lock.json");
-  const active = ciText.replace(/^( *)# (?=(?:- |  ))/gm, "$1");
-  fs.writeFileSync(ciFile, active);
-  const unlocked = node(fresh, "scripts/check-scope.mjs");
-  check("B: check-scope finds a prototype without a lockfile", fact(unlocked.status === 1 && /lockfile/.test(unlocked.stderr), unlocked.stdout + unlocked.stderr));
-  fs.writeFileSync(lockfile, "{}\n");
-  check("B: check-scope accepts the prototype once its steps are uncommented", node(fresh, "scripts/check-scope.mjs"));
-  for (const [why, text, lacks] of [
-    ["only says hello", `${ciText}\n      - working-directory: project-ui\n        run: echo hello\n`, "install, test, lint, build"],
-    ["names the steps in a comment", `${ciText}\n      - working-directory: project-ui\n        run: npm ci # npm test, npm run lint, npm run build\n`, "test, lint, build"],
-    ["names the steps in a comment of the script", `${ciText}\n      - working-directory: project-ui\n        run: |\n          npm ci # npm test\n          # npm run lint\n          echo "npm run build"\n`, "test, lint, build"],
-    ["may fail", `${ciText}\n      - working-directory: project-ui\n        run: |\n          npm ci\n          npm test || true\n          npm run lint && npm run build\n`, "test"],
-    ["hides a failure behind a pipe or a running service", `${ciText}\n      - working-directory: project-ui\n        run: |\n          npm ci\n          npm test | tee log\n          npm run lint &\n          npm run build\n`, "test, lint"],
-    ["names the steps in a text over several lines", `${ciText}\n      - working-directory: project-ui\n        run: |\n          npm ci\n          echo 'next:\n          npm test\n          '\n          cat <<END\n          npm run lint\n          END\n          npm run build\n`, "test, lint"],
-    ["checks another folder", `${ciText}\n      - run: npm test && npm run lint && npm run build\n      - run: npm ci\n        working-directory: project-ui\n`, "test, lint, build"],
-    ["never builds", active.replace(/^.*npm run build.*\n/m, ""), "build"],
-    ...["project-ui-old", "project-ui/../other", "./other", '"project-ui old"'].map((dir) => [`works in ${dir}`, `${ciText}\n      - run: npm --prefix project-ui ci && npm test --prefix ${dir} && npm --prefix=${dir} run lint && npm run build --prefix ${dir}\n`, "test, lint, build"]),
-    ["names another folder from inside", `${ciText}\n      - working-directory: project-ui\n        run: npm ci && npm --prefix ../other test && npm run lint && npm run build\n`, "test"],
-    ["waits for a job that never runs", `${ciText}\n      - run: npm --prefix project-ui ci\n  later:\n    if: github.event_name == 'workflow_dispatch'\n    steps:\n      - run: npm test --prefix project-ui\n  last:\n    needs: [later]\n    steps:\n      - run: npm run lint --prefix project-ui && npm run build --prefix project-ui\n`, "test, lint, build"],
-  ]) {
-    fs.writeFileSync(ciFile, text);
-    const lazy = node(fresh, "scripts/check-scope.mjs");
-    check(`B: check-scope finds a prototype whose CI ${why}`, fact(lazy.status === 1 && lazy.stderr.includes(`does not ${lacks}:`), lazy.stdout + lazy.stderr));
-  }
-  // GitHub starts a workflow only for the changes, branches and activities that its events let through.
-  const ownCi = path.join(path.dirname(ciFile), "prototype.yml");
-  const checksIt = "jobs:\n  ui:\n    steps:\n      - working-directory: ${{ github.workspace }}/project-ui\n        run: npm ci && npm test && npm run lint && npm run build\n";
-  fs.mkdirSync(path.join(fresh, "project-ui", "src"), { recursive: true });
-  fs.writeFileSync(path.join(fresh, "project-ui", "src", "page.tsx"), "export {};\n");
-  const only = "pull_request:\n    paths: ['project-ui/**.json', 'project-ui/**.tsx']";
-  const isRepository = fs.existsSync(path.join(fresh, ".git"));
-  spawnSync("git", ["init", "-q"], { cwd: fresh });
-  fs.mkdirSync(path.join(fresh, ".git", "info"), { recursive: true });
-  fs.writeFileSync(path.join(fresh, ".git", "info", "exclude"), "project-ui/temp/\n");
-  for (const [file, seen] of [["src/logo.svg", true], [".storybook/main.ts", true], ["src/notes.md", false], [".next/build.js", false], [".env.local", false], ["temp/demo.png", false]]) {
-    const extra = path.join(fresh, "project-ui", file);
-    fs.mkdirSync(path.dirname(extra), { recursive: true });
-    fs.writeFileSync(extra, "x\n");
-    fs.writeFileSync(ownCi, `on:\n  ${only}\n${checksIt}`);
-    const run = node(fresh, "scripts/check-scope.mjs");
-    check(`B: check-scope ${seen ? "asks" : "does not ask"} who checks a change of project-ui/${file}`, fact(seen ? run.status === 1 && run.stderr.includes(`project-ui/${file} alone`) : run.status === 0, run.stdout + run.stderr));
-    fs.rmSync(extra);
-  }
-  if (!isRepository) fs.rmSync(path.join(fresh, ".git"), { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
-  fs.writeFileSync(ciFile, ciText);
-  for (const [on, wants] of [
-    ['push:\n    paths: ["docs/**"]', /project-ui\/package-lock\.json alone starts no workflow that does install, test, lint, build/],
-    ['pull_request:\n    paths:\n      - "project-ui/src/**"', /project-ui\/package-lock\.json alone/],
-    ["push:\n    paths-ignore: [docs/**, 'project-ui/**']", /alone starts no workflow/],
-    ["pull_request:\n    paths: ['project-ui/**', '!project-ui/src/**']", /project-ui\/src\/page\.tsx alone/],
-    ["push:\n    branches: [gh-pages]", /no workflow of \.github\/workflows\/ that a pull request or a push to main starts/],
-    ["pull_request:\n    types: [labeled]", /no workflow of/],
-    ["push:\n    tags: ['v*']", /no workflow of/],
-    ["{ push: { paths: [docs/**] } }", /alone starts no workflow/], ["{ push: { branches: [main], paths: ['project-ui/**'] }, workflow_dispatch: {} }"], ["push:\n    branches: [\n      main,\n      'release/**'\n    ]"],
-    ["workflow_dispatch:", /no workflow of/],
-    ["push:\n    paths: ['project-ui/**']"], ["pull_request:\n    paths:\n      - '**.tsx'\n      - 'project-ui/*.json'"], ["push:\n    branches: [main, 'release/**']\n    paths-ignore: ['**/*.md', 'docs/**']"], ["push:\n    branches-ignore: [main]"], ["pull_request:\n    branches: [develop]"], ["pull_request:\n    types: [opened, synchronize]"], ["[push, workflow_dispatch]"], ["pull_request:"],
-  ]) {
-    fs.writeFileSync(ownCi, `on:${/^[[{]/.test(on) ? " " : "\n  "}${on}\n${checksIt}`);
-    const run = node(fresh, "scripts/check-scope.mjs");
-    check(`B: check-scope ${wants ? "refuses" : "accepts"} a prototype checked on ${JSON.stringify(on)}`, fact(wants ? run.status === 1 && wants.test(run.stderr) : run.status === 0, run.stdout + run.stderr));
-  }
-  // The steps may stand in a workflow that another one calls or in an action of the repository, and the folder in a variable.
-  const setup = path.join(fresh, ".github", "actions", "setup", "action.yml");
-  fs.mkdirSync(path.dirname(setup), { recursive: true });
-  fs.writeFileSync(setup, "inputs:\n  dir:\n    default: elsewhere\nruns:\n  using: composite\n  steps:\n    - run: npm ci\n      shell: bash\n      working-directory: ${{ inputs.dir }}\n");
-  const shared = path.join(path.dirname(ciFile), "shared.yml");
-  fs.writeFileSync(shared, "on:\n  workflow_call:\n    inputs:\n      dir:\n        type: string\njobs:\n  ui:\n    defaults:\n      run:\n        working-directory: ${{ inputs.dir }}\n    steps:\n      - uses: ./.github/actions/setup\n        with:\n          dir: ${{ inputs.dir }}\n      - run: npm test && npm run lint && npm run build\n");
-  const inOneFile = "jobs:\n  ui:\n    steps:\n      - working-directory: project-ui\n        run: npm ci && npm test && npm run lint && npm run build\n";
-  const [byHand, plain] = ["by-hand.yml", "plain.yml"].map((name) => path.join(path.dirname(ciFile), name));
-  fs.writeFileSync(byHand, `on: workflow_dispatch\n${inOneFile}`);
-  fs.writeFileSync(plain, `on: [workflow_call]\n${inOneFile}`);
-  const calls = (dir) => `jobs:\n  ui:\n    uses: ./.github/workflows/shared.yml\n    with:\n      dir: ${dir}\n`;
-  const every = "npm ci && npm test && npm run lint && npm run build";
-  for (const [says, jobs, holds] of [
-    ["in a workflow that is called and an action", calls("project-ui"), true],
-    ["in a workflow that is called for another folder", calls("elsewhere"), false],
-    ["in a workflow that is not there", calls("project-ui").replace("shared", "gone"), false],
-    ["with the folder in a variable", `env:\n  UI: project-ui\njobs:\n  ui:\n    steps:\n      - working-directory: \${{ env.UI }}\n        run: npm ci && npm test\n      - run: cd "$UI" && npm run lint && npm --prefix "\${GITHUB_WORKSPACE}/\${UI}" run build\n`, true],
-    ["with the folder in a matrix", `jobs:\n  ui:\n    strategy:\n      matrix:\n        app: [site, project-ui]\n        node: [22, 24]\n    steps:\n      - working-directory: \${{ matrix.app }}\n        run: ${every}\n`, true],
-    ["in a workflow that may not be called", `jobs:\n  ui:\n    uses: ./.github/workflows/by-hand.yml\n`, false],
-    ["in a workflow that is called without inputs", `jobs:\n  ui:\n    uses: ./.github/workflows/plain.yml\n`, true],
-    ["with the folder excluded from a matrix", `jobs:\n  ui:\n    strategy:\n      matrix:\n        app: [site, project-ui]\n        exclude:\n          - app: project-ui\n    steps:\n      - working-directory: \${{ matrix.app }}\n        run: ${every}\n`, false],
-    ["with one of two runs excluded from a matrix", `jobs:\n  ui:\n    strategy:\n      matrix:\n        app: [site, project-ui]\n        node: [22, 24]\n        exclude:\n          - app: project-ui\n            node: 22\n    steps:\n      - working-directory: \${{ matrix.app }}\n        run: ${every}\n`, true],
-    ["with the folder in the objects of a matrix", `jobs:\n  ui:\n    strategy:\n      matrix:\n        app:\n          - dir: project-ui\n          - dir: site\n    steps:\n      - working-directory: \${{ matrix.app.dir }}\n        run: ${every}\n`, true],
-    ["with the folder added to a run of a matrix", `jobs:\n  ui:\n    strategy:\n      matrix:\n        app: [web]\n        include:\n          - app: web\n            dir: project-ui\n    steps:\n      - working-directory: \${{ matrix.dir }}\n        run: ${every}\n`, true],
-    ["with a matrix behind a variable", `jobs:\n  ui:\n    strategy:\n      matrix:\n        app: [site, project-ui]\n    env:\n      DIR: \${{ matrix.app }}\n    steps:\n      - working-directory: \${{ env.DIR }}\n        run: npm ci && npm test\n      - env:\n          HERE: ./\${{ matrix.app }}\n        run: cd "$HERE" && npm run lint && npm run build\n`, true],
-    ...["env:\n          DIR: ${GITHUB_WORKSPACE}/project-ui\n        run: cd \"$DIR\" && npm ci && npm test && npm run lint && npm run build", "working-directory: $GITHUB_WORKSPACE/project-ui\n        run: npm ci && npm test && npm run lint && npm run build", "working-directory: /github/workspace/project-ui\n        run: npm ci && npm test && npm run lint && npm run build", "env:\n          DIR: $APP\n        run: cd \"$DIR\" && npm ci && npm test && npm run lint && npm run build", "working-directory: $APP\n        run: npm ci && npm test && npm run lint && npm run build"].map((step) => ["with a variable that no shell fills in", `jobs:\n  ui:\n    env:\n      APP: project-ui\n    steps:\n      - ${step}\n`, false]),
-    ["with the workspace in a variable", `jobs:\n  ui:\n    steps:\n      - env:\n          DIR: \${{ github.workspace }}/project-ui\n        run: cd "$DIR" && npm ci && npm test\n      - run: cd "$GITHUB_WORKSPACE/project-ui" && npm run lint\n      - working-directory: \${{ github.workspace }}/project-ui\n        run: npm run build\n`, true],
-    ["with a variable in a script", `jobs:\n  ui:\n    env:\n      APP: project-ui\n    steps:\n      - run: cd "$APP" && npm ci && npm test && npm run lint && npm run build\n`, true],
-    ["with the folder in the rows of a matrix", `jobs:\n  ui:\n    strategy:\n      matrix:\n        include:\n          - app: project-ui\n            node: 24\n    steps:\n      - working-directory: \${{ matrix.app }}\n        run: ${every}\n`, true],
-    ["in maps with braces", `defaults: { run: { working-directory: project-ui, shell: bash } }\njobs: { ui: { steps: [ { run: npm ci }, { run: npm test }, { run: "npm run lint && npm run build" } ] } }\n`, true],
-    ["in maps with braces for another folder", `defaults: { run: { working-directory: other } }\njobs: { ui: { steps: [ { run: npm ci }, { run: npm test }, { run: "npm run lint && npm run build" } ] } }\n`, false],
-    ["with the matrix on the row below its name", `jobs:\n  ui:\n    strategy:\n      matrix:\n        app:\n          [\n            "site", # the other one\n            'project-ui',\n          ]\n    steps:\n      - working-directory: \${{ matrix.app }}\n        run:\n          ${every}\n`, true],
-    ["behind an anchor", `jobs:\n  test:\n    defaults: &there\n      run:\n        working-directory: project-ui\n    steps:\n      - &install\n        run: npm ci\n      - run: npm test\n  build:\n    defaults: *there\n    steps:\n      - *install\n      - run: npm run lint && npm run build\n`, true],
-    ["with another folder in a matrix", `jobs:\n  ui:\n    strategy:\n      matrix:\n        app: [site, project-ui-old]\n    steps:\n      - working-directory: \${{ matrix.app }}\n        run: ${every}\n`, false],
-  ]) {
-    fs.writeFileSync(ownCi, `on: [push, pull_request]\n${jobs}`);
-    const run = node(fresh, "scripts/check-scope.mjs");
-    check(`B: check-scope ${holds ? "finds" : "misses"} the checks ${says}`, fact(holds ? run.status === 0 : run.status === 1, run.stdout + run.stderr));
-  }
-  for (const f of [shared, byHand, plain]) fs.rmSync(f);
-  fs.rmSync(path.join(fresh, ".github", "actions"), { recursive: true });
-  fs.rmSync(ownCi);
-  fs.rmSync(path.join(fresh, "project-ui", "src"), { recursive: true });
-  const github = path.join(fresh, ".github", "workflows");
-  fs.renameSync(github, `${github}-away`);
-  const none = node(fresh, "scripts/check-scope.mjs");
-  fs.renameSync(`${github}-away`, github);
-  check("B: check-scope finds a prototype in a repository without workflows", fact(none.status === 1 && /no workflow of/.test(none.stderr), none.stdout + none.stderr));
-  // npm passes over a script that is not there when it is told to, and the run stays green.
-  fs.writeFileSync(prototypePackage, "{}\n");
-  fs.writeFileSync(ciFile, `${ciText}\n      - working-directory: project-ui\n        run: |\n          npm ci\n          npm run test --if-present\n          npm run lint --if-present\n          npm run build --if-present\n`);
-  const empty = node(fresh, "scripts/check-scope.mjs");
-  check("B: check-scope finds a prototype whose package.json has none of the scripts", fact(empty.status === 1 && empty.stderr.includes("does not test, lint, build:"), empty.stdout + empty.stderr));
-  fs.writeFileSync(prototypePackage, JSON.stringify({ scripts: { verify: "vitest run && eslint . && next build" } }));
-  fs.writeFileSync(ciFile, `${ciText}\n      - working-directory: project-ui\n        run: npm ci && npm run verify\n`);
-  check("B: check-scope reads the script that CI runs for the prototype", node(fresh, "scripts/check-scope.mjs"));
-  fs.writeFileSync(ciFile, `${ciText}\n      - run: |\n          cd project-ui\n          npm ci\n          npm run verify\n`);
-  check("B: check-scope follows a step into the prototype's folder", node(fresh, "scripts/check-scope.mjs"));
-  fs.writeFileSync(ciFile, `${ciText}\n      - shell: bash\n        run: |\n          (cd project-ui && npm ci)\n          (cd project-ui && npm run verify | tee log)\n`);
-  check("B: check-scope follows a subshell and its pipe into the prototype's folder", node(fresh, "scripts/check-scope.mjs"));
-  fs.writeFileSync(prototypePackage, JSON.stringify({ scripts: { verify: "vitest run && next build", lint: "echo later" } }));
-  fs.writeFileSync(ciFile, `${ciText}\n      - run: npm --prefix project-ui ci && npm --prefix project-ui run verify && npm --prefix project-ui run lint\n`);
-  const later = node(fresh, "scripts/check-scope.mjs");
-  check("B: check-scope sees that a script does nothing", fact(later.status === 1 && later.stderr.includes("does not lint:"), later.stdout + later.stderr));
-  fs.rmSync(lockfile);
-  fs.writeFileSync(ciFile, ciText);
-  fs.rmSync(prototypePackage);
 
   // Every instruction file an agent may read is watched, the ones of another harness too.
   for (const f of [".codex/CLI.md", ".cursor/rules/ponytail.mdc", ".github/instructions/project-ui.instructions.md", ".windsurf/rules/00-agent-start.md", "GEMINI.md", "CLAUDE.md", "llms.txt"]) {
@@ -1281,6 +1292,7 @@ if (spawnSync("git", ["--version"]).status !== 0) {
 
 const PARTS = {
   products: productScenarios,
+  scope: scopeScenarios,
   copies: copyScenarios,
   "in-place": inPlaceScenarios,
   "prove-test": () => proveTestScenarios(path.join(tmp, "prove-test-repo")),

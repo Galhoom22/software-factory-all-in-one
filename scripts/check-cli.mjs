@@ -159,6 +159,10 @@ function commands() {
       fs.writeFileSync(ciFile, ciText.replace(from, to));
       if (!cli(product, "doctor").stderr.includes("no workflow runs scripts/check-agents.mjs")) fail(`doctor accepts a gate that is switched off: ${to}`);
     }
+    // It says what is in the way, and a gate's self-test is not the gate.
+    fs.writeFileSync(ciFile, ciText.replace(gateStep.trim(), "run: cd . && node scripts/check-agents.mjs").replace(/^ +node scripts\/check-hub\.mjs\r?\n/m, ""));
+    const unsure = cli(product, "doctor").stderr;
+    if (!unsure.includes("no workflow runs scripts/check-agents.mjs, scripts/check-hub.mjs") || !unsure.includes('has the line "cd . && node scripts/check-agents.mjs"')) fail(`doctor does not say why a gate does not count:\n${unsure}`);
     fs.writeFileSync(ciFile, ciText);
     // So is one that lost a script its CI runs.
     fs.renameSync(path.join(product, "scripts", "check-delivery.mjs"), path.join(tmp, "check-delivery.mjs"));

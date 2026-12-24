@@ -55,7 +55,7 @@ software-factory-all-in-one/technologies/
   nextjs/                   ← Next.js 16 pack
   csharp/                   ← C# 14 (.NET 10) pack
   dotnet/                    ← .NET 10 LTS platform pack
-  rust/                      ← Rust 1.100 + edition 2024 pack
+  rust/                      ← Rust 1.101 + edition 2024 pack
   swift/                     ← Swift 6.4 language pack
   swiftui/                   ← SwiftUI (27 SDKs) + Apple app delivery pack
   android/                   ← Android with Jetpack Compose 1.13 pack
@@ -169,7 +169,7 @@ A pack whose pinned line the **vendor itself labels beta or preview** is marked 
 | [`nextjs/`](nextjs/README.md) | [`nextjs-16/`](nextjs/nextjs-16/README.md) | [`quality.md`](nextjs/quality.md) | ✅ |
 | [`csharp/`](csharp/README.md) | [`csharp-14/`](csharp/csharp-14/README.md) | [`quality.md`](csharp/quality.md) | ✅ |
 | [`dotnet/`](dotnet/README.md) | [`dotnet-10/`](dotnet/dotnet-10/README.md) | [`quality.md`](dotnet/quality.md) | ✅ |
-| [`rust/`](rust/README.md) | [`rust-1.100/`](rust/rust-1.100/README.md) | [`quality.md`](rust/quality.md) | ✅ |
+| [`rust/`](rust/README.md) | [`rust-1.101/`](rust/rust-1.101/README.md) | [`quality.md`](rust/quality.md) | ✅ |
 | [`swift/`](swift/README.md) | [`swift-6.4/`](swift/swift-6.4/README.md) | [`quality.md`](swift/quality.md) | ✅ |
 | [`swiftui/`](swiftui/README.md) | [`swiftui-27/`](swiftui/swiftui-27/README.md) | [`quality.md`](swiftui/quality.md) | ✅ |
 | [`android/`](android/README.md) | [`android-compose-1.13/`](android/android-compose-1.13/README.md) | [`quality.md`](android/quality.md) | ✅ |

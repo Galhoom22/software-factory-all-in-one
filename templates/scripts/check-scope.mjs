@@ -3,11 +3,10 @@
  * Fails CI if someone adds real application-stack markers outside project-ui/.
  * This planning repo may only contain the UI prototype under project-ui/, and CI installs, tests, lints and builds a prototype that has a package.json.
  */
-import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { join, dirname, posix, relative } from "node:path";
+import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { checksOf, folderAt, workflowsOf } from "./workflow-steps.mjs";
+import { SHAPE, checksOf, workflowsOf } from "./workflow-steps.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const fail = (msg) => {
@@ -86,46 +85,33 @@ walkBannedNames(root);
 if (!existsSync(join(root, "project-ui", "package.json"))) {
   console.log("check-scope: no project-ui/package.json yet — fine until the prototype step (software-factory-all-in-one/01-STEPS.md, Phase 4).");
 } else {
-  // The steps wait as comments in ci.yml; forgotten there, they would leave every prototype change unchecked.
-  const named = /\s(?:--prefix|--dir|--cwd|-C)(?:=|\s+)(?:"([^"]+)"|'([^']+)'|(\S+))/;
-  /** The folder whose package.json a command uses: the one it names, or the nearest above the place where it runs. */
-  const packageOf = ({ command, cwd }) => {
-    const [, ...names] = command.replace(/\s--\s.*$/, "").match(named) ?? [];
-    let dir = folderAt(cwd, names.find(Boolean) ?? ".");
-    while (dir.includes("/") && !dir.startsWith("/") && !existsSync(join(root, dir, "package.json"))) dir = posix.dirname(dir);
-    return dir;
-  };
-  const steps = workflowsOf(root).map(({ starts, commands }) => ({ starts, commands: commands.filter((one) => packageOf(one) === "project-ui").map(({ command }) => command.replace(named, "")) })).filter(({ commands }) => commands.length);
-  if (!steps.length) fail("project-ui/ has a package.json, but no workflow of .github/workflows/ that a pull request or a push to main starts works in it: uncomment the prototype steps at the end of ci.yml");
   let scripts;
   try {
     scripts = JSON.parse(readFileSync(join(root, "project-ui", "package.json"), "utf8")).scripts ?? {};
   } catch (err) {
     fail(`project-ui/package.json cannot be read (${err.message})`);
   }
-  const lacking = (running) => {
-    const done = running.flatMap(({ commands }) => commands.flatMap((command) => checksOf(command, scripts)));
-    return ["install", "test", "lint", "build"].filter((check) => !done.includes(check));
-  };
-  const lacks = lacking(steps);
-  if (lacks.length) fail(`the CI of project-ui/ does not ${lacks.join(", ")}: take the prototype steps at the end of the template's ci.yml, and give project-ui/package.json the scripts they run`);
-  if (!["package-lock.json", "npm-shrinkwrap.json", "pnpm-lock.yaml", "yarn.lock", "bun.lock", "bun.lockb"].some((f) => existsSync(join(root, "project-ui", f)))) fail("project-ui/ has a package.json but no lockfile, so CI may install other versions than you did: commit the lockfile");
-  // A workflow with a paths filter checks only what the filter lets through.
-  // Every file that git would take counts, an image and a hidden setting too, except what tools write and what only people read.
-  const generated = /^(?:node_modules|dist|build|out|coverage|test-results|playwright-report|\.(?:git|next|nuxt|output|svelte-kit|astro|turbo|vercel|netlify|cache|vite|swc|parcel-cache|DS_Store)|Thumbs\.db|\.env(?:\..+)?|.*\.(?:log|tsbuildinfo|md|txt)|LICENSE)$/;
-  const onDisk = (dir) => readdirSync(join(root, dir), { withFileTypes: true }).filter((e) => !generated.test(e.name)).flatMap((e) => (e.isDirectory() ? onDisk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
-  const inGit = () => {
-    try {
-      return execFileSync("git", ["ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "project-ui"], { cwd: root, encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] }).split("\0").filter((f) => f && !f.split("/").some((name) => generated.test(name)));
-    } catch {
-      return []; // no git here, or no repository yet
-    }
-  };
-  const files = inGit();
-  for (const file of files.length ? files : onDisk("project-ui")) {
-    const left = lacking(steps.filter(({ starts }) => starts(file)));
-    if (left.length) fail(`a change of ${file} alone starts no workflow that does ${left.join(", ")}: take the paths filter out, or let project-ui/** through`);
+  // The steps wait as comments in ci.yml; forgotten there, they would leave every prototype change unchecked.
+  const workflows = workflowsOf(root, "project-ui");
+  const commands = workflows.flatMap(({ file, commands }) => commands.map((one) => ({ ...one, file })));
+  const found = commands.filter(({ cwd }) => cwd === "project-ui").map(({ file, command, events }) => ({ file, events, ...checksOf(command, scripts) }));
+  // One event has to bring all four: tests on a pull request and the build on a push leave each of them half checked.
+  const [lacks] = ["pull_request to main", "push to main", "pull_request to master", "push to master"].map((event) => ["install", "test", "lint", "build"].filter((check) => !found.some(({ checks, events }) => events.includes(event) && checks.includes(check)))).sort((a, b) => a.length - b.length);
+  if (lacks.length) {
+    const passedOver = workflows.flatMap((workflow) => workflow.passedOver).filter(({ text }) => text === null || text.includes("project-ui"));
+    const elsewhere = commands.filter(({ command, cwd }) => cwd !== "project-ui" && command.includes("project-ui")).map(({ file, command, cwd }) => `${file}: "${command}" runs in "${cwd}": name the folder in working-directory`);
+    const apart = lacks.every((check) => found.some(({ checks }) => checks.includes(check)))
+      ? [`the checks are split between events or branches: ${[...new Set(found.filter(({ checks }) => checks.length).map(({ file, events }) => `${file} runs on ${events.join(", ")}`))].join("; ")}`]
+      : [];
+    const reasons = [...new Set([...apart, ...passedOver.map(({ why }) => why), ...elsewhere, ...found.filter(({ why }) => why).map(({ file, why }) => `${file}: ${why}`)])];
+    fail([
+      `project-ui/ has a package.json, and no workflow is sure to ${lacks.join(", ")} it whenever a pull request, or whenever a push, changes one of its files.`,
+      ...(reasons.length ? ["What does not count:", ...reasons.map((why) => `  - ${why}`)] : []),
+      "Uncomment the prototype steps at the end of the template's ci.yml and give project-ui/package.json the scripts they run. Steps of your own count in this shape:",
+      SHAPE,
+    ].join("\n"));
   }
+  if (!["package-lock.json", "npm-shrinkwrap.json", "pnpm-lock.yaml", "yarn.lock", "bun.lock", "bun.lockb"].some((f) => existsSync(join(root, "project-ui", f)))) fail("project-ui/ has a package.json but no lockfile, so CI may install other versions than you did: commit the lockfile");
 }
 
 console.log("check-scope: ok");

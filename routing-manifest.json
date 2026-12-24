@@ -329,7 +329,7 @@
         "again",
         "06"
       ],
-      "token_estimate": 20093,
+      "token_estimate": 20288,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "02-DELIVERY.md",
@@ -6770,11 +6770,12 @@
       "triggers": [
         "rust"
       ],
-      "token_estimate": 694,
+      "token_estimate": 740,
       "dependencies": [
         "technologies/rust/official-refs.md",
         "technologies/rust/best-practices.md",
         "technologies/rust/quality.md",
+        "technologies/rust/rust-1.101/README.md",
         "technologies/rust/rust-1.100/README.md",
         "07-judgment/stack-selection.md",
         "technologies/laravel-rust/README.md",
