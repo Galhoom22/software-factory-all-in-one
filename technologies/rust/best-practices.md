@@ -1,10 +1,10 @@
 # Rust — best practices (modern baseline)
 
-Defaults for agents writing **Rust** under this pack. Grounded in [the Book](https://doc.rust-lang.org/stable/book/), [Cargo](https://doc.rust-lang.org/stable/cargo/), [Clippy](https://doc.rust-lang.org/stable/clippy/), and the [Edition Guide](https://doc.rust-lang.org/stable/edition-guide/). Version-specific 1.100 / edition 2024 notes live in [`rust-1.100/`](rust-1.100/README.md).
+Defaults for agents writing **Rust** under this pack. Grounded in [the Book](https://doc.rust-lang.org/stable/book/), [Cargo](https://doc.rust-lang.org/stable/cargo/), [Clippy](https://doc.rust-lang.org/stable/clippy/), and the [Edition Guide](https://doc.rust-lang.org/stable/edition-guide/). Version-specific 1.101 / edition 2024 notes live in [`rust-1.101/`](rust-1.101/README.md).
 
 ## 1. Toolchain and project shape
 
-- Prefer **`rustup` + stable** channel matching the product pin (this pack: **1.100.x**). Avoid nightly for product code unless ADR requires it.
+- Prefer **`rustup` + stable** channel matching the product pin (this pack: **1.101.x**). Avoid nightly for product code unless ADR requires it.
 - Prefer **`cargo new` / `cargo init`** so `edition = "2024"` is the default for greenfield ([edition guide](https://doc.rust-lang.org/stable/edition-guide/editions/creating-a-new-project.html)).
 - Prefer **workspace** layout when multiple crates share a product; one `Cargo.toml` per crate with clear `[package]` metadata.
 - Prefer **`cargo fmt`**, **`cargo clippy`**, **`cargo test`**, and **`cargo doc`** as the default local/CI gate set — same idea as pint/phpunit for PHP products.

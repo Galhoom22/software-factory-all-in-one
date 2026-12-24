@@ -1,340 +1,303 @@
 /**
- * What the workflows of GitHub Actions run when code is pushed or a pull request changes. Steps and jobs that are
- * switched off, or may fail, are left out: they check nothing. Read by check-scope.mjs and by the kit's doctor.
- * Reads the maps, lists, texts and anchors that workflows are written in, not all of YAML.
+ * The commands that the workflows of GitHub Actions are sure to run when code changes. Read by check-scope.mjs and by the kit's doctor.
+ * It does not imitate GitHub (SF-68): it accepts one plain shape of workflow and passes over the rest, with the reason, so that
+ * a reading mistake refuses a check and never invents one. It finds a CI that was left unfinished, not an author who hides that on purpose.
  */
 import { readFileSync, readdirSync } from "node:fs";
 import { join, posix } from "node:path";
-import { isDeepStrictEqual } from "node:util";
 
-/** The folder of the repository, however a workflow writes it. */
-const WORKSPACE = "/__github.workspace__"; // a name nobody writes: a full path typed by hand is not the folder of the repository
-/** Where a folder leads that a command names, seen from the root of the repository, which is ".". */
-export const folderAt = (cwd, to) => (to === WORKSPACE || to.startsWith(`${WORKSPACE}/`) ? posix.join(".", to.slice(WORKSPACE.length)) : posix.isAbsolute(to) ? to : posix.join(cwd, to)).replace(/(?<=.)\/$/, "");
+export const SHAPE = [
+  "the workflow starts on push or pull_request; its only filters are branches with main (or master) by name, paths that let the whole folder through, types with opened and synchronize, and tags beside branches",
+  "the job has no if, strategy, uses or continue-on-error, waits only for such jobs above it, and checks out the change itself",
+  "the step has no if or continue-on-error, names its folder in working-directory, and its script is one plain command on each line, without &&, pipes, quotes or variables",
+].map((rule) => `  - ${rule}`).join("\n");
 
-const KEY = /^(?:"([^"]+)"|'([^']+)'|([^\s"'#:[{][^:#]*?))\s*:(?:\s+(.*)|$)/;
+/** A value that is written in a way this reader does not read. It equals nothing, so nothing is concluded from it. */
+const UNREAD = Symbol("unread");
+const isMap = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+const KEY = /^(?:"([^"\\]+)"|'([^']+)'|([^\s"'#[\]{}&*!|>%@`,?-].*?))\s*:(?=\s|$)\s*(.*)$/;
+const COMMENT = String.raw`\s*(?:\s#.*)?$`;
+const QUOTED = new RegExp(String.raw`^(?:"([^"\\]*)"|'((?:[^']|'')*)')${COMMENT}`);
+const BLOCK = new RegExp(String.raw`^([|>])[+-]?${COMMENT}`);
+const LIST = new RegExp(String.raw`^\[([^[\]{}#]*)\]${COMMENT}`);
 
-/** A map or a list on one line: { run: { shell: bash } }, [main, "release/**"]. */
-function inBrackets(text) {
-  let at = 0;
-  const skip = () => {
-    while (/[\s,]/.test(text[at] ?? "")) at++;
-  };
-  const next = (word) => {
-    word.lastIndex = at;
-    const [found = "", ...parts] = word.exec(text) ?? [];
-    at += found.length;
-    return parts.find((part) => part !== undefined)?.trim() ?? "";
-  };
-  function item(word) {
-    skip();
-    const open = text[at];
-    if (open !== "{" && open !== "[") return next(word);
-    const [close, map, list] = [open === "{" ? "}" : "]", Object.create(null), []];
-    at++;
-    for (skip(); at < text.length && text[at] !== close; skip()) {
-      const start = at;
-      if (open === "[") list.push(item(/"([^"]*)"|'([^']*)'|((?:\$\{\{.*?\}\}|[^,\]])*)/y));
-      else {
-        const key = next(/"([^"]*)"|'([^']*)'|([^:,}]*)/y);
-        skip();
-        if (text[at] === ":") at++;
-        map[key] = item(/"([^"]*)"|'([^']*)'|((?:\$\{\{.*?\}\}|[^,}])*)/y);
-      }
-      if (at === start) at++;
-    }
-    at++;
-    return open === "{" ? map : list;
-  }
-  return item(/(.*)/y);
-}
-
+/** Reads block maps, block lists, texts on one line, "|" texts and lists such as [main, "release/**"]. Throws at a row whose meaning could change others. */
 function read(text) {
   const rows = text.split(/\r?\n/);
-  const anchors = Object.create(null);
   let at = 0;
+  const stop = (why, line = at + 1) => {
+    throw new Error(`line ${line} ${why}`);
+  };
   const depthOf = (row) => row.search(/\S/);
   /** Goes to the next row that says something and tells how deep it stands; -1 at the end. */
   const next = () => {
-    while (at < rows.length && /^\s*(?:#.*|---.*)?$/.test(rows[at])) at++;
+    while (at < rows.length && /^\s*(?:#.*)?$/.test(rows[at])) at++;
+    if (at < rows.length && /^\s*\t/.test(rows[at])) stop("is indented with a tab");
     return at < rows.length ? depthOf(rows[at]) : -1;
   };
   const isItem = () => /^\s*-(?:\s|$)/.test(rows[at]);
-  /** Without its quotes, their escapes or the comment behind it. */
-  const plain = (value) => {
-    const [, double, single] = value.match(/^"((?:\\.|[^"\\])*)"|^'((?:''|[^'])*)'/) ?? [];
-    return double?.replace(/\\(.)/g, (_, sign) => ({ n: "\n", t: "\t" })[sign] ?? sign) ?? single?.replaceAll("''", "'") ?? value.replace(/(^|\s)#.*$/, "").trim().replace(/^~$/, "");
-  };
 
-  function valueOf(value, depth) {
-    const [, anchor, rest] = value.match(/^&(\S+)\s*(.*)$/) ?? [];
-    if (anchor) return (anchors[anchor] = valueOf(rest, depth));
-    if (/^\*\S/.test(value)) return anchors[plain(value).slice(1)] ?? "";
-    if (/^[{[]/.test(value)) {
-      const QUOTED_OR_COMMENT = /("[^"]*"|'[^']*')|(?:^|\s)#.*$/g;
-      const noComment = (row) => row.trim().replace(QUOTED_OR_COMMENT, (_, quoted) => quoted ?? "");
-      let whole = noComment(value);
-      const count = (signs) => whole.replace(QUOTED_OR_COMMENT, "").split(signs).length;
-      while (count(/[{[]/) > count(/[}\]]/) && next() >= 0) whole += ` ${noComment(rows[at++])}`;
-      return inBrackets(whole);
+  function scalar(value) {
+    const quoted = value.match(QUOTED);
+    if (quoted) return quoted[1] ?? quoted[2].replaceAll("''", "'");
+    if (/^["']/.test(value)) return UNREAD;
+    if (/^[&*!%@`]/.test(value)) stop("uses an anchor, an alias or a tag: write the value out", at);
+    const plain = value.replace(/(?:^|\s)#.*$/, "").trim();
+    if (/:(?:\s|$)/.test(plain)) stop("has a second colon: put the text in quotes", at);
+    return /^(?:~|null)?$/.test(plain) ? null : plain;
+  }
+  /** What stands behind a key or a dash of this depth, whose row has just been passed. */
+  function valueOf(value, depth, isInList = false) {
+    const block = value.match(BLOCK);
+    if (/^[|>]/.test(value) && !block) stop("sets the depth of its text by a number: write | alone", at);
+    if (block) {
+      const lines = [];
+      let first; // the first row that says something sets the depth of the text; YAML allows none before it
+      while (at < rows.length && (!rows[at].trim() || depthOf(rows[at]) > depth)) {
+        if (rows[at].trim() && depthOf(rows[at]) < (first ??= depthOf(rows[at]))) stop("stands further left than the first line of its text");
+        lines.push(rows[at++].trim());
+      }
+      return block[1] === "|" ? lines.join("\n") : UNREAD; // ">" makes one line of several
     }
-    if (/^[|>]/.test(value)) {
-      const block = [];
-      while (at < rows.length && (!rows[at].trim() || depthOf(rows[at]) > depth)) block.push(rows[at++]);
-      return block.map((row) => row.trim()).join(value[0] === ">" ? " " : "\n");
-    }
-    let words = plain(value);
-    if (!words) {
+    if (!value || value.startsWith("#")) {
       const deeper = next();
-      return deeper > depth || (deeper === depth && isItem()) ? node(deeper) : "";
+      return deeper > depth || (deeper === depth && isItem() && !isInList) ? node(deeper) : null;
     }
-    while (next() > depth) words += ` ${plain(rows[at++].trim())}`;
-    return words;
+    const list = value.match(LIST);
+    const found = list ? list[1].split(",").map((item) => item.trim()).filter(Boolean).map(scalar) : /^[[{]/.test(value) ? UNREAD : scalar(value);
+    if (/^[[{]/.test(value) && !new RegExp(String.raw`[\]}]${COMMENT}`).test(value)) stop("opens a bracket that does not close on the same line", at);
+    if (next() > depth) stop("continues the value of the line above: write the value on one line");
+    return found;
   }
   function node(depth) {
     if (isItem()) {
       const list = [];
       while (next() === depth && isItem()) {
         const rest = rows[at].slice(depth + 1);
+        if (/^\s*-(?:\s|$)/.test(rest)) stop("holds a list in a list");
         if (KEY.test(rest.trim())) {
           // "- run: x" opens a map that stands where its first key does.
           rows[at] = " ".repeat(depth + 1) + rest;
           list.push(node(depthOf(rows[at])));
         } else {
           at++;
-          list.push(valueOf(rest.trim(), depth));
+          list.push(valueOf(rest.trim(), depth, true));
         }
       }
+      if (next() > depth) stop("is indented in a way that belongs to nothing above it");
       return list;
     }
-    // A text or a list in brackets may stand on the row below its name.
-    if (!KEY.test(rows[at].trim())) return valueOf(rows[at++].trim(), depth - 1);
     const map = Object.create(null);
     while (next() === depth && !isItem()) {
-      const key = rows[at++].trim().match(KEY);
-      if (key) map[key[1] ?? key[2] ?? key[3]] = valueOf(key[4] ?? "", depth);
+      const [, double, single, plain, value] = rows[at].trim().match(KEY) ?? stop('is not a "name: value"');
+      const key = double ?? single ?? plain;
+      if (key in map) stop(`names "${key}" a second time`);
+      at++;
+      map[key] = valueOf(value, depth);
     }
+    if (next() > depth) stop("is indented in a way that belongs to nothing above it");
     return map;
   }
-  return next() < 0 ? {} : node(depthOf(rows[at]));
+  const top = next();
+  if (top >= 0 && /^---\s*$/.test(rows[at])) at++;
+  const doc = next() < 0 ? null : node(depthOf(rows[at]));
+  if (next() >= 0) stop("is indented in a way that belongs to nothing above it");
+  if (!isMap(doc)) throw new Error("holds no workflow");
+  return doc;
 }
 
-/** Without a comment, a here-document and the signs inside quotes, which would read as commands. */
-const withoutTexts = (text) => text
-  .replace(/\\\r?\n\s*/g, " ")
-  .replace(/(<<-?\s*(["']?)(\w+)\2.*)\n(?:[\s\S]*?\n)??\s*\3[ \t]*(?=\n|$)/g, "$1")
-  .replace(/\\.|"(?:\\[\s\S]|[^"\\])*"|'[^']*'|(^|\s)#.*$/gm, (found, before) => before ?? found.replace(/[;&|()\n]/g, " "));
-
-/** The simple commands as they stand, those in a subshell with its brackets. */
-const partsOf = (text) => withoutTexts(text).split(/\n|&&|;/).map((part) => part.trim().replace(/^(?:(?:then|do|else|\{)\s+)+/, "")).filter(Boolean);
-/** The part whose failure stops the step; "" when nothing does. A pipe reports its last command, unless pipefail is set. */
-function decisive(part, pipefail) {
-  if (/\|\|\s*(?:true|:|echo|exit 0)(?:\s|\)|$)/.test(part) || /^!\s/.test(part)) return "";
-  const inFront = part.split(/(?<![>&])&(?![>&])/).at(-1); // what stands before a single & runs behind the step's back
-  const command = pipefail ? inFront : inFront.split(/(?<!\|)\|(?!\|)/).at(-1);
-  return command.trim().replace(/^\(\s*|(?<!\([^)]*)\)$/g, "").replace(/^(?:\w+=(?!\$\()\S*\s+)+/, "").trim();
+/** Where changes go. Whether another branch is the default one, no file of the repository says. */
+const DEFAULT_BRANCH = ["main", "master", "*", "**"];
+/** Why this event does not start the workflow for every change in the folder; "" when it does. */
+function eventRefused(name, filters, folder) {
+  if (filters === null) return "";
+  if (!isMap(filters)) return "has filters written in a way this gate does not read";
+  const known = name === "push" ? ["branches", "paths", "tags"] : ["branches", "paths", "types"];
+  const other = Object.keys(filters).find((key) => !known.includes(key));
+  if (other) return `is filtered by "${other}"`;
+  const { branches, paths, types, tags } = filters;
+  const lists = Object.entries(filters).find(([, list]) => !Array.isArray(list) || !list.length || list.some((item) => typeof item !== "string" || item.startsWith("!")));
+  if (lists) return `has "${lists[0]}" that is not a plain list, or that takes something back with "!"`;
+  if (branches && !branches.some((branch) => DEFAULT_BRANCH.includes(branch))) return 'has "branches" without main or master: name your default branch beside main, or take the filter out';
+  if (tags && !branches) return "starts for tags only";
+  if (types && !["opened", "synchronize"].every((type) => types.includes(type))) return 'has "types" without opened and synchronize';
+  const whole = folder === "." ? ["**"] : ["**", `${folder}/**`];
+  if (paths && !paths.some((path) => whole.includes(path))) return `has "paths" without "${whole.at(-1)}"`;
+  return "";
+}
+/** The events that start the workflow for every change in the folder, each with its branch ("push to main"), or why there is none. */
+function startsOf({ on }, folder) {
+  const events = isMap(on) ? on : Object.fromEntries((Array.isArray(on) ? on : [on]).filter((name) => typeof name === "string").map((name) => [name, null]));
+  const starts = Object.entries(events).filter(([name]) => name === "push" || name === "pull_request").map(([name, filters]) => [name, eventRefused(name, filters, folder)]);
+  if (!starts.length) return { events: [], why: on === UNREAD ? '"on" is written in a way this gate does not read: give each event a line of its own' : "neither push nor pull_request starts it" };
+  return { events: starts.filter(([, why]) => !why).flatMap(([name]) => {
+    const branches = events[name]?.branches;
+    return ["main", "master"].filter((branch) => !branches || [branch, "*", "**"].some((one) => branches.includes(one))).map((branch) => `${name} to ${branch}`);
+  }), why: starts.filter(([, why]) => why).map(([name, why]) => `${name} ${why}`).join("; ") };
 }
 
-/** The simple commands of a shell text, without comments and without those whose failure is swallowed ("|| true", a pipe). */
-export function shellCommands(text, pipefail = /\bset\s[^\n]*\bpipefail\b/.test(text)) {
-  return partsOf(text).map((part) => decisive(part, pipefail)).filter(Boolean);
+const JOB = ["name", "runs-on", "timeout-minutes", "permissions", "env", "defaults", "concurrency", "container", "services", "outputs", "needs", "steps"];
+const STEP = ["name", "id", "run", "env", "shell", "working-directory", "timeout-minutes"];
+/** Programs that end when their work is done and change nothing for the line after them, as "exit 0" or "set +e" would. */
+const PROGRAMS = /^(?:npm|npx|pnpm|yarn|bun|bunx|node|corepack)$/;
+const PLAIN_LINE = /^[\w@%+=:,./^~ -]+$/;
+
+/** The commits that GitHub calls the change itself. A branch, even its own, may have moved on or belong to another repository. */
+const THE_CHANGE = /^\$\{\{\s*github\.(?:sha|event\.pull_request\.head\.sha)\s*\}\}$/;
+/** Whether a step puts other code, or the code in another place, under the steps after it. */
+function isOtherCode(step) {
+  if (!isMap(step) || !/^actions\/checkout@/i.test(typeof step.uses === "string" ? step.uses : "") || !step.with) return false;
+  return !isMap(step.with) || "repository" in step.with || "path" in step.with || ("ref" in step.with && !(typeof step.with.ref === "string" && THE_CHANGE.test(step.with.ref)));
 }
 
-const CHECKS = ["test", "lint", "build"];
-/** A name that says what it does, such as "test:unit"; "latest" and "rebuild" say something else. */
-const names = (check, text = "") => new RegExp(String.raw`(?:^|[^a-z])${check}s?(?:[^a-z]|$)`, "i").test(text);
-const TOOLS = {
-  test: /^(?:vitest|jest|mocha|ava|tap|karma|wtr|testcafe)$/,
-  lint: /^(?:eslint|oxlint|xo|standard)$/,
-  build: /^(?:webpack|rollup|esbuild|tsup|tsdown)$/,
-};
-/** Tools that read the code and test nothing: a script may use them to lint or to build. */
-const READS_CODE = /^(?:tsc|vue-tsc|svelte-check|prettier|stylelint|knip|depcheck|publint)$/;
-/** Tools that pass a task on, so an unknown word may be any work: "make verify". */
-const PASSES_ON = /^(?:turbo|nx|lerna|moon|make|just|task|gulp|grunt|deno|bun)$/;
-/** Tools that are told what to do ("next build", "turbo run lint test"). */
-const TOLD = /^(?:next|nuxt|nuxi|vite|astro|remix|react-router|svelte-kit|ng|vue-cli-service|react-scripts|gatsby|expo|parcel|rspack|rsbuild|playwright|deno|bun|biome|turbo|nx|lerna|moon|make|just|task|gulp|grunt)$/;
-const RUNS_A_FILE = /^(?:node|bash|sh|tsx|ts-node|python3?)$/;
-const DOES_NOTHING = /^(?:echo|printf|true|:|exit|ls|cat|rm|mkdir|cp|mv|cd|test|\[|if|set|export|sleep|which|pwd|touch|rimraf|del-cli|mkdirp|copyfiles|cpx|shx|wait-on|kill-port)$/;
-
-/**
- * What a command checks in a package with these scripts: "install", "test", "lint" or "build"; "other" for a program nobody knows here, "reading" and "setup" for known work of another kind, nothing when it does none.
- * The program that runs decides, never a word among its arguments: "npm install vitest" tests nothing, and neither does "npm run test" without such a script.
- */
-export function checksOf(command, scripts = {}, seen = []) {
-  const words = command.replace(/["']/g, "").replace(/\s(?:-w|--workspace|--filter|-F|-p|--package|--loglevel)[= ]\S+/g, "").split(/\s+/);
-  while (/^(?:env|time|cross-env|npx|bunx|pnpx)$|^\w+=|^-/.test(words[0] ?? "")) words.shift();
-  const [program = "", ...rest] = words;
-  const verbs = rest.filter((word) => !word.startsWith("-"));
-  if (DOES_NOTHING.test(program) || /(?:^| )--(?:version|help|list|listTests|print-config)\b/.test(rest.join(" "))) return [];
-  const script = (name) => {
-    if (!scripts[name] || seen.includes(name)) return [];
-    const does = shellCommands(scripts[name]).flatMap((part) => checksOf(part, scripts, [...seen, name]));
-    // A program nobody knows here does what the name of its script says. A known one does what it does: "test": "eslint ." tests nothing.
-    return [...does, ...CHECKS.filter((check) => names(check, name) && (does.includes("other") || (check !== "test" && does.includes("reading"))))];
-  };
-  if (/^(?:npm|pnpm|yarn|bun)$/.test(program)) {
-    const [verb = program === "yarn" ? "install" : "", name = ""] = verbs;
-    if (/^(?:ci|i|install|clean-install)$/.test(verb)) return /\s(?:-g|--global)\b/.test(command) ? [] : ["install"];
-    if (/^(?:exec|x|dlx)$/.test(verb)) return checksOf(rest.slice(rest.indexOf(verb) + 1).join(" "), scripts, seen);
-    if (/^run(?:-script)?$/.test(verb)) return script(name);
-    if (!(program === "bun" && CHECKS.includes(verb))) {
-      const wanted = /^(?:t|tst)$/.test(verb) ? "test" : verb;
-      // npm starts scripts only; the others also start an installed tool by its name.
-      return scripts[wanted] || program === "npm" ? script(wanted) : checksOf(rest.slice(rest.indexOf(verb)).join(" "), scripts, seen);
-    }
-  }
-  if (/^(?:npm-run-all\d*|run-s|run-p)$/.test(program)) return verbs.flatMap((name) => Object.keys(scripts).filter((one) => one === name || (name.endsWith("*") && one.startsWith(name.replace(/\*+$/, "")))).flatMap(script));
-  if (/^(?:bash|sh)$/.test(program) && /^-\w*c$/.test(rest[0])) return checksOf(rest.slice(1).join(" "), scripts, seen);
-  if (program === "node" && /^(?:-e|--eval|-p|--print)$/.test(rest[0])) return [];
-  const nameOf = (file = "") => file.split("/").at(-1).replace(/\.\w+$/, "");
-  const tool = nameOf(program);
-  const started = RUNS_A_FILE.test(tool) ? nameOf(verbs[0]) : program.includes("/") ? tool : "";
-  const does = CHECKS.filter((check) => TOOLS[check].test(tool) || TOOLS[check].test(started) || names(check, started) || (TOLD.test(tool) && verbs.some((verb) => names(check, verb))));
-  if (tool === "node" && rest.includes("--test") || tool === "cypress" && verbs[0] === "run") does.push("test");
-  if (tool === "biome" && /^(?:check|ci)$/.test(verbs[0])) does.push("lint");
-  // A tool that only sets the scene: "doppler run -- npm test".
-  if (!does.length && rest.includes("--")) return checksOf(rest.slice(rest.indexOf("--") + 1).join(" "), scripts, seen);
-  if (does.length) return does;
-  return [READS_CODE.test(tool) ? "reading" : TOLD.test(tool) && !PASSES_ON.test(tool) ? "setup" : "other"];
+function jobRefused(job, sound) {
+  if (!isMap(job)) return "is written in a way this gate does not read";
+  const other = Object.keys(job).find((key) => !JOB.includes(key));
+  if (other) return `has "${other}"`;
+  if (!Array.isArray(job.steps)) return "has no list of steps";
+  if (job.steps.some((step) => typeof step?.run === "string" && /(?:^|&&|;)\s*git (?:checkout|switch|reset|pull|merge)(?![\w-])/m.test(step.run))) return "changes the code with git before or between its steps, so they may not see the change";
+  if (job.steps.some(isOtherCode)) return "has a checkout that may not bring the change into the root: take out ref, repository and path, and give each setting under with a line of its own";
+  const waits = [job.needs ?? []].flat().find((name) => !sound.has(name));
+  return waits === undefined ? "" : `waits for ${typeof waits === "string" ? `"${waits}", which is no accepted job above it` : "jobs written in a way this gate does not read"}`;
 }
-
-const entries = (value) => (value && typeof value === "object" ? Object.values(value) : []);
-/** A condition that no change of code meets: "false", or an event of another kind. */
-const NEVER = /^(?:\$\{\{\s*)?(?:false\b|github\.event_name\s*==\s*["'](?!push\b|pull_request\b|merge_group\b))/;
-const isSkipped = (part) => NEVER.test(part.if ?? "");
-const isOff = (part) => isSkipped(part) || /\btrue\b/.test(part["continue-on-error"] ?? "");
-/** One name, a list, or a list in brackets. */
-const namesOf = (value = "") => (Array.isArray(value) ? value : String(value).replace(/^\[|\]$/g, "").split(",")).map((name) => String(name).trim().replace(/^(["'])(.*)\1$/, "$2")).filter(Boolean);
-/** A job that waits for a skipped one is skipped too, unless it says that it runs in any case. */
-const waitsForNothing = (job, jobs, seen = []) => !/\b(?:always|failure|cancelled)\(\)/.test(job.if ?? "") && namesOf(job.needs).some((name) => jobs[name] && !seen.includes(name) && (isSkipped(jobs[name]) || waitsForNothing(jobs[name], jobs, [...seen, name])));
-
-/** GitHub's patterns: "**" crosses folders and "*" does not; "?", "+" and "[…]" are those of a regular expression. */
-function matches(pattern, name) {
-  const parts = pattern.replace(/\*\*\/|\*\*|\*|[.^${}()|\\]/g, (sign) => ({ "**/": "(?:.*/)?", "**": ".*", "*": "[^/]*" })[sign] ?? `\\${sign}`);
-  try {
-    return new RegExp(`^${parts}$`).test(name);
-  } catch {
-    return false;
-  }
-}
-/** Whether the filter of an event lets one of these names through. The last pattern that matches decides, and "!" takes back. */
-function letsThrough(event, filter, names) {
-  const [only, never] = [event[filter], event[`${filter}-ignore`]].map(namesOf);
-  const isListed = (patterns, name) => patterns.reduce((listed, pattern) => (pattern.startsWith("!") ? listed && !matches(pattern.slice(1), name) : listed || matches(pattern, name)), false);
-  return names.some((name) => (!only.length || isListed(only, name)) && !isListed(never, name));
-}
-/** What teams call the branch that their changes go to. */
-const DEFAULT_BRANCH = ["main", "master", "trunk", "develop", "dev"];
-/** Whether pushed code or a changed pull request starts the workflow; with a file, whether a change of that file alone does. */
-function runsOnChange({ on = "" }, file) {
-  if (typeof on === "string" || Array.isArray(on)) return /\b(?:push|pull_request|merge_group)\b/.test(String(on));
-  return Object.entries(on).some(([name, value]) => {
-    const event = value && typeof value === "object" ? value : {};
-    if (!["push", "pull_request", "merge_group"].includes(name) || (file && !letsThrough(event, "paths", [file]))) return false;
-    // A push that names only tags is a release, and a pull request that only gets a label is no change of code.
-    if (name === "push" && (event.tags || event["tags-ignore"]) && !event.branches && !event["branches-ignore"]) return false;
-    if (event.types && name === "pull_request" && !namesOf(event.types).includes("synchronize")) return false;
-    return letsThrough(event, "branches", name === "push" ? [...DEFAULT_BRANCH, "some-change"] : DEFAULT_BRANCH);
-  });
-}
-const isMap = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
-/** { "env.UI": "project-ui", "matrix.app.dir": "site" } of a map of values, as an expression names them. */
-const known = (kind, map) => Object.fromEntries(Object.entries(isMap(map) ? map : {}).flatMap(([name, value]) => (isMap(value) ? Object.entries(known(`${kind}.${name}`, value)) : typeof value === "string" ? [[`${kind}.${name}`, value]] : [])));
-/** The text with the values that the workflow itself gives: ${{ env.UI }}, ${{ inputs.dir }} and ${{ matrix.app }}. */
-const filled = (text, values) => text
-  .replace(/\$\{\{\s*((?:env|inputs|matrix)(?:\.[\w-]+)+)\s*\}\}/g, (found, name) => values[name] ?? found)
-  .replace(/\$\{\{\s*github\.workspace\s*\}\}/g, WORKSPACE);
-/** A script with those values and with $UI, which only a shell fills in. */
-const scriptOf = (text, values) => filled(text, values).replace(/\$(?:\{(\w+)\}|(\w+))/g, (found, braced, bare) => values[`env.${braced ?? bare}`] ?? ((braced ?? bare) === "GITHUB_WORKSPACE" ? WORKSPACE : found));
-/** The variables of a workflow, a job or a step; their own values may name others. */
-const variablesOf = (map, values) => Object.fromEntries(Object.entries(known("env", map)).map(([name, value]) => [name, filled(value, values)]));
-/** One set of values for each run of a job, as GitHub works a matrix out: every combination, less "exclude", then "include" on those it fits or as a run of its own. */
-function runsOfMatrix({ strategy }) {
-  const { include, exclude, ...lists } = isMap(strategy?.matrix) ? strategy.matrix : {};
-  const fits = (row, part) => Object.entries(part).every(([name, value]) => isDeepStrictEqual(row[name], value));
-  const more = entries(include).filter(isMap);
-  const rows = more.length && !Object.keys(lists).length ? [] : Object.entries(lists)
-    .reduce((sets, [name, values]) => sets.flatMap((set) => (Array.isArray(values) ? values : namesOf(values)).map((value) => ({ ...set, [name]: value }))), [{}])
-    .filter((row) => !entries(exclude).some((part) => isMap(part) && fits(row, part)));
-  const added = [];
-  for (const one of more) {
-    const shared = Object.fromEntries(Object.entries(one).filter(([name]) => Object.hasOwn(lists, name)));
-    const same = rows.filter((row) => fits(row, shared));
-    for (const row of same) Object.assign(row, one);
-    if (!same.length) added.push(one);
-  }
-  return [...rows, ...added].map((row) => known("matrix", row));
-}
-/** What a workflow or an action takes in: the given values, else its own defaults. */
-const inputsOf = (declared, given) => ({ ...known("inputs", Object.fromEntries(Object.entries(declared && typeof declared === "object" ? declared : {}).map(([name, input]) => [name, input?.default]))), ...known("inputs", given) });
-const isLocal = (uses) => typeof uses === "string" && uses.startsWith("./");
-const DEEPEST = 5; // how far one local file may call another
-
-/** What the steps run, those of the actions of this repository too. `open` gives the text of a file, "" when it is not there. */
-function commandsOfSteps(steps, values, defaults, open, depth) {
-  return entries(steps).filter((step) => !isOff(step)).flatMap((step) => {
-    const here = { ...values, ...variablesOf(step.env, values) };
-    if (isLocal(step.uses) && depth < DEEPEST) {
-      const action = read(open(`${step.uses}/action.yml`) || open(`${step.uses}/action.yaml`));
-      const given = Object.fromEntries(Object.entries(inputsOf(action.inputs, step.with)).map(([name, value]) => [name, filled(value, here)]));
-      return commandsOfSteps(action.runs?.steps, { ...Object.fromEntries(Object.entries(here).filter(([name]) => name.startsWith("env."))), ...given }, {}, open, depth + 1);
-    }
-    if (typeof step.run !== "string") return [];
-    const script = scriptOf(step.run, here);
-    let cwd = folderAt(".", filled(step["working-directory"] ?? defaults["working-directory"] ?? ".", here));
-    let before = cwd;
-    let outside; // where a subshell started: it leaves the step there again
-    // GitHub sets pipefail only where the workflow names the shell itself.
-    const shell = step.shell ?? defaults.shell ?? "";
-    const pipefail = shell === "bash" || /\bpipefail\b/.test(shell + script);
-    return partsOf(script).flatMap((part) => {
-      if (/^\((?!\()/.test(part)) outside ??= cwd;
-      const [command] = shellCommands(part, pipefail);
-      const to = command?.match(/^cd ["']?([^\s"']+)/)?.[1];
-      if (to) [before, cwd] = [cwd, to === "-" ? before : folderAt(cwd, to)];
-      const found = command ? [{ command, cwd }] : [];
-      if (outside !== undefined && /\)$/.test(part) && !/\([^)]*\)$/.test(part.replace(/^\(/, ""))) [cwd, outside] = [outside, undefined];
-      return found;
-    });
-  });
-}
-/** GitHub refuses a call of a workflow that does not say "workflow_call". */
-const isCallable = ({ on = "" }) => (isMap(on) ? "workflow_call" in on : namesOf(on).includes("workflow_call"));
-/** What the jobs run, those of the workflows of this repository that they call too. */
-function commandsOfJobs(doc, open, inputs = {}, depth = 0) {
-  return entries(doc.jobs).filter((job) => !isOff(job) && !waitsForNothing(job, doc.jobs)).flatMap((job) => runsOfMatrix(job).flatMap((row) => {
-    const given = { ...inputs, ...row };
-    const shared = { ...given, ...variablesOf(doc.env, given) };
-    const values = { ...shared, ...variablesOf(job.env, shared) };
-    if (isLocal(job.uses) && depth < DEEPEST) {
-      const called = read(open(job.uses));
-      if (!isCallable(called)) return [];
-      const passed = Object.fromEntries(Object.entries(inputsOf(called.on?.workflow_call?.inputs, job.with)).map(([name, value]) => [name, filled(value, values)]));
-      return commandsOfJobs(called, open, passed, depth + 1);
-    }
-    return commandsOfSteps(job.steps, values, { ...doc.defaults?.run, ...job.defaults?.run }, open, depth);
-  }));
+/** The commands of a step, or why they do not count. */
+function commandsOf(step, shell, runner) {
+  const other = Object.keys(step).find((key) => !STEP.includes(key));
+  if (other) return { why: `has "${other}"` };
+  if (typeof step.run !== "string") return { why: "has a script written in a way this gate does not read: use one line without quotes, or run: |" };
+  // PowerShell, the default on Windows, reports only the last command of a step.
+  const labels = typeof runner === "string" ? runner : JSON.stringify(runner) ?? "";
+  const stopsAtFailure = shell === undefined ? /ubuntu|linux|macos/i.test(labels) && !/windows|\$\{\{/i.test(labels) : shell === "bash" || shell === "sh";
+  if (!stopsAtFailure) return { why: 'may run in a shell that goes on after a failure: name "shell: bash"' };
+  const commands = step.run.split("\n").map((line) => line.replace(/(?:^|\s)#.*$/, "").trim()).filter(Boolean);
+  const odd = commands.find((line) => !PLAIN_LINE.test(line) || !PROGRAMS.test(line.split(" ")[0]));
+  return odd ? { why: `has the line "${odd}", which is not one plain command of npm, npx, pnpm, yarn, bun or node` } : { commands };
 }
 
 /**
- * The workflows of a repository. `starts(file)` tells whether a change of this file alone starts one, and `commands` is what it runs
- * when code changes: [{ command, cwd }] in their order, where cwd "." is the root of the repository.
+ * The workflows of a repository, for changes in `folder` ("." is every change): [{ file, commands, passedOver }].
+ * `commands` are those that every such change is sure to run, [{ command, cwd, events }] with "." for the root of the repository and the events that start them, such as "push to main";
+ * `passedOver` says what does not count and why, [{ why, text }], where `text` is what the refused part says, or null when it stands in another file.
  */
-export function workflowsOf(root) {
-  const open = (file) => {
-    try {
-      return readFileSync(join(root, file), "utf8");
-    } catch {
-      return "";
-    }
-  };
-  const folder = ".github/workflows";
+export function workflowsOf(root, folder) {
+  const home = join(root, ".github", "workflows");
   let files;
   try {
-    files = readdirSync(join(root, folder));
+    files = readdirSync(home, { withFileTypes: true }).filter((entry) => !entry.isDirectory() && /\.ya?ml$/.test(entry.name)).map((entry) => entry.name).sort();
   } catch {
     return [];
   }
-  return files.filter((f) => /\.ya?ml$/.test(f)).map((f) => read(open(`${folder}/${f}`))).map((doc) => ({ starts: (file) => runsOnChange(doc, file), commands: runsOnChange(doc) ? commandsOfJobs(doc, open) : [] }));
+  return files.map((file) => {
+    const source = readFileSync(join(home, file), "utf8").replace(/^\uFEFF/, "");
+    const [commands, passedOver] = [[], []];
+    const pass = (why, part) => passedOver.push({ why: `${file}: ${why}`, text: part === null ? null : typeof part === "string" ? part.replace(/^\s*#.*$/gm, "") : JSON.stringify(part) });
+    let doc;
+    try {
+      doc = read(source);
+    } catch (err) {
+      pass(err.message, source);
+      return { file, commands, passedOver };
+    }
+    const { events, why: late } = startsOf(doc, folder);
+    if (late) pass(late, source);
+    if (!events.length) return { file, commands, passedOver };
+    const sound = new Set();
+    for (const [name, job] of Object.entries(isMap(doc.jobs) ? doc.jobs : {})) {
+      const why = jobRefused(job, sound);
+      if (why) {
+        // The steps of a called workflow stand in another file.
+        pass(`the job "${name}" ${why}`, isMap(job) && "uses" in job ? null : source);
+        continue;
+      }
+      sound.add(name);
+      const setting = (key) => [job, doc].map((part) => (part.defaults === undefined ? undefined : isMap(part.defaults?.run) ? part.defaults.run[key] : UNREAD)).find((value) => value !== undefined);
+      job.steps.forEach((step, i) => {
+        const here = `the step ${typeof step?.name === "string" ? `"${step.name}"` : i + 1} of "${name}"`;
+        if (!isMap(step)) return pass(`${here} is written in a way this gate does not read`, source);
+        if (typeof step.uses === "string" && step.uses.startsWith("./")) return pass(`${here} starts ${step.uses}, and this gate reads no steps in another file`, null);
+        if (!("run" in step)) return;
+        const cwd = step["working-directory"] ?? setting("working-directory") ?? ".";
+        if (typeof cwd !== "string" || !/^[\w@. /-]+$/.test(cwd) || /(?:^|\/)\.\.(?:\/|$)/.test(cwd)) return pass(`${here} names its folder in a way this gate does not read: write working-directory out, without variables`, source);
+        const { commands: found, why: refused } = commandsOf(step, step.shell ?? setting("shell"), job["runs-on"]);
+        if (refused) pass(`${here} ${refused}`, { ...step, cwd });
+        else commands.push(...found.map((command) => ({ command, cwd: posix.normalize(`${cwd}/.`), events })));
+      });
+    }
+    return { file, commands, passedOver };
+  });
+}
+
+/** Tools by what they do. A name alone proves nothing: "test": "eslint ." tests nothing. */
+const DOES = {
+  test: /^(?:(?:vitest(?! (?:list|init|bench))|jest|mocha|ava|tap|karma|wtr|testcafe)(?: |$)|(?:playwright|ng|react-scripts|bun|deno) test(?: |$)|cypress run|node (?:--\S+ )*--test(?: |$))/,
+  lint: /^(?:(?:eslint|oxlint|xo|standard)(?: |$)|biome (?:check|ci|lint)(?: |$)|(?:next|nuxt|ng|expo|deno) lint(?: |$))/,
+  build: /^(?:(?:webpack|rollup|esbuild|tsup|tsdown)(?: |$)|(?:next|nuxt|nuxi|vite|astro|remix|react-router|ng|react-scripts|vue-cli-service|gatsby|parcel|rspack|rsbuild) build(?: |$)|expo export)/,
+};
+/** They read the code and test nothing: a script may lint with them, and build with a compiler. */
+const READS_CODE = /^(?:(?:tsc|vue-tsc|svelte-check|prettier|stylelint)(?: |$)|astro check)/;
+/** A script file of the product does what the package.json script that starts it is named after. */
+const OWN_FILE = /^(?:(?:node|bash|sh|tsx|ts-node|python3?) (?!-)|\.\/)\S+/;
+/** With these a tool looks at nothing, or forgives what it finds. Read without case and inner dashes, as "--show-config" and "--showConfig" are one. */
+const NO_CHECK = /^-(?:h|v|-(?:version|help|list|listtests|printconfig|inspectconfig|envinfo|showconfig|init|clearcache|dryrun|suppressall|suppressrule))$/;
+const checksNothing = (tool) => tool.split(" ").some((word) => NO_CHECK.test(word.split("=")[0].toLowerCase().replace(/(?<=\w)-/g, "")));
+const INSTALL_FLAG = /^--(?:frozen-lockfile|immutable|ignore-scripts|prefer-offline|legacy-peer-deps|no-audit|no-fund|silent)$/;
+
+/**
+ * What one plain command of a workflow does in a package with these scripts: { checks, why }, where checks holds "install", "test", "lint" or "build"
+ * and `why` says what is in the way of a command that looks like more.
+ */
+export function checksOf(command, scripts = {}) {
+  const found = readCommand(command, scripts);
+  return found.checks.length || found.why ? found : { checks: [], why: `"${command}" is no install, test, lint or build that this gate knows` };
+}
+function readCommand(command, scripts) {
+  const words = command.split(/\s+/);
+  if (words[0] === "yarn" && /^(?:--|$)/.test(words[1] ?? "")) words.splice(1, 0, "install"); // yarn alone installs
+  const [program, verb = "", ...rest] = words;
+  if (!/^(?:npm|pnpm|yarn|bun)$/.test(program)) return { checks: toolChecks(command, scripts, "", []) };
+  if (verb.startsWith("-")) return { checks: [], why: `"${command}" has an option in front of what it runs: write the option behind it` };
+  if (/^(?:install|i)$/.test(verb) || (verb === "ci" && /^(?:npm|bun)$/.test(program)) || (verb === "clean-install" && program === "npm")) {
+    const other = rest.find((word) => !INSTALL_FLAG.test(word));
+    return other ? { checks: [], why: `"${command}" is no plain install, because of ${other}` } : { checks: ["install"] };
+  }
+  const { name, args } = scriptOf(words);
+  if (!name) return /^run/.test(verb) ? { checks: [], why: `"${command}" names no script behind "${verb}"` } : { checks: toolChecks(command, scripts, "", []) };
+  if (!isBare(args)) return { checks: [], why: `"${command}" takes arguments: write them into the script in package.json` };
+  if (typeof scripts[name] !== "string") return { checks: [], why: /^run/.test(verb) || /^t/.test(verb) ? `"${command}" has no script "${name}" in package.json` : undefined };
+  const checks = scriptChecks(name, scripts, "", []);
+  if (checks.includes(kindOf(name))) return { checks };
+  return { checks, why: `"${command}" runs "${scripts[name]}", which ${checks.length ? `only does ${checks.join(", ")}` : "does none of them"} as far as this gate knows` };
+}
+/** The script of package.json that a command of a package manager starts, and what stands behind its name. */
+function scriptOf([program, verb = "", ...rest]) {
+  if (/^run(?:-script)?$/.test(verb)) return { name: rest[0]?.startsWith("-") ? "" : rest[0], args: rest.slice(1) };
+  if (/^(?:t|tst|test)$/.test(verb) && program !== "bun") return { name: "test", args: rest };
+  // "bun test" and "bun build" are tools of bun itself.
+  return { name: /^(?:pnpm|yarn|bun)$/.test(program) && /^\w/.test(verb) && !(program === "bun" && /^(?:test|build)$/.test(verb)) ? verb : "", args: rest };
+}
+const kindOf = (name) => name.match(/^(test|lint|build)(?:$|[:-])/)?.[1];
+/** Arguments may send the script to another folder or package, or let it be missing. */
+const isBare = (args) => args.every((word) => /^(?:-s|--silent)$/.test(word));
+function scriptChecks(name, scripts, outer, seen) {
+  if (seen.includes(name) || typeof scripts[name] !== "string") return [];
+  const script = scripts[name].replace(/"[^"]*"|'[^']*'/g, (text) => text.replace(/[^\w./-]/g, "_").replace(/^_|_$/g, "")).trim();
+  const parts = script.split(/\s*&&\s*/);
+  // Joined in another way, a failure may be swallowed; a variable may hold any option; "cd" and "exit" change what the rest means.
+  if (parts.some((part) => /[|;&`#$\\\n]|^[({!]|^(?:cd|exit|exec|set)(?: |$)/.test(part))) return [];
+  const kind = kindOf(name) ?? outer;
+  return [...new Set(parts.flatMap((part) => toolChecks(part, scripts, kind, [...seen, name])))].sort();
+}
+/** What a command does that starts a tool, a script of package.json or a file of the product; `kind` is what its own script is named after. */
+function toolChecks(command, scripts, kind, seen) {
+  const tool = command.replace(/\s+/g, " ").replace(/^(?:(?:cross-env|npx|bunx|-y|--yes|--no-install|\w+=\S*) )+/, "");
+  if (checksNothing(tool)) return [];
+  const known = Object.keys(DOES).filter((check) => DOES[check].test(tool));
+  if (known.length) return known;
+  if (/^(?:npm|pnpm|yarn|bun) /.test(tool)) {
+    const { name, args } = scriptOf(tool.split(" "));
+    return isBare(args) ? scriptChecks(name, scripts, kind, seen) : [];
+  }
+  // "test": "node scripts/build.mjs" was copied from the row beside it.
+  const says = OWN_FILE.exec(tool)?.[0].split(/[ /]/).at(-1).match(/(?<![a-z])(?:test|lint|build)/g);
+  return kind && ((OWN_FILE.test(tool) && (!says || says.includes(kind))) || (kind === "lint" && READS_CODE.test(tool)) || (kind === "build" && /^(?:vue-)?tsc(?: |$)/.test(tool))) ? [kind] : [];
 }

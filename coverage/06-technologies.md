@@ -49,7 +49,7 @@ Paths under `software-factory-all-in-one/technologies/`.
 | ✅ | .NET pack hub | `technologies/dotnet/` | **88** | Learn.microsoft.com/dotnet; Context7 `/websites/learn_microsoft_en-us_dotnet` |
 | ✅ | .NET 10 version slice | `technologies/dotnet/dotnet-10/` | **88** | LTS TFM; SDK/CLI/host/DI; .NET 11 STS noted |
 | ✅ | Rust pack hub | `technologies/rust/` | **88** | doc.rust-lang.org/stable; Context7 `/rust-lang/rust` |
-| ✅ | Rust 1.100 + edition 2024 slice | `technologies/rust/rust-1.100/` | **88** | use / stop / mistakes; stable 1.100.1; edition 2024 |
+| ✅ | Rust 1.101 + edition 2024 slice | `technologies/rust/rust-1.101/` | **88** | use / stop / mistakes; stable 1.101.0; 1.100 kept as the previous line; edition 2024 |
 | ✅ | Swift pack hub | `technologies/swift/` | **88** | swift.org docs + API Design Guidelines; DocC JSON read path noted |
 | ✅ | Swift 6.4 slice | `technologies/swift/swift-6.4/` | **88** | use / stop / mistakes; stable 6.4.4; Swift 6 mode, approachable concurrency |
 | ✅ | SwiftUI pack hub | `technologies/swiftui/` | **88** | Observation, navigation, HIG, privacy manifest, App Review readiness |

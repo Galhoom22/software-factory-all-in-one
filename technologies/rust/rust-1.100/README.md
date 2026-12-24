@@ -1,4 +1,6 @@
-# Rust 1.100 — version slice
+# Rust 1.100 — version slice (previous line)
+
+> New work uses [`rust-1.101/`](../rust-1.101/README.md). Open this slice only for a product still pinned to 1.100.
 
 **Toolchain:** Rust **1.100.1** (stable, **2026-11-27**) — [Release notes](https://doc.rust-lang.org/stable/releases.html)  
 **Edition for new crates:** **2024** — [Creating a new project](https://doc.rust-lang.org/stable/edition-guide/editions/creating-a-new-project.html) · [Edition Guide](https://doc.rust-lang.org/stable/edition-guide/)  

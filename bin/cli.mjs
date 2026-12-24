@@ -264,13 +264,15 @@ async function cmdDoctor(argv) {
       if (!isFile(path.join(root, f))) issues.push(`missing product file: ${f}`);
     }
     // Any workflow may run the gates the product's list names; one that none runs checks nothing.
-    const { workflowsOf } = await import("../templates/scripts/workflow-steps.mjs"); // only here, so a damaged kit can still say what is wrong
-    const run = new Set(workflowsOf(root)
-      .filter(({ starts }) => ["AGENTS.md", "requirements.md", "docs/PRD.md"].every((f) => starts(f))) // a paths filter would leave the other documents unchecked
-      .flatMap(({ commands }) => commands)
-      .flatMap(({ command, cwd }) => (cwd === "." && command.match(/^node (?:\.\/)?(scripts\/[\w./-]+)/)?.[1]) || []));
+    const { SHAPE, workflowsOf } = await import("../templates/scripts/workflow-steps.mjs"); // only here, so a damaged kit can still say what is wrong
+    const workflows = workflowsOf(root, ".");
+    const run = new Set(workflows.flatMap(({ commands }) => commands)
+      .flatMap(({ command, cwd }) => (cwd === "." && !/ --self-test\b/.test(command) && command.match(/^node (?:\.\/)?(scripts\/[\w./-]+)/)?.[1]) || []));
     const idle = (whole && own ? own : []).filter((f) => /^scripts\/check-[\w-]+\.mjs$/.test(f) && !run.has(f)).sort();
-    if (idle.length) issues.push(`no workflow runs ${idle.join(", ")}, so nothing checks what they check — take those steps from ${KIT_DIR}/templates/.github/workflows/ci.yml`);
+    if (idle.length) {
+      const reasons = workflows.flatMap(({ passedOver }) => passedOver).filter(({ text }) => text === null || idle.some((f) => text.includes(f))).map(({ why }) => `\n    ${why}`);
+      issues.push(`no workflow runs ${idle.join(", ")}, so nothing checks what they check — take those steps from ${KIT_DIR}/templates/.github/workflows/ci.yml${reasons.length ? `. What does not count:${reasons.join("")}` : ""}\n  Steps count in this shape:\n${SHAPE}`);
+    }
     const { facts, content } = openPlaceholders(root, vendored);
     if (facts.length) issues.push(`{{PLACEHOLDERS}} for product facts are not filled in:\n${facts.map((l) => `    ${l}`).join("\n")}`);
     if (content.length) notes.push(`not written yet, with line numbers (fill each document when its step comes, 01-STEPS):\n${content.map((l) => `    ${l}`).join("\n")}`);
