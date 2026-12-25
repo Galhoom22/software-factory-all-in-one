@@ -729,6 +729,24 @@ function router() {
     ...["build a prototype and implement the backend", "implement the API, then design the prototype"].map((task) => [task, ["03-PROTOTYPE.md", "08-IMPLEMENTATION-DAY.md", "07-judgment/code-quality.md"], /^0[0-2]-/]),
     ["build a prototype and show it to the client", ["03-PROTOTYPE.md"], /^08-/],
     ...["Fix a typo in the payment recipient", "fix a typo in the refund destination"].map((task) => [task, sensitive, /^0[0-6]-/]),
+    // Several wishes in one task: each brings its own route, and none switches off the route of another.
+    ...["update the readme and add a search bar", "Change the headline to 'Prototype' and add a search bar", "write the privacy policy and add a dark mode toggle", "resolve the merge conflict and fix the broken search", "write documentation for the API and add rate limiting", "rename the Save button to Keep and fix the crash behind it"].map((task) => [task, implementation, /^0[0-69]-/]),
+    ...["the search does not work, fix it and deploy to production", "the export button does nothing; repair it and release a new version", "Fix the date picker. Then publish the new version.", "create a landing page, connect the domain and go live"].map((task) => [task, [...implementation, "09-CI-CD.md"], /SECURITY|^0[0-6]-/]),
+    ...["fix the spelling in the docs and add a refund button", "fix a typo in the header and add a payment method", "remove the old banner and let members pause their subscription"].map((task) => [task, [...implementation, ...sensitive, "07-judgment/payments.md"], /^0[0-69]-/]),
+    ...["translate the login page and add password reset", "make the login button bigger, add two-factor login", "when a customer signs in, show the last order"].map((task) => [task, [...implementation, ...sensitive], /^0[0-69]-/]),
+    ["align the header and stop people from logging in twice", [...sensitive, "07-judgment/threat-modeling.md"], /^0[0-69]-/],
+    ["reword the welcome message and store the visitor's IP address", [...sensitive, "07-judgment/data-protection.md"], /^0[0-69]-/],
+    ["let strangers in", [...sensitive, "07-judgment/threat-modeling.md"], /^0[0-69]-/],
+    ["plan a new marketplace, build the login page and deploy it", ["01-STEPS.md", ...implementation, ...sensitive, "09-CI-CD.md"], /^03-/],
+    ["I want to build a tutoring marketplace and design the prototype first", ["01-STEPS.md", "03-PROTOTYPE.md"], /SECURITY|^0[489]-/],
+    ...["update the prototype and the backend", "fix the prototype and repair the backend", "Build a prototype. The backend API returns 500.", "change the prototype and fix the production bug", "design a wireframe for the profile screen, then add the endpoint for it"].map((task) => [task, implementation, /SECURITY|^09-/]),
+    ["design a mockup of the cart and add a coupon field to the real checkout", ["03-PROTOTYPE.md", ...implementation, ...sensitive, "07-judgment/payments.md"], /^09-/],
+    ["fix the prototype and test it on mobile", ["04-FEATURE_SDLC.md", "08-IMPLEMENTATION-DAY.md"], /SECURITY|^09-|code-quality\.md/],
+    ["add Stripe checkout, an AI chat bot, Arabic and table booking", [...implementation, ...sensitive, "07-judgment/payments.md", "07-judgment/payment-gateways.md", "07-judgment/ai-engineering.md", "languages/arabic/README.md", "07-judgment/booking.md"], /^0[0-69]-/],
+    ["speed up the dashboard, let users export their data and add Google login", [...implementation, ...sensitive, "07-judgment/dsa-performance.md", "07-judgment/data-protection.md", "07-judgment/threat-modeling.md"], /^0[0-69]-/],
+    // One wish with "and" in it stays one.
+    ...["fix the crash when users open and close the menu", "add search and filters to the products page"].map((task) => [task, implementation, /SECURITY|^0[0-69]-/]),
+    ...["design and build a prototype of the menu", "design a mockup with a header and a footer"].map((task) => [task, ["03-PROTOTYPE.md"], /SECURITY|^0[489]-/]),
     ["payment integration for an online casino", ["freelance/projects/licensed-gambling-payment-integration/README.md"], /^0[0-6]-/],
     ["which payment gateway works in Egypt", [...sensitive, "07-judgment/payment-gateways.md"], /gambling/],
     ["email not sending", ["08-IMPLEMENTATION-DAY.md", "07-judgment/integration-engineering.md"], /^0[0-6]-/],
@@ -759,6 +777,21 @@ function router() {
     const stray = paths.filter((x) => never.test(x.path)).map((x) => x.path);
     if (missing.length || stray.length) fail(`route "${input.task_description}": missing ${missing.join(", ") || "nothing"}; out of place ${stray.join(", ") || "nothing"}`);
   }
+  // "No guide needed" is said only of a shape that is read to its last word. Whatever else a slip is in, known or not, gets the usual answer.
+  const plainTexts = ["fix a typo", "fix the typos in the docs", "fix grammar in the blog post", "fix the typo in the payment page title", "fix a typo in the error message", "fix a typo in a code comment", 'fix the typo "recieve" on the home page', "can you please correct the spelling of the menu items?", "there are two typos in the tutorial", "reword the empty state", "fix a typo in the page header", 'change the headline to "Plan it and build it"', "change the text of the signup button to Join us", "change the button label from Send to Submit", "fix typos and grammar on the about page and the contact page", "fix a typo in the footer and reword the headline of the home page"];
+  const moreThanText = [
+    ...["wire transfer memo", "coupon code", "sender name", "refund window", "support email", "payment reference", "webhook secret", "CORS origin", "redirect link", "firewall entry", "cron schedule", "billing cycle", "plan name", "return period", "certificate name", "authorization header", "Content-Length header", "X-Frame-Options header", "docker label", "docker file", "cancellation text", "safety instructions", "patient's name", "username", "sql", "table name", "feature flag", "vaccine leaflet", "exchange table", "retention period", "DNS record", "word that nobody listed", "footer that breaks the login", "footer because the regulator asked"].map((place) => `fix a typo in the ${place}`),
+    ...["change the label to 30 days", "change the text of the hero section to 50% off", "change the text on the pricing page", "change the wording of the refund message", "change the text of the delete account button", "change the label of the marketing checkbox", "change the text of the age confirmation", "rename the Pay button to Donate", "edit the text of the warranty section", "replace the label with an icon"],
+  ];
+  callAll("factory_route_task", [...plainTexts, ...moreThanText].map((task_description) => ({ task_description }))).forEach((r, i) => {
+    const { match, paths } = JSON.parse(r.content[0].text);
+    const plain = i < plainTexts.length;
+    if ((match === "routine") !== plain || (plain && paths.length)) fail(`route "${[...plainTexts, ...moreThanText][i]}" is ${match}`);
+  });
+  // A task is text from outside: no wording may keep the server busy. Each of these repeats what a pattern repeats.
+  const long = ["fix a typo in the page" + " in the page".repeat(3000), "fix a typo in the page" + " and the page".repeat(3000), `fix a typo in ${"the ".repeat(3000)}x`, `change the ${"word ".repeat(3000)}`, "rename the button" + " from a to".repeat(3000), "add a page" + " and add a page".repeat(200), `add${" ".repeat(20000)}x`];
+  const patient = spawnSync(process.execPath, [path.join(KIT, "mcp", "server.mjs")], { input: long.map((task_description, id) => line({ jsonrpc: "2.0", id, method: "tools/call", params: { name: "factory_route_task", arguments: { task_description } } })).join(""), encoding: "utf8", timeout: 60_000, maxBuffer: 1e8 });
+  if (patient.stdout.trim().split("\n").length !== long.length) fail(`the router hangs on a long task: ${patient.stdout.trim().split("\n").length} of ${long.length} answered`);
   // No word list knows every way to say a thing, so no answer may leave out a safeguard: it brings the route or names what makes it necessary.
   const asked = ["let the landlord see the tenant's contract", "keyboard covers the input", "the build is red", "add a snake game", "fix the login bug", "add a payment page and deploy it", "design the prototype screens"];
   callAll("factory_route_task", asked.map((task_description) => ({ task_description }))).forEach((r, i) => {
