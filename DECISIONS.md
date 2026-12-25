@@ -72,6 +72,7 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 | SF-62 | Ideas come in, expression stays original, and a gate proves it | Accepted |
 | SF-63 | Existing code is evidence, not authority, and an audit never fixes | Accepted |
 | SF-64 | Routing is measured in the words people use, and a weak match says so | Accepted |
+| SF-71 | A secret is refused by the place it stands in, where a scanner cannot recognise it | Accepted |
 | SF-69 | A template that reads a standard is proved with the standard's own tests | Accepted |
 | SF-70 | The router judges each wish alone, and says "no guide needed" only of a shape it can read to the end | Accepted |
 | SF-68 | A gate that judges another tool's file accepts a few plain shapes and refuses the rest | Accepted |
@@ -487,6 +488,16 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** Ship a zero-dependency stdio MCP server at `mcp/server.mjs` with tools `factory_route_task`, `factory_get_guide` and `factory_check_gate`. Config snippets live in harness packs. The server is optional; `ARCHITECTURE.md` remains the text router when MCP is off.
 - **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
 - **Related:** SF-03, SF-27, SF-56, SF-58.
+
+### SF-71 A secret is refused by the place it stands in, where a scanner cannot recognise it
+
+- **Date:** 2026-12-25
+- **Status:** Accepted
+- **Context:** The templates run a secret scanner over the whole history. A scanner knows secrets by their look and by a telling name right beside them. Tried on planted ones, it missed a Laravel token (`12|…`) in every client file, and an API key and a password in a Postman environment, where the name and the value stand in two fields. The image check ran inside the container as its runtime user, so it saw no file that a later layer deletes, nothing in the home folder of root, and no variable or build argument.
+- **Decision:** Where a file has a known shape, the gate goes by the place. `check-api-clients.mjs` refuses any value in a variable that is named like a secret or marked as one, in every environment file. `docker/scan-image.sh` takes the saved image apart and refuses files with the names of secrets in every layer, and filled variables and build arguments with such names; the scanner reads the contents. A message names the place and never the value. A layer that cannot be opened, and an archive nested too deep to look into, count as a failure.
+- **Rejected:** more patterns for how tokens look (the next provider is always missing), scanning the running container (it shows the last state only), and a second scanner as a dependency (gitleaks is there already, pinned by its SHA-256).
+- **Consequences:** ✅ A short or unknown secret is found by its place. ❌ A harmless variable with such a name (`tokenCount`; in an image, a placeholder like `APP_KEY=none`) has to be renamed, left empty or set only for the one command that needs it. A real key in an example body or under an unusual file name is still up to the scanner and the review, and nothing reports an archive inside the image that is damaged or has a password.
+- **Related:** SF-42, SF-59, SF-68.
 
 ### SF-70 The router judges each wish alone, and says "no guide needed" only of a shape it can read to the end
 

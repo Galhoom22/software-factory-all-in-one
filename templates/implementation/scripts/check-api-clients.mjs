@@ -190,6 +190,7 @@ for (const [, doc] of jsonIn("openapi").filter(([n]) => n === "openapi.json")) {
 const notRunnable = [];
 /** A provider calls these with its own signature, never in the session of a person; every path that speaks of a webhook says which it is. */
 const byProvider = new Set(requests.filter((r) => r.webhook === true).map((r) => keyOf(r.method, r.path)));
+const byAnyone = new Set(requests.filter((r) => r.public === true).map((r) => keyOf(r.method, r.path)));
 /** A part of a query as the server reads it: Postman sends "+" and an escape such as "%2B" as they stand. */
 function received(text) {
   const plain = String(text).replaceAll("+", " ");
@@ -204,10 +205,35 @@ const signsIn = (list) => (list ?? []).filter((h) => !h.disabled && /^(?:(?:prox
 /** The variables that hold the token of a person: those a client signs in with. */
 const tokensIn = (values) => values.flatMap((value) => String(value ?? "").match(/\{\{\s*[\w.-]+\s*\}\}/g) ?? []);
 /** Where a request carries such a token beside its sign-in. */
-function tokenProblems(tokens, address, rest, isWebhook) {
-  const holds = (part) => tokens.find((token) => JSON.stringify(part ?? "").includes(token));
-  return [holds(address) && `${holds(address)} in the address, which logs and other sites keep`, isWebhook && holds(rest) && `${holds(rest)}, the token of a person, on a webhook`].filter(Boolean);
+function tokenProblems(tokens, address, rest, key) {
+  const nameOf = (token) => token.replace(/[\s{}]/g, "").replace(/^_\./, "");
+  const holds = (part) => tokensIn([JSON.stringify(part ?? "")]).find((found) => tokens.some((token) => nameOf(token) === nameOf(found)));
+  const outside = byProvider.has(key) ? "a webhook" : byAnyone.has(key) && "a request without a sign-in";
+  return [holds(address) && `${holds(address)} in the address, which logs and other sites keep`, outside && holds(rest) && `${holds(rest)}, the token of a person, on ${outside}`].filter(Boolean);
 }
+/** Variables whose value signs somebody in. Files here are committed, so their value stays on the computer that needs it. */
+const SECRET_NAME = /token|secret|passw|pwd|credential|bearer|jwt|cookie|session$|authorization|signature|(?:api|access|private|signing|encryption|license)[-_. ]?key/i;
+const isFilled = (value) => !/^(?:\{\{[^{}]*\}\})?$/.test(String(value ?? "").trim());
+/** Every value of an Insomnia environment, with the names above it; there they nest. */
+const valuesIn = (value, name = "") => (value !== null && typeof value === "object" ? Object.entries(value).flatMap(([key, item]) => valuesIn(item, name ? `${name}.${key}` : key)) : [[name, value]]);
+/** The name, the value and the mark "secret" of everything that a file of variables sets, whichever client wrote it. */
+function settingsIn(rel) {
+  if (/\.env(?:\.[\w-]+)?$/.test(rel)) return [...textOf(clientsDir, rel).matchAll(/^[ \t]*(?:export[ \t]+)?([^#=\n]+)=(.*)$/gm)].map(([, name, value]) => [name.trim(), value.replace(/(?:^|\s)#.*$/, "").trim().replace(/^(["'])(.*)\1$/, "$2")]);
+  if (!rel.endsWith(".json")) return [];
+  const doc = jsonAt(rel);
+  const inPostman = [doc.values, doc.variable].flatMap((list) => (Array.isArray(list) ? list : [])).flatMap((v) => [v.value, v.initialValue, v.currentValue].map((value) => [String(v.key), value, v.type === "secret"]));
+  return [...inPostman, ...(Array.isArray(doc.resources) ? doc.resources : []).filter((r) => r._type === "environment").flatMap((env) => valuesIn(env.data ?? {}))];
+}
+const secrets = new Set(["postman", "insomnia", "apidog"].flatMap((dir) => filesUnder(clientsDir, dir)).flatMap((rel) => settingsIn(rel).filter(([name, value, isMarked]) => (isMarked || SECRET_NAME.test(name)) && isFilled(value)).map(([name]) => `${rel}: ${name}`))); // never the value, which would end up in the log
+/** Names that only this computer or its own network answers to; there is no certificate for them. */
+const isNearby = (host) => (host.startsWith("[") ? /^\[(?:::1\]|f[cd][0-9a-f]{2}:|fe[89ab][0-9a-f]:)/.test(host) : !host.includes(".")) || /^(?:127|10|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.[\d.]+$|\.(?:localhost|local|test|internal)$/.test(host);
+const inTheOpen = new Set(); // addresses to which a sign-in would travel unencrypted
+function travels(client, name, address) {
+  if (inventory.auth === undefined || inventory.auth === "none" || !hasHost(address)) return;
+  const { protocol, hostname } = new URL(address.replace(/[{}]/g, ""));
+  if (protocol === "http:" && !isNearby(hostname)) inTheOpen.add(`${client} (${name}): http://${hostname}`);
+}
+for (const rel of filesUnder(clientsDir, "apidog")) for (const [, value] of settingsIn(rel)) travels("apidog", rel.split("/").pop(), String(value ?? ""));
 const headerIn = (list, name) => list?.find((h) => !h.disabled && String(h.key ?? h.name).toLowerCase() === name.toLowerCase())?.value; // a disabled one is not sent
 for (const [, doc] of jsonIn("insomnia")) {
   const all = (doc.resources ?? []).filter((r) => r._type === "environment");
@@ -222,7 +248,10 @@ for (const [, doc] of jsonIn("insomnia")) {
   const tokens = tokensIn((doc.resources ?? []).map((r) => r.authentication?.token));
   for (const r of doc.resources ?? []) {
     if (r._type !== "request") continue;
-    for (const [name, variables] of settings) if (!hasHost(filled(r.url, variables))) nowhere.push(`insomnia (${name}): ${r.name}: ${r.url}`);
+    for (const [name, variables] of settings) {
+      if (!hasHost(filled(r.url, variables))) nowhere.push(`insomnia (${name}): ${r.name}: ${r.url}`);
+      travels("insomnia", name, filled(r.url, variables));
+    }
     const key = keyIn(settings, "insomnia", r.name, r.method, r.url);
     held.insomnia.add(key);
     const ownHeader = headerIn(r.headers, "Content-Type");
@@ -233,7 +262,7 @@ for (const [, doc] of jsonIn("insomnia")) {
       const signIn = [...signsIn(r.headers), ...(r.authentication?.type && r.authentication.type !== "none" && !r.authentication.disabled ? [r.authentication.type] : [])];
       if (signIn.length) problems.push(`a sign-in on a webhook (${signIn.join(", ")})`);
     }
-    problems.push(...tokenProblems(tokens, [r.url, r.parameters], [r.headers, r.body], byProvider.has(key)));
+    problems.push(...tokenProblems(tokens, [r.url, r.parameters], [r.headers, r.body], key));
     if (problems.some(Boolean)) notRunnable.push(`insomnia: ${r.name}: ${problems.filter(Boolean).join(", ")}`);
   }
 }
@@ -259,7 +288,10 @@ for (const [, collection] of postmanFiles) {
   for (const [item, signIn] of postmanRequests(collection.item, collection.auth)) {
     const { method = "GET", header = [], url, body } = item.request;
     const raw = typeof url === "string" ? url : url?.raw ?? "";
-    for (const [name, variables] of settings) if (!hasHost(filled(raw, variables))) nowhere.push(`postman (${name}): ${item.name}: ${raw}`);
+    for (const [name, variables] of settings) {
+      if (!hasHost(filled(raw, variables))) nowhere.push(`postman (${name}): ${item.name}: ${raw}`);
+      travels("postman", name, filled(raw, variables));
+    }
     const key = keyIn(settings, "postman", item.name, method, raw);
     held.postman.add(key);
     const ownHeader = headerIn(header, "Content-Type");
@@ -270,7 +302,7 @@ for (const [, collection] of postmanFiles) {
       const signedIn = [...signsIn(header), ...(signIn && signIn.type !== "noauth" ? [signIn.type] : [])];
       if (signedIn.length) problems.push(`a sign-in on a webhook (${signedIn.join(", ")})`);
     }
-    problems.push(...tokenProblems(tokens, url, [header, body], byProvider.has(key)));
+    problems.push(...tokenProblems(tokens, url, [header, body], key));
     for (const e of item.event ?? []) {
       try {
         new vm.Script(`(async () => {${[].concat(e.script?.exec ?? []).join("\n")}\n})`); // read, never run
@@ -299,6 +331,16 @@ for (const [, collection] of postmanFiles) {
     }
     if (problems.length) notRunnable.push(`postman: ${item.name}: ${problems.join(", ")}`);
   }
+}
+if (inTheOpen.size) {
+  console.error("Environments that would send a sign-in over an unencrypted connection; write https:// for a host that is not on this computer or its network:");
+  for (const address of inTheOpen) console.error(" -", address);
+  process.exit(1);
+}
+if (secrets.size) {
+  console.error("Secrets in files that go into git. Empty the value here, keep it in your client (Postman's local value, Insomnia's private environment), and replace the secret if it was ever committed:");
+  for (const secret of secrets) console.error(" -", secret);
+  process.exit(1);
 }
 const unmarked = requests.filter((r) => r.webhook === undefined && /webhook/i.test(r.path));
 if (unmarked.length) {

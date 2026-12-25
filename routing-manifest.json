@@ -542,7 +542,7 @@
         "packs",
         "http"
       ],
-      "token_estimate": 3037,
+      "token_estimate": 3065,
       "dependencies": [
         "templates/docs/api-clients/insomnia/README.md",
         "templates/docs/api-clients/README.md",
@@ -2909,7 +2909,7 @@
         "implementation",
         "09"
       ],
-      "token_estimate": 4945,
+      "token_estimate": 5007,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "07-judgment/test-environments.md",
@@ -2923,6 +2923,7 @@
         "templates/implementation/github-actions/review-failover-publish.yml",
         "templates/implementation/scripts/review-failover.mjs",
         "templates/implementation/github-actions/deploy-production.yml",
+        "templates/implementation/docker/scan-image.sh",
         "templates/implementation/github-actions/backend-ci.yml",
         "07-judgment/playwright-e2e.md",
         "templates/implementation/github-actions/README.md",

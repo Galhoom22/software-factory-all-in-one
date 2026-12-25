@@ -291,12 +291,80 @@ function shellScenarios(dir) {
   }
   // An image that carries a file for secrets stops, whatever its name; the packages have certificates of their own.
   const image = smoke.replace(/^probe=$/m, "probe=none").replace("/usr/local/bin/entrypoint.sh", starter);
-  for (const [file, ok] of [[".env", false], [".env.production", false], ["config/.env.local", false], ["storage/oauth-private.key", false], ["certs/push.p12", false], ["auth.json", false], [".npmrc", false], ["id_ed25519", false], [".env.example", true], ["vendor/composer/ca-bundle/cacert.pem", true]]) {
+  const secretFiles = [".env", ".env.production", "config/.env.local", "storage/oauth-private.key", "certs/PUSH.P12", "certs/AuthKey.p8", "certs/server.pem", "certs/old.pfx", "certs/login.ppk", "android/upload.jks", "android/release.keystore", "auth.json", ".npmrc", ".netrc", ".pgpass", ".git-credentials", "id_rsa", "id_dsa", "id_ecdsa", "id_ed25519"];
+  const harmless = [".env.example", "vendor/composer/ca-bundle/cacert.pem"];
+  for (const file of [...secretFiles, ...harmless]) {
+    const ok = harmless.includes(file);
     fs.mkdirSync(path.dirname(path.join(box, file)), { recursive: true });
     fs.writeFileSync(path.join(box, file), "fictional\n");
     const run = sh(["-c", image], box, { APP_DIR: box.replaceAll("\\", "/") });
     check(`I: smoke-image.sh ${ok ? "accepts" : "finds"} ${file}`, fact(ok ? run.status === 0 : run.status === 1 && run.stderr.includes(file), run.stdout + run.stderr));
     fs.rmSync(path.join(box, file));
+  }
+  // An .npmrc may hold plain settings that a team shares; every other name stays out of git as well.
+  fs.copyFileSync(path.join(KIT, "templates", "gitignore.template"), path.join(box, ".gitignore"));
+  spawnSync("git", ["init", "-q"], { cwd: box });
+  const inGit = secretFiles.filter((file) => file !== ".npmrc" && spawnSync("git", ["-c", "core.ignorecase=true", "check-ignore", "-q", "--no-index", file], { cwd: box }).status !== 0);
+  check("I: gitignore.template keeps the same files out of git", fact(!inGit.length, inGit.join(", ")));
+  // The same names in the layers, and the contents for the scanner. A stand-in for gitleaks reads what it is given.
+  tool("gitleaks", 'for f in "$2"/*; do case "$f" in *.tar) tar -xOf - < "$f" ;; *) cat "$f" ;; esac; done > "$CALLS"; case " $* " in *" --max-archive-depth 5 "*) ;; *) echo "archives are not opened" >&2; exit 1 ;; esac; grep -q "secret-file" "$4" && grep "^path = " "$4" | grep -q "git-credentials" || { echo "file names inside archives are not checked" >&2; exit 1; }; if grep -q NESTED "$CALLS"; then echo "WRN skipping archive: exceeds max archive depth max_archive_depth=5 path=/tmp/parts/0.tar!$(sed -n "s/^NESTED //p" "$CALLS")" >&2; fi; ! grep -q PLANTED "$CALLS"');
+  const scan = (saved) => {
+    const image = path.join(dir, "saved");
+    const blobs = path.join(image, "blobs", "sha256");
+    fs.mkdirSync(blobs, { recursive: true });
+    saved.forEach((blob, i) => {
+      const to = `blobs/sha256/${i}`;
+      if (typeof blob === "string") return fs.writeFileSync(path.join(image, to), blob);
+      const root = path.join(dir, "layer");
+      for (const [file, text] of Object.entries(blob.files)) {
+        fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+        fs.writeFileSync(path.join(root, file), text);
+      }
+      const packed = sh(["-c", `tar -c${blob.zip ? "z" : ""}f "saved/${to}" -C layer .`], dir);
+      if (packed.status !== 0) throw new Error(packed.stderr);
+      fs.rmSync(root, { recursive: true });
+    });
+    const run = sh(["-c", 'tar -cf - -C saved . | sh "$1"', "sh", path.join(templates, "docker", "scan-image.sh").replaceAll("\\", "/")], dir);
+    fs.rmSync(image, { recursive: true });
+    return { ...run, said: run.stdout + run.stderr };
+  };
+  const settings = (Env = [], ...commands) => JSON.stringify({ config: { Env }, history: commands.map((created_by) => ({ created_by })) });
+  const cleanLayer = { files: Object.fromEntries([...harmless.map((file) => `app/${file}`), "etc/ssl/certs/ca.pem", "usr/local/lib/python3/site-packages/certifi/cacert.pem", "usr/lib/node_modules/npm/.npmrc"].map((file) => [file, "public\n"])) };
+  const good = scan([cleanLayer, settings()]);
+  check("I: scan-image.sh passes a clean image", fact(good.status === 0 && /ok: no secret in 1 layers/.test(good.said), good.said));
+  const plain = scan([cleanLayer, settings(["PATH=/usr/bin", "APP_ENV=production", "APP_KEY=", "DB_PASSWORD_FILE=/run/secrets/db", "TOKEN_LIFETIME=60", "DATABASE_URL=postgres://db/app"], "ARG TOKEN", "RUN |1 VERSION=2 /bin/sh -c APP_KEY=none php artisan about # buildkit", 'RUN /bin/sh -c echo \"TOKEN=none\" # buildkit')]);
+  check("I: scan-image.sh takes variables that hold no secret", fact(plain.status === 0, plain.said));
+  for (const [name, saved] of [
+    ["DB_PASSWORD", settings(["DB_PASSWORD=fictional"])],
+    ["APP_KEY", settings(["PATH=/bin", "APP_KEY=fictional"])],
+    ["DATABASE_URL", settings(["DATABASE_URL=postgres://app:fictional@db/app"])],
+    ["NPM_TOKEN", settings([], "RUN |2 VERSION=2 NPM_TOKEN=fictional /bin/sh -c npm ci # buildkit")],
+    ["API_KEY", settings([], "ENV MODE=a API_KEY=fictional")],
+    ["SMTP_PASSWORD", settings([], "/bin/sh -c #(nop)  ENV SMTP_PASSWORD=fictional")],
+    ["DB_PASSWD", settings(["DB_PASSWD= fictional"])],
+  ]) {
+    const run = scan([cleanLayer, saved]);
+    check(`I: scan-image.sh names the variable ${name} and not its value`, fact(run.status === 1 && run.stderr.trimEnd().endsWith(`: ${name}`) && !run.said.includes("fictional"), run.said));
+  }
+  const shared = scan([{ files: { "usr/local/share/app/.env": "fictional\n", "usr/lib/app/.netrc": "fictional\n" } }, settings()]);
+  check("I: scan-image.sh finds a file of secrets in a folder of the system", fact(shared.status === 1 && /usr\/lib\/app\/\.netrc[^]*usr\/local\/share\/app\/\.env/.test(shared.said), shared.said));
+  const ownArchive = scan([{ files: { "usr/lib/a": "NESTED usr/lib/doc.zip\n" } }, settings()]);
+  check("I: scan-image.sh lets a package of the system nest its archives", fact(ownArchive.status === 0, ownArchive.said));
+  for (const zip of [false, true]) {
+    const deleted = scan([{ files: { "root/.composer/auth.json": "{}", ...Object.fromEntries(secretFiles.map((file) => [`usr/src/app/${file}`, "fictional\n"])), ...cleanLayer.files }, zip }, { files: { "usr/src/app/.wh..env": "" } }, settings()]);
+    const named = deleted.said.split(/\s+/);
+    const missed = ["root/.composer/auth.json", ...secretFiles.map((file) => `usr/src/app/${file}`)].filter((file) => !named.includes(file));
+    check(`I: scan-image.sh names the secret files of ${zip ? "a compressed" : "a"} layer, and only those`, fact(deleted.status === 1 && !missed.length && !Object.keys(cleanLayer.files).some((file) => named.includes(file)), `missed ${missed.join(", ")}\n${deleted.said}`));
+  }
+  for (const [says, wants, saved] of [
+    ["a secret inside a file", /looks like a secret/, [{ files: { "app/config.php": "PLANTED" }, zip: true }, settings()]],
+    ["a secret in a variable or a build argument", /looks like a secret/, [cleanLayer, settings(["KEY=PLANTED"])]],
+    ["a layer that it cannot read", /a layer cannot be read/, [cleanLayer, "(\u0001 another compression", settings()]],
+    ["archives that lie too deep", /too deep to look into[^]*app\/backup\.zip/, [{ files: { "app/a": "NESTED app/backup.zip!in.zip\n" } }, settings()]],
+    ["an image without layers", /no layer found/, [settings()]],
+  ]) {
+    const run = scan(saved);
+    check(`I: scan-image.sh stops at ${says}`, fact(run.status === 1 && wants.test(run.stderr), run.said));
   }
   const clientSteps = fs.readFileSync(path.join(templates, "github-actions", "backend-ci.yml"), "utf8").match(/if: hashFiles\([^)]*api-clients[^)]*\)/g) ?? [];
   check("I: backend-ci.yml still checks the API clients when all but the check itself is lost", fact(clientSteps.length === 2 && clientSteps.every((when) => when.includes("'scripts/*-api-clients.mjs'")), clientSteps.join("\n")));
@@ -475,6 +543,7 @@ fs.writeFileSync(path.join(out, "postman/api.postman_collection.json"), JSON.str
     ["finds a sign-in among the headers of a webhook", /postman: Payment event: a sign-in on a webhook \(cookie\)/, edit(postman, (doc) => { payment(doc).request.header.push({ key: "cookie", value: "session=fictional" }); })],
     ["finds the token of a person on a webhook", /postman: Payment event: \{\{jwt\}\}, the token of a person, on a webhook/, edit(postman, (doc) => { payment(doc).request.auth = { type: "noauth" }; doc.item[0].auth = { type: "bearer", bearer: [{ key: "token", value: "{{jwt}}", type: "string" }] }; payment(doc).request.header.push({ key: "X-Test", value: "{{jwt}}" }); })],
     ["finds the token of a person on a webhook in Insomnia", /insomnia: Payment event: \{\{ _\.jwt \}\}, the token of a person, on a webhook/, edit(insomnia, (doc) => { const r = doc.resources.find((one) => one.name === "Payment event"); doc.resources.find((one) => one._type === "request" && one !== r).authentication = { type: "bearer", token: "{{ _.jwt }}" }; r.headers.push({ name: "X-Test", value: "{{ _.jwt }}" }); })],
+    ["finds the token of a person on a public request", /postman: Log in: \{\{ jwt \}\}, the token of a person, on a request without a sign-in/, edit(postman, (doc) => { doc.item[1].auth = { type: "bearer", bearer: [{ key: "token", value: "{{jwt}}", type: "string" }] }; login(doc).request.header.push({ key: "X-Test", value: "{{ jwt }}" }); })],
     ["finds a sign-in among the headers of a webhook in Insomnia", /insomnia: Payment event: a sign-in on a webhook \(AUTHORIZATION, bearer\)/, inInsomnia("Payment event", (r) => { r.headers.push({ name: "AUTHORIZATION", value: "Bearer fictional" }); r.authentication = { type: "bearer", token: "fictional" }; })],
     ["finds a body of another type than the description says", /postman: Log in: a body sent as text\/plain, but openapi\.json says application\/json/, edit(postman, (doc) => { login(doc).request.header.find((h) => h.key === "Content-Type").value = "text/plain"; })],
     ["finds a body of another type in Insomnia", /insomnia: Log in: a body sent as application\/xml/, inInsomnia("Log in", (r) => { r.headers.find((h) => h.name === "Content-Type").value = "application/xml"; })],
@@ -502,6 +571,7 @@ fs.writeFileSync(path.join(out, "postman/api.postman_collection.json"), JSON.str
     ["finds a backslash behind the host, which a client reads as a path", /without an address[^]*postman \(staging/, () => write("docs/api-clients/postman/staging.postman_environment.json", JSON.stringify({ name: "staging", values: [{ key: "baseUrl", value: "https://stage.example.org\\wrong" }] }))],
     ["asks who calls a webhook", /do not say who calls it[^]*POST \/webhooks\/payments/, edit(path.join(clients, "inventory.json"), (doc) => { delete doc.folders[2].requests[0].webhook; })],
     ["lets no environment lean on another", /postman \(staging/, () => write("docs/api-clients/postman/staging.postman_environment.json", JSON.stringify({ name: "staging", values: [{ key: "baseUrl", value: "" }] }))],
+    ["finds an environment that sends a sign-in unencrypted", /unencrypted[^]*postman \(staging\.postman_environment\.json\): http:\/\/stage\.example\.org/, () => write("docs/api-clients/postman/staging.postman_environment.json", JSON.stringify({ name: "staging", values: [{ key: "baseUrl", value: "http://stage.example.org" }] }))],
   ]) {
     const run = gate(example, touch);
     check(`H: check-api-clients ${says}`, fact(run.status === 1 && wants.test(run.stderr), run.stdout + run.stderr));
@@ -509,6 +579,35 @@ fs.writeFileSync(path.join(out, "postman/api.postman_collection.json"), JSON.str
   fs.rmSync(path.join(clients, "openapi", "v0"), { recursive: true });
   check("H: an environment of your own may stay", gate(example, () => write("docs/api-clients/postman/staging.postman_environment.json", JSON.stringify({ name: "staging", values: [{ key: "baseUrl", value: "https://stage.example.org" }] }))));
   fs.rmSync(path.join(clients, "postman", "staging.postman_environment.json"));
+  // Files of variables that a team adds by hand are committed as well, so no secret may stand in them, wherever they lie.
+  const own = (values) => JSON.stringify({ name: "own", values: [{ key: "baseUrl", value: "https://stage.example.org" }, ...values] });
+  const inInsomniaExport = (data) => JSON.stringify({ _type: "export", resources: [{ _id: "own", _type: "environment", name: "own", data: { baseUrl: "https://stage.example.org", ...data } }] });
+  for (const [file, secret, text] of [
+    ["postman/own.json", "token", own([{ key: "token", value: "12|fictional" }])],
+    ["postman/team/own.json", "apiKey", own([{ key: "apiKey", value: "fictional" }])],
+    ["postman/own.json", "pin", own([{ key: "pin", value: "0000", type: "secret" }])],
+    ["insomnia/own.json", "login.password", inInsomniaExport({ login: { password: "fictional" } })],
+    ["apidog/own.env", "customer.jwt", "baseUrl=https://stage.example.org\r\nexport customer.jwt='fictional'\r\n"],
+  ]) {
+    const run = gate(example, () => write(`docs/api-clients/${file}`, text));
+    check(`H: check-api-clients finds the secret ${secret} in ${file} and does not repeat it`, fact(run.status === 1 && run.stderr.includes(`${file}: ${secret}\n`) && !/fictional|0000/.test(run.stderr), run.stdout + run.stderr));
+    fs.rmSync(path.join(clients, file));
+  }
+  check("H: check-api-clients takes an environment whose secrets are empty", gate(example, () => {
+    write("docs/api-clients/postman/own.json", own([{ key: "token", value: "", type: "secret" }, { key: "password", value: "{{vaultPassword}}" }, { key: "orderId", value: "42" }]));
+    write("docs/api-clients/apidog/own.env", 'token=""\npassword= # yours\n# secret=none\n');
+  }));
+  for (const [host, wants] of [["stage.example.org", 1], ["192.168.1.20", 0]]) {
+    const run = gate(example, () => write("docs/api-clients/apidog/own.env", `baseUrl=http://${host}\ntoken=\n`));
+    check(`H: check-api-clients ${wants ? "refuses" : "takes"} http://${host} in an environment of Apidog`, fact(run.status === wants && run.stderr.includes("unencrypted") === Boolean(wants), run.stdout + run.stderr));
+  }
+  for (const file of ["postman/own.json", "apidog/own.env"]) fs.rmSync(path.join(clients, file));
+  for (const host of ["192.168.1.20:8000", "[::1]:8000", "[fd12:3456::1]", "[fe80::1]"]) check(`H: check-api-clients takes http://${host}`, gate(example, () => write("docs/api-clients/postman/own.json", own([]).replace("https://stage.example.org", `http://${host}`))));
+  for (const host of ["[2001:db8::1]", "[fc::1]", "8.8.8.8"]) {
+    const run = gate(example, () => write("docs/api-clients/postman/own.json", own([]).replace("https://stage.example.org", `http://${host}`)));
+    check(`H: check-api-clients refuses http://${host}`, fact(run.status === 1 && run.stderr.includes(`(own.json): http://${host}`), run.stdout + run.stderr));
+  }
+  fs.rmSync(path.join(clients, "postman", "own.json"));
   // A client would send these somewhere else than they say.
   for (const bad of ["/api/%2e%2e/admin", "/api/.%2E/admin", "/api\\admin", "/api/100%", "/api//admin", "/api/../admin"]) {
     const astray = structuredClone(example);
@@ -682,6 +781,7 @@ fs.writeFileSync(path.join(out, "postman/api.postman_collection.json"), JSON.str
     ["the token of a person on a webhook", /would send the token of the person who signed in/, { webhook: true, headers: { "X-Test": "{{token}}" }, body: {} }, { auth: "bearer" }],
     ["the token of a person in the body of a public request", /would send the token of the person who signed in/, { public: true, body: { from: "{{token}}" } }, { auth: "bearer" }],
     ["the token of a person in an address", /in the query puts the token into the address/, { method: "GET", query: { key: "{{token}}" } }, { auth: "bearer" }],
+    ["a variable that another one puts together", /a variable inside the name of another/, { method: "GET", path: "/try/{tryId}", query: { key: "{{to{{tryId}}ken}}" } }, { auth: "bearer" }],
     ["a number between two steps", /body breaks multipleOf 0\.05/, { body: 1.12, schema: { multipleOf: 0.05 } }],
     ["a form field with zeros in front for a number", /form\.code is of type string/, { form: { code: "007" }, schema: { properties: { code: { type: "integer" } } } }],
     ["a form with both of two choices", /form fits more than one choice of oneOf/, { form: { email: "a@example.com", phone: "1" }, schema: { oneOf: [{ required: ["email"] }, { required: ["phone"] }] } }],

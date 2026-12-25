@@ -105,6 +105,7 @@ for (const folder of folders) {
       if (/idempoten\w*-(?:key|token)$/i.test(name) && value !== "@attempt") fail(`${key}: ${name} is "@attempt", one key for one attempt, because a retry with a new key runs the action twice`);
     }
     if (/\{\{\s*\$/.test(JSON.stringify([r.query, r.headers, r.body, r.form]))) fail(`${key}: "{{$…}}" is a function of Postman that no other client knows; the header values "@uuid" and "@attempt" work in all of them`);
+    if (/\{\{[^{}]*\{\{/.test(JSON.stringify([r.query, r.headers, r.body, r.form]))) fail(`${key}: a variable inside the name of another ("{{to{{id}}ken}}") is put together only when the request goes out, so nobody sees here what it sends`);
     if (auth === "bearer") {
       const TOKEN = /\{\{token\}\}/;
       if ((r.webhook || r.public) && TOKEN.test(JSON.stringify([r.query, r.headers, r.body, r.form]))) fail(`${key}: "{{token}}" would send the token of the person who signed in with a request that goes out without a sign-in`);
