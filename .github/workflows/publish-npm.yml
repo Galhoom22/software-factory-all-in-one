@@ -15,14 +15,14 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 concurrency:
   group: publish-npm-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  publish:
+  # Runs the scripts of the kit, so it gets no right to publish.
+  verify:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -52,9 +52,27 @@ jobs:
             exit 1
           fi
 
-      # The same gates as CI. They ran on this commit here, so the two publish steps do not run them again.
       - name: Every gate of the kit
         run: node scripts/verify.mjs
+
+  # The only job that npm trusts. It runs nothing of the kit: the gates ran on this commit above.
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # npm Trusted Publishing and provenance
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
 
       - name: Publish dry-run
         run: npm publish --dry-run --ignore-scripts --access public

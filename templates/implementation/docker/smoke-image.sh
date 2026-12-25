@@ -1,7 +1,7 @@
 #!/bin/sh
 # Copy to: <backend-repo>/docker/smoke-image.sh   (CI job `docker-image` runs it inside the built image)
-# Checks the image, not the CI runner: no dev files and none of the files that hold secrets by their name (a secret
-# in a layer or a variable needs an image scanner), every locked platform
+# Checks the image, not the CI runner: no dev files and none of the files that hold secrets by their name (scan-image.sh
+# beside it looks into the layers, the variables and the contents), every locked platform
 # requirement present, the riskiest runtime program (probe, below) working as the runtime user,
 # and no start on packages from another lock file. The last line says which of these ran.
 set -eu
@@ -21,7 +21,8 @@ for leaked in .git tests vendor/phpunit node_modules; do
   fi
 done
 # The packages in vendor/ bring public certificates and examples of their own.
-secrets=$(find "$APP_DIR" -path "$APP_DIR/vendor" -prune -o \( -name .env -o -name '.env.*' ! -name .env.example -o -name auth.json -o -name .npmrc -o -name '*.pem' -o -name '*.key' -o -name '*.p12' -o -name '*.pfx' -o -name id_rsa -o -name id_ed25519 \) -print)
+secrets=$(find "$APP_DIR" -path "$APP_DIR/vendor" -prune -o \( -iname .env -o -iname '.env.*' ! -name .env.example -o -iname auth.json -o -iname .npmrc -o -iname .netrc -o -iname .pgpass -o -iname .git-credentials \
+  -o -iname '*.pem' -o -iname '*.key' -o -iname '*.p8' -o -iname '*.p12' -o -iname '*.pfx' -o -iname '*.ppk' -o -iname '*.jks' -o -iname '*.keystore' -o -iname id_rsa -o -iname id_dsa -o -iname id_ecdsa -o -iname id_ed25519 \) -print)
 if [ -n "$secrets" ]; then
   echo "smoke-image: these must not be in the image: $secrets" >&2
   exit 1

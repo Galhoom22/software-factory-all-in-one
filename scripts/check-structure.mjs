@@ -1382,6 +1382,8 @@ function unreachableDocs(root) {
   }
   const scans = [[".github", "workflows", "ci.yml"], ["implementation", "github-actions", "backend-ci.yml"], ["implementation", "github-actions", "frontend-ci.yml"]].map((f) => read(path.join(playbookRoot, "templates", ...f)).match(/fetch-depth: 0[^]*?( {6}- name: Scan for secrets\r?\n[^]*?\n)\r?\n/)?.[1]);
   if (!scans[0] || new Set(scans).size > 1) fail("templates/.github/workflows/ci.yml, backend-ci.yml and frontend-ci.yml must hold the same step \"Scan for secrets\", on a checkout with the whole history (fetch-depth: 0)");
+  const scanners = [...read(path.join(playbookRoot, "templates", "implementation", "github-actions", "backend-ci.yml")).matchAll(/gitleaks_([\d.]+)_linux_x64\.tar\.gz"\s+echo "([0-9a-f]{64})/g)].map(([, version, sum]) => `${version} ${sum}`);
+  if (scanners.length !== 2 || new Set(scanners).size > 1) fail("backend-ci.yml must scan the repository and the image with the same gitleaks (version and SHA-256)");
   if (at(staging, "STAGING_HEALTH_URL is missing") < 0 || at(staging, "STAGING_HEALTH_URL is missing") > at(staging, "name: Trigger staging deploy hook")) fail("ci-with-staging-deploy.yml must check its configuration before it calls the deploy hook");
   // A release runs the gates of CI, all of them: npm test, npm publish and the npm workflow share one command.
   const { scripts } = JSON.parse(read(path.join(playbookRoot, "package.json")));

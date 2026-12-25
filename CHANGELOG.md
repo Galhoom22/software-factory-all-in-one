@@ -4,6 +4,28 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [4.3.0] - 2026-12-25
+
+**Secrets are found where a scanner does not see them.** Seeded repositories stay green: `--update` does not touch the scripts that an API repository copied. When you take the new ones:
+
+1. **Image:** `backend-ci.yml` runs `docker/scan-image.sh`, so copy both. It needs Docker 25 or newer (GitHub's runners have it). A secret that it finds in a layer is in the image that you published as well: replace it, then give it to the build with `RUN --mount=type=secret` or to the container when it starts.
+2. **API clients:** `check-api-clients.mjs` can refuse an environment file that the older one took. Empty the value that it names, and replace that secret if it was real, because git keeps it.
+
+### Added
+
+- `templates/implementation/docker/scan-image.sh` and a step in `backend-ci.yml` (SF-71): looks for secrets in every layer of the image, also in files that a later layer deletes, in archives and in the home folder of root, in the variables and in the build arguments. Tried on the official PHP (Alpine and Debian) and Node images: no false alarm.
+
+### Changed
+
+- `templates/implementation/scripts/check-api-clients.mjs` (SF-71): refuses a filled variable that is named like a secret, or that Postman marks as one, in every environment file of Postman, Insomnia and Apidog, those of your own and those in subfolders included. It also refuses an environment that would send a sign-in over `http://` to a host outside your network, and the token of a person on a request marked `public`.
+- `.github/workflows/publish-npm.yml`: the gates run in a job without a right to publish. Only the job after it can publish to npm, and it runs no script of the kit.
+- `templates/gitignore.template` and `docker/smoke-image.sh` know more files that hold secrets: `.p8`, `.ppk`, `.jks` and `.keystore` keys, `id_dsa`, `id_ecdsa`, `.netrc`, `.pgpass` and `.git-credentials`; `.gitignore` now also `auth.json`. The smoke test no longer minds capitals (`PUSH.P12`).
+
+### Fixed
+
+- `templates/implementation/scripts/generate-api-clients.mjs` accepted `{{to{{id}}ken}}`, which Postman turns into the token of the person who signed in once `id` is empty.
+- `check-api-clients.mjs` missed a token on a webhook when its variable was written with other spaces than at the sign-in.
+
 ## [4.2.0] - 2026-12-25
 
 **The router understands a task with several wishes, and no longer calls a risky correction routine.** Nothing changes in a seeded repository: this is about what `factory_route_task` and `route "<task>"` answer.
@@ -1530,7 +1552,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.2.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.3.0...HEAD
+[4.3.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.3.0
 [4.2.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.2.0
 [4.1.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.1.0
 [4.0.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.0.0
