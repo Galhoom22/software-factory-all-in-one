@@ -212,7 +212,7 @@ function tokenProblems(tokens, address, rest, key) {
   return [holds(address) && `${holds(address)} in the address, which logs and other sites keep`, outside && holds(rest) && `${holds(rest)}, the token of a person, on ${outside}`].filter(Boolean);
 }
 /** Variables whose value signs somebody in. Files here are committed, so their value stays on the computer that needs it. */
-const SECRET_NAME = /token|secret|passw|pwd|credential|bearer|jwt|cookie|session$|authorization|signature|(?:api|access|private|signing|encryption|license)[-_. ]?key/i;
+const SECRET_NAME = /token|secret|passw|(?:^|[^a-z])pass$|pwd|credential|bearer|jwt|cookie|session$|authorization|signature|(?:api|access|private|signing|encryption|license)[-_. ]?key/i;
 const isFilled = (value) => !/^(?:\{\{[^{}]*\}\})?$/.test(String(value ?? "").trim());
 /** Every value of an Insomnia environment, with the names above it; there they nest. */
 const valuesIn = (value, name = "") => (value !== null && typeof value === "object" ? Object.entries(value).flatMap(([key, item]) => valuesIn(item, name ? `${name}.${key}` : key)) : [[name, value]]);
@@ -224,7 +224,7 @@ function settingsIn(rel) {
   const inPostman = [doc.values, doc.variable].flatMap((list) => (Array.isArray(list) ? list : [])).flatMap((v) => [v.value, v.initialValue, v.currentValue].map((value) => [String(v.key), value, v.type === "secret"]));
   return [...inPostman, ...(Array.isArray(doc.resources) ? doc.resources : []).filter((r) => r._type === "environment").flatMap((env) => valuesIn(env.data ?? {}))];
 }
-const secrets = new Set(["postman", "insomnia", "apidog"].flatMap((dir) => filesUnder(clientsDir, dir)).flatMap((rel) => settingsIn(rel).filter(([name, value, isMarked]) => (isMarked || SECRET_NAME.test(name)) && isFilled(value)).map(([name]) => `${rel}: ${name}`))); // never the value, which would end up in the log
+const secrets = new Set(["postman", "insomnia", "apidog"].flatMap((dir) => filesUnder(clientsDir, dir)).flatMap((rel) => settingsIn(rel).filter(([name, value, isMarked]) => (isMarked || SECRET_NAME.test(name.replace(/([a-z])([A-Z])/g, "$1_$2"))) && isFilled(value)).map(([name]) => `${rel}: ${name}`))); // never the value, which would end up in the log
 /** Names that only this computer or its own network answers to; there is no certificate for them. */
 const isNearby = (host) => (host.startsWith("[") ? /^\[(?:::1\]|f[cd][0-9a-f]{2}:|fe[89ab][0-9a-f]:)/.test(host) : !host.includes(".")) || /^(?:127|10|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.[\d.]+$|\.(?:localhost|local|test|internal)$/.test(host);
 const inTheOpen = new Set(); // addresses to which a sign-in would travel unencrypted

@@ -4,6 +4,23 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [4.5.0] - 2026-12-25
+
+**The image templates are proved on real images.** Seeded repositories stay green: `--update` does not touch the scripts that a planning or an API repository copied. When you take `docker/smoke-image.sh` again, it can refuse an image that the older one passed: install the extension that it names in the Dockerfile. It was missing before, too.
+
+### Added
+
+- `scripts/prove-image.mjs` and a job in Factory CI (SF-74): builds small images on the official PHP image and runs `smoke-image.sh`, `scan-image.sh` and `entrypoint.sh` on them, also with package volumes that outlive a rebuild. Until now only stand-ins played Docker, PHP and Composer.
+- The router brings the safeguards for more everyday words about children, health notes, tips, logged requests and the screening of applicants ("let kids under 13 create profiles", "use an LLM to screen job applicants").
+
+### Fixed
+
+- `templates/implementation/docker/smoke-image.sh` passed an image that lacks an extension when a package brings a polyfill for it, because `composer check-platform-reqs` calls that a success. A new Laravel application on `php:8.6-cli-alpine`, which has no `mbstring`, passed and then stopped at the first function that the polyfill does not have.
+- `templates/implementation/docker/scan-image.sh` called an image clean whose secret lay in a JAR, a `.tgz` or another archive whose ending gitleaks does not know, because gitleaks passes over those without a word. They are opened now. An archive that has to stay closed, such as a renamed one, is named at the end; the libraries inside a JAR are not. It also called a harmless setting of every JDK (`jdk.tls.keyLimits`) a secret, so no Java image passed. The script now names variables that end in `_PASS` or `_PWD` (`DB_PASS`, `MYSQL_PWD`). A secret that it finds now was in the published image before: replace it.
+- `templates/implementation/scripts/check-api-clients.mjs` took a filled `smtp_pass` or `smtpPass` in an environment file.
+- `templates/scripts/workflow-steps.mjs` counted `vitest run --passWithNoTests` as testing, which is green without a single test. When you take it again, remove that flag from the test script of the prototype.
+- `templates/implementation/docker/entrypoint.sh` named `composer install` as the first way to renew old packages. With an anonymous volume, as this kit recommends, that changed nothing, and in a named one it works only as root. The message now says which way is for which volume.
+
 ## [4.4.1] - 2026-12-25
 
 ### Fixed
@@ -1578,7 +1595,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.4.1...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.5.0...HEAD
+[4.5.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.5.0
 [4.4.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.4.1
 [4.4.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.4.0
 [4.3.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.3.0

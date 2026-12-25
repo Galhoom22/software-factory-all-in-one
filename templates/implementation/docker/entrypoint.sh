@@ -29,7 +29,7 @@ case "${command##*/}" in # /bin/sh is sh
 esac
 if [ "$repair" = no ] && ! cmp -s composer.lock vendor/installed-from.lock; then
   echo "The packages in vendor/ were not installed from this composer.lock." >&2
-  echo "Renew them: run \"composer install\" through this entrypoint, or your usual \"docker compose … up -d\" with --build --force-recreate -V added." >&2
+  echo "Renew them: your usual \"docker compose … up -d\" with --build --force-recreate -V added. A named volume stays as it is under -V: there run \"docker compose … run --rm --user root <service> composer install\" instead." >&2
   exit 1
 fi
 

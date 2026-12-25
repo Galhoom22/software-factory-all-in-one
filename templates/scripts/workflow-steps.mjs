@@ -238,7 +238,7 @@ const READS_CODE = /^(?:(?:tsc|vue-tsc|svelte-check|prettier|stylelint)(?: |$)|a
 /** A script file of the product does what the package.json script that starts it is named after. */
 const OWN_FILE = /^(?:(?:node|bash|sh|tsx|ts-node|python3?) (?!-)|\.\/)\S+/;
 /** With these a tool looks at nothing, or forgives what it finds. Read without case and inner dashes, as "--show-config" and "--showConfig" are one. */
-const NO_CHECK = /^-(?:h|v|-(?:version|help|list|listtests|printconfig|inspectconfig|envinfo|showconfig|init|clearcache|dryrun|suppressall|suppressrule))$/;
+const NO_CHECK = /^-(?:h|v|-(?:version|help|list|listtests|printconfig|inspectconfig|envinfo|showconfig|init|clearcache|dryrun|passwithnotests|suppressall|suppressrule))$/;
 const checksNothing = (tool) => tool.split(" ").some((word) => NO_CHECK.test(word.split("=")[0].toLowerCase().replace(/(?<=\w)-/g, "")));
 const INSTALL_FLAG = /^--(?:frozen-lockfile|immutable|ignore-scripts|prefer-offline|legacy-peer-deps|no-audit|no-fund|silent)$/;
 
