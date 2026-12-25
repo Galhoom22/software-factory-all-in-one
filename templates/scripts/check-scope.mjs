@@ -54,6 +54,10 @@ const allowedRoots = ["project-ui", "software-factory-all-in-one"].map((name) =>
 /** Folders of git, editors, agents and package managers: their plugins and caches are not this product's application. */
 const toolDirs = /^\.(?:git|github|gitlab|husky|vscode|idea|fleet|zed|cursor|claude|codex|gemini|windsurf|devin|agents?|grok|trae|lingma|kiro|qoder|roo|cline|continue|aider|augment|junie|factory|amp|opencode|openhands|codebuddy|qwen|impeccable|specify|venv|cache|npm|yarn|pnpm-store|next|turbo|terraform|tox|software-factory-all-in-one\.kept-\w+)$/;
 
+/** Code of an application needs no manifest to be one. Scripts of this repository stand in scripts/, samples in docs/ and the hub, and a tool's settings at the root. */
+const codeFile = /\.(?:[cm]?[jt]sx?|vue|svelte|astro|php|py|rb|go|rs|java|kt|swift|dart|cs|fs|vb|scala|exs?|cpp|cc)$/i;
+const isCode = (rel) => codeFile.test(rel) && !/^(?:scripts|docs|engineering-execution-hub|venv)\//.test(rel) && !/^(?:\.[^/]+|[^/]+\.config)\.[cm]?[jt]s$/i.test(rel);
+
 const walkBannedNames = (dir) => {
   let entries;
   try {
@@ -76,6 +80,9 @@ const walkBannedNames = (dir) => {
     }
     if (bannedExact.includes(name) || bannedKinds.test(name)) {
       fail(`forbidden file outside project-ui/: ${relative(root, full)} (keep apps out of this planning repo)`);
+    }
+    if (isCode(relative(root, full).replaceAll("\\", "/"))) {
+      fail(`application code outside project-ui/: ${relative(root, full)} (it belongs in an implementation repository; a script of this planning repo stands in scripts/, a sample in docs/)`);
     }
   }
 };
@@ -100,7 +107,7 @@ if (!existsSync(join(root, "project-ui", "package.json"))) {
   if (lacks.length) {
     const passedOver = workflows.flatMap((workflow) => workflow.passedOver).filter(({ text }) => text === null || text.includes("project-ui"));
     const elsewhere = commands.filter(({ command, cwd }) => cwd !== "project-ui" && command.includes("project-ui")).map(({ file, command, cwd }) => `${file}: "${command}" runs in "${cwd}": name the folder in working-directory`);
-    const apart = lacks.every((check) => found.some(({ checks }) => checks.includes(check)))
+    const apart = lacks.some((check) => found.some(({ checks }) => checks.includes(check)))
       ? [`the checks are split between events or branches: ${[...new Set(found.filter(({ checks }) => checks.length).map(({ file, events }) => `${file} runs on ${events.join(", ")}`))].join("; ")}`]
       : [];
     const reasons = [...new Set([...apart, ...passedOver.map(({ why }) => why), ...elsewhere, ...found.filter(({ why }) => why).map(({ file, why }) => `${file}: ${why}`)])];

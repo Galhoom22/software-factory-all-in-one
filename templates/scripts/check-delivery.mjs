@@ -251,6 +251,39 @@ const banned = [
   /MVP quality/i,
   /reduced.?MVP/i,
 ];
+/**
+ * The same excuse in other words: "for the MVP, skip the error states", "skip them for the MVP", "they can wait until after the MVP".
+ * A sentence that forbids it first is none, nor is a list under "Never:". Table rows are not read, as a column may be headed "Not allowed".
+ * These are a few plain shapes, not English: a new wording gets an example below, and a doubtful one passes (SF-68).
+ */
+const forMvp = String.raw`\b(?:for|in|(?<=out )of|from|until|till|after|before|as) (?:(?:the|an?|our|this|first) )*[*_]*MVP\b[*_]*(?! (?:mode|framing|label|subset|excuse))`;
+const leaveOut = String.raw`\b(?:skip(?:s|ped|ping)?|omit(?:s|ted|ting)?|drop(?:s|ped|ping)?|stub(?:s|bed|bing)?|cut(?:s|ting)?|defer(?:s|red|ring)?|hard-?cod(?:e|es|ed|ing)|postpon(?:e|es|ed|ing)|ignor(?:e|es|ed|ing)|(?:leave|leaves|leaving|left)\b[^.!?;:]{0,60} (?:out|off|for later))\b`;
+const notNow = String.raw`\b(?:not (?:needed|required|necessary)|no need|can wait|(?:is|are|stays?) out of scope)\b`;
+const notToBuild = String.raw`(?:do not|don['’]t|no need to|need not) (?:build|design|write|add|cover|handle|test)\b`;
+const forbids = /\b(?:no|not|never|nobody|cannot|without|avoid|refuse|reject|forbid|forbidden|ban|banned|instead of|excuses?)\b|n['’]t\b|❌/i;
+const excuseShapes = new RegExp(String.raw`${forMvp}(?:(?!${forbids.source})[^.!?;:]){0,40}?(?:${leaveOut}|${notNow}|\b${notToBuild})|(?:${leaveOut}|${notNow})[^.!?;:]{0,80}?${forMvp}|\b(?:it is|it['’]s|this is) (?:only |just )?an? MVP\b[,;:]? (?:so )?(?:we |you )?(?:can |may )?${leaveOut}`, "gi");
+/** "There is no time, so skip it": that "no" is a reason and forbids nothing. */
+const reason = /(?<=^|[,;:] )(?:we|you|there)(?: have| is|['’]s) no (?![^,]*\bMVP\b)[\w -]{1,30}, so\b/gi;
+const mvpExcuse = (text) => {
+  let lead = "";
+  for (const line of text.split(/\r?\n/)) {
+    const isItem = /^\s*(?:[-*+]|\d+[.)])\s/.test(line);
+    if (!isItem && line.trim()) lead = /^\s*#|:[^\w:]*$/.test(line) ? line : "";
+    if (/^\s*\|/.test(line) || (isItem && forbids.test(lead))) continue;
+    for (const sentence of line.split(/(?<=[.!?;])\s+/).map((one) => one.replace(reason, " "))) if ([...sentence.matchAll(excuseShapes)].some(({ index }) => !forbids.test(sentence.slice(0, index)))) return line.trim();
+  }
+  return "";
+};
+{
+  const excuses = ["For the MVP, skip the error states.", "Skip the error states for the MVP, do not ask.", "for our mvp you can omit the empty state", "Payments are dropped from the MVP.", "It is only an MVP, so stub the payment screen", "- In the MVP, leave the Arabic copy for later", "For the MVP, do not build the error states.", "Error states are not needed in the MVP.", "Error states can wait until after the MVP.", "Dark mode is out of scope for the **MVP**.", "## Rules\n\n- Skip the tests for the MVP.", "We are deferring audit logs until after the MVP.", "Leave the reports out of the MVP.", "For the MVP, we have no time, so skip the error states.", "There is no time, so skip the tests for the MVP.", "For the MVP, skip error states, so we can ship sooner."];
+  const honest = ["There is no MVP delivery mode.", "Do not build “an MVP first, then the real product.” Do not omit, stub, or weaken screens by citing MVP.", "Do **not** cite MVP or “good enough for now” to leave a screen incomplete.", "Never skip a state for the MVP.", "For the MVP, never skip the error states.", "In the MVP you do not drop a screen.", "Drop the concept of an MVP.", "Do not say “There is no time, so skip the tests for the MVP.”", "There is no MVP, so nothing is dropped from an MVP.", "There is no MVP delivery mode, so work left out for an MVP counts as unfinished.", "Do not:\n\n- Skip error states for the MVP\n- Cite MVP to leave the actor incomplete", "## Never\n- Skip error states for the MVP", "Don’t say “for the MVP, skip the error states”.", "| Finish the actor | Omit a screen for the MVP |", "Read DELIVERY.md when the change touches “later / MVP” framing.", "Skip the seed step. There is no MVP.", "We dropped a period under an MVP framing and brought it back."];
+  const misread = excuses.find((text) => !mvpExcuse(text)) ?? honest.find(mvpExcuse);
+  if (misread) fail(`check-delivery self-test failed (MVP excuse): ${misread}`);
+}
+for (const f of [...agentFacing, ...instructionFiles, "requirements.md"]) {
+  const excuse = mvpExcuse(read(f));
+  if (excuse) fail(`${f} leaves work out for an MVP, and there is no MVP delivery mode: ${excuse.slice(0, 160)}`);
+}
 for (const f of [...agentFacing, ...instructionFiles]) {
   const text = read(f);
   for (const re of banned) {

@@ -679,15 +679,15 @@ fs.writeFileSync(path.join(out, "postman/api.postman_collection.json"), JSON.str
   }
   fs.rmSync(path.join(clients, "postman", "own.json"));
   // A client would send these somewhere else than they say.
-  for (const bad of ["/api/%2e%2e/admin", "/api/.%2E/admin", "/api\\admin", "/api/100%", "/api//admin", "/api/../admin"]) {
+  for (const bad of ["/api/%2e%2e/admin", "/api/.%2E/admin", "/api\\admin", "/api/100%", "/api//admin", "/api/../admin", "/api/v1/:orders", "/api/{id}/:item-id"]) {
     const astray = structuredClone(example);
     astray.folders[0].requests.push({ name: "Astray", method: "GET", path: bad });
     const refused = gate(astray);
-    check(`H: the generator refuses the path ${bad}`, fact(refused.status === 1 && /would go somewhere else/.test(refused.stderr), refused.stdout + refused.stderr));
+    check(`H: the generator refuses the path ${bad}`, fact(refused.status === 1 && (bad.includes("/:") ? /write a path parameter as \{(?:orders|item-id)\}/ : /would go somewhere else/).test(refused.stderr), refused.stdout + refused.stderr));
     const seen = node(repo, "scripts/check-api-clients.mjs");
     check(`H: check-api-clients refuses the path ${bad}`, fact(seen.status === 1 && /a client changes before it sends them/.test(seen.stderr), seen.stdout + seen.stderr));
   }
-  check("H: a path keeps its other signs", gate({ ...example, folders: [...example.folders, { name: "Signs", requests: [{ name: "Signs", method: "GET", path: "/caf%C3%A9/a%2Fb/né/x|y/{id}.pdf" }] }] }));
+  check("H: a path keeps its other signs", gate({ ...example, folders: [...example.folders, { name: "Signs", requests: [{ name: "Signs", method: "GET", path: "/caf%C3%A9/a%2Fb/né/x|y/orders:cancel/{id}.pdf" }] }] }));
   // The type of a body is one thing, in the request and in the description.
   const jsonApi = (more) => ({ ...example, folders: [...example.folders, { name: "JSON:API", requests: [{ name: "Add an article", method: "POST", path: "/articles", ...more }] }] });
   check("H: a JSON type of your own passes", gate(jsonApi({ body: { data: {} }, headers: { "content-type": "application/vnd.api+json; charset=utf-8" } })));
@@ -875,6 +875,7 @@ fs.writeFileSync(path.join(out, "postman/api.postman_collection.json"), JSON.str
     ["a text around a variable for a number", /form\.v is of type string/, { path: "/try/{tryId}", form: { v: "order-{{tryId}}" }, schema: { properties: { v: { type: "integer" } } } }],
     ["two different fields that fit both choices", /form\.v fits more than one choice of oneOf/, { form: { "v[0]": "a", "v[1]": "b" }, schema: { properties: { v: { oneOf: [{ uniqueItems: true }, { minItems: 1 }] } } } }],
     ["the same field twice in a list", /form\.v breaks uniqueItems/, { form: { "v[0]": "a", "v[1]": "a" }, schema: { properties: { v: { uniqueItems: true } } } }],
+    ["two equal elements with the same gap in their numbers", /form\.v breaks uniqueItems/, { form: { "v[0][5]": "a", "v[1][5]": "a" }, schema: { properties: { v: { uniqueItems: true } } } }],
     ["a long number of a form above its limit", /form\.v breaks maximum 100/, { form: { v: "12345678901234567890" }, schema: { properties: { v: { type: "integer", maximum: 100 } } } }],
     ["a long number of a form between two steps", /form\.v breaks multipleOf 10/, { form: { v: "12345678901234567891" }, schema: { properties: { v: { type: "integer", multipleOf: 10 } } } }],
     ["digits around a variable that never make a number", /form\.v is of type string/, { path: "/try/{tryId}", form: { v: "2026-{{tryId}}" }, schema: { properties: { v: { type: "integer" } } } }],
@@ -950,7 +951,7 @@ function scopeScenarios() {
   for (const dir of ["docs", "project-ui"]) fs.mkdirSync(path.join(fresh, dir));
 
   // One application here, the prototype: no other, however deep it lies or whatever its folder is called.
-  for (const f of ["package.json", "service/package.json", "project-ui-old/go.mod", "one/two/three/four/five/composer.json", "other/project-ui/go.mod", "service/pyproject.toml", "mobile/pubspec.yaml", "api/Api.csproj", "docs/software-factory-all-in-one/go.mod", ".backend/composer.json"]) {
+  for (const f of ["package.json", "service/package.json", "project-ui-old/go.mod", "one/two/three/four/five/composer.json", "other/project-ui/go.mod", "service/pyproject.toml", "mobile/pubspec.yaml", "api/Api.csproj", "docs/software-factory-all-in-one/go.mod", ".backend/composer.json", "src/server.ts", "server.js", "backend/app/main.py", "api/index.php", "docs-site/Page.vue"]) {
     const file = path.join(fresh, f);
     const top = path.join(fresh, f.split("/")[0]);
     const existed = fs.existsSync(top);
@@ -961,18 +962,27 @@ function scopeScenarios() {
     fs.rmSync(existed ? path.join(fresh, ...f.split("/").slice(0, 2)) : top, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   }
 
+  // Code that is no application: scripts, samples, evidence, the files of a tool and its settings.
+  const harmless = ["scripts/report.mjs", "docs/samples/client.ts", "engineering-execution-hub/tasks/TASK-001-x/evidence/probe.py", ".cursor/hooks/start.js", "commitlint.config.mjs", ".prettierrc.cjs", "project-ui/src/page.tsx"];
+  for (const f of harmless) {
+    fs.mkdirSync(path.dirname(path.join(fresh, f)), { recursive: true });
+    fs.writeFileSync(path.join(fresh, f), "\n");
+  }
+  check("B: check-scope leaves scripts, samples and settings alone", node(fresh, "scripts/check-scope.mjs"));
+  for (const f of harmless) fs.rmSync(path.join(fresh, f));
+
   // The prototype's CI steps wait as comments; a prototype that runs without them fails.
   const ciFile = path.join(fresh, ".github", "workflows", "ci.yml");
   const ciText = fs.readFileSync(ciFile, "utf8");
   const prototypePackage = path.join(fresh, "project-ui", "package.json");
   const scripts = { "check:ui": "node scripts/check-ui.mjs", test: "vitest run", lint: "eslint .", build: "next build" };
   // The program that runs decides what a command checks, never a word among its arguments and never the name of a script alone.
-  const more = { ...scripts, verify: "vitest run && eslint . && next build", types: "tsc --noEmit", "lint:types": "tsc --noEmit", "test:types": "tsc --noEmit", "build:types": "tsc -p .", later: "echo later", fake: "npm install vitest eslint", loop: "npm run loop", "test:posing": "eslint .", "build:posing": "vitest run", "test:nothing": "node -e 0", "test:own": "node run-all.mjs", own: "node run-all.mjs", "test:both": "npm run lint && vitest run", "test:through": "npm run own", "test:swallowed": "vitest run || true", "test:piped": "vitest run | tee log", "test:behind": "vitest run & eslint .", "test:row": "vitest run; eslint .", "test:said": 'echo "a && vitest run"', "test:noted": "eslint . # && vitest run", "test:away": "cd ../site && vitest run", "test:version": "vitest --version", "test:list": "vitest list", "test:cache": "jest --clearCache", "test:none": "vitest run --passWithNoTests", "test:zero": "jest --pass-with-no-tests", "test:config": "jest --show-config", "lint:forgiven": "eslint . --suppress-all", "test:jest": "jest --ci", "test:open": "vitest $TEST_ARGS", "build:format": "prettier --check .", "lint:format": "prettier --check .", "test:copied": "node scripts/build.mjs", "build:latest": "node scripts/build-latest.mjs", "build:away": "npm run build --prefix ../site", "test:rooms": "npm run test --workspaces --if-present", "test:env": "cross-env CI=1 vitest run", "lint:globs": 'eslint "src/**/*.{ts,tsx}"', "test:browsers": "playwright install && playwright test", "test:node": "node --experimental-strip-types --test" };
+  const more = { ...scripts, verify: "vitest run && eslint . && next build", types: "tsc --noEmit", "lint:types": "tsc --noEmit", "test:types": "tsc --noEmit", "build:types": "tsc -p .", later: "echo later", fake: "npm install vitest eslint", loop: "npm run loop", "test:posing": "eslint .", "build:posing": "vitest run", "test:nothing": "node -e 0", "test:own": "node run-all.mjs", own: "node run-all.mjs", "test:both": "npm run lint && vitest run", "test:through": "npm run own", "test:swallowed": "vitest run || true", "test:piped": "vitest run | tee log", "test:behind": "vitest run & eslint .", "test:row": "vitest run; eslint .", "test:said": 'echo "a && vitest run"', "test:noted": "eslint . # && vitest run", "test:away": "cd ../site && vitest run", "test:version": "vitest --version", "test:list": "vitest list", "test:cache": "jest --clearCache", "test:none": "vitest run --passWithNoTests", "test:variable": 'vitest run "$MODE"', "test:braces": 'vitest run "${MODE}"', "test:nested": 'vitest run "`cat mode`"', "test:pattern": 'vitest run -t "^adds$"', "test:single": "vitest run -t '$5 off'", "test:zero": "jest --pass-with-no-tests", "test:config": "jest --show-config", "lint:forgiven": "eslint . --suppress-all", "test:jest": "jest --ci", "test:open": "vitest $TEST_ARGS", "build:format": "prettier --check .", "lint:format": "prettier --check .", "test:copied": "node scripts/build.mjs", "build:latest": "node scripts/build-latest.mjs", "build:away": "npm run build --prefix ../site", "test:rooms": "npm run test --workspaces --if-present", "test:env": "cross-env CI=1 vitest run", "lint:globs": 'eslint "src/**/*.{ts,tsx}"', "test:browsers": "playwright install && playwright test", "test:node": "node --experimental-strip-types --test" };
   const misread = [
     ["npm ci", "install"], ["npm install", "install"], ["npm ci --ignore-scripts", "install"], ["yarn", "install"], ["yarn --immutable", "install"], ["pnpm install --frozen-lockfile", "install"], ["bun install", "install"], ["npm install vitest eslint", ""], ["npm install -g", ""], ["npm ci --dry-run", ""], ["npm ci --prefix ../site", ""],
     ["npm test", "test"], ["npm t", "test"], ["npm run lint --silent", "lint"], ["npm run verify", "build lint test"], ["pnpm lint", "lint"], ["yarn build", "build"], ["yarn run build", "build"], ["bun run test", "test"], ["bun test", "test"], ["npm lint", ""], ["bun build", ""], ["npm run", ""], ["npm run gone", ""], ["npm run constructor", ""], ["npm run gone --if-present", ""], ["npm run --if-present test", ""], ["npm test --help", ""], ["npm run lint -- --version", ""],
     ["npm run types", ""], ["npm run lint:types", "lint"], ["npm run test:types", ""], ["npm run build:types", "build"], ["npm run later", ""], ["npm run fake", ""], ["npm run loop", ""], ["npm run test:posing", "lint"], ["npm run build:posing", "test"], ["npm run test:nothing", ""], ["npm run test:own", "test"], ["npm run own", ""], ["npm run test:through", "test"], ["npm run test:both", "lint test"],
-    ["npm run test:swallowed", ""], ["npm run test:piped", ""], ["npm run test:behind", ""], ["npm run test:row", ""], ["npm run test:said", ""], ["npm run test:noted", ""], ["npm run test:away", ""], ["npm run test:version", ""], ["npm run test:list", ""], ["npm run test:cache", ""], ["npm run test:none", ""], ["npm run test:zero", ""], ["npm run test:config", ""], ["npm run lint:forgiven", ""], ["npm run test:jest", "test"], ["npm run test:copied", ""], ["npm run test:open", ""], ["npm run build:format", ""], ["npm run lint:format", "lint"], ["npm run build:latest", "build"], ["npm run build:away", ""], ["npm run test:rooms", ""], ["bun lint", "lint"], ["npm clean-install", "install"], ["npm run test:env", "test"], ["npm run lint:globs", "lint"], ["npm run test:browsers", "test"], ["npm run test:node", "test"],
+    ["npm run test:swallowed", ""], ["npm run test:piped", ""], ["npm run test:behind", ""], ["npm run test:row", ""], ["npm run test:said", ""], ["npm run test:noted", ""], ["npm run test:away", ""], ["npm run test:version", ""], ["npm run test:list", ""], ["npm run test:cache", ""], ["npm run test:none", ""], ["npm run test:variable", ""], ["npm run test:braces", ""], ["npm run test:nested", ""], ["npm run test:pattern", "test"], ["npm run test:single", "test"], ["npm run test:zero", ""], ["npm run test:config", ""], ["npm run lint:forgiven", ""], ["npm run test:jest", "test"], ["npm run test:copied", ""], ["npm run test:open", ""], ["npm run build:format", ""], ["npm run lint:format", "lint"], ["npm run build:latest", "build"], ["npm run build:away", ""], ["npm run test:rooms", ""], ["bun lint", "lint"], ["npm clean-install", "install"], ["npm run test:env", "test"], ["npm run lint:globs", "lint"], ["npm run test:browsers", "test"], ["npm run test:node", "test"],
     ["npm audit --audit-level=high", ""], ["npx playwright install --with-deps", ""], ["npx playwright test", "test"], ["npx -y eslint .", "lint"], ["npx eslint --version", ""], ["npx tsc --noEmit", ""], ["node --test", "test"], ["node scripts/test.mjs", ""],
   ].map(([command, want]) => [command, checksOf(command, more).checks.sort().join(" "), want]).filter(([, got, want]) => got !== want);
   check("B: check-scope knows what a command checks", fact(!misread.length, misread.map(([command, got, want]) => `${command}: "${got}" instead of "${want}"`).join("\n")));
@@ -1089,6 +1099,8 @@ function scopeScenarios() {
   fs.writeFileSync(ownCi, `on: pull_request\n${step(["npm ci", "npm test"])}`);
   fs.writeFileSync(besideIt, `on: push\n${step(["npm ci", "npm run lint", "npm run build"])}`);
   check("B: check-scope wants all checks from one event", refuses(scope(), "sure to test it", "split between events or branches", "beside.yml runs on push to main"));
+  fs.writeFileSync(besideIt, `on: push\n${step(["npm ci", "npm run lint"])}`);
+  check("B: check-scope names split checks when another one is missing as well", refuses(scope(), "build it", "split between events or branches", "beside.yml runs on push to main"));
   for (const [file, branch, scripts] of [[ownCi, "main", ["npm ci", "npm test"]], [besideIt, "master", ["npm ci", "npm run lint", "npm run build"]]]) fs.writeFileSync(file, `on:\n  push:\n    branches: [${branch}]\n${step(scripts)}`);
   check("B: check-scope wants all checks on one branch", refuses(scope(), "beside.yml runs on push to master"));
   fs.rmSync(besideIt);
@@ -1149,7 +1161,7 @@ function productScenarios() {
   const requirementsBefore = fs.readFileSync(rootRequirements, "utf8");
   const entryState = () => node(fresh, "scripts/check-planning-entry.mjs").stdout;
   const ideaBefore = fs.readFileSync(entryFile, "utf8");
-  for (const [idea, ok] of [["Bookings for Cairo barbers.", true], ["تطبيق حجز للحلاقين", true], [" \n", false], ["<!-- write your idea here -->\n---\n", false], ["`<!--` marks a placeholder.", true], ["<!-- a ` b --> A shop with `slots`", true], ["<!-- a `b`\n", false], ["<!-- write your idea here\n", false], ["<!-- a <!-- b -->\n1. <!-- c", false], ["<!-- your idea: --> Bookings", true], ["Bookings <!-- for whom?", true]]) {
+  for (const [idea, ok] of [["Bookings for Cairo barbers.", true], ["تطبيق حجز للحلاقين", true], [" \n", false], ["<!-- write your idea here -->\n---\n", false], ["`<!--` marks a placeholder.", true], ["<!-- a ` b --> A shop with `slots`", true], ["<!-- a `b`\n", false], ["`` <!-- `` marks a placeholder.", true], ["```\n<!--\n```\nBookings for barbers.", true], ["~~~\n<!-- a\n~~~", true], ["`` ` ``<!-- write here -->", false], ["\\`<!-- your idea -->\\`", false], ["\\\\`<!--` marks a placeholder", true], ["<!--\n```\nyour idea\n```\n-->", false], ["<!-- write your idea here\n", false], ["<!-- a <!-- b -->\n1. <!-- c", false], ["<!-- your idea: --> Bookings", true], ["Bookings <!-- for whom?", true]]) {
     fs.writeFileSync(entryFile, idea);
     const run = node(fresh, "scripts/check-planning-entry.mjs");
     check(`B: the planning entry ${ok ? "takes a short idea" : "asks for an idea"}: ${JSON.stringify(idea)}`, fact((run.status === 0) === ok && (ok || /one sentence is enough/.test(run.stderr)), run.stdout + run.stderr));
@@ -1295,6 +1307,27 @@ function productScenarios() {
     check(`B: check-delivery finds an actor named in ${f}`, fact(named.status === 1 && named.stderr.includes(f), named.stdout + named.stderr));
     fs.writeFileSync(path.join(fresh, f), kept);
   }
+
+  // An excuse to leave work out, in the requirements too.
+  for (const f of ["AGENTS.md", ".claude/rules/speed.md", "requirements.md"]) {
+    const file = path.join(fresh, f);
+    const kept = fs.existsSync(file) ? fs.readFileSync(file) : null;
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.appendFileSync(file, "\nFor the MVP, skip the error states.\n");
+    const excused = node(fresh, "scripts/check-delivery.mjs");
+    check(`B: check-delivery finds an MVP excuse in ${f}`, fact(excused.status === 1 && excused.stderr.includes(`${f} leaves work out for an MVP`), excused.stdout + excused.stderr));
+    if (kept) fs.writeFileSync(file, kept);
+    else fs.rmSync(file);
+  }
+
+  // A link in other capitals opens on Windows and macOS, and is dead on GitHub.
+  const linking = path.join(fresh, "docs/links.md");
+  for (const [link, name] of [["delivery.md", "DELIVERY.md"], ["../Docs/DELIVERY.md", "docs"], ["Backend/", "backend"]]) {
+    fs.writeFileSync(linking, `[x](${link})\n`);
+    const dead = node(fresh, `${KIT_DIR}/scripts/check-content-integrity.mjs`, "--root", ".", "--product");
+    check(`B: the integrity gate refuses the link ${link}`, fact(dead.status === 1 && dead.stderr.includes("broken-link") && (dead.stderr.includes(`its name is ${name};`) || !fs.existsSync(path.join(fresh, "docs", link))), dead.stdout + dead.stderr));
+  }
+  fs.rmSync(linking);
 
   // So is every product document, and the text around the progress table.
   for (const f of ["docs/BRD.md", "docs/DELIVERY.md", "docs/backend/ARCHITECTURE.md"]) {

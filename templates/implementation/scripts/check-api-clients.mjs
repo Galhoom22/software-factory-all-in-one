@@ -106,11 +106,11 @@ function normalizePath(p) {
 
 const keyOf = (method, p) => `${method.toUpperCase()} ${normalizePath(p)}`;
 const requests = [inventory?.folders ?? []].flat().flatMap((folder) => folder?.requests ?? []); // the generator says what is wrong with their form
-/** Clients resolve "..", also written %2e%2e, and turn "\\" into "/", so such a path would lead somewhere else. */
+/** Clients resolve "..", also written %2e%2e, turn "\\" into "/" and take ":id" for a variable of their own, so such a path would lead somewhere else. */
 function arrivesAsWritten(p) {
   const plain = String(p).replace(/[{}]/g, "");
   try {
-    return !plain.includes("//") && decodeURIComponent(new URL(`http://host${plain}`).pathname) === decodeURIComponent(plain);
+    return !plain.includes("//") && !plain.includes("/:") && decodeURIComponent(new URL(`http://host${plain}`).pathname) === decodeURIComponent(plain);
   } catch {
     return false; // "%" without its two digits
   }
@@ -360,7 +360,7 @@ if (unmarked.length) {
 }
 const astray = [...new Set([...requests.map((r) => r.path), ...(inventory.csrfPath === undefined ? [] : [inventory.csrfPath])])].filter((p) => !arrivesAsWritten(p));
 if (astray.length) {
-  console.error(`Paths in inventory.json that a client changes before it sends them ("//", "/../", also written %2e, "\\" or a "%" without two digits): ${astray.join(", ")}`);
+  console.error(`Paths in inventory.json that a client changes before it sends them ("//", "/../", also written %2e, "\\", a "%" without two digits, or "/:id", which is written "/{id}"): ${astray.join(", ")}`);
   process.exit(1);
 }
 if (nowhere.length) {

@@ -416,6 +416,26 @@ function docInfo(abs) {
   return docCache.get(abs);
 }
 
+/** The name in a folder that a link means, or "" when it is written the same. A Mac may keep an accent as a sign of its own; that is the same name. */
+function otherName(names, part) {
+  const [wanted, ...held] = [part, ...names].map((name) => name.normalize("NFC"));
+  if (held.includes(wanted)) return "";
+  return held.find((name) => name.toLowerCase() === wanted.toLowerCase()) ?? "another name";
+}
+selfTest("names in other capitals", otherName(["DELIVERY.md", "delivery2.md"], "delivery.md") === "DELIVERY.md" && !otherName(["cafe\u0301.md"], "caf\u00e9.md") && otherName(["cafe\u0301.md"], "Caf\u00e9.md") === "caf\u00e9.md");
+/** The real name of the first part of a path that is written with other capitals: Windows and macOS open such a link, GitHub and Linux do not. */
+const namesOf = new Map();
+function realName(target) {
+  let dir = ROOT;
+  for (const part of path.relative(ROOT, target).split(path.sep).filter(Boolean)) {
+    if (!namesOf.has(dir)) namesOf.set(dir, fs.readdirSync(dir));
+    const other = otherName(namesOf.get(dir), part);
+    if (other) return other;
+    dir = path.join(dir, part);
+  }
+  return "";
+}
+
 let scanned = 0;
 for (const abs of all) {
   const r = rel(abs);
@@ -472,6 +492,11 @@ for (const abs of all) {
     }
     if (!fs.existsSync(target) || !inClone(target)) {
       report.push({ file: r, line, rule: "broken-link", sample: raw });
+      continue;
+    }
+    const written = realName(target);
+    if (written) {
+      report.push({ file: r, line, rule: "broken-link", sample: `${raw} (its name is ${written}; GitHub and Linux tell capital letters apart)` });
       continue;
     }
     if (escapes(path.relative(ROOT_REAL, fs.realpathSync(target)))) {

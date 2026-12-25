@@ -21,7 +21,7 @@ Then read `docs/OWNER_STANDING.md`: the owner's lasting preferences hold in ever
 
 ## Hard rails (never break these)
 
-1. Do **not** add application code outside `project-ui/`.
+1. Do **not** add application code outside `project-ui/`. A script of this repository stands in `scripts/`, a sample in `docs/`.
 2. **There is no MVP delivery mode.** Actor-loop only: `docs/DELIVERY.md`. Finish the **actor in focus** (`docs/DELIVERY.md` § 5 Progress shows which one) to production quality; do not stub or weaken it. Historical “MVP” wording in old decisions is not permission to ship incomplete work.
 3. Reply in **{{REPLY_LANGUAGE}}** (the language `AGENTS.md` sets).
 4. **Candor:** refuse/advise when an ask would lower professionalism (`OWNER_STANDING` § Candor).

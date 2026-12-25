@@ -47,11 +47,11 @@ const JSON_TYPE = /^application\/(?:[\w.+-]+\+)?json(?=\s*(?:;|$))/i;
 const METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"];
 if (!["cookie-session", "bearer", "none"].includes(auth)) fail(`auth must be cookie-session, bearer or none, not "${auth}"`);
 for (const [name, url] of Object.entries({ baseUrl, frontendUrl })) if (!/^https?:\/\/[^/\\?#@{}\s]+$/.test(url) || !URL.canParse(url)) fail(`${name} is an address without a path, a user or a password, such as http://localhost:8000`);
-/** Clients resolve "..", also written %2e%2e, and turn "\\" into "/", so such a path would lead somewhere else. */
+/** Clients resolve "..", also written %2e%2e, turn "\\" into "/" and take ":id" for a variable of their own, so such a path would lead somewhere else. */
 function arrivesAsWritten(p) {
   const plain = p.replace(/[{}]/g, "");
   try {
-    return !p.includes("//") && decodeURIComponent(new URL(`http://host${plain}`).pathname) === decodeURIComponent(plain);
+    return !p.includes("//") && !p.includes("/:") && decodeURIComponent(new URL(`http://host${plain}`).pathname) === decodeURIComponent(plain);
   } catch {
     return false; // "%" without its two digits
   }
@@ -76,6 +76,7 @@ for (const folder of folders) {
     const key = `${r.method} ${r.path}`;
     if (!isText(r.name) || !METHODS.includes(r.method) || !isText(r.path) || !/^\/[^?#\s]*$/.test(r.path)) fail(`a request needs a name, a method in capitals and a path that starts with "/" and has no query and no space: ${JSON.stringify(r)}`);
     if (seen.has(key)) fail(`${key} is listed twice`);
+    if (r.path.includes("/:")) fail(`${key}: write a path parameter as {${r.path.match(/\/:([\w-]*)/)[1] || "name"}}, not with ":" in front, which Postman reads as a variable that nobody fills`);
     if (!arrivesAsWritten(r.path)) fail(`${key}: a client changes "//", "/./", "/../" (also written %2e), "\\" and a "%" without two digits, so the request would go somewhere else`);
     for (const mark of ["public", "webhook"]) if (r[mark] !== undefined && typeof r[mark] !== "boolean") fail(`${key}: ${mark} is true or false, without quotes`);
     if (r.webhook === undefined && /webhook/i.test(r.path)) fail(`${key}: say "webhook": true when a provider calls it, so that no sign-in goes with it, or false when a person who signed in does`);
@@ -333,6 +334,8 @@ function isSame(a, b) {
   if (b instanceof Field || b instanceof Unknown) [a, b] = [b, a];
   if (a instanceof Field) {
     if (b instanceof Field && a.text !== undefined && a.text === b.text) return true;
+    // Two lists with the same gaps are read the same way, whichever way that is.
+    if (b instanceof Field && a.readings.length === b.readings.length && a.readings.every((one, i) => isSame(one, b.readings[i]) === true)) return true;
     if (b instanceof Field) return a.readings.every((one) => b.readings.every((other) => isSame(one, other) === false)) ? false : OPEN;
     const found = a.readings.map((reading) => isSame(reading, b));
     return found.every((same) => same === found[0]) ? found[0] : OPEN;
