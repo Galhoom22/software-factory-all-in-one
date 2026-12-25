@@ -19,7 +19,7 @@ Source: [`07-judgment/code-quality.md`](../../07-judgment/code-quality.md).
 | Prefer | Avoid |
 |--------|-------|
 | WorkManager for deferrable guaranteed work ([overview](https://developer.android.com/topic/libraries/architecture/workmanager)) | WorkManager for exact-time UX alarms or fire-and-forget UI coroutines |
-| `CoroutineWorker` + `work-runtime-ktx` in Kotlin apps ([CoroutineWorker](https://developer.android.com/develop/background-work/background-tasks/persistent/threading/coroutineworker)) | Blocking network on the main thread inside a Worker |
+| `CoroutineWorker` (in `work-runtime`) in Kotlin apps ([CoroutineWorker](https://developer.android.com/develop/background-work/background-tasks/persistent/threading/coroutineworker)) | Blocking network on the main thread inside a Worker |
 | Constraints + unique work ([define](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work), [manage](https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/manage-work)) | Blind `enqueue` loops that duplicate jobs |
 | `work-testing` for instrumentation / worker tests ([testing](https://developer.android.com/develop/background-work/background-tasks/testing/persistent/integration-testing)) | Untested workers that only “worked on my phone” |
 

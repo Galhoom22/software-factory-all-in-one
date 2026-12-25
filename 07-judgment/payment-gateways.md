@@ -55,7 +55,7 @@ Shortlist candidates, not endorsements. Verify each on its official page before 
 | Stripe | The entity is in one of Stripe's supported countries (official list at `stripe.com/global`; on 2026-11-30 it included the UAE, the UK, the US, Canada, the EU, Japan, Singapore, Brazil and Mexico; India and Indonesia were in preview; Nigeria, Ghana, Kenya, South Africa and Côte d'Ivoire were served through Paystack). It was **not** available for entities in Egypt, Saudi Arabia, Kuwait, Qatar, Bahrain, Oman, Jordan, Morocco, Turkey or Pakistan. | Country list, local methods enabled for the account |
 | Adyen, Checkout.com, Worldpay | Larger merchants needing many markets and local methods on one contract | Minimum volume, onboarding requirements |
 | PayPal / Braintree | Buyers who expect PayPal, especially cross-border consumer sales | Seller-country receiving and withdrawal rules |
-| Merchant of record: Paddle, Lemon Squeezy (owned by Stripe since 2024), FastSpring, Polar, Stripe Managed Payments | Digital goods and SaaS sold worldwide, a small team, or an entity in a country global gateways do not onboard | Supported seller countries, payout methods, fee, product restrictions |
+| Merchant of record: Paddle, Lemon Squeezy (owned by Stripe since 2024), FastSpring, Polar, Stripe Managed Payments (only for a business in [its own list of countries](https://docs.stripe.com/payments/managed-payments/eligibility), which is shorter than Stripe's: no help where Stripe does not onboard; checked 2026-12-25) | Digital goods and SaaS sold worldwide, a small team, or an entity in a country global gateways do not onboard | Supported seller countries, payout methods, fee, product restrictions |
 
 ### Egypt
 
@@ -98,7 +98,7 @@ A GCC-wide gateway (for example, Tap or MyFatoorah) can cover several of these w
 
 | Customers expect | Candidates | Notes |
 |------------------|------------|-------|
-| Cards with **Strong Customer Authentication** (3-D Secure 2 under PSD2); SEPA Direct Debit; local methods: iDEAL (Netherlands), Bancontact (Belgium), BLIK (Poland), Klarna; Apple Pay and Google Pay; in the UK, Bacs Direct Debit and pay-by-bank | Stripe, Adyen, Mollie, Checkout.com, Worldpay; GoCardless for direct debit; TrueLayer for UK pay-by-bank | iDEAL is moving to **Wero**: co-branding was required by 31 March 2026, the technical migration began in October 2026, and the banks and providers aim to finish it by 31 December 2027 (Dutch Payments Association, checked 2026-12-24). Ask the provider for the merchant's own date. giropay closed in 2024 and Sofort was folded into Klarna; do not build new integrations on either. Digital sales to EU consumers owe VAT where the customer lives (the One-Stop Shop scheme), or use a merchant of record. |
+| Cards with **Strong Customer Authentication** (3-D Secure 2 under PSD2); SEPA Direct Debit; local methods: iDEAL (Netherlands), Bancontact (Belgium), BLIK (Poland), Klarna; Apple Pay and Google Pay; in the UK, Bacs Direct Debit and pay-by-bank | Stripe, Adyen, Mollie, Checkout.com, Worldpay; GoCardless for direct debit; TrueLayer for UK pay-by-bank | iDEAL is moving to **Wero**: co-branding was required by 31 March 2026, the technical migration began in October 2026, and the banks and providers aim to finish it by 31 December 2027 (Dutch Payments Association, checked 2026-12-24). Ask the provider for the merchant's own date. giropay closed in 2024 and Sofort was folded into Klarna; do not build new integrations on either. Digital sales to EU consumers owe VAT where the customer lives (the One-Stop Shop scheme), or use a merchant of record. A seller established in one EU country only may charge its home VAT while such sales to other EU countries, added to its distance sales of goods there, stay within EUR 10,000 in this year and the last ([European Commission](https://vat-one-stop-shop.ec.europa.eu/one-stop-shop_en), checked 2026-12-25). |
 
 ### United States and Canada
 
@@ -120,7 +120,7 @@ A GCC-wide gateway (for example, Tap or MyFatoorah) can cover several of these w
 | Japan | Cards, konbini cash payments, PayPay | Stripe, KOMOJU, GMO Payment Gateway |
 | Indonesia | **QRIS**, bank virtual accounts, e-wallets | Xendit, Midtrans, DOKU |
 | Philippines | GCash, Maya, cards | PayMongo, Xendit |
-| Thailand | **PromptPay**, cards | Opn (Omise), 2C2P, Stripe |
+| Thailand | **PromptPay**, cards | Omise (called Opn until March 2025), 2C2P, Stripe |
 | Singapore, Malaysia | **PayNow**, **DuitNow**, cards, GrabPay | Stripe, Adyen, 2C2P, HitPay |
 | Australia | Cards, PayTo, BPAY | Stripe, Adyen |
 

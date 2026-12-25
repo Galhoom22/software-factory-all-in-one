@@ -6,7 +6,7 @@ Prefer on WorkManager **2.12.0** unless the product ADR pins older.
 
 | Prefer | Why / source |
 |--------|--------------|
-| `androidx.work:work-runtime-ktx:2.12.0` for Kotlin | Coroutines support ([releases](https://developer.android.com/jetpack/androidx/releases/work), [getting started](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started)) |
+| `androidx.work:work-runtime:2.12.0` | Coroutines support included; the `-ktx` artifact is empty ([releases](https://developer.android.com/jetpack/androidx/releases/work), [getting started](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started)) |
 | `androidTestImplementation("androidx.work:work-testing:2.12.0")` | Official test helpers ([integration testing](https://developer.android.com/develop/background-work/background-tasks/testing/persistent/integration-testing)) |
 
 ## API surface

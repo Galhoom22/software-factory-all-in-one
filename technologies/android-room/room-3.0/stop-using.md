@@ -13,4 +13,4 @@ Sources: [Room 3.0 releases](https://developer.android.com/jetpack/androidx/rele
 | `fallbackToDestructiveMigration()` in production that must keep data | Real auto/manual migrations + tests ([migrating versions](https://developer.android.com/training/data-storage/room/migrating-db-versions)) |
 | Multiple `RoomDatabase` instances for the same file in one process | One singleton per process ([guide](https://developer.android.com/training/data-storage/room)) |
 | Multi-process app without `enableMultiInstanceInvalidation()` | Enable multi-instance invalidation ([guide](https://developer.android.com/training/data-storage/room)) |
-| Alpha Room 3.1.x in production without ADR | Stay on stable **3.0.3** until 3.1 is stable and pinned |
+| Any Room 3.1 pre-release (alpha, beta, rc) in production without ADR | Stay on stable **3.0.3** until 3.1 is stable and pinned |

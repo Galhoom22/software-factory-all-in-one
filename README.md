@@ -100,7 +100,7 @@ If you searched for **software-factory**, **software factory all in one**, or **
 
 **One principle:** you provide requirements; the agent owns the planning factory. No manual “pick which template.” The ordered steps are in [`01-STEPS.md`](01-STEPS.md); implementation follows [`08-IMPLEMENTATION-DAY.md`](08-IMPLEMENTATION-DAY.md) and [`09-CI-CD.md`](09-CI-CD.md).
 
-Optional: wire the kit MCP server ([`mcp/README.md`](mcp/README.md)) so the agent calls `factory_route_task` instead of bulk-reading pack folders; without MCP, `route "<task>"` gives the same answer in a shell.
+Optional: wire the kit MCP server ([`mcp/README.md`](mcp/README.md)) so the agent calls `factory_route_task` instead of bulk-reading pack folders; without MCP, `route '<task>' --work=… --touches=…` gives the same answer in a shell.
 
 ### Placeholders (private product repo only)
 
@@ -172,7 +172,7 @@ Industry-surface breadth (mobile/desktop/games/…) is tracked separately (~51%)
 09-CI-CD.md               CI/CD phases for honest Done
 EXCELLENCE.md             North star + upgrade ratchet
 ARCHITECTURE.md           Task routes (load only what you need), which instruction wins, owners
-DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-75)
+DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-76)
 CHANGELOG.md              What changed, and how to update a vendored copy
 AGENTS.md · CLAUDE.md     Rules for agents working on the kit itself
 llms.txt                  Optional map for AI systems that read it (not a Google Search requirement)

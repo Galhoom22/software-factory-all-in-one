@@ -57,5 +57,5 @@ At day design, if the trigger applies, write the four answers into the slice's e
 ## Sources (checked 2026-11-28)
 
 - OWASP — [Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html) (four questions; STRIDE categories).
-- OWASP Gen AI Security Project — [Top 10 for LLM applications](https://genai.owasp.org/llm-top-10/) (prompt injection, supply chain, excessive agency) for AI boundaries.
+- OWASP Gen AI Security Project — [Top 10 for LLM applications, 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) (prompt injection, excessive agency, supply chain; checked 2026-12-25) for AI boundaries.
 - Distilled from the MIT-licensed community collection [github/awesome-copilot](https://github.com/github/awesome-copilot) (`threat-model-analyst` skill) — ideas only, original prose.

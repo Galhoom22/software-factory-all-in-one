@@ -59,7 +59,7 @@ Open only after [`07-judgment/business-domains.md`](../../07-judgment/business-d
 
 | Never | Must |
 |-------|------|
-| Trust event arrival order | Order by device time and sequence; deduplicate by event ID |
+| Trust event arrival order | Order by the sequence number within each device session, never by the device clock; deduplicate by event ID |
 | Let a late event move a shipment backwards | Guarded, forward-only transitions with explicit exceptions |
 | Store only the latest position | Latest in a fast store, history append-only with retention |
 | Track drivers off shift | Collect only for an active shift or job, with stated retention |
@@ -80,7 +80,7 @@ Open only after [`07-judgment/business-domains.md`](../../07-judgment/business-d
 | Mistake | What it costs | Prevention |
 |---------|---------------|------------|
 | Location pings written straight into the main database | Database melts at fleet scale | Queue plus fast latest-position store plus partitioned history |
-| Processing events in arrival order | Shipments jump backwards, wrong delivered times | Device time, sequence and deduplication |
+| Processing events in arrival order | Shipments jump backwards, wrong delivered times | Sequence number per device session, and deduplication |
 | Two drivers accept the same job | Wasted trips, angry customers | Atomic compare-and-set on accept |
 | Geofence without dwell time | Arrival and departure flapping, false notifications | Radius plus dwell hysteresis |
 | Tracking drivers outside shifts | Privacy complaints and legal risk | Collection only during active shifts or jobs |

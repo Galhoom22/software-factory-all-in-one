@@ -47,7 +47,7 @@ Use with [`00-USAGE.md`](00-USAGE.md). Prefer this over asking the user to pick 
 
 **Read the repository (start of every chat):**
 
-> Check for root `my-project-requirements.md` first; if it is there, follow `AGENTS.md` § Requirements-driven activation. Read `docs/AGENT_START.md` and `AGENTS.md`. Then open only what the task needs: the row of `software-factory-all-in-one/ARCHITECTURE.md` § 1 that names it and the documents of that row (`npx software-factory-all-in-one@latest route "<the task in my words>"` finds them). Never read the whole kit or the whole of `docs/`. My task: `<task>`. When I give none, reply only "ok".
+> Check for root `my-project-requirements.md` first; if it is there, follow `AGENTS.md` § Requirements-driven activation. Read `docs/AGENT_START.md` and `AGENTS.md`. Then open only what the task needs: the row of `software-factory-all-in-one/ARCHITECTURE.md` § 1 that names it and the documents of that row (`npx software-factory-all-in-one@latest route '<the task in my words>'` finds them). Never read the whole kit or the whole of `docs/`. My task: `<task>`. When I give none, reply only "ok".
 
 **Any AI (including a weak or unfamiliar harness):**
 

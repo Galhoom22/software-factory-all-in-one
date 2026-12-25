@@ -48,7 +48,7 @@ Scan the touched production diff for these **before** calling it done. Classic C
 |---|---------|------|
 | 1 | Broad catch → null/empty “success” | Catch only recoverable types; never hide outages as empty data |
 | 2 | Null/type guards for impossible cases | Trust typed contracts **inside** the boundary; validate at trust boundaries |
-| 3 | Premature Factory/Strategy/DI | No interface/factory until a **second** concrete user exists |
+| 3 | Premature Factory/Strategy/DI | No interface/factory until a **second** concrete user exists, except a port or adapter that keeps an outside vendor, or a required contract or access check, at the boundary |
 | 4 | Comment / docstring pollution | No paraphrase comments; no scaffolding “Step 1…”; delete commented-out code |
 | 5 | Copy-paste duplication | Reuse or parametrize; do not fork near-identical blocks |
 | 6 | Hallucinated APIs / packages | Every import and call must exist on the **pinned** line (pack / official docs / Context7) |
@@ -92,7 +92,7 @@ When you cannot verify (private dependency, unreachable service): say so, downgr
 
 ## Platform overlays (optional)
 
-WordPress / WooCommerce shipping checks (escaping, nonces+capabilities, prepared SQL, HPOS-safe orders, money formatting) are **stack-specific**. Load them only when the product uses that stack — prefer a future `technologies/` pack or an optional local guard install. Do not treat WP/Woo skill trees as the factory SoT.
+WordPress / WooCommerce shipping checks (escaping, nonces+capabilities, prepared SQL, HPOS-safe orders, money formatting) are **stack-specific**. Load them only when the product uses that stack: WordPress from [`technologies/wordpress/`](../technologies/wordpress/README.md); WooCommerce has no pack yet, so check its official documentation or use an optional local guard install, vetted first ([`agent-skills.md`](agent-skills.md)). Do not treat WP/Woo skill trees as the factory SoT.
 
 ## Day workflow hook
 

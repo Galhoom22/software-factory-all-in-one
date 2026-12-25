@@ -39,11 +39,11 @@ Open only after [`07-judgment/business-domains.md`](../../07-judgment/business-d
 
 ## Compliance and security traps
 
-- **Price transparency** — show the full price including mandatory fees and taxes before payment where consumer law requires it; verify each market.
-- **Package and agency rules** — selling combined travel services can make the product legally responsible as an organiser (for example under the EU Package Travel Directive, whose stricter 2026 revision reaches operators after the member states have transposed it); a blocking question for travel products.
+- **Price transparency** — show the full price with every mandatory fee wherever a price first appears (search results, adverts, listing), not only at checkout. In the United States this is a federal rule for short-term lodging and live-event tickets (16 CFR Part 464); taxes may be left out of that total, but are shown before the guest agrees to pay. Verify each market.
+- **Package and agency rules** — selling combined travel services can make the product legally responsible as an organiser (for example under the EU Package Travel Directive, whose stricter revision, Directive (EU) 2026/1024, applies to operators from 29 March 2029); a blocking question for travel products.
 - **Tourist and occupancy taxes** — per city or region, often per person per night; adopt a maintained source or configure per property with an owner.
 - **Guest identity and registration** — some markets require guest registration or ID retention for hotels; others restrict ID copies. Verify locally.
-- **Short-term rental licensing** — many cities require a registration number on listings; store and display it. In the EU, since 20 May 2026, a rental platform asks each host whether the unit lies in an area with registration, publishes no such listing without its number, checks numbers at random, and sends activity data to the member state every month where that area asks for it (Regulation (EU) 2024/1028, Articles 7 and 9).
+- **Short-term rental licensing** — many cities require a registration number on listings; store and display it. In the EU, since 20 May 2026, a rental platform asks each host whether the unit lies in an area with registration, publishes no such listing without its number, checks numbers at random, and sends activity data to the member state every month where that area asks for it, or every quarter if it is a small or micro enterprise that stayed under a monthly average of 4,250 listings in the whole EU in the previous quarter (Regulation (EU) 2024/1028, Articles 7 and 9).
 - **Payment and deposit data** — hosted payments only; security deposits as authorisation holds with clear release rules.
 - **Fair housing and anti-discrimination** rules for leasing decisions; avoid automated decisions on protected attributes.
 
@@ -63,7 +63,7 @@ Open only after [`07-judgment/business-domains.md`](../../07-judgment/business-d
 | Fire-and-forget channel updates | Idempotent pushes, retries, reconciliation, sync status visible |
 | Drop a booking that arrives for a closed date | An overbooking incident with a resolution path |
 | Apply today's cancellation policy to an old reservation | The policy snapshot stored on the reservation |
-| Show a nightly price that hides mandatory fees | The full price before payment |
+| Show a nightly price that hides mandatory fees | The full price wherever a price is shown |
 
 ## Best practices
 
@@ -83,7 +83,7 @@ Open only after [`07-judgment/business-domains.md`](../../07-judgment/business-d
 | Channel updates without retries or reconciliation | Double bookings across channels | Idempotent pushes, retries, scheduled reconciliation |
 | Supplier booking confirmed before the supplier answers | Guests holding confirmations for nothing | Confirm only after supplier confirmation; compensation path |
 | Today's policy applied to old reservations | Refund disputes | Policy snapshot on each reservation |
-| Headline prices without mandatory fees | Consumer-law penalties and chargebacks | Full price before payment |
+| Headline prices without mandatory fees | Consumer-law penalties and chargebacks | Full price wherever a price is shown |
 
 ## Production readiness checklist
 
@@ -113,6 +113,8 @@ Open only after [`07-judgment/business-domains.md`](../../07-judgment/business-d
 | iCalendar, RFC 5545 — https://www.rfc-editor.org/rfc/rfc5545 | 2026-11-30 |
 | Short-term rental Regulation (EU) 2024/1028 — https://eur-lex.europa.eu/eli/reg/2024/1028/oj/eng | 2026-12-24 |
 | European Commission, the revised package travel rules — https://commission.europa.eu/news-and-media/news/package-travel-stronger-rights-travellers-and-simpler-rules-travel-industry-2026-05-28_en | 2026-12-24 |
+| Directive (EU) 2026/1024, the revised package travel rules, Article 3 — https://eur-lex.europa.eu/eli/dir/2026/1024/oj/eng | 2026-12-25 |
+| US rule on unfair or deceptive fees, 16 CFR Part 464 — https://www.ecfr.gov/current/title-16/part-464 | 2026-12-25 |
 | EU Consumer Rights Directive overview — https://commission.europa.eu/law/law-topic/consumer-protection-law/consumer-contract-law/consumer-rights-directive_en | 2026-11-30 |
 
 Also official, not fetched automatically (EUR-Lex returned an empty page); open it before relying on a detail: the EU Package Travel Directive (CELEX 32015L2302).

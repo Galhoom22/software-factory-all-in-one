@@ -1,6 +1,6 @@
 # Room 3.0 — version slice
 
-**Room:** **3.0.3** — artifacts `androidx.room3:room3-runtime` / `androidx.room3:room3-compiler` (KSP), package `androidx.room3` — [Room 3.0 releases](https://developer.android.com/jetpack/androidx/releases/room3) (stable table checked **2026-12-05**; **3.0.3** released **2026-09-09**; page latest update **2026-11-18** also lists **3.1.0-alpha04**).  
+**Room:** **3.0.3** — artifacts `androidx.room3:room3-runtime` / `androidx.room3:room3-compiler` (KSP), package `androidx.room3` — [Room 3.0 releases](https://developer.android.com/jetpack/androidx/releases/room3) (stable table checked **2026-12-25**; **3.0.3** released **2026-09-09**; the page also lists **3.1.0-rc01** of **2026-12-18**).  
 **Guide setup:** same pin on [Save data with Room](https://developer.android.com/training/data-storage/room) (last updated **2026-12-04** UTC).  
 **Requires:** Kotlin + **KSP**; coroutine-based DAO APIs ([releases](https://developer.android.com/jetpack/androidx/releases/room3), [2.x → 3.0 migration](https://developer.android.com/training/data-storage/room/migration-2-to-3)).  
 **Checked:** 2026-12-05

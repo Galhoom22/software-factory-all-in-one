@@ -1,6 +1,6 @@
 # Android Room — technology pack
 
-**Pinned slice for new work in this pack:** **Room 3.0.3** (`androidx.room3:room3-*:3.0.3`, package `androidx.room3`). Stable line **3.0.x**; release page also lists **3.1.0-alpha** — do not use alpha in production without an ADR. Docs checked **2026-12-05**.  
+**Pinned slice for new work in this pack:** **Room 3.0.3** (`androidx.room3:room3-*:3.0.3`, package `androidx.room3`). Stable line **3.0.x**; the release page also lists **3.1.0-rc01** (2026-12-18) — no 3.1 pre-release (alpha, beta or rc) in production without an ADR. Docs checked **2026-12-05**, releases **2026-12-25**.  
 **Official home:** [Save data with Room](https://developer.android.com/training/data-storage/room) · [Room 3.0 releases](https://developer.android.com/jetpack/androidx/releases/room3) · [Migrate Room databases](https://developer.android.com/training/data-storage/room/migrating-db-versions) · [Async DAO queries](https://developer.android.com/training/data-storage/room/async-queries) · [Migrate 2.x → 3.0](https://developer.android.com/training/data-storage/room/migration-2-to-3)
 
 **Context7:** not connected in the session that created this pack; resolve "Room" / "androidx.room3" on first use and record the ID upstream. Prefer `?hl=en` on developer.android.com.

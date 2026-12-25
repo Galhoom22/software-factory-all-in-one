@@ -29,6 +29,6 @@
 - HTML: [`../html/`](../html/README.md)
 - Tailwind: [`../tailwindcss/`](../tailwindcss/README.md)
 - JavaScript: [`../javascript/`](../javascript/README.md)
-- Next.js: add when the owner asks
+- Next.js: [`../nextjs/`](../nextjs/README.md)
 
 ---

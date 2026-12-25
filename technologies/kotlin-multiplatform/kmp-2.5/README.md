@@ -22,7 +22,7 @@
 3. In the shared module, replace `com.android.library` with `com.android.kotlin.multiplatform.library`.
 4. Rename `androidTarget { }` to `android { }` and move its SDK settings into that block.
 5. Move the sources: `src/main` to `src/androidMain`; `src/test` and `src/androidUnitTest` to `src/androidHostTest`; `src/androidTest` and `src/androidInstrumentedTest` to `src/androidDeviceTest`. Rename the same test source sets in the build file.
-6. Switch on what the module uses, because the new plugin leaves it off: `withHostTest { }`, `withDeviceTest { }`, `androidResources { enable = true }`, `withJava()`. It has no build types or flavors, so variant-specific code goes to a separate Android library module.
+6. Switch on what the module uses, because the new plugin leaves it off: `withHostTest { }`, `withDeviceTest { }`, `androidResources { enable = true }`, `withJava()`, all inside the `android { }` block (not on `jvm { }`). It has no build types or flavors, so variant-specific code goes to a separate Android library module.
 7. Build and test every target, not only Android, and compare the number of Android tests with the number before the move. Zero tests run also shows green.
 
 Sources: [compatibility guide](https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html), [recommended structure](https://kotlinlang.org/docs/multiplatform/multiplatform-project-recommended-structure.html), [Android library plugin](https://developer.android.com/kotlin/multiplatform/plugin).

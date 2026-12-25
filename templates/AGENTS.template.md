@@ -6,6 +6,16 @@ Instructions for AI coding agents working in this repository. These rules overri
 
 **New or weak model?** Read `docs/AGENT_START.md` first (hard rails + map + checks), then continue with this file.
 
+## First step of every task: route it
+
+Before you read, search, plan or edit anything, run this with the task in the user's own words, in single quotes, so that the shell runs nothing of it. Keep an apostrophe inside it, because the router reads it, and escape it as your shell wants: `'\''` in Bash, `''` in PowerShell. It also holds for a small fix, a question and a plan:
+
+```bash
+node software-factory-all-in-one/bin/cli.mjs route '<the task>' --work=<what it is> --touches=<what it touches>
+```
+
+`--work` is `code`, `text`, `prototype`, `new_product`, `release` or `document`. `--touches` is judged by what the task means and by what goes wrong when it is done badly: `access` (who can see, open, change or approve something, or gets in), `money` (an amount that somebody pays, gets or is quoted), `people` (anything about a person, or a message to one), or `none`. Several values stand with a comma and no space between them. Then read every path marked `always`, and at most 2–3 of the others. Without a shell, open [`ARCHITECTURE.md` § 1](software-factory-all-in-one/ARCHITECTURE.md#1-load-only-what-the-task-needs) of the factory and follow every row that is true of the task. When the factory has no guide for the subject, do not stop: research it on official sources and work it through the same method (same section, *When the kit has no guide for it*).
+
 ## Requirements-driven activation (mandatory)
 
 Root file **`my-project-requirements.md`** is the user's project entry and the **activation signal**.
@@ -45,7 +55,7 @@ Keep this file short. Every always-loaded line must change agent behavior; do no
 
 ## Before any edit
 
-1. Open the matching task route in [`software-factory-all-in-one/ARCHITECTURE.md`](software-factory-all-in-one/ARCHITECTURE.md#1-load-only-what-the-task-needs) (§ 1) so you load only the factory docs the task needs. With a shell, `node software-factory-all-in-one/bin/cli.mjs route "<the task>"` names them. When the factory has no guide for the subject, do not stop: research it on official sources and work it through the same method (same section, *When the kit has no guide for it*).
+1. Route the task (above) and read what the route marks `always`.
 2. Confirm the task belongs in this **planning** repo (docs / prototype). Real FE/BE implementation is out of scope here.
 3. Read [`docs/DELIVERY.md`](docs/DELIVERY.md) when the change touches scope, screens, actors, or “later / MVP” framing.
 4. For prototype work: read its PRODUCT.md, DESIGN.md, and `.cursor/rules/project-ui-design.mdc` before editing.

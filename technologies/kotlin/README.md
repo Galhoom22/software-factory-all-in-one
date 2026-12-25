@@ -9,7 +9,7 @@
 
 - Writing or reviewing **Kotlin language** code: Android apps, JVM services, Kotlin Multiplatform shared code, Gradle build scripts (`*.gradle.kts`), CLIs.
 - Choosing modern **Kotlin 2.5 / K2** defaults over Kotlin 1.x habits (K1, `-language-version=1.9`, Java-style nullability).
-- Separating **language** (this pack) from future framework packs (Jetpack Compose, Ktor, Spring, Compose Multiplatform) when the owner asks for one.
+- Separating **language** (this pack) from the framework packs [`android/`](../android/README.md) (Jetpack Compose) and [`spring-boot/`](../spring-boot/README.md); Ktor and Compose Multiplatform have no pack yet.
 
 ## Files
 
@@ -27,7 +27,7 @@
 - **Language version and compiler version are separate pins.** Pin the Kotlin Gradle plugin / compiler version (prefer current stable **2.5.x**) and leave `languageVersion` / `apiVersion` at the default unless an ADR needs an older API surface for library consumers.
 - Android specifics (Android Gradle Plugin, Compose, the Play [target API requirement](https://developer.android.com/google/play/requirements/target-sdk)) live in the [`android/`](../android/README.md) pack; this pack only notes the Kotlin-side range (AGP **8.8.2–9.4.1** for Kotlin 2.5.0; see the KGP compatibility table).
 - Do **not** silently rewrite a product to Kotlin — stack choice stays [`stack-selection.md`](../../07-judgment/stack-selection.md) + product ADR.
-- Prefer **Stable** components ([components stability](https://kotlinlang.org/docs/components-stability.html)); Experimental / Alpha features (collection literals, explicit context arguments, Swift export) need an ADR and a removal plan.
+- Prefer **Stable** components ([components stability](https://kotlinlang.org/docs/components-stability.html)); features that are not Stable (Experimental: collection literals, explicit context arguments; Beta: Swift export) need an ADR and a removal plan.
 
 ## Related
 

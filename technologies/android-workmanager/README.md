@@ -22,7 +22,7 @@
 
 ## Product vs pack
 
-- Kotlin apps depend on **`androidx.work:work-runtime-ktx:2.12.0`** (coroutines). Java-only can use `work-runtime`. Tests: **`androidx.work:work-testing`** ([releases](https://developer.android.com/jetpack/androidx/releases/work), [getting started](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started)).
+- Kotlin and Java apps depend on **`androidx.work:work-runtime:2.12.0`**, which holds `CoroutineWorker`; `work-runtime-ktx` has been empty since 2.9.0. Tests: **`androidx.work:work-testing`** ([releases](https://developer.android.com/jetpack/androidx/releases/work), [getting started](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started)).
 - WorkManager **2.12.0** raises `minSdk` to **API 24** and needs `compileSdk` **33+** ([releases](https://developer.android.com/jetpack/androidx/releases/work)).
 - Exact alarms / calendar-style UX → **AlarmManager**, not WorkManager ([overview](https://developer.android.com/topic/libraries/architecture/workmanager)).
 

@@ -1,0 +1,47 @@
+# AGENTS.md
+
+<!-- Copy to AGENTS.md at the root of each implementation repository and replace the {{PLACEHOLDERS}}. {{PLANNING_PATH}} is the path from here to the planning repository, for example ../my-planning. Add a CLAUDE.md with the one line "@AGENTS.md" for Claude Code. Keep this file short: an agent reads it in every session. -->
+
+Rules for AI coding agents in this repository: {{THIS_SIDE_OWNS}} of {{PRODUCT}}. The product is planned in `{{PLANNING_PATH}}`; this repository holds the code. You are the reader of these documents, not the person you work for: act on them and explain the result in that person's words (`{{PLANNING_PATH}}/software-factory-all-in-one/EXCELLENCE.md#who-reads-this-factory`).
+
+## First step of every task: route it
+
+Before you read, search, plan or edit anything, run this with the task in the user's own words, in single quotes, so that the shell runs nothing of it. Keep an apostrophe inside it, because the router reads it, and escape it as your shell wants: `'\''` in Bash, `''` in PowerShell. It also holds for a small fix, a question and a plan:
+
+```bash
+node {{PLANNING_PATH}}/software-factory-all-in-one/bin/cli.mjs route '<the task>' --work=<what it is> --touches=<what it touches>
+```
+
+- `--work`: `code`, `text`, `prototype`, `new_product`, `release`, `document`
+- `--touches`, judged by what the task means and by what goes wrong when it is done badly: `access` (who can see, open, change or approve something, or gets in), `money` (an amount that somebody pays, gets or is quoted), `people` (anything about a person, or a message to one), or `none`
+
+Several values stand with a comma and no space between them. Then read every path marked `always`, and at most 2–3 of the others. Without a shell, open `{{PLANNING_PATH}}/software-factory-all-in-one/ARCHITECTURE.md` § 1 and follow every row that is true of the task.
+
+## Where truth lives
+
+| Need | Open |
+|------|------|
+| Product rules | `{{PLANNING_PATH}}/requirements.md`, then `docs/PRD.md` and `docs/SRS.md` there |
+| The contract with the other side | `{{PLANNING_PATH}}/docs/API_CONTRACT.md`; it changes there first, then in code |
+| Red lines | `{{PLANNING_PATH}}/docs/SECURITY.md`, `{{PLANNING_PATH}}/docs/COMPLIANCE.md` |
+| Why something is so | `{{PLANNING_PATH}}/docs/DECISIONS.md` |
+| The other side of the product | `docs/SIBLING.md` |
+
+A rule that you miss there is a question to the owner, not something to invent.
+
+## Checks before you say done
+
+```bash
+{{TEST_COMMAND}}
+{{LINT_COMMAND}}
+{{BUILD_COMMAND}}
+```
+
+Say what you ran and what it answered. A check that you did not run is named as not run.
+
+## Never
+
+- Commit a secret, an `.env` file or real personal data.
+- Force-push, rewrite pushed history or change repository settings.
+- Weaken a test or a gate to make a change pass.
+- Edit the other side's repository, unless `docs/OWNER_STANDING.md` of the planning repository allows it.

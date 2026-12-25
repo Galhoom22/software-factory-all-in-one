@@ -11,7 +11,7 @@
 
 | Mistake | What goes wrong | Fix |
 |---------|-----------------|-----|
-| Enqueuing the same periodic job on every cold start without uniqueness | Duplicate workers | `enqueueUniquePeriodicWork` + `KEEP` / `REPLACE` ([manage work](https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/manage-work)) |
+| Enqueuing the same periodic job on every cold start without uniqueness | Duplicate workers | `enqueueUniquePeriodicWork` + `KEEP`, or `UPDATE` when the request itself changed (a run that is going on keeps the old constraints, the next one has the new ones); `REPLACE` is deprecated, and restarting on purpose is `CANCEL_AND_REENQUEUE` ([policies](https://developer.android.com/reference/androidx/work/ExistingPeriodicWorkPolicy), [manage work](https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/manage-work)) |
 | Periodic period under 15 minutes | Request rejected or silently floored | Respect `MIN_PERIODIC_INTERVAL_MILLIS` ([define work](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work)) |
 | Ignoring constraints for network uploads | Runs on metered / low battery poorly | `Constraints` + `NetworkType` (same page) |
 | Always `Result.failure()` on transient errors | No retry | `Result.retry()` + backoff criteria ([getting started](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started), [define work](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work)) |

@@ -5,7 +5,7 @@ Sources: [Migrating to SvelteKit v3](https://svelte.dev/docs/kit/migrating-to-sv
 | Stop using | Use instead |
 |------------|-------------|
 | `svelte.config.js` | Options on the `sveltekit` Vite plugin |
-| `$lib` imports | `#lib`, declared in the `imports` field of `package.json` ([Migrating to SvelteKit 3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3)) |
+| `$lib` imports | `#lib`, declared in the `imports` field of `package.json`, with the file extension in every import of a file (`#lib/foo.js`); `#lib` alone stays the index file ([Migrating to SvelteKit 3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3)) |
 | `$app/stores` (`$page`, `$navigating`, `$updated`) | `$app/state` without the `$` prefix, and `$derived` for `$:` statements that read it ([$app/state](https://svelte.dev/docs/kit/$app-state)) |
 | `$env/static/*`, `$env/dynamic/*` | `$app/env/private`, `$app/env/public`, after defining each variable in `src/env` (`public: true` for public ones, `static: true` for former static ones) ([Environment variables](https://svelte.dev/docs/kit/environment-variables)) |
 | `invalidateAll` | `refreshAll`, which keeps `page.state`, so clear it yourself where you relied on the reset ([$app/navigation](https://svelte.dev/docs/kit/$app-navigation)) |

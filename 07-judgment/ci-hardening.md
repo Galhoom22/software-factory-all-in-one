@@ -32,7 +32,7 @@ A workflow looks like configuration, so it gets a lighter review than code. Agen
 6. **Cloud access** — OIDC short-lived credentials (`id-token: write` + a trust policy scoped to repository and branch or environment) instead of stored cloud keys.
 7. **Downloaded tools** — A binary fetched in `run:` (`curl … | tar`) is supply chain too: pin the exact version, download to a file, verify the publisher's SHA-256 (`sha256sum -c`) before extracting, and never pipe a remote script into a shell.
 8. **Runners** — No self-hosted runner for any workflow a fork can trigger; if unavoidable, ephemeral single-use runners with no secrets.
-9. **Production** — Deploy jobs sit behind a protected `environment` with required reviewers, run only from `main`, and follow [`09-CI-CD.md`](../09-CI-CD.md) phases.
+9. **Production** — Deploy jobs sit behind a protected `environment` with required reviewers, run only from `main`, and follow [`09-CI-CD.md`](../09-CI-CD.md) phases. On GitHub Free, Pro and Team, required reviewers exist **only for public repositories**: in a private one the job runs without waiting for anybody, and on Free it has no environment secrets either ([GitHub, Deployments and environments](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments), checked 2026-12-25). There, start production only by hand (`workflow_dispatch`), keep write access to the few who may deploy, and write in the product's `docs/DEPLOYMENT.md` that no approval gate exists.
 10. **Evidence** — The PR says which items were checked. A clean result still lists what was checked.
 
 ### Safe pattern (copy shape, not values)

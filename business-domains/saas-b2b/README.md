@@ -38,7 +38,7 @@ Open only after [`07-judgment/business-domains.md`](../../07-judgment/business-d
 4. **Seats** — the seat count never drops below active members without an admin action; seat changes are billed through the provider.
 5. **Webhooks out** — each event delivered at least once with a unique event ID, a timestamp and a signature; retries with backoff; endpoints that keep failing are disabled with a notice; receivers are told to deduplicate.
 6. **Provisioning** — users created, updated and deactivated from the customer's identity system (SCIM) take effect immediately, including revoking sessions and API tokens.
-7. **Offboarding** — tenant cancellation follows a retention schedule, a full export on request, then verified deletion.
+7. **Offboarding** — tenant cancellation follows a retention schedule, a full export on request, then verified deletion; in the EU the law sets the notice, the export period and the charges ([`markets/europe/`](../../markets/europe/README.md), *Data access*).
 
 ## Compliance and security traps
 

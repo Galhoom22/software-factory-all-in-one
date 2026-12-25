@@ -37,7 +37,7 @@ Inverted punctuation is not optional decoration — it is orthography.
 
 ## Frontend
 
-Sort order: ñ is a distinct letter in traditional Spanish collation — verify engine behavior.
+Sort order: ñ is a distinct letter after n in standard Spanish collation; the `traditional` variant also separates ch and ll, so do not choose it just for ñ — verify engine behavior.
 
 ### Must
 

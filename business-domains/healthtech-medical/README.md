@@ -99,7 +99,7 @@ Open only after [`07-judgment/business-domains.md`](../../07-judgment/business-d
 
 - **Modular monolith with one relational database**, encrypted at rest, hosted in a region that satisfies the markets' residency rules; scheduling, records, consent and audit as modules.
 - Authorisation as a single policy module (role plus relationship to the patient plus purpose), enforced on every read.
-- Adopt a standard model (HL7 FHIR R5 is the current published release) at integration boundaries rather than inventing one; the internal model may stay simpler.
+- Adopt HL7 FHIR at integration boundaries rather than inventing a model, in the release the partner or regulator names: usually R4 (4.0.1), which the US certification criterion for patient and population APIs asks for; R5 is the newest published release, so choose it only when the other side asks for it. The internal model may stay simpler.
 - Audit log append-only and separate from the clinical tables.
 
 ## Kit homes
@@ -113,7 +113,8 @@ Open only after [`07-judgment/business-domains.md`](../../07-judgment/business-d
 
 | Source | Checked |
 |--------|---------|
-| HL7 FHIR (current published release R5) — https://hl7.org/fhir/ | 2026-11-30 |
+| HL7 FHIR (newest published release R5; R4 is 4.0.1) — https://hl7.org/fhir/ | 2026-11-30 |
+| US certification standard for health APIs, 45 CFR 170.215 — https://www.ecfr.gov/current/title-45/section-170.215 | 2026-12-25 |
 | Domain analysis and subdomain classes — https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis | 2026-11-30 |
 
 Also official, not fetched automatically (the sites refused or returned an empty page); open them before relying on a detail: the HIPAA Security Rule at hhs.gov and the GDPR text on EUR-Lex (CELEX 32016R0679).

@@ -302,6 +302,20 @@ function commands() {
     const routedByCli = cli(product, "route", "add", "a", "login", "page");
     if (routedByCli.status !== 0 || !/match: strong[\s\S]*07-judgment\/threat-modeling\.md/.test(routedByCli.stdout)) fail(`route lost its guide:\n${routedByCli.stdout}${routedByCli.stderr}`);
     if (!routedByCli.stdout.includes(`Paths start at ${path.join(fs.realpathSync(product), "software-factory-all-in-one")}\n`)) fail(`route must name the repository's own copy of the same kit:\n${routedByCli.stdout}`);
+    // The caller says what the task means (SF-76), what to do comes before the list, and the product's own documents have a path that opens.
+    const porter = cli(product, "route", "let the night porter open any room", "--work=code", "--touches=access,people");
+    const security = path.join(fs.realpathSync(product), "docs", "SECURITY.md");
+    if (porter.status !== 0 || !porter.stdout.includes(security) || !fs.existsSync(security) || !/threat-modeling\.md[\s\S]*data-protection\.md/.test(porter.stdout)) fail(`route lost what --touches says:\n${porter.stdout}${porter.stderr}`);
+    const order = ["match:", "Open every path marked always", "Paths start at", "docs/SECURITY.md", "also_if:"].map((part) => porter.stdout.indexOf(part));
+    if (order.some((at, i) => at < 0 || at < (order[i - 1] ?? 0))) fail(`route must say what to do before it lists the paths:\n${porter.stdout}`);
+    if (!/data-protection\.md/.test(cli(product, "route", "let the night porter open any room", "--work=code", "--touches=access, people").stdout)) fail("route must take values with a space behind the comma");
+    const unsaid = cli(product, "route", "let the night porter open any room").stdout;
+    if (!unsaid.includes("--touches=") || unsaid.indexOf("--touches=") > unsaid.indexOf("match:")) fail(`route must first ask for the meaning that the words leave open:\n${unsaid}`);
+    for (const [args, says] of [[["--touches=secrets"], "touches takes access, money, people, none"], [["--work=fix"], "work takes code"], [["--touches", "access"], "--touches=access"], [["--work="], "--work=code"], [["--touches= "], "--touches=access"], [["--touches=access,", "people"], "without a space"]]) {
+      const r = cli(product, "route", "let the night porter open any room", ...args);
+      if (r.status !== 1 || !r.stderr.includes(says)) fail(`route ${args.join(" ")} must say "${says}": exit ${r.status} ${r.stderr}`);
+    }
+    if (!cli(product, "route", "--", "explain", "--touches=access").stdout.includes("--touches=\n")) fail('after "--" everything is the task');
     // A copy that lost or changed one of the documents named here would send the agent into nothing.
     const guide = path.join(product, "software-factory-all-in-one", "07-judgment", "threat-modeling.md");
     const text = fs.readFileSync(guide);
@@ -827,6 +841,39 @@ function router() {
     const { paths } = JSON.parse(callAll("factory_route_task", [{ task_description: task }])[0].content[0].text);
     if (!paths.some((p) => p.always && p.path === want)) fail(`route "${task}" must bring ${want}`);
   }
+  // What the words do not show, the caller says, and it is enough (SF-76). None of these words is on a list of the router.
+  const meant = [
+    ["let the night porter open any room", "code", ["access"], ["docs/SECURITY.md", "docs/COMPLIANCE.md", "07-judgment/compliance-ethics-risk.md", "07-judgment/threat-modeling.md", "08-IMPLEMENTATION-DAY.md"]],
+    ["we end up a penny short every time a table goes thirds", "code", ["money"], ["docs/SECURITY.md", "07-judgment/payments.md", "08-IMPLEMENTATION-DAY.md"]],
+    ["the physio wants the appointment reminder text to say what the appointment is for", "text", ["people"], ["docs/COMPLIANCE.md", "07-judgment/data-protection.md"]],
+    ["put the new menu live tonight", "release", ["none"], ["09-CI-CD.md"]],
+    ["show the chairman how the queue board could look", "prototype", ["none"], ["03-PROTOTYPE.md"]],
+    ["something so that neighbours can lend each other tools", "new_product", ["people"], ["01-STEPS.md", "07-judgment/data-protection.md"]],
+  ];
+  const said = callAll("factory_route_task", meant.map(([task_description, work, touches]) => ({ task_description, work: [work], touches }))).map((r) => JSON.parse(r.content[0].text));
+  const unsaid = callAll("factory_route_task", meant.map(([task_description]) => ({ task_description }))).map((r) => JSON.parse(r.content[0].text));
+  for (const [i, [task, , touches, want]] of meant.entries()) {
+    const lost = want.filter((p) => !said[i].paths.some((x) => x.path === p && (x.always || p.startsWith("07-judgment/"))));
+    if (lost.length || said[i].match !== "strong" || said[i].ask_first) fail(`route "${task}" with its meaning (${said[i].match}) lost ${lost.join(", ") || "nothing"}`);
+    if (touches[0] === "none" && said[i].paths.some((p) => p.path === "docs/SECURITY.md")) fail(`route "${task}" touches none and brought the sensitive route`);
+    const [first] = Object.keys(unsaid[i]).filter((k) => ["ask_first", "next", "paths"].includes(k));
+    if (first !== "ask_first" || Object.keys(unsaid[i].ask_first.touches ?? {}).join() !== "access,money,people,none") fail(`route "${task}" without its meaning must first ask what it touches`);
+  }
+  // A paper that shares words with code is no work on the application, and "none" takes no safeguard away that the words bring.
+  const [paper, login, slip, asText, wrong, dialog] = callAll("factory_route_task", [
+    { task_description: "write down how we fix a bug in the checkout", work: ["document"], touches: ["money"] },
+    { task_description: "add a login page", work: ["code"], touches: ["none"] },
+    { task_description: "fix a typo in the footer" },
+    { task_description: "let the night porter open any room", work: "code", touches: "access, people" },
+    { task_description: "add a login page", work: ["code"], touches: ["passwords"] },
+    { task_description: "fix the dialog", work: ["prototype"], touches: ["none"] },
+  ]).map((r) => (r.isError ? { error: r.content[0].text } : JSON.parse(r.content[0].text)));
+  if (paper.paths.some((p) => p.path === "08-IMPLEMENTATION-DAY.md") || !paper.paths.some((p) => p.path === "docs/SECURITY.md")) fail("a document about money must bring the safeguards and not the implementation day");
+  if (!login.paths.some((p) => p.path === "docs/SECURITY.md")) fail('"none" took away the safeguards that the words bring');
+  if (!dialog.paths.length || dialog.paths.some((p) => p.path === "08-IMPLEMENTATION-DAY.md" && !p.section)) fail("a repair of the prototype is no work on the application");
+  if (slip.match !== "routine" || slip.ask_first) fail("a typo must not be asked about");
+  if (!asText.paths?.some((p) => p.path === "07-judgment/data-protection.md")) fail("work and touches must be taken as text too");
+  if (!wrong.error?.includes("touches takes access, money, people, none; got passwords")) fail(`an unknown value must be refused by name: ${JSON.stringify(wrong).slice(0, 200)}`);
   // Every role of the kit is reached by the name on its own card.
   const roleFolders = fs.readdirSync(path.join(KIT, "company"), { withFileTypes: true }).filter((d) => d.isDirectory() && !d.name.startsWith("_")).map((d) => d.name);
   const byRole = callAll("factory_route_task", roleFolders.map((slug) => ({ task_description: `Act as our ${slug.replace("ux-ui", "UX/UI").replace("customer-success", "customer success manager").replace("finance-legal", "accountant").replaceAll("-", " ")}: help me` })));

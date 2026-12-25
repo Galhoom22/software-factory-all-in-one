@@ -27,7 +27,7 @@ You can only mitigate what you can see. Before the first production release (CD 
 
 ## During the incident (respond)
 
-1. **Declare** — one owner (incident lead) and one channel. Severity by user impact, not by how hard the bug is.
+1. **Declare** — one owner (incident lead) and one channel. Severity by user impact, not by how hard the bug is. If an attack or a data leak is possible, go to step 5 **before** step 2: a rollback or a failover can destroy the evidence, which takes minutes to save.
 2. **Mitigate before diagnosing** — roll back the last deploy, turn off the flag, fail over, or rate-limit. Restoring service beats finding the root cause first.
 3. **Keep a timeline as you go** — UTC time, what was seen or done, by whom, link to evidence (alert, log query, deploy id). Memory written later is not evidence.
 4. **Protect data** — stop writes that corrupt; never "fix" production data by hand without a backup and a second person.

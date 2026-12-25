@@ -21,7 +21,7 @@
 ## Product vs pack
 
 - Run the product on the Java LTS from the [`java/`](../java/README.md) pack (Java 25) inside Spring Boot's supported range.
-- Several 4.x and 3.5 lines are still published as generally available; a product on an older line records its upgrade plan in an ADR ([releases API](https://api.spring.io/projects/spring-boot/releases)).
+- Free support ends on 2027-12-31 for 4.2, 2027-07-31 for 4.1 and 2026-12-31 for 4.0; it ended on 2026-06-30 for 3.5 ([generations API](https://api.spring.io/projects/spring-boot/generations), checked 2026-12-25). A product on 4.0 or older records its upgrade plan in an ADR.
 
 ## Related
 

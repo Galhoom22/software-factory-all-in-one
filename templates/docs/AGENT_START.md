@@ -6,6 +6,16 @@ Read this file first if you are new to this repository. Then obey `AGENTS.md` in
 
 Then read `docs/OWNER_STANDING.md`: the owner's lasting preferences hold in every session and every tool.
 
+## First step of every task: route it
+
+Before you read, search, plan or edit anything else, run this with the task in the user's own words, in single quotes, so that the shell runs nothing of it. Keep an apostrophe inside it, because the router reads it, and escape it as your shell wants: `'\''` in Bash, `''` in PowerShell. It also holds for a small fix, a question and a plan:
+
+```bash
+node software-factory-all-in-one/bin/cli.mjs route '<the task>' --work=<what it is> --touches=<what it touches>
+```
+
+`--work` is `code`, `text`, `prototype`, `new_product`, `release` or `document`. `--touches` is judged by what the task means and by what goes wrong when it is done badly: `access` (who can see, open, change or approve something, or gets in), `money` (an amount that somebody pays, gets or is quoted), `people` (anything about a person, or a message to one), or `none`. Several values stand with a comma and no space between them. Then read every path marked `always`, and at most 2–3 of the others.
+
 ## First check — requirements activation
 
 1. Look for root **`my-project-requirements.md`**.
@@ -35,7 +45,7 @@ Then read `docs/OWNER_STANDING.md`: the owner's lasting preferences hold in ever
 
 ## Where truth lives
 
-Pick the one matching task row in `software-factory-all-in-one/ARCHITECTURE.md` § 1 first so you load only the documents your task needs. Fixing a bug in an existing `project-ui/` prototype uses the **Fix a bug in an existing `project-ui/` prototype** route there: the four steps of the bug-fix procedure, not the implementation-day route.
+Without a shell, follow every row of `software-factory-all-in-one/ARCHITECTURE.md` § 1 that is true of the task, in place of the command above, so you load only the documents your task needs. Fixing a bug in an existing `project-ui/` prototype uses the **Fix a bug in an existing `project-ui/` prototype** route there: the four steps of the bug-fix procedure, not the implementation-day route.
 
 | Need | Open |
 |------|------|

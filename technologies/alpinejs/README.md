@@ -27,4 +27,4 @@
 ## Related
 
 - Tailwind pack: [`../tailwindcss/`](../tailwindcss/README.md) (often paired)
-- Next.js pack: add when owner asks (`technologies/nextjs/`)
+- Next.js: [`../nextjs/`](../nextjs/README.md)

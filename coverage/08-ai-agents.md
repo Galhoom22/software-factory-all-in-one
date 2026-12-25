@@ -18,7 +18,7 @@ Last audit: **2026-12-08**.
 
 ---
 
-Kit-native progressive disclosure: optional [`mcp/server.mjs`](../mcp/server.mjs) (SF-57) + Load-on-Demand Budget in [`ARCHITECTURE.md`](../ARCHITECTURE.md) (SF-58).
+Kit-native progressive disclosure: optional [`mcp/server.mjs`](../mcp/server.mjs) (SF-57) + Load-on-Demand Budget in [`ARCHITECTURE.md`](../ARCHITECTURE.md) (SF-58). The agent says what a task means, and the route follows that, not only the words (SF-76).
 
 ## Scorecard by harness
 
@@ -53,7 +53,7 @@ Kit-native progressive disclosure: optional [`mcp/server.mjs`](../mcp/server.mjs
 
 | Capability | Mark | % | Home |
 |------------|------|---|------|
-| Single rulebook | ✅ | **95** | `AGENTS.template.md` |
+| Single rulebook | ✅ | **95** | `AGENTS.template.md`; for an implementation repository `implementation/AGENTS.template.md` |
 | Multi-harness discovery pack | ✅ | **93** | `templates/agent-discovery/` |
 | Always-Current freshness | ✅ | **95** | `07-judgment/playbook-freshness` + CI |
 | First-session prompts | ✅ | **90** | `05-PROMPTS.md` |

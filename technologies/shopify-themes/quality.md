@@ -12,7 +12,7 @@ The stack-neutral bar is [`07-judgment/code-quality.md`](../../07-judgment/code-
 ## Architecture
 
 - **Merchant-editable by default:** pages are JSON templates of sections, so a merchant changes the page in the editor instead of asking for code ([Theme architecture](https://shopify.dev/docs/storefronts/themes/architecture)).
-- **Theme = storefront presentation.** Checkout changes, back-office logic and integrations are apps or checkout extensions, not theme code ([`checkout.liquid`](https://shopify.dev/docs/storefronts/themes/architecture/layouts/checkout-liquid)).
+- **Theme = storefront presentation.** Checkout changes, back-office logic and integrations are apps or checkout extensions, not theme code ([Layouts](https://shopify.dev/docs/storefronts/themes/architecture/layouts)).
 - **Readable assets:** keep CSS and JavaScript unminified in the theme, as the Theme Store requires; only ES6 JavaScript and third-party libraries may ship minified ([Theme Store requirements](https://shopify.dev/docs/storefronts/themes/store/requirements)).
 
 ## Patterns — only when earned
