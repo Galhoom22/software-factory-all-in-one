@@ -19,6 +19,7 @@ After planning is ready enough, you create separate **implementation** repositor
 ## What you need before starting
 
 - [Node.js](https://nodejs.org/) 20.12 or newer (it brings `npx`) and [Git](https://git-scm.com/). Not sure? Ask your agent to check and install them.
+- **Windows PowerShell says that "running scripts is disabled on this system"?** That is how Windows is set by default ([Microsoft](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies), checked 2026-12-25). Type `npx.cmd` instead of `npx`; no setting has to change.
 - A GitHub account (private repos recommended).
 - An AI coding agent that can read this repo (Cursor, Codex, Claude, …).
 - Your product idea in any language (incomplete is fine).
@@ -29,9 +30,9 @@ After planning is ready enough, you create separate **implementation** repositor
    - **CLI (preferred, SF-56):** `npx software-factory-all-in-one@latest init ../<product>-planning` (bins `software-factory-all-in-one` / `sfaio`; later, inside that repository: `npx software-factory-all-in-one@latest update --in-place` and `npx software-factory-all-in-one@latest doctor`; from a clone: `node bin/cli.mjs init …`)
    - **Raw seed (supported):** `node scripts/seed.mjs ../<product>-planning`
    - **GitHub template:** **Use this template** (private), clone, then inside the clone `npx software-factory-all-in-one@latest init --in-place` (or `node scripts/seed.mjs --in-place`)
-   The first two create a folder, not yet a repository: run `git init -b main` in it and connect a **private** remote before the first commit.
+   The first two create a folder, not yet a repository: run `git init -b main` in it. They end with the steps that are left, one on each line. Your idea will be in this repository, so its online copy has to be **private**.
 2. The seed vendors the kit into `software-factory-all-in-one/` (read-only — improve it upstream with a pull request) and instantiates `templates/` at the root: `AGENTS.template.md` → `AGENTS.md`, `LICENSE.template` → `LICENSE`, `cursor-rules/` → `.cursor/rules/`, `codex/` → `.codex/`, `agent-discovery/` pointers → root. It never overwrites an existing file. `templates/implementation/` stays in the kit for your implementation repositories.
-3. The seeded checks (`.github/workflows/ci.yml`) are green before you write any requirements; `update --in-place` (or `node scripts/seed.mjs --update <repo>`) refreshes only the vendored kit. The update refuses to replace a link, a file or a directory missing the kit markers (`ARCHITECTURE.md` and `scripts/seed.mjs`). `doctor` lists every placeholder still open with its line, fails on the product facts among them, and checks spine files and harness markers.
+3. The seeded checks (`.github/workflows/ci.yml`) are green before you write any requirements; `update --in-place` (or `node scripts/seed.mjs --update <repo>`) refreshes only the vendored kit. The update refuses to replace a link, a file or a directory missing the kit markers (`ARCHITECTURE.md` and `scripts/seed.mjs`). `doctor` checks that nothing is lost, changed or unsafe. Before planning begins it calls a new repository healthy; from then on it lists every placeholder still open with its line, and fails on the product facts among them.
 4. Open the repo in your AI agent from the git root. Follow the Load-on-Demand Budget in [`ARCHITECTURE.md`](ARCHITECTURE.md) (or kit MCP — [`mcp/README.md`](mcp/README.md)).
 
 This repo is the **planning workspace** only.

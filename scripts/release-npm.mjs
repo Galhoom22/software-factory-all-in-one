@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Release from the **public kit** git root: raise package.json, rebuild the generated lists, run the gates, commit them
- * with CHANGELOG.md, tag that commit and push both. The release page on GitHub is yours to create then; the last lines say how. Write the notes of the new version in CHANGELOG.md first and leave them uncommitted.
+ * with CHANGELOG.md, tag that commit and push both. publish-npm.yml does the rest: npm, then the release page (SF-72). Write the notes of the new version in CHANGELOG.md first and leave them uncommitted.
  * Refuse nested planning checkouts (no .git beside package.json) so tags do not land on the wrong remote.
  *
  *   npm run release:patch|minor|major
@@ -28,7 +28,7 @@ if (process.env.npm_config_dry_run === "true") {
 if (!fs.existsSync(path.join(root, ".git"))) {
   console.error(
     "release-npm: run from a clone of Galhoom22/software-factory-all-in-one (package.json at the git root).\n" +
-      "From a planning nest, bump CHANGELOG + package.json, sync, then: gh release create vX.Y.Z (tag push runs publish-npm.yml).",
+      "From a planning nest, bump CHANGELOG + package.json, sync, then push the tag vX.Y.Z (CONTRIBUTING.md § Releasing); it runs publish-npm.yml.",
   );
   process.exit(1);
 }
@@ -75,8 +75,5 @@ if (!step("git", ["commit", "-m", `chore(release): ${next}`, "--", "package.json
 if (!step("git", ["tag", "-a", tag, "-m", tag])) die("the tag failed; the release commit is local and nothing was pushed.");
 // Both or neither, and only this tag: following tags (an option, or a setting of this machine) would send every other tag of this clone.
 if (!step("git", ["push", "--atomic", "--no-follow-tags", "origin", "HEAD:refs/heads/main", `refs/tags/${tag}`])) die(`the push was not confirmed. The commit and ${tag} exist here; whether they reached GitHub, only GitHub knows (a connection can break after it accepted them). Look first: git ls-remote origin main ${tag}`);
-console.log(`${tag} pushed. publish-npm.yml publishes it to npm via Trusted Publishing (OIDC).
-
-One step is left, the release page on GitHub (SF-16):
-  node scripts/release-notes.mjs ${next} ../notes-${next}.md
-  gh release create ${tag} --verify-tag --title "${tag}" --notes-file ../notes-${next}.md`);
+console.log(`${tag} pushed. publish-npm.yml runs the gates once more, publishes to npm and then makes the release page on GitHub (SF-72).
+Look at the result: gh run list --workflow publish-npm.yml --limit 1`);

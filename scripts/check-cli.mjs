@@ -99,7 +99,27 @@ function commands() {
   {
     const product = path.join(tmp, "my product");
     const cli = (cwd, ...args) => spawnSync(process.execPath, [CLI, ...args], { cwd, encoding: "utf8" });
-    if (cli(tmp, "init", product).status !== 0) fail("init into a folder with a space failed");
+    const old = path.join(tmp, "old-node");
+    const refused = spawnSync(process.execPath, ["--import", "data:text/javascript,Object.defineProperty(process,'versions',{value:{...process.versions,node:'20.9.0'}})", path.join(KIT, "scripts", "seed.mjs"), old], { cwd: tmp, encoding: "utf8" });
+    if (refused.status !== 1 || !/needs Node\.js 20\.12 or newer, and this computer runs 20\.9\.0; nothing was changed/.test(refused.stderr) || fs.existsSync(old)) fail(`an old Node.js must be refused before anything is written:\n${refused.stdout}${refused.stderr}`);
+    const first = cli(tmp, "init", product);
+    if (first.status !== 0) fail("init into a folder with a space failed");
+    if (!first.stdout.includes(`next:\n    1. cd "${product}"\n    2. git init -b main\n    3. Write `)) fail(`init must say what to do next, one step on each line:\n${first.stdout}`);
+    // Nobody has begun: the blanks are no fault, but a lost file still is.
+    const fresh = cli(product, "doctor");
+    if (fresh.status !== 0 || !/planning has not begun/.test(fresh.stdout) || /\{\{PRODUCT\}\}/.test(fresh.stdout + fresh.stderr)) fail(`doctor must call a new repository healthy (exit ${fresh.status}):\n${fresh.stdout}${fresh.stderr}`);
+    const added = path.join(product, "docs", "mine.md");
+    fs.writeFileSync(added, "# {{PRODUCT}}\n");
+    if (!/\{\{PRODUCT\}\} in docs\/mine\.md:1$/m.test(cli(product, "doctor").stderr)) fail("doctor passes over a placeholder in a document that the seed did not write");
+    fs.rmSync(added);
+    const idea = path.join(product, "my-project-requirements.md");
+    fs.writeFileSync(idea, "A bookings app for barbers\n");
+    const begun = cli(product, "doctor");
+    if (begun.status !== 1 || !/not filled in \(your agent does that/.test(begun.stderr)) fail(`doctor must say who fills in the blanks once there is an idea (exit ${begun.status}):\n${begun.stderr}`);
+    fs.rmSync(idea);
+    fs.renameSync(path.join(product, "docs", "SRS.md"), path.join(tmp, "SRS.md"));
+    if (!cli(product, "doctor").stderr.includes("missing product file: docs/SRS.md")) fail("doctor calls a new repository healthy although it lost a document");
+    fs.renameSync(path.join(tmp, "SRS.md"), path.join(product, "docs", "SRS.md"));
     const mine = path.join(product, "docs", "PRD.md");
     fs.writeFileSync(mine, "my own text\n");
     const kitReadme = path.join(product, "software-factory-all-in-one", "README.md");
@@ -945,7 +965,7 @@ function release() {
     const done = release();
     const tags = git("ls-remote", "--tags", "origin").stdout;
     const tagged = git("rev-parse", "v1.3.0^{commit}").stdout;
-    if (done.status !== 0 || !done.stdout.includes('gh release create v1.3.0 --verify-tag --title "v1.3.0" --notes-file ../notes-1.3.0.md') || !tags.includes("refs/tags/v1.3.0") || tags.includes("v0.0.1-local") || tagged !== git("ls-remote", "origin", "refs/heads/main").stdout.split("\t")[0] + "\n" || !git("show", "v1.3.0:package.json").stdout.includes('"1.3.0"') || !git("show", "v1.3.0:CHANGELOG.md").stdout.includes("New.")) {
+    if (done.status !== 0 || !/v1\.3\.0 pushed\. .* the release page on GitHub/.test(done.stdout) || !tags.includes("refs/tags/v1.3.0") || tags.includes("v0.0.1-local") || tagged !== git("ls-remote", "origin", "refs/heads/main").stdout.split("\t")[0] + "\n" || !git("show", "v1.3.0:package.json").stdout.includes('"1.3.0"') || !git("show", "v1.3.0:CHANGELOG.md").stdout.includes("New.")) {
       fail(`release-npm did not release one commit with one tag:\n${done.stdout}${done.stderr}${tags}`);
     }
   }

@@ -1409,7 +1409,7 @@ function inPlaceScenarios() {
   // The CLI converts the clone it is started in, not the kit copy the CLI itself runs from (npx cache, another clone).
   const cliInPlace = node(tpl, path.join(KIT, "bin/cli.mjs"), "init", "--in-place");
   const converted = fs.existsSync(path.join(tpl, KIT_DIR, "ARCHITECTURE.md")) && fs.existsSync(path.join(tpl, "AGENTS.md")) && !fs.existsSync(path.join(tpl, "ARCHITECTURE.md"));
-  check("C: CLI init --in-place converts the clone it is started in", fact(cliInPlace.status === 0 && converted && /next: add my-project-requirements\.md .*let it fill the/.test(cliInPlace.stdout), `${cliInPlace.stdout}${cliInPlace.stderr}`));
+  check("C: CLI init --in-place converts the clone it is started in", fact(cliInPlace.status === 0 && converted && /next:\n +1\. Write .*my-project-requirements\.md[^]*fills in the \{\{PLACEHOLDERS\}\}/.test(cliInPlace.stdout) && !/git init/.test(cliInPlace.stdout), `${cliInPlace.stdout}${cliInPlace.stderr}`));
   seededGates(tpl, "C in-place");
 }
 

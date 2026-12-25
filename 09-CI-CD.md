@@ -105,7 +105,7 @@ Production: manual “Deploy production” workflow on main, after green CI of t
 
 ## Publishing libraries (optional)
 
-When this product (or a kit) publishes a public npm package from GitHub Actions, prefer **Trusted Publishing (OIDC)** over long-lived `NPM_TOKEN` secrets: `permissions.id-token: write`, GitHub-hosted runners, npm CLI ≥ 11.5.1 / Node ≥ 22.14, and a one-time Trusted Publisher binding on npmjs.com to the exact workflow filename ([Trusted publishers](https://docs.npmjs.com/trusted-publishers)). Pair with [`07-judgment/library-publishing.md`](07-judgment/library-publishing.md). This kit's own workflow is [`.github/workflows/publish-npm.yml`](.github/workflows/publish-npm.yml) (SF-59).
+When this product (or a kit) publishes a public npm package from GitHub Actions, prefer **Trusted Publishing (OIDC)** over long-lived `NPM_TOKEN` secrets: `permissions.id-token: write`, GitHub-hosted runners, npm CLI ≥ 11.5.1 / Node ≥ 22.14, and a one-time Trusted Publisher binding on npmjs.com to the exact workflow filename ([Trusted publishers](https://docs.npmjs.com/trusted-publishers)). Let the pushed tag make the whole release: the gates, the registry, and last the release page, each in a job with only the right it needs, so no page announces a version that nobody can install (SF-72). Pair with [`07-judgment/library-publishing.md`](07-judgment/library-publishing.md). This kit's own workflow is [`.github/workflows/publish-npm.yml`](.github/workflows/publish-npm.yml) (SF-59).
 
 ## Foundations before the first production release
 

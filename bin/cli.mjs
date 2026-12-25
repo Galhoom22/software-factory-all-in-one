@@ -11,7 +11,7 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { LIST, RECORDS, fingerprint, kitVersion, placedPrint, publishedPrints, readList } from "../scripts/kit-files.mjs";
+import { LIST, RECORDS, fingerprint, kitVersion, placedPrint, publishedPrints, readList, templateTarget } from "../scripts/kit-files.mjs";
 
 const KIT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SEED = path.join(KIT, "scripts", "seed.mjs");
@@ -170,8 +170,8 @@ function resolveDoctorRoot(dir) {
   die(`${abs} is neither the kit root nor a seeded planning repo (${KIT_DIR}/ missing)`);
 }
 
-/** Placeholders left in the product's files: facts asked for in the two files every agent opens first, and content of later documents. */
-function openPlaceholders(root, vendored) {
+/** Placeholders left in the product's files, but for those named in passOver: facts asked for in the two files every agent opens first, and content of later documents. */
+function openPlaceholders(root, vendored, passOver) {
   const PLACEHOLDER = /\{\{[A-Z0-9_]+\}\}/g;
   const read = (p) => (fs.existsSync(p) ? fs.readFileSync(p, "utf8") : "");
   // Double braces with another name belong to the product or to a tool in it, such as the variables of a mail text.
@@ -187,6 +187,7 @@ function openPlaceholders(root, vendored) {
       if (ent.isDirectory() && !skip.has(ent.name) && !ent.name.startsWith(`.${KIT_DIR}.kept-`)) walk(p);
       if (!ent.isFile() || !/(\.(md|mdc|txt|json|ya?ml|toml|mjs)|LICENSE|CODEOWNERS)$/.test(ent.name)) continue;
       const rel = path.relative(root, p).split(path.sep).join("/");
+      if (passOver.has(rel)) continue;
       const open = new Map();
       // The decision log ends with an empty entry, the shape to copy; its lines are the template's own.
       const shape = new Set(rel === "docs/DECISIONS.md" ? read(path.join(vendored, "templates", rel)).split(/\r?\n/).slice(3).filter((l) => l.includes("{{")) : []);
@@ -212,6 +213,16 @@ const gitAbout = (root, ...args) => spawnSync("git", ["-c", "core.fsmonitor=fals
 
 /** The names that hold real values on somebody's machine: `.env` alone in .gitignore leaves the others open. */
 const ENV_FILES = [".env", ".env.local", ".env.production", ".env.staging", ".env.development.local"];
+
+/** The files that the seed wrote, if every one is still as it wrote it: then nobody has begun, and their blanks are no fault. */
+function untouchedSeed(root, vendored) {
+  let list;
+  try {
+    list = readList(vendored);
+  } catch {} // a damaged list is reported where the kit is compared with it
+  const seeded = [...(list?.keys() ?? [])].filter((f) => f.startsWith("templates/")).map((f) => [f, templateTarget(f.slice("templates/".length))]).filter(([, target]) => target);
+  return new Set(seeded.every(([f, target]) => isFile(path.join(root, target)) && fingerprint(path.join(root, target)) === list.get(f)) ? seeded.map(([, target]) => target) : []);
+}
 
 /** An environment file with values; an example without them may be in git. */
 const isEnvFile = (f) => /(^|\/)\.env(\.[^/]+)?$/i.test(f) && !/\.(example|sample|template|dist)$/i.test(f);
@@ -273,8 +284,11 @@ async function cmdDoctor(argv) {
       const reasons = workflows.flatMap(({ passedOver }) => passedOver).filter(({ text }) => text === null || idle.some((f) => text.includes(f))).map(({ why }) => `\n    ${why}`);
       issues.push(`no workflow runs ${idle.join(", ")}, so nothing checks what they check — take those steps from ${KIT_DIR}/templates/.github/workflows/ci.yml${reasons.length ? `. What does not count:${reasons.join("")}` : ""}\n  Steps count in this shape:\n${SHAPE}`);
     }
-    const { facts, content } = openPlaceholders(root, vendored);
-    if (facts.length) issues.push(`{{PLACEHOLDERS}} for product facts are not filled in:\n${facts.map((l) => `    ${l}`).join("\n")}`);
+    const idea = isFile(path.join(root, "my-project-requirements.md"));
+    const untouched = untouchedSeed(root, vendored);
+    const { facts, content } = openPlaceholders(root, vendored, idea ? new Set() : untouched);
+    if (untouched.size && !idea) notes.push("planning has not begun, so every document still holds its {{PLACEHOLDERS}}; your agent fills them in");
+    if (facts.length) issues.push(`{{PLACEHOLDERS}} for product facts are not filled in${idea && untouched.size ? " (your agent does that: open this folder in it and say hello)" : ""}:\n${facts.map((l) => `    ${l}`).join("\n")}`);
     if (content.length) notes.push(`not written yet, with line numbers (fill each document when its step comes, 01-STEPS):\n${content.map((l) => `    ${l}`).join("\n")}`);
     let openEnv;
     if (!isFile(path.join(root, ".gitignore"))) {
@@ -286,8 +300,8 @@ async function cmdDoctor(argv) {
     if (secrets.length) {
       issues.push(`git tracks ${secrets.join(", ")}, which .gitignore cannot undo — run "git rm --cached <file>", commit, and replace every key that was in it: anyone with the repository can read the old ones`);
     }
-    if (!isFile(path.join(root, "my-project-requirements.md"))) {
-      notes.push("my-project-requirements.md not found — create it to activate planning (00-USAGE)");
+    if (!idea) {
+      notes.push("my-project-requirements.md not found — write what you want to build in it, in your own words, then open this folder in your AI agent: that file starts the planning (00-USAGE)");
     }
     const harnesses = detectHarnesses(root);
     if (!harnesses.length) notes.push("no local harness markers (.cursor, .claude, .codex, …)");

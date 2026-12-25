@@ -1,7 +1,7 @@
 {
   "name": "software-factory-all-in-one",
-  "version": "4.3.0",
-  "description": "Forever-generic software factory for AI coding agents: seed a planning repo, judgment guides, stack packs, day loops.",
+  "version": "4.4.0",
+  "description": "Software Factory All-in-One: open-source planning kit so AI coding agents turn requirements into production-ready plans — forever generic, MIT.",
   "type": "module",
   "license": "MIT",
   "engines": {
