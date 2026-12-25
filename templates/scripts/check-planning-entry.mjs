@@ -40,8 +40,8 @@ if (!exists(entryRel)) {
 
 const entry = read(entryRel).trim();
 // What a reader of the page sees: an HTML comment hides its text, up to the end of the file when nothing closes it.
-// Inside a code span, "<!--" is text like any other.
-const shown = (entry.match(/`[^`\n]*`|<!--[\s\S]*?(?:-->|$)|[\s\S]/g) ?? []).map((part) => (part.startsWith("<!--") ? " " : part)).join("");
+// Inside a code block or a code span, "<!--" is text like any other. A backslash in front of a sign makes it plain text.
+const shown = (entry.match(/(?<![^\n]) {0,3}(`{3,}(?![^\n]*`)|~{3,})[\s\S]*?(?:\n {0,3}\1[`~]*[ \t]*(?![^\r\n])|$)|\\[^\w\s]|(?<!`)(`+)(?!`)(?:(?!\n\s*\n)[\s\S])*?(?<!`)\2(?!`)|<!--[\s\S]*?(?:-->|$)|[\s\S]/g) ?? []).map((part) => (part.startsWith("<!--") ? " " : part)).join("");
 // One sentence is an idea to plan from; what is missing in it, the agent asks.
 if (!/\p{L}/u.test(shown)) {
   fail(`${entryRel} exists but says nothing yet. Write your idea into it, in any language; one sentence is enough. Text behind <!-- does not count, up to the --> or the end of the file.`);

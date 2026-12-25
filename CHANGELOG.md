@@ -4,6 +4,27 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [4.7.0] - 2026-12-25
+
+**The gates see what they passed over.** Seeded repositories stay green: `--update` does not touch the scripts that they copied. When you take the new ones:
+
+1. **Planning:** copy `check-scope.mjs` and `workflow-steps.mjs` together. The scope gate can refuse code that lies outside `project-ui/`: move a script of the planning repository to `scripts/`, a sample to `docs/`, and an application to a repository of its own. A test, lint or build script that holds a variable in double quotes no longer counts: write the value out. `check-delivery.mjs` can refuse a sentence that leaves work out for an MVP: finish that work for the actor in focus, or write that it belongs to another actor.
+2. **API clients:** copy `check-api-clients.mjs` and `generate-api-clients.mjs` together, and write a path parameter as `{orders}`, not `:orders`.
+
+### Added
+
+- `templates/scripts/check-scope.mjs` finds application code that has no manifest beside it, such as `src/server.ts` or `api/index.php` alone. Code in `scripts/`, `docs/`, the engineering hub and the folders of editors and agents passes, and so do the settings of a tool at the root.
+- `templates/scripts/check-delivery.mjs` finds the MVP excuse in other words: "For the MVP, skip the error states.", "they can wait until after the MVP". It reads `requirements.md` for it too. A sentence that forbids it, or a list under "Never:", passes.
+
+### Fixed
+
+- `scripts/check-content-integrity.mjs` took a link in other capitals (`delivery.md` for `DELIVERY.md`) on Windows and macOS, though it is dead on GitHub. It now names the real file.
+- `generate-api-clients.mjs` took the path `/api/v1/:orders`, and `check-api-clients.mjs` then blamed the generated files. Both refuse it now, and the generator shows `{orders}`.
+- `generate-api-clients.mjs` did not see two equal elements of a list when their numbers have the same gap (`v[0][5]` and `v[1][5]`), so an example that breaks `uniqueItems` passed.
+- `workflow-steps.mjs` counted a script whose arguments stand in a variable inside double quotes (`vitest run "$MODE"`), which may hold `--version`.
+- `check-scope.mjs` did not say that the checks are split between events when another check was missing as well.
+- `check-planning-entry.mjs` took `<!--` inside a code block, or between double backticks, for the start of a comment, and could call a written entry file empty.
+
 ## [4.6.0] - 2026-12-25
 
 **The last known gaps in the secret checks are closed.** Seeded repositories stay green: `--update` does not touch the scripts that an API repository copied. When you take the new ones:
@@ -1615,7 +1636,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.6.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.7.0...HEAD
+[4.7.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.7.0
 [4.6.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.6.0
 [4.5.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.5.0
 [4.4.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.4.1

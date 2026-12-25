@@ -280,7 +280,8 @@ const kindOf = (name) => name.match(/^(test|lint|build)(?:$|[:-])/)?.[1];
 const isBare = (args) => args.every((word) => /^(?:-s|--silent)$/.test(word));
 function scriptChecks(name, scripts, outer, seen) {
   if (seen.includes(name) || typeof scripts[name] !== "string") return [];
-  const script = scripts[name].replace(/"[^"]*"|'[^']*'/g, (text) => text.replace(/[^\w./-]/g, "_").replace(/^_|_$/g, "")).trim();
+  // Double quotes keep a variable and a command alive, so those stay in sight.
+  const script = scripts[name].replace(/"[^"]*"|'[^']*'/g, (text) => text.replace(text[0] === '"' ? /(?!`|\$[\w{(@*#?!$-])[^\w./-]/g : /[^\w./-]/g, "_").replace(/^_|_$/g, "")).trim();
   const parts = script.split(/\s*&&\s*/);
   // Joined in another way, a failure may be swallowed; a variable may hold any option; "cd" and "exit" change what the rest means.
   if (parts.some((part) => /[|;&`#$\\\n]|^[({!]|^(?:cd|exit|exec|set)(?: |$)/.test(part))) return [];

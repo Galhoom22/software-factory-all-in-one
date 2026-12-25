@@ -28,9 +28,9 @@ Paths under `software-factory-all-in-one/templates/` unless noted.
 | ✅ | Issue forms | `.github/ISSUE_TEMPLATE/**` | **85** | Blank issues off via config |
 | ✅ | CODEOWNERS | `.github/CODEOWNERS` | **80** | Placeholder owners |
 | ✅ | Dependabot | `.github/dependabot.yml` | **88** | Minor/patch groups |
-| ✅ | Delivery check | `scripts/check-delivery.mjs` | **92** | No MVP wording / delivery rails / actor in focus named in one home |
+| ✅ | Delivery check | `scripts/check-delivery.mjs` | **92** | No MVP wording, nor work left out for an MVP in other words / delivery rails / actor in focus named in one home |
 | ✅ | Agents check | `scripts/check-agents.mjs` | **90** | Discovery not gutted |
-| ✅ | Scope check | `scripts/check-scope.mjs` (with `workflow-steps.mjs`) | **88** | Planning-only scope; a prototype that CI is sure to install, test, lint and build, read from one plain workflow shape (SF-68) |
+| ✅ | Scope check | `scripts/check-scope.mjs` (with `workflow-steps.mjs`) | **88** | Planning-only scope, also for code without a manifest (`src/server.ts` alone); a prototype that CI is sure to install, test, lint and build, read from one plain workflow shape (SF-68) |
 | ✅ | Requirement owners | `scripts/check-srs-owners.mjs` | **88** | Every FR / NFR row names FE, BE or Both |
 | ✅ | Planning entry gate | `scripts/check-planning-entry.mjs` | **92** | Activation when entry file exists. CI checks required documents separately. |
 | ✅ | Factory activation wiring | `software-factory-all-in-one/scripts/check-requirements-activation.mjs` | **92** | Factory self-check (method side) |
