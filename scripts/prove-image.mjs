@@ -47,6 +47,8 @@ const build = async (tag, dockerfile, ...options) => {
 };
 const smoke = (tag) => run("docker", ["run", "--rm", `${NAME}:${tag}`, "sh", "docker/smoke-image.sh"]);
 const scan = (tag) => run("sh", ["-c", 'docker save "$1" | sh docker/scan-image.sh', "sh", `${NAME}:${tag}`]);
+// A setting that this gitleaks cannot read stops it before it looks at anything.
+const scanWithout = (tag) => run("sh", ["-c", 'sed "s/useDefault = true/useDefault = [/" docker/scan-image.sh > docker/broken.sh; docker save "$1" | sh docker/broken.sh', "sh", `${NAME}:${tag}`]);
 // With -f, because a COMPOSE_FILE of the caller would otherwise win, and "down -v" would delete the volumes of that project.
 const compose = (...args) => run("docker", ["compose", "-f", path.join(app, "compose.yaml"), "-p", NAME, ...args]);
 
@@ -86,6 +88,12 @@ RUN tar -czf backup.tgz .env && cp backup.tgz old.bak && tar -czf nested.tar.gz 
     build("closed", `${packed}${from}COPY --from=pack /tmp/old.bak /tmp/nested.tar.gz /srv/\n`),
     build("tgz", `${packed}${from}COPY --from=pack /tmp/backup.tgz /srv/backup.tgz\n`),
     build("deleted", `${from}USER root\nCOPY leaked .env\nRUN rm .env\nUSER www-data\n`),
+    build("linked", `${packed}${from}USER root\nRUN --mount=from=pack,source=/tmp,target=/pack mkdir -p /srv && cp /pack/app.jar /srv/a.bin && ln /srv/a.bin /srv/b.jar\nUSER www-data\n`),
+    build("label", `${from}LABEL db.password=fictional\n`),
+    build("command", `${from}CMD ["php", "artisan", "--password", "fictional"]\n`),
+    build("health", `${from}ENV BASIC_AUTH=true\nHEALTHCHECK CMD PGPASSWORD=fictional true\n`),
+    build("login", `${from}ENV BASIC_AUTH=admin:fictional\n`),
+    build("reading", `${from}LABEL needs.token=true\nHEALTHCHECK CMD app --password=$DB_PASSWORD --no-password db\nCMD ["app", "--private-key", "/certs/key.pem"]\n`),
     build("argument", `${from}ARG NPM_TOKEN\nRUN test -n "$NPM_TOKEN"\n`, "--build-arg", "NPM_TOKEN=fictional"),
     build("mounted", `${from}USER root\nRUN --mount=type=secret,id=npm test -s /run/secrets/npm\nUSER www-data\n`, "--secret", "id=npm,src=leaked"),
   ]);
@@ -100,6 +108,13 @@ RUN tar -czf backup.tgz .env && cp backup.tgz old.bak && tar -czf nested.tar.gz 
     ["scan-image.sh finds a file of secrets in a .tgz", scan, "tgz", 1, /srv\/backup\.tgz\.tar\.gz!\.env/],
     ["scan-image.sh names the archives that stayed closed", scan, "closed", 0, /stayed closed[^:]*: srv\/nested\.tar\.gz!backup\.tgz\s+srv\/old\.bak\s/],
     ["scan-image.sh finds a build argument", scan, "argument", 1, /: NPM_TOKEN/],
+    ["scan-image.sh finds a file of secrets in a JAR that is a second name of a file", scan, "linked", 1, /srv\/b\.jar\.zip!\.env/],
+    ["scan-image.sh finds a password in a label", scan, "label", 1, /: db\.password/],
+    ["scan-image.sh finds a password among the options of the command", scan, "command", 1, /: --password/],
+    ["scan-image.sh finds a password in the health check", scan, "health", 1, /: PGPASSWORD/],
+    ["scan-image.sh finds a user with a password", scan, "login", 1, /: BASIC_AUTH/],
+    ["scan-image.sh passes a command that reads its secret when it runs", scan, "reading", 0, /scan-image: ok/],
+    ["scan-image.sh says that gitleaks did not run", scanWithout, "good", 1, /gitleaks did not run \(exit 1/],
   ];
   await Promise.all(cases.map(async ([what, tool, tag, status, says]) => {
     const r = await tool(tag);
@@ -135,7 +150,7 @@ try {
   check("the images and containers of this proof", false, err.message);
 } finally {
   if (fs.existsSync(path.join(app, "compose.yaml"))) await compose("down", "-v", "--rmi", "local", "-t", "1");
-  await run("docker", ["image", "rm", "-f", ...["polyfill", "good", "jar", "closed", "tgz", "deleted", "argument", "mounted"].map((tag) => `${NAME}:${tag}`)]);
+  await run("docker", ["image", "rm", "-f", ...["polyfill", "good", "jar", "closed", "tgz", "deleted", "argument", "mounted", "linked", "label", "command", "health", "login", "reading"].map((tag) => `${NAME}:${tag}`)]);
   fs.rmSync(app, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
 }
 console.log(failed ? `prove-image: ${failed} cases went wrong` : "prove-image: ok");

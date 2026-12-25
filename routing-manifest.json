@@ -542,7 +542,7 @@
         "packs",
         "http"
       ],
-      "token_estimate": 3065,
+      "token_estimate": 3080,
       "dependencies": [
         "templates/docs/api-clients/insomnia/README.md",
         "templates/docs/api-clients/README.md",
@@ -2909,7 +2909,7 @@
         "implementation",
         "09"
       ],
-      "token_estimate": 5101,
+      "token_estimate": 5112,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "07-judgment/test-environments.md",
@@ -6328,7 +6328,7 @@
       "triggers": [
         "fastapi"
       ],
-      "token_estimate": 451,
+      "token_estimate": 454,
       "dependencies": [
         "technologies/python/README.md",
         "technologies/fastapi/official-refs.md",

@@ -4,6 +4,26 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [4.6.0] - 2026-12-25
+
+**The last known gaps in the secret checks are closed.** Seeded repositories stay green: `--update` does not touch the scripts that an API repository copied. When you take the new ones:
+
+1. **API clients:** copy `check-api-clients.mjs` and `generate-api-clients.mjs` together. The check can refuse an inventory that the older one took. Write `"@secret"` in place of the key that it names, generate again, and replace the key if it was real, because git keeps it.
+2. **Image:** `scan-image.sh` can refuse an image for a password in a label, in `CMD`, `ENTRYPOINT` or `HEALTHCHECK`, or in a variable such as `BASIC_AUTH=user:password` or `DBPASS`. Let the command read it when it starts (`$DB_PASSWORD`, a file), and replace it if you published the image.
+
+### Added
+
+- `"@secret"` as the value of a header or a query in the API inventory (SF-75): it becomes an empty variable in Postman, where it is marked as a secret, in Insomnia and in Apidog. Until now an API key had no place there but the file that goes into git.
+- `templates/implementation/scripts/check-api-clients.mjs` refuses a key or a token that stands in a header or a query of the inventory, such as `X-Api-Key` or `access_token`. Page tokens, signatures and numbers of tokens pass.
+- `templates/implementation/docker/scan-image.sh` looks into the labels, the start command and the health check of an image, and finds `BASIC_AUTH=user:password`, `NEO4J_AUTH=user/password` and passwords named without an underscore (`DBPASS`).
+
+### Fixed
+
+- `scan-image.sh` said that the image holds a secret when gitleaks had not run at all. It now says that nobody looked, and still fails.
+- `scan-image.sh` stopped with "the archives of a layer cannot be read" at a JAR that is a second name (a hard link) of a file with another ending. It is opened now.
+- `check-api-clients.mjs` took a filled `dbpass` or `basicAuth` in an environment file.
+- FastAPI pack: the newest release is 0.168.5, faster and with the same advice.
+
 ## [4.5.0] - 2026-12-25
 
 **The image templates are proved on real images.** Seeded repositories stay green: `--update` does not touch the scripts that a planning or an API repository copied. When you take `docker/smoke-image.sh` again, it can refuse an image that the older one passed: install the extension that it names in the Dockerfile. It was missing before, too.
@@ -1595,7 +1615,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.5.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.6.0...HEAD
+[4.6.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.6.0
 [4.5.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.5.0
 [4.4.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.4.1
 [4.4.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.4.0

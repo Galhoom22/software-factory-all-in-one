@@ -212,7 +212,8 @@ function tokenProblems(tokens, address, rest, key) {
   return [holds(address) && `${holds(address)} in the address, which logs and other sites keep`, outside && holds(rest) && `${holds(rest)}, the token of a person, on ${outside}`].filter(Boolean);
 }
 /** Variables whose value signs somebody in. Files here are committed, so their value stays on the computer that needs it. */
-const SECRET_NAME = /token|secret|passw|(?:^|[^a-z])pass$|pwd|credential|bearer|jwt|cookie|session$|authorization|signature|(?:api|access|private|signing|encryption|license)[-_. ]?key/i;
+const SECRET_NAME = /token|secret|passw|(?<!by|com|tres|multi)pass$|pwd|credential|bearer|jwt|cookie|session$|authorization|basic[-_. ]?auth$|signature|(?:api|access|private|signing|encryption|license|auth|subscription)[-_. ]?key/i;
+const isSecretName = (name) => SECRET_NAME.test(name.replace(/([a-z])([A-Z])/g, "$1_$2"));
 const isFilled = (value) => !/^(?:\{\{[^{}]*\}\})?$/.test(String(value ?? "").trim());
 /** Every value of an Insomnia environment, with the names above it; there they nest. */
 const valuesIn = (value, name = "") => (value !== null && typeof value === "object" ? Object.entries(value).flatMap(([key, item]) => valuesIn(item, name ? `${name}.${key}` : key)) : [[name, value]]);
@@ -224,7 +225,12 @@ function settingsIn(rel) {
   const inPostman = [doc.values, doc.variable].flatMap((list) => (Array.isArray(list) ? list : [])).flatMap((v) => [v.value, v.initialValue, v.currentValue].map((value) => [String(v.key), value, v.type === "secret"]));
   return [...inPostman, ...(Array.isArray(doc.resources) ? doc.resources : []).filter((r) => r._type === "environment").flatMap((env) => valuesIn(env.data ?? {}))];
 }
-const secrets = new Set(["postman", "insomnia", "apidog"].flatMap((dir) => filesUnder(clientsDir, dir)).flatMap((rel) => settingsIn(rel).filter(([name, value, isMarked]) => (isMarked || SECRET_NAME.test(name.replace(/([a-z])([A-Z])/g, "$1_$2"))) && isFilled(value)).map(([name]) => `${rel}: ${name}`))); // never the value, which would end up in the log
+const secrets = new Set(["postman", "insomnia", "apidog"].flatMap((dir) => filesUnder(clientsDir, dir)).flatMap((rel) => settingsIn(rel).filter(([name, value, isMarked]) => (isMarked || isSecretName(name)) && isFilled(value)).map(([name]) => `${rel}: ${name}`))); // never the value, which would end up in the log
+/** A header or a part of a query in the inventory signs in as well. A signature fits one body alone, and a page token, a number of tokens or the kind of a token opens nothing. */
+const opensNothing = /signature(?!.*(?:secret|token|key))|(?:page|next|prev|previous|cursor|continuation|sync)[-_]?token$|tokens$|[-_]?(?:type|hint|count|limit|ttl|version|consent)$/i;
+/** What a value holds beside its variables and the word in front of them: nothing in "Bearer {{token}}" or "session={{session}}". */
+const isLiteral = (value) => typeof value !== "boolean" && /[^\s:;,"]/.test(String(value ?? "").trim().replace(/^@(?:uuid|attempt|secret)$|^[A-Za-z][\w-]*\s+(?=\S)/, "").replace(/(?:[\w.-]+=)?"?\{\{[^{}]*\}\}"?/g, ""));
+const written = requests.flatMap((r) => [r.headers, r.query].flatMap((part) => Object.entries(part ?? {})).filter(([name, value]) => isSecretName(name) && !opensNothing.test(name) && isLiteral(value)).map(([name]) => `${r.method} ${r.path}: ${name}`)); // never the value here either
 /** Names that only this computer or its own network answers to; there is no certificate for them. */
 const isNearby = (host) => (host.startsWith("[") ? /^\[(?:::1\]|f[cd][0-9a-f]{2}:|fe[89ab][0-9a-f]:)/.test(host) : !host.includes(".")) || /^(?:127|10|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.[\d.]+$|\.(?:localhost|local|test|internal)$/.test(host);
 const inTheOpen = new Set(); // addresses to which a sign-in would travel unencrypted
@@ -340,6 +346,11 @@ if (inTheOpen.size) {
 if (secrets.size) {
   console.error("Secrets in files that go into git. Empty the value here, keep it in your client (Postman's local value, Insomnia's private environment), and replace the secret if it was ever committed:");
   for (const secret of secrets) console.error(" -", secret);
+  process.exit(1);
+}
+if (written.length) {
+  console.error("Secrets in docs/api-clients/inventory.json, which goes into git. Write \"@secret\" there, which becomes a variable of the environment, keep its value in your client, and replace the secret if it was ever committed:");
+  for (const w of written) console.error(" -", w);
   process.exit(1);
 }
 const unmarked = requests.filter((r) => r.webhook === undefined && /webhook/i.test(r.path));
