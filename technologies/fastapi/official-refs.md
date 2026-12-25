@@ -18,5 +18,5 @@ Re-verify on [fastapi.tiangolo.com](https://fastapi.tiangolo.com/) when bumping.
 | Response model (output filtering) | https://fastapi.tiangolo.com/tutorial/response-model/ | 2026-12-01 |
 | Deployment concepts | https://fastapi.tiangolo.com/deployment/concepts/ | 2026-12-01 |
 
-**Pinned at check:** **0.168.4** (2026-12-21).  
+**Pinned at check:** **0.168.5** (2026-12-25).  
 **Context7 library ID:** not yet verified — resolve on first use and record it here upstream.

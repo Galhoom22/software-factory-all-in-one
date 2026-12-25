@@ -72,6 +72,7 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 | SF-62 | Ideas come in, expression stays original, and a gate proves it | Accepted |
 | SF-63 | Existing code is evidence, not authority, and an audit never fixes | Accepted |
 | SF-64 | Routing is measured in the words people use, and a weak match says so | Accepted |
+| SF-75 | Where a value is refused, the gate names the way that works | Accepted |
 | SF-74 | A template for a tool is proved on the real tool, beside the stand-ins | Accepted |
 | SF-73 | A release is announced once it can be fetched, not once it was accepted | Accepted |
 | SF-72 | A pushed tag makes the whole release, and its page comes last | Accepted; SF-73 adds the wait for npm |
@@ -491,6 +492,16 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** Ship a zero-dependency stdio MCP server at `mcp/server.mjs` with tools `factory_route_task`, `factory_get_guide` and `factory_check_gate`. Config snippets live in harness packs. The server is optional; `ARCHITECTURE.md` remains the text router when MCP is off.
 - **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
 - **Related:** SF-03, SF-27, SF-56, SF-58.
+
+### SF-75 Where a value is refused, the gate names the way that works
+
+- **Date:** 2026-12-25
+- **Status:** Accepted
+- **Context:** SF-71 refuses a secret by the place it stands in, but some places were left out: a header or a query of the API inventory, and in an image the labels, the start command, the health check and a `user:password` pair. The inventory had no way to say "a key goes here": `{{apiKey}}` is a variable only when the generator knows it, and arrives as plain text otherwise. A gate that refused the key alone would have asked for something that nobody could write.
+- **Decision:** `check-api-clients.mjs` refuses a literal value in every header and query of the inventory that is named like a secret, and `generate-api-clients.mjs` takes `"@secret"` there: an empty variable, marked as a secret, in every client. `scan-image.sh` reads labels and commands by the same names as variables. What a command reads when it runs (`$DB_PASSWORD`, a path, `--password-file`) and a switch (`--no-password`) pass. When gitleaks ends without having looked, the script says that, and not that the image holds a secret.
+- **Rejected:** any `{{name}}` as a variable (a misspelt `{{ordreId}}` would then become an empty variable without a word), a parser for shell commands (a dependency on the runner, for the few forms that people write), and values judged by how random they look (short passwords are what the scanner misses already).
+- **Consequences:** ✅ Each refusal has a way out that the generated clients can run. ❌ A key in an example body is still up to the scanner and the review, and so are an option without a telling name (`mysql -pvalue`) and a `user:password` pair in base64.
+- **Related:** SF-69, SF-71, SF-74.
 
 ### SF-74 A template for a tool is proved on the real tool, beside the stand-ins
 

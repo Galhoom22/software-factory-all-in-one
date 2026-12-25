@@ -3,10 +3,10 @@
 # usage: docker save app:ci | sh docker/scan-image.sh     (needs gitleaks on PATH)
 # Docker 25 or newer has to save the image: https://docs.docker.com/engine/release-notes/25.0/ (checked 2026-12-25).
 # Whoever can pull an image can read all of it. This looks where smoke-image.sh, which runs inside as the runtime user,
-# cannot: into every layer, with the files that a later one deletes, into the home folder of root, and into the variables
-# and build arguments. The libraries of the operating system and installed packages are left out: they bring public
-# certificates and examples of their own. A false alarm of the scanner ends with "gitleaks:allow" on its line, in the code
-# where a review sees it.
+# cannot: into every layer, with the files that a later one deletes, into the home folder of root, and into the
+# variables, build arguments, labels and commands. The libraries of the operating system and installed packages are left
+# out: they bring public certificates and examples of their own. A false alarm of the scanner ends with "gitleaks:allow" on
+# its line, in the code where a review sees it.
 set -eu
 
 work=$(mktemp -d)
@@ -44,13 +44,35 @@ if [ -n "$secrets" ]; then
 fi
 
 # Variables and build arguments by name as well, for the same reason, and an address with a password in it. The commands
-# of a RUN are left to the scanner. Only the name is shown. PROXY_PASS with an address is a setting of nginx.
-name='[A-Z0-9_]*(TOKEN|SECRET|PASSWORD|PASSWD|PASSPHRASE|CREDENTIALS?|(API|ACCESS|PRIVATE|SECRET|SIGNING|ENCRYPTION|APP|LICENSE)_?KEY|SECRET_KEY_BASE|_PASS|_PWD)'
-variables=$(cat "$work"/parts/*.json | sed -E 's@"/bin/sh -c #\(nop\) +@"@g; s/\\\\//g; s/\\"//g; s/(PROXY_PASS)=(https?:)/\1_=\2/g; s# /[a-z/]*sh [^"]*"#"#g' \
-  | grep -oiE "\"$name=[^\"]|\"((ENV|ARG) ([^\"]* )?|(RUN )?\|[0-9]+ ([^\"]* )?)?($name=[^\" ]|[A-Z0-9_]+=[a-z][a-z0-9+.-]*://[^/:@\" ]*:[^/@\" ]+@)" \
-  | sed -E 's/^"?(.* )?([A-Za-z0-9_]+)=.*$/\2/; s/^PROXY_PASS_$/PROXY_PASS/' | sort -u || true)
+# of a RUN are left to the scanner. Only the name is shown. PROXY_PASS with an address is a setting of nginx, PWD and OLDPWD
+# are folders, and a BYPASS or a COMPASS is no password: an "_" behind such a name takes it out of the search.
+name='([A-Z0-9_][A-Z0-9_.-]*)?(TOKEN|SECRET|PASSWORD|PASSWD|PASSPHRASE|CREDENTIALS?|(API|ACCESS|PRIVATE|SECRET|SIGNING|ENCRYPTION|APP|LICENSE)[-_.]?KEY|SECRET_KEY_BASE|PASS|PWD)'
+login='[A-Z0-9_.-]*(BASIC|HTTP|PROXY|REGISTRY|SMTP|FTP|ADMIN)[-_.]?AUTH=[^":/ {[]+:[^"/ ]|NEO4J_AUTH=[^"/ ]+/[^" ]'
+harmless='s/(PROXY_PASS)=(https?:)/\1_=\2/g; s/(BYPASS|COMPASS|TRESPASS|MULTIPASS)=/\1_=/Ig; s/(^|[^A-Za-z0-9_.-])((OLD)?PWD)=/\1\2_=/g'
+# Without quotes inside of quotes, and without the spaces that JSON may have around its signs.
+cat "$work"/parts/*.json | tr '\t\r\n' '   ' | sed -E 's@"/bin/sh -c #\(nop\) +@"@g; s/\\\\//g; s/\\"//g; s/" *([:,]) *(["[{])/"\1\2/g; s/([[{]) +"/\1"/g; s/" +([]}])/"\1/g' > "$work/settings"
+variables=$(sed -E "$harmless; s# /[a-z/]*sh [^\"]*\"#\"#g" "$work/settings" \
+  | grep -oiE "\"$name=[^\"]|\"((ENV|ARG) ([^\"]* )?|(RUN )?\|[0-9]+ ([^\"]* )?)?($name=[^\" ]|$login|[A-Z0-9_]+=[a-z][a-z0-9+.-]*://[^/:@\" ]*:[^/@\" ]+@)" \
+  | sed -E 's/^"?(.* )?([A-Za-z0-9_.-]+)=.*$/\2/; s/(PASS|PWD)_$/\1/' | sort -u || true)
 if [ -n "$variables" ]; then
   echo "scan-image: these variables or build arguments hold a value that everyone who pulls the image can read: $variables" >&2
+  exit 1
+fi
+
+# The same names among the labels, and as an option or a variable of the command that starts the image or checks its health.
+# What is read when it runs is no secret here ("$DB_PASSWORD", a file), and neither is a switch such as --no-password. Only
+# the labels themselves are read: the record of a build, which many images carry, has fields such as "git.authtokensecret".
+labels=$(grep -oE '"Labels":\{("[^"]*":"[^"]*",?)*\}' "$work/settings" \
+  | sed -E 's/":"(true|false|yes|no|none|null|[01])"/":""/Ig; s/"([^"]*(BYPASS|COMPASS|TRESPASS|MULTIPASS))":/"\1_":/Ig' \
+  | grep -oiE "\"$name\":\"[^\"]" | sed -E 's/^"([^"]*)".*$/\1/' | sort -u || true)
+commands=$(grep -oE '"(Cmd|Entrypoint|Test|OnBuild)":\[("[^"]*",?)*\]|"created_by":"(CMD|ENTRYPOINT|HEALTHCHECK|ONBUILD|LABEL) [^"]*"' "$work/settings" \
+  | sed -E "s/\",\"/ /g; s/''//g; s/['\"]/ /g; $harmless" \
+  | sed -E 's/--?([a-z-]*(bypass|compass|trespass|multipass)|(no|allow|disable|enable|skip|use|without|require|ask)-[a-z-]+)//Ig; s/( -pass) +(file|env|fd):/\1 $/Ig; s/([= ])(true|false|yes|no|none|null|[01])([] ]|$)/\1\3/Ig' \
+  | grep -oiE "(^|[^A-Z0-9_.-])(-*$name=|--?$name +)[^] \$\`/.{<-]|(^|[^A-Z0-9_.-])($login)" \
+  | sed -E 's/^[^A-Za-z0-9_.-]//; s/[= ].*$//' | sort -u || true)
+shown=$(printf '%s\n' "$labels" "$commands" | sort -u | grep . || true)
+if [ -n "$shown" ]; then
+  echo "scan-image: these labels or options of a command hold a value that everyone who pulls the image can read: $shown" >&2
   exit 1
 fi
 
@@ -61,11 +83,14 @@ fi
 renamed='s/\.(jar|war|ear|aar|apk|aab|ipa|whl|egg|nupkg)$/&.zip/I; s/\.tgz$/&.tar.gz/I; s/\.(tbz2?|tb2)$/&.tar.bz2/I; s/\.txz$/&.tar.xz/I'
 for layer in "$work"/parts/*.tar; do
   grep -Ei '\.(jar|war|ear|aar|apk|aab|ipa|whl|egg|nupkg|tgz|tbz2?|tb2|txz)$' "$layer.names" 2> /dev/null | grep -Ev "^(\./)?($system|$packages)" > "$work/archives" || continue
+  # A second name of a file (a hard link) is empty in a layer, so the name that has the content is needed as well.
+  { cat "$work/archives"; LC_ALL='' LC_MESSAGES=C tar -tvf - < "$layer" | sed -nE 's/^h([^ ]+ +){5}//p' | grep -Ev "^(\./)?($system|$packages)" \
+    | sed -nE 's/^.*\.(jar|war|ear|aar|apk|aab|ipa|whl|egg|nupkg|tgz|tbz2?|tb2|txz) link to //Ip'; } | sort -u > "$work/wanted"
   mkdir "$work/open"
   # The names come from the image: without --verbatim-files-from, tar would take one like "--to-command=….jar" for an option.
-  tar -xf "$layer" -C "$work/open" --verbatim-files-from -T "$work/archives" || { echo "scan-image: the archives of a layer cannot be read: $(basename "$layer" .tar)" >&2; exit 1; }
+  tar -xf "$layer" -C "$work/open" --verbatim-files-from -T "$work/wanted" || { echo "scan-image: the archives of a layer cannot be read: $(basename "$layer" .tar)" >&2; exit 1; }
   find "$work/open" -type f | while IFS= read -r file; do chmod u+r "$file"; mv "$file" "$(printf '%s\n' "$file" | sed -E "$renamed")"; done
-  tar -cf "${layer%.tar}.archives.tar" -C "$work/open" .
+  tar --hard-dereference -cf "${layer%.tar}.archives.tar" -C "$work/open" . # else a second name would be empty here too
   rm -rf "$work/open"
 done
 
@@ -89,8 +114,11 @@ regexes = ['''GPG_KEYS?=[0-9A-F ]+''', '''jdk\.tls\.keyLimits=''']
 EOF
 rm "$work"/parts/*.names
 # A layer is an archive itself, so 5 looks into archives of a layer down to the fourth inside another.
-gitleaks dir "$work/parts" --config "$work/gitleaks.toml" --max-archive-depth 5 --redact --verbose --no-banner --no-color --log-level debug 2> "$work/log" || {
+gitleaks dir "$work/parts" --config "$work/gitleaks.toml" --max-archive-depth 5 --redact --verbose --no-banner --no-color --log-level debug --exit-code 9 2> "$work/log" || {
+  status=$?
   grep -v "DBG" "$work/log" >&2 || true
+  # 9 is asked for above; gitleaks ends with another number when it did not get to look, and the shell with 127 without it.
+  [ "$status" -eq 9 ] || { echo "scan-image: gitleaks did not run (exit $status, above), so nobody looked into the files of the image" >&2; exit 1; }
   echo "scan-image: the image holds what looks like a secret (above). Give it to the container when it starts, or to the build with \"RUN --mount=type=secret\", and replace it: whoever pulled the image has it" >&2
   exit 1
 }
@@ -105,4 +133,4 @@ fi
 closed=$(grep 'skipping binary file' "$work/log" | grep -E 'mime_type="?application/(zip|gzip|zstd|x-(tar|bzip2|xz|7z-compressed))' | sed -E 's/^[^!]*!//; s/"$//; s@\\\\@/@g' \
   | grep -Eiv '^[^!]*\.(jar|war|ear|aar|apk|aab|ipa|whl|egg|nupkg|tgz|tbz2?|tb2|txz)$|\.(jar|war)\.zip!.*\.jar$' | grep -Ev "^(\./)?($system|$packages)" | sort -u || true)
 [ -z "$closed" ] || echo "scan-image: these archives stayed closed; make sure that they hold no secret: $closed"
-echo "scan-image: ok: no secret in $layers layers, the variables and the build arguments"
+echo "scan-image: ok: no secret in $layers layers, the variables, the build arguments, the labels and the commands"
