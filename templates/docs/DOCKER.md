@@ -13,7 +13,7 @@
 
 ## Rules
 
-- No secrets in images or Compose files. A file that a later step deletes, an `ARG` and an `ENV` stay readable in the image: give a build its secret with [`RUN --mount=type=secret`](https://docs.docker.com/build/building/secrets/) and the application when it starts. CI looks into every layer (template: `software-factory-all-in-one/templates/implementation/docker/scan-image.sh`).
+- No secrets in images or Compose files. A file that a later step deletes, an `ARG`, an `ENV`, a `LABEL` and a password in `CMD` stay readable in the image: give a build its secret with [`RUN --mount=type=secret`](https://docs.docker.com/build/building/secrets/) and the application when it starts. CI looks into every layer (template: `software-factory-all-in-one/templates/implementation/docker/scan-image.sh`).
 - Pin runtime images to the SRS version lines.
 - Fictional data only in local volumes.
 - Backend owns the data-plane Compose; frontend points at it.
@@ -33,6 +33,6 @@
 - [ ] Production deploy docs still match the accepted hosting decision
 - [ ] Compose API process keeps service-name DB host under HTTP (Laravel: `--no-reload` or equivalent)
 - [ ] CI builds the image and its smoke proves: no `.env`/tests/dev dependencies inside, every locked platform requirement present (PHP: `composer check-platform-reqs --no-dev`, and no polyfill in place of an extension), and the riskiest runtime binary works as the runtime user
-- [ ] CI scans every layer, the variables and the build arguments of the image for secrets (`docker/scan-image.sh`)
+- [ ] CI scans every layer, the variables, the build arguments, the labels and the start command of the image for secrets (`docker/scan-image.sh`)
 - [ ] When Compose mounts the code: the application refuses to start on packages from another lock file. The image smoke proves the check itself; each Compose service that runs the application must also keep the image's entrypoint, so try one start of each on an old package volume
 - [ ] A teammate with no host runtime can follow the documented commands from a clean clone

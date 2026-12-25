@@ -324,7 +324,7 @@ function shellScenarios(dir) {
   const inGit = secretFiles.filter((file) => file !== ".npmrc" && spawnSync("git", ["-c", "core.ignorecase=true", "check-ignore", "-q", "--no-index", file], { cwd: box }).status !== 0);
   check("I: gitignore.template keeps the same files out of git", fact(!inGit.length, inGit.join(", ")));
   // The same names in the layers, and the contents for the scanner. A stand-in for gitleaks reads what it is given.
-  tool("gitleaks", 'for f in "$2"/*; do case "$f" in *.tar) tar -xOf - < "$f" ;; *) cat "$f" ;; esac; done > "$CALLS"; case " $* " in *" --max-archive-depth 5 "*) ;; *) echo "archives are not opened" >&2; exit 1 ;; esac; grep -q "secret-file" "$4" && grep "^path = " "$4" | grep -q "git-credentials" || { echo "file names inside archives are not checked" >&2; exit 1; }; if grep -q NESTED "$CALLS"; then echo "WRN skipping archive: exceeds max archive depth max_archive_depth=5 path=/tmp/parts/0.tar!$(sed -n "s/^NESTED //p" "$CALLS")" >&2; fi; ! grep -q PLANTED "$CALLS"');
+  tool("gitleaks", 'for f in "$2"/*; do case "$f" in *.tar) tar -xOf - < "$f" ;; *) cat "$f" ;; esac; done > "$CALLS"; case " $* " in *" --max-archive-depth 5 "*) ;; *) echo "archives are not opened" >&2; exit 1 ;; esac; grep -q "secret-file" "$4" && grep "^path = " "$4" | grep -q "git-credentials" || { echo "file names inside archives are not checked" >&2; exit 1; }; if grep -q NESTED "$CALLS"; then echo "WRN skipping archive: exceeds max archive depth max_archive_depth=5 path=/tmp/parts/0.tar!$(sed -n "s/^NESTED //p" "$CALLS")" >&2; fi; if grep -q NOSTART "$CALLS"; then echo "FTL unable to load the config" >&2; exit 1; fi; case " $* " in *" --exit-code 9 "*) ;; *) exit 1 ;; esac; if grep -q PLANTED "$CALLS"; then exit 9; fi');
   const scan = (saved) => {
     const image = path.join(dir, "saved");
     const blobs = path.join(image, "blobs", "sha256");
@@ -337,8 +337,9 @@ function shellScenarios(dir) {
         fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
         fs.writeFileSync(path.join(root, file), text);
       }
+      for (const [name, file] of Object.entries(blob.links ?? {})) fs.linkSync(path.join(root, file), path.join(root, name));
       // Docker writes the names without "./" in front, so one of them can begin with a dash.
-      const packed = sh(["-c", `cd layer && tar -c${blob.zip ? "z" : ""}f "../saved/${to}" -- ${blob.bare ? "*" : "."}`], dir);
+      const packed = sh(["-c", `cd layer && tar -c${blob.zip ? "z" : ""}f "../saved/${to}" -- ${blob.order?.join(" ") ?? (blob.bare ? "*" : ".")}`], dir);
       if (packed.status !== 0) throw new Error(packed.stderr);
       fs.rmSync(root, { recursive: true });
     });
@@ -350,7 +351,7 @@ function shellScenarios(dir) {
   const cleanLayer = { files: Object.fromEntries([...harmless.map((file) => `app/${file}`), "etc/ssl/certs/ca.pem", "usr/local/lib/python3/site-packages/certifi/cacert.pem", "usr/lib/node_modules/npm/.npmrc"].map((file) => [file, "public\n"])) };
   const good = scan([cleanLayer, settings()]);
   check("I: scan-image.sh passes a clean image", fact(good.status === 0 && /ok: no secret in 1 layers/.test(good.said), good.said));
-  const plain = scan([cleanLayer, settings(["PATH=/usr/bin", "APP_ENV=production", "APP_KEY=", "DB_PASSWORD_FILE=/run/secrets/db", "TOKEN_LIFETIME=60", "PWD=/app", "PROXY_PASS=http://app:9000", "ALLOW_BYPASS=1", "DB_PASS_FILE=/run/secrets/db", "DATABASE_URL=postgres://db/app"], "ARG TOKEN", "RUN |1 VERSION=2 /bin/sh -c APP_KEY=none php artisan about # buildkit", 'RUN /bin/sh -c echo \"TOKEN=none\" # buildkit')]);
+  const plain = scan([cleanLayer, settings(["PATH=/usr/bin", "APP_ENV=production", "APP_KEY=", "DB_PASSWORD_FILE=/run/secrets/db", "TOKEN_LIFETIME=60", "PWD=/app", "PROXY_PASS=http://app:9000", "ALLOW_BYPASS=1", "DB_PASS_FILE=/run/secrets/db", "DATABASE_URL=postgres://db/app", "OLDPWD=/", "NO_COMPASS=1", "BASIC_AUTH=true", "PROXY_AUTH=http://auth:9000", "NEO4J_AUTH=none"], "ARG TOKEN", "RUN |1 VERSION=2 /bin/sh -c APP_KEY=none php artisan about # buildkit", 'RUN /bin/sh -c echo \"TOKEN=none\" # buildkit')]);
   check("I: scan-image.sh takes variables that hold no secret", fact(plain.status === 0, plain.said));
   for (const [name, saved] of [
     ["DB_PASSWORD", settings(["DB_PASSWORD=fictional"])],
@@ -367,6 +368,39 @@ function shellScenarios(dir) {
     const run = scan([cleanLayer, saved]);
     check(`I: scan-image.sh names the variable ${name} and not its value`, fact(run.status === 1 && run.stderr.trimEnd().endsWith(`: ${name}`) && !run.said.includes("fictional"), run.said));
   }
+  for (const [name, saved] of [
+    ["BASIC_AUTH", settings(["BASIC_AUTH=admin:fictional"])],
+    ["NEO4J_AUTH", settings(["NEO4J_AUTH=neo4j/x"])],
+    ["DBPASS", settings(["DBPASS=fictional"])],
+    ["db.password", JSON.stringify({ config: { Labels: { "db.password": "fictional" } } })],
+    ["api-key", settings([], "LABEL api-key=fictional")],
+    ["--password", JSON.stringify({ config: { Cmd: ["app", "--password", "fictional"] } })],
+    ["DB_PASSWORD", JSON.stringify({ config: { Cmd: ["/bin/sh", "-c", "DB_PASSWORD=${P:-fictional} app"] } })],
+    ["BASIC_AUTH", JSON.stringify({ config: { Cmd: ["/bin/sh", "-c", "BASIC_AUTH='app:$fictional' app"] } })],
+    ["--password", JSON.stringify({ config: { Cmd: ["/bin/sh", "-c", "app --password '$fictional'"] } })],
+    ["--token", settings([], 'CMD ["app" "--token=fictional"]')],
+    ["PGPASSWORD", JSON.stringify({ config: { Healthcheck: { Test: ["CMD-SHELL", "PGPASSWORD=fictional psql"] } } })],
+    ["--requirepass", JSON.stringify({ config: { Entrypoint: ["/bin/sh", "-c", 'redis-server --requirepass "fictional"'] } })],
+  ]) {
+    const run = scan([cleanLayer, saved]);
+    check(`I: scan-image.sh names ${name} and not its value`, fact(run.status === 1 && run.stderr.trimEnd().endsWith(`: ${name}`) && !run.said.includes("fictional"), run.said));
+  }
+  const readLater = scan([cleanLayer, JSON.stringify({ config: {
+    Labels: { "needs.token": "true", description: "Reset password: give the --token file" },
+    Cmd: ["app", "--password=$DB_PASSWORD", "--private-key", "/certs/key.pem", "--password-file", "/run/secrets/db", "--no-password", "db", "--bypass", "now", "-pass", "file:/key"],
+    Entrypoint: ["/bin/sh", "-c", "NEO4J_AUTH=neo4j/$PASSWORD BASIC_AUTH=app:${PASSWORD} app"],
+    Healthcheck: { Test: ["CMD-SHELL", 'app --password="" --allow-empty-password yes --token "$(cat /run/secrets/token)"'] },
+  } })]);
+  const recorded = scan([cleanLayer, settings(), JSON.stringify({ predicate: { attrs: { "git.authtokensecret": "GIT_AUTH_TOKEN" } } })]);
+  check("I: scan-image.sh takes the record of a build for no label", fact(recorded.status === 0, recorded.said));
+  const spaced = scan([cleanLayer, JSON.stringify({ config: { Labels: { a: "b", "db.password": "fictional" }, Cmd: ["app", "--token", "fictional"] } }, null, 2)]);
+  check("I: scan-image.sh reads settings that are written with spaces", fact(spaced.status === 1 && ["--token", "db.password"].every((name) => spaced.stderr.includes(name)) && !spaced.said.includes("fictional"), spaced.said));
+  check("I: scan-image.sh takes labels and commands that hold no secret", fact(readLater.status === 0, readLater.said));
+  // The first name holds the content, and which one that is depends on the computer: both orders, or one hides a fault of the other.
+  for (const order of [["app/a.bin", "app/b.jar"], ["app/b.jar", "app/a.bin"]]) {
+    const linked = scan([{ files: { "app/a.bin": "x" }, links: { "app/b.jar": "app/a.bin" }, order }, settings()]);
+    check(`I: scan-image.sh opens a JAR that is a second name of a file (${order[0]} first)`, fact(linked.status === 0, linked.said));
+  }
   const shared = scan([{ files: { "usr/local/share/app/.env": "fictional\n", "usr/lib/app/.netrc": "fictional\n" } }, settings()]);
   check("I: scan-image.sh finds a file of secrets in a folder of the system", fact(shared.status === 1 && /usr\/lib\/app\/\.netrc[^]*usr\/local\/share\/app\/\.env/.test(shared.said), shared.said));
   const ownArchive = scan([{ files: { "usr/lib/a": "NESTED usr/lib/doc.zip\n" } }, settings()]);
@@ -380,6 +414,7 @@ function shellScenarios(dir) {
   for (const [says, wants, saved] of [
     ["a secret inside a file", /looks like a secret/, [{ files: { "app/config.php": "PLANTED" }, zip: true }, settings()]],
     ["a secret in a variable or a build argument", /looks like a secret/, [cleanLayer, settings(["KEY=PLANTED"])]],
+    ["a scanner that does not start", /gitleaks did not run \(exit 1/, [{ files: { "app/a": "NOSTART" } }, settings()]],
     ["a layer that it cannot read", /a layer cannot be read/, [cleanLayer, "(\u0001 another compression", settings()]],
     ["archives that lie too deep", /too deep to look into[^]*app\/backup\.zip/, [{ files: { "app/a": "NESTED app/backup.zip!in.zip\n" } }, settings()]],
     ["an image without layers", /no layer found/, [settings()]],
@@ -541,6 +576,12 @@ fs.writeFileSync(path.join(out, "postman/api.postman_collection.json"), JSON.str
   };
   const real = gate(example);
   check("H: the shipped generator's files pass check-api-clients", real);
+  const keyed = structuredClone(example);
+  Object.assign(keyed.folders[1].requests[0], { headers: { "X-Api-Key": "@secret", "X-Hub-Signature-256": "fictional" }, query: { access_token: "@secret", ACCESS_TOKEN: "@secret", x_api_key: "@secret", page_token: "abc", max_tokens: 5, token_type_hint: "refresh" } });
+  const asked = gate(keyed);
+  const inClients = ["apidog/local.env", "postman/local.postman_environment.json", "postman/api.postman_collection.json", "insomnia/api.insomnia.json"].map((file) => fs.readFileSync(path.join(clients, file), "utf8"));
+  check("H: \"@secret\" becomes an empty variable in every client", fact(asked.status === 0 && /^secret_x_api_key=$/m.test(inClients[0]) && /^secret_x_api_key_2=$/m.test(inClients[0]) && /^secret_access_token_2=$/m.test(inClients[0]) && /"key": "secret_access_token",\s+"value": "",\s+"type": "secret"/.test(inClients[1]) && inClients[2].includes('"value": "{{secret_x_api_key}}"') && inClients[2].includes("access_token={{secret_access_token}}") && inClients[3].includes('"value": "{{ _.secret_x_api_key }}"') && !inClients.join().includes("@secret"), asked.stdout + asked.stderr));
+  gate(example);
   for (const [made, template] of [["openapi/openapi.json", "openapi/openapi.template.json"], ["postman/api.postman_collection.json", "postman/collection.template.json"], ["postman/local.postman_environment.json", "postman/environment.template.json"], ["insomnia/api.insomnia.json", "insomnia/collection.template.json"], ["apidog/local.env", "apidog/environment.template.env"]]) {
     const same = lf(fs.readFileSync(path.join(clients, made), "utf8")) === lf(fs.readFileSync(path.join(shipped, template), "utf8"));
     check(`H: ${template} is what the generator makes of the example inventory`, fact(same, "run generate-api-clients.mjs on inventory.example.json and copy the file over the template"));
@@ -592,12 +633,14 @@ fs.writeFileSync(path.join(out, "postman/api.postman_collection.json"), JSON.str
       doc.resources.push(...[["good", {}], ["prefixed", { baseUrl: "https://stage.example.org/wrong" }]].map(([name, data]) => ({ _id: name, _type: "environment", parentId: base._id, name, data })));
     })],
     ["finds a backslash behind the host, which a client reads as a path", /without an address[^]*postman \(staging/, () => write("docs/api-clients/postman/staging.postman_environment.json", JSON.stringify({ name: "staging", values: [{ key: "baseUrl", value: "https://stage.example.org\\wrong" }] }))],
+    ["finds a secret in a header of the inventory", /Secrets in docs\/api-clients\/inventory\.json[^]*- GET \/api\/v1\/orders: X-Api-Key\n/, edit(path.join(clients, "inventory.json"), (doc) => { doc.folders[1].requests[0].headers = { "X-Api-Key": "Key fictional" }; })],
+    ["finds a secret in a query of the inventory", /- GET \/api\/v1\/orders: access_token\n/, edit(path.join(clients, "inventory.json"), (doc) => { Object.assign(doc.folders[1].requests[0].query, { access_token: "fictional" }); })],
     ["asks who calls a webhook", /do not say who calls it[^]*POST \/webhooks\/payments/, edit(path.join(clients, "inventory.json"), (doc) => { delete doc.folders[2].requests[0].webhook; })],
     ["lets no environment lean on another", /postman \(staging/, () => write("docs/api-clients/postman/staging.postman_environment.json", JSON.stringify({ name: "staging", values: [{ key: "baseUrl", value: "" }] }))],
     ["finds an environment that sends a sign-in unencrypted", /unencrypted[^]*postman \(staging\.postman_environment\.json\): http:\/\/stage\.example\.org/, () => write("docs/api-clients/postman/staging.postman_environment.json", JSON.stringify({ name: "staging", values: [{ key: "baseUrl", value: "http://stage.example.org" }] }))],
   ]) {
     const run = gate(example, touch);
-    check(`H: check-api-clients ${says}`, fact(run.status === 1 && wants.test(run.stderr), run.stdout + run.stderr));
+    check(`H: check-api-clients ${says}`, fact(run.status === 1 && wants.test(run.stderr) && !(says.includes("a secret in") && run.stderr.includes("fictional")), run.stdout + run.stderr));
   }
   fs.rmSync(path.join(clients, "openapi", "v0"), { recursive: true });
   check("H: an environment of your own may stay", gate(example, () => write("docs/api-clients/postman/staging.postman_environment.json", JSON.stringify({ name: "staging", values: [{ key: "baseUrl", value: "https://stage.example.org" }] }))));
@@ -612,6 +655,8 @@ fs.writeFileSync(path.join(out, "postman/api.postman_collection.json"), JSON.str
     ["insomnia/own.json", "login.password", inInsomniaExport({ login: { password: "fictional" } })],
     ["postman/own.json", "smtp_pass", own([{ key: "smtp_pass", value: "fictional" }])],
     ["insomnia/own.json", "smtpPass", inInsomniaExport({ smtpPass: "fictional" })],
+    ["apidog/own.env", "dbpass", "baseUrl=https://stage.example.org\ndbpass=fictional\n"],
+    ["postman/own.json", "basicAuth", own([{ key: "basicAuth", value: "admin:fictional" }])],
     ["apidog/own.env", "customer.jwt", "baseUrl=https://stage.example.org\r\nexport customer.jwt='fictional'\r\n"],
   ]) {
     const run = gate(example, () => write(`docs/api-clients/${file}`, text));

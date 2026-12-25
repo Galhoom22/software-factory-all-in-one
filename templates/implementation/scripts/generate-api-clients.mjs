@@ -120,7 +120,7 @@ const id = (...parts) => createHash("sha256").update(parts.join(" ")).digest("he
 const uuid = (...parts) => id(...parts).replace(/^(.{8})(.{4}).(.{3}).(.{3})(.{12}).*$/, "$1-$2-4$3-8$4-$5");
 /** The client variable of each path parameter, one of its own: {token} must not send the secret, and {user-id} is no name in Insomnia. */
 const variableNames = new Map();
-const isFree = (param) => /^(?!attempt_)[a-z_]\w*$/i.test(param) && !["baseurl", "frontendurl", "token"].includes(param.toLowerCase());
+const isFree = (param) => /^(?!attempt_|secret_)[a-z_]\w*$/i.test(param) && !["baseurl", "frontendurl", "token"].includes(param.toLowerCase());
 for (const param of [...new Set([...shapes.values()].flatMap(paramsOf))].sort((a, b) => isFree(b) - isFree(a))) {
   let name = isFree(param) ? param : `path_${param.replaceAll("-", "_")}`;
   while ([...variableNames.values()].includes(name)) name = `path_${name}`;
@@ -142,13 +142,26 @@ for (const r of folders.flatMap((folder) => folder.requests ?? [])) {
   for (let n = 2; [...operationIds.values()].includes(operationId); n++) operationId = `${plain}${n}`;
   operationIds.set(r, operationId);
 }
+/** "@secret" in a header or a query becomes a variable without a value, one for each name: what stands in the inventory is committed. */
+const secretNames = new Map();
+for (const [part, isHeader] of [...operationIds.keys()].flatMap((r) => [[r.headers ?? {}, true], [r.query ?? {}, false]])) {
+  for (const name of Object.keys(part).filter((one) => part[one] === "@secret")) {
+    const plain = `secret_${name.toLowerCase().replace(/[^a-z\d]+/g, "_")}`;
+    // X-Api-Key and x_api_key may be two keys, and so may apiKey and APIKEY in a query: only a header is the same in any case.
+    const known = isHeader ? name.toLowerCase() : name;
+    let variable = secretNames.get(known) ?? plain;
+    for (let n = 2; !secretNames.has(known) && [...secretNames.values()].includes(variable); n++) variable = `${plain}_${n}`;
+    secretNames.set(known, variable);
+    part[name] = `{{${variable}}}`;
+  }
+}
 /** Each request that must not run twice keeps the key of its attempt in a variable of its own. */
 const attemptOf = (r) => (Object.values(r.headers ?? {}).includes("@attempt") ? `attempt_${operationIds.get(r)}` : undefined);
 
-// What a person may have to fill in: the addresses, a token and the IDs of the paths. The scripts fill the attempts.
+// What a person may have to fill in: the addresses, a token, other secrets and the IDs of the paths. The scripts fill the attempts.
 const ids = [...variableNames.values()].sort();
 const attempts = [...operationIds.keys()].flatMap((r) => attemptOf(r) ?? []).sort();
-const variables = { baseUrl, ...(auth === "cookie-session" && { frontendUrl }), ...(auth === "bearer" && { token: "" }), ...Object.fromEntries([...ids, ...attempts].map((name) => [name, ""])) };
+const variables = { baseUrl, ...(auth === "cookie-session" && { frontendUrl }), ...(auth === "bearer" && { token: "" }), ...Object.fromEntries([...ids, ...[...secretNames.values()].sort(), ...attempts].map((name) => [name, ""])) };
 const isVariable = (name) => Object.hasOwn(variables, name);
 /** Counted in whole steps: as a division, 1000000.19 / 0.01 leaves a rest that is not there. */
 function isMultiple(value, step) {
@@ -580,7 +593,7 @@ const postman = {
 const environment = {
   id: uuid(title, "environment"),
   name: `${title} — local`,
-  values: Object.entries(variables).map(([key, value]) => ({ key, value, type: key === "token" ? "secret" : "default", enabled: true })),
+  values: Object.entries(variables).map(([key, value]) => ({ key, value, type: key === "token" || [...secretNames.values()].includes(key) ? "secret" : "default", enabled: true })),
   _postman_variable_scope: "environment",
 };
 
