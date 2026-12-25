@@ -91,7 +91,7 @@
         "factory",
         "00"
       ],
-      "token_estimate": 2529,
+      "token_estimate": 2651,
       "dependencies": [
         "EXCELLENCE.md",
         "ARCHITECTURE.md",
@@ -329,7 +329,7 @@
         "again",
         "06"
       ],
-      "token_estimate": 20430,
+      "token_estimate": 20552,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "02-DELIVERY.md",
@@ -2909,7 +2909,7 @@
         "implementation",
         "09"
       ],
-      "token_estimate": 5007,
+      "token_estimate": 5057,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "07-judgment/test-environments.md",

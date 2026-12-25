@@ -1,4 +1,5 @@
-# Publish the kit to npm via Trusted Publishing (OIDC). No long-lived NPM_TOKEN.
+# One pushed tag makes the whole release (SF-72): the gates, npm via Trusted Publishing (OIDC, no long-lived NPM_TOKEN),
+# then the release page on GitHub. If the last job fails, "Re-run failed jobs" makes the page without publishing again.
 # One-time npmjs.com setup: Package → Settings → Trusted Publisher → GitHub Actions
 #   Organization/user: Galhoom22
 #   Repository: software-factory-all-in-one
@@ -25,6 +26,8 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      notes: ${{ steps.notes.outputs.text }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -55,6 +58,14 @@ jobs:
       - name: Every gate of the kit
         run: node scripts/verify.mjs
 
+      # Here and not in the last job, which may write to the repository and so runs no script of the kit.
+      - name: Take the notes of this release from the changelog
+        id: notes
+        run: |
+          NOTES="$(node scripts/release-notes.mjs "$(node -p "require('./package.json').version")")"
+          END="$(openssl rand -hex 16)"
+          printf 'text<<%s\n%s\n%s\n' "$END" "$NOTES" "$END" >> "$GITHUB_OUTPUT"
+
   # The only job that npm trusts. It runs nothing of the kit: the gates ran on this commit above.
   publish:
     needs: verify
@@ -79,3 +90,28 @@ jobs:
 
       - name: Publish to npm (OIDC + provenance)
         run: npm publish --ignore-scripts --provenance --access public
+
+  # Last, so nobody reads about a version that npm does not have.
+  release-page:
+    needs: [verify, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # the release page
+    steps:
+      - name: Make the release page on GitHub, unless there is one
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          NOTES: ${{ needs.verify.outputs.notes }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "$TAG has a release page already"
+            exit 0
+          fi
+          if [ -z "$NOTES" ]; then
+            echo "::error::The notes of $TAG did not arrive; make the page by hand (CONTRIBUTING.md § Releasing)"
+            exit 1
+          fi
+          printf '%s\n' "$NOTES" | gh release create "$TAG" --verify-tag --title "$TAG" --notes-file -

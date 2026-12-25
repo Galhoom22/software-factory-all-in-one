@@ -21,7 +21,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { LIST, PRIVATE, RECORDS, fingerprint, isWholeRecord, kitVersion, placedPrint, publishedPrints, readList } from "./kit-files.mjs";
+import { LIST, PRIVATE, RECORDS, fingerprint, isWholeRecord, kitVersion, placedPrint, publishedPrints, readList, templateTarget } from "./kit-files.mjs";
 
 const KIT_DIR = "software-factory-all-in-one";
 const KIT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -135,18 +135,11 @@ function kitInventory(root = KIT) {
   return files;
 }
 
-/** Product-root path for a file inside templates/, or null when it stays in the vendored kit. */
-function templateTarget(rel) {
-  if (rel === "AGENTS.template.md") return "AGENTS.md";
-  if (rel === "LICENSE.template") return "LICENSE";
-  // npm leaves out every .gitignore below the root of a package, so the template ships without the dot.
-  if (rel === "gitignore.template") return ".gitignore";
-  if (rel.startsWith("cursor-rules/")) return `.cursor/rules/${rel.slice("cursor-rules/".length)}`;
-  if (rel.startsWith("codex/")) return `.codex/${rel.slice("codex/".length)}`;
-  if (rel === "agent-discovery/README.md") return null;
-  if (rel.startsWith("agent-discovery/")) return rel.slice("agent-discovery/".length);
-  if (rel.startsWith("implementation/")) return null;
-  return rel;
+/** A new repository starts on a Node.js that its checks run on; npx only warns about an older one, in words few people read. */
+function needSupportedNode() {
+  const least = JSON.parse(fs.readFileSync(path.join(KIT, "package.json"), "utf8")).engines.node.replace(">=", "");
+  const { node } = process.versions;
+  if (node.localeCompare(least, "en", { numeric: true }) < 0) die(`this needs Node.js ${least} or newer, and this computer runs ${node}; nothing was changed. Install the current LTS from https://nodejs.org/, open a new terminal and run it again`);
 }
 
 function planTemplates(kitRoot, files = listFiles(path.join(kitRoot, "templates"))) {
@@ -188,8 +181,15 @@ function claim(repo) {
 }
 
 /** The person writes one file; the agent does the rest (00-USAGE § Step 2). */
-const nextStep = (repo) =>
-  `next: ${fs.existsSync(path.join(repo, ".git")) ? "" : `make it a git repository (cd "${repo}", then git init -b main) and connect a private remote, `}add my-project-requirements.md (see ${KIT_DIR}/examples/), commit, open your agent and let it fill the {{PLACEHOLDERS}}. Your requirements go into this repository, so make sure that its remote is private before you push`;
+function nextSteps(repo) {
+  const steps = [
+    ...(mode === "in-place" ? [] : [`cd "${repo}"`]),
+    ...(fs.existsSync(path.join(repo, ".git")) ? [] : ["git init -b main"]),
+    ...(fs.existsSync(path.join(repo, "my-project-requirements.md")) ? [] : [`Write what you want to build in a new file here, my-project-requirements.md: your own words, any language, rough is fine (an example: ${KIT_DIR}/examples/my-project-requirements.example.md)`]),
+    "Open this folder in your AI agent (Cursor, Codex, Claude Code, ...) and say hello. It plans from that file, fills in the {{PLACEHOLDERS}} and can make the first commit",
+  ];
+  return `next:\n${steps.map((step, i) => `    ${i + 1}. ${step}`).join("\n")}\n  Your idea is in this repository, so make its online copy private before you push`;
+}
 
 function report(lines) {
   console.log((DRY ? "[dry run] " : "") + lines.join("\n  "));
@@ -206,6 +206,7 @@ function report(lines) {
     const vendored = path.join(target, KIT_DIR);
     if (fs.existsSync(vendored)) die(`${vendored} already exists, so this is a product already. To bring its kit up to date: npx software-factory-all-in-one@latest update "${target}"`);
     const kitFiles = kitInventory();
+    needSupportedNode();
     const plan = planTemplates(KIT, kitFiles.filter((rel) => rel.startsWith("templates/")).map((rel) => rel.slice("templates/".length)));
     const conflicts = [...new Set([...plan.map((p) => conflictAt(target, p.dest)), conflictAt(target, `${KIT_DIR}/README.md`)].filter(Boolean))];
     if (conflicts.length) die(`refusing to overwrite existing files in ${target}:\n  - ${conflicts.join("\n  - ")}`);
@@ -233,7 +234,7 @@ function report(lines) {
       `seeded ${target}`,
       `vendored kit: ${KIT_DIR}/ (${kitVersion(KIT)}, ${kitFiles.length} files — read-only; improve it upstream with a pull request)`,
       `templates:    ${plan.length} files at the product root`,
-      nextStep(target),
+      nextSteps(target),
     ]);
   } else if (mode === "in-place") {
     const root = positional[0] ? path.resolve(positional[0]) : KIT;
@@ -254,6 +255,7 @@ function report(lines) {
     }
     // A file of yours inside a kit folder would land in the product with the templates, so it stops the move.
     const shipped = new Set(kitInventory(root));
+    needSupportedNode();
     const strangers = strangersIn(root, (rel) => shipped.has(rel)).filter((rel) => KIT_TOP.has(rel.split("/")[0]));
     if (strangers.length) die(`these files are not part of the kit, so nothing was moved: ${few(strangers)}. Move them out of the kit's folders, then run it again`);
     const entries = fs.readdirSync(root).filter((e) => KIT_TOP.has(e));
@@ -281,7 +283,7 @@ function report(lines) {
       `seeded in place: ${root}`,
       `moved ${entries.length} kit entries (${kitVersion(DRY ? root : vendored)}) into ${KIT_DIR}/ (read-only; improve it upstream with a pull request)`,
       `templates: ${plan.length} files at the repository root`,
-      nextStep(root),
+      nextSteps(root),
     ]);
   } else {
     if (!positional[0]) die("usage: node scripts/seed.mjs --update <product-repo> [--dry-run]");

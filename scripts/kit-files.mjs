@@ -60,6 +60,20 @@ export function kitVersion(dir) {
   return `v${released[1]}${pending ? "+unreleased" : ""}`;
 }
 
+/** Product-root path for a file inside templates/, or null when it stays in the vendored kit. */
+export function templateTarget(rel) {
+  if (rel === "AGENTS.template.md") return "AGENTS.md";
+  if (rel === "LICENSE.template") return "LICENSE";
+  // npm leaves out every .gitignore below the root of a package, so the template ships without the dot.
+  if (rel === "gitignore.template") return ".gitignore";
+  if (rel.startsWith("cursor-rules/")) return `.cursor/rules/${rel.slice("cursor-rules/".length)}`;
+  if (rel.startsWith("codex/")) return `.codex/${rel.slice("codex/".length)}`;
+  if (rel === "agent-discovery/README.md") return null;
+  if (rel.startsWith("agent-discovery/")) return rel.slice("agent-discovery/".length);
+  if (rel.startsWith("implementation/")) return null;
+  return rel;
+}
+
 /** What every kit since 3.0.0 has. A list can agree with itself and still name half a kit, so these are known without it. */
 const CORE = [
   LIST, "ARCHITECTURE.md", "AGENTS.md", "README.md", "CHANGELOG.md", "DECISIONS.md", "package.json", "routing-manifest.json",

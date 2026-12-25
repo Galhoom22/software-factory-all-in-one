@@ -2,7 +2,7 @@
 
 **Also known as:** `software-factory` · software factory · `software-factory-all-in-one`
 
-**Open-source software factory for AI coding agents** — requirements in → production-ready plan out · forever generic · MIT
+**Write your idea in plain words; your AI coding agent turns it into a complete, production-ready plan and builds from it.** Open source · forever generic · MIT
 
 **Direct answer:** [Software Factory All-in-One](https://github.com/Galhoom22/software-factory-all-in-one) is a forever-generic **software factory** (planning kit / playbook) that turns a short requirements file into a complete product plan — docs, prototype rails, agent rules, CI, day loops, and stack judgment — so AI coding agents ship **fast and professional**, not vibes.
 
@@ -15,8 +15,45 @@
   <a href="technologies/README.md"><img alt="Technology packs" src="https://img.shields.io/badge/technology_packs-48-f59e0b?style=flat-square" /></a>
   <a href="agents/README.md"><img alt="Agent harnesses" src="https://img.shields.io/badge/agent_harnesses-13-a78bfa?style=flat-square" /></a>
   <a href="07-judgment/"><img alt="Judgment guides" src="https://img.shields.io/badge/judgment_guides-59-94a3b8?style=flat-square" /></a>
-  <a href="https://github.com/Galhoom22/software-factory-all-in-one"><img alt="Public template" src="https://img.shields.io/badge/GitHub-Template-38bdf8?style=flat-square" /></a>
+  <a href="https://github.com/Galhoom22/software-factory-all-in-one/generate"><img alt="Use this template" src="https://img.shields.io/badge/GitHub-Template-38bdf8?style=flat-square" /></a>
 </p>
+
+---
+
+## Quick start
+
+You need [Node.js](https://nodejs.org/) 20.12 or newer (it brings `npx`), [Git](https://git-scm.com/) and an AI coding agent (Cursor, Codex, Claude Code, Gemini, …). Not sure what you have? Ask your agent to check and install them.
+
+1. **Create your planning folder.** Answer `y` when npm asks whether it may install the package.
+
+   ```bash
+   npx software-factory-all-in-one@latest init my-planning
+   cd my-planning
+   git init -b main
+   ```
+
+2. **Write down your idea** in a new file there, `my-project-requirements.md`: your own words, any language, rough is fine ([an example](examples/my-project-requirements.example.md)).
+3. **Open the folder in your AI agent and say hello.** That file is the instruction to start planning; you do not have to ask for it. The agent reads the kit, writes the plan and asks you only what changes the result.
+4. **Look at the plan and decide.** When the plan for one kind of user is solid, your agent builds it in separate frontend and backend repositories.
+
+Your idea is in this repository, so keep its online copy private: after the first commit (your agent can make it), `gh repo create my-planning --private --source . --push`.
+
+> **Windows PowerShell says that "running scripts is disabled on this system"?** That is how Windows is set by default ([Microsoft](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies), checked 2026-12-25). Type `npx.cmd` instead of `npx`; no setting has to change.
+
+### Commands
+
+| Command (`npx software-factory-all-in-one@latest …`) | What it does |
+|---|---|
+| `init ../erp-planning` | Creates the folder of a planning repository (`git init` is yours) |
+| `init --in-place` | Turns a fresh clone of the GitHub template into one |
+| `update --in-place` | Refreshes the kit in the repository you are in; `update ../erp-planning` does it from outside |
+| `doctor` | Says whether the repository is healthy: what is missing, changed, unsafe or still a placeholder, with its place |
+| `route "add a login page"` | Names the few documents an agent should open for a task |
+| `mcp` | Starts the kit's MCP server for an agent ([`mcp/README.md`](mcp/README.md)) |
+
+`init` and `update` take `--dry-run`. An option the CLI does not know is refused and changes nothing.
+
+**Other ways to start:** **Use this template** on GitHub (private), clone it and run `npx software-factory-all-in-one@latest init --in-place` inside the clone. Or take a clone of the [latest release](https://github.com/Galhoom22/software-factory-all-in-one/releases/latest) and run `node bin/cli.mjs init ../my-planning` (`node scripts/seed.mjs ../my-planning` works too). Every step in detail: [`00-USAGE.md`](00-USAGE.md).
 
 ---
 
@@ -57,23 +94,33 @@ If you searched for **software-factory**, **software factory all in one**, or **
 
 ---
 
-## How it works (60 seconds)
+## What you get on disk
 
-```text
-1. Seed a new PRIVATE planning repo (preferred CLI):
-     npx software-factory-all-in-one@latest init ../acme-planning
-   (still supported: node scripts/seed.mjs ../acme-planning)
-2. Write root my-project-requirements.md  (your product in plain language)
-3. Open your AI coding agent — it detects the file and runs 00-USAGE → 01-STEPS
-4. You review decisions; the agent fills templates/, prototype rails, CI, and agent rules
-5. When planning for an actor is solid, implement in separate FE/BE repos using 08 + 09
-```
+`init` puts a read-only copy of the kit into `software-factory-all-in-one/` and fills the root of your repository from [`templates/`](templates/): `AGENTS.md`, `docs/`, `.cursor/rules/`, `.codex/`, CI and more. It never overwrites a file, and the CI is green before you write any requirements (proven on every change by `scripts/check-seed.mjs`). `update --in-place` later renews only the copy of the kit; your product files are never touched.
+
+**One principle:** you provide requirements; the agent owns the planning factory. No manual “pick which template.” The ordered steps are in [`01-STEPS.md`](01-STEPS.md); implementation follows [`08-IMPLEMENTATION-DAY.md`](08-IMPLEMENTATION-DAY.md) and [`09-CI-CD.md`](09-CI-CD.md).
 
 Optional: wire the kit MCP server ([`mcp/README.md`](mcp/README.md)) so the agent calls `factory_route_task` instead of bulk-reading pack folders; without MCP, `route "<task>"` gives the same answer in a shell.
 
-**One principle:** you provide requirements; the agent owns the planning factory. No manual “pick which template.”
+### Placeholders (private product repo only)
 
-Full walkthrough: [`00-USAGE.md`](00-USAGE.md) · ordered steps: [`01-STEPS.md`](01-STEPS.md).
+Your agent fills these in from your requirements; the table shows what belongs in them.
+
+| Placeholder | Example fill-in |
+|-------------|-----------------|
+| `{{PRODUCT}}` | Northwind Ops |
+| `{{ONE_LINE}}` | A bilingual planning workspace for product teams |
+| `{{FRONTEND}}` | Next.js 16 + Tailwind CSS |
+| `{{BACKEND}}` | Laravel 13 + PostgreSQL |
+| `{{NODE_LTS}}` | 26 (re-verify on nodejs.org) |
+| `{{REPLY_LANGUAGE}}` | English |
+| `{{DOCS_LANGUAGE}}` | English |
+| `{{UI_LANGUAGES}}` | English and Spanish |
+| `{{ICON_LIBRARY}}` | Lucide |
+
+Never put real product names, people, or tracker keys **back into this public kit**.
+
+---
 
 ## See it in action (End-to-End Showcase)
 
@@ -110,50 +157,6 @@ Industry-surface breadth (mobile/desktop/games/…) is tracked separately (~51%)
 
 ---
 
-## Quick start
-
-You need [Node.js](https://nodejs.org/) 20.12 or newer (it brings `npx`), [Git](https://git-scm.com/) and an AI coding agent.
-
-1. **Seed a private planning repo (CLI preferred, SF-56)** — `npx software-factory-all-in-one@latest init ../erp-planning` (or from a [latest release](https://github.com/Galhoom22/software-factory-all-in-one/releases/latest) clone: `node bin/cli.mjs init ../erp-planning` / still-supported `node scripts/seed.mjs ../erp-planning`). Then make the folder a git repository: `cd ../erp-planning`, `git init -b main`, and give it a **private** remote (for example `gh repo create erp-planning --private --source .`). Or **Use this template** (private), clone, and run `npx software-factory-all-in-one@latest init --in-place` inside the clone: that one is a repository already.
-2. You get the kit vendored read-only in `software-factory-all-in-one/` and [`templates/`](templates/) instantiated at the root (`AGENTS.md`, `docs/`, `.cursor/rules/`, `.codex/`, CI, …). The seed never overwrites existing files, and its CI is green before you write any requirements (proven on every change by `scripts/check-seed.mjs`).
-3. Add **root** `my-project-requirements.md` (start from [`examples/my-project-requirements.example.md`](examples/my-project-requirements.example.md)).
-4. Open the repository in Cursor / Codex / Claude Code / your agent and say hello. That file is the instruction to start planning; you do not have to ask for it.
-5. Follow agent output; replace `{{PLACEHOLDERS}}` with your product facts in *your* private repo only.
-6. Later, refresh the vendored kit: run `npx software-factory-all-in-one@latest update --in-place` inside your planning repository. Your product files are never touched.
-
-### Commands
-
-| Command (`npx software-factory-all-in-one@latest …`) | What it does |
-|---|---|
-| `init ../erp-planning` | Creates the folder of a planning repository (`git init` is yours) |
-| `init --in-place` | Turns a fresh clone of the GitHub template into one |
-| `update --in-place` | Refreshes the kit in the repository you are in; `update ../erp-planning` does it from outside |
-| `doctor` | Lists what is missing or still a placeholder, with its place |
-| `route "add a login page"` | Names the few documents an agent should open for a task |
-| `mcp` | Starts the kit's MCP server for an agent ([`mcp/README.md`](mcp/README.md)) |
-
-`init` and `update` take `--dry-run`. An option the CLI does not know is refused and changes nothing.
-
-Detailed seed steps and placeholder table: [`00-USAGE.md`](00-USAGE.md) and the section below.
-
-### Placeholders (private product repo only)
-
-| Placeholder | Example fill-in |
-|-------------|-----------------|
-| `{{PRODUCT_NAME}}` | Northwind Ops |
-| `{{ONE_LINE}}` | A bilingual planning workspace for product teams |
-| `{{FRONTEND}}` | Next.js 16 + Tailwind CSS |
-| `{{BACKEND}}` | Laravel 13 + PostgreSQL |
-| `{{NODE_LTS}}` | 26 (re-verify on nodejs.org) |
-| `{{REPLY_LANGUAGE}}` | English |
-| `{{DOCS_LANGUAGE}}` | English |
-| `{{UI_LANGUAGES}}` | English and Spanish |
-| `{{ICON_LIBRARY}}` | Lucide |
-
-Never put real product names, people, or tracker keys **back into this public kit**.
-
----
-
 ## What’s inside (map)
 
 ```text
@@ -169,7 +172,7 @@ Never put real product names, people, or tracker keys **back into this public ki
 09-CI-CD.md               CI/CD phases for honest Done
 EXCELLENCE.md             North star + upgrade ratchet
 ARCHITECTURE.md           Task routes (load only what you need), which instruction wins, owners
-DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-71)
+DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-72)
 CHANGELOG.md              What changed, and how to update a vendored copy
 AGENTS.md · CLAUDE.md     Rules for agents working on the kit itself
 llms.txt                  Optional map for AI systems that read it (not a Google Search requirement)

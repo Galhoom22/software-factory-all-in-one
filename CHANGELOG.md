@@ -4,6 +4,26 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [4.4.0] - 2026-12-25
+
+**The first ten minutes work without help, and one pushed tag makes a whole release.** Seeded repositories stay green, and nothing has to be done after an update.
+
+### Added
+
+- `publish-npm.yml` makes the release page on GitHub itself, after npm has the version (SF-72). It was made by hand: too early in one documented way, easy to forget in the other. `check-structure.mjs` keeps the order, and each right in a job of its own.
+- README, `00-USAGE.md` and `llms.txt` say what to do when Windows PowerShell refuses `npx` because "running scripts is disabled", which is how Windows is set by default: type `npx.cmd`.
+
+### Changed
+
+- `init` ends with numbered steps, one on each line and ready to copy, in place of one long sentence.
+- `doctor` calls a new repository healthy as long as planning has not begun and every document is as the seed wrote it. It said FAIL and listed about a hundred places. A lost or changed file still fails there, and once there is an idea in `my-project-requirements.md` the open product facts fail as before, with a word on who fills them in.
+- `init` refuses a Node.js older than 20.12 before it writes anything, and says how to get a newer one. npm only warned.
+- README: the quick start stands on the first screen and is four steps long; before, it came after a hundred lines. The npm description says the same as the one on GitHub.
+
+### Fixed
+
+- README explained a placeholder `{{PRODUCT_NAME}}` that no template holds; it is `{{PRODUCT}}`. `check-structure.mjs` now compares the names.
+
 ## [4.3.0] - 2026-12-25
 
 **Secrets are found where a scanner does not see them.** Seeded repositories stay green: `--update` does not touch the scripts that an API repository copied. When you take the new ones:
@@ -1552,7 +1572,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.3.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.4.0...HEAD
+[4.4.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.4.0
 [4.3.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.3.0
 [4.2.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.2.0
 [4.1.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.1.0

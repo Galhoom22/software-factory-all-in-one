@@ -257,6 +257,15 @@ for (const f of facts) {
   if (!seen) fail(`README.md must state the number of ${f.what} (computed: ${f.n})`);
 }
 
+// --- A placeholder that the README explains is one that the templates hold ---
+{
+  const root = path.join(playbookRoot, "templates");
+  const held = new Set(fs.readdirSync(root, { recursive: true }).flatMap((f) => (fs.statSync(path.join(root, f)).isFile() ? read(path.join(root, f)).match(/\{\{[A-Z0-9_]+\}\}/g) ?? [] : [])));
+  const told = [...readmeText.matchAll(/^\| `(\{\{[A-Z0-9_]+\}\})` \|/gm)].map((m) => m[1]);
+  if (!told.length) fail("README.md must show what belongs in the {{PLACEHOLDERS}}");
+  for (const name of told) if (!held.has(name)) fail(`README.md explains ${name}, which no template holds`);
+}
+
 // --- Percentages: coverage/README.md is the single owner; README may only cite them ---
 const overall = covReadme.match(/Weighted overall coverage[^|]*\|\s*\*\*~?(\d+)%\*\*/);
 if (!overall) fail("coverage/README.md must state the weighted overall coverage");
@@ -1389,6 +1398,14 @@ function unreachableDocs(root) {
   const { scripts } = JSON.parse(read(path.join(playbookRoot, "package.json")));
   const publish = read(path.join(playbookRoot, ".github", "workflows", "publish-npm.yml"));
   if (scripts.test !== "node scripts/verify.mjs" || scripts.prepublishOnly !== scripts.test || !runsGate(publish, "verify.mjs") || at(publish, "scripts/verify.mjs") > at(publish, "run: npm publish")) fail("npm test, prepublishOnly and publish-npm.yml must all run scripts/verify.mjs, before anything is published");
+  // SF-72: one tag makes the whole release, its page comes after npm, and no job holds both rights or runs the kit with one.
+  const jobs = new Map(publish.replaceAll("\r\n", "\n").split("\njobs:\n")[1].split(/\n(?=  [\w-]+:\n)/).map((text) => [text.match(/^  ([\w-]+):$/m)?.[1], text]));
+  const [npmJob, pageJob] = [jobs.get("publish") ?? "", jobs.get("release-page") ?? ""];
+  if (!/^    needs: \[verify, publish\]$/m.test(pageJob) || !pageJob.includes('gh release create "$TAG" --verify-tag')) fail("publish-npm.yml must make the release page in its job release-page, after the job publish (SF-72)");
+  for (const [name, text] of jobs) {
+    if (/id-token: write/.test(text) !== (name === "publish") || /contents: write/.test(text) !== (name === "release-page")) fail(`publish-npm.yml: only publish may hold id-token: write, and only release-page contents: write (see ${name})`);
+  }
+  if (/\bnode \S*scripts\//.test(npmJob + pageJob)) fail("publish-npm.yml: a job that may publish or write runs no script of the kit");
   if (!read(path.join(playbookRoot, "07-judgment", "languages.md")).split(/\r?\n/).includes("## Translation workflow (more than one shipped locale)")) fail("07-judgment/languages.md must keep § Translation workflow");
   if (!read(path.join(playbookRoot, "07-judgment", "human-code-review.md")).split(/\r?\n/).includes("## Instructing an AI reviewer")) fail("07-judgment/human-code-review.md must keep § Instructing an AI reviewer");
 }
