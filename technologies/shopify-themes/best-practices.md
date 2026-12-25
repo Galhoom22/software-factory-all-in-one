@@ -16,7 +16,7 @@ Sources: [official-refs.md](official-refs.md) (checked 2026-12-08). Each rule na
 
 ## Workflow
 
-- Start a new theme from Shopify's **Skeleton theme** with `shopify theme init`; develop with `shopify theme dev --store <store>` (local preview at `http://127.0.0.1:9292`, Chrome only); ship with `shopify theme push --unpublished`, then `shopify theme publish` after review (Create a theme). When the release replaces the theme the merchant edits live, freeze editing, compare the live theme pulled into a separate folder, carry the merchant's changes over and push them before the review (version slice, use-these).
+- Start a new theme from the latest release of Shopify's **Skeleton theme** with `shopify theme init --latest` (v1.0.0 on 2026-12-25; note the release you got); develop with `shopify theme dev --store <store>` (local preview at `http://127.0.0.1:9292`, Chrome only); ship with `shopify theme push --unpublished`, then `shopify theme publish` after review (Create a theme). When the release replaces the theme the merchant edits live, freeze editing, compare the live theme pulled into a separate folder, carry the merchant's changes over and push them before the review (version slice, use-these).
 - Keep the theme in version control (Version control for themes).
 - Run **Theme Check** — the linter for Liquid and JSON — in the admin code editor and in CI; it catches syntax errors, missing templates, unused variables and snippets, deprecated tags and performance issues (Theme Check).
 
@@ -32,4 +32,4 @@ Use the requirements above as the acceptance bar for client themes too: they are
 
 ## Checkout
 
-- `checkout.liquid` is unsupported for the information, shipping and payment steps, and stores still using it for the thank-you and order-status pages must upgrade to checkout extensions; the page limits it to Shopify Plus stores (`checkout.liquid`). Never promise a client checkout changes through theme Liquid code; scope them as checkout UI extensions or the checkout settings Shopify offers, and check the plan first: extensions on the information, shipping and payment steps are available only on Shopify Plus (Checkout UI extensions).
+- Theme layouts, an old `checkout.liquid` included, do not apply to checkout pages (Layouts); script tags on the order-status page ended on 2026-08-26 ([end dates](https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation/order-status)). Never promise a client checkout changes through theme Liquid code; scope them as checkout UI extensions or the checkout settings Shopify offers, and check the plan first: extensions on the information, shipping and payment steps are available only on Shopify Plus (Checkout UI extensions).

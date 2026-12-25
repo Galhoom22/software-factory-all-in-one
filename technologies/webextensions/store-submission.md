@@ -58,6 +58,6 @@ Official: [Distributing your Safari web extension](https://developer.apple.com/d
 - [ ] Unsigned copies only for documented beta testing with instructions to enable unsigned extensions — not for general users.
 - [ ] Product page / metadata ready; Universal Purchase considered if the same extension spans platforms.
 
-## Intentionally still open
+## Automated checks
 
-- A dedicated **automated extension test harness** pack (Playwright/Puppeteer + store-preview automation) — separate upgrade when a product needs it; not required to close the store-checklist gap.
+- Load and exercise the build with [`test-harness.md`](test-harness.md) before you start a checklist. That harness drives Chromium and Firefox only: for Safari, [load the build in Safari](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension) and walk the critical path by hand, with the containing app when the extension talks to it.

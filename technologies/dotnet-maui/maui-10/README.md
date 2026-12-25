@@ -1,6 +1,6 @@
 # .NET MAUI 10 — version slice
 
-**Release line:** .NET MAUI on **.NET 10** — [What's new](https://learn.microsoft.com/en-us/dotnet/maui/whats-new/dotnet-10?view=net-maui-10.0)  
+**Release line:** .NET MAUI on **.NET 10**, supported until **2027-05-11** ([MAUI policy](https://dotnet.microsoft.com/en-us/platform/support/policy/maui)) — [What's new](https://learn.microsoft.com/en-us/dotnet/maui/whats-new/dotnet-10?view=net-maui-10.0)  
 **Docs:** [Deployment](https://learn.microsoft.com/en-us/dotnet/maui/deployment/?view=net-maui-10.0) · platform publish CLI pages under `view=net-maui-10.0`  
 **Checked:** 2026-12-05
 

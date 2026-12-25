@@ -15,7 +15,7 @@
 1. Test what the user sees and what the client decides (states, locale, contract error handling) — not implementation details (CSS class soup, internal function names).
 2. Prefer unit/component tests; keep E2E to a **short critical list** (typically 3–6 journeys). Coverage % is a signal, not the goal.
 3. Mock the API on every PR (`page.route`, MSW, or stub server). Full-stack smoke is staging/release — never a live sibling API on PR CI.
-4. Accessibility is a gate: `@axe-core/playwright` on critical journeys (no critical/serious). Automated axe does not replace keyboard/manual checks.
+4. Accessibility is a gate: `@axe-core/playwright` on critical journeys (no violation of a rule tagged for the product's WCAG level, whatever its impact, and no critical/serious from the rest). Automated axe does not replace keyboard/manual checks.
 5. Depth follows `software-factory-all-in-one/04-FEATURE_SDLC.md` profiles — never weaken security or a11y for “Lightweight.”
 6. Playwright judgment: planning factory `07-judgment/playwright-e2e.md` (official intro / best practices / CI / a11y distilled).
 
@@ -56,7 +56,7 @@ Suggested layout in the FE repo: `e2e/` (or `tests/e2e/`) + `playwright.config.t
 | Promises | One test holds the whole approved sentence, with its deadline and condition, for each promise about consent, personal data, deletion, refunds and prices, in every language. The words are written out in the test, never read from the app, with the languages next to each other to compare their meaning, and each screen's own test checks that it shows them |
 | Billing UI | Full price + renewal shown before CTA; cancel path reachable; never treat thank-you query params as paid proof |
 | Critical E2E | Short journey list in each supported locale |
-| axe | No critical/serious on those journeys |
+| axe | On those journeys: no violation at the product's WCAG level, no critical/serious from the rest |
 
 ## 5. Per-feature matrix
 

@@ -25,9 +25,9 @@ Do **not** replace store review or [`store-submission.md`](store-submission.md) 
 ## 2. Chromium — Playwright or Puppeteer (load unpacked)
 
 - Build the extension to a **dist directory** (no `key` secrets in CI artifacts).
-- Launch persistent context with `--disable-extensions-except` / `--load-extension` pointing at that directory (Playwright: [Chrome extensions](https://playwright.dev/docs/chrome-extensions); Puppeteer: [extensions guide](https://pptr.dev/guides/chrome-extensions)).
+- Playwright: launch a persistent context with `channel: 'chromium'` and the flags `--disable-extensions-except` and `--load-extension` pointing at that directory; use the bundled Chromium, because Chrome and Edge themselves no longer accept these flags ([Chrome extensions](https://playwright.dev/docs/chrome-extensions)). Puppeteer: pass the directory in the `enableExtensions` launch option ([extensions guide](https://pptr.dev/guides/chrome-extensions)).
 - Resolve the generated extension id when the test needs `chrome-extension://` URLs.
-- Prefer **headed** locally for flaky SW issues; keep CI headed or with the project’s documented flags when headless drops the worker.
+- Prefer **headed** locally for flaky SW issues; in CI the `chromium` channel runs extensions headless.
 - Mock or stub network the extension calls; never hit production with real accounts.
 
 ---

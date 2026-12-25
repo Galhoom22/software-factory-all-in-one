@@ -4,6 +4,39 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [4.8.0] - 2026-12-26
+
+**The router asks what a task means, and fresh eyes read the guides.** Seeded repositories stay green: `--update` does not touch the rulebooks that they copied. What you may take over by hand:
+
+1. **Planning:** copy the section "First step of every task: route it" from `templates/AGENTS.template.md` and `templates/docs/AGENT_START.md` into your `AGENTS.md` and `docs/AGENT_START.md`.
+2. **Implementation repositories:** start their `AGENTS.md` from `templates/implementation/AGENTS.template.md`, or add its first section to the one you have. An agent there sees no rule of the planning repository unless that file names it.
+3. **Scripts that read the output of `route`:** the instruction and "Paths start at" now come before the list of paths.
+
+### Added
+
+- `factory_route_task` and `route` take `work` and `touches`: what kind of work the task is, and whether it touches access, money or people (SF-76). On 65 sensitive tasks that nobody had tuned for, the safeguards were named for 65; by words alone it had been 30. Without the two answers the reply first asks for them, when the words leave them open.
+- `templates/implementation/AGENTS.template.md`: a short rulebook for a frontend or backend repository, which routes every task before anything else.
+- The route gives the real path of the product's own documents, such as `docs/SECURITY.md`, also from another repository of the product.
+- Law tables. Europe: Data Act rules for leaving a cloud service, UK rules on complaints, statistics cookies, pay-later and crypto-assets, marking of generated content. United States: the federal act on renewing subscriptions, total prices for lodging and tickets, automated decisions in California and Colorado, bulk sensitive data, stablecoins. Gulf: the Saudi consumer law of 2026, Oman's e-invoicing, deadlines to appoint a provider in the UAE. India: age 18, three hours for a takedown, registration before the first one-time code. Egypt: the media licence and children on social media.
+
+### Fixed
+
+- Every judgment guide, technology pack, language pack, market pack and business domain that no audit had read was checked against official sources. The corrections that can break a product:
+  - **Fintech:** a customer is identified before the account can move any money, not only above a limit.
+  - **Health:** FHIR in the release that the partner names, usually R4, not simply the newest.
+  - **Logistics:** events are ordered by the sequence number of the session, never by the clock of the device; two tables said the opposite of the text.
+  - **Database:** a new column is filled before the code reads it, and an interrupted concurrent index is found and dropped.
+  - **Secrets:** the old key never comes back after an incident.
+  - **Android:** every signing key fingerprint is registered, three under hybrid signing.
+  - **iOS:** the scene life cycle and a launch screen, without which an app built with the iOS 27 SDK does not start or is refused; also for React Native.
+  - **Laravel for Go and Rust:** a write can run twice after a lost connection since v0.5.0.
+  - **Livewire 4:** `wire:model.live.blur`; the pack named a form that sends nothing.
+  - **.NET MAUI 10:** support ends on 2027-05-11, long before that of .NET 10.
+  - **Accessibility:** no violation at the product's WCAG level, because axe rates some of them only "moderate".
+  - **Arabic:** one isolate around a whole Latin phrase, with its direction set; one around each word turns the phrase around.
+- `07-judgment/change-sizing.md` let ordinary code merge without a second reader. Every code change has a reviewer other than the builder, as the other guides say.
+- `07-judgment/ai-system-design.md` named "tools" as a part of the lethal trifecta. The part is untrusted content.
+
 ## [4.7.0] - 2026-12-25
 
 **The gates see what they passed over.** Seeded repositories stay green: `--update` does not touch the scripts that they copied. When you take the new ones:
@@ -1636,7 +1669,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.7.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.8.0...HEAD
+[4.8.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.8.0
 [4.7.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.7.0
 [4.6.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.6.0
 [4.5.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.5.0

@@ -25,7 +25,7 @@ Prefer on **Kotlin 2.5.x** unless the product ADR pins older.
 | Feature | Notes |
 |---------|-------|
 | **Name-based destructuring** | `(val name, val age) = person` matches by property name, so reordering properties cannot swap values. Use it for data classes. `[val key, val value]` is the explicit positional form for pairs and map entries. The short `val (a, b)` is still positional by default ([Destructuring](https://kotlinlang.org/docs/destructuring-declarations.html)). |
-| **Unused return value checker** | On by default in `check` mode: it warns when the result of a marked function is ignored. Move a mature codebase to `full` with `returnValueCheckerMode`, and use `returnValueCheckerModeForTests` if tests need a softer mode ([Checker](https://kotlinlang.org/docs/unused-return-value-checker.html)). |
+| **Unused return value checker** | On by default in `check` mode: it warns when the result of a marked function is ignored. Move a mature codebase to `full` with `returnValueCheckerMode`, and use `returnValueCheckerModeForTests` if tests need a softer mode; both properties still need `@OptIn(ExperimentalKotlinGradlePluginApi::class)` ([Checker](https://kotlinlang.org/docs/unused-return-value-checker.html)). |
 | **Improved compile-time constants** | No flag needed any more. |
 | **`@IntroducedAt`** | Published libraries: generates the older overloads when you add an optional parameter, so callers compiled against the previous version keep working. |
 | **Kotlin/Wasm** | Production-ready. JavaScript interop, the component model and `@WasmImport` / `@WasmExport` are still evolving. |

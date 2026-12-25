@@ -46,13 +46,14 @@ Defaults for agents writing a **Laravel for Go** application. Every rule cites t
 
 - Order: global, then the `web` or `api` group, then route groups (outer to inner), then route middleware. Global middleware runs before routing, so it cannot read the route, session or user.
 - In production only `APP_URL`'s host and its subdomains are answered; `middleware.TrustHosts{Hosts: …}` **replaces** that list, so include `APP_URL`'s host.
-- Behind a load balancer, list its network in `m.Proxies` so forwarded headers are trusted only from it.
+- Behind a load balancer, list its network in `m.Proxies` (v0.5.0; the unreleased 0.x branch names it `m.TrustedProxies`) so forwarded headers are trusted only from it.
 - Never put `CacheHeaders{Public: true}` on web routes that set cookies.
 - Rate-limit a route with `middleware.ThrottlePerMinute(n)`; over the limit it answers `429`.
 
 ## 7. Database, models and encryption
 
 - Bind values with `?` placeholders; **never interpolate user input into `db.Unprepared`** ([Database](https://laravel.com/go/docs/database)).
+- Since v0.5.0 a query outside a transaction, writes included, is run once more after a lost connection, so one write can land twice. Give every order, payment or similar row a unique reference with a unique index; when the second try hits that index, read the row with the reference, because the first try was saved. An index does not protect a change to an existing row, such as adding 10 to a balance: put it in a transaction, which the framework does not repeat, together with an insert of the operation's own unique reference and its result. Only when that insert fails on that unique index was the change already made: return the stored result, and pass on every other error. ([upgrade notes](https://github.com/laravel/go-framework/blob/v0.5.0/docs/upgrade.md), checked 2026-12-25).
 - `db.In` with an empty slice returns an error without running — check first (same page).
 - Nullable columns are pointer fields; map unusual names with `db:"…"` tags (same page).
 - Unknown column names in the model builder panic; validate user-chosen sort columns against an allow-list, since `WhereRaw` skips that check ([Models](https://laravel.com/go/docs/models)).

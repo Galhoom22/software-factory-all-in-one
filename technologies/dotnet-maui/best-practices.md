@@ -16,7 +16,7 @@ Sources: [Deployment](https://learn.microsoft.com/en-us/dotnet/maui/deployment/?
 
 ## 3. Secrets
 
-- **Do not** put certificate / keystore **passwords** as plain values in the csproj. Pass them on the CLI, or use `env:` / `file:` prefixes for Android signing passwords ([Android publish CLI](https://learn.microsoft.com/en-us/dotnet/maui/android/deployment/publish-cli?view=net-maui-10.0)).
+- **Do not** put certificate / keystore **passwords** as plain values in the csproj. Pass them on the CLI, or use a prefix for the Android signing passwords: for an **AAB** only `file:`, pointing at a secret file outside the repository, because `env:` is not supported with that format; for an APK either works ([Android publish CLI](https://learn.microsoft.com/en-us/dotnet/maui/android/deployment/publish-cli?view=net-maui-10.0)).
 
 ## 4. TFMs
 

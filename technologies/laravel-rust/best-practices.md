@@ -50,6 +50,7 @@ Defaults for agents writing a **Laravel for Rust** application. Every rule cites
 ## 7. Database, models and encryption
 
 - `db::query!("… WHERE id = {id}")` binds variables, blocking SQL injection, but **does not check the SQL against the schema** — misspelled columns fail at runtime ([Database](https://laravel.com/rust/docs/database)).
+- Since v0.5.0 a query outside a transaction, writes included, is run once more after a lost connection, so one write can land twice. Give every order, payment or similar row a unique reference with a unique index; when the second try hits that index, read the row with the reference, because the first try was saved. An index does not protect a change to an existing row, such as adding 10 to a balance: put it in a transaction, which the framework does not repeat, together with an insert of the operation's own unique reference and its result. Only when that insert fails on that unique index was the change already made: return the stored result, and pass on every other error. A cursor is not repeated: handle its error yourself. ([upgrade notes](https://github.com/laravel/rust-framework/blob/v0.5.0/docs/upgrade.md), checked 2026-12-25).
 - An empty `{...list}` spread is an error: check for empty input first (same page).
 - Changing `DB_TIME_PRECISION` after migrations needs a new migration with `.precision(n).change()` (same page).
 - A column named like a generated model method (`query`, `find`, `create`, `update`, `delete`) needs `#[column("…")]` on a renamed field ([Models](https://laravel.com/rust/docs/models)).

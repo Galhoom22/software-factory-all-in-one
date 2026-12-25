@@ -8,7 +8,7 @@ Sources: [releases & support](https://learn.microsoft.com/en-us/dotnet/core/rele
 
 | Stop using | Use instead |
 |------------|-------------|
-| EOL runtimes (.NET 6/7/8/9 after their end dates) | Supported LTS/STS per support page |
+| .NET 9 and older: all out of support, 8 and 9 since 2026-11-10 ([policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)) | `net10.0`, or `net11.0` with an ADR |
 | .NET Framework as default greenfield | Modern .NET (`net10.0`) |
 | Disabling nullable on new projects | `<Nullable>enable</Nullable>` |
 | Non-SDK-style / packages.config for new apps | SDK-style + PackageReference |

@@ -29,7 +29,7 @@ Upstream reading (human only, optional): [ombharatiya/ai-system-design-guide](ht
 | Copy the guide tree into `software-factory-all-in-one/` or the product repo | Forever-generic factory; prices and model names rot |
 | Install LangChain / multi-agent kits as the product constitution | Framework-native first; second stack fights SF-06-style rules |
 | Claim Done on an AI path without golden-set evidence | Same as FEATURE_SDLC: observation over hope |
-| Give an AI job tools + private data + open egress together | “Lethal trifecta” — remove one leg |
+| Give an AI job untrusted content + private data + a way to send data out (a tool, a request, a rendered link or image) together | “Lethal trifecta” — remove one leg |
 | Fine-tune before exhausting prompt / few-shot / retrieval | Premature complexity |
 | Treat “model finished generating” as safe to commit side effects | Termination ≠ admission |
 | Raise tool/write power because the model is “confident” | Practice level follows consequence |

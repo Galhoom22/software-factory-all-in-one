@@ -67,7 +67,7 @@ A capture that fails a gate is fixed, not judged.
 - **Finish:**
   - Verify the changed behavior in a real browser: keyboard and focus, hover and dismissal, zoom and resize, right-to-left, and slow or failed loads.
   - Run the slow checks once on the final version: the full suite and the end-to-end tests.
-  - Restore any change a round rejected that is still present; keep later fixes (reported as unverified below) and leave unrelated work untouched.
+  - Revert any change a round rejected that is still in the tree; keep later fixes (reported as unverified below) and leave unrelated work untouched.
   - Show the owner a before/after change sheet.
   - A visual change made after the last judged round is reported as unverified.
 

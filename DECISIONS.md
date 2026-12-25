@@ -72,6 +72,7 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 | SF-62 | Ideas come in, expression stays original, and a gate proves it | Accepted |
 | SF-63 | Existing code is evidence, not authority, and an audit never fixes | Accepted |
 | SF-64 | Routing is measured in the words people use, and a weak match says so | Accepted |
+| SF-76 | The caller says what a task means; the words only add to it | Accepted |
 | SF-75 | Where a value is refused, the gate names the way that works | Accepted |
 | SF-74 | A template for a tool is proved on the real tool, beside the stand-ins | Accepted |
 | SF-73 | A release is announced once it can be fetched, not once it was accepted | Accepted |
@@ -492,6 +493,17 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** Ship a zero-dependency stdio MCP server at `mcp/server.mjs` with tools `factory_route_task`, `factory_get_guide` and `factory_check_gate`. Config snippets live in harness packs. The server is optional; `ARCHITECTURE.md` remains the text router when MCP is off.
 - **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
 - **Related:** SF-03, SF-27, SF-56, SF-58.
+
+### SF-76 The caller says what a task means; the words only add to it
+
+- **Date:** 2026-12-25
+- **Status:** Accepted; the measurement uses invented tasks and one small model
+- **Context:** The router matched words, and its lists had grown with every audit. Two sets of 130 everyday tasks each, written by somebody who had not seen those lists, showed the limit: of 65 tasks that touch access, money or a person, 4.7.0 named the security and compliance documents for 27 in the first set and 30 in the second. "Let the night porter open any room" is a question of access, and none of its words says so. The next list would have missed the next sentence. A small model that worked on sample applications also skipped the route in a planning repository, and mostly left the documents marked `always` unopened.
+- **Decision:** `factory_route_task` and `route` take two answers that the caller knows and a word list cannot: `work` (what kind of work it is) and `touches` (access, money, people or none). They bring the routes and the matching guide by themselves. What the words find is added, and nothing that the caller says removes a safeguard. When the answers are missing and the words leave them open, the reply begins with that question. The rulebook of a planning repository, and a new one for implementation repositories (`templates/implementation/AGENTS.template.md`), make the route the first step of every task. The reply says what to do before it lists the paths, and gives the real path of the product's own documents.
+- **Proof:** the same small model gave the two answers for all 260 tasks. The safeguards were then named for 64 of 65 and 65 of 65; the second set was never read while the change was made. Of 65 harmless tasks, 10 and 12 also got them (before: 6 and 8), which costs a few pages of reading. In seven sessions on sample applications it routed every task, and opened the security and compliance documents in all six that needed them.
+- **Rejected:** more words (each list fits the tasks it was written from), a model inside the kit (a key, a cost and a network for what the calling model already knows), and refusing to answer without the two values (older clients and people at a shell would get nothing).
+- **Consequences:** ✅ A sentence that nobody foresaw gets its safeguards. ❌ A caller that states `none` wrongly is corrected only by the words, as before.
+- **Related:** SF-57, SF-58, SF-64, SF-70.
 
 ### SF-75 Where a value is refused, the gate names the way that works
 

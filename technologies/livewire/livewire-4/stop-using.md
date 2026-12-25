@@ -18,7 +18,7 @@ Sources: [Upgrade](https://livewire.laravel.com/docs/4.x/upgrading), [Installati
 |---------------|----------------------------|
 | Bare `wire:model` is “live” (v2-era muscle memory) | Deferred by default — use `.live` when needed |
 | `wire:model.defer` as the way to defer | Plain `wire:model` |
-| `wire:model.lazy` | Prefer `wire:model.blur` (per upgrade docs) |
+| Bare `wire:model.blur` or `.change` to update the server (v3 habit) | `wire:model.live.blur` / `wire:model.live.change`: since [4.1](https://github.com/livewire/livewire/releases/tag/v4.1.0) no request is sent without `.live` (4.0 still sent it). `wire:model.lazy` still works as in v3 ([upgrade guide](https://livewire.laravel.com/docs/4.x/upgrading)) |
 
 Always re-check the [upgrade guide](https://livewire.laravel.com/docs/4.x/upgrading) for the full rename/behavior table.
 

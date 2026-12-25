@@ -24,5 +24,5 @@ Re-verify on [laravel.com/go/docs](https://laravel.com/go/docs/installation) bef
 | Cache (stores; `memory` when `CACHE_STORE` is unset) | https://laravel.com/go/docs/cache | 2026-12-11 |
 | `gofmt` (flags; no path means standard input) | https://pkg.go.dev/cmd/gofmt | 2026-12-11 |
 
-**Pinned at check:** docs version **0.x** (beta); upgrade notes ship inside each release as `docs/upgrade.md`; no release number or changelog on the docs pages.  
+**Pinned at check:** docs version **0.x** (beta); upgrade notes ship inside each release as `docs/upgrade.md`. Latest release **v0.5.0** (2026-12-22); read the [changelog](https://github.com/laravel/go-framework/blob/0.x/CHANGELOG.md) before each bump.  
 **Context7 library ID:** not yet verified — resolve on first use and record it here upstream.

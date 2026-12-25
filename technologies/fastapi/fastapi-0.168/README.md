@@ -2,7 +2,7 @@
 
 **Release:** FastAPI **0.168.5** (2026-12-25) — [release notes](https://fastapi.tiangolo.com/release-notes/)  
 **Recent changes:** plain `@contextmanager` / `@asynccontextmanager` functions work as dependencies (0.168.0), `Annotated` dependencies in `dependencies=[...]` lists (0.167.0), lifespan dependencies (0.166.0), configurable form-parsing limits (0.165.0), configurable request-body size limits (0.164.0), **Python 3.10 support dropped** (0.162.6), and the deprecated `**extra` keyword arguments removed from `Path`, `Query`, `Header`, `Cookie`, `Body`, `Form` and `File` — unknown keyword arguments now raise `TypeError`.  
-**Checked:** 2026-12-22
+**Checked:** 2026-12-25
 
 **Coming from 0.165:** the releases up to 0.168.5 list new features and fixes, none marked as breaking. A product still pinned to 0.165 can use this slice except for the rows marked 0.166 or later.
 

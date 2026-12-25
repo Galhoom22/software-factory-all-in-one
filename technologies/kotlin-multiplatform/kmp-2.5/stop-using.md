@@ -16,4 +16,5 @@ Sources: [compatibility guide](https://kotlinlang.org/docs/multiplatform/multipl
 | expect/actual in different packages | Same package on every side |
 | expect classes for simple bridges | Interfaces + expect factories (classes are Beta) |
 | Shared Compose Multiplatform UI without an ADR | Shared logic + native UI |
+| `jvm { withJava() }` (phased out on the `jvm` target) | Plain `jvm()`: its Java source sets exist by default since 2.1.20. Move Java files from `src/main/java` and `src/test/java` to `src/jvmMain/java` and `src/jvmTest/java`, or they are left out ([compatibility guide](https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html)) |
 | Target presets APIs (removed since 2.2) | Target DSL functions (`jvm()`, `iosSimulatorArm64()`, …) |

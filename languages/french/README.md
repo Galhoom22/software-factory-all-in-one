@@ -20,7 +20,7 @@ vous vs tu: same consistency rule as German Sie/du.
 ### Must
 
 - Preserve accents in all UI (é, è, à, ç, …) — never strip for 'simplicity'
-- Narrow no-break space before ; ! ? : and French quotation spacing per locale typography
+- Spacing before punctuation by locale: fr-FR a no-break space before ; ! ? and the colon, in the width the product's style guide sets; fr-CA a no-break space before the colon and none (or a narrow no-break space, U+202F) before ; ! ? ([Quebec language office](https://vitrinelinguistique.oqlf.gouv.qc.ca/22039/la-typographie/espacement/espacement-avant-et-apres-les-signes-de-ponctuation-et-les-symboles), checked 2026-12-25). No-break spaces inside « »
 - Plan for longer strings than English; gender-aware labels where the DESIGN requires them
 - Pick fr-FR vs fr-CA for vocabulary (e.g. courriel vs e-mail) and document it
 
@@ -95,7 +95,7 @@ PDF/DOCX/CSV must preserve Unicode and, when relevant, direction.
 
 ### Common failures
 
-- Missing spaces before ?! in French typography
+- Missing spaces before ? ! in fr-FR, or adding full ones in fr-CA
 - Machine-translated UI that breaks vous/tu
 - fr-FR copy shipped to fr-CA audiences without review
 

@@ -48,7 +48,7 @@ When a line mixes Arabic with English words, paths, or code, many UIs and termin
 
 1. **Display layer, not storage.** Prefer applying direction at render (CSS `dir` / isolation, or ephemeral Unicode isolates when the host only draws plain text). Do **not** bake RLM/RLI/LRI into API payloads, databases, or kit documentation — kit structure gates reject bidi controls in kit files (Trojan Source defense). Product copy in git stays plain Unicode Arabic + Latin.
 2. **Arabic-reading lines:** force RTL for the line (e.g. RLM + an RLI…PDI wrapper, or equivalent CSS), even when the line opens with an English token.
-3. **Isolate Latin / code runs:** wrap each English word, path, or code-like span in an LTR isolate (LRI…PDI or `unicode-bidi: isolate`) so dots, brackets, and numbers stay with the Latin token.
+3. **Isolate Latin / code runs:** wrap each whole Latin phrase, path, or code-like span in one LTR isolate (LRI…PDI, or an element with `dir="ltr"`; `unicode-bidi: isolate` alone keeps the line's RTL direction) so dots, brackets, and numbers stay with it. Never wrap the words of one phrase separately: the phrase then reads backwards.
 4. **Keep markdown / commands clean.** Never inject marks inside fenced or inline code, link URLs, or English-only table cells — operators copy those strings. Keep emphasis delimiters and bracket pairs intact.
 5. **Idempotent.** Strip existing bidi marks before re-applying so a second pass equals the first.
 6. **Judge “Arabic line” by letters, not punctuation.** Arabic commas/question marks alone do not make a line Arabic. In a mostly-Arabic message, any line with an Arabic word may need isolation; a mostly-English message that quotes one Arabic word should stay LTR.
@@ -76,7 +76,7 @@ Pair with technologies packs for the UI framework; locale rules here win for Ara
 
 - Browser default fonts that miss Arabic glyphs
 - Assuming `string.length ===` visual length for truncation (grapheme clusters + combining marks)
-- Dedializing (stripping tashkeel) in the UI when the user entered vocalized text
+- Dediacritizing (stripping tashkeel) in the UI when the user entered vocalized text
 - Client-side "Arabic cleanup" that deletes Latin-1 letters the product still needs (emails, codes)
 
 ### Stack pointer

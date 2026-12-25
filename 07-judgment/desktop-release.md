@@ -15,7 +15,7 @@ Use this before packaging, signing, notarizing or shipping an **Electron** or **
 ## 1. Rules that apply on every platform
 
 1. **Sign every artifact users download** (installer and app binary). Treat unsigned distribution as a prototype only.
-2. **Secrets stay in CI secret stores** — never in the repo, never in chat. Prefer cloud HSM / Azure Artifact Signing (formerly Trusted Signing) / App Store Connect API keys over long-lived exported `.pfx` on disk when the org can.
+2. **Secrets stay in CI secret stores** — never in the repo, never in chat. Prefer cloud HSM / Azure Artifact Signing (formerly Trusted Signing; only organisations in the USA, Canada, the EU and the UK and individuals in the USA and Canada, elsewhere an OV certificate on a cloud HSM: [options](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options)) / App Store Connect API keys over long-lived exported `.pfx` on disk when the org can.
 3. **One publisher identity across releases** so SmartScreen / Gatekeeper reputation can accumulate; rotating certificates without a plan resets trust.
 4. **Auto-update verifies signatures** — ship update feeds only after signed installers verify on a clean machine.
 5. **Test the install path** on a machine that has never seen the cert (VM): warning dialogs, Gatekeeper, SmartScreen, uninstall.
@@ -28,9 +28,9 @@ Official / tooling: [Electron — Code signing](https://www.electronjs.org/docs/
 
 - Obtain a code-signing certificate from a public CA (OV or EV). After mid-2023 industry changes, many CAs issue keys only on hardware tokens / cloud HSM — follow the **issuer’s** current guide; do not assume a software `.pfx` is still available. A certificate issued since 1 March 2026 lives at most 460 days ([CA/Browser Forum](https://cabforum.org/working-groups/code-signing/requirements/), checked 2026-12-24): plan its renewal, and keep the publisher name the same.
 - Sign **every** produced `.exe` / installer (NSIS, MSI, AppX/MSIX as used). Dual SHA-1+SHA-256 is common for broader Windows coverage where the tool supports it; MSI/AppX often SHA-256-only.
-- **SmartScreen:** a new publisher may show warnings until reputation builds; EV no longer guarantees an immediate clean reputation (Microsoft Trusted Root changes — re-check [SmartScreen guidance for developers](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/) / issuer notes). Submit for Microsoft file reputation review when needed.
+- **SmartScreen:** a new publisher may show warnings until reputation builds; EV no longer guarantees an immediate clean reputation (Microsoft Trusted Root changes — re-check [SmartScreen guidance for developers](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation) / issuer notes). There is no review to apply for: reputation grows with downloads of files signed by the same publisher, so plan for warnings in the first weeks, or publish in the Microsoft Store.
 - **Windows 11 Smart App Control** can block unknown unsigned apps even outside the browser download path — unsigned is not a viable production strategy.
-- CI: configure electron-builder `win.sign` / Tauri `bundle.windows` (thumbprint, digest, timestamp URL) or a custom `signCommand` for HSM; never skip timestamping.
+- CI: configure electron-builder (`win.signtoolOptions` or `win.azureSignOptions` in version 26) / Tauri `bundle.windows` (thumbprint, digest, timestamp URL) or a custom `signCommand` for HSM; never skip timestamping.
 
 ---
 
@@ -46,7 +46,7 @@ Official: [Electron — Code signing](https://www.electronjs.org/docs/latest/tut
 
 - Apple Developer Program membership; signing on a Mac (or documented CI with imported identity).
 - **Hardened Runtime** + required entitlements; secure timestamp on the signature.
-- Notarization credentials: App Store Connect API key (`APPLE_API_ISSUER` / `APPLE_API_KEY` / `APPLE_API_KEY_PATH`) or Apple ID + app-specific password — never a normal Apple password in CI.
+- Notarization credentials: App Store Connect API key (Tauri: `APPLE_API_ISSUER`, `APPLE_API_KEY` = key ID, `APPLE_API_KEY_PATH` = `.p8` file; electron-builder: `APPLE_API_ISSUER`, `APPLE_API_KEY_ID` = key ID, `APPLE_API_KEY` = `.p8` file) or Apple ID + app-specific password — never a normal Apple password in CI.
 - Mac App Store path: App Review covers equivalent checks; separate notarization is for **Developer ID** (outside the store).
 - Fail the build if notarization is skipped when shipping outside the store (`notarize: true` / equivalent).
 
@@ -79,7 +79,7 @@ Official: [Tauri — Linux code signing](https://v2.tauri.app/distribute/sign/li
 - [ ] Linux: chosen package format signed or store-reviewed as applicable; public key published if users must verify.
 - [ ] Clean-VM install test (SmartScreen / Gatekeeper / uninstall).
 - [ ] Auto-update path verified with a signed delta or full update.
-- [ ] Crash symbols / dSYLs / breakpad symbols archived privately if the product uses them.
+- [ ] Crash symbols / dSYMs / breakpad symbols archived privately if the product uses them.
 - [ ] No signing secrets in git or build logs.
 
 ---
@@ -91,7 +91,7 @@ Official: [Tauri — Linux code signing](https://v2.tauri.app/distribute/sign/li
 | Shipping unsigned “for now” | Blocked installs, support hell | Sign from first public beta |
 | Skipping macOS notarization | Gatekeeper blocks on Catalina+ | Fail CI without ticket |
 | New cert every release | Reputation never builds | Stable publisher identity |
-| EV assumed to silence SmartScreen forever | Still warned | Reputation + Microsoft review |
+| EV assumed to silence SmartScreen forever | Still warned | Same publisher identity, time and downloads; or the Microsoft Store |
 | AppImage signed but key never published | Users cannot verify | Publish fingerprint over HTTPS |
 | Update feed without signature check | Supply-chain takeover | Verify before apply |
 

@@ -12,7 +12,7 @@ Re-verify on [shopify.dev/docs/storefronts/themes](https://shopify.dev/docs/stor
 | Locales | https://shopify.dev/docs/storefronts/themes/architecture/locales | 2026-12-08 |
 | Liquid `render` tag | https://shopify.dev/docs/api/liquid/tags/render | 2026-12-08 |
 | Liquid `include` tag (deprecated) | https://shopify.dev/docs/api/liquid/tags/include | 2026-12-08 |
-| `checkout.liquid` (unsupported) | https://shopify.dev/docs/storefronts/themes/architecture/layouts/checkout-liquid | 2026-12-08 |
+| Layouts (checkout pages do not use them) | https://shopify.dev/docs/storefronts/themes/architecture/layouts | 2026-12-25 |
 | Version control for themes | https://shopify.dev/docs/storefronts/themes/best-practices/version-control | 2026-12-08 |
 | Sections (static vs JSON-template sections) | https://shopify.dev/docs/storefronts/themes/architecture/sections | 2026-12-08 |
 | Input settings (merchant text, Translate & Adapt) | https://shopify.dev/docs/storefronts/themes/architecture/settings/input-settings | 2026-12-08 |

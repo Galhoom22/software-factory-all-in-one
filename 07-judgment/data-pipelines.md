@@ -32,7 +32,7 @@ Use this when building or changing **batch or ETL** work: scheduled imports, war
 | Versioned schema + compatibility checks in CI | “We’ll fix the column in prod” |
 | DLQ + alert + replay runbook | Swallow errors to keep the job “green” |
 | Partitioned / incremental loads | Full-table rewrite every night without need |
-| Fictional or anonymized fixtures | Production dumps in git or CI caches |
+| Fictional or synthetic fixtures | Production dumps in git or CI caches |
 
 ---
 
@@ -66,7 +66,7 @@ Use this when building or changing **batch or ETL** work: scheduled imports, war
 |------------|--------------|---------|
 | HTTP idempotent methods | https://www.rfc-editor.org/rfc/rfc9110#name-idempotent-methods | 2026-12-05 |
 | OWASP Top Ten | https://owasp.org/www-project-top-ten/ | 2026-12-05 |
-| NIST SP 800-188 (PII minimization) | https://csrc.nist.gov/pubs/sp/800/188/final | 2026-12-05 |
+| NIST SP 800-188 (de-identifying datasets) | https://csrc.nist.gov/pubs/sp/800/188/final | 2026-12-05 |
 
 ## Kit homes
 

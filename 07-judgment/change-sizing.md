@@ -35,11 +35,11 @@ Absorbs (do **not** vendor their ticket tree, installer, or named agents): [BMad
 
 ## Human marks Done
 
-Automated or agent builds stop at **built** (code + checks + local proof). Only a human (or automation the owner explicitly directed) marks tracker/day items **Done** after verifying the outcome. Unattended loops must not invent their own backlog or skip missing decisions — halt and report. Pairs with [`verification-engineering.md`](verification-engineering.md) (author ≠ judge).
+Automated or agent builds stop at **built** (code + checks + local proof). Only a human (or automation the owner explicitly directed) marks tracker/day items **Done** after verifying the outcome. An owner's start cue for the day pipeline is that direction: the agent then closes items itself, after independent review, merge and post-merge verification ([`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md)). Unattended loops must not invent their own backlog or skip missing decisions — halt and report. Pairs with [`verification-engineering.md`](verification-engineering.md) (author ≠ judge).
 
 ## Review depth follows stakes
 
-Default: human code-review bar + risk-matched tests. High-risk / production-impacting changes get independent review (AI PR reviewer or separate session) before merge. Epic/actor completion warrants a short retrospective against original goals ([`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md) lesson capture).
+Every code change: human code-review bar, risk-matched tests, and a reviewer other than the builder (AI PR reviewer or separate session) before merge. High-risk / production-impacting changes get a deeper independent pass ([`adversarial-pr-review.md`](adversarial-pr-review.md)). Epic/actor completion warrants a short retrospective against original goals ([`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md) lesson capture).
 
 ## Goal-blind brownfield recon
 

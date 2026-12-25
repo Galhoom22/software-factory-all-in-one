@@ -1,5 +1,8 @@
 # Copy to: <fe-or-be-repo>/.github/workflows/deploy-production.yml
-# Requires a GitHub Environment named "production" with required reviewers.
+# Requires a GitHub Environment named "production" with required reviewers. In a private repository on GitHub Free, Pro or
+# Team that rule does not exist: everybody with write access can start this workflow, and nobody is asked. Limit who has it,
+# and on Free keep the hook as a repository secret, because environment secrets are missing there too. Source, checked 2026-12-25:
+# https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments
 # Secret: DEPLOY_HOOK_PRODUCTION — never commit the URL.
 # Variable: PRODUCTION_HEALTH_URL — a health endpoint that answers {"status": "ok", "commit": "<sha>"}: "ok" only when the
 # application can serve (its database included), and "commit" the running build's own full commit, set when it was built.

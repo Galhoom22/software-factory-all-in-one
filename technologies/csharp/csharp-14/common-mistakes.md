@@ -30,7 +30,7 @@
 | Mistake | What goes wrong | Fix |
 |---------|-----------------|-----|
 | God `Program.cs` / Service classes | Untestable, unreadable | Small types; host composition root only |
-| Inventing ASP.NET APIs from memory | Wrong middleware/DI shapes | Context7 / official ASP.NET docs when that pack exists |
+| Inventing ASP.NET APIs from memory | Wrong middleware/DI shapes | The [`aspnet-core/`](../../aspnet-core/README.md) pack, then Context7 or the official docs |
 | Pattern-for-show (Factory on 3 lines) | Noise | [`design-patterns.md`](../../../07-judgment/design-patterns.md) |
 | Assuming the product is .NET without an ADR | Wrong stack | Product SRS; this pack is craft, not a silent rewrite |
 

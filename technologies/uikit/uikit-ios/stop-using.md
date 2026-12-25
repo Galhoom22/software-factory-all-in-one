@@ -11,4 +11,5 @@ Sources: [UIHostingController](https://developer.apple.com/documentation/swiftui
 | Embedding a child VC without `addChild` / `didMove(toParent:)` | Full containment sequence |
 | Leaving `translatesAutoresizingMaskIntoConstraints` true on views you constrain | Set it to `false` on those subviews |
 | Hard-coded frames that ignore traits | Anchors + trait updates |
+| A window created in the `AppDelegate`, with no scene manifest | A scene manifest and a `UIWindowSceneDelegate`: required to launch when built with the iOS 27 SDK ([UIKit updates](https://developer.apple.com/documentation/updates/uikit)) |
 | Mixing storyboard and programmatic constraints that conflict | One ownership model per view tree |

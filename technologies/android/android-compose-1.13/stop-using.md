@@ -9,7 +9,7 @@ Sources: [Compose November '26 release](https://developer.android.com/blog/posts
 | Compose Material 2 (`androidx.compose.material`) | Material 3 |
 | Value-based `BasicTextField` / Material 2 `TextField`, `VisualTransformation` | State-based text fields (`TextFieldState`) |
 | `constraintlayout-compose` (ConstraintLayout and MotionLayout in Compose, deprecated) | Compose layouts (`Row`, `Column`, `Box`, custom `Layout`) |
-| `Modifier.onFocusedBoundsChanged` (now has no effect) | Focus APIs that still apply |
+| `Modifier.onFocusedBoundsChanged` (now has no effect) | `Modifier.onFocusChanged` to react to focus; for bounds or scrolling into view, the replacement that [Compose 1.13](https://developer.android.com/blog/posts/jetpack-compose-november-2026-release) names |
 | Overriding `onBackPressed` or handling `KEYCODE_BACK` | Predictive-back APIs; on Android 16 with target 36 the old path is not called |
 | `windowOptOutEdgeToEdgeEnforcement` | Edge-to-edge with insets; the opt-out is disabled for target 36 on Android 16 |
 | Locking orientation or resizability for tablets and foldables | Adaptive layouts; the lock is ignored on 600 dp+ displays for target 36 |

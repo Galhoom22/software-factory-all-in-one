@@ -24,7 +24,7 @@ Source: [Compose performance best practices](https://developer.android.com/devel
 
 - Wrap expensive calculations in `remember` so they do not rerun on every recomposition.
 - Give lazy list items stable **keys** (and content types), so a moved item is moved instead of every item being recomposed.
-- Use `derivedStateOf` only when the input changes more often than the result needs to (for example scroll position → "show button"); combining two states is not a use for it.
+- When the input changes more often than the result needs to (for example scroll position → "show button"), use `computedStateOf` (new in [Compose 1.13](https://developer.android.com/blog/posts/jetpack-compose-november-2026-release)); keep `derivedStateOf` for heavy calculations that need caching, and for every such case on an older Compose. Combining two states needs neither, unless the result changes less often than they do.
 - Defer state reads to the phase that needs them (lambda modifiers such as `offset { }`), and never write to state that was already read in the same composition (backwards writes).
 - Prefer stable, immutable parameter types. Strong skipping is on by default from Kotlin 2.0.20, but allocating new unstable instances on every recomposition still defeats skipping.
 

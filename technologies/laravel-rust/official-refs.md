@@ -21,5 +21,5 @@ Re-verify on [laravel.com/rust/docs](https://laravel.com/rust/docs/installation)
 | Upgrading (version-matched `docs/upgrade.md`, `upgrading-laravel-rust` skill) | https://laravel.com/rust/docs/upgrading | 2026-12-11 |
 | Cargo version requirements (exact `=` pins; 0.x caret ranges) | https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html | 2026-12-11 |
 
-**Pinned at check:** docs version **0.x** (beta); the Cargo package is `laravel-rust`. Upgrade notes ship inside each release as `docs/upgrade.md`; no changelog on the docs pages.  
+**Pinned at check:** docs version **0.x** (beta); the Cargo package is `laravel-rust`. Upgrade notes ship inside each release as `docs/upgrade.md`. Latest release **v0.5.0** (2026-12-22); read the [changelog](https://github.com/laravel/rust-framework/blob/0.x/CHANGELOG.md) before each bump.  
 **Context7 library ID:** not yet verified — resolve on first use and record it here upstream.

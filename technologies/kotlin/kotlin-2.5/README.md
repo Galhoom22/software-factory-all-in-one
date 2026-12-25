@@ -17,7 +17,7 @@
 ## Upgrading from 2.4
 
 1. Move every build machine and CI image to JDK 17+. The compiler reports an error on older JDKs; `-Xallow-pre-17-runtime-jdk` silences it only until 2.5.20.
-2. Bring Gradle to 8.14–9.8.1 and AGP to 8.8.2–9.4.1 first, on the old Kotlin version, and get a green build.
+2. On the old Kotlin version, first move Gradle and AGP into the range that both versions support, and get a green build: from 2.4.20–2.4.21 that is Gradle 8.14–9.7.0 and AGP 8.8.2–9.3.1, from 2.4.0–2.4.10 Gradle 8.14–9.5.0 and AGP 8.8.2–9.1.0 ([version table](https://kotlinlang.org/docs/gradle-configure-project.html)). Go higher (up to 9.8.1 and 9.4.1) only after the Kotlin bump.
 3. Read the compatibility guide against your code. Several 2.4 warnings are errors now (see [`stop-using.md`](stop-using.md)).
 4. Bump Kotlin alone, in its own change, and handle the new unused-result warnings instead of switching the checker off.
 

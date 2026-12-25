@@ -45,7 +45,7 @@
 - CLI (preferred): `npx software-factory-all-in-one@latest init ../your-planning-repo` (SF-56)
 - Update (inside the planning repository): `npx software-factory-all-in-one@latest update --in-place`
 - Doctor (inside the planning repository): `npx software-factory-all-in-one@latest doctor`
-- Which documents to open for a task: `npx software-factory-all-in-one@latest route "add a login page"`
+- Which documents to open for a task: `npx software-factory-all-in-one@latest route 'add a login page' --work=code --touches=access`
 - In Windows PowerShell, type `npx.cmd` where `npx` is refused because "running scripts is disabled"
 - Seed (supported): `node scripts/seed.mjs ../your-planning-repo` (see README / 00-USAGE)
 - Doctor: `node bin/cli.mjs doctor .`

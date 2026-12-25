@@ -102,7 +102,7 @@ const mentionsOne = (hay, needle) => /^[a-z]{2,}[^\W_siuw]s$/.test(needle) && me
 
 /**
  * What makes a change sensitive, whatever guide its other words rank first: who gets in, what someone pays, whose data it is.
- * Each kind brings the guide that knows it, and all of them the "Security- or money-sensitive change" row of ARCHITECTURE.md § 1.
+ * Each kind brings the guide that knows it, and all of them the "Security- or money-sensitive" row of ARCHITECTURE.md § 1.
  */
 const PEOPLE = String.raw`(?:customer|user|patient|employee|member|subscriber|client|candidate|applicant|student|pupil|guest|donor|tenant|resident|driver|contact|lead|visitor|buyer|seller|staff|people|person|child|children|kid|account holder|teacher|parent|teammate|colleague|coworker)(?:'s|s'|s)?`;
 const SENSITIVE = [
@@ -145,6 +145,33 @@ const ALSO_IF = {
   cicd: "it builds, tests or publishes automatically, or puts a version in front of users",
   plan: "it starts a new product",
 };
+
+/**
+ * What a list of words cannot know, the caller says (SF-76): what work the task is, and what goes wrong for somebody when it is done badly.
+ * The words may add to that answer; they never take a safeguard out of it.
+ */
+const WORK = {
+  code: ["an application is added to, changed or repaired, whatever words describe the fault", ["implement"]],
+  text: ["only words that people read are corrected or reworded", []],
+  prototype: ["a screen that exists only as a clickable design or a sketch", ["prototype"]],
+  new_product: ["a whole new product starts", ["plan"]],
+  release: ["something is built, tested, deployed or published, or a server is set up", ["cicd"]],
+  document: ["a paper, a plan, a decision, an estimate or a review", []],
+};
+const TOUCHES = {
+  access: ["who can open, see, change, approve or run something, or gets in: a role, a key, a code, a link, a check, a door, a person who left, anything reachable from outside", "07-judgment/threat-modeling.md"],
+  money: ["an amount that somebody pays, gets, owes or is quoted: a price, tax, discount, fee, wage or balance, what a plan includes, something charged twice or not at all", "07-judgment/payments.md"],
+  people: ["anything about a person: name, contact, picture, place, health, school, work, what they did, bought or wrote; showing, sending, copying, keeping or deleting it, writing to them, or a decision about them", "07-judgment/data-protection.md"],
+  none: ["none of the three, also when the work goes wrong"],
+};
+
+/** The caller's words for one of these lists, as an array or as "access, money". */
+function stated(value, name, known) {
+  const said = (Array.isArray(value) ? value : value === undefined || value === null ? [] : [value]).flatMap((v) => String(v).toLowerCase().split(/[\s,]+/)).filter(Boolean);
+  const unknown = said.filter((v) => !Object.hasOwn(known, v));
+  if (unknown.length) throw new Error(`${name} takes ${Object.keys(known).join(", ")}; got ${unknown.join(", ")}`);
+  return [...new Set(said)];
+}
 
 /** "Leave closed" in ARCHITECTURE.md § 1: a task on one of these routes alone gets none of these files, whatever words it shares with them. */
 const CLOSED = {
@@ -343,23 +370,29 @@ const inTurn = (lists) => Array.from({ length: Math.max(0, ...lists.map((l) => l
 function routeTask(args) {
   if (![args.task_description, args.task].some((words) => typeof words === "string" && words.trim())) return textResult('factory_route_task needs task_description: the task in plain words, such as "add a login page"', true);
   // People type "pls" and "can u" too.
+  const work = stated(args.work, "work", WORK);
+  const touches = stated(args.touches, "touches", TOUCHES);
+  const touched = touches.filter((t) => t !== "none");
   const asked = String(args.task_description || args.task || "").trim().replace(/\b(?:pls|plz)\b/gi, "please").replace(/\b(can|could|would|will) u\b/gi, "$1 you");
   const task = asked.toLowerCase();
   const manifest = loadManifest();
   const prototypeUi = aboutPrototype(task);
-  const context = { stack: String(args.stack || "").toLowerCase(), market: String(args.market || "").toLowerCase(), manifest, inPrototype: prototypeUi };
+  const context = { stack: String(args.stack || "").toLowerCase(), market: String(args.market || "").toLowerCase(), manifest, inPrototype: prototypeUi || work.includes("prototype") };
   const wishes = wishesOf(asked).map((wish) => routeWish(wish, context));
   // What is sensitive only together stays so: "take the list of customers and send it to the printer".
-  const work = wishes.filter((w) => !w.light).map((w) => w.text);
-  if (work.length > 1) {
-    const { routes, guides } = routeWish(work.join(" and "), context);
+  const heavy = wishes.filter((w) => !w.light).map((w) => w.text);
+  if (heavy.length > 1) {
+    const { routes, guides } = routeWish(heavy.join(" and "), context);
     if (routes.includes("sensitive")) wishes.push({ text: "", routes: ["sensitive"], guides: guides.filter((e) => SENSITIVE_GUIDES.includes(e.path)) });
   }
   // The whole implementation day comes before a section of it, which it covers.
-  const routes = [...new Set(wishes.flatMap((w) => w.routes))].sort((a, b) => (b === "implement" && a === "prototype_bug") - (a === "implement" && b === "prototype_bug"));
+  // A text or a paper that shares words with code is no work on the application.
+  const noCode = work.length > 0 && work.every((w) => ["text", "document"].includes(w));
+  const meant = [...work.flatMap((w) => (w === "prototype" && wishes.some((x) => x.routes.includes("prototype_bug")) ? [] : WORK[w][1])), ...(touched.length ? ["sensitive"] : [])];
+  const routes = [...new Set([...meant, ...wishes.flatMap((w) => w.routes).filter((id) => !(noCode && id === "implement"))])].sort((a, b) => (b === "implement" && a === "prototype_bug") - (a === "implement" && b === "prototype_bug"));
 
   const roles = ROLES.filter(([, asks]) => asks.test(task)).slice(0, 2).map(([slug]) => slug);
-  const routine = wishes.every((w) => w.slip) && !roles.length;
+  const routine = wishes.every((w) => w.slip) && !roles.length && !meant.length;
   const matched = !routine && (routes.length > 0 || roles.length > 0 || wishes.some((w) => w.guides[0]?.score >= 4));
   // Behind a clear winner or a route, a guide that shares one chance word only costs the agent attention. A guide the task names stays.
   for (const w of wishes) {
@@ -369,7 +402,8 @@ function routeTask(args) {
     const parts = w.text.toLowerCase().split(/,|\b(?:and|with|plus)\b/);
     w.leaders = w.guides.filter((e) => (e.named && SENSITIVE_GUIDES.includes(e.path)) || parts.some((part) => e === w.guides.find((g) => g.hits.some((t) => mentions(part, t) || mentionsOne(part, t)))));
   }
-  const leaders = new Set(inTurn(wishes.map((w) => w.leaders)));
+  const byMeaning = touched.map((t) => ({ ...(manifest.entries || []).find((e) => e.path === TOUCHES[t][1]), why: [`touches: ${t}`] }));
+  const leaders = new Set([...byMeaning, ...inTurn(wishes.map((w) => w.leaders)).filter((e) => !byMeaning.some((x) => x.path === e.path))]);
   const guides = [...leaders, ...inTurn(wishes.map((w) => w.guides.filter((e) => !leaders.has(e))))];
   const estimates = new Map((manifest.entries || []).map((e) => [e.path, e.token_estimate]));
   // The two general documents cost more than most guides, so only a task without a clear route is sent to them.
@@ -382,7 +416,9 @@ function routeTask(args) {
     if (picked.some((x) => x.path === p && (!x.section || x.section === section))) continue;
     seen.add(p);
     // The estimate is for the whole document, so a route to one section leaves it out.
-    picked.push({ path: p, ...(where && { in: where }), ...(section ? { section } : where ? {} : { token_estimate: estimates.get(p) }), always: matched, why: "ARCHITECTURE.md § 1" });
+    // An agent that works in another repository of the product cannot guess where the planning documents lie.
+    const at = where && path.join(KIT, "..", p);
+    picked.push({ path: p, ...(where && { in: where }), ...(at && fs.existsSync(at) && { at }), ...(section ? { section } : where ? {} : { token_estimate: estimates.get(p) }), always: matched, why: "ARCHITECTURE.md § 1" });
   }
   // The route's own documents never crowd out the subject: "plan and implement Stripe payments" still gets the payment guides.
   const limit = matched ? Math.max(8, picked.length + Math.max(3, leaders.size)) : picked.length + 3; // behind a weak match stand only chance words
@@ -398,15 +434,25 @@ function routeTask(args) {
     .filter(([id]) => !routes.includes(id) && !(prototypeUi && ["prototype", "prototype_bug"].includes(id)))
     .map(([id, when]) => ({ if: prototypeUi && id === "implement" ? "it also changes the product itself, not only its clickable design" : when, read: manifest.routes[id].map(where) }));
 
+  // Without the caller's own answer the words decide alone, and they do not know what a task means: say so first.
+  const open = routine ? [] : [...(touches.length || routes.includes("sensitive") ? [] : ["touches"]), ...(work.length || routes.some((id) => id !== "sensitive") ? [] : ["work"])];
+  const choices = (known) => Object.fromEntries(Object.entries(known).map(([value, [when]]) => [value, when]));
+  const askFirst = open.length && {
+    question: "These words do not settle what the task means, and you know it. Answer this from the task before you read anything, then ask again with your answer.",
+    ...(open.includes("touches") && { touches: choices(TOUCHES) }),
+    ...(open.includes("work") && { work: choices(WORK) }),
+  };
+
   return textResult(
     JSON.stringify(
       {
         protocol: "Load-on-Demand Budget (SF-58)",
         match: routine ? "routine" : matched ? "strong" : "weak",
+        ...(askFirst && { ask_first: askFirst }),
         next: routine
           ? "A small change of a text needs no guide: make it in every language that the text has, and run the checks of the repository it is in. Follow a row of also_if only if it is true of the task."
           : matched
-          ? "Read the paths marked always first (only the section, where one is named; a path marked in product is a file of the product's own repository, not of this kit), then at most 2–3 of the others, the ones that fit the task by meaning; read one section of a long file with factory_get_guide's section argument. Summarize into the product doc before the next step. The match is by words, and you know the meaning: follow every row of also_if that is true of the task."
+          ? `Open every path marked always, all ${picked.filter((p) => p.always).length} of them, before you search the code or write a plan: a plan made without them is a guess. Only the section, where one is named; a path marked in product is a file of the product's own repository, not of this kit. Then at most 2–3 of the others, the ones that fit the task by meaning; read one section of a long file with factory_get_guide's section argument. Summarize into the product doc before the next step. The match is by words, and you know the meaning: follow every row of also_if that is true of the task.`
           : "No guide clearly matches these words, but you know the meaning: first follow every row of also_if that is true of the task. Then read the section \"Router\" of 07-judgment/README.md and choose by meaning (\"Load only what the task needs\" in ARCHITECTURE.md has the routes for whole stages). If no trigger is true, a routine task needs no guide; for a subject the kit does not know, research it on official sources and work it through the same method (\"When the kit has no guide for it\" in ARCHITECTURE.md).",
         paths: picked,
         also_if: alsoIf,
@@ -572,21 +618,25 @@ function checkGate(args) {
   return textResult(`# Gate ${key} — ${file}\n\n${gate.join("\n").trimEnd()}`);
 }
 
+const described = (known) => Object.entries(known).map(([value, [when]]) => `${value}: ${when}.`).join(" ");
+
 // The tools only read files of this kit, so a client need not ask before each call.
 const annotations = { readOnlyHint: true, openWorldHint: false };
 const TOOLS = [
   {
     name: "factory_route_task",
     description:
-      "Return the exact kit file paths for the current step (Load-on-Demand). Pass task_description plus optional stack and market slugs.",
+      "Return the exact kit file paths for the current step (Load-on-Demand). Pass the task in plain words, and say with work and touches what it means: the words alone do not show it. Optional: stack and market slugs.",
     inputSchema: {
       type: "object",
       properties: {
         task_description: { type: "string" },
+        work: { type: "array", items: { type: "string", enum: Object.keys(WORK) }, description: `Every kind of work in the task. ${described(WORK)}` },
+        touches: { type: "array", items: { type: "string", enum: Object.keys(TOUCHES) }, description: `Everything the task touches, also when it goes wrong; judge by meaning, not by words. ${described(TOUCHES)}` },
         stack: { type: "string" },
         market: { type: "string" },
       },
-      required: ["task_description"],
+      required: ["task_description", "work", "touches"],
     },
     annotations,
   },
@@ -620,7 +670,7 @@ const TOOLS = [
 
 const SERVER_INFO = { name: "software-factory-all-in-one", version: KIT_VERSION };
 const INSTRUCTIONS =
-  "Engineering method and guides for AI agents. At the start of a task call factory_route_task with the task in plain words, then open the paths it marks always and at most 2-3 of the others with factory_get_guide. Before you call a stage done, call factory_check_gate. The product's own AGENTS.md and documents win over this kit.";
+  "Engineering method and guides for AI agents. At the start of a task call factory_route_task with the task in plain words and with what it means (work, touches), then open the paths it marks always and at most 2-3 of the others with factory_get_guide. Before you call a stage done, call factory_check_gate. The product's own AGENTS.md and documents win over this kit.";
 const errorReply = (id, code, message, data) => ({ jsonrpc: "2.0", id, error: { code, message, ...(data && { data }) } });
 
 /** A request that carries its own version, as clients send it since 2026-07-28. Nothing is remembered from one to the next. */

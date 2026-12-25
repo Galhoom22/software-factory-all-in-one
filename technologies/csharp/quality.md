@@ -22,7 +22,7 @@ Ponytail still wins on size: smallest **complete** change that meets this bar �
 | Prefer | Avoid |
 |--------|-------|
 | Clear project/assembly boundaries the product already uses | God assemblies mixing UI, I/O, and domain |
-| Framework conventions first (ASP.NET Core / EF / workers when those packs exist) | DIY host, DIY DI container for one service |
+| Framework conventions first (ASP.NET Core / EF / workers) | DIY host, DIY DI container for one service |
 | Nullable + analyzers as the default correctness layer | Ignoring nullable warnings as “noise” |
 | Depend on stable abstractions already in the solution | New interface packages “for later” with one call site |
 

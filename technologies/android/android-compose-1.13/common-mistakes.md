@@ -15,7 +15,7 @@
 |---------|-----------------|-----|
 | Expensive work directly in a composable | Runs on every recomposition | `remember` it, or move it to the ViewModel ([performance best practices](https://developer.android.com/develop/ui/compose/performance/bestpractices)) |
 | Lazy list items without keys | Moving one item recomposes every item | `key = { it.id }` (same page) |
-| `derivedStateOf` to combine two states | Pure overhead | Plain computation; `derivedStateOf` only when the input changes more often than the output ([Side-effects](https://developer.android.com/develop/ui/compose/side-effects)) |
+| `derivedStateOf` to combine two states | Pure overhead | Plain computation; `computedStateOf` when the input changes more often than the output, `derivedStateOf` when the calculation is heavy ([Compose 1.13](https://developer.android.com/blog/posts/jetpack-compose-november-2026-release), [Side-effects](https://developer.android.com/develop/ui/compose/side-effects)) |
 | Reading fast-changing state (scroll) high in the tree | Large parts of the UI recompose every frame | Defer the read with lambda modifiers ([performance best practices](https://developer.android.com/develop/ui/compose/performance/bestpractices)) |
 | Writing to state after reading it in the same composition | Infinite recomposition | Avoid backwards writes (same page) |
 | `remember` for state that must survive rotation or process death | The user loses input | `rememberSaveable` ([State](https://developer.android.com/develop/ui/compose/state)) |

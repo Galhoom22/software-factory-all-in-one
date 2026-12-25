@@ -57,7 +57,9 @@ Commands:
   update [target-dir]   Refresh only the vendored ${KIT_DIR}/ folder (default: the current directory)
   update --in-place     The same, for the repository you are in (without a folder name)
   doctor [target-dir]   Health-check a planning repo or this kit (default: .)
-  route "<task>"        Which kit documents to open for a task, in plain words (for agents)
+  route '<task>'        Which kit documents to open for a task, in plain words (for agents).
+                        Say what it means as well: --work=code|text|prototype|new_product|release|document
+                        and --touches=access|money|people|none, several with a comma, no space
   mcp                   Start the kit's MCP server on stdin/stdout (for agents)
   version               Show the version of this kit
   help                  Show this help
@@ -364,16 +366,29 @@ function refuseArguments(argv, command) {
 function cmdRoute(argv) {
   // After "--" everything is the task, also a word that starts with a dash.
   const split = argv.indexOf("--");
-  const options = (split < 0 ? argv : argv.slice(0, split)).filter((a) => /^-\S*$/.test(a));
-  if (options.length) die(`unknown option ${options.join(", ")}; for a task that starts with a dash: sfaio route -- "<task>"`);
-  const task = argv.filter((_, i) => i !== split).join(" ").trim();
+  const meaning = {};
+  const options = (split < 0 ? argv : argv.slice(0, split)).filter((a) => /^-\S*$|^--(?:work|touches)=/.test(a)).filter((a) => {
+    const [, name, value] = a.match(/^--(work|touches)=\s*(\S.*)$/) ?? [];
+    if (name) meaning[name] = [...(meaning[name] ?? []), value];
+    return !name;
+  });
+  // The shell cuts "--touches=access, people" in two, and "people" would become a word of the task.
+  const cut = Object.keys(meaning).find((name) => meaning[name].some((value) => /,\s*$/.test(value)));
+  if (cut) die(`--${cut} ends in a comma: write its values without a space, for example --touches=access,people`);
+  if (options.some((o) => /^--(?:work|touches)(?:=\s*)?$/.test(o))) die('--work and --touches take their value behind "=": sfaio route "let the porter open a room" --work=code --touches=access');
+  if (options.length) die(`unknown option ${options.join(", ")}; for a task that starts with a dash: sfaio route -- '<task>'`);
+  const task = argv.filter((a, i) => i !== split && !((split < 0 || i < split) && /^--(?:work|touches)=/.test(a))).join(" ").trim();
   if (!task) die('route needs the task in plain words, for example: sfaio route "add a login page"');
-  const call = { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "factory_route_task", arguments: { task_description: task } } };
+  const call = { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "factory_route_task", arguments: { task_description: task, ...meaning } } };
   const r = spawnSync(process.execPath, [path.join(KIT, "mcp", "server.mjs")], { input: `${JSON.stringify(call)}\n`, encoding: "utf8" });
   if (r.status !== 0) die(`the router did not answer: ${r.stderr || r.error?.message}`);
   const { isError, content } = JSON.parse(r.stdout).result;
   if (isError) die(content[0].text);
-  const { match, next, paths, also_if: alsoIf } = JSON.parse(content[0].text);
+  const { match, ask_first: askFirst, next, paths, also_if: alsoIf } = JSON.parse(content[0].text);
+  if (askFirst) {
+    const { question, ...open } = askFirst;
+    console.log(`${question} Add to the same command, several values with a comma and no space between them:\n${Object.entries(open).map(([name, choices]) => `  --${name}=\n${Object.entries(choices).map(([value, when]) => `    ${value}: ${when}`).join("\n")}`).join("\n")}\nWhat the words alone bring:`);
+  }
   // Through npx this kit sits in npm's cache. A repository with the same kit gets the paths of its own copy.
   const own = path.join(process.cwd(), KIT_DIR);
   // Only when every document named here is there as this kit has it; the list alone does not show a lost or changed one.
@@ -381,7 +396,12 @@ function cmdRoute(argv) {
   const same = (f) => isFile(path.join(own, f)) && fingerprint(path.join(own, f)) === fingerprint(path.join(KIT, f));
   const start = named.every(same) ? own : KIT;
   const differs = start === KIT && KIT !== own && fs.existsSync(own) ? `\nThe copy in ${own} is another version or was changed, so these are not its paths; "sfaio doctor" there says what is wrong with it` : "";
-  console.log(`match: ${match}${paths.map((p) => `\n  ${p.path}${p.section ? `  (only the section "${p.section}")` : p.in ? "  (in your product's repository)" : p.token_estimate ? `  (~${p.token_estimate} tokens)` : ""}${p.always ? "  always" : ""}`).join("")}\nalso_if:\n${alsoIf.map((row) => `  if ${row.if}: ${row.read.join(", ")}`).join("\n")}\nPaths start at ${start}${differs}\n${next.replace("factory_get_guide's section argument", "a search for its heading")}`);
+  // The repository that holds the kit is the product: the one you are in, or the planning repository whose kit you called.
+  const products = fs.existsSync(own) ? [process.cwd()] : [path.dirname(KIT), process.cwd()];
+  const inProduct = (p) => products.map((dir) => path.join(dir, p.path)).find(isFile) ?? "in your product's repository";
+  const lines = paths.map((p) => `\n  ${p.path}${p.section ? `  (only the section "${p.section}")` : p.in ? `  (${inProduct(p)})` : p.token_estimate ? `  (~${p.token_estimate} tokens)` : ""}${p.always ? "  always" : ""}`).join("");
+  // What to do comes before the list: an agent that cuts long output, or stops reading, still has it.
+  console.log(`match: ${match}\n${next.replace("factory_get_guide's section argument", "a search for its heading")}\nPaths start at ${start}${differs}${lines}\nalso_if:\n${alsoIf.map((row) => `  if ${row.if}: ${row.read.join(", ")}`).join("\n")}`);
 }
 
 const argv = process.argv.slice(2);

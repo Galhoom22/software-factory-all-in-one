@@ -27,7 +27,7 @@ Use this when **shipping** a reusable library, SDK or shared package to a regist
 
 ## Prefer / avoid
 
-- **Prefer** GitHub Actions / GitLab **Trusted Publishing (OIDC)** for public packages (`id-token: write`, no long-lived publish tokens; npm CLI ≥ 11.5.1).
+- **Prefer** GitHub Actions / GitLab **Trusted Publishing (OIDC)** for public packages (`id-token: write`, no long-lived publish tokens). For npm that takes CLI ≥ 11.5.1 (≥ 11.15.0 for [`npm stage publish`](https://docs.npmjs.com/staged-publishing)), Node ≥ 22.14.0 and a runner hosted by the CI service. A trusted publisher always allows `npm stage publish`; direct `npm publish` is a separate permission that you tick in its settings. npm attaches no provenance to a package built from a private repository ([npm, Trusted publishing](https://docs.npmjs.com/trusted-publishers), checked 2026-12-25).
 - **Avoid** storing write-capable `NPM_TOKEN` in CI when Trusted Publishing is available.
 
 | Prefer | Avoid |

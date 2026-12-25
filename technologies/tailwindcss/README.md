@@ -26,5 +26,5 @@
 
 ## Related
 
-- Next.js pack: add when owner asks (`technologies/nextjs/`)
+- Next.js: [`../nextjs/`](../nextjs/README.md)
 - Frontend day / CI: `08-IMPLEMENTATION-DAY.md`, `09-CI-CD.md`

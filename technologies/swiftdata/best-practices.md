@@ -20,5 +20,5 @@ Sources: [Preserving model data](https://developer.apple.com/documentation/swift
 
 ## 4. Inheritance
 
-- Use inheritance only for a real **is-a** hierarchy you both deep- and shallow-query.
+- Use inheritance only for a real **is-a** hierarchy you both deep- and shallow-query, and only when the deployment target is iOS 26 or later ([inheritance](https://developer.apple.com/documentation/swiftdata/adopting-inheritance-in-swiftdata)); below that, use flat models with an enum or a relationship.
 - **Do not** inherit just to share properties like `name` or dates — prefer protocols or flatter models ([Adopting inheritance](https://developer.apple.com/documentation/swiftdata/adopting-inheritance-in-swiftdata)).

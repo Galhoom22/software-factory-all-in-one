@@ -7,8 +7,8 @@ Sources: [official-refs.md](../official-refs.md) (checked 2026-12-08).
 | Stop using | Use instead | Source |
 |------------|-------------|--------|
 | `{% include %}` | `{% render %}` with parameters | `include` |
-| `checkout.liquid` for any checkout step or the thank-you and order-status pages | Checkout extensions | `checkout.liquid` |
-| Building a Theme Store submission on Dawn or Horizon | The Skeleton theme, or fully original code | Theme Store requirements |
+| `checkout.liquid` for any checkout step or the thank-you and order-status pages | Checkout extensions | Layouts |
+| Building a Theme Store submission on Dawn or Horizon | The Skeleton theme v1.0.0, or fully original code | Theme Store requirements |
 | Subfolders outside the supported theme folders | The supported folders only | Theme architecture |
 | Comments in `templates/*.json`, section-group JSON, `settings_data.json` or locale files | Comments only in `settings_schema.json` and schema tags | Theme architecture |
 | Hard-coded theme text in Liquid | Locale keys for the theme's own strings; settings for merchant content | Locales; Input settings |

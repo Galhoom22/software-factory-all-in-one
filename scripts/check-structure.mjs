@@ -1222,7 +1222,7 @@ function unreachableDocs(root) {
   if (!read(path.join(playbookRoot, "EXCELLENCE.md")).split(/\r?\n/).includes("### Who reads this factory")) {
     fail('EXCELLENCE.md must keep the "### Who reads this factory" section (SF-27)');
   }
-  const entryPoints = ["AGENTS.md", "ARCHITECTURE.md", "README.md", "00-USAGE.md", "templates/AGENTS.template.md"];
+  const entryPoints = ["AGENTS.md", "ARCHITECTURE.md", "README.md", "00-USAGE.md", "templates/AGENTS.template.md", "templates/implementation/AGENTS.template.md"];
   const texts = Object.fromEntries(entryPoints.map((f) => [f, read(path.join(playbookRoot, f))]));
   for (const f of missingReaderLinks(texts)) fail(`${f} must link ${home} — agents land there and must learn they are the kit's reader (SF-27)`);
   if (missingReaderLinks({ ok: `[x](${home})`, bad: "[x](EXCELLENCE.md)" }).join() !== "bad") fail("agent-reader probe self-test failed");

@@ -41,7 +41,7 @@ Open only after [`07-judgment/business-domains.md`](../../07-judgment/business-d
 ## Compliance and security traps
 
 - **Licensing** — holding customer funds, issuing cards or lending usually needs a licence or a licensed partner in each market. Decide the model (own licence, partner bank, payments processor only) before design; it changes the architecture. Blocking question. In the EU, paying later through a third party is credit too, and financial firms owe their regulator a register of technology suppliers ([`markets/europe/`](../../markets/europe/README.md)).
-- **KYC / AML** — customer due diligence before the account can transact above limits, sanctions and politically-exposed-person screening, ongoing transaction monitoring, suspicious-activity reporting through the regulator's channel, and record retention for the period the market's law sets. Follow the FATF risk-based approach as transposed in each market's law.
+- **KYC / AML** — the customer identified and verified before the account can move any money (a lighter or later check below a limit only where the market's law allows it and the licensed partner, if there is one, agrees in writing), sanctions and politically-exposed-person screening, ongoing transaction monitoring, suspicious-activity reporting through the regulator's channel, and record retention for the period the market's law sets. Follow the FATF risk-based approach as transposed in each market's law.
 - **Card data (PCI DSS)** — never store, log or transmit full card numbers or security codes through your own systems; use the processor's hosted fields or tokenisation to reduce card-data scope. The page that embeds them still stays in PCI DSS scope (and must be protected against script tampering), so confirm the applicable requirements with the acquirer or a qualified assessor.
 - **Strong customer authentication** — markets that require it apply it to sign-in and to payment approval; design step-up authentication into the flow, not as a later patch.
 - **Insider risk** — staff tools can move money: separate duties (maker and checker), require approval for manual adjustments, and log every privileged action.
@@ -118,6 +118,7 @@ Open only after [`07-judgment/business-domains.md`](../../07-judgment/business-d
 | Source | Checked |
 |--------|---------|
 | PCI Security Standards Council document library (PCI DSS v4.0.1 current) — https://www.pcisecuritystandards.org/document_library/ | 2026-11-30 |
+| EU anti-money-laundering Directive 2015/849, Articles 11 and 14 — https://eur-lex.europa.eu/eli/dir/2015/849/oj/eng | 2026-12-25 |
 | Domain analysis and subdomain classes — https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis | 2026-11-30 |
 
 Also official, not fetched automatically (the sites refused the check); open them before relying on a detail: the FATF Recommendations (fatf-gafi.org) and ISO 20022 financial messaging (iso20022.org).

@@ -9,7 +9,7 @@
 
 - Writing or reviewing **C# language** code (class libraries, console, workers, ASP.NET Core handlers, MAUI, games — language craft).
 - Choosing modern C# 12–14 defaults vs legacy Framework / pre-nullable patterns.
-- Separating **language** (this pack) from a future **ASP.NET Core / .NET** framework pack when the owner asks for one.
+- Separating **language** (this pack) from the platform and framework packs: [`dotnet/`](../dotnet/README.md), [`aspnet-core/`](../aspnet-core/README.md), [`dotnet-maui/`](../dotnet-maui/README.md).
 
 ## Files
 

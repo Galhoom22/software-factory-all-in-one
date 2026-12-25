@@ -29,6 +29,6 @@
 - Alpine: [`../alpinejs/`](../alpinejs/README.md) (declarative DOM — still needs sound JS)
 - Livewire / Filament: server UI stacks that embed JS/Alpine
 - Tailwind: CSS only — not a JS substitute
-- Next.js: add `technologies/nextjs/` when the owner asks
+- Next.js: [`../nextjs/`](../nextjs/README.md)
 
 ---

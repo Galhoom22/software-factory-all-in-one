@@ -40,7 +40,7 @@ Before claiming an FE E2E slice Done:
 1. Journey list still short and named in TESTING.md?
 2. Locators user-facing; assertions web-first?
 3. API mocked on PRs; no third-party live calls?
-4. axe (critical/serious = 0) on those journeys; wait for UI state before `analyze()`, through the shared helper that re-runs only a `document-title` failure?
+4. axe on those journeys: no violation of a rule tagged for the product's WCAG level, whatever its impact (a zoom-blocking viewport is only "moderate"), and no critical/serious from the rest; wait for UI state before `analyze()`, through the shared helper that re-runs only a `document-title` failure?
 5. CI fails on a flaky pass (`failOnFlakyTests`)?
 6. CI: browser install scoped; report artifact; traces on retry?
 7. Failures debuggable via HTML report / trace — not “red with no evidence”?
