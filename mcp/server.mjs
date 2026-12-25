@@ -106,7 +106,7 @@ const mentionsOne = (hay, needle) => /^[a-z]{2,}[^\W_siuw]s$/.test(needle) && me
  */
 const PEOPLE = String.raw`(?:customer|user|patient|employee|member|subscriber|client|candidate|applicant|student|pupil|guest|donor|tenant|resident|driver|contact|lead|visitor|buyer|seller|staff|people|person|child|children|kid|account holder|teacher|parent|teammate|colleague|coworker)(?:'s|s'|s)?`;
 const SENSITIVE = [
-  ["07-judgment/threat-modeling.md", new RegExp(String.raw`\b(?:hid(?:e|es|ing|den) (?:[\w'-]+ ){1,5}from (?!(?:[\w-]+ ){0,2}(?:pages?|screens?|menus?|headers?|footers?|search|sitemaps?|google|mobile|phones?|views?|navigation|nav|sidebars?|urls?|lists?|tables?|home\w*|dashboards?|sites?|websites?|apps?)\b)|oauth ?2?|oidc|openid|saml|ldap|sso|single sign[- ]on|passkeys?|webauthn|mfa|multi-factor|otps?|one-time (?:codes?|passwords?)|magic links?|jwts?|(?:access|api|bearer|refresh|session) tokens?|auth|authn|authz|authenticat\w*|authori[sz]\w*|(?:sign|log)(?:s|ed|ged|ing|ging)?[- ]?(?:(?:in|up)s?\b(?! (?:sheets?|books?))|ons?\b(?! (?:the|a) )|outs?\b(?! (?:the|a|all|to|every) ))|two[- ](?:step|factor)|2fa|age (?:check|gate|verification)|verify (?:\w+(?:'s?)? ){1,3}(?:age|identity)|(?:private|secret|shareable|sharing|invite) links?|(?:manage|share|link|merge|own) (?:\w+(?:'s?)? ){0,2}accounts?|captcha|remember me|(?:stay|keep (?:me|users?|them|people)) (?:signed|logged) in|secret keys?|private keys?|signing keys?|permissions?|access (?:rights?|levels?|control|requests?)|guest access|(?:ban|suspend|block|deactivat|reactivat|invit|impersonat)\w* (?:an? |the |another |other |new )?(?:${PEOPLE}|friends?|accounts?)|(?:accounts?|profiles?) for (?:(?:our|the|my|all|new|other|every|each) )*(?:${PEOPLE}|minors|teens?|teenagers)|(?:kids'?|children's|child) accounts?|(?:my|your|his|her|their|card|door|security) pins?(?! (?:to|on|board))|pin codes?|(?:private|public|visible|hidden|restricted|read-only) (?:to|from) |(?:hide|show)\w* .* (?:for|from|to) (?:guests?|visitors?|members?|admins?|staff|strangers|anonymous)|(?:account|user) types?|only (?:\w+ ){1,3}(?:can|may|should|could) (?:see|view|read|edit|open|access|delete|remove|change|approve|download|export))\b`)],
+  ["07-judgment/threat-modeling.md", new RegExp(String.raw`\b(?:hid(?:e|es|ing|den) (?:[\w'-]+ ){1,5}from (?!(?:[\w-]+ ){0,2}(?:pages?|screens?|menus?|headers?|footers?|search|sitemaps?|google|mobile|phones?|views?|navigation|nav|sidebars?|urls?|lists?|tables?|home\w*|dashboards?|sites?|websites?|apps?)\b)|oauth ?2?|oidc|openid|saml|ldap|sso|single sign[- ]on|passkeys?|webauthn|mfa|multi-factor|otps?|one-time (?:codes?|passwords?)|magic links?|jwts?|(?:access|api|bearer|refresh|session) tokens?|auth|authn|authz|authenticat\w*|authori[sz]\w*|(?:sign|log)(?:s|ed|ged|ing|ging)?[- ]?(?:(?:in|up)s?\b(?! (?:sheets?|books?))|ons?\b(?! (?:the|a) )|outs?\b(?! (?:the|a|all|to|every) ))|two[- ](?:step|factor)|2fa|age (?:check|gate|verification)|verify (?:\w+(?:'s?)? ){1,3}(?:age|identity)|(?:private|secret|shareable|sharing|invite) links?|(?:manage|share|link|merge|own) (?:\w+(?:'s?)? ){0,2}accounts?|captcha|remember me|(?:stay|keep (?:me|users?|them|people)) (?:signed|logged) in|secret keys?|private keys?|signing keys?|permissions?|access (?:rights?|levels?|control|requests?)|guest access|(?:let|allow|admit) (?:in (?:the |all |any )?(?:${PEOPLE}|strangers|anyone|everyone)|(?:the |all |any |our )?(?:${PEOPLE}|strangers|anyone|everyone|them) (?:back )?in\b(?! \w))|(?:ban|suspend|block|deactivat|reactivat|invit|impersonat)\w* (?:an? |the |another |other |new )?(?:${PEOPLE}|friends?|accounts?)|(?:accounts?|profiles?) for (?:(?:our|the|my|all|new|other|every|each) )*(?:${PEOPLE}|minors|teens?|teenagers)|(?:kids'?|children's|child) accounts?|(?:my|your|his|her|their|card|door|security) pins?(?! (?:to|on|board))|pin codes?|(?:private|public|visible|hidden|restricted|read-only) (?:to|from) |(?:hide|show)\w* .* (?:for|from|to) (?:guests?|visitors?|members?|admins?|staff|strangers|anonymous)|(?:account|user) types?|only (?:\w+ ){1,3}(?:can|may|should|could) (?:see|view|read|edit|open|access|delete|remove|change|approve|download|export))\b`)],
   ["07-judgment/payments.md", /\b(?:payments?|checkout|billing|money|free trials?|(?:multiple|multi|several|different|local|foreign)[- ]?currenc(?:y|ies)|donat\w*|crypto(?:currenc(?:y|ies))?|bitcoin|auctions?|(?:split|pay|settle)\w* (?:the |a |their |my |your )?bills?|(?:affiliate|referral) (?:\w+ )?(?:program(?:me)?s?|rewards?|links?|fees?)|cash(?! flow)|payroll|salar(?:y|ies)|wages?|earnings|payouts?|commissions?|(?:employee|staff|worker|driver|seller) (?:compensation|bonus(?:es)?|pay)|compensation (?:plans?|packages?|changes?)|(?:chang|updat|set|rais|lower|edit|increas|decreas|reduc|calculat|recalculat|comput|round|import|correct|convert|adjust|appl|add|fix|waiv)\w*\b.*\b(?:prices?|pricing|fees?|tax(?:es)?|vat|discounts?|account balances?|wallet balances?|currenc(?:y|ies)|exchange rates?|(?:order|cart|invoice|basket|grand) totals?)|gift cards?|store credit|loyalty points|deposits?|down payments?|instal?lments?|escrow|payouts?|cards? (?:is|was|are|were|gets?|got) (?:declined|refused|rejected|expired)|declined (?:cards?|payments?)|purchases?|receipts?|vouchers?|refunds?|ibans?|bank (?:accounts?|details|transfers?)|card (?:numbers?|details)|(?:wallet|account|outstanding|remaining) balances?|(?:free )?trial (?:period|ends?)|cash on delivery|tipping|tips? (?:options?|jars?|amounts?|(?:for|to) (?:the |a |an )?(?:driver|waiter|staff|courier|seller|creator)s?))\b/],
   ["07-judgment/data-protection.md", new RegExp(String.raw`\b(?:${PEOPLE} (?:personal |private |full |home |email |mailing |contact |billing |shipping |search |browsing |order |purchase |medical |exam |test |first |last )*(?:names?|grades?|results?|e-?mails?|e-?mail addresses|phones?|phone numbers?|address(?:es)?|data|details|records?|lists?|profiles?|locations?|birthdays?|birth dates?|info|information|photos?|documents?|histor(?:y|ies))|(?:grades?|results?|records?|data|details|names?|photos?|address(?:es)?|profiles?|documents?|locations?) of (?:(?:the|their|our|your|my|all|other|every|each) )*${PEOPLE}|(?:e-?mail|home|postal|mailing|street|delivery|billing|shipping|residential|ip) address(?:es)?|(?:phone|mobile|telephone|whatsapp) numbers?|dates? of birth|birth ?da(?:y|te)s?|full names?|(?:my|your|his|her|their|our customers') (?:e-?mails?|address(?:es)?|profiles?|data|accounts?)|(?<!\bon )(?:my|your|his|her|their|our customers') phones?|(?:my|your|his|her|their|our|live|current|precise|exact|gps|real-time) (?:current |live |exact )?locations?|(?:private|direct) messages?|(?:chats?|messages|messaging) (?:between|with) |(?:phone|video|voice) calls?|record\w* (?:\w+ )?(?:calls?|conversations?)|(?:marketing|promotional) (?:e-?mails?|messages?|sms)|newsletters?|cookies? (?:consent|banners?|notices?|polic(?:y|ies)|settings?|tracking)|(?:tracking|session|third-party|login) cookies?|(?:google |web |visitor |user )analytics|chat histor(?:y|ies)|selfies?|personal(?:ly identifiable)? (?:data|details|info|information|records?|files?|documents?)|(?:upload|stor|pars|shar|delet|collect|read)\w*\b.*\b(?:cvs?|resumes?|contracts?(?! tests?)|signatures?|medical \w+|health \w+)|(?:export|import|download|shar|sync|migrat|copy|copi|scrap|collect|stor|track|anonymi[sz]|merg|delet|eras|sell)\w*\b.*\b${PEOPLE}(?! (?:interface|stor(?:y|ies)|guide|manual|experience|settings?|preferences?|components?|librar(?:y|ies)|code|side))|(?:blood|lab|dna|genetic|medical|drug) (?:tests?|results?|records?|reports?|histor(?:y|ies))|prescriptions?|passports?|national ids?|id cards?|social security|ssns?|biometric\w*|(?:face|facial|voice|iris) (?:recognition|scans?|scanning|id|login|unlock)|fingerprints?|gps|geofenc\w*|kyc|geolocation|locations? (?:track|shar)\w*|(?:track|shar|record|follow)\w* (?:the |a |every )?(?:location|whereabouts)s?|hipaa|ccpa)\b`)],
 ];
@@ -127,6 +127,8 @@ const ROLES = [
   ["customer-success", "(?:customer (?:success|support|service)|support) (?:manager|agent|lead|specialist|representative|engineer)"],
   ["finance-legal", "lawyer|legal (?:counsel|advis[eo]r)|accountant|(?:finance|financial) (?:manager|analyst|advis[eo]r)|cfo|(?:finance|financial|legal) director|head of (?:finance|legal)"],
 ].map(([slug, names]) => [slug, new RegExp(String.raw`(?:\b(?:as|like|be|you are|you're|role of|role:|play|playing) ${LEVEL}(?:${names})\b|^\s*(?:${names})\s*[:,–—-] )(?!,? *(?:i|we) (?:want|need|can|could|should|would))`)]);
+
+const SENSITIVE_GUIDES = [...["payments", "payment-gateways", "threat-modeling", "data-protection"].map((slug) => `07-judgment/${slug}.md`), "code-quality/secure-coding/README.md"];
 
 /** Words that every application has a use for. They support a match and never make one: "add search to the orders page" is no SEO task. */
 const EVERYDAY = new Set(("account actions activity again allowed always answers asked based basics batch before behind better build building business category chain change changelog channels check choosing claim clean client clients collection comments company complete content context core country current customer customise data day decision decisions description design designing different domain domains education effects email exist existing extensions fields figures filters first fresh goals growing growth help home https human image images import improvement instructions intake items job jobs language large launch layer lessons level library line listing looks machine manager market measured media message method mobile modern multi network notes one operations order output outside owner package packages page pages paths person personal phone platform practices preparing prevent primary product professionalism project projects property proposal public quality quick reads release remember reply request requests review roles rounds rules running sales screen search selection separate service session settings settle shipping ships show site sites skill skills social software something stage standard start state states steps stock store stores stories studio subscriber success support system systems table tables team template templates text themes things time tool tools travel trigger unclear united upload user users view visual web window works writes writing written wrong").split(" "));
@@ -153,22 +155,73 @@ const CLOSED = {
   cicd: /^0[1-3]-/,
 };
 
-function routeTask(args) {
-  if (![args.task_description, args.task].some((words) => typeof words === "string" && words.trim())) return textResult('factory_route_task needs task_description: the task in plain words, such as "add a login page"', true);
-  // People type "pls" and "can u" too.
-  const task = String(args.task_description || args.task || "").toLowerCase().replace(/\b(?:pls|plz)\b/g, "please").replace(/\b(can|could|would|will) u\b/g, "$1 you");
-  const stack = String(args.stack || "").toLowerCase();
-  const market = String(args.market || "").toLowerCase();
+/** Verbs that open a wish of their own behind "and", "then" or a comma. The second kind are nouns too ("likes and share buttons"), so they need a word such as "the" or "it" behind them. */
+const VERBS = "add|allow|build|configure|connect|convert|correct|create|deploy|develop|enable|encrypt|fix|hide|implement|improve|install|integrate|introduce|launch|let|locali[sz]e|make|migrate|optimi[sz]e|prevent|protect|publish|refactor|remove|rename|repair|resolve|reword|rewrite|send|set ?up|ship|speed up|translate|upgrade|write";
+const NOUN_VERBS = "back|bring|change|charge|check|clean|close|collect|delete|design|draw|edit|estimate|export|give|import|merge|move|open|plan|put|refund|release|replace|review|run|show|start|store|support|sync|take|test|track|turn|update|use";
+const OPENS = String.raw`(?:(?:${VERBS})\b|(?:${NOUN_VERBS})(?= (?:the|a|an|it|its|them|this|that|these|those|all|every|my|our|your|their|new|some|up|to)\b|[.!?]*$))`;
+const NEXT_WISH = new RegExp(String.raw`\s*[;\n]+\s*|(?<=[.!?])\s+|(?:,? (?:and|then|also|plus)|,)(?: (?:and|then|also|please|now|finally|just))* (?=${OPENS})`, "gi");
+const ENDS_IN_VERB = new RegExp(String.raw`(?:^|\s)(?:${VERBS}|${NOUN_VERBS})$`, "i");
+
+/** Quoted words are a text to put somewhere, not a wish: change the headline to "Plan it and build it". */
+const QUOTES = /["“][^"“”]*["”]|(?<!\w)['‘][^'‘’]*['’](?!\w)/g;
+
+/**
+ * The separate wishes of a task, so that one never switches off the route of another: "update the readme and add a search bar" is code too.
+ * "Design and build a page" is one wish, and so is "when somebody signs in, show a banner".
+ */
+function wishesOf(task) {
+  const wishes = [];
+  let from = 0;
+  const quotes = [...task.matchAll(QUOTES)].map((q) => [q.index, q.index + q[0].length]);
+  for (const { 0: joint, index } of task.matchAll(NEXT_WISH)) {
+    if (quotes.some(([start, end]) => index > start && index < end)) continue;
+    const left = task.slice(from, index).trim();
+    if (/^,|^ [a-z]/i.test(joint) && (ENDS_IN_VERB.test(left) || /^(?:when|whenever|if|after|before|once|as|while|until)\b/i.test(left))) continue;
+    if (left) wishes.push(left);
+    from = index + joint.length;
+  }
+  return [...wishes, task.slice(from).trim()].filter(Boolean);
+}
+
+// The small changes of a text that need no guide. Each shape is read to the last word of the wish, and names what holds words that somebody only reads.
+// A name, a value or a setting is not in PLACE, and neither is a word that nobody thought of: the task then gets the usual answer.
+const DETERMINER = "an?|the|our|my|your|this|that|these|those|some|all|any|its|every|each";
+const DET = `(?:(?:${DETERMINER}) ){0,3}`;
+const MODIFIERS = String.raw`(?:(?!(?:${DETERMINER}|and|or|of|in|on|at|for|to|from|which)\b)[\w'’-]+ )`;
+const TEXT = "(?:texts?|wording|copy|labels?|headlines?|(?:sub)?headings?|(?:sub)?titles?|captions?|taglines?|slogans?|placeholders?|tooltips?|greetings?)";
+const PLACE = `(?:${TEXT}|(?:home|landing|web)?pages?|screens?|menus?|menu items?|navbars?|sidebars?|footers?|sections?|paragraphs?|sentences?|tabs?|buttons?|banners?|pop-?ups?|dialogs?|modals?|forms?|cards?|hints?|messages?|notifications?|descriptions?|hero|empty states?|faqs?|articles?|posts?|blog|tutorials?|guides?|readme|docs|documentation|changelog|release notes|comments?|translations?|slides?|apps?|sites?|websites?|(?:welcome|reminder|invitation|thank[- ]you) e-?mails?)`;
+// A header is on a page, or in a request that programs read ("the Content-Length header"), so it counts only with a word that says which.
+const SPOT = `${DET}(?:${MODIFIERS}{0,4}?${PLACE}|(?:(?:page|site|website|app|home|main|top|section|dashboard|e-?mail) ){0,2}headers?)`;
+const SPOTS = `(?: (?:in|on|of|at|for|from|under|above|below|inside|next to) ${SPOT}(?:(?:,| and|, and) ${SPOT}){0,5}){0,3}`;
+const END = "(?: (?:please|thanks|thank you|for me|now|today|asap))*[ .!?]*$";
+const SLIP = "(?:typos?|misspell(?:ings?|ed words?)|spelling|punctuation|grammar)(?: (?:mistakes?|errors?|issues?))?";
+const QUOTED = `(?: ["'“‘][a-z ’'-]+["'”’])?`;
+const ONLY_WORDS = `[a-z"'“”‘’ -]+`;
+const CORRECTION = new RegExp(String.raw`^(?:(?:fix|correct|mend|repair|remove)(?:ing)?|there(?: is|'s| are)) ${DET}(?:(?:few|two|three|\d+|bad|small|little|minor|simple) )*${SLIP}(?:(?:,| and|, and) ${SLIP}){0,3}${QUOTED}${SPOTS}${QUOTED}${END}`);
+// "Change the text on the login page"; the new words may stand behind "to" when they are only words.
+const REWORDING = new RegExp(`^(?:(?:change|update|edit|reword|rewrite|rephrase|shorten|improve|polish|tweak|replace) ${DET}${MODIFIERS}{0,3}?${TEXT}(?! to speech)${SPOTS}|(?:reword|rephrase) ${SPOT}${SPOTS}|rename ${DET}${MODIFIERS}{0,3}?(?:buttons?|links?|tabs?|menus?|menu items?|sections?)${SPOTS}(?= to ))(?:(?: from ${ONLY_WORDS})? to ${ONLY_WORDS})?${END}`);
+const TRANSLATION = new RegExp(`^(?:translate|locali[sz]e) ${SPOT}${SPOTS}(?: (?:in)?to [a-z, ]+)?${END}`);
+/** Texts that bind or protect somebody, or that a program reads: a letter more or less there is no slip of the pen. */
+const BINDING_TEXT = /\b(?:pric(?:es?|ing)|amounts?|fees?|totals?|rates?|tariffs?|privacy|legal|notices?|disclaimers?|warrant(?:y|ies)|licen[cs]es?|agreements?|polic(?:y|ies)|terms|contracts?|consent|cancellation|safety|emergency|dos(?:es?|ages?)|medic\w*|allerg\w*|code(?! comments?)|functions?|variables?|quer(?:y|ies)|config\w*|conditions?|calculations?|rules?|logic|api|endpoints?|columns?|keys?|urls?|routes?|env|tests?|migrations?|class(?:es)?|methods?|commands?|scripts?|https?|json|xml|yaml|csv|docker|kubernetes|git|commit|queue|metrics?|schemas?|selectors?|csp|cors|auth\w*|requests?|responses?|webhooks?|secrets?|tokens?)\b/;
+
+/** The screens of a planning repository, not the design pattern of the same name. */
+const aboutPrototype = (words, task = words.replace(QUOTES, " ")) => /\bproject-ui\b/.test(task) || /\b(?:mock-?ups?|wireframes?|clickable (?:design|demo|screens?|version))\b/.test(task) || (/\bprototypes?\b/.test(task) && !/\b(?:pattern|clon(?:e|es|ing)|objects?|javascript prototype|prototype chain)\b/.test(task));
+/** Work on the product itself, named beside its prototype. */
+const REAL_PART = String.raw`(?:back-?end|front-?end|apis?|endpoints?|servers?|databases?|migrations?|webhooks?|real (?!photos?|images?|names?|data|content|texts?|examples?|looking)\w+|production|implementation)`;
+const onRealProduct = (words) => !/\b(?:project-ui|prototypes?|mock-?ups?|wireframes?|clickable)\b/.test(words) && (/\bimplement/.test(words) || new RegExp(String.raw`\b(?:build|develop|code|create|write|add|fix|repair|set up|connect|integrate|refactor|rewrite|start|update|upgrade|change|replace|remove|migrate|improve|optimi[sz]e)\b.*\b${REAL_PART}\b|^\s*(?:the |our )?${REAL_PART}(?: (?:app|code|product))?\s*$`).test(words));
+
+/** What the words of one wish bring: its routes, and the guides in the order of their score. */
+function routeWish(original, { stack, market, manifest, inPrototype }) {
+  const task = original.toLowerCase();
   // "How to react to an outage" names no technology; "move from React to Vue" does.
   // "Go" is a verb too: it names the language with a capital inside a sentence, after "in", "with" or "using", or before a kind of program.
-  const namesGo = /^\s*go (?:rest|api|grpc|http|cli|web|backend|server|service|microservice|worker|module|package|library|program|code)\b/i.test(String(args.task_description || args.task || "")) || /(?<![.!?:]\s|^)\bGo\b(?! (?:to|back|through|over|live|ahead)\b)|\b(?:in|with|using) go\b(?! to\b)/.test(String(args.task_description || args.task || "").trim());
+  const namesGo = /^\s*go (?:rest|api|grpc|http|cli|web|backend|server|service|microservice|worker|module|package|library|program|code)\b/i.test(original) || /(?<![.!?:]\s|^)\bGo\b(?! (?:to|back|through|over|live|ahead)\b)|\b(?:in|with|using) go\b(?! to\b)/.test(original.trim());
   // A room is booked, cleaned and chatted in; the database of that name comes with Android, or with a capital inside a sentence.
-  const namesRoom = /\b(?:android|kotlin|dao)\b|\broom (?:database|entit(?:y|ies)|migrations?)\b/.test(`${task} ${stack}`) || /[^.!?:\s]\s+Room\b/.test(String(args.task_description || args.task || ""));
+  const namesRoom = /\b(?:android|kotlin|dao)\b|\broom (?:database|entit(?:y|ies)|migrations?)\b/.test(`${task} ${stack}`) || /[^.!?:\s]\s+Room\b/.test(original);
   const hay = `${task} ${stack} ${market}${namesGo ? " golang" : ""}`.replace(/\b(to|we|you|they|can|could|should|must|will) react(?= to\b)/g, "$1").replace(/\bpay(?= (?:down|off|attention)\b)/g, ""); // "pay down technical debt" moves no money
   const concerns = new Set(SENSITIVE.filter(([, asks]) => asks.test(task)).map(([guide]) => guide));
   const words = ` ${hay.replace(/[^a-z0-9]+/g, " ")} `;
   const wholeTask = task.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}+#]+$/gu, "");
-  const manifest = loadManifest();
   const scored = [];
   for (const e of manifest.entries || []) {
     if (e.slug === "android-room" && !namesRoom) continue;
@@ -220,7 +273,7 @@ function routeTask(args) {
       named = true;
       why.push(`market:${market}`);
     }
-    if (score > 0) scored.push({ ...e, score, named, why: [...new Set(why)].slice(0, 6) });
+    if (score > 0) scored.push({ ...e, score, named, hits: why.map((t) => String(t).toLowerCase()), why: [...new Set(why)].slice(0, 6) });
   }
   const isTech = (e) => Number(e.category === "technologies");
   scored.sort((a, b) => b.score - a.score || isTech(b) - isTech(a));
@@ -237,63 +290,87 @@ function routeTask(args) {
   // "Seed the database", "initialize the client" and "requirements.txt" are not the start of a product either.
   const planning = /\b(?:(?:start|begin|continue|do|product|project|business|market) planning|planning (?:to (?:build|create|launch|start)|(?:an?|my|our|the|for) .*(?=\b(?:products?|apps?|applications?|platforms?|saas|websites?|startups?|business|marketplaces?|stores?|shops?|systems?|portals?)\b))|(?<!\b(?:subscription|pricing|price|paid|free|basic|premium|pro|billing|payment|annual|yearly|monthly|current|his|her|their|user'?s?'?) )plan(?:ned)?(?= .*\b(?:products?|apps?|applications?|platforms?|saas|websites?|sites?|startups?|business|marketplaces?|stores?|shops?|systems?|portals?)\b)|(?:write|draw up|draft|gather|collect|review|product|business|project|my)[ -](?:the |our |project[ -])?requirements\b(?!\.txt)|requirements for (?:my|our|the|a) new |(?:start|open|launch|plan|map out) (?:up )?(?:an? |my |our )?(?:new )?(?:online |own )*(?:business|company|startup|shop|store|marketplace)\b(?! (?:page|screen|settings|locator|details))|requirements (?:document|doc|gathering|analysis)|idea for|(?:app|product|startup|business) idea|^(?:i have an? )?(?:new )?idea\s*[:,–—-]\s*(?=\w)|\b(?:i|we) (?:want|would like) to (?:sell|offer|rent out|teach) (?:[\w'-]+ ){1,5}online\b|new (?:app|product|project|startup|website|saas)(?! (?:icons?|logos?|pages?|screens?|features?|buttons?|settings?|versions?|releases?|builds?|names?|titles?|descriptions?|colou?rs?|themes?|photos?|images?|pictures?|filters?|types?|fields?|categor(?:y|ies)|cards?|lists?|templates?|members?|managers?|permissions?|notifications?)\b)|(?:start|begin|create|build|make|scaffold|bootstrap|kick off|set up|generate|spin up) (?:an? |my |our )?(?:(?:new|fresh|greenfield|brand[- ]new) )+(?:(?!(?:pages?|screens?|features?|buttons?|forms?|components?|apis?|endpoints?|tests?|in|on|for|to|of|the|with|from|and|inside|our|this)\b)[\w'.#+-]+ ){1,4}(?:apps?|applications?|products?|projects?|startups?|websites?|sites?|saas|platforms?|marketplaces?|stores?|shops?)\b|(?:product|project|repo|repository) (?:init|initiali[sz]ation)|(?:seed|init|initiali[sz](?:e|ing)|seeding) (?:(?:a|the|our|my|this|new|private|planning) )*(?:product|project|repo|repository|kit|factory))\b/;
   // Going live is CI/CD work too: "ship the release to production", but not "calculate shipping" or "write a press release".
-  const cicd = /\b(?:ci|cd(?! (?:prices?|players?|covers?|collections?|cases?|shops?|stores?|sales|roms?)\b)|cicd|(?:automatic(?:ally)?|nightly) (?:\w+ )?(?:builds?|publish\w*)|builds? every (?:night|day|commit|push)|continuous (?:integration|delivery|deployment)|(?<!data |etl |sales |hiring )pipelines?|deploy(?:s|ed|ing|ment|ments)?|(?<!press )releas(?:e|es|ed|ing)(?! (?:date|year|the (?:hold|funds?|money|payment|deposit|lock|memory|seats?|booking))\b)|(?:go|goes|going) live|to production|github actions?|(?:tests?|checks?|linters?|lint) (?:\w+ )?(?:on|for) every (?:push|commit|pull request|pr)|staging (?:servers?|environments?|sites?)|automat\w* (?:the |our |my )?(?:builds?|releases?|tests?)|(?:put|get|bring|take) (?:\w+ ){1,3}(?:online|live)|roll(?:ing)? ?back (?:to )?(?:the |a |our )?(?:last |previous |old |latest )*(?:versions?|build)|(?:to|on|in) the (?:app|play|google play) store)\b/;
-  // The screens of a planning repository, not the design pattern of the same name.
-  const prototypeUi = /\bproject-ui\b/.test(task) || /\b(?:mock-?ups?|wireframes?|clickable (?:design|demo|screens?|version))\b/.test(task) || /\bprototypes?\b/.test(task) && !/\b(?:pattern|clon(?:e|es|ing)|objects?|javascript prototype|prototype chain)\b/.test(task);
-  // A slip of the pen in a text the reader sees: no route and no guide, whatever subject the text has. A price, a legal text, a name in code or a value people act on (an account, an address, a date, a dose) is more than spelling.
-  const correction = /\b(?:(?:fix|correct|mend|repair|remove)\w* (?:(?:an?|the|some|this|that|these|all|any|few|my|our|two|three|\d+|small|little|minor|simple) )*(?:typos?|misspell\w*|spelling|punctuation|grammar)|there(?: is|'s| are) (?:an? |some )?(?:typos?|spelling mistakes?|misspell\w*))\b/.test(task);
+  const cicd = /\b(?:ci|cd(?! (?:prices?|players?|covers?|collections?|cases?|shops?|stores?|sales|roms?)\b)|cicd|(?:automatic(?:ally)?|nightly) (?:\w+ )?(?:builds?|publish\w*)|builds? every (?:night|day|commit|push)|continuous (?:integration|delivery|deployment)|(?<!data |etl |sales |hiring )pipelines?|deploy(?:s|ed|ing|ment|ments)?|(?<!press )releas(?:e|es|ed|ing)(?! (?:date|year|the (?:hold|funds?|money|payment|deposit|lock|memory|seats?|booking))\b)|(?:go|goes|going) live|publish\w* (?:the |a |our |my )?(?:(?:new|next|latest) )?(?:version|release|build)|to production|github actions?|(?:tests?|checks?|linters?|lint) (?:\w+ )?(?:on|for) every (?:push|commit|pull request|pr)|staging (?:servers?|environments?|sites?)|automat\w* (?:the |our |my )?(?:builds?|releases?|tests?)|(?:put|get|bring|take) (?:\w+ ){1,3}(?:online|live)|roll(?:ing)? ?back (?:to )?(?:the |a |our )?(?:last |previous |old |latest )*(?:versions?|build)|(?:to|on|in) the (?:app|play|google play) store)\b/;
+  const prototypeUi = aboutPrototype(task);
+  const wish = task.trim().replace(/^(?:(?:please|now|next|then|also|so|ok(?:ay)?|hey|hi|hello|(?:can|could|would) (?:you|we)|(?:we|i) (?:need|want|have|would like) (?:you )?to|i'd like (?:you )?to|help me(?: to)?|let'?s|go ahead and)\b,? *)+/, "").replace(/^(?:when|whenever|if|after|before|once|as soon as)\b[^,]*, */, "");
+  // A slip of the pen in a text the reader sees: no route and no guide, whatever subject the text has.
   // Other words in the same place are as small: "change the text on the login page". Words with which somebody buys, agrees or is warned are not, and neither are those that a search engine reads.
-  const rewording = /^(?:please )?(?:change|update|edit|reword|rewrite|rephrase|shorten|improve|polish|tweak|replace) (?:(?:the|our|my|an?|this|that|these|those|some|all|its) )*(?:(?!(?:and|or|of|in|on|for|to|from|that)\b)[\w'-]+ ){0,3}?(?:texts?(?! to speech)|wording|copy(?! to)|labels?|headlines?|(?:sub)?headings?|(?:sub)?titles?|captions?|taglines?|placeholders?|tooltips?|greetings?)(?= (?:on|in|of|at|for|to|from|under|above|below|inside|next|with)\b|[.!?]?$)|^(?:please )?rename (?:the |our |this )?(?:[\w'-]+ ){0,3}?(?:buttons?|links?|tabs?|menus?|menu items?|sections?) to \S/.test(task);
-  const translating = /^(?:please )?(?:translate|locali[sz]e)\b/.test(task);
-  const binding = /\b(?:check ?outs?|pay\w*|buy\w*|orders?|ordering|subscri\w*|purchas\w*|refunds?|billing|trials?|cancel\w*|cookies?|gdpr|opt[- ]?(?:in|out)|unsubscribe|newsletters?|errors?|warnings?|alerts?|medical|health|claims?|guarantees?|delet\w*|security|databases?|tables?|records?|seo|meta|search|google|h[1-6])\b/.test(task);
-  const small =
-    // A second wish in the same breath is work of its own: "fix a typo and deploy".
-    !/(?:\b(?:and|then|also|plus|before|after|while|so)\b|[,;:&+]|[.!?]\s)(?!\s*(?:(?:and|then|also|the|a|an|some|its|other|all|any|bad|wrong) )*(?:typos?|spelling|grammar|punctuation|misspell\w*|headers?|footers?|(?:sub)?titles?|headings?|labels?|texts?|menus?|buttons?|readme|docs)\b)/.test(task)
-    && !/\b(?:prices?|amounts?|fees?|totals?|rates?|privacy|legal|notices?|disclaimers?|warrant(?:y|ies)|licen[cs]es?|agreements?|polic(?:y|ies)|terms|contracts?|consent|code|functions?|variables?|quer(?:y|ies)|config\w*|conditions?|calculations?|rules?|logic|api|endpoints?|columns?|keys?|urls?|routes?|env|tests?|migrations?|class(?:es)?|methods?|commands?|scripts?)\b/.test(task)
-    // A value, and not the place that carries its name ("the account page").
-    && !/\b(?:salar(?:y|ies)|balances?|discounts?|coupons?|tax(?:es)?|vat|invoices?|payouts?|payees?|beneficiar(?:y|ies)|banks?|accounts?|iban|swift|bic|(?:sort|routing) codes?|wallets?|currenc(?:y|ies)|numbers?|figures?|percent\w*|quantit(?:y|ies)|limits?|dates?|deadlines?|expir\w*|opening hours|addresse?s?|domains?|(?:tele)?phone|contact details?|dos(?:e|es|ages?)|units?|allerg\w*|ids?|identifiers?|recipients?|receivers?|senders?|destinations?|instructions?|passwords?|passcodes?|secrets?|tokens?|permissions?|roles?)\b(?! (?:(?!(?:on|in|of|at|for|from)\b)\w+ ){0,2}(?:pages?|screens?|menus?|sections?|settings|tabs?|buttons?|links?|labels?|titles?|headers?|headings?|footers?|forms?|cards?|banners?|popups?|dialogs?|modals?|tooltips?|messages?|hints?|placeholders?|e-?mails?|area)\b)/.test(task);
-  const slip = small && (correction || (rewording && !binding && !scored.some((e) => e.score >= 4 && (e.path === "07-judgment/seo-geo.md" || (e.named && e.category === "technologies")))));
+  const binding = /\b(?:check ?outs?|pay\w*|buy\w*|orders?|ordering|subscri\w*|purchas\w*|refunds?|billing|trials?|free|discounts?|cancel\w*|cookies?|gdpr|opt[- ]?(?:in|out)|unsubscribe|newsletters?|errors?|warnings?|alerts?|medical|health|claims?|guarantee\w*|delet\w*|security|databases?|tables?|records?|seo|meta|search|google|h[1-6])\b/.test(task);
+  const plainText = wish.length <= 200 && !BINDING_TEXT.test(task); // a small change is told in a few words
+  const slip = plainText && (CORRECTION.test(wish) || (REWORDING.test(wish) && !binding && !scored.some((e) => e.score >= 4 && (e.path === "07-judgment/seo-geo.md" || (e.named && isTech(e))))));
   const broken = defect.test(task) || symptom.test(task);
   const prototypeBug = prototypeUi && (broken || /\bfixed\b/.test(task));
   // To size, split or order work is not to do it.
   const sizing = /^(?:please )?(?:estimate|split|break down|prioriti[sz]e|plan)\b|^how long\b/.test(task) && !/\b(?:implement|build|fix|develop|code)\b/.test(task);
   // "Build a prototype and implement the backend" is work in two repositories.
-  const besidePrototype = prototypeUi && task.split(/[,;]|[.!?]\s|\b(?:and|then|also|plus|before|after|while)\b/).some((wish) => !/\b(?:project-ui|prototypes?|mock-?ups?|wireframes?|clickable)\b/.test(wish) && (/\bimplement/.test(wish) || (/\b(?:build|develop|code|create|write|add|fix|set up|connect|refactor|start)\b/.test(wish) && /\b(?:back-?end|front-?end|apis?|endpoints?|servers?|databases?|migrations?|webhooks?|real (?:app|code|product)|production code|implementation)\b/.test(wish))));
+  const besidePrototype = prototypeUi && task.split(/[,;]|[.!?]\s|\b(?:and|then|also|plus|before|after|while)\b/).some(onRealProduct);
+  // "Build a prototype and show it to the client": what names no part of the real product is still about the prototype.
+  const ofPrototype = inPrototype && !prototypeUi && !onRealProduct(task) && !(broken && new RegExp(String.raw`\b${REAL_PART}\b`).test(task));
   if (prototypeUi) routes.push(prototypeBug ? "prototype_bug" : "prototype", ...(besidePrototype ? ["implement"] : []));
-  else if ((day.test(task) && !sizing) || (broken && !noCode.test(task) && !cicd.test(task))) routes.push("implement");
+  else if (ofPrototype) routes.push(...(broken ? ["prototype_bug"] : []));
+  else if ((day.test(task) && !sizing) || (inPrototype && onRealProduct(task)) || (broken && !noCode.test(task) && !cicd.test(task))) routes.push("implement");
   // "I want to build a dog walking app": the thing built is a whole product, and not a part of one that is there already.
   const product = /\b(?:(?:i|we) (?:need|want|would like)|(?:i|we)'d like|(?:want|wants|would like|'d like|need|plan|planning|going|trying|help me|let'?s|how (?:do|can|would) i) (?:to )?(?:build|create|make|develop|launch|start)(?:ing)?|^(?:please )?(?:build|create|make|develop|launch|start)) (?:me |us )?(?:an?|my|our)(?: (?!page|screen|feature|button|form|component|api|test)[\w'#+-]+(?:\.[\w-]+)*){0,4}? (?:apps?|applications?|platforms?|marketplaces?|saas|websites?|web ?shops?|(?<!(?:redux|zustand|vuex|pinia|data|key|value|state|vector|session|feature|object) )stores?|shops?|startups?|games?|portals?|crm|erp)(?= (?:for|that|where|which|with|to|like|called|and|in|from|using)\b|[.,!?:]|$)/.test(task)
     && !/\b(?:in|to|for|of|inside|on) (?:our|the|this|my existing|our existing) (?:\w+ )?(?:app|application|site|website|product|platform|project|codebase|repo|dashboard)\b/.test(task);
   if (!prototypeBug && (planning.test(task) || product)) routes.push("plan");
   if (cicd.test(task)) routes.push("cicd");
   // Money and access are sensitive whatever words the task uses: "add Stripe checkout" as much as "take payments".
-  const sensitiveGuides = [...["payments", "payment-gateways", "threat-modeling", "data-protection"].map((slug) => `07-judgment/${slug}.md`), "code-quality/secure-coding/README.md"];
   // How a thing looks changes no money and no access: "change the color of the checkout button".
   const looks = /^(?:please )?(?:change|make|set|update|adjust|increase|reduce|use|align|cent(?:er|re)|move|round)\b(?=.*\b(?:buttons?|pages?|screens?|forms?|icons?|headers?|footers?|labels?|links?|cards?|banners?|modals?|menus?|titles?|badges?|tabs?|rows?)\b).*(?:\b(?:colou?rs?|fonts?|spacing|paddings?|margins?|borders?|shadows?|sizes?|width|height|bigger|smaller|larger|wider|narrower|bold|rounded|centered|centred|blue|red|green|black|white)\b)|^(?:please )?(?:align|cent(?:er|re)) /.test(task)
     && !/\b(?:and|then|also|when|if|so|before|after|credit|debit|numbers?|store|save|sav(?:es|ing))\b|[,;&]/.test(task);
   // The same words in another language change none of it either: "translate the login page".
-  const translates = translating && small && !binding;
+  const translates = plainText && TRANSLATION.test(wish) && !binding;
   // What it is painted on is a chance word too ("the payment button"): only the guides about looks, and a technology the task names, are left.
   if (translates) scored.splice(0, scored.length, ...scored.filter((e) => /^(?:07-judgment\/languages\.md|languages\/)/.test(e.path) || (e.named && isTech(e))));
   if (looks) scored.splice(0, scored.length, ...scored.filter((e) => /^(?:03-PROTOTYPE\.md|company\/ux-ui-designer\/|templates\/project-ui\/|technologies\/(?:css|tailwindcss)\/)/.test(e.path) || (e.named && isTech(e))));
-  if (!looks && !translates && /\b(?:security|payments?|checkout|billing|refunds?|money|pii|compliance)\b/.test(task) || (!looks && scored.some((e) => e.named && sensitiveGuides.includes(e.path)))) routes.push("sensitive");
+  if (!looks && !translates && /\b(?:security|payments?|checkout|billing|refunds?|money|pii|compliance)\b/.test(task) || (!looks && scored.some((e) => e.named && SENSITIVE_GUIDES.includes(e.path)))) routes.push("sensitive");
 
   // Words find a guide, not meaning. Saying so keeps an agent from reading "no match" as "no guide exists".
   // "Add a refund button" builds something, so the guides for building come along.
-  const wish = task.trim().replace(/^(?:(?:please|now|next|then|also|so|ok(?:ay)?|hey|hi|hello|(?:can|could|would) (?:you|we)|(?:we|i) (?:need|want|have|would like) (?:you )?to|i'd like (?:you )?to|help me(?: to)?|let'?s|go ahead and)\b,? *)+/, "");
   const builds = /^(?:add|set ?up|integrate|connect|build|create|make|enable|support|accept|take|wire|introduce|show|hide|extend|change|replace|remove|let|allow)\b/.test(wish);
   // So does "add a search bar": a part that only an application has.
   const part = /\b(?:apis?|endpoints?|webhooks?|pagination|infinite scroll|search (?:bar|box|page|field|filters?)|filters?|sorting|(?:csv|pdf|excel|xlsx|json) (?:exports?|imports?|files?|reports?|downloads?)|(?:export|import|download|upload|delete|save|share|back|submit) (?:button|page|screen|form|feature)|dark mode|dashboards?|pages?|screens?|forms?|buttons?|modals?|dialogs?|dropdowns?|menus?|tabs?|(?:push |email )?notifications?|file uploads?|caching|rate limit\w*|background jobs?|(?:database|db) (?:tables?|columns?|index(?:es)?)|migrations?|validation|comments? (?:section|feature)|roles?|audit logs?)\b/;
   // "Add a wishlist", "let customers cancel their order": what these verbs add is code, unless it is a paper, a plan or a person.
   const adds = /^(?:add|let(?! (?:me|us)\b)|allow(?! \d)|enable|show(?! (?:me|us|the team|how)\b)|hide|support|introduce)\b/.test(wish)
     && !/\b(?:decisions?|adrs?|risks?|milestones?|lessons?|agents?|skills?|tasks?|tickets?|issues?|boards?|jira|notion|trello|team|meetings?|agendas?|diagrams?|figures?|screenshots?|(?:git|feature|release) branch(?:es)?|commits?|pull requests?|prs?|licen[cs]es?|changelog|roadmap|personas?|stor(?:y|ies)|backlog|sprints?|budgets?|competitors?|markets?|guides?|packs?|slides?|decks?|presentations?|videos?|posts?|articles?|slogans?|brand|colou?rs?|clients?|freelancers?|employees?|colleagues?|developers?|designers?|testers?|engineers?|dependenc(?:y|ies)|packages?|librar(?:y|ies)|tests?|rules?|languages?|countr(?:y|ies))\b/.test(task);
-  if (builds && !looks && !routes.some((id) => id !== "sensitive") && (routes.includes("sensitive") || part.test(task) || adds) && !noCode.test(task)) routes.unshift("implement");
+  if (builds && !looks && !translates && !ofPrototype && !routes.some((id) => id !== "sensitive") && (routes.includes("sensitive") || part.test(task) || adds) && !noCode.test(task)) routes.unshift("implement");
+  return { text: original, routes: slip ? [] : routes, guides: slip ? [] : scored, slip, light: slip || looks || translates };
+}
+
+/** Each list gives its first, then each its second: no wish of a task pushes out the guides of another. */
+const inTurn = (lists) => Array.from({ length: Math.max(0, ...lists.map((l) => l.length)) }, (_, i) => lists.flatMap((l) => l.slice(i, i + 1))).flat();
+
+function routeTask(args) {
+  if (![args.task_description, args.task].some((words) => typeof words === "string" && words.trim())) return textResult('factory_route_task needs task_description: the task in plain words, such as "add a login page"', true);
+  // People type "pls" and "can u" too.
+  const asked = String(args.task_description || args.task || "").trim().replace(/\b(?:pls|plz)\b/gi, "please").replace(/\b(can|could|would|will) u\b/gi, "$1 you");
+  const task = asked.toLowerCase();
+  const manifest = loadManifest();
+  const prototypeUi = aboutPrototype(task);
+  const context = { stack: String(args.stack || "").toLowerCase(), market: String(args.market || "").toLowerCase(), manifest, inPrototype: prototypeUi };
+  const wishes = wishesOf(asked).map((wish) => routeWish(wish, context));
+  // What is sensitive only together stays so: "take the list of customers and send it to the printer".
+  const work = wishes.filter((w) => !w.light).map((w) => w.text);
+  if (work.length > 1) {
+    const { routes, guides } = routeWish(work.join(" and "), context);
+    if (routes.includes("sensitive")) wishes.push({ text: "", routes: ["sensitive"], guides: guides.filter((e) => SENSITIVE_GUIDES.includes(e.path)) });
+  }
+  // The whole implementation day comes before a section of it, which it covers.
+  const routes = [...new Set(wishes.flatMap((w) => w.routes))].sort((a, b) => (b === "implement" && a === "prototype_bug") - (a === "implement" && b === "prototype_bug"));
+
   const roles = ROLES.filter(([, asks]) => asks.test(task)).slice(0, 2).map(([slug]) => slug);
-  const routine = slip && !roles.length;
-  if (routine) routes.length = 0;
-  const matched = !routine && (routes.length > 0 || roles.length > 0 || scored[0]?.score >= 4);
+  const routine = wishes.every((w) => w.slip) && !roles.length;
+  const matched = !routine && (routes.length > 0 || roles.length > 0 || wishes.some((w) => w.guides[0]?.score >= 4));
   // Behind a clear winner or a route, a guide that shares one chance word only costs the agent attention. A guide the task names stays.
-  const floor = matched ? Math.max(4, (scored[0]?.score ?? 0) / 2) : 0;
+  for (const w of wishes) {
+    const floor = matched ? Math.max(4, (w.guides[0]?.score ?? 0) / 2) : 2;
+    w.guides = w.guides.filter((e) => e.named || e.score >= floor);
+    // "Add checkout, an AI chat and table booking": each thing that a wish lists keeps its best guide, and no safeguard is left out for want of room.
+    const parts = w.text.toLowerCase().split(/,|\b(?:and|with|plus)\b/);
+    w.leaders = w.guides.filter((e) => (e.named && SENSITIVE_GUIDES.includes(e.path)) || parts.some((part) => e === w.guides.find((g) => g.hits.some((t) => mentions(part, t) || mentionsOne(part, t)))));
+  }
+  const leaders = new Set(inTurn(wishes.map((w) => w.leaders)));
+  const guides = [...leaders, ...inTurn(wishes.map((w) => w.guides.filter((e) => !leaders.has(e))))];
   const estimates = new Map((manifest.entries || []).map((e) => [e.path, e.token_estimate]));
   // The two general documents cost more than most guides, so only a task without a clear route is sent to them.
   const roleDocs = roles.length ? [...manifest.routes.role, ...roles.flatMap((slug) => [{ path: `company/${slug}/README.md` }, { path: `company/${slug}/playbook.md` }])] : [];
@@ -308,10 +385,10 @@ function routeTask(args) {
     picked.push({ path: p, ...(where && { in: where }), ...(section ? { section } : where ? {} : { token_estimate: estimates.get(p) }), always: matched, why: "ARCHITECTURE.md § 1" });
   }
   // The route's own documents never crowd out the subject: "plan and implement Stripe payments" still gets the payment guides.
-  const limit = matched ? Math.max(8, picked.length + 3) : picked.length + 3; // behind a weak match stand only chance words
-  for (const e of routine ? [] : scored) {
+  const limit = matched ? Math.max(8, picked.length + Math.max(3, leaders.size)) : picked.length + 3; // behind a weak match stand only chance words
+  for (const e of guides) {
     if (picked.length >= limit) break;
-    if (seen.has(e.path) || (routes.length && routes.every((id) => CLOSED[id]?.test(e.path))) || (e.score < Math.max(floor, 2) && !e.named) || (prototypeUi && !/\b(?:design|prototype) pattern\b/.test(task) && e.path === "design-patterns/prototype/README.md") || (!prototypeUi && e.path === "03-PROTOTYPE.md" && !/wireframe|mock-?up|clickable/.test(task))) continue;
+    if (seen.has(e.path) || (routes.length && routes.every((id) => CLOSED[id]?.test(e.path))) || (prototypeUi && !/\b(?:design|prototype) pattern\b/.test(task) && e.path === "design-patterns/prototype/README.md") || (!prototypeUi && e.path === "03-PROTOTYPE.md" && !/wireframe|mock-?up|clickable/.test(task))) continue;
     seen.add(e.path);
     picked.push({ path: e.path, why: e.why.join(", "), token_estimate: e.token_estimate });
   }

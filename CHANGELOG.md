@@ -4,6 +4,20 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [4.2.0] - 2026-12-25
+
+**The router understands a task with several wishes, and no longer calls a risky correction routine.** Nothing changes in a seeded repository: this is about what `factory_route_task` and `route "<task>"` answer.
+
+### Changed
+
+- `mcp/server.mjs` (SF-70): a task is split into its wishes, and each is judged alone. "Update the readme and add a search bar", "fix the search and deploy it" and "translate the login page and add password reset" now bring every route that they need; before, one wish could switch off the route of another. In a task about a prototype, a wish belongs to the prototype unless it names a part of the real product.
+- "Routine: no guide needed" is said only of a few plain shapes, read to their last word ("fix a typo in the footer"). It was said of every correction without a listed word, also of a typo in an authorization header, a redirect link, a cron schedule or a cancellation text.
+
+### Fixed
+
+- In a task that lists several things ("add Stripe checkout, an AI chat bot, Arabic and table booking") the guides of the last ones were left out. Each keeps its best guide now, and a guide about money, access or personal data is never cut for want of room.
+- "Let strangers in" is about access, "publish the new version" is CI/CD work, and "when a customer signs in, show the last order" is a feature to build.
+
 ## [4.1.0] - 2026-12-25
 
 **The API client template is proved, not guessed.** Its generator reads a JSON Schema as the standard does, and the standard's own test suite checks that on every change. Seeded repositories stay green: `--update` does not touch the scripts that an API repository copied. When you take `generate-api-clients.mjs` again, it can refuse a `schema` that the older one took: write out what stands behind a `$ref`, name every field in `properties` where `unevaluatedProperties` stood, with `"additionalProperties": false` beside them (that word does not see the fields inside an `allOf`), and correct a word that it calls unknown. The message names the place and what to write.
@@ -1516,7 +1530,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.1.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.2.0...HEAD
+[4.2.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.2.0
 [4.1.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.1.0
 [4.0.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.0.0
 [3.0.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v3.0.0

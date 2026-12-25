@@ -73,6 +73,7 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 | SF-63 | Existing code is evidence, not authority, and an audit never fixes | Accepted |
 | SF-64 | Routing is measured in the words people use, and a weak match says so | Accepted |
 | SF-69 | A template that reads a standard is proved with the standard's own tests | Accepted |
+| SF-70 | The router judges each wish alone, and says "no guide needed" only of a shape it can read to the end | Accepted |
 | SF-68 | A gate that judges another tool's file accepts a few plain shapes and refuses the rest | Accepted |
 | SF-67 | The owner agrees once before an agent posts on the public factory | Accepted |
 | SF-66 | A handed-over source folder is deleted only when it is proved to be a copy | Accepted |
@@ -486,6 +487,16 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** Ship a zero-dependency stdio MCP server at `mcp/server.mjs` with tools `factory_route_task`, `factory_get_guide` and `factory_check_gate`. Config snippets live in harness packs. The server is optional; `ARCHITECTURE.md` remains the text router when MCP is off.
 - **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
 - **Related:** SF-03, SF-27, SF-56, SF-58.
+
+### SF-70 The router judges each wish alone, and says "no guide needed" only of a shape it can read to the end
+
+- **Date:** 2026-12-25
+- **Status:** Accepted
+- **Context:** `factory_route_task` read a whole task with one set of patterns. In a task with several wishes, a word of one switched off the route of another: "update the readme and add a search bar" brought no implementation day. The answer "routine" (no guide needed) was given to every small correction except a list of dangerous words, so a word that nobody had listed was harmless: a typo in the "authorization header" or the "cron schedule" needed no guide. Four independent audits each found another such word, and each repair added it to the list.
+- **Decision:** The router splits a task into its wishes, judges each alone and joins the routes; what is sensitive only when the wishes are read together stays sensitive. Each thing that a wish lists keeps its best guide, and no guide about money, access or personal data is cut for want of room. "Routine" is the rule of SF-68: a few plain shapes, read to the last word, that name a known holder of text (a page, a label, a message). Every other word leads to the usual answer.
+- **Rejected:** a language model inside the router (a dependency, a cost and data leaving the machine for a tool that has to work offline), and a longer list of dangerous words (the next word is always missing).
+- **Consequences:** ✅ An unknown word costs the agent a little reading, never a safeguard. ❌ A correction told in an unusual way is sent to the general router although it needs no guide.
+- **Related:** SF-58, SF-64, SF-65, SF-68.
 
 ### SF-69 A template that reads a standard is proved with the standard's own tests
 
