@@ -4,6 +4,12 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [4.4.1] - 2026-12-25
+
+### Fixed
+
+- The release page of 4.4.0 stood on GitHub some minutes before npm handed out that version, because npm works on a new version after it has accepted it. `publish-npm.yml` now waits for npm before it makes the page, and `check-seed.mjs` runs that job with npm and GitHub played by stand-ins (SF-73).
+
 ## [4.4.0] - 2026-12-25
 
 **The first ten minutes work without help, and one pushed tag makes a whole release.** Seeded repositories stay green, and nothing has to be done after an update.
@@ -1572,7 +1578,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.4.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.4.1...HEAD
+[4.4.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.4.1
 [4.4.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.4.0
 [4.3.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.3.0
 [4.2.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.2.0

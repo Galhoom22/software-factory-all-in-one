@@ -72,7 +72,8 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 | SF-62 | Ideas come in, expression stays original, and a gate proves it | Accepted |
 | SF-63 | Existing code is evidence, not authority, and an audit never fixes | Accepted |
 | SF-64 | Routing is measured in the words people use, and a weak match says so | Accepted |
-| SF-72 | A pushed tag makes the whole release, and its page comes last | Accepted |
+| SF-73 | A release is announced once it can be fetched, not once it was accepted | Accepted |
+| SF-72 | A pushed tag makes the whole release, and its page comes last | Accepted; SF-73 adds the wait for npm |
 | SF-71 | A secret is refused by the place it stands in, where a scanner cannot recognise it | Accepted |
 | SF-69 | A template that reads a standard is proved with the standard's own tests | Accepted |
 | SF-70 | The router judges each wish alone, and says "no guide needed" only of a shape it can read to the end | Accepted |
@@ -490,10 +491,20 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
 - **Related:** SF-03, SF-27, SF-56, SF-58.
 
-### SF-72 A pushed tag makes the whole release, and its page comes last
+### SF-73 A release is announced once it can be fetched, not once it was accepted
 
 - **Date:** 2026-12-25
 - **Status:** Accepted
+- **Context:** 4.4.0 was the first release made the way of SF-72. npm accepted the version, and the release page was up nine seconds later, but npm works on a new version for some minutes before it hands it out. In that time the page announced something that nobody could install.
+- **Decision:** The job `release-page` first asks npm for the version, as a user's computer would, for up to 20 minutes, and makes no page without that answer. `check-seed.mjs` runs the job in a real shell with stand-ins for npm and GitHub.
+- **Rejected:** a fixed pause (too short on a slow day, wasted on a fast one).
+- **Consequences:** ✅ What SF-72 promises is true. ❌ A release takes some minutes longer, and when npm needs more than 20, someone has to press "Re-run failed jobs".
+- **Related:** SF-59, SF-72.
+
+### SF-72 A pushed tag makes the whole release, and its page comes last
+
+- **Date:** 2026-12-25
+- **Status:** Accepted; SF-73 adds the wait for npm
 - **Context:** A release has two public halves, the npm version and the release page with its notes. The page was made by hand. In one documented way it came first and announced a version that npm did not have yet, and that it would never have if a gate then failed. In the other way it came last, and an independent audit found that it could simply be forgotten.
 - **Decision:** The only step by hand is the tag. `publish-npm.yml` then runs `verify` (every gate, and the notes from `CHANGELOG.md`), `publish` (npm) and `release-page` (GitHub), each after the one before. Missing notes stop it before npm. Each right sits in one job: `id-token: write` in `publish`, `contents: write` in `release-page`, and neither runs a script of the kit. `check-structure.mjs` holds all of this in place.
 - **Rejected:** publishing when a release page is created (the page would still come first), and one job that does everything (the npm identity and the right to write to the repository would sit beside the kit's scripts).

@@ -1401,7 +1401,7 @@ function unreachableDocs(root) {
   // SF-72: one tag makes the whole release, its page comes after npm, and no job holds both rights or runs the kit with one.
   const jobs = new Map(publish.replaceAll("\r\n", "\n").split("\njobs:\n")[1].split(/\n(?=  [\w-]+:\n)/).map((text) => [text.match(/^  ([\w-]+):$/m)?.[1], text]));
   const [npmJob, pageJob] = [jobs.get("publish") ?? "", jobs.get("release-page") ?? ""];
-  if (!/^    needs: \[verify, publish\]$/m.test(pageJob) || !pageJob.includes('gh release create "$TAG" --verify-tag')) fail("publish-npm.yml must make the release page in its job release-page, after the job publish (SF-72)");
+  if (!/^    needs: \[verify, publish\]$/m.test(pageJob) || !pageJob.includes('gh release create "$TAG" --verify-tag') || !/npm view [^]*exit 1\n[^]*gh release create/.test(pageJob)) fail("publish-npm.yml must make the release page in its job release-page, after the job publish and once npm hands out the version (SF-72, SF-73)");
   for (const [name, text] of jobs) {
     if (/id-token: write/.test(text) !== (name === "publish") || /contents: write/.test(text) !== (name === "release-page")) fail(`publish-npm.yml: only publish may hold id-token: write, and only release-page contents: write (see ${name})`);
   }

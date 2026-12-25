@@ -95,10 +95,25 @@ jobs:
   release-page:
     needs: [verify, publish]
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 25
     permissions:
       contents: write # the release page
     steps:
+      # npm takes a new version in and then works on it for some minutes before anyone can install it.
+      - name: Wait until npm hands out this version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          for _ in $(seq 60); do
+            if [ "$(npm view "software-factory-all-in-one@${TAG#v}" version --prefer-online 2> /dev/null)" = "${TAG#v}" ]; then
+              echo "npm has ${TAG#v}"
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "::error::npm does not hand out ${TAG#v} after 20 minutes. Once it does, use \"Re-run failed jobs\""
+          exit 1
+
       - name: Make the release page on GitHub, unless there is one
         env:
           GH_TOKEN: ${{ github.token }}

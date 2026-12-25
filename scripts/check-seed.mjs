@@ -234,8 +234,9 @@ function shellScenarios(dir) {
   const calls = path.join(dir, "calls.txt");
   fs.mkdirSync(bin, { recursive: true });
   const tool = (name, body) => fs.writeFileSync(path.join(bin, name), `#!/bin/sh\n${body}\n`, { mode: 0o755 });
-  tool("gh", 'case "$2" in */commits/main) echo "$HEAD_SHA" ;; */runs?head_sha=*) echo "$GREEN_RUNS" ;; *) exit 9 ;; esac');
+  tool("gh", 'case "$2" in view) [ -n "$PAGE" ] ;; create) echo "$*" >> "$CALLS"; cat >> "$CALLS" ;; */commits/main) echo "$HEAD_SHA" ;; */runs?head_sha=*) echo "$GREEN_RUNS" ;; *) exit 9 ;; esac');
   tool("curl", 'case "$*" in *POST*) echo "$*" >> "$CALLS" ;; *) printf "%s\\n%s" "$HEALTH" "${CODE:-200}" ;; esac');
+  tool("npm", 'echo asked >> "$CALLS.npm"; [ "$2" = software-factory-all-in-one@1.2.3 ] && [ "$(wc -l < "$CALLS.npm")" -gt "$NPM_LATE" ] && echo "$ON_NPM"');
   tool("composer", 'echo "${COMPOSER_VENDOR_DIR:-$(pwd -P)/vendor}"');
   tool("sleep", "exit 0");
   tool("docker-php-entrypoint", 'echo "started $*"');
@@ -264,6 +265,16 @@ function shellScenarios(dir) {
       check(`I: ${file} does not call it deployed: ${why}`, fact(!deploy(file, { HEALTH }).ok, HEALTH));
     }
     for (const CODE of ["302", "404", "500"]) check(`I: ${file} does not call it deployed: the right answer with HTTP ${CODE}`, fact(!deploy(file, { CODE }).ok, CODE));
+  }
+
+  // The kit's own release page: only for a version that npm hands out, only with notes, and never twice (SF-72, SF-73).
+  const pageJob = fs.readFileSync(path.join(KIT, ".github", "workflows", "publish-npm.yml"), "utf8").replace(/\r\n/g, "\n").split("\n  release-page:\n")[1];
+  const pageSteps = [...pageJob.matchAll(/^( *)run: \|\n((?:\1 +.*\n|\n)+)/gm)].map((m) => m[2].replace("seq 60", "seq 3"));
+  for (const [why, env, made] of [["npm has the version", {}, true], ["npm has it when asked for the third time", { NPM_LATE: "2" }, true], ["npm does not know it yet", { ON_NPM: "" }, false], ["npm answers with another version", { ON_NPM: "1.2.2" }, false], ["the notes did not arrive", { NOTES: "" }, false], ["there is a page already", { PAGE: "yes" }, false]]) {
+    for (const file of [calls, `${calls}.npm`]) fs.rmSync(file, { force: true });
+    const ok = pageSteps.every((script) => sh(["-e", "-c", script], dir, { TAG: "v1.2.3", ON_NPM: "1.2.3", NPM_LATE: "0", NOTES: "What is new", PAGE: "", ...env }).status === 0);
+    const called = fs.existsSync(calls) ? fs.readFileSync(calls, "utf8") : "";
+    check(`I: publish-npm.yml ${made ? "makes" : "makes no"} release page: ${why}`, fact(pageSteps.length === 2 && ok === (made || Boolean(env.PAGE)) && (made ? /release create v1\.2\.3 --verify-tag[^]*What is new/.test(called) : !called), `${ok} ${called}`));
   }
 
   const app = path.join(dir, "app");
