@@ -152,7 +152,7 @@ jobs:
         run: docker build -f docker/Dockerfile -t app:ci .
 
       # Copy software-factory-all-in-one/templates/implementation/docker/ to docker/: no baked .env/tests/dev deps,
-      # `composer check-platform-reqs --no-dev`, the program you name in probe= as the runtime user, and no
+      # `composer check-platform-reqs --no-dev` and no polyfill for an extension, the program you name in probe= as the runtime user, and no
       # start on packages from another lock file.
       - name: Image smoke
         if: hashFiles('docker/Dockerfile') != ''

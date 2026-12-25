@@ -32,7 +32,7 @@
 - [ ] Both developers can start the local stack from the implementation repos
 - [ ] Production deploy docs still match the accepted hosting decision
 - [ ] Compose API process keeps service-name DB host under HTTP (Laravel: `--no-reload` or equivalent)
-- [ ] CI builds the image and its smoke proves: no `.env`/tests/dev dependencies inside, every locked platform requirement present (PHP: `composer check-platform-reqs --no-dev`), and the riskiest runtime binary works as the runtime user
+- [ ] CI builds the image and its smoke proves: no `.env`/tests/dev dependencies inside, every locked platform requirement present (PHP: `composer check-platform-reqs --no-dev`, and no polyfill in place of an extension), and the riskiest runtime binary works as the runtime user
 - [ ] CI scans every layer, the variables and the build arguments of the image for secrets (`docker/scan-image.sh`)
 - [ ] When Compose mounts the code: the application refuses to start on packages from another lock file. The image smoke proves the check itself; each Compose service that runs the application must also keep the image's entrypoint, so try one start of each on an old package volume
 - [ ] A teammate with no host runtime can follow the documented commands from a clean clone

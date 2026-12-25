@@ -25,6 +25,7 @@ for blob in "$work"/image/blobs/sha256/*; do
   # A layer that cannot be opened (another compression) must not count as clean.
   tar -tf - < "$part" > "$part.names" 2> /dev/null || { echo "scan-image: a layer cannot be read: $(basename "$blob")" >&2; exit 1; }
   mv "$part" "$part.tar"
+  mv "$part.names" "$part.tar.names"
   layers=$((layers + 1))
 done
 [ "$layers" -gt 0 ] || { echo "scan-image: no layer found; is this what \"docker save\" writes?" >&2; exit 1; }
@@ -43,17 +44,33 @@ if [ -n "$secrets" ]; then
 fi
 
 # Variables and build arguments by name as well, for the same reason, and an address with a password in it. The commands
-# of a RUN are left to the scanner. Only the name is shown.
-name='[A-Z0-9_]*(TOKEN|SECRET|PASSWORD|PASSWD|PASSPHRASE|CREDENTIALS?|(API|ACCESS|PRIVATE|SECRET|SIGNING|ENCRYPTION|APP|LICENSE)_?KEY|SECRET_KEY_BASE)'
-variables=$(cat "$work"/parts/*.json | sed -E 's@"/bin/sh -c #\(nop\) +@"@g; s/\\\\//g; s/\\"//g; s# /[a-z/]*sh [^"]*"#"#g' \
+# of a RUN are left to the scanner. Only the name is shown. PROXY_PASS with an address is a setting of nginx.
+name='[A-Z0-9_]*(TOKEN|SECRET|PASSWORD|PASSWD|PASSPHRASE|CREDENTIALS?|(API|ACCESS|PRIVATE|SECRET|SIGNING|ENCRYPTION|APP|LICENSE)_?KEY|SECRET_KEY_BASE|_PASS|_PWD)'
+variables=$(cat "$work"/parts/*.json | sed -E 's@"/bin/sh -c #\(nop\) +@"@g; s/\\\\//g; s/\\"//g; s/(PROXY_PASS)=(https?:)/\1_=\2/g; s# /[a-z/]*sh [^"]*"#"#g' \
   | grep -oiE "\"$name=[^\"]|\"((ENV|ARG) ([^\"]* )?|(RUN )?\|[0-9]+ ([^\"]* )?)?($name=[^\" ]|[A-Z0-9_]+=[a-z][a-z0-9+.-]*://[^/:@\" ]*:[^/@\" ]+@)" \
-  | sed -E 's/^"?(.* )?([A-Za-z0-9_]+)=.*$/\2/' | sort -u || true)
+  | sed -E 's/^"?(.* )?([A-Za-z0-9_]+)=.*$/\2/; s/^PROXY_PASS_$/PROXY_PASS/' | sort -u || true)
 if [ -n "$variables" ]; then
   echo "scan-image: these variables or build arguments hold a value that everyone who pulls the image can read: $variables" >&2
   exit 1
 fi
 
-# By content. GPG_KEYS is how the official PHP and Python images name the public keys of their releases.
+# gitleaks opens an archive by the ending of its name and passes over any other without a word. So the same archives are put
+# beside the layer once more, under an ending that it knows. An archive inside one of these needs an ending of its own that
+# it knows. The end of this script names those that stayed closed, but for the libraries in a JAR or a WAR. An archive whose
+# name does not say what it is stays closed as well.
+renamed='s/\.(jar|war|ear|aar|apk|aab|ipa|whl|egg|nupkg)$/&.zip/I; s/\.tgz$/&.tar.gz/I; s/\.(tbz2?|tb2)$/&.tar.bz2/I; s/\.txz$/&.tar.xz/I'
+for layer in "$work"/parts/*.tar; do
+  grep -Ei '\.(jar|war|ear|aar|apk|aab|ipa|whl|egg|nupkg|tgz|tbz2?|tb2|txz)$' "$layer.names" 2> /dev/null | grep -Ev "^(\./)?($system|$packages)" > "$work/archives" || continue
+  mkdir "$work/open"
+  # The names come from the image: without --verbatim-files-from, tar would take one like "--to-command=….jar" for an option.
+  tar -xf "$layer" -C "$work/open" --verbatim-files-from -T "$work/archives" || { echo "scan-image: the archives of a layer cannot be read: $(basename "$layer" .tar)" >&2; exit 1; }
+  find "$work/open" -type f | while IFS= read -r file; do chmod u+r "$file"; mv "$file" "$(printf '%s\n' "$file" | sed -E "$renamed")"; done
+  tar -cf "${layer%.tar}.archives.tar" -C "$work/open" .
+  rm -rf "$work/open"
+done
+
+# By content. GPG_KEYS is how the official PHP and Python images name the public keys of their releases, and jdk.tls.keyLimits
+# is a setting in the java.security of every JDK.
 cat > "$work/gitleaks.toml" << EOF
 [extend]
 useDefault = true
@@ -68,12 +85,12 @@ path = '''(?i)^[^!]*![^!]*!(.*[/!])?($files)$'''
 paths = ['''(^|[/!])(\.env\.example$|(vendor|node_modules)/)''']
 [[allowlists]]
 regexTarget = "match"
-regexes = ['''GPG_KEYS?=[0-9A-F ]+''']
+regexes = ['''GPG_KEYS?=[0-9A-F ]+''', '''jdk\.tls\.keyLimits=''']
 EOF
 rm "$work"/parts/*.names
 # A layer is an archive itself, so 5 looks into archives of a layer down to the fourth inside another.
-gitleaks dir "$work/parts" --config "$work/gitleaks.toml" --max-archive-depth 5 --redact --verbose --no-banner --no-color --log-level warn 2> "$work/log" || {
-  cat "$work/log" >&2
+gitleaks dir "$work/parts" --config "$work/gitleaks.toml" --max-archive-depth 5 --redact --verbose --no-banner --no-color --log-level debug 2> "$work/log" || {
+  grep -v "DBG" "$work/log" >&2 || true
   echo "scan-image: the image holds what looks like a secret (above). Give it to the container when it starts, or to the build with \"RUN --mount=type=secret\", and replace it: whoever pulled the image has it" >&2
   exit 1
 }
@@ -84,4 +101,8 @@ if [ -n "$deeper" ]; then
   exit 1
 fi
 
+# By content, so an archive under any name is here. The first two exclusions: what was opened above, and libraries.
+closed=$(grep 'skipping binary file' "$work/log" | grep -E 'mime_type="?application/(zip|gzip|zstd|x-(tar|bzip2|xz|7z-compressed))' | sed -E 's/^[^!]*!//; s/"$//; s@\\\\@/@g' \
+  | grep -Eiv '^[^!]*\.(jar|war|ear|aar|apk|aab|ipa|whl|egg|nupkg|tgz|tbz2?|tb2|txz)$|\.(jar|war)\.zip!.*\.jar$' | grep -Ev "^(\./)?($system|$packages)" | sort -u || true)
+[ -z "$closed" ] || echo "scan-image: these archives stayed closed; make sure that they hold no secret: $closed"
 echo "scan-image: ok: no secret in $layers layers, the variables and the build arguments"

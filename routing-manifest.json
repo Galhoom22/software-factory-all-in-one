@@ -329,7 +329,7 @@
         "again",
         "06"
       ],
-      "token_estimate": 20652,
+      "token_estimate": 20882,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "02-DELIVERY.md",
@@ -2909,7 +2909,7 @@
         "implementation",
         "09"
       ],
-      "token_estimate": 5091,
+      "token_estimate": 5101,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "07-judgment/test-environments.md",

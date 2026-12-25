@@ -72,6 +72,7 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 | SF-62 | Ideas come in, expression stays original, and a gate proves it | Accepted |
 | SF-63 | Existing code is evidence, not authority, and an audit never fixes | Accepted |
 | SF-64 | Routing is measured in the words people use, and a weak match says so | Accepted |
+| SF-74 | A template for a tool is proved on the real tool, beside the stand-ins | Accepted |
 | SF-73 | A release is announced once it can be fetched, not once it was accepted | Accepted |
 | SF-72 | A pushed tag makes the whole release, and its page comes last | Accepted; SF-73 adds the wait for npm |
 | SF-71 | A secret is refused by the place it stands in, where a scanner cannot recognise it | Accepted |
@@ -490,6 +491,16 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** Ship a zero-dependency stdio MCP server at `mcp/server.mjs` with tools `factory_route_task`, `factory_get_guide` and `factory_check_gate`. Config snippets live in harness packs. The server is optional; `ARCHITECTURE.md` remains the text router when MCP is off.
 - **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
 - **Related:** SF-03, SF-27, SF-56, SF-58.
+
+### SF-74 A template for a tool is proved on the real tool, beside the stand-ins
+
+- **Date:** 2026-12-25
+- **Status:** Accepted
+- **Context:** `check-seed.mjs` ran the image templates with stand-ins for Docker, PHP and Composer, and all its cases passed. The first real image, of a new Laravel application on the official PHP 8.6 image, showed two faults within the hour. The smoke test passed an image without `mbstring`, because Composer counts a polyfill as the extension. And the first repair that `entrypoint.sh` named could not work with the anonymous volumes that this kit recommends.
+- **Decision:** `scripts/prove-image.mjs` builds small images on the official PHP image, pinned by digest, and runs the three scripts on them: complete, incomplete and leaking images, and packages in volumes that outlive a rebuild. It then follows the advice of `entrypoint.sh` to see that it works. Factory CI runs it on every change. The stand-ins stay: they are quick, need no network and cover many more cases.
+- **Rejected:** only the real tool (minutes in place of seconds, and no answer on a computer without Docker), and a complete Laravel application in CI (a large download that changes from day to day, for the same three scripts).
+- **Consequences:** ✅ What the stand-ins assume of the tools is checked against the tools. ❌ The digests in the script are raised by hand, and Factory CI has one more job.
+- **Related:** SF-69, SF-71.
 
 ### SF-73 A release is announced once it can be fetched, not once it was accepted
 

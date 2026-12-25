@@ -29,7 +29,13 @@ if [ -n "$secrets" ]; then
 fi
 
 # PHP: fails on any ext-* the lockfile needs (including transitive packages). Swap for your stack's equivalent.
-composer check-platform-reqs --no-dev --no-interaction
+requirements=$(composer check-platform-reqs --no-dev --no-interaction) || { echo "$requirements"; exit 1; }
+echo "$requirements"
+# Composer is content with a polyfill, which brings only some functions of an extension: the application fails at the first other one.
+for extension in $(echo "$requirements" | sed -n 's/^ext-\([^ ]*\) .*provided by.*/\1/p'); do
+  # shellcheck disable=SC2016 # $argv belongs to PHP
+  php -r 'exit(extension_loaded($argv[1]) ? 0 : 1);' "$extension" || { echo "smoke-image: the extension $extension is missing; a package only imitates a part of it. Install it in the Dockerfile" >&2; exit 1; }
+done
 
 case "$probe" in
   "") echo "smoke-image: set probe= at the top of docker/smoke-image.sh to the command that tries your riskiest program, or to none" >&2; exit 1 ;;

@@ -28,7 +28,7 @@ A dependency that needs a language extension or system binary is only done when 
 ## Prevention
 
 - `software-factory-all-in-one/templates/implementation/github-actions/backend-ci.yml` job `docker-image` (build + smoke).
-- `docker/smoke-image.sh` (from `software-factory-all-in-one/templates/implementation/docker/smoke-image.sh`) fails on: `/app/.env`, `tests/` or dev dependencies inside the image; `composer check-platform-reqs --no-dev`; the browser not rendering as the runtime user.
+- `docker/smoke-image.sh` (from `software-factory-all-in-one/templates/implementation/docker/smoke-image.sh`) fails on: `/app/.env`, `tests/` or dev dependencies inside the image; `composer check-platform-reqs --no-dev`; an extension that only a polyfill stands in for, which that command accepts; the browser not rendering as the runtime user.
 - `docker/scan-image.sh` (from `software-factory-all-in-one/templates/implementation/docker/scan-image.sh`) fails on a secret in any layer, also one that a later layer deletes, and in the variables and build arguments, which the smoke inside the container cannot see.
 - `docker/entrypoint.sh` (from `software-factory-all-in-one/templates/implementation/docker/entrypoint.sh`) refuses to start the application on packages from another lock file, because a later upgrade left out the documented `-V`. The smoke proves the refusal.
 - Only the product knows its riskiest executable, so the template's `smoke-image.sh` stops until `probe=` names the command that tries it, or says `none`. Its last line tells which checks ran.

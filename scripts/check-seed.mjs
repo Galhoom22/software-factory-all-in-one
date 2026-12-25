@@ -237,7 +237,8 @@ function shellScenarios(dir) {
   tool("gh", 'case "$2" in view) [ -n "$PAGE" ] ;; create) echo "$*" >> "$CALLS"; cat >> "$CALLS" ;; */commits/main) echo "$HEAD_SHA" ;; */runs?head_sha=*) echo "$GREEN_RUNS" ;; *) exit 9 ;; esac');
   tool("curl", 'case "$*" in *POST*) echo "$*" >> "$CALLS" ;; *) printf "%s\\n%s" "$HEALTH" "${CODE:-200}" ;; esac');
   tool("npm", 'echo asked >> "$CALLS.npm"; [ "$2" = software-factory-all-in-one@1.2.3 ] && [ "$(wc -l < "$CALLS.npm")" -gt "$NPM_LATE" ] && echo "$ON_NPM"');
-  tool("composer", 'echo "${COMPOSER_VENDOR_DIR:-$(pwd -P)/vendor}"');
+  tool("composer", '[ "$1" = check-platform-reqs ] && echo "$REQUIREMENTS" || echo "${COMPOSER_VENDOR_DIR:-$(pwd -P)/vendor}"');
+  tool("php", '[ "$3" = "$LOADED" ]'); // extension_loaded()
   tool("sleep", "exit 0");
   tool("docker-php-entrypoint", 'echo "started $*"');
   // The sh.exe of Git for Windows puts its own tools, curl among them, before the PATH it is given: there the stand-ins go first once more, inside the shell.
@@ -300,6 +301,11 @@ function shellScenarios(dir) {
     const run = sh(["-c", smoke.replace(/^probe=$/m, `probe="${probe}"`).replace("/usr/local/bin/entrypoint.sh", starter)], box, { APP_DIR: box.replaceAll("\\", "/") });
     check(`I: smoke-image.sh with probe="${probe}" ${ok ? "passes" : "stops"} and says why`, fact((run.status === 0) === ok && says.test(run.stdout + run.stderr), run.stdout + run.stderr));
   }
+  // Composer prints this for an extension that is there, and the same for one that a package only imitates.
+  for (const [LOADED, ok] of [["ctype", true], ["", false]]) {
+    const run = sh(["-c", smoke.replace(/^probe=$/m, "probe=none").replace("/usr/local/bin/entrypoint.sh", starter)], box, { APP_DIR: box.replaceAll("\\", "/"), LOADED, REQUIREMENTS: "ext-ctype            *          success provided by symfony/polyfill-ctype    " });
+    check(`I: smoke-image.sh ${ok ? "accepts an extension that has a polyfill beside it" : "refuses a polyfill in place of the extension"}`, fact(ok ? run.status === 0 : run.status === 1 && run.stderr.includes("the extension ctype is missing"), run.stdout + run.stderr));
+  }
   // An image that carries a file for secrets stops, whatever its name; the packages have certificates of their own.
   const image = smoke.replace(/^probe=$/m, "probe=none").replace("/usr/local/bin/entrypoint.sh", starter);
   const secretFiles = [".env", ".env.production", "config/.env.local", "storage/oauth-private.key", "certs/PUSH.P12", "certs/AuthKey.p8", "certs/server.pem", "certs/old.pfx", "certs/login.ppk", "android/upload.jks", "android/release.keystore", "auth.json", ".npmrc", ".netrc", ".pgpass", ".git-credentials", "id_rsa", "id_dsa", "id_ecdsa", "id_ed25519"];
@@ -331,7 +337,8 @@ function shellScenarios(dir) {
         fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
         fs.writeFileSync(path.join(root, file), text);
       }
-      const packed = sh(["-c", `tar -c${blob.zip ? "z" : ""}f "saved/${to}" -C layer .`], dir);
+      // Docker writes the names without "./" in front, so one of them can begin with a dash.
+      const packed = sh(["-c", `cd layer && tar -c${blob.zip ? "z" : ""}f "../saved/${to}" -- ${blob.bare ? "*" : "."}`], dir);
       if (packed.status !== 0) throw new Error(packed.stderr);
       fs.rmSync(root, { recursive: true });
     });
@@ -343,7 +350,7 @@ function shellScenarios(dir) {
   const cleanLayer = { files: Object.fromEntries([...harmless.map((file) => `app/${file}`), "etc/ssl/certs/ca.pem", "usr/local/lib/python3/site-packages/certifi/cacert.pem", "usr/lib/node_modules/npm/.npmrc"].map((file) => [file, "public\n"])) };
   const good = scan([cleanLayer, settings()]);
   check("I: scan-image.sh passes a clean image", fact(good.status === 0 && /ok: no secret in 1 layers/.test(good.said), good.said));
-  const plain = scan([cleanLayer, settings(["PATH=/usr/bin", "APP_ENV=production", "APP_KEY=", "DB_PASSWORD_FILE=/run/secrets/db", "TOKEN_LIFETIME=60", "DATABASE_URL=postgres://db/app"], "ARG TOKEN", "RUN |1 VERSION=2 /bin/sh -c APP_KEY=none php artisan about # buildkit", 'RUN /bin/sh -c echo \"TOKEN=none\" # buildkit')]);
+  const plain = scan([cleanLayer, settings(["PATH=/usr/bin", "APP_ENV=production", "APP_KEY=", "DB_PASSWORD_FILE=/run/secrets/db", "TOKEN_LIFETIME=60", "PWD=/app", "PROXY_PASS=http://app:9000", "ALLOW_BYPASS=1", "DB_PASS_FILE=/run/secrets/db", "DATABASE_URL=postgres://db/app"], "ARG TOKEN", "RUN |1 VERSION=2 /bin/sh -c APP_KEY=none php artisan about # buildkit", 'RUN /bin/sh -c echo \"TOKEN=none\" # buildkit')]);
   check("I: scan-image.sh takes variables that hold no secret", fact(plain.status === 0, plain.said));
   for (const [name, saved] of [
     ["DB_PASSWORD", settings(["DB_PASSWORD=fictional"])],
@@ -353,6 +360,9 @@ function shellScenarios(dir) {
     ["API_KEY", settings([], "ENV MODE=a API_KEY=fictional")],
     ["SMTP_PASSWORD", settings([], "/bin/sh -c #(nop)  ENV SMTP_PASSWORD=fictional")],
     ["DB_PASSWD", settings(["DB_PASSWD= fictional"])],
+    ["DB_PASS", settings(["DB_PASS=fictional"])],
+    ["MYSQL_PWD", settings(["PWD=/app", "OLDPWD=/", "MYSQL_PWD=fictional"])],
+    ["SMTP_PASS", settings([], "RUN |1 SMTP_PASS=fictional /bin/sh -c php artisan about # buildkit")],
   ]) {
     const run = scan([cleanLayer, saved]);
     check(`I: scan-image.sh names the variable ${name} and not its value`, fact(run.status === 1 && run.stderr.trimEnd().endsWith(`: ${name}`) && !run.said.includes("fictional"), run.said));
@@ -377,6 +387,8 @@ function shellScenarios(dir) {
     const run = scan(saved);
     check(`I: scan-image.sh stops at ${says}`, fact(run.status === 1 && wants.test(run.stderr), run.said));
   }
+  const trap = scan([{ files: { "--to-command=touch owned.jar": "x", "app/my lib.jar": "x" }, bare: true }, settings()]);
+  check("I: scan-image.sh takes no file name of the image for an option of tar", fact(trap.status === 0 && !fs.existsSync(path.join(dir, "owned.jar")), trap.said));
   const clientSteps = fs.readFileSync(path.join(templates, "github-actions", "backend-ci.yml"), "utf8").match(/if: hashFiles\([^)]*api-clients[^)]*\)/g) ?? [];
   check("I: backend-ci.yml still checks the API clients when all but the check itself is lost", fact(clientSteps.length === 2 && clientSteps.every((when) => when.includes("'scripts/*-api-clients.mjs'")), clientSteps.join("\n")));
   // The image job names every image file it does not build.
@@ -598,6 +610,8 @@ fs.writeFileSync(path.join(out, "postman/api.postman_collection.json"), JSON.str
     ["postman/team/own.json", "apiKey", own([{ key: "apiKey", value: "fictional" }])],
     ["postman/own.json", "pin", own([{ key: "pin", value: "0000", type: "secret" }])],
     ["insomnia/own.json", "login.password", inInsomniaExport({ login: { password: "fictional" } })],
+    ["postman/own.json", "smtp_pass", own([{ key: "smtp_pass", value: "fictional" }])],
+    ["insomnia/own.json", "smtpPass", inInsomniaExport({ smtpPass: "fictional" })],
     ["apidog/own.env", "customer.jwt", "baseUrl=https://stage.example.org\r\nexport customer.jwt='fictional'\r\n"],
   ]) {
     const run = gate(example, () => write(`docs/api-clients/${file}`, text));
@@ -605,7 +619,7 @@ fs.writeFileSync(path.join(out, "postman/api.postman_collection.json"), JSON.str
     fs.rmSync(path.join(clients, file));
   }
   check("H: check-api-clients takes an environment whose secrets are empty", gate(example, () => {
-    write("docs/api-clients/postman/own.json", own([{ key: "token", value: "", type: "secret" }, { key: "password", value: "{{vaultPassword}}" }, { key: "orderId", value: "42" }]));
+    write("docs/api-clients/postman/own.json", own([{ key: "token", value: "", type: "secret" }, { key: "password", value: "{{vaultPassword}}" }, { key: "orderId", value: "42" }, { key: "boardingPassId", value: "7" }, { key: "compass", value: "north" }]));
     write("docs/api-clients/apidog/own.env", 'token=""\npassword= # yours\n# secret=none\n');
   }));
   for (const [host, wants] of [["stage.example.org", 1], ["192.168.1.20", 0]]) {
@@ -908,12 +922,12 @@ function scopeScenarios() {
   const prototypePackage = path.join(fresh, "project-ui", "package.json");
   const scripts = { "check:ui": "node scripts/check-ui.mjs", test: "vitest run", lint: "eslint .", build: "next build" };
   // The program that runs decides what a command checks, never a word among its arguments and never the name of a script alone.
-  const more = { ...scripts, verify: "vitest run && eslint . && next build", types: "tsc --noEmit", "lint:types": "tsc --noEmit", "test:types": "tsc --noEmit", "build:types": "tsc -p .", later: "echo later", fake: "npm install vitest eslint", loop: "npm run loop", "test:posing": "eslint .", "build:posing": "vitest run", "test:nothing": "node -e 0", "test:own": "node run-all.mjs", own: "node run-all.mjs", "test:both": "npm run lint && vitest run", "test:through": "npm run own", "test:swallowed": "vitest run || true", "test:piped": "vitest run | tee log", "test:behind": "vitest run & eslint .", "test:row": "vitest run; eslint .", "test:said": 'echo "a && vitest run"', "test:noted": "eslint . # && vitest run", "test:away": "cd ../site && vitest run", "test:version": "vitest --version", "test:list": "vitest list", "test:cache": "jest --clearCache", "test:config": "jest --show-config", "lint:forgiven": "eslint . --suppress-all", "test:jest": "jest --ci", "test:open": "vitest $TEST_ARGS", "build:format": "prettier --check .", "lint:format": "prettier --check .", "test:copied": "node scripts/build.mjs", "build:latest": "node scripts/build-latest.mjs", "build:away": "npm run build --prefix ../site", "test:rooms": "npm run test --workspaces --if-present", "test:env": "cross-env CI=1 vitest run", "lint:globs": 'eslint "src/**/*.{ts,tsx}"', "test:browsers": "playwright install && playwright test", "test:node": "node --experimental-strip-types --test" };
+  const more = { ...scripts, verify: "vitest run && eslint . && next build", types: "tsc --noEmit", "lint:types": "tsc --noEmit", "test:types": "tsc --noEmit", "build:types": "tsc -p .", later: "echo later", fake: "npm install vitest eslint", loop: "npm run loop", "test:posing": "eslint .", "build:posing": "vitest run", "test:nothing": "node -e 0", "test:own": "node run-all.mjs", own: "node run-all.mjs", "test:both": "npm run lint && vitest run", "test:through": "npm run own", "test:swallowed": "vitest run || true", "test:piped": "vitest run | tee log", "test:behind": "vitest run & eslint .", "test:row": "vitest run; eslint .", "test:said": 'echo "a && vitest run"', "test:noted": "eslint . # && vitest run", "test:away": "cd ../site && vitest run", "test:version": "vitest --version", "test:list": "vitest list", "test:cache": "jest --clearCache", "test:none": "vitest run --passWithNoTests", "test:zero": "jest --pass-with-no-tests", "test:config": "jest --show-config", "lint:forgiven": "eslint . --suppress-all", "test:jest": "jest --ci", "test:open": "vitest $TEST_ARGS", "build:format": "prettier --check .", "lint:format": "prettier --check .", "test:copied": "node scripts/build.mjs", "build:latest": "node scripts/build-latest.mjs", "build:away": "npm run build --prefix ../site", "test:rooms": "npm run test --workspaces --if-present", "test:env": "cross-env CI=1 vitest run", "lint:globs": 'eslint "src/**/*.{ts,tsx}"', "test:browsers": "playwright install && playwright test", "test:node": "node --experimental-strip-types --test" };
   const misread = [
     ["npm ci", "install"], ["npm install", "install"], ["npm ci --ignore-scripts", "install"], ["yarn", "install"], ["yarn --immutable", "install"], ["pnpm install --frozen-lockfile", "install"], ["bun install", "install"], ["npm install vitest eslint", ""], ["npm install -g", ""], ["npm ci --dry-run", ""], ["npm ci --prefix ../site", ""],
     ["npm test", "test"], ["npm t", "test"], ["npm run lint --silent", "lint"], ["npm run verify", "build lint test"], ["pnpm lint", "lint"], ["yarn build", "build"], ["yarn run build", "build"], ["bun run test", "test"], ["bun test", "test"], ["npm lint", ""], ["bun build", ""], ["npm run", ""], ["npm run gone", ""], ["npm run constructor", ""], ["npm run gone --if-present", ""], ["npm run --if-present test", ""], ["npm test --help", ""], ["npm run lint -- --version", ""],
     ["npm run types", ""], ["npm run lint:types", "lint"], ["npm run test:types", ""], ["npm run build:types", "build"], ["npm run later", ""], ["npm run fake", ""], ["npm run loop", ""], ["npm run test:posing", "lint"], ["npm run build:posing", "test"], ["npm run test:nothing", ""], ["npm run test:own", "test"], ["npm run own", ""], ["npm run test:through", "test"], ["npm run test:both", "lint test"],
-    ["npm run test:swallowed", ""], ["npm run test:piped", ""], ["npm run test:behind", ""], ["npm run test:row", ""], ["npm run test:said", ""], ["npm run test:noted", ""], ["npm run test:away", ""], ["npm run test:version", ""], ["npm run test:list", ""], ["npm run test:cache", ""], ["npm run test:config", ""], ["npm run lint:forgiven", ""], ["npm run test:jest", "test"], ["npm run test:copied", ""], ["npm run test:open", ""], ["npm run build:format", ""], ["npm run lint:format", "lint"], ["npm run build:latest", "build"], ["npm run build:away", ""], ["npm run test:rooms", ""], ["bun lint", "lint"], ["npm clean-install", "install"], ["npm run test:env", "test"], ["npm run lint:globs", "lint"], ["npm run test:browsers", "test"], ["npm run test:node", "test"],
+    ["npm run test:swallowed", ""], ["npm run test:piped", ""], ["npm run test:behind", ""], ["npm run test:row", ""], ["npm run test:said", ""], ["npm run test:noted", ""], ["npm run test:away", ""], ["npm run test:version", ""], ["npm run test:list", ""], ["npm run test:cache", ""], ["npm run test:none", ""], ["npm run test:zero", ""], ["npm run test:config", ""], ["npm run lint:forgiven", ""], ["npm run test:jest", "test"], ["npm run test:copied", ""], ["npm run test:open", ""], ["npm run build:format", ""], ["npm run lint:format", "lint"], ["npm run build:latest", "build"], ["npm run build:away", ""], ["npm run test:rooms", ""], ["bun lint", "lint"], ["npm clean-install", "install"], ["npm run test:env", "test"], ["npm run lint:globs", "lint"], ["npm run test:browsers", "test"], ["npm run test:node", "test"],
     ["npm audit --audit-level=high", ""], ["npx playwright install --with-deps", ""], ["npx playwright test", "test"], ["npx -y eslint .", "lint"], ["npx eslint --version", ""], ["npx tsc --noEmit", ""], ["node --test", "test"], ["node scripts/test.mjs", ""],
   ].map(([command, want]) => [command, checksOf(command, more).checks.sort().join(" "), want]).filter(([, got, want]) => got !== want);
   check("B: check-scope knows what a command checks", fact(!misread.length, misread.map(([command, got, want]) => `${command}: "${got}" instead of "${want}"`).join("\n")));
