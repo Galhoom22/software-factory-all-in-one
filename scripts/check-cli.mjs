@@ -245,14 +245,18 @@ function commands() {
     if (!cli(product, "doctor").stdout.includes("older than 3.0.0")) fail("doctor does not know a kit from before 3.0.0");
     fs.writeFileSync(kitPackage, packageText);
     fs.renameSync(path.join(tmp, "kit-files.txt"), listFile);
-    // A list rebuilt after a change agrees with it, and hides nothing from doctor.
+    // A list rebuilt after a change agrees with it, and hides nothing from doctor. Doctor judges released kits only, so the copy becomes one.
     const [ownKit, ownText] = [path.dirname(path.dirname(listFile)), fs.readFileSync(listFile)];
     fs.renameSync(path.join(ownKit, "README.md"), path.join(tmp, "README.md"));
     fs.writeFileSync(path.join(ownKit, "README.md"), "mine\n");
+    const ownLog = path.join(ownKit, "CHANGELOG.md");
+    const logText = fs.readFileSync(ownLog);
+    fs.writeFileSync(ownLog, logText.toString("utf8").replace(/\r\n/g, "\n").replace(/^## \[Unreleased\]\n[\s\S]*?(?=^## )/m, "## [Unreleased]\n\n"));
     fs.writeFileSync(listFile, listText(ownKit, [...readList(KIT).keys()]));
-    if (!cli(product, "doctor").stderr.includes("the kit's files were changed: README.md —")) fail("doctor calls a kit unchanged whose owner rebuilt the list after a change");
+    if (!/the kit's files were changed: (?:CHANGELOG\.md, )?README\.md —/.test(cli(product, "doctor").stderr)) fail("doctor calls a kit unchanged whose owner rebuilt the list after a change");
     fs.writeFileSync(listFile, ownText);
     fs.renameSync(path.join(tmp, "README.md"), path.join(ownKit, "README.md"));
+    fs.writeFileSync(ownLog, logText);
     // Without git the lines of .gitignore decide, and ".env.*" does not cover ".env".
     const noGit = (line) => {
       fs.writeFileSync(rules, `${line}\n`);
@@ -793,7 +797,10 @@ function router() {
     ["hide the banner from the home page", [], /threat-modeling|SECURITY/],
     ["users can see each other's invoices", ["07-judgment/threat-modeling.md"], /^0[0-6]-/],
     ["send a weekly email digest to users", ["07-judgment/integration-engineering.md", "company/growth-marketer/README.md"], /^0[0-6]-/],
-    ["make the site work offline", ["company/frontend-engineer/README.md"], /SECURITY/],
+    ...["make the site work offline", "turn our web app into a PWA", "let users install the site on their home screen", "the service worker serves an old version"].map((task) => [task, ["technologies/pwa/README.md"], /SECURITY/]),
+    ...["should this be a monorepo", "how many repositories does a small booking site need", "do I have to separate the frontend and the backend", "can we keep everything in one codebase"].map((task) => [task, ["02-DELIVERY.md"], /SECURITY/]),
+    // The words of both, in a task about something else.
+    ...["count how many folders the export creates", "split the frontend bundle by route", "make the Python CLI installable with pipx", "change the copy on the home screen", "add a link to our github page", "install the webpack plugin", "split the frontend and backend logs by severity"].map((task) => [task, [], /technologies\/pwa|02-DELIVERY/]),
     ["design an onboarding flow", ["company/ux-ui-designer/README.md"], /SECURITY/],
     ["document our API", ["07-judgment/api-design.md"], /SECURITY/],
     ["make the buttons bigger on mobile", ["company/ux-ui-designer/README.md"], /SECURITY/],

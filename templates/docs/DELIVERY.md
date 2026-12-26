@@ -20,7 +20,7 @@ Do not build “an MVP first, then the real product.” Do not omit, stub, or we
 
 **Then production:** once every actor is implemented and has passed its integration test, choose and record the production host, finish the production foundations, and release with owner approval. **After production:** verify, operate, measure outcomes, and send every fix or new feature back through this same loop (`software-factory-all-in-one/02-DELIVERY.md` § Going to production, § After production).
 
-**Repositories:** this planning repository always stays separate from implementation: 2 repositories for one application, 3 for a separate frontend and backend. The chosen shape is recorded in `docs/DECISIONS.md`.
+**Repositories:** this planning repository always stays separate from the application. The application is **one codebase** (2 repositories in all, or 2 local folders) until a requirement in the agreed scope splits it. Sides that need different languages or must run apart, with the same people releasing them, are two apps in that one repository. A second client of the same API, or different people releasing each side, makes 3: planning, frontend, backend. The chosen shape, its reason and what would change it are recorded in `docs/DECISIONS.md` (`software-factory-all-in-one/02-DELIVERY.md` § Repositories).
 
 ## 3. Production bar
 

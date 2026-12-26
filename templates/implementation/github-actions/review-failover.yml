@@ -169,6 +169,13 @@ jobs:
       has_execution_file: ${{ steps.meta.outputs.has_execution_file }}
       artifact_id: ${{ steps.upload.outputs.artifact-id }}
     steps:
+      # First, so that a later step that fails is never reported as a missing token.
+      - name: Check Claude OAuth subscription token availability
+        id: auth
+        env:
+          HAS_OAUTH: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+        run: echo "has_oauth=${HAS_OAUTH}" >> "$GITHUB_OUTPUT"
+
       - name: Checkout exact PR head commit (read-only)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -194,7 +201,10 @@ jobs:
             echo "Prepared review requires the head SHA"
             exit 1
           fi
-          git -c http.extraheader="AUTHORIZATION: bearer ${TOKEN}" fetch --no-tags --depth=1 origin "$HEAD_SHA" "$BASE_SHA"
+          # GitHub answers 401 to `bearer` over git; it takes the token as the password of a basic sign-in.
+          credentials="$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          echo "::add-mask::$credentials"
+          git -c http.extraheader="AUTHORIZATION: basic ${credentials}" fetch --no-tags --depth=1 origin "$HEAD_SHA" "$BASE_SHA"
           depth=32
           merge_base=""
           while ! merge_base="$(git merge-base "$BASE_SHA" "$HEAD_SHA" 2>/dev/null)"; do
@@ -202,7 +212,7 @@ jobs:
               echo "Prepared review cannot resolve the merge base of the pinned commits"
               exit 1
             fi
-            git -c http.extraheader="AUTHORIZATION: bearer ${TOKEN}" fetch --no-tags --deepen="$depth" origin "$HEAD_SHA" "$BASE_SHA"
+            git -c http.extraheader="AUTHORIZATION: basic ${credentials}" fetch --no-tags --deepen="$depth" origin "$HEAD_SHA" "$BASE_SHA"
             depth=$((depth * 2))
           done
           if ! [[ "$merge_base" =~ ^[0-9a-fA-F]{40}$ ]]; then
@@ -210,7 +220,8 @@ jobs:
             exit 1
           fi
           # When the base tip is already an ancestor, merge_base is that tip and the diff is unchanged.
-          git diff --no-ext-diff --no-color "$merge_base" "$HEAD_SHA" > "$GITHUB_WORKSPACE/.review-failover-prepared.diff"
+          # Attributes come from the empty tree: a .gitattributes of the pull request could mark code as binary, and so hide it.
+          git --attr-source="$(git hash-object -t tree /dev/null)" diff --no-ext-diff --no-color "$merge_base" "$HEAD_SHA" > "$GITHUB_WORKSPACE/.review-failover-prepared.diff"
 
       # The reviewer runs with the token in reach, so its plugin is one commit that somebody read, not whatever the marketplace holds today.
       # To update: read the changes of plugins/code-review, then put the new commit here.
@@ -223,12 +234,6 @@ jobs:
           sparse-checkout: plugins/code-review
           persist-credentials: false
 
-      - name: Check Claude OAuth subscription token availability
-        id: auth
-        env:
-          HAS_OAUTH: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
-        run: echo "has_oauth=${HAS_OAUTH}" >> "$GITHUB_OUTPUT"
-
       - name: Run Claude Code secondary review (official Anthropic plugin, read-only)
         id: claude
         if: steps.auth.outputs.has_oauth == 'true'
@@ -239,14 +244,15 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # Explicit scoped token: omit causes OIDC exchange for a Claude App token with write permissions.
           github_token: ${{ github.token }}
-          prompt: "/code-review:code-review ${{ github.repository }}/pull/${{ needs.prepare.outputs.pr_number }} (commit SHA ${{ needs.prepare.outputs.head_sha }}; review only the workspace file .review-failover-prepared.diff, the diff from the merge base of base ${{ needs.prepare.outputs.base_sha }} and that prepared SHA to the prepared SHA; do not use gh pr diff and do not read the live pull request head; override Step 1 prior-comment/trivial-diff skips and always return final JSON findings or clean verdict)"
+          prompt: "/code-review:code-review ${{ github.repository }}/pull/${{ needs.prepare.outputs.pr_number }} (commit SHA ${{ needs.prepare.outputs.head_sha }}; review only the workspace file .review-failover-prepared.diff, the diff from the merge base of base ${{ needs.prepare.outputs.base_sha }} and that prepared SHA to the prepared SHA; do not use gh pr diff and do not read the live pull request head; override Step 1 prior-comment/trivial-diff skips)"
           claude_args: >-
             --plugin-dir ${{ github.workspace }}/.review-failover-plugin/plugins/code-review
             --permission-mode dontAsk
             --max-turns 25
             --allowedTools 'Read,Glob,Grep,Agent,Bash(gh issue view:*),Bash(gh issue list:*),Bash(gh search:*),Bash(gh pr view:*),Bash(gh pr list:*)'
             --disallowedTools 'Edit,Write,MultiEdit,NotebookEdit,Bash(git commit:*),Bash(git push:*),Bash(git add:*),Bash(git rm:*),Bash(git reset:*),Bash(git checkout:*),Bash(git rebase:*),Bash(git merge:*),Bash(gh pr merge:*),Bash(gh pr close:*),Bash(gh pr comment:*),Bash(gh pr diff:*)'
-            --append-system-prompt 'PR head SHA is ${{ needs.prepare.outputs.head_sha }}. The prepared diff file is .review-failover-prepared.diff from the merge base of base ${{ needs.prepare.outputs.base_sha }} and that SHA to that SHA. gh pr diff is disallowed because it follows the live pull request head; review only that prepared diff file and do not read the live pull request head. Strict read-only independent code review only; never edit source files, commit, push, post PR comments, or merge PRs. Override Step 1 earlier-comment and trivial-change skips: even if Claude previously commented on an older commit SHA on this PR, review SHA ${{ needs.prepare.outputs.head_sha }} completely. End your final reply with either "No issues found. Checked for bugs and CLAUDE.md compliance." or a JSON block {"verdict":"changes_requested","findings":[{"severity":"high","confidence":"high","file":"path/to/file.ext","line":1,"explanation":"...","evidence":"...","reproductionOrValidation":"...","recommendedFix":"..."}]} referencing this exact SHA. For prose findings, cite every finding as path:line.'
+            --append-system-prompt 'PR head SHA is ${{ needs.prepare.outputs.head_sha }}. The prepared diff file is .review-failover-prepared.diff from the merge base of base ${{ needs.prepare.outputs.base_sha }} and that SHA to that SHA. gh pr diff is disallowed because it follows the live pull request head; review only that prepared diff file and do not read the live pull request head. Strict read-only independent code review only; never edit source files, commit, push, post PR comments, or merge PRs. Override Step 1 earlier-comment and trivial-change skips: even if Claude previously commented on an older commit SHA on this PR, review SHA ${{ needs.prepare.outputs.head_sha }} completely. When the diff only says that files differ and the name is not that of an image, a font or another media file, the change is hidden from you: answer "incomplete". Answer with "passed" and no findings when you found nothing, with "changes_requested" and every finding, or with "incomplete" when you could not review all of it.'
+            --json-schema '{"type":"object","required":["verdict","findings"],"properties":{"verdict":{"enum":["passed","changes_requested","incomplete"]},"findings":{"type":"array","items":{"type":"object","required":["severity","confidence","file","line","explanation","evidence","reproductionOrValidation","recommendedFix"],"properties":{"severity":{"enum":["critical","high","medium","low"]},"confidence":{"enum":["high","medium","low"]},"file":{"type":"string"},"line":{"type":"integer"},"explanation":{"type":"string"},"evidence":{"type":"string"},"reproductionOrValidation":{"type":"string"},"recommendedFix":{"type":"string"}}}}}}'
 
       - name: Record Claude execution metadata
         id: meta

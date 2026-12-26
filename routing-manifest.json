@@ -2,7 +2,7 @@
   "version": 1,
   "generated_by": "scripts/build-manifest.mjs",
   "decision": "SF-58",
-  "entry_count": 276,
+  "entry_count": 277,
   "routes": {
     "plan": [
       {
@@ -91,9 +91,10 @@
         "factory",
         "00"
       ],
-      "token_estimate": 2651,
+      "token_estimate": 2735,
       "dependencies": [
         "EXCELLENCE.md",
+        "02-DELIVERY.md",
         "ARCHITECTURE.md",
         "mcp/README.md",
         "examples/my-project-requirements.example.md",
@@ -130,7 +131,7 @@
         "plan",
         "01"
       ],
-      "token_estimate": 6322,
+      "token_estimate": 6493,
       "dependencies": [
         "00-USAGE.md",
         "05-PROMPTS.md",
@@ -140,8 +141,8 @@
         "07-judgment/competitor-recon.md",
         "templates/docs/competitor-recon.md",
         "03-PROTOTYPE.md",
-        "templates/requirements.md",
         "02-DELIVERY.md",
+        "templates/requirements.md",
         "templates/docs/SCOPE_REJECTIONS.md",
         "templates/docs/actors/Actor-01-CurrentActor",
         "07-judgment/business-domains.md",
@@ -198,18 +199,44 @@
         "repositories",
         "02"
       ],
-      "token_estimate": 2919,
+      "token_estimate": 3752,
       "dependencies": [
         "03-PROTOTYPE.md",
         "07-judgment/test-environments.md",
         "07-judgment/api-readiness.md",
         "01-STEPS.md",
         "templates/project-ui/PRE-DELIVERY-UX.md",
+        "07-judgment/architecture-patterns.md",
         "07-judgment/stack-selection.md",
         "09-CI-CD.md",
         "07-judgment/incident-response.md",
         "06-LESSONS.md",
         "04-FEATURE_SDLC.md"
+      ],
+      "asked_as": [
+        "monorepo",
+        "mono repo",
+        "how many repo",
+        "one repo",
+        "single repo",
+        "two repo",
+        "three repo",
+        "separate repo",
+        "separate the backend",
+        "separate the frontend",
+        "separate backend",
+        "separate frontend",
+        "split the frontend and the backend",
+        "split the backend and the frontend",
+        "split frontend and backend into",
+        "split the frontend and backend into",
+        "one codebase",
+        "single codebase",
+        "same codebase",
+        "without github",
+        "have no github",
+        "not on github",
+        "not use github"
       ]
     },
     {
@@ -329,7 +356,7 @@
         "again",
         "06"
       ],
-      "token_estimate": 20882,
+      "token_estimate": 22121,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "02-DELIVERY.md",
@@ -542,8 +569,9 @@
         "packs",
         "http"
       ],
-      "token_estimate": 3080,
+      "token_estimate": 3271,
       "dependencies": [
+        "templates/docs/api-clients/apidog/README.md",
         "templates/docs/api-clients/insomnia/README.md",
         "templates/docs/api-clients/README.md",
         "templates/implementation/scripts/generate-api-clients.mjs",
@@ -2389,7 +2417,7 @@
         "primary",
         "fallback"
       ],
-      "token_estimate": 6086,
+      "token_estimate": 6271,
       "dependencies": [
         "DECISIONS.md",
         "09-CI-CD.md",
@@ -2567,12 +2595,13 @@
         "stack",
         "selection"
       ],
-      "token_estimate": 1320,
+      "token_estimate": 1378,
       "dependencies": [
         "07-judgment/design-patterns.md",
         "technologies/README.md",
         "technologies/php-laravel-compositions.md",
         "07-judgment/sad-adr.md",
+        "02-DELIVERY.md",
         "00-USAGE.md"
       ],
       "asked_as": [
@@ -2912,7 +2941,7 @@
         "implementation",
         "09"
       ],
-      "token_estimate": 5144,
+      "token_estimate": 5209,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "07-judgment/test-environments.md",
@@ -3847,7 +3876,7 @@
         "load-on-demand",
         "budget"
       ],
-      "token_estimate": 6947,
+      "token_estimate": 6970,
       "dependencies": [
         "scripts/seed.mjs",
         "07-judgment/README.md",
@@ -4608,7 +4637,7 @@
         "frontend",
         "engineer"
       ],
-      "token_estimate": 782,
+      "token_estimate": 820,
       "dependencies": [
         "company/frontend-engineer/playbook.md",
         "08-IMPLEMENTATION-DAY.md",
@@ -4621,7 +4650,9 @@
         "07-judgment/context7-docs.md",
         "templates/docs/frontend/TESTING.md",
         "templates/docs/frontend/ARCHITECTURE.md",
-        "technologies/README.md"
+        "technologies/README.md",
+        "technologies/pwa/README.md",
+        "templates/implementation/pwa/README.md"
       ],
       "asked_as": [
         "component library",
@@ -6698,6 +6729,55 @@
         "technologies/php/official-refs.md",
         "technologies/php/best-practices.md",
         "technologies/php/php-8.6/README.md"
+      ]
+    },
+    {
+      "path": "technologies/pwa/README.md",
+      "category": "technologies",
+      "slug": "pwa",
+      "title": "Progressive Web Apps (PWA) — technology pack",
+      "triggers": [
+        "progressive",
+        "web",
+        "apps",
+        "pwa"
+      ],
+      "token_estimate": 547,
+      "dependencies": [
+        "technologies/pwa/official-refs.md",
+        "technologies/pwa/best-practices.md",
+        "technologies/pwa/quality.md",
+        "technologies/pwa/test-harness.md",
+        "technologies/pwa/pwa-2026/README.md",
+        "technologies/pwa/pwa-2026/use-these.md",
+        "technologies/pwa/pwa-2026/stop-using.md",
+        "technologies/pwa/pwa-2026/common-mistakes.md",
+        "templates/implementation/pwa/README.md",
+        "07-judgment/mobile-release.md",
+        "technologies/webextensions/README.md"
+      ],
+      "asked_as": [
+        "pwa",
+        "progressive web app",
+        "work offline",
+        "works offline",
+        "offline mode",
+        "offline page",
+        "without internet",
+        "service worker",
+        "installable web",
+        "installable site",
+        "installable app",
+        "install the site",
+        "install our site",
+        "install the web app",
+        "on their home screen",
+        "to the home screen",
+        "to their home screen",
+        "phone's home screen",
+        "add to home screen",
+        "web app manifest",
+        "web push"
       ]
     },
     {

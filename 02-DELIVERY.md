@@ -43,15 +43,24 @@ Once the actor and its blocking questions are settled, build **all** of that act
 
 ## Repositories: planning is always separate
 
-The planning repository holds the plan, its planning and CI scripts, and `project-ui/` (the only application-like code allowed there, UI and UX only); it never holds the real application. Implementation lives in separate repositories:
+The planning repository holds the plan, its planning and CI scripts, and `project-ui/` (the only application-like code allowed there, UI and UX only); it never holds the real application. How many places the application itself takes is a decision for each product: **one codebase, until a requirement splits it**. Nobody has to separate the frontend from the backend. Start at the first row, and go down only for a reason that you can quote from the requirements:
 
-| Product shape | Repositories |
-|---------------|--------------|
-| One application (frontend and backend together, or a single app) | **2**: planning + the application |
-| Separate frontend and backend | **3**: planning + frontend + backend |
-| More services (mobile, workers, infrastructure) | Planning + one per deployable that has its own owner and release cycle |
+| Shape of the application | Repositories | Take it when |
+|--------------------------|--------------|--------------|
+| **One codebase** (the default) | **2**: planning + application | The product's own screens are the only client: a site, an internal tool, a shop, a booking or dashboard app. One full-stack framework, or a server that renders its pages |
+| **Two apps in one repository**, a folder each | **2**: planning + application | The two sides need different languages or frameworks, or have to be hosted, secured or scaled apart, but the same people change and release them together |
+| **Separate frontend and backend** | **3**: planning + frontend + backend | At least one holds in the agreed scope: a second client uses the same API (a mobile app, a partner, a public API), or different people or teams own and release each side |
+| **More services** | Planning + one per deployable that has its own owner and release cycle | A measured problem or a hard requirement that the rows above cannot meet ([`07-judgment/architecture-patterns.md`](07-judgment/architecture-patterns.md) § Forbid) |
 
-Choose the shape from the requirements and record it in `docs/DECISIONS.md` before the first implementation repository is created ([`01-STEPS.md`](01-STEPS.md) step 22).
+- **"Maybe later" is not a reason.** Each split adds a pipeline, a deploy, a set of secrets and a contract to keep in step, and turns one feature into two pull requests. Inside one codebase, keep the business rules in modules that the screens call through a clear interface; a later split is then a move, not a rewrite.
+- **The other mistake costs as much.** When a row's reason is true today, take that row now. A mobile app in the first scope needs a real API from the first day.
+- **Smaller shape, same bar.** Security, tests, accessibility and the actor loop do not shrink with the number of repositories. Only the paperwork does. With one codebase:
+  - One guide, `docs/app/` (`README.md`, `ARCHITECTURE.md`, `TESTING.md`, `DEPLOYMENT.md`), takes the place of `docs/frontend/` and `docs/backend/`; search and Docker stay in the shared `docs/SEO.md` and `docs/DOCKER.md`. Put its four files into `scripts/required-files.txt` instead of the lines of the two folders. Move what applies into them, delete the two folders, and let the integrity check list each link to change, `AGENTS.md` included.
+  - One `AGENTS.md`, one pipeline and one deploy; no `docs/SIBLING.md`.
+  - The API contract holds only what something outside the codebase calls, and says so when that is nothing. The Owner of a requirement names the side of the codebase it lives in.
+- **A repository can be a plain folder.** If the product does not go to a hosting service such as GitHub, put as many folders side by side as the table gives repositories, usually `<product>-planning/` and `<product>-app/`, with a local `git init` in each (it costs nothing, sends nothing out and keeps every earlier version). Without hosted CI and pull requests, run every step of `.github/workflows/ci.yml` locally before each commit that finishes a stage, with the environment variable `HUB_BASE` set to the last commit that passed (`main`, while you work on a branch), because the hub check otherwise looks for `origin/main`. Let somebody who did not write the change, or a fresh agent session, review the diff before it reaches `main`. Whatever the rules say about pushing waits until there is a remote. One copy on one disk is no backup: ask the person where the second copy goes.
+
+Tell the person the shape and its reason in one or two sentences, record both in `docs/DECISIONS.md` with what would change the choice, and do it before the first implementation repository is created ([`01-STEPS.md`](01-STEPS.md) step 22). Look at it again only when one of those reasons comes true.
 
 ## Going to production
 

@@ -12,7 +12,7 @@
   <a href="https://www.npmjs.com/package/software-factory-all-in-one"><img alt="npm version" src="https://img.shields.io/npm/v/software-factory-all-in-one?style=flat-square" /></a>
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square" /></a>
   <a href="coverage/README.md"><img alt="Craft coverage" src="https://img.shields.io/badge/craft_coverage-~89%25-38bdf8?style=flat-square" /></a>
-  <a href="technologies/README.md"><img alt="Technology packs" src="https://img.shields.io/badge/technology_packs-48-f59e0b?style=flat-square" /></a>
+  <a href="technologies/README.md"><img alt="Technology packs" src="https://img.shields.io/badge/technology_packs-49-f59e0b?style=flat-square" /></a>
   <a href="agents/README.md"><img alt="Agent harnesses" src="https://img.shields.io/badge/agent_harnesses-13-a78bfa?style=flat-square" /></a>
   <a href="07-judgment/"><img alt="Judgment guides" src="https://img.shields.io/badge/judgment_guides-59-94a3b8?style=flat-square" /></a>
   <a href="https://github.com/Galhoom22/software-factory-all-in-one/generate"><img alt="Use this template" src="https://img.shields.io/badge/GitHub-Template-38bdf8?style=flat-square" /></a>
@@ -34,7 +34,7 @@ You need [Node.js](https://nodejs.org/) 20.12 or newer (it brings `npx`), [Git](
 
 2. **Write down your idea** in a new file there, `my-project-requirements.md`: your own words, any language, rough is fine ([an example](examples/my-project-requirements.example.md)).
 3. **Open the folder in your AI agent and say hello.** That file is the instruction to start planning; you do not have to ask for it. The agent reads the kit, writes the plan and asks you only what changes the result.
-4. **Look at the plan and decide.** When the plan for one kind of user is solid, your agent builds it in separate frontend and backend repositories.
+4. **Look at the plan and decide.** When the plan for one kind of user is solid, your agent builds the real application in its own repository or folder: one codebase for a simple product, and a separate frontend and backend only when your requirements call for it.
 
 Your idea is in this repository, so keep its online copy private: after the first commit (your agent can make it), `gh repo create my-planning --private --source . --push`.
 
@@ -70,7 +70,7 @@ This factory gives the agent a **complete operating system for planning and deli
 | **Actor-loop delivery** | Finish one actor to production quality — **no MVP mode** that leaves screens stubbed |
 | **An engine, not a library** | Ask for something the factory has no guide for: the agent researches it on official sources, builds it by the same method and gates, and records what it learned |
 | **Judgment, not vibes** | 59 guides (code quality, codebase health, business domains, markets and laws by country, freelance client projects, payments, payment gateways by country, booking, mobile release engineering, hybrid desktop release, databases, verification, AI engineering, automated PR review failover, threat modeling, CI hardening, incidents, session-secret rotation, …) |
-| **Stack craft on demand** | 48 technology packs (Laravel, Next.js, React, Swift, Android, Flutter, React Native, Electron, WordPress, Shopify themes, …) with use/stop/mistakes |
+| **Stack craft on demand** | 49 technology packs (Laravel, Next.js, React, Swift, Android, Flutter, React Native, Electron, WordPress, Shopify themes, …) with use/stop/mistakes |
 | **Harness drive-craft** | 13 agent/IDE packs (Cursor, Codex, Claude, Gemini, …) under one `AGENTS.md` rulebook |
 | **Honest coverage atlas** | ~**89%** craft-home coverage tracked in [`coverage/`](coverage/README.md) — deepen, don’t duplicate |
 | **Outcome metrics over token vanity** | Cycle time, cost/merged PR, MTTR when you measure — not “tokens used” ([`07-judgment/software-factory.md`](07-judgment/software-factory.md)) |
@@ -80,7 +80,7 @@ This factory gives the agent a **complete operating system for planning and deli
 
 ## What "software factory" means here
 
-In this repository, a **software factory** is not a CI/CD product brand and not a single IDE plugin. It is a **reusable method + templates**: you seed a private planning repo, write requirements in plain language, and agents follow a fixed spine (`00`–`09`, judgment, technology packs, harness packs) until planning for the current actor is production-quality — then implementation happens in separate FE/BE repos.
+In this repository, a **software factory** is not a CI/CD product brand and not a single IDE plugin. It is a **reusable method + templates**: you seed a private planning repo, write requirements in plain language, and agents follow a fixed spine (`00`–`09`, judgment, technology packs, harness packs) until planning for the current actor is production-quality — then implementation happens outside the planning repo: one codebase, or a separate frontend and backend when a requirement calls for it.
 
 If you searched for **software-factory**, **software factory all in one**, or **software-factory-all-in-one**, this kit is that method published as open source under MIT.
 
@@ -136,7 +136,7 @@ A fictional multi-tenant B2B sample (**Northwind Desk**) shows the full path: on
 |--------|------:|-------|
 | Method docs (delivery order) | **9** (`00`–`09`; `07` is the judgment folder) | repo root |
 | Judgment guides | **59** | [`07-judgment/`](07-judgment/) |
-| Technology packs | **48** | [`technologies/`](technologies/README.md) |
+| Technology packs | **49** | [`technologies/`](technologies/README.md) |
 | AI agent harness packs | **13** | [`agents/`](agents/README.md) |
 | Craft-home coverage (domains 01–06) | **~89%** | [`coverage/`](coverage/README.md) |
 | Studio-default harness strength | **~92%** | Cursor + Codex + Claude |
@@ -172,7 +172,7 @@ Industry-surface breadth (mobile/desktop/games/…) is tracked separately (~51%)
 09-CI-CD.md               CI/CD phases for honest Done
 EXCELLENCE.md             North star + upgrade ratchet
 ARCHITECTURE.md           Task routes (load only what you need), which instruction wins, owners
-DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-76)
+DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-77)
 CHANGELOG.md              What changed, and how to update a vendored copy
 AGENTS.md · CLAUDE.md     Rules for agents working on the kit itself
 llms.txt                  Optional map for AI systems that read it (not a Google Search requirement)
@@ -227,7 +227,7 @@ Yes — that phrase and **software factory all in one** are common names for thi
 
 ### Does it replace my frontend or backend app?
 
-No. It produces and maintains the **planning** repository. You implement in separate FE/BE (or other) product repos using the day pipeline and FEATURE_SDLC.
+No. It produces and maintains the **planning** repository. You implement in the application's own repository (one codebase, or several when the requirements need them) using the day pipeline and FEATURE_SDLC.
 
 ### How do I start in under five minutes?
 

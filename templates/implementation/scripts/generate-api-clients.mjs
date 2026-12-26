@@ -569,25 +569,31 @@ const postman = {
       const before = [...(inSession(r) && unsafe(r) ? csrfScript : []), ...attempt.before];
       const after = [...tokenScript(r, "pm"), ...attempt.after];
       const event = [...(before.length ? [script("prerequest", before)] : []), ...(after.length ? [script("test", after)] : [])];
+      const request = {
+        method: r.method,
+        ...(auth === "bearer" && !withToken(r) && { auth: { type: "noauth" } }),
+        header: headersOf(r, inPostman, "{{$guid}}").map(([key, value]) => ({ key, value })),
+        ...(postmanBody(r) && { body: postmanBody(r) }),
+        url: {
+          raw: `{{baseUrl}}/${postmanPath(r).join("/")}${query.length ? `?${query.map((pair) => pair.map(inAddress).join("=")).join("&")}` : ""}`,
+          host: ["{{baseUrl}}"],
+          path: postmanPath(r),
+          ...(query.length && { query: query.map(([key, value]) => ({ key: forPostmanQuery(key), value: forPostmanQuery(value) })) }),
+          ...(params.length && { variable: params.map((key) => ({ key, value: inPostman(variableNames.get(key)) })) }),
+        },
+        description: Object.entries(r.responses ?? {}).map(([status, text]) => `${status}: ${text}`).join("\n"),
+      };
+      // Apidog expects the status of the first saved answer: without a 201 there it calls a correct one a failure, and a lone 404 beside "2XX" would become the goal. So a success comes first, or nothing is saved.
+      const exact = Object.entries(r.responses ?? {}).filter(([status]) => /^\d{3}$/.test(status));
+      const [good, other] = [true, false].map((wanted) => exact.filter(([status]) => status.startsWith("2") === wanted));
+      const response = (good.length ? [...good, ...other] : []).map(([status, text]) => ({ name: `${status}: ${text}`, originalRequest: request, code: Number(status), header: [], cookie: [], body: "" }));
       return {
         name: r.name,
         ...(event.length && { event }),
         // A provider has no session, and Postman leaves out the body of these two methods unless it is told not to.
         ...((r.webhook || prunesBody(r)) && { protocolProfileBehavior: { ...(r.webhook && { disableCookies: true }), ...(prunesBody(r) && { disableBodyPruning: true }) } }),
-        request: {
-          method: r.method,
-          ...(auth === "bearer" && !withToken(r) && { auth: { type: "noauth" } }),
-          header: headersOf(r, inPostman, "{{$guid}}").map(([key, value]) => ({ key, value })),
-          ...(postmanBody(r) && { body: postmanBody(r) }),
-          url: {
-            raw: `{{baseUrl}}/${postmanPath(r).join("/")}${query.length ? `?${query.map((pair) => pair.map(inAddress).join("=")).join("&")}` : ""}`,
-            host: ["{{baseUrl}}"],
-            path: postmanPath(r),
-            ...(query.length && { query: query.map(([key, value]) => ({ key: forPostmanQuery(key), value: forPostmanQuery(value) })) }),
-            ...(params.length && { variable: params.map((key) => ({ key, value: inPostman(variableNames.get(key)) })) }),
-          },
-          description: Object.entries(r.responses ?? {}).map(([status, text]) => `${status}: ${text}`).join("\n"),
-        },
+        request,
+        ...(response.length && { response }),
       };
     }),
   })),

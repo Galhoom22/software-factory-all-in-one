@@ -38,7 +38,7 @@ Turn the approved prototype into production UI that behaves well on real devices
 
 - Method: [`08-IMPLEMENTATION-DAY.md`](../../08-IMPLEMENTATION-DAY.md) · [`04-FEATURE_SDLC.md`](../../04-FEATURE_SDLC.md)
 - Judgment: [`cross-surface-compatibility.md`](../../07-judgment/cross-surface-compatibility.md) · [`playwright-e2e.md`](../../07-judgment/playwright-e2e.md) · [`languages.md`](../../07-judgment/languages.md) · [`seo-geo.md`](../../07-judgment/seo-geo.md) · [`human-code-review.md`](../../07-judgment/human-code-review.md) · [`context7-docs.md`](../../07-judgment/context7-docs.md)
-- Templates: [`docs/frontend/TESTING.md`](../../templates/docs/frontend/TESTING.md) · [`docs/frontend/ARCHITECTURE.md`](../../templates/docs/frontend/ARCHITECTURE.md) · the pinned [`technologies/`](../../technologies/README.md) pack
+- Templates: [`docs/frontend/TESTING.md`](../../templates/docs/frontend/TESTING.md) · [`docs/frontend/ARCHITECTURE.md`](../../templates/docs/frontend/ARCHITECTURE.md) · the pinned [`technologies/`](../../technologies/README.md) pack · for an app that installs or works offline: [`pwa`](../../technologies/pwa/README.md) and its [starter](../../templates/implementation/pwa/README.md)
 
 ## Sources
 

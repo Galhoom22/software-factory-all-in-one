@@ -67,6 +67,7 @@ software-factory-all-in-one/technologies/
   electron/                  ← Electron 45 pack
   tauri/                     ← Tauri 2 pack
   webextensions/             ← Browser extensions (Manifest V3) pack
+  pwa/                       ← Progressive web apps pack (install, offline, updates, push)
   python/                    ← Python 3.15 language pack
   go/                        ← Go 1.27 language pack
   nodejs/                    ← Node.js 26 LTS runtime pack
@@ -181,6 +182,7 @@ A pack whose pinned line the **vendor itself labels beta or preview** is marked 
 | [`electron/`](electron/README.md) | [`electron-45/`](electron/electron-45/README.md) | [`quality.md`](electron/quality.md) | ✅ |
 | [`tauri/`](tauri/README.md) | [`tauri-2/`](tauri/tauri-2/README.md) | [`quality.md`](tauri/quality.md) | ✅ |
 | [`webextensions/`](webextensions/README.md) | [`webextensions-mv3/`](webextensions/webextensions-mv3/README.md) | [`quality.md`](webextensions/quality.md) | ✅ |
+| [`pwa/`](pwa/README.md) | [`pwa-2026/`](pwa/pwa-2026/README.md) | [`quality.md`](pwa/quality.md) | ✅ |
 | [`python/`](python/README.md) | [`python-3.15/`](python/python-3.15/README.md) | [`quality.md`](python/quality.md) | ✅ |
 | [`go/`](go/README.md) | [`go-1.27/`](go/go-1.27/README.md) | [`quality.md`](go/quality.md) | ✅ |
 | [`nodejs/`](nodejs/README.md) | [`nodejs-26/`](nodejs/nodejs-26/README.md) | [`quality.md`](nodejs/quality.md) | ✅ |

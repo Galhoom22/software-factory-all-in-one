@@ -69,6 +69,8 @@ Paths under `software-factory-all-in-one/technologies/`.
 | ✅ | Tauri 2 slice | `technologies/tauri/tauri-2/` | **88** | use / stop / mistakes; v1 allowlist migration, async commands |
 | ✅ | Browser extensions pack hub | `technologies/webextensions/` | **88** | MV3 service workers, Chrome security guidance, cross-browser manifest, store policy |
 | ✅ | Manifest V3 slice | `technologies/webextensions/webextensions-mv3/` | **88** | use / stop / mistakes; MV2 removal, Chrome 148–153 changes |
+| ✅ | Progressive web apps pack hub | `technologies/pwa/` | **88** | Manifest, install, service worker, updates, sign-out, storage, push, stores; starter in `templates/implementation/pwa/` proved in Chrome |
+| ✅ | PWA 2026 slice | `technologies/pwa/pwa-2026/` | **88** | use / stop / mistakes; no worker needed to install, Lighthouse category gone |
 | ✅ | Python pack hub | `technologies/python/` | **88** | pyproject, PEP 8, typing, asyncio debug, standard-library security notes |
 | ✅ | Python 3.15 slice | `technologies/python/python-3.15/` | **88** | use / stop / mistakes; lazy imports, UTF-8 default, 3.14 t-strings |
 | ✅ | Go pack hub | `technologies/go/` | **88** | Effective Go, Code Review Comments, errors, context, govulncheck |
