@@ -8,7 +8,7 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 
 | ID | Decision | Status |
 |----|----------|--------|
-| SF-01 | Planning lives in its own repository; implementation repositories are separate | Accepted |
+| SF-01 | Planning lives in its own repository; implementation repositories are separate | Accepted; SF-77 says how many |
 | SF-02 | No MVP delivery mode — one actor at a time, to production quality | Accepted |
 | SF-03 | One rulebook: `AGENTS.md`; harness files are thin pointers | Accepted |
 | SF-04 | Outside methods are absorbed as judgment, never as a second constitution | Accepted |
@@ -72,6 +72,7 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 | SF-62 | Ideas come in, expression stays original, and a gate proves it | Accepted |
 | SF-63 | Existing code is evidence, not authority, and an audit never fixes | Accepted |
 | SF-64 | Routing is measured in the words people use, and a weak match says so | Accepted |
+| SF-77 | The application is one codebase until a requirement splits it | Accepted |
 | SF-76 | The caller says what a task means; the words only add to it | Accepted |
 | SF-75 | Where a value is refused, the gate names the way that works | Accepted |
 | SF-74 | A template for a tool is proved on the real tool, beside the stand-ins | Accepted |
@@ -493,6 +494,17 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** Ship a zero-dependency stdio MCP server at `mcp/server.mjs` with tools `factory_route_task`, `factory_get_guide` and `factory_check_gate`. Config snippets live in harness packs. The server is optional; `ARCHITECTURE.md` remains the text router when MCP is off.
 - **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
 - **Related:** SF-03, SF-27, SF-56, SF-58.
+
+### SF-77 The application is one codebase until a requirement splits it
+
+- **Date:** 2026-12-26
+- **Status:** Accepted; refines SF-01, which stays true: planning is always separate
+- **Context:** [`02-DELIVERY.md`](02-DELIVERY.md) had a table of two or three repositories, but not how to choose between them, while the README, the rulebook template and step 22 simply spoke of "separate frontend and backend repositories". A trial with one codebase showed more: `scripts/required-files.txt` demanded a frontend guide and a backend guide, and CI failed without either. A person who wanted a small booking page was led to three repositories, two pipelines and a contract with themselves.
+- **Decision:** One codebase is the default. It is split only for a reason that stands in the agreed scope: a second client of the same API, or different people who release each side. Sides that only have to run apart are two apps in one repository. [`02-DELIVERY.md`](02-DELIVERY.md) § Repositories is the single home, with the middle form (two apps in one repository) and with two plain folders for a product that goes to no hosting service. One guide, `docs/app/`, may take the place of the two folders, and the product's own list of required files says so. The agent tells the person the shape and its reason, and records what would change it.
+- **Proof:** `check-seed.mjs` turns a seeded repository into one codebase with one guide; its gates and `doctor` accept it.
+- **Rejected:** always splitting ("ready for later" is paid for every day, and a clean module boundary keeps the later split cheap), never splitting (a mobile app or a partner in the first scope needs a real API from the start), a score of points for complexity (false precision; one named reason decides), and a question to the person each time (the requirements answer it; the person can object to the recommendation).
+- **Consequences:** ✅ The paperwork fits the product, and the quality bar does not move. ❌ The document templates still ship as two folders, so an agent merges them by hand for one codebase.
+- **Related:** SF-01, SF-08, SF-29.
 
 ### SF-76 The caller says what a task means; the words only add to it
 

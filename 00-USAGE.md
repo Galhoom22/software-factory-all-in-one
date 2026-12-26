@@ -20,7 +20,7 @@ After planning is ready enough, you create separate **implementation** repositor
 
 - [Node.js](https://nodejs.org/) 20.12 or newer (it brings `npx`) and [Git](https://git-scm.com/). Not sure? Ask your agent to check and install them.
 - **Windows PowerShell says that "running scripts is disabled on this system"?** That is how Windows is set by default ([Microsoft](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies), checked 2026-12-25). Type `npx.cmd` instead of `npx`; no setting has to change.
-- A GitHub account (private repos recommended).
+- A GitHub account (private repos recommended). Without one, two local folders work too ([`02-DELIVERY.md`](02-DELIVERY.md) § Repositories).
 - An AI coding agent that can read this repo (Cursor, Codex, Claude, …).
 - Your product idea in any language (incomplete is fine).
 
@@ -83,7 +83,7 @@ Skip anything the project does not need. Prefer links over duplication.
 | Repository | Role |
 |------------|------|
 | **Planning** (this pattern) | Requirements, specs, contracts, standards, prototype mocks, backlog wording |
-| **Implementation** (separate repos) | Real frontend / backend / mobile / infra code |
+| **Implementation** (one application repo or folder; more only when a requirement asks for it, [`02-DELIVERY.md`](02-DELIVERY.md) § Repositories) | The real application code |
 
 The agent prepares boundaries and handoff; it does **not** mix production app code into the planning repo, and does **not** create implementation repos unless you authorize that.
 
@@ -94,7 +94,7 @@ Edit `my-project-requirements.md` again. On the next session the agent reconcile
 ## After planning is ready
 
 1. Review the formal `requirements.md` and key docs with the agent.
-2. Create implementation repositories when you choose.
+2. Create the application's repository or folder when you choose. The agent proposes the shape from your requirements: one codebase for a simple product, a separate frontend and backend only for a stated reason.
 3. Use [`04-FEATURE_SDLC.md`](04-FEATURE_SDLC.md) and [`08-IMPLEMENTATION-DAY.md`](08-IMPLEMENTATION-DAY.md) in those repos for feature and day delivery.
 4. CI/CD stays **progressive** (Phase A = CI only until host hooks exist) — [`09-CI-CD.md`](09-CI-CD.md).
 

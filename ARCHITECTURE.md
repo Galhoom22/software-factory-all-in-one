@@ -137,6 +137,6 @@ Then pass the **weak-agent test** before committing: the § 1 route row for the 
 
 ## 7. Known limits
 
-- **Team shape.** Templates assume frontend and backend seats (`docs/frontend/`, `docs/backend/`, SRS owners FE / BE / Both). Mobile, desktop, data and infrastructure surfaces are thinner — see [`coverage/07-software-surfaces.md`](coverage/07-software-surfaces.md).
+- **Team shape.** Templates ship frontend and backend seats (`docs/frontend/`, `docs/backend/`, SRS owners FE / BE / Both); a product with one codebase merges them ([`02-DELIVERY.md`](02-DELIVERY.md) § Repositories). Mobile, desktop, data and infrastructure surfaces are thinner — see [`coverage/07-software-surfaces.md`](coverage/07-software-surfaces.md).
 - **Self-assessed coverage.** Atlas percentages are judgment; treat them as orientation.
 - **Markdown edge cases.** The integrity gate covers the table and link failures seen in practice, not every CommonMark corner.

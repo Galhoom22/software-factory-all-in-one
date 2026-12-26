@@ -1,4 +1,5 @@
 # The files this repository cannot do without, one per line: scripts/check-agents.mjs (in CI) and the kit's doctor read this list.
+# One codebase (docs/DELIVERY.md, Repositories)? Put docs/app/README.md, docs/app/ARCHITECTURE.md, docs/app/TESTING.md and docs/app/DEPLOYMENT.md in place of the lines that start with docs/frontend/ and docs/backend/.
 # Using CodeRabbit? Add docs/CODERABBIT.md and each owner's coderabbit.yaml and CODERABBIT_GUIDELINES.md.
 # Using TestSprite? Add docs/TESTSPRITE.md and each owner's TESTSPRITE_GUIDELINES.md.
 README.md

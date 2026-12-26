@@ -611,6 +611,19 @@ const CLEAN_PLUGIN_RE = /No issues found\.\s*Checked for bugs and CLAUDE\.md com
 const INCOMPLETE_REVIEW_RE = /\b(?:unable to (?:review|complete|inspect|access|fetch|verify)|could not (?:review|complete|inspect|access|fetch|load|read|verify)|failed to (?:review|complete|inspect|access|fetch|load|read)|review (?:is )?(?:incomplete|unverified|skipped)|skipped (?:the |this )?review|did not (?:complete|review))\b/i;
 const NEGATED_CLEAN_RE = /\b(?:not|cannot|can't|couldn't|never|hardly|cannot confirm|cannot say|cannot conclude|don't think|do not think)\b[^.\n]{0,40}\bno (?:high-signal )?issues found\b/i;
 
+/** The shape Claude Code must answer in, so that no wording has to be recognised. The workflow holds the same line. */
+export const VERDICT_SCHEMA =
+  '{"type":"object","required":["verdict","findings"],"properties":{"verdict":{"enum":["passed","changes_requested","incomplete"]},"findings":{"type":"array","items":{"type":"object","required":["severity","confidence","file","line","explanation","evidence","reproductionOrValidation","recommendedFix"],"properties":{"severity":{"enum":["critical","high","medium","low"]},"confidence":{"enum":["high","medium","low"]},"file":{"type":"string"},"line":{"type":"integer"},"explanation":{"type":"string"},"evidence":{"type":"string"},"reproductionOrValidation":{"type":"string"},"recommendedFix":{"type":"string"}}}}}}';
+const VERDICT_RULE =
+  'Answer with "passed" and no findings when you found nothing, with "changes_requested" and every finding, or with "incomplete" when you could not review all of it.';
+
+/** The answer in that shape, or null when there is none. It is never read as prose: a finding may quote "Final verdict:". */
+function structuredAnswer(resultMsg, expectedHeadSha) {
+  const answer = resultMsg?.structured_output;
+  if (answer === undefined || answer === null) return null;
+  return verdictFromObject(JSON.stringify(answer), expectedHeadSha)?.value ?? malformedVerdictResult();
+}
+
 function isStandaloneCleanFinal(text) {
   const trimmed = String(text ?? "").trim();
   if (!trimmed) return false;
@@ -909,7 +922,8 @@ export function detectClaudeOutcome(claudeResult, expectedHeadSha, snapshot = {}
     };
   }
 
-  const resultText = String(resultMsg.result ?? "").trim();
+  const structured = structuredAnswer(resultMsg, expectedHeadSha);
+  const resultText = structured ? "" : String(resultMsg.result ?? "").trim();
   const isFallbackActor = (login) => {
     const actor = String(login ?? "").trim();
     return Boolean(actor) && !isCodeRabbitBotLogin(actor) && /(?:claude|github-actions\[bot\])/i.test(actor);
@@ -933,7 +947,7 @@ export function detectClaudeOutcome(claudeResult, expectedHeadSha, snapshot = {}
     };
   }
 
-  const jsonParsed = parseJsonFindingsFromText(resultText, expectedHeadSha);
+  const jsonParsed = structured ?? parseJsonFindingsFromText(resultText, expectedHeadSha);
   let findings = jsonParsed.findings;
 
   if (!jsonParsed.structured && findings.length === 0 && !jsonParsed.finalClean) {
@@ -1096,11 +1110,14 @@ export function sanitizeClaudeExecutionPayload(rawText) {
   const errors = Array.isArray(resultMsg?.errors)
     ? resultMsg.errors.map((error) => classifiedRetryError(error) || (USAGE_EXHAUSTED_RE.test(String(error ?? "")) ? "rate_limit" : "")).filter(Boolean)
     : [];
+  const structured = structuredAnswer(resultMsg, "");
   payload.push({
     type: "result",
     subtype: resultMsg?.subtype ?? "error",
     is_error: resultMsg?.is_error === true,
-    result: minimizedVerdictText(resultMsg?.result ?? ""),
+    result: structured ? "" : minimizedVerdictText(resultMsg?.result ?? ""),
+    // A finding that did not hold up leaves no findings list, which blocks.
+    ...(structured && { structured_output: { verdict: structured.verdict, findings: structured.invalidFindingsCount ? null : structured.findings.map(minimizedFinding) } }),
     errors,
   });
   return JSON.stringify(payload);
@@ -1664,6 +1681,7 @@ export function buildLocalClaudeArgs({ repo, prNumber, headSha, pluginDir = null
     "Do not run gh pr diff; it follows the live pull request head. Review only this verified clean checkout of the named SHA.",
     "Inspect correctness, security/authz, data integrity/migrations, concurrency, error handling, performance, architecture, regression risk, test coverage, and repo conventions.",
     "Include severity, confidence, file, line, technical explanation, supporting evidence, reproduction/validation, and recommended fix for every finding.",
+    VERDICT_RULE,
   ].join(" ");
 
   const disallowed = commentOnPr
@@ -1690,6 +1708,8 @@ export function buildLocalClaudeArgs({ repo, prNumber, headSha, pluginDir = null
     disallowed.join(","),
     "--append-system-prompt",
     systemAppend,
+    "--json-schema",
+    VERDICT_SCHEMA,
   ];
   if (pluginDir) args.push("--plugin-dir", pluginDir);
   return args;
@@ -2866,7 +2886,7 @@ async function runPublishWorkflowRun({ repo, token, opts, trustedPublishers }) {
         ok: false,
         status: REVIEW_STATUS.BLOCKED,
         reason: "claude_artifact_transfer_failed",
-        detail: "Claude execution output artifact missing or failed to transfer",
+        detail: "Claude left no review output; the claude_fallback job of this run shows which step failed",
         findings: [],
       };
     } else {

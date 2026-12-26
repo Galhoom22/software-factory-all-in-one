@@ -24,7 +24,7 @@ Last audit: **2026-12-01** (Swift, SwiftUI, Android, Dart, Flutter, React Native
 
 | Surface | Mark | % | What exists today | Biggest gap |
 |---------|------|---|-------------------|-------------|
-| **Web apps** (SSR / SPA / MPA / marketing + signed-in) | ✅ | **88** | Method + FE/BE templates + Next/React/Vue/**Angular**/**SvelteKit**/Inertia/HTML/CSS/JS/**TS**/Tailwind packs + prototype rails | Mobile-web / PWA depth; full prototype scaffold in templates |
+| **Web apps** (SSR / SPA / MPA / marketing + signed-in) | ✅ | **88** | Method + FE/BE templates + Next/React/Vue/**Angular**/**SvelteKit**/Inertia/HTML/CSS/JS/**TS**/Tailwind packs + [**PWA** pack](../technologies/pwa/README.md) and starter + prototype rails | A PWA shipped by a product on a real iPhone and through a store; full prototype scaffold in templates |
 | **Web / HTTP APIs & modular backends** | ✅ | **92** | API contract, readiness, design, Laravel/PHP/Symfony/.NET + **ASP.NET Core**, **Python** (Django, FastAPI), **Go**, **Node.js** and **Java** (Spring Boot) packs, day gates, testing guides | Non-REST (gRPC/GraphQL) packs thin |
 | **Admin / internal tools (web)** | ✅ | **78** | Filament + Livewire + Alpine packs; same web rails | Desktop-admin / thick-client patterns |
 | **Mobile — iOS native** | ⚠️ | **82** | **Swift** + **SwiftUI** + **UIKit** + **SwiftData** packs + [`07-judgment/mobile-release.md`](../07-judgment/mobile-release.md) | Live store-ship lessons when first iOS product ships |

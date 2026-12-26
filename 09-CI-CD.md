@@ -99,6 +99,7 @@ Production: manual “Deploy production” workflow on main, after green CI of t
 ```
 
 - Store deploy hook URLs only as GitHub secrets (`DEPLOY_HOOK_STAGING`, `DEPLOY_HOOK_PRODUCTION` in a `production` environment that allows deployments from `main` only).
+- **Turn off the host's own deploy on every push** (Render: Auto-Deploy off). Otherwise it ships commits that CI has not checked, beside the job that waits for them. The build writes its own commit into the health answer; Render gives it as `RENDER_GIT_COMMIT`.
 - API contract changes: deploy **backend** production before frontend.
 - Rollback: revert on `main`, let CI redeploy staging, then run production deploy again (or host release history in an emergency, then fix `main` immediately).
 - **Mobile store releases (iOS / Android / cross-platform):** store binaries follow the same progressive-gate discipline, but signing, store-controlled processing/review, staged rollouts and forward-only rollback constraints live in [`07-judgment/mobile-release.md`](07-judgment/mobile-release.md) — never claim a mobile release is live when the upload command exits.

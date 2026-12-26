@@ -45,8 +45,9 @@ Answer in this order (short, decisive):
 2. **Options** — 2–3 credible stacks, each with fit / cost / risk.
 3. **Recommendation** — one primary choice for *this* product and why the others lose.
 4. **Specification** — language(s), frameworks, FE↔BE join (API contract vs server-driven UI vs hybrid), data store class, key packages, and which `technologies/` packs agents must open when coding.
-5. **Architecture & patterns** — one paragraph + pointers: modular boundaries, auth posture, where domain logic lives; patterns only if earned.
-6. **Decision gate** — if lasting: propose ADR text; do not silently edit SRS pins.
+5. **Shape of the application** — one codebase, or a split with the requirement that asks for it ([`02-DELIVERY.md`](../02-DELIVERY.md) § Repositories); the stack and the shape are chosen together, since some stacks force a split.
+6. **Architecture & patterns** — one paragraph + pointers: modular boundaries, auth posture, where domain logic lives; patterns only if earned.
+7. **Decision gate** — if lasting: propose ADR text; do not silently edit SRS pins.
 
 ## Technologies packs vs selection
 

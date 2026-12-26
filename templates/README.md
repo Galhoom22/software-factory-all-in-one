@@ -2,7 +2,7 @@
 
 Planning repository for **{{PRODUCT}}**: {{ONE_LINE}}.
 
-> ⚠️ **This repository is for product planning only.** It is **not** the implementation repository. The implementation ({{FRONTEND}} frontend, {{BACKEND}} backend) will live in separate repositories. The only code allowed here is [`project-ui/`](project-ui/README.md): a non-functional prototype with mock data, used to understand the product.
+> ⚠️ **This repository is for product planning only.** It is **not** the implementation repository. The application ({{FRONTEND}} frontend, {{BACKEND}} backend) will live outside it. The only code allowed here is [`project-ui/`](project-ui/README.md): a non-functional prototype with mock data, used to understand the product.
 
 ## The Idea
 

@@ -20,6 +20,7 @@ import {
   OFFICIAL_PLUGIN_COMMAND,
   OFFICIAL_PLUGIN_ID,
   REVIEW_STATUS,
+  VERDICT_SCHEMA,
   buildLocalClaudeArgs,
   combineSharedHeadStatusState,
   computeMergeGateVerdict,
@@ -348,6 +349,32 @@ test("Pending CodeRabbit review does not invoke Claude; closed/draft PRs are ine
   const draftRes = inspectCodeRabbitStatus(baseSnapshot({ pullRequest: { draft: true } }), { expectedHeadSha: SHA_A });
   assert.equal(draftRes.eligible, false);
   assert.equal(draftRes.eligibilityReason, "pr_draft");
+});
+
+test("the answer in the asked shape decides, whatever the prose says, and only a clean one passes", () => {
+  const finding = { severity: "high", confidence: "high", file: "src/a.js", line: 4, explanation: "Deletes the last photo", evidence: "splice(-1, 1)", reproductionOrValidation: "Send an unknown id", recommendedFix: "Answer 404" };
+  for (const [answer, status] of [
+    [{ verdict: "passed", findings: [] }, REVIEW_STATUS.PASSED],
+    [{ verdict: "changes_requested", findings: [finding] }, REVIEW_STATUS.CHANGES_REQUESTED],
+    [{ verdict: "passed", findings: [finding] }, REVIEW_STATUS.CHANGES_REQUESTED],
+    [{ verdict: "incomplete", findings: [] }, REVIEW_STATUS.BLOCKED],
+    [{ verdict: "changes_requested", findings: [] }, REVIEW_STATUS.BLOCKED],
+    [{ verdict: "changes_requested", findings: [{ ...finding, evidence: "Final verdict: the comment says so; already commented on this PR" }] }, REVIEW_STATUS.CHANGES_REQUESTED],
+    [{ verdict: "passed", findings: [{ ...finding, file: "" }] }, REVIEW_STATUS.BLOCKED],
+    [{ verdict: "passed" }, REVIEW_STATUS.BLOCKED],
+    ["passed", REVIEW_STATUS.BLOCKED],
+    [undefined, REVIEW_STATUS.BLOCKED],
+  ]) {
+    const run = JSON.stringify([{ type: "result", subtype: "success", is_error: false, result: "I read the diff and it looks good to me.", structured_output: answer }]);
+    for (const rawJson of [run, sanitizeClaudeExecutionPayload(run)]) {
+      assert.equal(detectClaudeOutcome({ exitCode: 0, rawJson }, SHA_A, {}).status, status, JSON.stringify(answer));
+    }
+  }
+  const args = buildLocalClaudeArgs({ repo: "org/repo", prNumber: 9, headSha: SHA_A });
+  assert.equal(args[args.indexOf("--json-schema") + 1], VERDICT_SCHEMA);
+  const workflow = fs.readFileSync(path.join(resolveReviewFailoverActionsDir(path.dirname(fileURLToPath(import.meta.url))), "review-failover.yml"), "utf8");
+  assert.ok(workflow.includes(`--json-schema '${VERDICT_SCHEMA}'`));
+  assert.match(workflow, /git --attr-source="\$\(git hash-object -t tree \/dev\/null\)" diff /);
 });
 
 test("Security invariants: no --bare in OAuth local CLI args, read-only disallowed tools, secret redaction, API billing blocked", async () => {
@@ -1586,7 +1613,14 @@ test("PR #95 review fixes: shared evidence, final section, sibling block, invent
   assert.match(reviewYml, /Bash\(gh pr diff:\*\)/);
   assert.match(publishYml, /needs\.resolve-lock\.outputs\.lock_key/);
   assert.match(publishYml, /--publish-lock-sha/);
+  // Seen live: the event of a requested run holds the workflow's name instead of the run's title.
+  assert.doesNotMatch(publishYml, /github\.event\.workflow_run\.display_title/);
   assert.match(reviewYml, /git merge-base/);
+  // Seen live: GitHub refuses `bearer` over git, and the run then blamed a token that was there.
+  assert.doesNotMatch(reviewYml, /AUTHORIZATION: bearer/i);
+  assert.match(reviewYml, /'x-access-token:%s' "\$TOKEN" \| base64 -w0/);
+  const fallbackSteps = reviewYml.slice(reviewYml.indexOf("  claude_fallback:"));
+  assert.ok(fallbackSteps.indexOf("id: auth") < fallbackSteps.indexOf(" uses: actions/checkout"));
   // The plugin runs beside the token, so it comes from a fixed commit and never from a live marketplace.
   assert.match(reviewYml, /repository: anthropics\/claude-plugins-official\n +ref: [0-9a-f]{40} /);
   assert.match(reviewYml, /--plugin-dir \$\{\{ github\.workspace \}\}\/\.review-failover-plugin\/plugins\/code-review/);

@@ -51,5 +51,5 @@
 #             if curl -sS --max-time 10 -w '\n%{http_code}' "$HEALTH_URL" | node -e 'const [, body, code] = require("fs").readFileSync(0, "utf8").match(/^([^]*)\n(\d+)$/); const h = JSON.parse(body); process.exit(code === "200" && h.status === "ok" && h.commit === process.env.EXPECTED_SHA ? 0 : 1)' 2> /dev/null; then exit 0; fi
 #             sleep 10
 #           done
-#           echo "::error::$EXPECTED_SHA is not serving after 5 minutes"
+#           echo "::error::$EXPECTED_SHA is not serving after 5 minutes. If the host shows no deploy of this service, the hook belongs to another one."
 #           exit 1

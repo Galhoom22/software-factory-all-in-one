@@ -40,16 +40,17 @@ Each concern has one owner, so no client depends on a hand-added header:
 | CSRF token | **Packs** | A generated pre-request script on each unsafe method sets the header. In Postman (Apidog imports it) it fetches the CSRF cookie itself; it stands at the request, so importers keep it, and the token rotates on login, so it is never cached. In Insomnia a script's own request has no cookies, so the script takes the token from the cookies of that host |
 | Bearer token | **Packs** | A login script stores the token in the environment; the other requests send it |
 | `Idempotency-Key` | **Packs** | `"@attempt"` in the inventory: a script makes one key per attempt and keeps it while the outcome is open (no answer, 202, 408, 409, 425, 429, 5xx), so a retry cannot run the action twice; after any other answer the next send gets a new key. To start a new attempt earlier, empty its `attempt_…` variable |
-| Webhooks | **Packs** | A provider calls them without a session: marked `webhook`, they go out without the cookie jar, the bearer token and the CSRF token |
+| Webhooks | **Packs** | A provider calls them without a session: marked `webhook`, they go out without the cookie jar, the bearer token and the CSRF token. Apidog alone sends the cookies all the same: clear them first ([steps](../templates/docs/api-clients/apidog/README.md)) |
+| Expected status | **Packs** | Each documented status is a saved answer in the Postman pack. Apidog takes the first one as the status that it expects |
 
 ### Which client can run which sign-in
 
-"Runnable on import" is a promise of the Postman and Insomnia packs. Read the others by this table. Both generated examples were run on 2026-12-24, with newman 6.2.3 and Insomnia's inso 13.5.0, against a small server that refuses a wrong origin, a stale CSRF token, a missing bearer token and a webhook that carries a session: every request was accepted, in both modes, and a payment kept its key through a 503, a lost answer and a 409. The other rows follow the tools' documentation.
+"Runnable on import" is a promise of the Postman and Insomnia packs. Read the others by this table. Both generated examples were run on 2026-12-24, with newman 6.2.3 and Insomnia's inso 13.5.0, against a small server that refuses a wrong origin, a stale CSRF token, a missing bearer token and a webhook that carries a session: every request was accepted, in both modes, and a payment kept its key through a 503, a lost answer and a 409. The cookie-session pack was also imported into the Apidog 2.8.52 application on 2026-12-26 and sent from there ([result](../templates/docs/api-clients/apidog/README.md)). Nobody has yet imported the packs into the Postman and Insomnia applications themselves; what is proved for those two is their command-line runners. The Swagger UI row follows the documentation.
 
 | Client | No sign-in | Bearer token | Cookie session with CSRF |
 |--------|------------|--------------|--------------------------|
 | Postman (collection + environment) | Runs | Runs; the login stores the token | Runs; each unsafe request fetches its token |
-| Apidog (imports the Postman pack) | Runs | Runs once you have seen its script work in your version | The same: check `X-XSRF-TOKEN` under **Actual Request** on the first unsafe Send |
+| Apidog (imports the Postman pack) | Runs | Runs once you have seen its script work in your version | Runs; each unsafe request fetches its token. Clear the cookies before a webhook |
 | Insomnia (format 4 export) | Runs | Runs; the login stores the token | Runs once the request for the CSRF cookie was sent ([steps](../templates/docs/api-clients/insomnia/README.md)) |
 | Swagger UI, or any OpenAPI import | Runs when the server allows the origin | Paste the token under Authorize | Browsing only: no `Origin`, no CSRF token |
 

@@ -106,6 +106,7 @@ const BY_HAND = {
   javascript: "yearly standard",
   "laravel-go": "beta, documentation only",
   "laravel-rust": "beta, documentation only",
+  pwa: "web standards, dated documentation",
   "shopify-themes": "dated documentation",
   swiftdata: "ships with Xcode",
   swiftui: "ships with Xcode",

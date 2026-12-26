@@ -1,6 +1,6 @@
 # Implementation GitHub Actions skeletons
 
-Copy into each **frontend** or **backend** implementation repository under `.github/workflows/`. Do **not** copy these into the planning repository (planning uses [`../../.github/workflows/ci.yml`](../../.github/workflows/ci.yml)).
+Copy into the application's repository (each one, if the product has several) under `.github/workflows/`. With one codebase, use a single `ci.yml` that holds the checks of both skeletons that apply, not two pipelines. Do **not** copy these into the planning repository (planning uses [`../../.github/workflows/ci.yml`](../../.github/workflows/ci.yml)).
 
 **Progressive copy (do not skip ahead):**
 

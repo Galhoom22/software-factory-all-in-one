@@ -103,6 +103,25 @@ jobs:
           tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
           PATH="$RUNNER_TEMP:$PATH" node scripts/prove-image.mjs
 
+  # The PWA starter in a real Chrome: stand-ins for the browser passed while a page reloaded itself without end.
+  pwa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+
+      # The runner brings Google Chrome; playwright-core only drives it.
+      - name: The PWA starter in a real browser (SF-74)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          node scripts/prove-pwa.mjs "$RUNNER_TEMP/browser"
+
   # People run the npx commands on Windows too, and package.json promises Node 20.12.
   commands-on-windows:
     runs-on: windows-latest

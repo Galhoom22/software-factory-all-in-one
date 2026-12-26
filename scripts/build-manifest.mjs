@@ -56,6 +56,7 @@ const ASKED_AS = {
   "agents/windsurf/README.md": ["windsurf", "devin"],
   "00-USAGE.md": ["how do i start", "where do i start", "get started", "getting started"],
   "01-STEPS.md": ["prd", "brd", "srs", "requirements document", "new repository", "new repo", "product idea"],
+  "02-DELIVERY.md": ["monorepo", "mono repo", "how many repo", "one repo", "single repo", "two repo", "three repo", "separate repo", "separate the backend", "separate the frontend", "separate backend", "separate frontend", "split the frontend and the backend", "split the backend and the frontend", "split frontend and backend into", "split the frontend and backend into", "one codebase", "single codebase", "same codebase", "without github", "have no github", "not on github", "not use github"],
   "03-PROTOTYPE.md": ["prototype", "wireframe", "mockup", "mock-up", "clickable"],
   "04-FEATURE_SDLC.md": ["definition of done", "acceptance criteria", "feature spec"],
   "09-CI-CD.md": ["github actions", "build pipeline", "roll back", "rollback", "build is red", "build is failing", "build fails", "failing build", "broken build", "build takes", "slow build", "slow builds", "build is slow"],
@@ -115,6 +116,7 @@ const ASKED_AS = {
   "system-design/caching/README.md": ["cache"],
   "07-judgment/cli-tools.md": ["write a script", "command line tool", "command-line tool"],
   "technologies/go/README.md": ["golang"],
+  "technologies/pwa/README.md": ["pwa", "progressive web app", "work offline", "works offline", "offline mode", "offline page", "without internet", "service worker", "installable web", "installable site", "installable app", "install the site", "install our site", "install the web app", "on their home screen", "to the home screen", "to their home screen", "phone's home screen", "add to home screen", "web app manifest", "web push"],
   "technologies/webextensions/README.md": ["chrome extension", "browser extension", "firefox extension", "edge extension"],
 };
 
