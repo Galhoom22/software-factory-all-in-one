@@ -586,7 +586,17 @@ fs.writeFileSync(path.join(out, "postman/api.postman_collection.json"), JSON.str
     const same = lf(fs.readFileSync(path.join(clients, made), "utf8")) === lf(fs.readFileSync(path.join(shipped, template), "utf8"));
     check(`H: ${template} is what the generator makes of the example inventory`, fact(same, "run generate-api-clients.mjs on inventory.example.json and copy the file over the template"));
   }
+  for (const [responses, codes] of [[{ "2XX": "Paid", 404: "Unknown order" }, undefined], [{ 103: "Early hints", 201: "Paid", 404: "Unknown order" }, "201,103,404"]]) {
+    const changed = structuredClone(example);
+    changed.folders[1].requests[1].responses = responses;
+    gate(changed);
+    const saved = JSON.parse(fs.readFileSync(path.join(clients, "postman/api.postman_collection.json"), "utf8")).item[1].item[1].response?.map((answer) => answer.code).join();
+    check(`H: a client expects a success first, or nothing: ${Object.keys(responses)}`, fact(saved === codes, String(saved)));
+  }
+  gate(example);
   const variables = (file, pick) => Object.keys(pick(JSON.parse(fs.readFileSync(path.join(shipped, file), "utf8")))).join();
+  const paying = JSON.parse(fs.readFileSync(path.join(shipped, "postman/collection.template.json"), "utf8")).item[1].item[1];
+  check("H: a request brings the statuses of its answers, so Apidog expects 201 where the contract says 201", fact(paying.response?.map((answer) => answer.code).join() === "201,409", JSON.stringify(paying.response?.map((answer) => answer.code))));
   const inExport = variables("insomnia/collection.template.json", (doc) => doc.resources.find((r) => r._type === "environment").data);
   check("H: Insomnia's environment template names the variables of the export", fact(variables("insomnia/environment.template.json", (doc) => doc.data) === inExport, inExport));
 
@@ -1167,6 +1177,38 @@ function productScenarios() {
     check(`B: the planning entry ${ok ? "takes a short idea" : "asks for an idea"}: ${JSON.stringify(idea)}`, fact((run.status === 0) === ok && (ok || /one sentence is enough/.test(run.stderr)), run.stdout + run.stderr));
   }
   fs.writeFileSync(entryFile, ideaBefore);
+  {
+    // One codebase needs one guide: the split into frontend and backend is a choice, and no gate may force it (SF-77).
+    const one = path.join(tmp, "one-codebase");
+    fs.cpSync(fresh, one, { recursive: true });
+    fs.mkdirSync(path.join(one, "docs", "app"));
+    const guides = ["README", "ARCHITECTURE", "TESTING", "DEPLOYMENT"].map((name) => `docs/app/${name}.md`);
+    for (const f of guides) fs.writeFileSync(path.join(one, f), "# One guide\n\nBoth sides of the codebase.\n");
+    for (const side of ["frontend", "backend"]) fs.rmSync(path.join(one, "docs", side), { recursive: true });
+    const list = path.join(one, "scripts", "required-files.txt");
+    const kept = fs.readFileSync(list, "utf8").split(/\r?\n/).filter((l) => !/^docs\/(frontend|backend)\//.test(l));
+    fs.writeFileSync(list, [...kept, ...guides].join("\n"));
+    // As 02-DELIVERY.md asks: every link to a folder that went away now leads to the one guide.
+    for (const f of fs.readdirSync(one, { recursive: true }).map((name) => name.split(path.sep).join("/"))) {
+      if (!f.endsWith(".md") || f.startsWith(`${KIT_DIR}/`)) continue;
+      const moved = (link, target) => {
+        const [, name] = path.posix.join(path.posix.dirname(f), target.split("#")[0]).match(/^docs\/(?:frontend|backend)(?:\/(.*))?$/) ?? [];
+        if (name === undefined && !/^docs\/(?:frontend|backend)$/.test(path.posix.join(path.posix.dirname(f), target))) return link;
+        const guide = guides.includes(`docs/app/${name}`) ? name : "README.md";
+        return `](${path.posix.relative(path.posix.dirname(f), `docs/app/${guide}`)})`;
+      };
+      const text = fs.readFileSync(path.join(one, f), "utf8");
+      fs.writeFileSync(path.join(one, f), text.replace(/\]\(([^)\s]+)\)/g, moved));
+    }
+    for (const s of ["check-delivery", "check-agents", "check-scope", "check-planning-entry", "check-srs-owners"]) check(`B: ${s}.mjs accepts one codebase with one guide`, node(one, `scripts/${s}.mjs`));
+    check("B: the links hold in one codebase with one guide", node(one, `${KIT_DIR}/scripts/check-content-integrity.mjs`, "--root", ".", "--product"));
+    const doctor = () => spawnSync(process.execPath, [path.join(KIT, "bin", "cli.mjs"), "doctor", one], { encoding: "utf8" });
+    const sound = doctor();
+    check("B: doctor finds only the open placeholders in one codebase with one guide", fact(/PLACEHOLDERS/.test(sound.stderr) && sound.stderr.match(/^ +FAIL: /gm).length === 1, sound.stdout + sound.stderr));
+    fs.rmSync(path.join(one, "docs", "app", "TESTING.md"));
+    const lost = doctor();
+    check("B: doctor names a lost file of the one guide", fact(lost.status === 1 && lost.stderr.includes("missing product file: docs/app/TESTING.md"), lost.stdout + lost.stderr));
+  }
   check("B: AGENTS.md names the list of required files", fact(fs.readFileSync(path.join(fresh, "AGENTS.md"), "utf8").includes("(scripts/required-files.txt)"), "no link to scripts/required-files.txt"));
   const line = entryState().match(/new or changed.*(Reconciled with my-project-requirements\.md: [0-9a-f]{12})/)?.[1];
   fs.appendFileSync(rootRequirements, `\n${line}\n`);
@@ -1541,6 +1583,7 @@ const PARTS = {
   "prove-test": () => proveTestScenarios(path.join(tmp, "prove-test-repo")),
   deploy: () => shellScenarios(path.join(tmp, "shell")),
   "review-failover": reviewFailoverScenarios,
+  pwa: () => check("J: pwa.test.mjs", node(KIT, "--test", path.join(KIT, "templates", "implementation", "pwa", "pwa.test.mjs"))),
   "api-clients": () => apiClientScenarios(path.join(tmp, "api-clients-repo")),
 };
 const asked = process.argv.slice(2);

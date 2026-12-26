@@ -94,5 +94,5 @@ jobs:
             fi
             sleep 10
           done
-          echo "::error::$EXPECTED_SHA is not serving after 5 minutes"
+          echo "::error::$EXPECTED_SHA is not serving after 5 minutes. If the host shows no deploy of this service, the hook may belong to another one."
           exit 1

@@ -34,7 +34,7 @@ Judgment for SAD/ADR craft: factory [`07-judgment/sad-adr.md`](../software-facto
 
 | ID | Decision | Status |
 |----|----------|--------|
-| D-01 | Separate planning repository; implementation in its own repositories | Accepted |
+| D-01 | Separate planning repository; the application lives outside it | Accepted |
 | D-02 | No MVP mode — actor loop is the only delivery method | Accepted |
 
 ## 3. Decisions
@@ -43,7 +43,7 @@ Judgment for SAD/ADR craft: factory [`07-judgment/sad-adr.md`](../software-facto
 
 - **Context:** Requirements, compliance, and design must be agreed before code, and the developers need one shared reference.
 - **Options considered:** (1) Plan and code in one repo — faster start, mixes concerns. (2) Separate planning repo — clearer SoT, more remotes.
-- **Decision:** This repository holds planning documents and a prototype in `project-ui/` (mock data, no backend). Application code lives in separate repositories.
+- **Decision:** This repository holds planning documents and a prototype in `project-ui/` (mock data, no backend). Application code lives outside it. In how many repositories is a decision of its own, taken from the requirements before the first one is created (`docs/DELIVERY.md`, "Repositories").
 - **Consequences:** ✅ One source of truth that every developer reads. ✅ The prototype shows every screen and state before implementation. ❌ Documents and implementation can drift, so every change updates all affected documents in the same commit.
 - **Details:** `AGENTS.md`, [`project-ui/README.md`](../project-ui/README.md).
 - **Related:** D-02.

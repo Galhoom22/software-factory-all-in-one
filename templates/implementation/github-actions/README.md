@@ -1,6 +1,14 @@
 # Implementation GitHub Actions skeletons
 
-Copy into each **frontend** or **backend** implementation repository under `.github/workflows/`. Do **not** copy these into the planning repository (planning uses [`../../.github/workflows/ci.yml`](../../.github/workflows/ci.yml)).
+Copy into the application's repository (each one, if the product has several) under `.github/workflows/`. With one codebase, use a single `ci.yml` that holds the checks of both skeletons that apply, not two pipelines. If it uses both Composer and npm, keep both "weekly update file" steps and give `dependabot.yml` an entry for each. Do **not** copy these into the planning repository (planning uses [`../../.github/workflows/ci.yml`](../../.github/workflows/ci.yml)).
+
+**Two apps in one repository, a folder each:** one `ci.yml` too, with the jobs of both skeletons under different names. The skeletons expect the app at the root, so change these places for each folder:
+
+- `working-directory: <folder>` on each step that installs, audits, formats, tests, builds or runs `php artisan`. The secret scan and the weekly update check stay at the root.
+- `cache-dependency-path: <folder>/package-lock.json` beside `cache: npm`.
+- One entry in `dependabot.yml` for each app, with `directory: /<folder>`, and the same folder instead of `"/"` in the weekly update check.
+- The folder in front of every path in `hashFiles(...)` and in the image job.
+- `needs:` of the deploy job names the jobs of both apps, unless each app has a deploy of its own.
 
 **Progressive copy (do not skip ahead):**
 

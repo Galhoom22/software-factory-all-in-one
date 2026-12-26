@@ -29,7 +29,9 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+      actions: read # reads the title of the run
     outputs:
+      display_title: ${{ steps.lock.outputs.display_title }}
       lock_key: ${{ steps.lock.outputs.lock_key }}
     steps:
       - name: Resolve shared publish lock key
@@ -37,7 +39,7 @@ jobs:
         env:
           RUN_EVENT: ${{ github.event.workflow_run.event }}
           RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
-          DISPLAY_TITLE: ${{ github.event.workflow_run.display_title }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
@@ -56,17 +58,23 @@ jobs:
             if (eventName === "pull_request") {
               write(String(process.env.RUN_HEAD_SHA || "").trim());
             } else if (eventName === "workflow_dispatch") {
-              const title = String(process.env.DISPLAY_TITLE || "");
-              const match = title.match(/^dispatch-pr:([1-9][0-9]*)$/);
-              if (!match) {
-                console.error("workflow_dispatch lock failed: run title is not dispatch-pr:<number>");
-                process.exit(1);
-              }
               const repo = String(process.env.REPO || "");
               if (!new RegExp("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$").test(repo)) {
                 console.error("workflow_dispatch lock failed: repository is invalid");
                 process.exit(1);
               }
+              // The event of a run that has just been requested still carries the name of the workflow, so ask for the title.
+              let match = null;
+              for (let attempt = 0; !match && attempt < 6; attempt++) {
+                if (attempt) execFileSync("sleep", ["5"]);
+                const title = execFileSync("gh", ["api", "repos/" + repo + "/actions/runs/" + Number(process.env.RUN_ID), "--jq", ".display_title"], { encoding: "utf8" }).trim();
+                match = title.match(/^dispatch-pr:([1-9][0-9]*)$/);
+              }
+              if (!match) {
+                console.error("workflow_dispatch lock failed: run title is not dispatch-pr:<number>");
+                process.exit(1);
+              }
+              fs.appendFileSync(out, "display_title=" + match[0] + "\n");
               const sha = execFileSync("gh", ["api", "repos/" + repo + "/pulls/" + match[1], "--jq", ".head.sha"], { encoding: "utf8" }).trim();
               write(sha);
             } else {
@@ -133,7 +141,7 @@ jobs:
           DOWNLOAD_OUTCOME: ${{ steps.download.outcome }}
           WORKFLOW_RUN_PATH: ${{ github.event.workflow_run.path }}
           WORKFLOW_RUN_WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
-          WORKFLOW_RUN_DISPLAY_TITLE: ${{ github.event.workflow_run.display_title }}
+          WORKFLOW_RUN_DISPLAY_TITLE: ${{ needs.resolve-lock.outputs.display_title }}
           WORKFLOW_RUN_ACTION: ${{ github.event.action }}
           WORKFLOW_RUN_PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
           PUBLISH_LOCK_SHA: ${{ needs.resolve-lock.outputs.lock_key }}

@@ -4,6 +4,33 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [4.9.0] - 2026-12-26
+
+**Proof on outside services, progressive web apps, and a project shape that fits the project.** Seeded repositories stay green. What you may take over by hand:
+
+1. **API clients:** copy `generate-api-clients.mjs` again and run it. The Postman pack then names the status of every answer; without that, Apidog calls a correct `201` a failure.
+2. **Review failover:** copy `review-failover.yml`, `review-failover-publish.yml` and `scripts/review-failover.mjs` again. Until then the fallback reviewer never starts: GitHub refuses its sign-in to git.
+3. **Small products:** if one codebase holds your application, one guide in `docs/app/` may replace `docs/frontend/` and `docs/backend/` (`02-DELIVERY.md` § Repositories).
+
+What ran for real on 2026-12-26: the staging and production deploy templates on Render (a broken health check, a made-up hook, a swapped hook, an old run and a commit without green CI were all refused), the review failover with a live reviewer (a hidden bug rejected, a clean change passed, and on a real rate limit it took over), the generated API pack in Apidog, and the PWA starter in Chrome. Not proved: the import into the Postman and Insomnia applications themselves; their packs ran earlier in the command-line runners of both.
+
+### Added
+
+- [`technologies/pwa/`](technologies/pwa/README.md): progressive web apps — manifest, installing, service worker, updates that keep typed text, sign-out, storage, push, stores and tests. Every claim was compared with the official pages by a second reader.
+- [`templates/implementation/pwa/`](templates/implementation/pwa/README.md): a starter without a dependency, with an offline page, updates that a person accepts, and an emergency switch. It stores nothing but the offline page, fetched as a stranger sees it, so nothing private can outlive a sign-out. [`scripts/prove-pwa.mjs`](scripts/prove-pwa.mjs) runs it in a real Chrome, in CI too; that found two faults that the unit tests had passed.
+- The application is one codebase until a requirement splits it (SF-77): how to choose between one codebase, two apps in one repository, and a separate frontend and backend; and how to work in two plain folders without a hosting service.
+
+### Changed
+
+- The generated Postman pack holds the documented statuses as saved answers, a success first.
+- The Apidog guide describes what the real application does, step by step, with what it ignores: the cookie switch of a webhook.
+
+### Fixed
+
+- The fallback reviewer of `review-failover.yml` starts: it signed in to git in a way that GitHub refuses, and then reported a missing token. It now answers in a fixed shape, so a clean review passes whatever its wording. A pull request can no longer hide changed code from it by calling the file binary, and a review started by hand no longer leaves a failed publisher behind.
+- A deploy whose version never appears says that the hook may belong to another service.
+- A seeded repository no longer has to keep a frontend guide and a backend guide: the list of required files says how one guide takes their place.
+
 ## [4.8.0] - 2026-12-26
 
 **The router asks what a task means, and fresh eyes read the guides.** Seeded repositories stay green: `--update` does not touch the rulebooks that they copied. What you may take over by hand:
@@ -1669,7 +1696,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.8.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.9.0...HEAD
+[4.9.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.9.0
 [4.8.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.8.0
 [4.7.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.7.0
 [4.6.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.6.0

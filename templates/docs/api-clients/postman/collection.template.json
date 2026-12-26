@@ -38,7 +38,44 @@
               ]
             },
             "description": "204: The cookie is set"
-          }
+          },
+          "response": [
+            {
+              "name": "204: The cookie is set",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{frontendUrl}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{frontendUrl}}/"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/sanctum/csrf-cookie",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sanctum",
+                    "csrf-cookie"
+                  ]
+                },
+                "description": "204: The cookie is set"
+              },
+              "code": 204,
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
         },
         {
           "name": "Log in",
@@ -102,7 +139,159 @@
               ]
             },
             "description": "200: The signed-in user\n401: Wrong email or password\n422: A field is missing or malformed"
-          }
+          },
+          "response": [
+            {
+              "name": "200: The signed-in user",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{frontendUrl}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{frontendUrl}}/"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"user@example.test\",\n  \"password\": \"replace-locally-only\",\n  \"remember\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "login"
+                  ]
+                },
+                "description": "200: The signed-in user\n401: Wrong email or password\n422: A field is missing or malformed"
+              },
+              "code": 200,
+              "header": [],
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "401: Wrong email or password",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{frontendUrl}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{frontendUrl}}/"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"user@example.test\",\n  \"password\": \"replace-locally-only\",\n  \"remember\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "login"
+                  ]
+                },
+                "description": "200: The signed-in user\n401: Wrong email or password\n422: A field is missing or malformed"
+              },
+              "code": 401,
+              "header": [],
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "422: A field is missing or malformed",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{frontendUrl}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{frontendUrl}}/"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"user@example.test\",\n  \"password\": \"replace-locally-only\",\n  \"remember\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "login"
+                  ]
+                },
+                "description": "200: The signed-in user\n401: Wrong email or password\n422: A field is missing or malformed"
+              },
+              "code": 422,
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
         },
         {
           "name": "Who am I",
@@ -135,7 +324,83 @@
               ]
             },
             "description": "200: The signed-in user\n401: Nobody is signed in"
-          }
+          },
+          "response": [
+            {
+              "name": "200: The signed-in user",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{frontendUrl}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{frontendUrl}}/"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/auth/user",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "user"
+                  ]
+                },
+                "description": "200: The signed-in user\n401: Nobody is signed in"
+              },
+              "code": 200,
+              "header": [],
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "401: Nobody is signed in",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{frontendUrl}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{frontendUrl}}/"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/auth/user",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "user"
+                  ]
+                },
+                "description": "200: The signed-in user\n401: Nobody is signed in"
+              },
+              "code": 401,
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
         }
       ]
     },
@@ -178,7 +443,51 @@
               ]
             },
             "description": "200: One page of orders"
-          }
+          },
+          "response": [
+            {
+              "name": "200: One page of orders",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{frontendUrl}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{frontendUrl}}/"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/orders?page=1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "orders"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    }
+                  ]
+                },
+                "description": "200: One page of orders"
+              },
+              "code": 200,
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
         },
         {
           "name": "Pay an order",
@@ -264,7 +573,131 @@
               ]
             },
             "description": "201: The payment\n409: The order is paid already"
-          }
+          },
+          "response": [
+            {
+              "name": "201: The payment",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{frontendUrl}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{frontendUrl}}/"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{attempt_postApiV1OrdersOrderIdPayment}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"method\": \"card\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/orders/:orderId/payment",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "orders",
+                    ":orderId",
+                    "payment"
+                  ],
+                  "variable": [
+                    {
+                      "key": "orderId",
+                      "value": "{{orderId}}"
+                    }
+                  ]
+                },
+                "description": "201: The payment\n409: The order is paid already"
+              },
+              "code": 201,
+              "header": [],
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "409: The order is paid already",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{frontendUrl}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{frontendUrl}}/"
+                  },
+                  {
+                    "key": "Idempotency-Key",
+                    "value": "{{attempt_postApiV1OrdersOrderIdPayment}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"method\": \"card\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/orders/:orderId/payment",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "orders",
+                    ":orderId",
+                    "payment"
+                  ],
+                  "variable": [
+                    {
+                      "key": "orderId",
+                      "value": "{{orderId}}"
+                    }
+                  ]
+                },
+                "description": "201: The payment\n409: The order is paid already"
+              },
+              "code": 409,
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
         },
         {
           "name": "Change an order",
@@ -334,7 +767,121 @@
               ]
             },
             "description": "200: The order\n404: No such order for this user"
-          }
+          },
+          "response": [
+            {
+              "name": "200: The order",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{frontendUrl}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{frontendUrl}}/"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"note\": \"Leave it at the door\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/orders/:orderId",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "orders",
+                    ":orderId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "orderId",
+                      "value": "{{orderId}}"
+                    }
+                  ]
+                },
+                "description": "200: The order\n404: No such order for this user"
+              },
+              "code": 200,
+              "header": [],
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "404: No such order for this user",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{frontendUrl}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{frontendUrl}}/"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"note\": \"Leave it at the door\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/orders/:orderId",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "orders",
+                    ":orderId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "orderId",
+                      "value": "{{orderId}}"
+                    }
+                  ]
+                },
+                "description": "200: The order\n404: No such order for this user"
+              },
+              "code": 404,
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
         },
         {
           "name": "Add a photo",
@@ -407,7 +954,68 @@
               ]
             },
             "description": "201: The photo"
-          }
+          },
+          "response": [
+            {
+              "name": "201: The photo",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{frontendUrl}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{frontendUrl}}/"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "photo",
+                      "type": "file",
+                      "src": []
+                    },
+                    {
+                      "key": "caption",
+                      "value": "Damaged corner",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/orders/:orderId/photos",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "orders",
+                    ":orderId",
+                    "photos"
+                  ],
+                  "variable": [
+                    {
+                      "key": "orderId",
+                      "value": "{{orderId}}"
+                    }
+                  ]
+                },
+                "description": "201: The photo"
+              },
+              "code": 201,
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
         }
       ]
     },
@@ -455,7 +1063,97 @@
               ]
             },
             "description": "200: Received\n400: Bad signature"
-          }
+          },
+          "response": [
+            {
+              "name": "200: Received",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Signature",
+                    "value": "fictional"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id\": \"evt_example\",\n  \"type\": \"payment.succeeded\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/webhooks/payments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "webhooks",
+                    "payments"
+                  ]
+                },
+                "description": "200: Received\n400: Bad signature"
+              },
+              "code": 200,
+              "header": [],
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "400: Bad signature",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Signature",
+                    "value": "fictional"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id\": \"evt_example\",\n  \"type\": \"payment.succeeded\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/webhooks/payments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "webhooks",
+                    "payments"
+                  ]
+                },
+                "description": "200: Received\n400: Bad signature"
+              },
+              "code": 400,
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
         }
       ]
     }
