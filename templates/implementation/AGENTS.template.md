@@ -12,7 +12,7 @@ Before you read, search, plan or edit anything, run this with the task in the us
 node {{PLANNING_PATH}}/software-factory-all-in-one/bin/cli.mjs route '<the task>' --work=<what it is> --touches=<what it touches>
 ```
 
-- `--work`: `code`, `text`, `prototype`, `new_product`, `release`, `document`
+- `--work`: `code`, `text`, `prototype`, `new_product`, `release`, `document`, `status` (the person asks what is left or whether it is finished, or says to go on)
 - `--touches`, judged by what the task means and by what goes wrong when it is done badly: `access` (who can see, open, change or approve something, or gets in), `money` (an amount that somebody pays, gets or is quoted), `people` (anything about a person, or a message to one), or `none`
 
 Several values stand with a comma and no space between them. Then read every path marked `always`, and at most 2–3 of the others. Without a shell, open `{{PLANNING_PATH}}/software-factory-all-in-one/ARCHITECTURE.md` § 1 and follow every row that is true of the task.
@@ -21,6 +21,7 @@ Several values stand with a comma and no space between them. Then read every pat
 
 | Need | Open |
 |------|------|
+| What is done, what is next | `node {{PLANNING_PATH}}/scripts/check-todo.mjs` reads `docs/TODO.md` there. Tick a step there only when all of it is done, in every repository that delivers a part of it, with a proof that `docs/DELIVERY.md` § 5 there accepts: a pull request, or in a local project the path of a report or the date of the approval. The product is finished when `--done` prints **FINISHED** and somebody who did not do the work has read the proofs, and not before |
 | Product rules | `{{PLANNING_PATH}}/requirements.md`, then `docs/PRD.md` and `docs/SRS.md` there |
 | The contract with the other side | `{{PLANNING_PATH}}/docs/API_CONTRACT.md`; it changes there first, then in code |
 | Red lines | `{{PLANNING_PATH}}/docs/SECURITY.md`, `{{PLANNING_PATH}}/docs/COMPLIANCE.md` |

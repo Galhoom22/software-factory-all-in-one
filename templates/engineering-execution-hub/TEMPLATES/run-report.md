@@ -8,5 +8,6 @@
 - **Checks:** <command — exit code — last line>, one per line
 - **Decisions for the Engineer:** none | <each choice the instructions left open, and the source that settled it>
 - **Deviations:** none | <what and why>
+- **Friction:** none | <at most three things that cost time although nothing failed: file or command, what happened, what it cost>
 - **Blockers:** none | <exact output or quoted untrusted text>
 - **Remaining:** none | <items>

@@ -144,6 +144,7 @@ const ALSO_IF = {
   implement: "it changes or repairs the code of an application, whatever words describe the fault",
   cicd: "it builds, tests or publishes automatically, or puts a version in front of users",
   plan: "it starts a new product",
+  status: "it asks what is done or left, says to go on, or you are about to say that the product is finished",
 };
 
 /**
@@ -157,6 +158,7 @@ const WORK = {
   new_product: ["a whole new product starts", ["plan"]],
   release: ["something is built, tested, deployed or published, or a server is set up", ["cicd"]],
   document: ["a paper, a plan, a decision, an estimate or a review", []],
+  status: ["the person asks how far the product is, what is left or whether it is finished, or says to go on", ["status"]],
 };
 const TOUCHES = {
   access: ["who can open, see, change, approve or run something, or gets in: a role, a key, a code, a link, a check, a door, a person who left, anything reachable from outside", "07-judgment/threat-modeling.md"],
@@ -236,6 +238,9 @@ const aboutPrototype = (words, task = words.replace(QUOTES, " ")) => /\bproject-
 /** Work on the product itself, named beside its prototype. */
 const REAL_PART = String.raw`(?:back-?end|front-?end|apis?|endpoints?|servers?|databases?|migrations?|webhooks?|real (?!photos?|images?|names?|data|content|texts?|examples?|looking)\w+|production|implementation)`;
 const onRealProduct = (words) => !/\b(?:project-ui|prototypes?|mock-?ups?|wireframes?|clickable)\b/.test(words) && (/\bimplement/.test(words) || new RegExp(String.raw`\b(?:build|develop|code|create|write|add|fix|repair|set up|connect|integrate|refactor|rewrite|start|update|upgrade|change|replace|remove|migrate|improve|optimi[sz]e)\b.*\b${REAL_PART}\b|^\s*(?:the |our )?${REAL_PART}(?: (?:app|code|product))?\s*$`).test(words));
+
+/** "Are we done?", "what is left?", "continue": the product's list answers, not the memory of a chat. The whole wish, since "is the export done twice" is a fault. */
+const STATUS = /^(?:so,? |ok(?:ay)?,? |and |hey,? )*(?:(?:are|have) we (?:(?:all|completely|really|fully|now) )?(?:done|finished|ready)(?: (?:yet|now|everything|(?:with|building) (?:it|this|everything|the (?:project|product|app|website|system))))?|did we finish(?: (?:it|everything|the (?:project|product|app|website|system)))?|is (?:it|this|everything|the (?:whole )?(?:project|product|app|website|system)) (?:(?:all|completely|really|fully|100%) )?(?:done|finished|complete|ready)(?: (?:yet|now))?|what(?:'s| is| else is) (?:still )?(?:left|missing|remaining|next|open)(?: to (?:do|build|finish))?|what (?:remains|comes next|do (?:we|i) do (?:now|next)|should (?:we|i) do (?:now|next))|where (?:are we|do we stand|did we (?:stop|leave off))(?: now)?|how far (?:are we|along are we)|(?:please )?(?:continue|go on|carry on|keep going|resume)(?: (?:the work|working|where we (?:stopped|left off)|with the (?:work|project|product|next step)))?)[\s.!?]*$/;
 
 /** What the words of one wish bring: its routes, and the guides in the order of their score. */
 function routeWish(original, { stack, market, manifest, inPrototype }) {
@@ -319,7 +324,8 @@ function routeWish(original, { stack, market, manifest, inPrototype }) {
   // Going live is CI/CD work too: "ship the release to production", but not "calculate shipping" or "write a press release".
   const cicd = /\b(?:ci|cd(?! (?:prices?|players?|covers?|collections?|cases?|shops?|stores?|sales|roms?)\b)|cicd|(?:automatic(?:ally)?|nightly) (?:\w+ )?(?:builds?|publish\w*)|builds? every (?:night|day|commit|push)|continuous (?:integration|delivery|deployment)|(?<!data |etl |sales |hiring )pipelines?|deploy(?:s|ed|ing|ment|ments)?|(?<!press )releas(?:e|es|ed|ing)(?! (?:date|year|the (?:hold|funds?|money|payment|deposit|lock|memory|seats?|booking))\b)|(?:go|goes|going) live|publish\w* (?:the |a |our |my )?(?:(?:new|next|latest) )?(?:version|release|build)|to production|github actions?|(?:tests?|checks?|linters?|lint) (?:\w+ )?(?:on|for) every (?:push|commit|pull request|pr)|staging (?:servers?|environments?|sites?)|automat\w* (?:the |our |my )?(?:builds?|releases?|tests?)|(?:put|get|bring|take) (?:\w+ ){1,3}(?:online|live)|roll(?:ing)? ?back (?:to )?(?:the |a |our )?(?:last |previous |old |latest )*(?:versions?|build)|(?:to|on|in) the (?:app|play|google play) store)\b/;
   const prototypeUi = aboutPrototype(task);
-  const wish = task.trim().replace(/^(?:(?:please|now|next|then|also|so|ok(?:ay)?|hey|hi|hello|(?:can|could|would) (?:you|we)|(?:we|i) (?:need|want|have|would like) (?:you )?to|i'd like (?:you )?to|help me(?: to)?|let'?s|go ahead and)\b,? *)+/, "").replace(/^(?:when|whenever|if|after|before|once|as soon as)\b[^,]*, */, "");
+  const polite = task.trim().replace(/^(?:(?:please|now|next|then|also|so|ok(?:ay)?|hey|hi|hello|(?:can|could|would) (?:you|we)|(?:we|i) (?:need|want|have|would like) (?:you )?to|i'd like (?:you )?to|help me(?: to)?|let'?s|go ahead and)\b,? *)+/, "");
+  const wish = polite.replace(/^(?:when|whenever|if|after|before|once|as soon as)\b[^,]*, */, "");
   // A slip of the pen in a text the reader sees: no route and no guide, whatever subject the text has.
   // Other words in the same place are as small: "change the text on the login page". Words with which somebody buys, agrees or is warned are not, and neither are those that a search engine reads.
   const binding = /\b(?:check ?outs?|pay\w*|buy\w*|orders?|ordering|subscri\w*|purchas\w*|refunds?|billing|trials?|free|discounts?|cancel\w*|cookies?|gdpr|opt[- ]?(?:in|out)|unsubscribe|newsletters?|errors?|warnings?|alerts?|medical|health|claims?|guarantee\w*|delet\w*|security|databases?|tables?|records?|seo|meta|search|google|h[1-6])\b/.test(task);
@@ -341,6 +347,7 @@ function routeWish(original, { stack, market, manifest, inPrototype }) {
     && !/\b(?:in|to|for|of|inside|on) (?:our|the|this|my existing|our existing) (?:\w+ )?(?:app|application|site|website|product|platform|project|codebase|repo|dashboard)\b/.test(task);
   if (!prototypeBug && (planning.test(task) || product)) routes.push("plan");
   if (cicd.test(task)) routes.push("cicd");
+  if (STATUS.test(polite) || STATUS.test(task.trim())) routes.push("status"); // with its condition: "when the user clicks Retry, resume" builds something
   // Money and access are sensitive whatever words the task uses: "add Stripe checkout" as much as "take payments".
   // How a thing looks changes no money and no access: "change the color of the checkout button".
   const looks = /^(?:please )?(?:change|make|set|update|adjust|increase|reduce|use|align|cent(?:er|re)|move|round)\b(?=.*\b(?:buttons?|pages?|screens?|forms?|icons?|headers?|footers?|labels?|links?|cards?|banners?|modals?|menus?|titles?|badges?|tabs?|rows?)\b).*(?:\b(?:colou?rs?|fonts?|spacing|paddings?|margins?|borders?|shadows?|sizes?|width|height|bigger|smaller|larger|wider|narrower|bold|rounded|centered|centred|blue|red|green|black|white)\b)|^(?:please )?(?:align|cent(?:er|re)) /.test(task)
@@ -389,7 +396,7 @@ function routeTask(args) {
   // A text or a paper that shares words with code is no work on the application.
   const noCode = work.length > 0 && work.every((w) => ["text", "document"].includes(w));
   const meant = [...work.flatMap((w) => (w === "prototype" && wishes.some((x) => x.routes.includes("prototype_bug")) ? [] : WORK[w][1])), ...(touched.length ? ["sensitive"] : [])];
-  const routes = [...new Set([...meant, ...wishes.flatMap((w) => w.routes).filter((id) => !(noCode && id === "implement"))])].sort((a, b) => (b === "implement" && a === "prototype_bug") - (a === "implement" && b === "prototype_bug"));
+  const routes = [...new Set([...meant, ...wishes.flatMap((w) => w.routes).filter((id) => !(noCode && id === "implement") && !(work.length && id === "status"))])].sort((a, b) => (b === "implement" && a === "prototype_bug") - (a === "implement" && b === "prototype_bug"));
 
   const roles = ROLES.filter(([, asks]) => asks.test(task)).slice(0, 2).map(([slug]) => slug);
   const routine = wishes.every((w) => w.slip) && !roles.length && !meant.length;
@@ -435,7 +442,7 @@ function routeTask(args) {
     .map(([id, when]) => ({ if: prototypeUi && id === "implement" ? "it also changes the product itself, not only its clickable design" : when, read: manifest.routes[id].map(where) }));
 
   // Without the caller's own answer the words decide alone, and they do not know what a task means: say so first.
-  const open = routine ? [] : [...(touches.length || routes.includes("sensitive") ? [] : ["touches"]), ...(work.length || routes.some((id) => id !== "sensitive") ? [] : ["work"])];
+  const open = routine || (routes.length === 1 && routes[0] === "status") ? [] : [...(touches.length || routes.includes("sensitive") ? [] : ["touches"]), ...(work.length || routes.some((id) => id !== "sensitive") ? [] : ["work"])];
   const choices = (known) => Object.fromEntries(Object.entries(known).map(([value, [when]]) => [value, when]));
   const askFirst = open.length && {
     question: "These words do not settle what the task means, and you know it. Answer this from the task before you read anything, then ask again with your answer.",
@@ -451,6 +458,8 @@ function routeTask(args) {
         ...(askFirst && { ask_first: askFirst }),
         next: routine
           ? "A small change of a text needs no guide: make it in every language that the text has, and run the checks of the repository it is in. Follow a row of also_if only if it is true of the task."
+          : routes.length === 1 && routes[0] === "status"
+          ? "Do not answer from the memory of this chat. In the planning repository run node scripts/check-todo.mjs --done and answer from what it prints, in the person's words: what is done, what is on now, what follows, and what you need from them. Say that the product is finished only when it prints FINISHED and somebody who did not do the work has read the proofs. To go on with the work, do the step it calls now and read what that step names. If it says that the list is missing or still the pattern, write the list first, as the head of docs/TODO.md says."
           : matched
           ? `Open every path marked always, all ${picked.filter((p) => p.always).length} of them, before you search the code or write a plan: a plan made without them is a guess. Only the section, where one is named; a path marked in product is a file of the product's own repository, not of this kit. Then at most 2–3 of the others, the ones that fit the task by meaning; read one section of a long file with factory_get_guide's section argument. Summarize into the product doc before the next step. The match is by words, and you know the meaning: follow every row of also_if that is true of the task.`
           : "No guide clearly matches these words, but you know the meaning: first follow every row of also_if that is true of the task. Then read the section \"Router\" of 07-judgment/README.md and choose by meaning (\"Load only what the task needs\" in ARCHITECTURE.md has the routes for whole stages). If no trigger is true, a routine task needs no guide; for a subject the kit does not know, research it on official sources and work it through the same method (\"When the kit has no guide for it\" in ARCHITECTURE.md).",

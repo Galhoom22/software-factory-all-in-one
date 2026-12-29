@@ -67,6 +67,7 @@ This factory gives the agent a **complete operating system for planning and deli
 |--------|---------------------------|
 | **One activation signal** | Drop `my-project-requirements.md` → the agent runs the factory. No template shopping. |
 | **Full planning spine** | Requirements → BRD/PRD/SRS-shaped docs → prototype → FEATURE_SDLC → day pipeline → CI/CD phases |
+| **A to-do list that cannot lie** | A numbered list sized to your requirements, written first. Every step names what to read and is ticked ✅ only with a proof. Ask "are we finished?" at any time ([`EXCELLENCE.md`](EXCELLENCE.md#only-the-list-says-finished)) |
 | **Actor-loop delivery** | Finish one actor to production quality — **no MVP mode** that leaves screens stubbed |
 | **An engine, not a library** | Ask for something the factory has no guide for: the agent researches it on official sources, builds it by the same method and gates, and records what it learned |
 | **Judgment, not vibes** | 59 guides (code quality, codebase health, business domains, markets and laws by country, freelance client projects, payments, payment gateways by country, booking, mobile release engineering, hybrid desktop release, databases, verification, AI engineering, automated PR review failover, threat modeling, CI hardening, incidents, session-secret rotation, …) |
@@ -172,7 +173,7 @@ Industry-surface breadth (mobile/desktop/games/…) is tracked separately (~51%)
 09-CI-CD.md               CI/CD phases for honest Done
 EXCELLENCE.md             North star + upgrade ratchet
 ARCHITECTURE.md           Task routes (load only what you need), which instruction wins, owners
-DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-77)
+DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-78)
 CHANGELOG.md              What changed, and how to update a vendored copy
 AGENTS.md · CLAUDE.md     Rules for agents working on the kit itself
 llms.txt                  Optional map for AI systems that read it (not a Google Search requirement)

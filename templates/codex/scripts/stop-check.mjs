@@ -43,6 +43,7 @@ const runCheck = (script) => {
   }
 };
 
+runCheck("check-todo.mjs");
 runCheck("check-delivery.mjs");
 runCheck("check-agents.mjs");
 runCheck("check-scope.mjs");

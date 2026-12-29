@@ -58,7 +58,7 @@ Commands:
   update --in-place     The same, for the repository you are in (without a folder name)
   doctor [target-dir]   Health-check a planning repo or this kit (default: .)
   route '<task>'        Which kit documents to open for a task, in plain words (for agents).
-                        Say what it means as well: --work=code|text|prototype|new_product|release|document
+                        Say what it means as well: --work=code|text|prototype|new_product|release|document|status
                         and --touches=access|money|people|none, several with a comma, no space
   mcp                   Start the kit's MCP server on stdin/stdout (for agents)
   version               Show the version of this kit

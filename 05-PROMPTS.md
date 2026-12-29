@@ -136,6 +136,10 @@ Use with [`07-judgment/context-window.md`](07-judgment/context-window.md).
 
 > Keep large tool outputs out of the chat: write or leave them on disk / in the tool store and reply with a path or id plus a short summary (memory pointers). Prefer `path:line` over pasting whole files. If this chat is polluted mid-day, write a progress checkpoint (paths, SHAs, next action) then open a fresh chat with that checkpoint — do not invent mid-day slice-approval waits. End-of-day handoff stays the primary cross-session pointer.
 
+## Where Do We Stand?
+
+> What is done, what are you working on, and what comes next? Are we finished? Run `node scripts/check-todo.mjs --done` in the planning repository and answer from what it prints, in plain words, with what you need from me.
+
 ## Handoff Before a New Chat
 
 > I am opening a new chat. Write a handoff I can paste: what the repository is, the rules to follow, the prototype conventions, the CI checks and how to watch the run, the audit commands, tooling quirks, what was done and pushed in this chat (commit hashes and one line each), and the open items and decisions waiting for me.
@@ -152,6 +156,7 @@ A good handoff has these sections:
 ## Audit tools
 ## Tooling quirks
 ## Done and pushed (CI green)
+## Where the work stands (the output of `node scripts/check-todo.mjs`)
 ## Open items and decisions for me
 ```
 

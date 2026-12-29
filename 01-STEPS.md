@@ -13,6 +13,13 @@ The order below is the order that worked, corrected with hindsight. In the refer
 - **Agent:** on detecting the file, start or continue planning automatically; ask only blocking questions; record assumptions.
 - **Done:** the file exists at the repo root and the agent has read it. The agent must never overwrite it.
 
+### 0.0b Write the to-do list
+
+- **Output:** [`docs/TODO.md`](templates/docs/TODO.md): every step from here to the finished product, numbered, each with what to read for it.
+- **How:** the first thing after reading the entry file, before any other document. Ask every blocking question first, all at once: what is built, for whom, how large, and every rule that would change a feature. Decide the rest yourself, and note it as an assumption. Then follow the head of the file: its parts, a step for each guide that the router names, and as many steps as this product needs, not more. Steps 5 and 15 complete it with the features and the actors.
+- **Then:** `node scripts/check-todo.mjs` opens every session, and each finished step of this document is ticked there with its proof ([`EXCELLENCE.md`](EXCELLENCE.md#only-the-list-says-finished)).
+- **Done:** the script prints the step to do now and reports no problem.
+
 ### 0.1 Decide the name and the brand basics
 
 - **Output:** the product name in every interface language, checked for an available domain and no obvious trademark clash.
@@ -194,4 +201,4 @@ Run these after every large batch of work (prompts in [`05-PROMPTS.md`](05-PROMP
 
 - **Output:** the actor implemented, reviewed, merged and closed in the tracker, which opens the next actor back in this repository from step 15, until every actor is done; the integration test of each actor, run when the owner calls it; then production and its working life.
 - **How:** follow [`02-DELIVERY.md`](02-DELIVERY.md) § The only loop, § Going to production and § After production. Every later fix or feature re-enters the same loop.
-- **Done:** every actor is implemented and has passed its integration test (production never starts before that), production is live with owner approval, and post-production verification has a dated record.
+- **Done:** every actor is implemented and has passed its integration test (production never starts before that), production is live with owner approval, post-production verification has a dated record, and `node scripts/check-todo.mjs --done` prints **FINISHED** and somebody who did not do the work has read the proofs.

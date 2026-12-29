@@ -60,10 +60,22 @@ Building a system is long; show the person how far they have come, the way a goo
 - **In the conversation only.** Progress lines, level-up lines and emoji belong to your replies to the person and nowhere else. Everything you write into a repository or tool is plain, serious production language: planning documents, the prototype's screens and copy, code, comments, tests, commits, pull requests, release notes, tracker items and day pages. The milestone table below is a neutral status record (milestone, status, evidence), never a place for level-up wording. This governs how you report the project's progress; when the product's own requirements call for game-like features (levels, streaks, badges for its users), those are product content and are designed like any other screen.
 
 - **Milestones are the levels.** The product's progress is the milestone table in its `docs/DELIVERY.md` § Progress. It has one row for agreed requirements, three per actor (UI approved, implemented, integration-tested), and one for production live. Mark a milestone reached only when its Done evidence exists; progress is never estimated or rounded up.
-- **Show progress in every report** as one line (until the product has its table, for example while working on the factory itself, say that progress is not tracked yet): the level reached, what is next, and the share of milestones done, for example `Progress: 4 of 11 milestones (36%) · Actor 1 integration-tested · next: Actor 2 UI`.
+- **Show progress in every report** as one line (until the product has its table, for example while working on the factory itself, say that progress is not tracked yet): the level reached, what is next, and the share of milestones done, for example `Progress: 4 of 11 milestones (36%) · Actor 1 integration-tested · next: Actor 2 UI`. Name the steps of `docs/TODO.md` beside them, because they move every day: `Progress: 31 of 84 steps, 4 of 11 milestones · …`.
 - **Mark a level up** when a milestone is reached, with one short line that names it and what it unlocks: `🎯 Level up: Actor 1 is live on the test server. Actor 2's UI is next.`
-- **Emoji sparingly:** at most one per reply to the person, only to mark a milestone or the next step. Never in any repository file, commit, pull request or tracker item as motivation; the only emoji in documents are markers that a document's own format defines, such as the product README's heading wayfinding ([`01-STEPS.md`](01-STEPS.md) step 2) or a decision log's consequence markers.
+- **Emoji sparingly:** at most one per reply to the person, only to mark a milestone or the next step. Never in any repository file, commit, pull request or tracker item as motivation; the only emoji in documents are markers that a document's own format defines, such as the product README's heading wayfinding ([`01-STEPS.md`](01-STEPS.md) step 2), a decision log's consequence markers or the marks of `docs/TODO.md`.
 - **Never:** points, XP, badges, streaks, leaderboards, countdowns, exaggerated praise, guilt about pace, or anything that makes the work feel like a toy. The reward is real progress, stated precisely.
+
+### Only the list says finished
+
+The factory is large, and a chat is short. What turns the one into finished software is a list: every step that this product needs, in order, written down before the work starts (hard — [SF-78](DECISIONS.md#sf-78-the-product-has-one-to-do-list-and-only-it-says-finished)). An agent that looks at a half-built product and at its own last reply sees progress, and calls it done.
+
+- **Written first.** The product's `docs/TODO.md` is the first document of a new product: read what the person wants, ask what is unclear, then write the list. Ask only what is blocking: what is built, for whom, how large, and every rule that would change a feature. A person who says "you choose" gets the best choice for these requirements, noted as an assumption.
+- **As long as the requirements ask.** A small tool gets a short list and a large platform a long one. Every subject of the product goes through the router, and each guide that applies becomes a step that names it, so the factory is used and not only owned.
+- **Followed one step at a time.** `node scripts/check-todo.mjs` names the step to do now and what to read for it. When it is done and checked, its ⬜ becomes ✅ with a proof behind it, in the same commit. ✅ without a proof fails CI, and so does a step that vanished.
+- **The answer at any moment.** "What have you done, what are you on, what comes next, are we finished?" is answered from the script, never from the memory of the chat, in the person's words: what is done, what is on now and why, what follows, and what you need from them. For example: "No, not yet. 18 of 43 steps are done. Now: the booking screen. Then: payment, and the security check. From you I need the price of the monthly plan." The product is finished when `--done` prints **FINISHED** and somebody who did not do the work has read the proofs, because a script sees that a proof is there and not what it proves. Until then the honest answer is how much is left, also when the person hopes to hear yes.
+- **Every session, every tool.** A new chat or a weaker model starts with the script, so it goes on where the last one stopped.
+
+The marks in that file belong to its format, like the ones of a decision log; they are no decoration. How to write the list stands at its own head ([`templates/docs/TODO.md`](templates/docs/TODO.md)).
 
 ### First contact: the tour
 
@@ -108,7 +120,7 @@ Score a change against these — not against marketing adjectives:
 | **Safety rails** | SECURITY / COMPLIANCE / ethics / candor hold; High risk is named and treated |
 | **Evidence** | Done needs proof (tests, CI, contract); no checklist theater |
 | **Sourced** | Every fact in the kit traces to a trusted, relevant and current source with a check date; memory, blogs and forums never count ([`CONTRIBUTING.md`](CONTRIBUTING.md#sources-and-evidence-sf-37), SF-37) |
-| **Proportional rigor** | Small products stay light; rigor grows with money/PII/API/public/booking (SF-08) |
+| **Proportional rigor** | Small products stay light; rigor grows with money/PII/API/public/booking (SF-08). Neither too much engineering nor too little: strong today, open for tomorrow ([`system-design`](07-judgment/system-design.md#the-right-size-strong-today-open-for-tomorrow)) |
 | **Agent-operable** | Context hygiene, handoffs, memory pointers; rules fit an LLM session (SF-09) |
 | **Forever-generic** | No product names, people, or tracker URLs in method/`templates/` |
 | **Deepen-over-duplicate** | Coverage atlas first; one home per practice; % stays honest |
