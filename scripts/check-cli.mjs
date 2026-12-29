@@ -543,6 +543,9 @@ function router() {
   for (const [task, p] of [["issue refunds from checkout", "07-judgment/payments.md"], ["add an SVG diagram to the landing page", "07-judgment/explanatory-figures.md"], ["debug the failing login handler", "08-IMPLEMENTATION-DAY.md"], ["set up cicd for the backend", "09-CI-CD.md"], ["planning a new product", "00-USAGE.md"], ["project initialization", "00-USAGE.md"]]) {
     if (!routedPaths(task).includes(p)) fail(`route "${task}" lost ${p}`);
   }
+  for (const task of ["fix long-term memory growth in the image worker", "measure long-term memory for the image worker in megabytes", "remember me checkbox on the login page"]) {
+    if (routedPaths(task).includes("07-judgment/ai-engineering.md")) fail(`route "${task}" took a memory task for an AI task`);
+  }
   if (/technologies\/dotnet(-maui)?\/README\.md/.test(routedPaths("point DNS for api.example.net at the new server"))) {
     fail('route "point DNS for api.example.net ..." matched a .NET pack through a domain name');
   }
@@ -574,6 +577,13 @@ function router() {
     ["let admins upload images", "07-judgment/threat-modeling.md"],
     ["add an AI chat feature", "07-judgment/ai-engineering.md"],
     ["summarize documents with an LLM", "07-judgment/ai-engineering.md"],
+    ["add long-term memory to the support agent", "07-judgment/ai-engineering.md"],
+    ["implement long-term memory", "07-judgment/ai-engineering.md"],
+    ["are we overengineering this", "07-judgment/system-design.md"],
+    ["sketch capacity for the system", "07-judgment/system-design.md"],
+    ["forecast load and growth", "07-judgment/system-design.md"],
+    ["make sure the app can handle more users next year", "07-judgment/system-design.md"],
+    ["let the assistant remember what the user told it last week", "07-judgment/ai-engineering.md"],
     ["write a PRD", "01-STEPS.md"],
     ["write the privacy policy", "07-judgment/compliance-ethics-risk.md"],
     ["let users delete their account", "07-judgment/data-protection.md"],
@@ -848,6 +858,17 @@ function router() {
     const { paths } = JSON.parse(callAll("factory_route_task", [{ task_description: task }])[0].content[0].text);
     if (!paths.some((p) => p.always && p.path === want)) fail(`route "${task}" must bring ${want}`);
   }
+  // "Are we done?" is answered by the product's list, whatever the language (SF-78); a fault that uses the same words is not.
+  const listed = (args) => JSON.parse(callAll("factory_route_task", [args])[0].content[0].text);
+  for (const task of ["are we done?", "Are we finished with the project?", "is the app ready yet?", "what is left to do", "what's next?", "continue", "ok, go on", "where did we leave off", "did we finish everything?", "what should I do next?"]) {
+    const { paths, ask_first } = listed({ task_description: task });
+    if (paths[0]?.path !== "docs/TODO.md" || paths[0].in !== "product" || ask_first) fail(`route "${task}" does not lead to the list of the product`);
+  }
+  for (const task of ["is the export done twice", "continue the checkout page", "what is missing in the login form", "are we ready for black friday traffic", "When the user clicks Retry, resume"]) {
+    if (listed({ task_description: task }).paths.some((p) => p.path === "docs/TODO.md")) fail(`route "${task}" took a task for a question about progress`);
+  }
+  if (listed({ task_description: "continue", work: ["code"], touches: ["none"] }).paths.some((p) => p.path === "docs/TODO.md")) fail("a caller who says work: code is sent to the list of the product");
+  if (!listed({ task_description: "hal khallasna?", work: ["status"], touches: ["none"] }).paths.some((p) => p.always && p.path === "docs/TODO.md")) fail("work: status does not lead to the list of the product");
   // What the words do not show, the caller says, and it is enough (SF-76). None of these words is on a list of the router.
   const meant = [
     ["let the night porter open any room", "code", ["access"], ["docs/SECURITY.md", "docs/COMPLIANCE.md", "07-judgment/compliance-ethics-risk.md", "07-judgment/threat-modeling.md", "08-IMPLEMENTATION-DAY.md"]],

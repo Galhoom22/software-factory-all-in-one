@@ -42,6 +42,6 @@ The agent keeps this table current and reports progress from it (`software-facto
 | 4 | Actor 1 — integration-tested on the test server | Not reached | |
 | 5 | Production live | Not reached | |
 
-Progress = milestones reached ÷ all milestones.
+Progress = milestones reached ÷ all milestones. The single steps between them are in [`TODO.md`](TODO.md); each actor here has a part there, `Actor: <name>`, with the same name.
 
 The **actor in focus** is the first one whose *implemented* milestone is not reached. An integration test that waits for the owner's call keeps no actor in focus.

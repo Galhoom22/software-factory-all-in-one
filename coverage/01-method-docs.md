@@ -11,13 +11,13 @@ Legend: ✅ / ⚠️ / ❌ · % per [`README.md`](README.md) rubric. Paths are u
 | ✅ | Factory entry + layout | `README.md` | **95** | Numbered layout, when to use, seed steps, placeholders, keeping current | Point newcomers to `coverage/` (done 2026-11-21) |
 | ✅ | Requirements-driven usage | `00-USAGE.md` | **95** | Entry file activates planning; 80/20; planning vs impl; CI automation pointers | — |
 | ✅ | Ordered planning steps | `01-STEPS.md` | **93** | Phase 0→N with outputs + Done; wires prompts/lessons | Keep steps aligned when templates grow |
-| ✅ | Actor-loop delivery (no MVP) | `02-DELIVERY.md` | **98** | Production-complete per actor; wiring so agents cannot forget | — |
+| ✅ | Actor-loop delivery (no MVP) | `02-DELIVERY.md` | **98** | Production-complete per actor; wiring so agents cannot forget; one to-do list per product with a proof behind each finished step (SF-78) | — |
 | ✅ | Prototype / API explorer | `03-PROTOTYPE.md` | **90** | UI stack fidelity, design skills, states, every interface language and text direction, anti-slop | No full app scaffold inside method (by design) |
 | ✅ | Feature-level SDLC | `04-FEATURE_SDLC.md` | **93** | Decomposition, profiles, evidence, gates, Done/Released/Outcome, bug-fix procedure | Feature files live in **impl** repos only |
 | ✅ | Ready agent prompts | `05-PROMPTS.md` | **90** | Activation, phases, audits, day/start cues | Coverage-check prompt added 2026-11-21 |
 | ✅ | Process lessons | `06-LESSONS.md` | **92** | Scope, payments, docs, tracker, design, BE API, Playwright, agents, Windows | Grows via automatic capture; avoid duplicates |
 | ✅ | Judgment pack index | `07-judgment/README.md` | **95** | Absorb outside methods; never second constitution | — |
-| ✅ | Implementation day pipeline | `08-IMPLEMENTATION-DAY.md` | **97** | Run-through, closeout, optional AI PR reviewer, **file-anchored Pareto**, handoff, lesson capture | — |
+| ✅ | Implementation day pipeline | `08-IMPLEMENTATION-DAY.md` | **97** | Run-through, closeout, optional AI PR reviewer, **file-anchored Pareto**, handoff, lesson capture, friction of green days | — |
 | ✅ | CI/CD progressive phases | `09-CI-CD.md` | **95** | Phase A/B/C, planning + impl CI, CD rules (deploys verified by the serving commit, grouped dependency updates), agent checklist | Host-specific secrets stay in product DEPLOYMENT |
 
 **Domain average (method core): ~93%**
@@ -50,8 +50,8 @@ Legend: ✅ / ⚠️ / ❌ · % per [`README.md`](README.md) rubric. Paths are u
 | ✅ | Context7 / current library docs | `07-judgment/context7-docs.md` | **93** | This-session Context7/official for pinned lines; day evidence | — |
 | ✅ | Verification engineering | `07-judgment/verification-engineering.md` | **94** | Criteria→evidence; author≠judge; layers; risk-matched | — |
 | ✅ | Integration engineering | `07-judgment/integration-engineering.md` | **93** | Any partner: interfaces, contract, adapter, idempotency, fallback | — |
-| ✅ | AI engineering | `07-judgment/ai-engineering.md` | **94** | Det/prob seam, admission, golden eval, practice level; dual-mode classical+AI; live/record/replay, injectable clock, locale evals | — |
-| ✅ | Agent delegation | `07-judgment/delegation.md` | **94** | Orchestrator→implementer: brief shape, gates, implementer sweep, multi-task queues, fleet consent; never vendor skill trees | — |
+| ✅ | AI engineering | `07-judgment/ai-engineering.md` | **94** | Det/prob seam, admission, golden eval, practice level; dual-mode classical+AI; live/record/replay, injectable clock, locale evals, memory between sessions with five tests | — |
+| ✅ | Agent delegation | `07-judgment/delegation.md` | **94** | Orchestrator→implementer: brief shape, gates, implementer sweep, multi-task queues, result checked against the original request, fleet consent; never vendor skill trees | — |
 | ✅ | Lean always-on agent instructions | `07-judgment/lean-agent-instructions.md` | **90** | Earn-a-place; no bloated AGENTS maps; trigger pointers | — |
 | ✅ | Codebase health (existing code as context, read-only debt audit) | `07-judgment/codebase-health.md` | **85** | Which pattern to follow when several exist; proof before a finding; audit apart from fix; repeated mistake traced to its source | Grows with the first product audit |
 | ✅ | Change sizing / delivery routes | `07-judgment/change-sizing.md` | **90** | Smallest safe route; one capability; human marks Done; goal-blind recon | — |
@@ -91,7 +91,7 @@ Legend: ✅ / ⚠️ / ❌ · % per [`README.md`](README.md) rubric. Paths are u
 | ✅ | Excellence north star | `EXCELLENCE.md` | **95** | Ratchet + **why** (speed×quality single reference; vibe + professional) |
 | ✅ | Studio as a company | `07-judgment/studio-company.md` + `templates/docs/STUDIO_ORG.md` | **90** | Org seats; Paperclip judgment |
 | ✅ | Competitor recon / clean-room | `07-judgment/competitor-recon.md` | **88** | Matrix + evidence gaps; no clone OS |
-| ✅ | Software Factory + multi-agent | `07-judgment/software-factory.md` | **93** | Stages + independent review + Factory.com absorb (routing, outcomes, control); pairs with seats |
+| ✅ | Software Factory + multi-agent | `07-judgment/software-factory.md` | **93** | Stages + independent review + Factory.com absorb (routing, outcomes, control), finding where time and money go; pairs with seats |
 | ✅ | Coverage atlas (this folder) | `coverage/` | **100** | Inventory + %; update on every practice change |
 
 ---

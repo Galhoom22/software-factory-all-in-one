@@ -75,6 +75,16 @@
         "path": "07-judgment/studio-company.md",
         "section": "Role playbooks (selector for `company/`)"
       }
+    ],
+    "status": [
+      {
+        "path": "docs/TODO.md",
+        "in": "product"
+      },
+      {
+        "path": "EXCELLENCE.md",
+        "section": "Only the list says finished"
+      }
     ]
   },
   "entries": [
@@ -91,7 +101,7 @@
         "factory",
         "00"
       ],
-      "token_estimate": 2735,
+      "token_estimate": 2861,
       "dependencies": [
         "EXCELLENCE.md",
         "02-DELIVERY.md",
@@ -131,12 +141,14 @@
         "plan",
         "01"
       ],
-      "token_estimate": 6493,
+      "token_estimate": 6751,
       "dependencies": [
         "00-USAGE.md",
         "05-PROMPTS.md",
         "06-LESSONS.md",
         "examples/my-project-requirements.example.md",
+        "templates/docs/TODO.md",
+        "EXCELLENCE.md",
         "templates/docs/REFERENCES.md",
         "07-judgment/competitor-recon.md",
         "templates/docs/competitor-recon.md",
@@ -170,9 +182,7 @@
         "templates/docs/decision-logs",
         "templates/docs/JUDGMENT.md",
         "07-judgment/sad-adr.md",
-        "templates/docs/AI.md",
-        "templates/docs/frontend",
-        "templates/docs/backend"
+        "templates/docs/AI.md"
       ],
       "asked_as": [
         "prd",
@@ -328,7 +338,7 @@
         "step",
         "05"
       ],
-      "token_estimate": 4719,
+      "token_estimate": 4798,
       "dependencies": [
         "01-STEPS.md",
         "08-IMPLEMENTATION-DAY.md",
@@ -491,9 +501,12 @@
         "prompt",
         "rag",
         "eval",
-        "paths"
+        "paths",
+        "assistant",
+        "remembers",
+        "sessions"
       ],
-      "token_estimate": 5646,
+      "token_estimate": 6527,
       "dependencies": [
         "07-judgment/ai-system-design.md",
         "07-judgment/enterprise-system-design.md",
@@ -501,6 +514,7 @@
         "07-judgment/integration-engineering.md",
         "languages/README.md",
         "07-judgment/threat-modeling.md",
+        "07-judgment/data-protection.md",
         "07-judgment/context7-docs.md",
         "08-IMPLEMENTATION-DAY.md",
         "04-FEATURE_SDLC.md"
@@ -517,7 +531,23 @@
         "fine-tun",
         "machine learning",
         "embedding",
-        "language model"
+        "language model",
+        "agent memory",
+        "assistant memory",
+        "add long-term memory",
+        "add long term memory",
+        "implement long-term memory",
+        "implement long term memory",
+        "build long-term memory",
+        "build long term memory",
+        "long-term memory to",
+        "long term memory to",
+        "memory between sessions",
+        "memory across sessions",
+        "assistant remember",
+        "assistant to remember",
+        "bot remember",
+        "bot to remember"
       ]
     },
     {
@@ -1123,11 +1153,12 @@
         "fresh",
         "chat"
       ],
-      "token_estimate": 1414,
+      "token_estimate": 1616,
       "dependencies": [
         "07-judgment/delegation.md",
         "08-IMPLEMENTATION-DAY.md",
         "05-PROMPTS.md",
+        "07-judgment/lean-agent-instructions.md",
         "06-LESSONS.md"
       ],
       "asked_as": [
@@ -1375,7 +1406,7 @@
         "implementer",
         "separate"
       ],
-      "token_estimate": 4824,
+      "token_estimate": 4993,
       "dependencies": [
         "07-judgment/studio-company.md",
         "07-judgment/software-factory.md",
@@ -2313,7 +2344,7 @@
         "router",
         "trigger"
       ],
-      "token_estimate": 3948,
+      "token_estimate": 3986,
       "dependencies": [
         "07-judgment/verification-engineering.md",
         "07-judgment/context-window.md",
@@ -2566,7 +2597,7 @@
         "review",
         "agents"
       ],
-      "token_estimate": 5475,
+      "token_estimate": 5792,
       "dependencies": [
         "07-judgment/studio-company.md",
         "07-judgment/delegation.md",
@@ -2669,9 +2700,13 @@
         "sketching",
         "capacity",
         "edge",
-        "data"
+        "data",
+        "deciding",
+        "now",
+        "leave",
+        "later"
       ],
-      "token_estimate": 1920,
+      "token_estimate": 2527,
       "dependencies": [
         "system-design/README.md",
         "01-STEPS.md",
@@ -2681,6 +2716,22 @@
         "07-judgment/enterprise-system-design.md",
         "07-judgment/sad-adr.md",
         "06-LESSONS.md"
+      ],
+      "asked_as": [
+        "over-engineer",
+        "overengineer",
+        "under-engineer",
+        "underengineer",
+        "future-proof",
+        "future proof",
+        "handle more users",
+        "handle growth",
+        "grow with us",
+        "right size",
+        "expected load",
+        "load and growth",
+        "forecast load",
+        "forecast growth"
       ]
     },
     {
@@ -2850,7 +2901,7 @@
         "intermittent",
         "failure"
       ],
-      "token_estimate": 5846,
+      "token_estimate": 5975,
       "dependencies": [
         "04-FEATURE_SDLC.md",
         "07-judgment/software-factory.md",
@@ -2884,7 +2935,7 @@
         "owner",
         "08"
       ],
-      "token_estimate": 9169,
+      "token_estimate": 9569,
       "dependencies": [
         "09-CI-CD.md",
         "07-judgment/cross-surface-compatibility.md",
@@ -2897,9 +2948,9 @@
         "04-FEATURE_SDLC.md",
         "07-judgment/change-sizing.md",
         "07-judgment/codebase-health.md",
+        "07-judgment/software-factory.md",
         "07-judgment/context-window.md",
         "07-judgment/studio-company.md",
-        "07-judgment/software-factory.md",
         "07-judgment/enterprise-system-design.md",
         "technologies/README.md",
         "07-judgment/code-quality.md",
@@ -3876,7 +3927,7 @@
         "load-on-demand",
         "budget"
       ],
-      "token_estimate": 6970,
+      "token_estimate": 6998,
       "dependencies": [
         "scripts/seed.mjs",
         "07-judgment/README.md",
@@ -3916,8 +3967,8 @@
         "07-judgment/integration-engineering.md",
         "07-judgment/ai-engineering.md",
         "07-judgment/enterprise-system-design.md",
-        "templates/implementation/github-actions/README.md",
-        "07-judgment/api-readiness.md"
+        "EXCELLENCE.md",
+        "templates/implementation/github-actions/README.md"
       ]
     },
     {
@@ -6373,7 +6424,7 @@
         "technologies/fastapi/official-refs.md",
         "technologies/fastapi/best-practices.md",
         "technologies/fastapi/quality.md",
-        "technologies/fastapi/fastapi-0.168/README.md",
+        "technologies/fastapi/fastapi-0.170/README.md",
         "technologies/django/README.md",
         "coverage/07-software-surfaces.md"
       ]

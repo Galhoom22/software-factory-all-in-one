@@ -61,7 +61,8 @@ const ASKED_AS = {
   "04-FEATURE_SDLC.md": ["definition of done", "acceptance criteria", "feature spec"],
   "09-CI-CD.md": ["github actions", "build pipeline", "roll back", "rollback", "build is red", "build is failing", "build fails", "failing build", "broken build", "build takes", "slow build", "slow builds", "build is slow"],
   "07-judgment/adversarial-pr-review.md": ["merge conflict", "review comments"],
-  "07-judgment/ai-engineering.md": ["ai", "llm", "gpt", "with claude", "with gemini", "chatbot", "chat bot", "train a model", "fine-tun", "machine learning", "embedding", "language model"],
+  "07-judgment/system-design.md": ["over-engineer", "overengineer", "under-engineer", "underengineer", "future-proof", "future proof", "handle more users", "handle growth", "grow with us", "right size", "expected load", "load and growth", "forecast load", "forecast growth"],
+  "07-judgment/ai-engineering.md": ["ai", "llm", "gpt", "with claude", "with gemini", "chatbot", "chat bot", "train a model", "fine-tun", "machine learning", "embedding", "language model", "agent memory", "assistant memory", "add long-term memory", "add long term memory", "implement long-term memory", "implement long term memory", "build long-term memory", "build long term memory", "long-term memory to", "long term memory to", "memory between sessions", "memory across sessions", "assistant remember", "assistant to remember", "bot remember", "bot to remember"],
   "07-judgment/ai-system-design.md": ["ai", "llm", "gpt", "chatbot", "chat bot", "language model"],
   "07-judgment/api-design.md": ["endpoint", "rest api", "pagination", "status code", "graphql", "rate limit", "openapi", "swagger", "api docs", "api documentation", "document our api", "document my api", "documentation for the api", "document the api", "docs for the api", "public api", "an api for", "api for partners", "throttl", "how many requests"],
   "07-judgment/architecture-patterns.md": ["monolith", "microservice"],
@@ -254,6 +255,7 @@ const ROUTES = {
   sensitive: "Security- or money-sensitive",
   cicd: "Set up or change CI/CD",
   role: "Do the work of a company role",
+  status: "Say how far a product is",
 };
 /** The heading an anchor leads to, as it stands in the document, so that a search for it finds it. */
 function headingAt(rel, anchor) {

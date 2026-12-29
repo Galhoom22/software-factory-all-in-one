@@ -30,6 +30,8 @@ This judgment absorbs (do **not** vendor frameworks into the product):
 
 8. **Security / money / PII:** never rely on a compacted summary alone — re-check files and tests.
 
+9. **Know what loads before the first word.** Rules, skill descriptions and tool servers can take room in every session, used or not. When you set up a harness, or a session starts crowded, measure with the harness's own display instead of guessing: in Claude Code `/context`, where only the names of MCP tools and the server instructions load at the start by default, and `/mcp` switches off a server that is not in use ([Claude Code — costs](https://code.claude.com/docs/en/costs), checked 2026-12-29). Propose switching off what this project does not use. Missing session history means "unknown", not "useless", and a safeguard is never dropped because it was quiet ([`lean-agent-instructions.md`](lean-agent-instructions.md) § Adopt, 5).
+
 ## Forbid
 
 | Do not | Why |
@@ -49,7 +51,7 @@ Apply continuously during [`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.
 
 - [ ] Large tool output → path/id + ≤ short summary in chat
 
-- [ ] Progress committed or written to day/feature file before a context refresh
+- [ ] Progress committed or written to day/feature file before a context refresh; the finished steps are ticked in the product's `docs/TODO.md`
 
 - [ ] Handoff lists SHAs / paths / next action; no diary dump
 

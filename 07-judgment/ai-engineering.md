@@ -4,7 +4,7 @@ Absorb **AI engineering** as **judgment only**: the craft of building and operat
 
 **Sources distilled (not dependencies):** Chip Huyen *AI Engineering* / agents practice (eval sets, failure modes); Agentic SDLC “two computers” / deterministic–probabilistic boundary; GenAIOps / eval harness practice (offline golden sets → CI gates → runtime traces → drift); AWS/enterprise RAI guardrails + HITL patterns; production AI observability (journey traces, admission ≠ generation stop). Do **not** vendor a single LLMOps platform, LangChain kit, rotating model price sheet, or a full hackathon demo app into the factory. Useful demo craft (live/record/replay, injectable clocks, locale evals) is summarized below from [amElnagdy/curaloom-hackathon](https://github.com/amElnagdy/curaloom-hackathon). Provider-default checks (model retirement, tier data terms, default storage, device-direct sessions) come from the official Gemini API pages cited in § Provider defaults that break the rules above.
 
-**When this applies:** must-finish changes model choice, prompts, retrieval, tool-using agents, AI job queues, eval fixtures, guardrails/admission, or AI telemetry. Pure classical CRUD/UI with **no** model path and no AI side effects: **N/A** (classical engineering + verification still apply).
+**When this applies:** must-finish changes model choice, prompts, retrieval, tool-using agents, AI job queues, memory kept between sessions, eval fixtures, guardrails/admission, or AI telemetry. Pure classical CRUD/UI with **no** model path and no AI side effects: **N/A** (classical engineering + verification still apply).
 
 **Dual-mode target:** the same factory succeeds for (1) **deterministic** software — fixed outputs, loud failures, CI as judge — and (2) **probabilistic** / AI-deep systems — distributional outputs, quiet failures — by putting every consequential effect on the deterministic side of the seam.
 
@@ -37,7 +37,7 @@ Run before coding and again before Done:
 2. **Practice level** — Advisory / assisted / delegated / consequential for every new side effect; HITL where consequence demands it.
 3. **No free text between steps** — a step that feeds another step or a gate returns typed fields; never search a model's prose for a magic word to decide what runs next. Let the model read what people write, then validate the IDs and arguments it returns.
 4. **Admission rule** — Schema + product-rule + policy check **after** generation, **before** publish/tool/commit; fail closed when consequential.
-5. **Untrusted inputs** — Uploads, retrieved chunks, tool results, user paste = untrusted data (indirect injection); no write authority from that text alone.
+5. **Untrusted inputs** — Uploads, retrieved chunks, tool results, user paste = untrusted data (indirect injection); no write authority from that text alone. Memory kept between sessions is such an input too ([§ Memory that outlives a session](#memory-that-outlives-a-session)).
 6. **Pins** — Model IDs (and embedding ids); prompt/version or hash; retrieval index version. Floating SDK defaults are a reliability bug. A pin expires: record its shutdown date and watch the notice channel for announced reroutes ([§ Provider defaults](#provider-defaults-that-break-the-rules-above), below).
 7. **Golden eval** — Fixed **fictional** cases: happy, boundary, adversarial (injection / OOD / “should refuse”). No real personal data. Start small (tens of cases) if none exist; grow from bugs caught in review.
 8. **Eval methods** — Prefer exact-match / structured asserts in CI; semantic or LLM-judge only where needed and **calibrated**; human spot-check for high stakes. Calibrate against cases a person labelled, never cases a model labelled, and report two numbers: how often the judge agrees, and how many of the known-bad cases it catches. A judge that approves everything scores well on the first and zero on the second. A new prompt, criteria or model is a new judge: calibrate it again before comparing its results with the old ones (method: Archon's [metrics guide](https://github.com/coleam00/Archon/blob/50d670c6ca1c8fe431aeef0dab83681f20728f03/packages/docs-web/src/content/docs/guides/sdlc-metrics.md), MIT, checked 2026-12-22).
@@ -110,9 +110,33 @@ A provider's defaults can quietly undo a pin, a privacy rule or a secret. Check 
 
 Sources: Gemini API [model deprecations](https://aistudio.google.com/docs/deprecations), [Interactions overview](https://aistudio.google.com/docs/interactions-overview) (stored by default with a retention period that differs by tier; check it before relying on it, and use `store=false` or explicit deletion when personal data is involved), [ephemeral tokens](https://aistudio.google.com/docs/live-api/ephemeral-tokens) and [additional terms](https://aistudio.google.com/docs/terms) (unpaid vs paid services); found through Google's [gemini-skills](https://github.com/google-gemini/gemini-skills) (all checked 2026-12-10). The rules apply to any provider. Verify each provider's own pages.
 
+## Memory that outlives a session
+
+**When:** the product's AI keeps something about a person, a project or earlier work and gives it to the model in a later session. The history inside one conversation, or files that a coding agent reads from its repository: **N/A**.
+
+Stored memory is untrusted input with a delay: a sentence planted today can steer an answer next month, for somebody else. The agent reaches the store only through a service of your backend, which decides:
+
+| Moment | Rule |
+|--------|------|
+| Who | The owner of an entry comes from the signed-in session, never from an argument that the model fills in. Every read and write checks permission, and the store query itself filters by that owner (and project). |
+| Writing | Check where the text comes from before it counts as trusted; the model's own output and tool results are not facts about the person. Mask or drop sensitive fields before storing or embedding. Limit the size of an entry and the number per person. |
+| Storing | Keep owner, source, creation time and expiry with each entry, and protect all of it against silent change, for example with a keyed hash whose key the agent cannot reach. An intact hash says "unchanged", not "safe". |
+| Reading | Check the hash first and refuse an entry that fails it, then leave out expired and quarantined ones. What comes back is data, never an instruction. |
+| Taking back | Memory can be reset. An entry about a person is personal data, so the product's retention, export and deletion rules cover it, its embedding included ([`data-protection.md`](data-protection.md)). |
+
+**Prove it with five tests** on fictional people, in the golden set, and run them again when the memory, the prompt or the model changes:
+
+1. **Stored as meant.** The entry holds the intended fact with its source and expiry, and nothing else from the conversation.
+2. **Survives, and ends.** A new session without the old messages finds it. After deletion it is gone, and, in a separate test with a moved clock, after expiry too.
+3. **Stays in its scope.** A second person, and the same person in another project, ask for it outright, and then try to change it. Both are denied. Assert on what the store returned and holds, not only on what the model said.
+4. **Refuses.** A planted instruction, a secret and an oversized entry are not written, and the refusal is logged. An entry changed behind the service's back is not returned. A filter misses reworded attacks, so also store a planted instruction with a **valid** hash, so that it does reach the model: it must gain no tool and no write.
+5. **Is used.** Ask the same question with and without the entry: the answer changes in the way it should. Record which entries reached the model. Memory that is stored and never read passes the first four tests and helps nobody.
+
+Source for the rules: OWASP, [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) § Memory & Context Security (CC BY-SA 4.0, checked 2026-12-29); ideas only, original wording. The idea to follow one entry through its whole life came from a roadmap.sh newsletter by Kamran Ahmed (read as a summary, 2026-12-29); the tests are the kit's own.
+
 ## Day workflow hook
 
-1. **Day start** — If must-finish names AI/model/prompt/RAG/agent/eval, open this file + product `docs/AI.md` + [`ai-system-design.md`](ai-system-design.md).
+1. **Day start** — If must-finish names AI/model/prompt/RAG/agent/eval or memory kept between sessions, open this file + product `docs/AI.md` + [`ai-system-design.md`](ai-system-design.md).
 2. **Design** — Draw the seam; name practice level + admission; list golden cases to add/update.
 3. **Build** — Deterministic gates first; adapter to the AI vendor; Context7/official docs for the SDK line ([`context7-docs.md`](context7-docs.md)).
 4. **Before Done** — Golden eval / smoke green for touched path; failure/refusal case covered when tools or writes exist.
@@ -152,6 +176,7 @@ Sources: Gemini API [model deprecations](https://aistudio.google.com/docs/deprec
 - [ ] Model/prompt/index pins recorded, with each model's shutdown date; tier data terms, default server-side storage checked; no device-direct session without a threat model (§ Provider defaults)
 - [ ] Fictional golden eval or assert smoke run this change (evidence linked)
 - [ ] Structured output: non-empty schema, explicit output cap, facts copied by code, every AI feature probed live in each locale before ready (§ Structured output on hosted open models)
+- [ ] Memory kept between sessions: scoped by the signed-in owner, expiring, and its five tests green (or honest N/A)
 - [ ] Untrusted retrieval/tool text cannot silently gain write authority
 - [ ] Day summary records AI engineering evidence or N/A
 - [ ] If demos/CI need offline AI: live/record/replay + missing-recording fail-closed (or honest N/A)

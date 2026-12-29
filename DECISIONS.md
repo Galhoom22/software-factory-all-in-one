@@ -72,6 +72,7 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 | SF-62 | Ideas come in, expression stays original, and a gate proves it | Accepted |
 | SF-63 | Existing code is evidence, not authority, and an audit never fixes | Accepted |
 | SF-64 | Routing is measured in the words people use, and a weak match says so | Accepted |
+| SF-78 | The product has one to-do list, and only it says "finished" | Accepted |
 | SF-77 | The application is one codebase until a requirement splits it | Accepted |
 | SF-76 | The caller says what a task means; the words only add to it | Accepted |
 | SF-75 | Where a value is refused, the gate names the way that works | Accepted |
@@ -494,6 +495,17 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** Ship a zero-dependency stdio MCP server at `mcp/server.mjs` with tools `factory_route_task`, `factory_get_guide` and `factory_check_gate`. Config snippets live in harness packs. The server is optional; `ARCHITECTURE.md` remains the text router when MCP is off.
 - **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
 - **Related:** SF-03, SF-27, SF-56, SF-58.
+
+### SF-78 The product has one to-do list, and only it says "finished"
+
+- **Date:** 2026-12-29
+- **Status:** Accepted; adds the single steps below the milestones of SF-31
+- **Context:** An owner reported the gap: the factory holds a great deal of guidance, but nothing made an agent turn it into steps for this product, or able to say what is done, what is on and what is left. `docs/DELIVERY.md` § 5 has five to a few dozen milestones, too coarse to work from, and "are we done?" routed to no document at all. The failure is known: in Anthropic's work on long-running agents a later session "would look around, see that progress had been made, and declare the job done", and a list of features with a state, written first and read at every start, was the remedy ([Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents), checked 2026-12-29; the method only, the wording and the script are the kit's own).
+- **Decision:** Every planning repository has `docs/TODO.md`, written right after the entry file is read and as long as the requirements need. It is a numbered list in fixed parts (requirements, law, security, architecture, one part per actor, launch, after launch), and each open step names what to read for it. `scripts/check-todo.mjs` prints what is done, the step to do now and the ones after it, and runs in CI and at the start of a session. It refuses a tick without a proof, a step done before an open one above it, a step or part that vanished in any commit of the change, a step closed under other words than it had when the change started, an actor without a part, a PRD feature without its step "built, tested and reviewed", and a list that is still the pattern once the requirements are written. `--done` prints **FINISHED** only when every step and every milestone has its proof and the plan follows `my-project-requirements.md` as it stands now. The steps are named in the order of the work, so an actor of the first release that was added late still comes before the launch. What a proof is, which milestones are reached and whether the entry file changed is read in one place, `scripts/product-state.mjs`, for every script. The router knows the question through `work: status`, so it is understood in any language.
+- **Proof:** `check-seed.mjs` writes a list into a seeded repository, breaks it in each of these ways and expects the refusal; `check-cli.mjs` holds the routing.
+- **Rejected:** a JSON file (the source found that a model tampers less with it, but the person cannot read it; the comparison with the last commit covers the case), a fixed list for every product (it pads a small one and starves a large one), the tracker alone (a new product has none yet, and a chat without access to it knows nothing), and a check that forces the ticks to be true (a script can see that a proof is there, not what it proves; that stays with the reviewer, who has to read the proofs before anybody says "finished"), a mark for "in work" (the first open step is the one in work, and one that is put aside waits), and a fixed order between the parts (security and architecture move side by side; the milestones hold the order that matters).
+- **Consequences:** ✅ Any session, tool or model can say where the product stands. ❌ One more file to keep current with each step. An existing product writes its list once, by hand.
+- **Related:** SF-27, SF-30, SF-31, SF-32, SF-58, SF-76.
 
 ### SF-77 The application is one codebase until a requirement splits it
 

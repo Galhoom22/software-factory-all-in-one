@@ -73,7 +73,7 @@ software-factory-all-in-one/technologies/
   nodejs/                    ← Node.js 26 LTS runtime pack
   java/                      ← Java 25 LTS language pack
   django/                    ← Django 6.1 pack
-  fastapi/                   ← FastAPI 0.168 pack
+  fastapi/                   ← FastAPI 0.170 pack
   spring-boot/               ← Spring Boot 4.2 pack
   angular/                   ← Angular 22 pack
   sveltekit/                 ← SvelteKit 3 + Svelte 5 pack
@@ -188,7 +188,7 @@ A pack whose pinned line the **vendor itself labels beta or preview** is marked 
 | [`nodejs/`](nodejs/README.md) | [`nodejs-26/`](nodejs/nodejs-26/README.md) | [`quality.md`](nodejs/quality.md) | ✅ |
 | [`java/`](java/README.md) | [`java-25/`](java/java-25/README.md) | [`quality.md`](java/quality.md) | ✅ |
 | [`django/`](django/README.md) | [`django-6.1/`](django/django-6.1/README.md) | [`quality.md`](django/quality.md) | ✅ |
-| [`fastapi/`](fastapi/README.md) | [`fastapi-0.168/`](fastapi/fastapi-0.168/README.md) | [`quality.md`](fastapi/quality.md) | ✅ |
+| [`fastapi/`](fastapi/README.md) | [`fastapi-0.170/`](fastapi/fastapi-0.170/README.md) | [`quality.md`](fastapi/quality.md) | ✅ |
 | [`spring-boot/`](spring-boot/README.md) | [`spring-boot-4.2/`](spring-boot/spring-boot-4.2/README.md) | [`quality.md`](spring-boot/quality.md) | ✅ |
 | [`angular/`](angular/README.md) | [`angular-22/`](angular/angular-22/README.md) | [`quality.md`](angular/quality.md) | ✅ |
 | [`sveltekit/`](sveltekit/README.md) | [`sveltekit-3/`](sveltekit/sveltekit-3/README.md) | [`quality.md`](sveltekit/quality.md) | ✅ |

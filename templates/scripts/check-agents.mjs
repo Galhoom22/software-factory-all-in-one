@@ -29,6 +29,7 @@ for (const phrase of [
   "There is no MVP delivery mode",
   "AGENTS.md",
   "project-ui/",
+  "check-todo.mjs",
   "check-delivery.mjs",
   "check-agents.mjs",
   "check-scope.mjs",

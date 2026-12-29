@@ -1,4 +1,4 @@
-# FastAPI 0.168 — stop using these
+# FastAPI 0.170 — stop using these
 
 Sources: [release notes](https://fastapi.tiangolo.com/release-notes/), [OAuth2 with JWT](https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/), [CORS](https://fastapi.tiangolo.com/tutorial/cors/), [Concurrency and async](https://fastapi.tiangolo.com/async/).
 
