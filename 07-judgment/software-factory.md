@@ -183,6 +183,12 @@ Lines, tokens, and “PRs opened” do not prove the factory works. Prefer produ
 
 Use these in day/weekly review only when numbers exist. Do **not** invent fake case-study numbers in this factory.
 
+**When a number gets worse, find the place before the cure:**
+
+- **Time.** Lay out the steps of the last few work items with the times that git, the pull requests and CI already hold, and the tracker or the request for the start (asked, started, first commit, pull request opened, verdict, merge, deployed), and write the waits between them; rough numbers are enough, and a time that nobody recorded is "unknown", not zero. Improve the wait that holds back the goal most, one change at a time. Do not assume it is review: manual pipeline steps, security checks and deploy approvals queue as well (method: DORA, [value stream mapping](https://dora.dev/guides/value-stream-management/), checked 2026-12-29).
+- **Cost.** Put each expense beside its work item, step and model, then separate three causes that need different cures: an expensive model, many attempts, and much context per attempt. Failed attempts belong to the item they were made for. Work that never merged gets its own line.
+- **Another model for a costly step** is an experiment on the line (§ Judge each change to the line itself). Give both models the same work and compare the cost of an **accepted** result, corrections included; the price per token and a vendor's savings figure do not answer that.
+
 These are delivery metrics. They say the line runs well, not that the product is right: features shipped and story points are **outputs**. Product success is the **outcome** a feature was meant to move (activation, retention, task success), tracked as a rate or cohort over time — a total that only ever grows ("users signed up") is a vanity metric (Melissa Perri, *Escaping the Build Trap*). Feature outcomes live in [`04-FEATURE_SDLC.md`](../04-FEATURE_SDLC.md) (Outcome Achieved); the [`company/product-manager/`](../company/product-manager/README.md) playbook owns them.
 
 ### 4. Trust before autonomy

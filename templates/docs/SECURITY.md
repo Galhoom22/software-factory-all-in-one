@@ -87,6 +87,7 @@ Every page, component, endpoint, and job must satisfy this file and [`COMPLIANCE
 | LM-06 | Tool/egress allowlists by default; never combine private data + untrusted content + open outbound fetch without a documented exception. | BE |
 | LM-07 | Pin model IDs; re-run the fictional golden set before a production model swap (`AI.md`). Record each pin's earliest shutdown date and notice channel and check it on a schedule shorter than the provider's documented notice (or subscribe to its notices and record the remaining risk); an announced provider reroute of a pinned ID, retired or not, is a swap, so re-pin to an evaluated model before its date (`AI.md` § 6). | BE |
 | LM-08 | The AI provider key never reaches a client. A device-direct AI session ships only after a threat model and a `DECISIONS.md` entry cover its threats (`AI.md` § 8). | Both |
+| LM-09 | Memory that an AI feature keeps between sessions is read and written only through a backend service that takes the owner from the signed-in session and filters by that owner in the query. Each entry has a source and an expiry, sensitive fields are dropped before storing, deletion covers it, and what is read back is untrusted data (LM-02). *Delete this row if no AI feature keeps memory.* | BE |
 
 Upload parsing for AI ingest also follows §6 (content type by bytes, size caps including expanded archive entries).
 

@@ -26,6 +26,7 @@ docs/PRD.md
 docs/SRS.md
 docs/API_CONTRACT.md
 docs/DELIVERY.md
+docs/TODO.md
 docs/SEO.md
 docs/DOCKER.md
 docs/frontend/README.md
@@ -43,6 +44,7 @@ docs/COMPLIANCE.md
 docs/SECURITY.md
 docs/DECISIONS.md
 docs/DEPLOYMENT.md
+project-ui/PRE-DELIVERY-UX.md
 project-ui/README.md
 software-factory-all-in-one/02-DELIVERY.md
 docs/OWNER_STANDING.md
@@ -50,6 +52,8 @@ docs/OWNER_STANDING.md
 .cursor/rules/requirements-activation.mdc
 scripts/check-scope.mjs
 scripts/check-delivery.mjs
+scripts/check-todo.mjs
+scripts/product-state.mjs
 scripts/check-agents.mjs
 scripts/check-planning-entry.mjs
 scripts/check-hub.mjs

@@ -28,7 +28,26 @@ Siblings: cloud pattern names → [`architecture-patterns.md`](architecture-patt
 | Confuse with `architecture-patterns/` | Process/fundamentals vs named cloud patterns |
 | Non-English instruction text | SF-21 |
 
-## Selection procedure (mandatory)
+## The right size: strong today, open for tomorrow
+
+A product fails in two ways: it breaks when people start to depend on it, or it drowns in machinery that nobody uses. Both come from guessing. So sort every structural choice into one of three piles, from the requirements and with numbers:
+
+| Pile | What belongs there | The question that decides |
+|------|--------------------|---------------------------|
+| **Build now** | What the agreed scope needs, and what is painful to add once real people use it: the data model and its history, who may see which data, records of money, stable IDs, time zones, currencies and languages, the contract with outside clients, backups | Would adding it later mean moving live data, breaking a client or explaining a loss to a customer? |
+| **Leave room** | What will probably come and is cheap to add behind a clean border: a second payment provider, a mobile app, a queue, a cache, more servers | Is there one place where it would be plugged in? Keep that place clean, and build nothing more |
+| **Leave out** | What only a guess asks for: services split "for later", several regions, a plugin system, a setting nobody asked for | Which sign would call for it? Write the sign down, and wait for it |
+
+- **Put numbers on it.** People and requests at the busiest hour today, and what the owner expects in two years; how fast the data grows. An estimate marked as one is enough. Name the first part that will give way, and the next step for it.
+- **Prove it.** What people depend on is tested at its expected peak, and with a dependency that is slow or down: timeouts, retries that do nothing twice, a clear message, a backup that was restored once.
+- **Too much:** a layer with one user, a tool to run that solves no problem you have, a day of setup before the first feature. **Too little:** no history of what changed, the same rule written in five places, no way back from a bad release, a list without a limit.
+- **Personal or commercial, the same honesty.** A tool for one person may leave out most of the table. It never loses its owner's data and never leaves a door open.
+
+Record the choice in the decision log of the product with the sign that would change it, and say it to the person in two sentences: what is ready for growth, and what was left out on purpose.
+
+## Selection procedure (mandatory for a consequential choice of topology)
+
+A question of size alone is answered by the table above; it needs no pack.
 
 1. **Problem** — one sentence.
 2. **Forces** — latency, consistency, tenancy, cost, compliance, skill.

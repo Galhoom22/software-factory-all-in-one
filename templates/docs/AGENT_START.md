@@ -6,6 +6,14 @@ Read this file first if you are new to this repository. Then obey `AGENTS.md` in
 
 Then read `docs/OWNER_STANDING.md`: the owner's lasting preferences hold in every session and every tool.
 
+## Start of every session: where does the work stand?
+
+```bash
+node scripts/check-todo.mjs
+```
+
+It reads `docs/TODO.md`, the numbered list of everything this product needs, and prints what is done, the step to do **now**, and what to read for it. Do that step, check it, then change its ⬜ to ✅ with the proof in the same commit. When the list is still the pattern, write it first, as its head says. Asked "are we finished?", run it with `--done` and answer from what it prints; never say that the product is finished before it prints **FINISHED** and somebody who did not do the work has read the proofs.
+
 ## First step of every task: route it
 
 Before you read, search, plan or edit anything else, run this with the task in the user's own words, in single quotes, so that the shell runs nothing of it. Keep an apostrophe inside it, because the router reads it, and escape it as your shell wants: `'\''` in Bash, `''` in PowerShell. It also holds for a small fix, a question and a plan:
@@ -14,7 +22,7 @@ Before you read, search, plan or edit anything else, run this with the task in t
 node software-factory-all-in-one/bin/cli.mjs route '<the task>' --work=<what it is> --touches=<what it touches>
 ```
 
-`--work` is `code`, `text`, `prototype`, `new_product`, `release` or `document`. `--touches` is judged by what the task means and by what goes wrong when it is done badly: `access` (who can see, open, change or approve something, or gets in), `money` (an amount that somebody pays, gets or is quoted), `people` (anything about a person, or a message to one), or `none`. Several values stand with a comma and no space between them. Then read every path marked `always`, and at most 2–3 of the others.
+`--work` is `code`, `text`, `prototype`, `new_product`, `release`, `document` or `status` (the person asks what is left or whether it is finished, or says to go on). `--touches` is judged by what the task means and by what goes wrong when it is done badly: `access` (who can see, open, change or approve something, or gets in), `money` (an amount that somebody pays, gets or is quoted), `people` (anything about a person, or a message to one), or `none`. Several values stand with a comma and no space between them. Then read every path marked `always`, and at most 2–3 of the others.
 
 ## First check — requirements activation
 
@@ -53,6 +61,7 @@ Without a shell, follow every row of `software-factory-all-in-one/ARCHITECTURE.m
 | Human entry / activation | `my-project-requirements.md` (when present) |
 | Product rules (formal) | `requirements.md` |
 | How to use the factory | `software-factory-all-in-one/00-USAGE.md` |
+| What is done, what is next | `docs/TODO.md` (`node scripts/check-todo.mjs`) |
 | Delivery method | `docs/DELIVERY.md` |
 | Full agent rules | `AGENTS.md` |
 | Decisions | `docs/DECISIONS.md`, `docs/decision-logs/` |
@@ -70,6 +79,7 @@ Without a shell, follow every row of `software-factory-all-in-one/ARCHITECTURE.m
 ## Checks (before claiming done)
 
 ```bash
+node scripts/check-todo.mjs
 node scripts/check-delivery.mjs
 node scripts/check-agents.mjs
 node scripts/check-scope.mjs

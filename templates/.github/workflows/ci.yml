@@ -73,6 +73,11 @@ jobs:
       - name: Planning entry activation gate
         run: node scripts/check-planning-entry.mjs
 
+      - name: To-do list (a proof behind every finished step, and no step lost)
+        env:
+          TODO_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/check-todo.mjs
+
       - name: Engineering Execution Hub (shape and append-only history)
         env:
           HUB_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}

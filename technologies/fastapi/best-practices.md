@@ -1,6 +1,6 @@
 # FastAPI — best practices (modern baseline)
 
-Defaults for agents writing **FastAPI** services under this pack, with the [`python/`](../python/README.md) pack. Version notes live in [`fastapi-0.168/`](fastapi-0.168/README.md).
+Defaults for agents writing **FastAPI** services under this pack, with the [`python/`](../python/README.md) pack. Version notes live in [`fastapi-0.170/`](fastapi-0.170/README.md).
 
 ## 1. `async def` or `def` ([Concurrency and async](https://fastapi.tiangolo.com/async/))
 
@@ -20,6 +20,7 @@ Defaults for agents writing **FastAPI** services under this pack, with the [`pyt
 - Sign tokens with **PyJWT**, keep the signing key secret, and give tokens an expiry.
 - Configure CORS with explicit origins ([CORS](https://fastapi.tiangolo.com/tutorial/cors/)). Never combine `allow_origins=["*"]` with `allow_credentials=True`: Starlette then echoes the requesting origin, so any site can read credentialed responses ([Starlette CORS middleware](https://github.com/encode/starlette/blob/1.6.0/starlette/middleware/cors.py)).
 - Set request-body and form-parsing size limits, configurable since 0.164 and 0.165 ([release notes](https://fastapi.tiangolo.com/release-notes/)).
+- An MCP server from `app.mcp()` (0.169+) is open to anyone who can reach it: FastAPI dependencies, global ones included, do not run for its tools. Pass `app.mcp(auth=...)`, which says who the caller is; what that caller may do is checked again inside each tool, for the object it touches, because the role check of the route did not run. Never take the current user from a parameter with only FastAPI's `Depends()`, which can appear to the client as an argument it may fill in ([MCP](https://fastapi.tiangolo.com/tutorial/mcp/)). What a tool should offer: [`api-design.md`](../../07-judgment/api-design.md) § Agent-facing tools.
 - Disable the docs UIs in environments that must not expose them by setting `openapi_url=None` (same page).
 
 ## 4. Settings and data

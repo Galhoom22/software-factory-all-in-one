@@ -4,6 +4,33 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [4.10.0] - 2026-12-29
+
+**The agent knows what is done, what is now and what is next, and a green result hides less.** A new product starts with a numbered to-do list as long as its requirements ask for, and only that list may say "finished". Seeded repositories stay green. What you may take over by hand:
+
+1. **The to-do list, the one worth doing in every product:** copy `templates/docs/TODO.md` to `docs/`, and `templates/scripts/check-todo.mjs`, `product-state.mjs`, `check-delivery.mjs` and `check-planning-entry.mjs` to `scripts/`. Add the first two scripts, `docs/TODO.md` and `project-ui/PRE-DELIVERY-UX.md` to `scripts/required-files.txt`, the step "To-do list" of `templates/.github/workflows/ci.yml` to your CI, and the section "The to-do list" of `templates/AGENTS.template.md` to your `AGENTS.md`. With Codex, copy the two hook scripts of `templates/codex/scripts/` too. Then ask your agent to write the list, with what is finished already ticked and proved.
+2. **Products with an AI that remembers between sessions:** add row `LM-09` of `templates/docs/SECURITY.md` to your `docs/SECURITY.md`, and run the five tests.
+3. **Engineering hub:** copy `TEMPLATES/STATUS.md`, `TEMPLATES/review.md`, `TEMPLATES/run-report.md` and `ENGINEER-PROTOCOL.md` again. An open task gets its `Request` line at its next review.
+4. **FastAPI:** a product that offers `app.mcp()` checks today that the server asks for a token, and that each tool checks what its caller may do.
+
+### Added
+
+- One to-do list for each product (SF-78): [`templates/docs/TODO.md`](templates/docs/TODO.md) holds every step to the finished product, written right after the requirements are read, each with the guide to read for it. [`templates/scripts/check-todo.mjs`](templates/scripts/check-todo.mjs) names the step to do now and the ones after it, opens every session, and refuses a tick without a proof, a step that vanished or was swapped for an easier one, and a feature or an actor that the list forgot. "Are we finished?" is answered by its `--done`, which also says no while a milestone is open or after `my-project-requirements.md` changed. The rule is in [`EXCELLENCE.md`](EXCELLENCE.md#only-the-list-says-finished).
+- [`07-judgment/system-design.md`](07-judgment/system-design.md) § The right size: what is built now, what only gets room, and what stays out until a named sign calls for it, with numbers and a proof under load. The to-do list has a step for each.
+- The router understands "are we done?", "what is left?" and "continue", and in any language when the agent says `--work=status`.
+- [`07-judgment/ai-engineering.md`](07-judgment/ai-engineering.md) § Memory that outlives a session: who may read and write it, what may enter, how it ends, and five tests from "stored as meant" to "is used". Until now the router did not even name this guide for "add long-term memory to the support agent"; it does now, and a test keeps it so.
+- [`08-IMPLEMENTATION-DAY.md`](08-IMPLEMENTATION-DAY.md) § Lesson capture: lost time that no defect explains, at most three points, reported and not repaired. When one returns it becomes a proposal; a procedure that sessions keep rebuilding becomes a script.
+- [`07-judgment/software-factory.md`](07-judgment/software-factory.md) § Outcome metrics: how to find the step that costs the time or the money before changing anything.
+- [`07-judgment/context-window.md`](07-judgment/context-window.md): measure what loads before the first word.
+
+### Changed
+
+- Delegated work is judged against the original request, not only against the brief ([`07-judgment/delegation.md`](07-judgment/delegation.md)). The engineering hub keeps the owner's own words in `STATUS.md`, and the review reads them again.
+- The judge reads acceptance criteria as they stand on the base commit; a change that rewords its own criteria needs a separate decision ([`07-judgment/verification-engineering.md`](07-judgment/verification-engineering.md)).
+- The FastAPI pack describes 0.170 instead of 0.168: route guards do not protect the tools of `app.mcp()`, and a `HEAD` request now runs the `GET` handler.
+
+The questions behind the first points came from Kamran Ahmed's roadmap.sh newsletters, read as a summary. What the kit already covered (misleading examples in the code, planted faults that a check must catch, protected rule files) stays as it was.
+
 ## [4.9.0] - 2026-12-26
 
 **Proof on outside services, progressive web apps, and a project shape that fits the project.** Seeded repositories stay green. What you may take over by hand:
@@ -1696,7 +1723,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.9.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.10.0...HEAD
+[4.10.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.10.0
 [4.9.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.9.0
 [4.8.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.8.0
 [4.7.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.7.0

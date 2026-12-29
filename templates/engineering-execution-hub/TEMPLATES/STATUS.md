@@ -2,6 +2,7 @@
 
 - **State:** PLANNED
 - **Assigned:** Worker — any free AI CLI (execution) · the Engineer (planning, verification)
+- **Request:** the owner's own words, unchanged (leave out secrets and personal data)
 - **Spec:** `spec.md` (acceptance criteria, if present) · **Scope:** `plan.md` § Boundaries (if present)
 - **Dependencies:** none | TASK-NNN
 - **Progress:** `progress.md` (one row per step; ticked rows are done) · `tasks.md` (if present; checked items done, unchecked remaining)

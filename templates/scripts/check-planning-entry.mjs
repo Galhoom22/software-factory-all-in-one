@@ -7,16 +7,14 @@
  *   print a progress report of derived planning docs (CI checks required files separately), and whether
  *   the entry file changed since requirements.md was last reconciled with it, so a session need not reread it.
  */
-import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { ENTRY as entryRel, entryState, isPatternList } from "./product-state.mjs";
 
 // This script lives in the product repository's scripts/ folder, so the repository root is its parent.
 // No folder-name heuristics: the verdict must not depend on what the checkout directory is called.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-
-const entryRel = "my-project-requirements.md";
 
 function fail(msg) {
   console.error(`check-planning-entry: ${msg}`);
@@ -72,6 +70,7 @@ if (!/^alwaysApply: true\s*$/m.test(read(".cursor/rules/requirements-activation.
 
 const progress = [
   "requirements.md",
+  "docs/TODO.md",
   "docs/DELIVERY.md",
   "docs/BRD.md",
   "docs/PRD.md",
@@ -83,16 +82,13 @@ const progress = [
   "project-ui/README.md",
 ];
 
-// The same for LF and CRLF checkouts.
-const version = createHash("sha256").update(read(entryRel).replaceAll("\r\n", "\n")).digest("hex").slice(0, 12);
-const mark = `Reconciled with ${entryRel}: ${version}`;
-const reconciled = exists("requirements.md") && read("requirements.md").includes(mark);
+const { mark, reconciled } = entryState();
 
 const present = [];
 const unwritten = []; // still the template, at least in part
 const missing = [];
 for (const rel of progress) {
-  (!exists(rel) ? missing : /\{\{[A-Z][A-Z0-9_]*\}\}/.test(read(rel)) ? unwritten : present).push(rel);
+  (!exists(rel) ? missing : (rel === "docs/TODO.md" ? isPatternList(read(rel)) : /\{\{[A-Z][A-Z0-9_]*\}\}/.test(read(rel))) ? unwritten : present).push(rel);
 }
 
 console.log("check-planning-entry: activation OK (entry file present + agent wiring).");
@@ -109,6 +105,6 @@ if (missing.length) {
 console.log(
   reconciled
     ? "  the entry file is unchanged since requirements.md was reconciled with it"
-    : `  the entry file is new or changed: reconcile the derived docs with it, then put this line in requirements.md in place of the old one: ${mark}`,
+    : `  the entry file is new or changed: reconcile the derived docs with it, then put this line in requirements.md, as text and not in a comment, in place of the old one: ${mark}`,
 );
 process.exit(0);

@@ -58,7 +58,7 @@ function copyTree(from, to) {
 }
 
 function seededGates(repo, label, report = check) {
-  for (const s of ["scripts/check-delivery.mjs", "scripts/check-agents.mjs", "scripts/check-scope.mjs", "scripts/check-planning-entry.mjs"]) {
+  for (const s of ["scripts/check-todo.mjs", "scripts/check-delivery.mjs", "scripts/check-agents.mjs", "scripts/check-scope.mjs", "scripts/check-planning-entry.mjs"]) {
     report(`${label}: ${s}`, node(repo, s));
   }
   report(`${label}: scripts/verify-codex-cli.mjs --ci`, node(repo, "scripts/verify-codex-cli.mjs", "--ci"));
@@ -76,6 +76,202 @@ function seededGates(repo, label, report = check) {
   report(`${label}: governing product rules section`, fact(/^## [0-9]+\. Governing Product Rules/m.test(req), "requirements.md lacks the section"));
   report(`${label}: SRS owners`, node(repo, "scripts/check-srs-owners.mjs"));
   report(`${label}: product-coordinate integrity`, node(repo, `${KIT_DIR}/scripts/check-content-integrity.mjs`, "--root", ".", "--product"));
+}
+
+// The to-do list (SF-78): what makes it say less than the truth is refused, and only a proved end is called finished.
+function todoScenarios(repo) {
+  const file = (rel) => path.join(repo, rel);
+  const kept = ["docs/TODO.md", "docs/PRD.md", "docs/DELIVERY.md", "requirements.md", "my-project-requirements.md"].map((f) => [f, fs.readFileSync(file(f), "utf8")]);
+  const reset = () => kept.forEach(([f, text]) => fs.writeFileSync(file(f), text));
+  const run = (...a) => node(repo, "scripts/check-todo.mjs", ...a);
+  const said = (r) => r.stdout + r.stderr;
+  const base = process.env.TODO_BASE;
+  delete process.env.TODO_BASE; // in CI it names a commit of the kit
+  const pattern = run("--done");
+  check("T: the pattern is not the list of this product", fact(run().status === 0 && pattern.status === 1 && /NOT FINISHED/.test(pattern.stdout) && /now: this list is still the pattern/.test(pattern.stdout), said(pattern)));
+
+  const guide = `${KIT_DIR}/02-DELIVERY.md`;
+  const parts = ["Requirements", "Law and markets", "Security and privacy", "Architecture and plan", "Actor: Buyer", "Launch", "After launch"];
+  const listOf = (steps = {}) => `# List\n\n${parts.map((p, i) => `## ${i + 1}. ${p}\n\n${(steps[p] ?? [`⬜ ${p} settled — read: \`${guide}\``, "⬜ Checked — read: official sources"]).map((s, n) => `${n + 1}. ${s}`).join("\n")}\n`).join("\n")}`;
+  const write = (text) => fs.writeFileSync(file("docs/TODO.md"), text);
+  write(listOf());
+  const start = run();
+  check("T: a new list names the step to do now, what to read for it and what comes after", fact(start.status === 0 && start.stdout.includes(`now: 1.1 Requirements settled\n       read first: \`${guide}\``) && /then: 1\.2 Checked/.test(start.stdout) && /0 of 14 steps done/.test(start.stdout), said(start)));
+  write(listOf().replace(/\n/g, "\r\n"));
+  check("T: a list with Windows line endings reads the same", fact(run().stdout === start.stdout, said(run())));
+
+  write(listOf().replace("## 2.", "<!-- a note\n## 9. Hidden\n\n1. ✅ Hidden\n-->\n\n## 2."));
+  check("T: a comment over several lines counts for nothing", fact(run().stdout === start.stdout && run().status === 0, said(run())));
+
+  const one = (...steps) => listOf({ Requirements: steps });
+  const next = `⬜ Next — read: \`${guide}\``;
+  for (const [what, text, expected] of [
+    ["a tick without a proof", one("✅ Rules written", next), /1\.1 needs "— proof/],
+    ["a proof that is only a promise", one("✅ Rules written — proof: looks good", next), /1\.1 is ticked without a proof that counts/],
+    ["a proof with a file that is not there", one("✅ Rules written — proof: `docs/NOTHING.md`", next), /1\.1 is ticked without a proof that counts/],
+    ["a step done before the one above it", one(next, "✅ Rules written — proof: #12"), /1\.2 is done before 1\.1/],
+    ["a waiting step that names nobody", one("⏳ Price agreed", next), /1\.1 needs "— waits for/],
+    ["a skipped step without a reason", one("➖ Prices", next), /1\.1 needs "— not needed/],
+    ["an open step with nothing to read", one("⬜ Rules written"), /1\.1 names nothing to read/],
+    ["a guide that does not exist", one("⬜ Rules written — read: `docs/NOTHING.md`"), /1\.1 sends the reader to docs\/NOTHING\.md/],
+    ["a hole in the numbers", listOf().replace("2. ⬜ Checked", "3. ⬜ Checked"), /1\.3 stands where 1\.2 is due/],
+    ["another kind of checkbox", listOf().replace("2. ⬜ Checked", "- [x] Checked"), /"- \[x\] Checked.*is no step/],
+    ["a step hidden under another", listOf().replace("2. ⬜ Checked", "    1. ⬜ Checked"), /is no step/],
+    ["a step struck through", listOf().replace("⬜ Checked", "⬜ ~~Checked~~"), /is struck through/],
+    ["a missing part", listOf().replace(/## 3\. Security and privacy[\s\S]*?(?=## 4)/, ""), /the part "Security and privacy" is missing/],
+    ["an empty part", listOf({ Launch: [] }), /6\. Launch has no step/],
+  ]) {
+    write(text);
+    const r = run();
+    check(`T: the to-do list refuses ${what}`, fact(r.status === 1 && expected.test(r.stderr) && !/^FINISHED/m.test(r.stdout), said(r)));
+  }
+
+  write(listOf());
+  fs.writeFileSync(file("docs/PRD.md"), "# PRD\n\n### F-01 Booking\n\n### F-02 Refunds\n\n### F-03 {{FEATURE}}\n");
+  const features = run();
+  check("T: every feature of the PRD stands in a step", fact(features.status === 1 && /F-01 Booking/.test(features.stderr) && /F-02 Refunds/.test(features.stderr) && !/F-03/.test(features.stderr), said(features)));
+  write(listOf({ "Actor: Buyer": ["⬜ F-01 Booking: built, tested and reviewed — read: official sources", "⬜ F-02 Refunds: built, tested and reviewed — read: official sources"] }));
+  check("T: a list that names every feature passes", run());
+  write(listOf({ "Actor: Buyer": ["✅ F-02 policy of the refunds reviewed — proof: #12", "⬜ F-01 Booking: built, tested and reviewed — read: official sources", "➖ F-02 Refunds: built, tested and reviewed — not needed: leave it out"] }));
+  const dropped = run();
+  check("T: a feature of the PRD cannot be skipped on the list alone", fact(dropped.status === 1 && /feature F-02 Refunds, and no step of an actor delivers it/.test(dropped.stderr), said(dropped)));
+  reset();
+
+  fs.writeFileSync(file("requirements.md"), "# Requirements\n\nBookings.\n");
+  const late = run();
+  check("T: written requirements without a list are refused", fact(late.status === 1 && /requirements\.md is written, and this list is still the pattern/.test(late.stderr), said(late)));
+  reset();
+
+  write(listOf().replace("⬜ Launch settled", "⬜ The {{FIRST_NAME}} of the welcome mail and the `{{PRODUCT}}` and ``{{MARKETS}}`` of the invoice"));
+  check("T: a product may write about other text in double braces", fact(run().status === 0 && /now: 1\.1 Requirements settled/.test(run().stdout), said(run())));
+
+  // An actor who is found late gets the last number, and still comes before the launch when the first release needs it.
+  const plan = fs.readFileSync(file("docs/DELIVERY.md"), "utf8");
+  const rows = (name) => ["UI approved", "implemented", "integration-tested"].map((step) => `| 9 | ${name} — ${step} | Not reached | |\n`).join("");
+  const settled = (...open) => listOf(Object.fromEntries(parts.map((p) => [p, open.includes(p) ? [`⬜ ${p} settled — read: official sources`] : [`✅ ${p} settled — proof: #12`]])));
+  const seller = "\n## 8. Actor: Seller\n\n1. ⬜ Seller screens — read: official sources\n";
+  write(settled("Launch", "After launch") + seller);
+  fs.writeFileSync(file("docs/DELIVERY.md"), plan.replace(/^\|.*Production live.*$/m, (row) => `${rows("Seller")}${row}`));
+  check("T: an actor of the first release comes before the launch, whatever its number", fact(run().status === 0 && /now: 8\.1 Seller screens/.test(run().stdout) && /then: 6\.1 Launch settled/.test(run().stdout), said(run())));
+  fs.writeFileSync(file("docs/DELIVERY.md"), plan.replace(/^\|.*Production live.*$\n/m, (row) => `${row}${rows("Seller")}`));
+  check("T: an actor who joins later comes after the launch", fact(run().status === 0 && /now: 6\.1 Launch settled/.test(run().stdout), said(run())));
+  fs.writeFileSync(file("docs/DELIVERY.md"), plan.replaceAll("Buyer —", "Back_office —"));
+  write(listOf().replace("Actor: Buyer", "Actor: Back_office"));
+  check("T: an actor keeps the underscore of its name", run());
+  fs.writeFileSync(file("docs/DELIVERY.md"), plan.replaceAll("Buyer —", "**Buyer** —"));
+  write(listOf());
+  check("T: a name in bold is the same actor", run());
+  fs.writeFileSync(file("docs/DELIVERY.md"), plan.replace("Buyer — implemented", "**Buyer** — implemented"));
+  check("T: also when only one of its rows is bold", fact(run().status === 0 && node(repo, "scripts/check-delivery.mjs").status === 0, said(run())));
+  reset();
+
+  const all = (last) => Object.fromEntries(parts.map((p) => [p, ["✅ Settled — proof: #12", p === "After launch" ? last : "➖ Extra — not needed: one small tool"]]));
+  const reached = (text) => text.replace(/\| Not reached \| \|/g, "| Reached | #12 |");
+  write(listOf(all("✅ Measured — proof: 2026-01-31")));
+  const early = run("--done");
+  check("T: ticked steps alone are not the end while a milestone is open", fact(early.status === 1 && /still has milestones that are not reached: Requirements agreed, Buyer/.test(early.stdout), said(early)));
+  fs.writeFileSync(file("docs/DELIVERY.md"), reached(fs.readFileSync(file("docs/DELIVERY.md"), "utf8")));
+  const unread = run("--done");
+  check("T: the end is compared with what the person asked for", fact(unread.status === 1 && /now: compare the finished product with my-project-requirements\.md/.test(unread.stdout), said(unread)));
+  const agreed = unread.stdout.match(/Reconciled with my-project-requirements\.md: [\da-f]+/)?.[0];
+  fs.appendFileSync(file("requirements.md"), `\n${agreed}\n`);
+  fs.appendFileSync(file("requirements.md"), "\nThe line `Reconciled with my-project-requirements.md: 000000000000` stood here once.\n\n> Reconciled with my-project-requirements.md: 000000000000\n");
+  const end = run("--done");
+  check("T: a list with every proof is finished", fact(end.status === 0 && /^FINISHED/m.test(end.stdout) && /8 of 8 steps done, 6 not needed; 5 of 5 milestones/.test(end.stdout) && /done: 6\.1 Settled \(#12\)/.test(end.stdout), said(end)));
+  const entry = fs.readFileSync(file("my-project-requirements.md"), "utf8");
+  fs.appendFileSync(file("my-project-requirements.md"), "\nAlso support partial refunds.\n");
+  const wish = run("--done");
+  check("T: a new wish of the person reopens a finished product", fact(wish.status === 1 && /now: my-project-requirements\.md has changed/.test(wish.stdout) && !/^FINISHED/m.test(wish.stdout), said(wish)));
+  fs.appendFileSync(file("requirements.md"), `\n<!-- ${wish.stdout.match(/Reconciled with [^\n]+/)?.[0]} -->\n`);
+  check("T: a receipt in a comment reconciles nothing", fact(run("--done").status === 1 && /has changed/.test(run("--done").stdout), said(run("--done"))));
+  fs.writeFileSync(file("my-project-requirements.md"), entry);
+  const complete = fs.readFileSync(file("docs/DELIVERY.md"), "utf8");
+  for (const [what, text] of [
+    ["a milestone without evidence", complete.replace("| Reached | #12 |", "| Reached | |")],
+    ["an open milestone behind an escaped pipe", complete.replace(/^\|(.*)\|\s*Status\s*\|(.*)$/m, "|$1| Notes | Status |$2").replace(/^\|---.*$/m, "|---|---|---|---|---|").replace(/^\| (\d) \| (.+?) \| Reached \| #12 \|$/gm, (_, n, m) => (m === "Production live" ? `| ${n} | ${m} | waits \\| rollback | Not reached | |` : `| ${n} | ${m} | - | Reached | #12 |`))],
+  ]) {
+    fs.writeFileSync(file("docs/DELIVERY.md"), text);
+    const r = run("--done");
+    check(`T: ${what} keeps the product unfinished`, fact(r.status === 1 && text !== complete && /^NOT FINISHED/m.test(r.stdout) && (!what.includes("pipe") || /4 of 5 milestones/.test(r.stdout)), said(r)));
+  }
+  fs.writeFileSync(file("docs/DELIVERY.md"), complete);
+  write(listOf(all("⏳ Measured — read: official sources — waits for: the owner, first month")));
+  const waits = run("--done");
+  check("T: a waiting step keeps the product unfinished", fact(waits.status === 1 && run().status === 0 && /waiting: 7\.2 Measured \(for the owner, first month\)/.test(waits.stdout), said(waits)));
+
+  // Taking steps out is the quick way to 100%, so the list is compared with the one before.
+  const history = `${repo}-list`;
+  fs.cpSync(repo, history, { recursive: true });
+  const other = { cwd: history, encoding: "utf8" };
+  const inHistory = (...a) => spawnSync("git", ["-c", "user.name=seed", "-c", "user.email=seed@example.com", ...a], other);
+  const there = () => node(history, "scripts/check-todo.mjs");
+  const save = (text, message) => {
+    fs.writeFileSync(path.join(history, "docs/TODO.md"), text);
+    inHistory("commit", "-q", "-am", message);
+  };
+  const head = () => inHistory("rev-parse", "HEAD").stdout.trim();
+  fs.writeFileSync(path.join(history, "docs/TODO.md"), listOf());
+  inHistory("init", "-q");
+  inHistory("add", "-A");
+  inHistory("commit", "-q", "-m", "list");
+  check("T: a committed list passes", there());
+  fs.writeFileSync(path.join(history, "docs/TODO.md"), listOf({ Launch: [`⬜ Launch settled — read: \`${guide}\``] }));
+  const cut = there();
+  inHistory("commit", "-q", "-am", "shorter");
+  const cutAndCommitted = there();
+  check("T: a step that vanished is missed, before and after the commit", fact([cut, cutAndCommitted].every((r) => r.status === 1 && /part "Launch" had 2 steps and has 1 now/.test(r.stderr)), said(cut) + said(cutAndCommitted)));
+  // CI says where the push started, so a commit on top hides nothing.
+  const started = inHistory("rev-parse", "HEAD~1").stdout.trim();
+  inHistory("commit", "-q", "--allow-empty", "-m", "something else");
+  const from = (commit) => {
+    process.env.TODO_BASE = commit;
+    const r = there();
+    delete process.env.TODO_BASE;
+    return r;
+  };
+  const [hidden, firstPush, unknown] = [started, "0".repeat(40), "1".repeat(40)].map(from);
+  check("T: a step that vanished in the middle of a push is missed, also in the first push of all", fact([hidden, firstPush].every((r) => r.status === 1 && /part "Launch" had 2 steps and has 1 now/.test(r.stderr)), said(hidden) + said(firstPush)));
+  check("T: a checkout without the start of the push is refused", fact(unknown.status === 1 && /is not in this checkout/.test(unknown.stderr), said(unknown)));
+  save(listOf(), "put back");
+  check("T: a step that was put back is fine", from(started));
+  const before = head();
+  save(listOf().replace(/(## 6\. Launch\n\n1\. )⬜ .*/, "$1✅ Release notes written — proof: #12"), "swap");
+  const swapped = there();
+  check("T: a step swapped for an easier one is refused", fact(swapped.status === 1 && /6\.1 was "Launch settled" and is closed as "Release notes written"/.test(swapped.stderr) && from(before).status === 1, said(swapped)));
+  inHistory("commit", "-q", "--allow-empty", "-m", "something else");
+  check("T: a swapped step is found locally too, after a commit that has nothing to do with it", fact(there().status === 1 && /6\.1 was "Launch settled"/.test(there().stderr), said(there())));
+  fs.appendFileSync(path.join(history, "docs/TODO.md"), "\nA note.\n");
+  check("T: a note that is not committed yet hides nothing", fact(there().status === 1 && /6\.1 was "Launch settled"/.test(there().stderr), said(there())));
+  fs.writeFileSync(path.join(history, "docs/TODO.md"), listOf());
+  check("T: putting the step back is enough, also before the commit", there());
+  // Without a remote: new words are committed first, and the step is closed in the next change.
+  save(listOf().replace("Launch settled", "Launch settled and announced"), "clearer words, alone");
+  fs.writeFileSync(path.join(history, "docs/TODO.md"), listOf().replace(/⬜ Launch settled — .*/, "✅ Launch settled and announced — proof: #12"));
+  check("T: words committed while the step was open are its words", there());
+  save(listOf({ Launch: ["✅ Launch settled — proof: #12", "✅ Checked — proof: #12", "⬜ Backup restored — read: official sources"] }), "three steps");
+  save(listOf({ Launch: ["✅ Launch settled — proof: #12"] }), "one step");
+  fs.writeFileSync(path.join(history, "docs/TODO.md"), listOf({ Launch: ["✅ Launch settled — proof: #12", "✅ Checked — proof: #12"] }));
+  check("T: putting back one of two lost steps is not enough", fact(there().status === 1 && /part "Launch" had 3 steps and has 2 now/.test(there().stderr), said(there())));
+  save(listOf(), "put back again");
+  const reworded = head();
+  save(listOf().replace("Launch settled", "Launch settled and announced"), "clearer words");
+  check("T: an open step may get clearer words", from(reworded));
+  const landed = head();
+  save(listOf().replace(/⬜ Launch settled — .*/, "✅ Launch settled and announced — proof: #12"), "done");
+  const [inOne, inTwo] = [reworded, landed].map(from);
+  check("T: new words land first and the step is closed in a later change, so a squash merge says the same as its pull request", fact(inOne.status === 1 && /closed as "Launch settled and announced"/.test(inOne.stderr) && inTwo.status === 0, said(inOne) + said(inTwo)));
+  inHistory("update-ref", "refs/remotes/origin/main", reworded);
+  check("T: a branch is compared with the place where it left origin, without any setting", fact(there().status === 1 && there().stderr === inOne.stderr, said(there())));
+  inHistory("update-ref", "-d", "refs/remotes/origin/main");
+  save(listOf().replace("## 5. Actor: Buyer", "## 5. Launch").replace("## 6. Launch", "## 6. Actor: Buyer"), "moved");
+  const moved = there();
+  check("T: a number keeps its part", fact(moved.status === 1 && /part 5 was "Actor: Buyer" and is "Launch" now/.test(moved.stderr), said(moved)));
+  fs.rmSync(history, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  if (base !== undefined) process.env.TODO_BASE = base;
+
+  const hook = node(repo, ".codex/scripts/session-start.mjs");
+  check("T: a Codex session starts with where the work stands", fact(/check-todo: \d+ of \d+ steps done/.test(JSON.parse(hook.stdout).hookSpecificOutput.additionalContext), said(hook)));
+  reset();
 }
 
 // F: templates/implementation/scripts/prove-test.mjs on a disposable git repository.
@@ -1147,7 +1343,12 @@ function productScenarios() {
   const progress = path.join(fresh, "docs/DELIVERY.md");
   fs.writeFileSync(progress, fs.readFileSync(progress, "utf8").replaceAll("Actor 1 —", "Buyer —"));
   check("B: the progress table names the actors", fact(fs.readFileSync(progress, "utf8").includes("| Buyer — implemented |"), "docs/DELIVERY.md § 5 has no row 'Actor 1 — implemented'"));
+  const list = path.join(fresh, "docs/TODO.md");
+  const forgot = node(fresh, "scripts/check-todo.mjs");
+  check("B: the to-do list misses an actor of docs/DELIVERY.md", fact(forgot.status === 1 && forgot.stderr.includes('no part "Actor: Buyer"'), forgot.stdout + forgot.stderr));
+  fs.writeFileSync(list, fs.readFileSync(list, "utf8").replace("Actor: Actor 1", "Actor: Buyer"));
   seededGates(fresh, "B activated");
+  todoScenarios(fresh);
 
   // Doctor knows a lost file only by the list, so a gate may need nothing that the list leaves out.
   const needed = new Set(fs.readFileSync(path.join(fresh, "scripts", "required-files.txt"), "utf8").split(/\r?\n/));
@@ -1162,7 +1363,7 @@ function productScenarios() {
   move(fresh, aside);
   const planningCi = fs.readFileSync(path.join(fresh, ".github/workflows/ci.yml"), "utf8");
   check("B: CI tells the hub gate where a push started, and checks every push to main", fact(planningCi.includes("HUB_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}") && planningCi.includes("group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}"), "see the header of check-hub.mjs"));
-  for (const s of ["check-delivery", "check-agents", "check-scope", "check-planning-entry", "check-hub", "check-srs-owners"]) check(`B: ${s}.mjs needs no file that required-files.txt leaves out`, node(fresh, `scripts/${s}.mjs`));
+  for (const s of ["check-todo", "check-delivery", "check-agents", "check-scope", "check-planning-entry", "check-hub", "check-srs-owners"]) check(`B: ${s}.mjs needs no file that required-files.txt leaves out`, node(fresh, `scripts/${s}.mjs`));
   move(aside, fresh);
 
   // A session rereads the entry file only when it changed since the last reconciliation, whatever the line endings.

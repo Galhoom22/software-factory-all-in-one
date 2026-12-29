@@ -35,7 +35,7 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 | Humans need Postman / Insomnia / Apidog import packs for the HTTP API | [`api-clients.md`](api-clients.md) | API_CONTRACT · impl `docs/api-clients/` · 08 |
 | Frontend ↔ backend ↔ service contracts change (fields, headers, events, auth) | [`cross-surface-compatibility.md`](cross-surface-compatibility.md) | 08 · product SIBLING |
 | Connecting any external partner (payments, email, maps, webhooks, Firebase, Firestore, FCM, …) | [`integration-engineering.md`](integration-engineering.md) | 08 integration gate |
-| Model, prompt, RAG, agent or eval code paths | [`ai-engineering.md`](ai-engineering.md) | 08 AI gate · product docs/AI.md |
+| Model, prompt, RAG, agent or eval code paths, or an assistant that remembers between sessions | [`ai-engineering.md`](ai-engineering.md) | 08 AI gate · product docs/AI.md |
 | Money moves (checkout, billing, refunds, payment webhooks) | [`payments.md`](payments.md) | Product SECURITY · 08 |
 | Choosing a payment gateway, adding a market or currency, or a person asks which gateway fits a country | [`payment-gateways.md`](payment-gateways.md) | Product DECISIONS · SRS §2 · finance & legal |
 | Scarce capacity is reserved (bookings, appointments, seats) | [`booking.md`](booking.md) | SRS · 08 |
@@ -51,7 +51,7 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 | Schema, migration or backfill changes, writes two requests can race on, new queries on growing tables | [`database-engineering.md`](database-engineering.md) | Backend TESTING · 08 |
 | Adding an abstraction or a named design pattern | [`design-patterns.md`](design-patterns.md) | 04 design · review |
 | Choosing a distributed / cloud architecture pattern | [`architecture-patterns.md`](architecture-patterns.md) | ARCHITECTURE · ADR · day design |
-| Sketching large-scale system design (capacity, edge, data) | [`system-design.md`](system-design.md) | ARCHITECTURE · ADR · day design |
+| Deciding how much to build now and what to leave for later (growth, load, over- or under-engineering), or sketching large-scale system design (capacity, edge, data) | [`system-design.md`](system-design.md) | ARCHITECTURE · ADR · day design |
 | Shipping or changing a product UI/content language (locale) | [`languages.md`](languages.md) | DESIGN · i18n · day design |
 | Building a non-trivial capability that a package might already provide | [`packages.md`](packages.md) | 04 design · product DECISIONS |
 | Designing, reviewing or shipping a command-line tool (exit codes, streams, help, secrets, semver), or a CLI / MCP tool whose caller is an AI agent | [`cli-tools.md`](cli-tools.md) | 09-CI-CD · library-publishing · technologies |

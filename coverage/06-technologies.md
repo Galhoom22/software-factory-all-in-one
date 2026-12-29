@@ -80,7 +80,7 @@ Paths under `software-factory-all-in-one/technologies/`.
 | ✅ | Java pack hub | `technologies/java/` | **88** | LTS roadmap, final-only features, Oracle secure-coding guidelines |
 | ✅ | Java 25 LTS slice | `technologies/java/java-25/` | **88** | use / stop / mistakes; JDK 21 and 25 finals, JDK 26–27 notes |
 | ✅ | Django pack hub + 6.1 slice | `technologies/django/` | **88** | Deployment checklist, security, ORM optimisation, async, Tasks; 6.1 fetch modes and email deprecations |
-| ✅ | FastAPI pack hub + 0.168 slice | `technologies/fastapi/` | **88** | async vs def threadpool, dependencies (including lifespan), output models, Argon2 + JWT, size limits, 0.x breaking changes |
+| ✅ | FastAPI pack hub + 0.170 slice | `technologies/fastapi/` | **88** | async vs def threadpool, dependencies (including lifespan), output models, Argon2 + JWT, size limits, MCP server without route guards, automatic `HEAD`, 0.x breaking changes |
 | ✅ | Spring Boot pack hub + 4.2 slice | `technologies/spring-boot/` | **88** | Java 17–27, Actuator exposure and sanitising, generated-user warning, virtual threads, test slices |
 | ✅ | Angular pack hub + 22 slice | `technologies/angular/` | **88** | Style guide, signals, zoneless default, control flow with track, Signal Forms, sanitisation, CSP and Trusted Types |
 | ✅ | SvelteKit pack hub + 3 slice | `technologies/sveltekit/` | **88** | Svelte 5 runes, server vs universal load, form actions, `$app/env/private`, CSRF and CSP, v3 migration |

@@ -1288,6 +1288,14 @@ function unreachableDocs(root) {
   }
 }
 
+// --- One to-do list per product (SF-78): the rule, the list, and every place that sends an agent to it ---
+{
+  if (!read(path.join(playbookRoot, "EXCELLENCE.md")).split(/\r?\n/).includes("### Only the list says finished")) fail('EXCELLENCE.md must keep the "### Only the list says finished" section (SF-78)');
+  for (const f of ["AGENTS.template.md", "docs/AGENT_START.md", "implementation/AGENTS.template.md", "codex/scripts/session-start.mjs", "codex/scripts/stop-check.mjs", ".github/workflows/ci.yml", "scripts/required-files.txt"]) {
+    if (!read(path.join(playbookRoot, "templates", ...f.split("/"))).includes("check-todo.mjs")) fail(`templates/${f} must send the agent to scripts/check-todo.mjs (SF-78)`);
+  }
+}
+
 // --- Motivation stays in the conversation (SF-32): no level-up output in any product template text file ---
 {
   const motivation = /Level up:/;

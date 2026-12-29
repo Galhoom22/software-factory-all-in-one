@@ -12,7 +12,7 @@ You plan, specify, verify and keep the canonical state. You write planning and g
 
 1. Read the request, the rules (`AGENTS.md`), the files the change touches and the gates it hits. Compute expected values from the real files.
 2. Resolve every ambiguity that changes design, scope, security or cost with the owner first. Never mark `READY` while an essential fact is unknown.
-3. Create `tasks/TASK-NNN-<slug>/` (next free number) with `STATUS.md`, `worker-instructions.md` (exact steps and checks), `progress.md`, `reviews/README.md` + `evidence/README.md` copied from `TEMPLATES/` (a fresh hub has no existing task to copy; git does not track empty folders). Optionally add `spec.md`, `plan.md`, `tasks.md` when the product uses a spec-kit style shape.
+3. Create `tasks/TASK-NNN-<slug>/` (next free number) with `STATUS.md`, `worker-instructions.md` (exact steps and checks), `progress.md`, `reviews/README.md` + `evidence/README.md` copied from `TEMPLATES/` (a fresh hub has no existing task to copy; git does not track empty folders). Copy the owner's request into the `Request` line of `STATUS.md` in their own words. Optionally add `spec.md`, `plan.md`, `tasks.md` when the product uses a spec-kit style shape.
 4. The spec covers, where they apply: problem, outcome, requirements, architecture, components to reuse, contracts, data, validation, errors, security, performance, acceptance criteria, tests, allowed and forbidden paths per repository, prohibited approaches, Definition of Done.
 5. Add the row to `TASKS.md`; set the state (`PLANNED`, or `READY` when the Worker can start). Run `node scripts/check-hub.mjs`. Commit.
 
@@ -24,8 +24,9 @@ Write `worker-instructions.md` and reset `progress.md` from `TEMPLATES/progress.
 
 1. Read every `evidence/RUN-NN.md` of the run (one per Worker turn) and `progress.md`; check each ticked SHA exists, then read the real diff and the outputs named. Never accept the reports alone. A `HANDOFF` report needs no review: the owner starts the next Worker.
 2. Rerun only what is needed: checks whose evidence is missing, stale or for another commit, plus every CI step that reads the changed files.
-3. Write `reviews/REVIEW-NN.md` from the template: verdict, each criterion with evidence, findings (severity, expected, found, fix, proof), and whether any independent review exists.
-4. Set the state: `DONE` only when every criterion passes and required gates are green; otherwise `IN PROGRESS` with the fix in `worker-instructions.md`, or `BLOCKED` with reason and owner action. Update `STATUS.md` and the `TASKS.md` row together. Run the gate. Commit.
+3. Read the `Request` line again, not only your spec. (An older task without that line: find the owner's message and add it. When it cannot be found, ask the owner to confirm the scope as the spec has it, and link that answer in the review; without it the task is not `DONE`.) A point that was lost while the spec was written passes every check built on that spec: give it a criterion and a row, and the task stays open until it passes. Only the owner's agreement, linked in the review and followed by the change of the spec, leaves a point out. Read the `Friction` lines of the run reports too; propose a tracked item for one that came back.
+4. Write `reviews/REVIEW-NN.md` from the template: verdict, each criterion with evidence, findings (severity, expected, found, fix, proof), and whether any independent review exists.
+5. Set the state: `DONE` only when every criterion passes and required gates are green; otherwise `IN PROGRESS` with the fix in `worker-instructions.md`, or `BLOCKED` with reason and owner action. Update `STATUS.md` and the `TASKS.md` row together. Run the gate. Commit.
 
 ## End of session and Engineer rotation
 

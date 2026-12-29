@@ -59,7 +59,7 @@ Whenever the agent starts or inspects the repo and finds root `my-project-requir
 
 The agent must automatically:
 
-1. Read the whole file.
+1. Read the whole file, ask every blocking question at once, and write `docs/TODO.md`: the numbered list of every step to the finished product, as long as your requirements need ([`EXCELLENCE.md`](EXCELLENCE.md#only-the-list-says-finished)).
 2. Inspect this factory (`00-USAGE`, `01-STEPS`, `02-DELIVERY`, templates, …).
 3. Apply the **80/20** rule: smallest complete planning set for this project’s complexity.
 4. **Classify the business domains** ([`07-judgment/business-domains.md`](07-judgment/business-domains.md)), so the plan carries the rules and common mistakes of your industry.
@@ -67,7 +67,7 @@ The agent must automatically:
 6. **Advise and pin the stack** from requirements ([`07-judgment/stack-selection.md`](07-judgment/stack-selection.md)): constraints that bite → 2–3 options → one recommendation → specify language/frameworks/FE↔BE join/packages → architecture + earned patterns → ADR + SRS pin. Never claim one stack fits every product.
 7. Fill placeholders, instantiate templates, and run [`01-STEPS.md`](01-STEPS.md) in order (adapted to what the product needs).
 8. Produce a usable planning workspace (formal `requirements.md`, shared docs, agent rules, CI, prototype when UI exists, CI/CD phase A by default — see [`09-CI-CD.md`](09-CI-CD.md)).
-9. Ask only **blocking** questions; record assumptions otherwise.
+9. Ask nothing that is not **blocking**; record assumptions otherwise.
 10. Keep the factory **generic** — never paste product names into `software-factory-all-in-one/` method docs.
 
 No separate “initialize” command is required. If the file is **absent**, the agent must **not** assume a new-project bootstrap was requested.
@@ -122,6 +122,7 @@ This factory improves forever via [`EXCELLENCE.md`](EXCELLENCE.md) (north star +
 Planning CI runs these without a manual step:
 
 - `software-factory-all-in-one/scripts/check-requirements-activation.mjs` — factory still wires activation.
+- `scripts/check-todo.mjs` — the to-do list `docs/TODO.md`: a proof behind every ticked step, no step lost, no feature of `docs/PRD.md` and no actor of `docs/DELIVERY.md` forgotten. It also prints what is done and what comes next; ask your agent "are we finished?" at any time.
 - `scripts/check-planning-entry.mjs` — if `my-project-requirements.md` exists, agent rules must be wired; prints derived-doc progress, and whether the entry file changed since `requirements.md` was reconciled with it (when it did not, an agent goes straight to its task). If the file is absent, the check skips.
 
 This kit's own CI runs `scripts/check-seed.mjs`, which seeds the templates into temporary repositories (fresh, activated, in-place, updated) and runs exactly these product checks, so a template change that would break a new repository fails before it merges.
