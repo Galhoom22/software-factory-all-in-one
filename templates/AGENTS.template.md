@@ -14,7 +14,11 @@ Before you read, search, plan or edit anything, run this with the task in the us
 node software-factory-all-in-one/bin/cli.mjs route '<the task>' --work=<what it is> --touches=<what it touches>
 ```
 
-`--work` is `code`, `text`, `prototype`, `new_product`, `release`, `document` or `status` (the person asks what is left or whether it is finished, or says to go on). `--touches` is judged by what the task means and by what goes wrong when it is done badly: `access` (who can see, open, change or approve something, or gets in), `money` (an amount that somebody pays, gets or is quoted), `people` (anything about a person, or a message to one), or `none`. Several values stand with a comma and no space between them. Then read every path marked `always`, and at most 2–3 of the others. Without a shell, open [`ARCHITECTURE.md` § 1](software-factory-all-in-one/ARCHITECTURE.md#1-load-only-what-the-task-needs) of the factory and follow every row that is true of the task. When the factory has no guide for the subject, do not stop: research it on official sources and work it through the same method (same section, *When the kit has no guide for it*).
+`--work` is `code`, `design` (people look at the result), `decision` (whether, what, for whom, which price, technology or way; any research), `text`, `prototype`, `new_product`, `release`, `document` or `status` (the person asks what is left or whether it is finished, or says to go on). `--touches` is judged by what the task means and by what goes wrong when it is done badly: `access` (who can see, open, change or approve something, or gets in), `money` (an amount that somebody pays, gets or is quoted), `people` (anything about a person, or a message to one), or `none`. Several values stand with a comma and no space between them. Then read every path marked `always`, and at most 2–3 of the others. Without a shell, open [`ARCHITECTURE.md` § 1](software-factory-all-in-one/ARCHITECTURE.md#1-load-only-what-the-task-needs) of the factory and follow every row that is true of the task. When the factory has no guide for the subject, do not stop: research it on official sources and work it through the same method (same section, *When the kit has no guide for it*).
+
+## Red lines, defaults, freedom
+
+These rules exist so that you can think further, not less. **Red lines** (law, safety, privacy, somebody's money, honesty, destroying data, git safety, the governing product rules, weakening a check so that it passes) are never crossed. **Defaults** (structure, patterns, tools, order of steps) are a starting point: take a better way when you see one, and record in one line what and why. **The rest is yours:** the idea, the solution, the look, the words. Weigh two or three really different ways before you settle on something that people will see or depend on, and never read more guides than the task needs (`software-factory-all-in-one/07-judgment/build-card.md`).
 
 ## The to-do list: what is done, what is next
 
@@ -148,13 +152,19 @@ For every AI agent and every change, large or small:
 
 ## Keeping Documents Current (Mandatory)
 
-In the same commit as every change:
+An old sentence in a document makes the next agent decide wrongly, and with confidence. The code says **what happens**, the documents say **what was decided and why**. Neither replaces the other. Where they disagree, one of them has a fault: find out which, correct it in this change, and never choose silently.
 
-1. Search the repository for the feature, screen ID, route, number, or term that changed, and update every document that mentions it.
+In the same commit as every change, and before a new decision counts as taken:
+
+1. Search the repository for the feature, screen ID, route, number, or term that changed, and update every document that mentions it. A decision lists those documents behind **Changes:** in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 2. For prototype work, also update the screen index, the user flows, the Screen Index paragraph in `project-ui/README.md`, and the current actor’s `docs/actors/.../screens.md` / `flow.md`; `npm test` fails if a prototype index entry is missing.
 3. Owner-reported UI defects: fix in the same turn and append `project-ui/DESIGN-ERRORS.md`. Every mistake found (defect, failed build or check, wrong assumption, teammate or reviewer report) is captured the same session under `docs/learning-from-mistakes/`, and its generic lesson plus prevention goes to the factory ([`08-IMPLEMENTATION-DAY.md`](software-factory-all-in-one/08-IMPLEMENTATION-DAY.md) § Lesson capture).
 4. Fix every statement that your change made outdated. Name any other one you notice to the user.
 5. Reread every summary line that counts or lists things and correct it.
+6. Run `node scripts/check-current.mjs`. It finds names that are gone, superseded decisions, and decisions that did not reach their documents. Give a document that describes a part of the code or another document its mark, `<!-- true of: <paths>; checked <date> -->`, and one with prices, laws or versions from outside `<!-- check again by <date>: <what> -->`.
+7. Write each fact once and link to it; a copy is what goes stale. Do not write what a command, a test or the code itself shows.
+
+**Before you rely on a sentence** for a decision that is hard to undo, look at what it speaks of (the code, the latest decision, the official page), not only at the sentence.
 
 ## Protecting the Requirements
 

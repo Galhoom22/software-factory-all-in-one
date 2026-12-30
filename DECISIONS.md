@@ -72,6 +72,9 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 | SF-62 | Ideas come in, expression stays original, and a gate proves it | Accepted |
 | SF-63 | Existing code is evidence, not authority, and an audit never fixes | Accepted |
 | SF-64 | Routing is measured in the words people use, and a weak match says so | Accepted |
+| SF-81 | A document changes with what it describes, and a gate proves it | Accepted |
+| SF-80 | A product is allowed to resemble another, never to copy it, and a gate keeps the papers | Accepted |
+| SF-79 | The factory makes an agent stronger: few pages, red lines, and an open field | Accepted |
 | SF-78 | The product has one to-do list, and only it says "finished" | Accepted |
 | SF-77 | The application is one codebase until a requirement splits it | Accepted |
 | SF-76 | The caller says what a task means; the words only add to it | Accepted |
@@ -495,6 +498,40 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** Ship a zero-dependency stdio MCP server at `mcp/server.mjs` with tools `factory_route_task`, `factory_get_guide` and `factory_check_gate`. Config snippets live in harness packs. The server is optional; `ARCHITECTURE.md` remains the text router when MCP is off.
 - **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
 - **Related:** SF-03, SF-27, SF-56, SF-58.
+
+### SF-81 A document changes with what it describes, and a gate proves it
+
+- **Date:** 2026-12-30
+- **Status:** Accepted; adds a gate to the rule "keep documents current"
+- **Context:** An owner had heard that Markdown files harm AI agents because nobody updates them, and that only the code should count as truth. The first half is measured: stale references are common ([`lean-agent-instructions.md`](07-judgment/lean-agent-instructions.md)). The conclusion does not follow. Code cannot say why, what was rejected or what is still to come, and an agent without that guesses. The kit had the rule, and nothing that noticed when it was broken.
+- **Decision:** Code says what happens, documents say what was decided and why, and a disagreement is a fault of one of them that is settled in the same change. A decision lists the documents it changes and the words it retires, and `scripts/check-current.mjs` runs in the CI of the planning repository and of every code repository. It refuses a name that is gone, a sentence that leans on a superseded decision, a new decision that did not reach its documents, a word that a decision retired, and a document older than the part it says it describes. Outside facts with a date to check them again only warn.
+- **Evidence:** on its first run in a real planning repository with more than 160 decisions it named four places that were out of date, two of them about payments, and one in a code repository; the scenarios are in `check-seed.mjs` part `current`.
+- **Limits, said openly:** it finds names, numbers of decisions and dates. Whether a sentence is still right, somebody who reads it says.
+- **Rejected:** documents generated from the code (they repeat what the code shows and leave out the why), an age limit for every file (old is not wrong), and a language model as the gate (it answers differently each time).
+- **Consequences:** ✅ A decision cannot stay in one file while five others say the opposite. ❌ A new decision takes a line more, and history needs its mark.
+- **Related:** SF-26, SF-78, SF-79.
+
+### SF-80 A product is allowed to resemble another, never to copy it, and a gate keeps the papers
+
+- **Date:** 2026-12-30
+- **Status:** Accepted; carries the originality of SF-62 from the kit into the products built with it
+- **Context:** An owner asked what happens when their software does the same as somebody else's. The kit guarded its own text (SF-62) and had the clean-room rails of `competitor-recon.md`, but a product had one line about licences and nothing that checked it.
+- **Decision:** [`07-judgment/ownership.md`](07-judgment/ownership.md) says what the law protects (expression, names, looks, designs, patented methods) and what it leaves free (ideas and functions), from the primary sources. Each code repository keeps `docs/OWNERSHIP.md`, and `check-ownership.mjs` compares it with the files in CI: a work without a source, licence and proof, a package that asks for more than a notice, somebody else's notice, a rival's name. `--launch` also wants the name, the look, the contributors and the notices cleared. The to-do list has a step for it before building and one before launch.
+- **Limits, said openly:** a script reads files; whether two screens are too alike, a person judges, and the last word on a name, a patent or a claim has a lawyer. The gate never says "legally safe".
+- **Rejected:** a promise of immunity (nobody can give it), an automatic comparison of screenshots (it measures pixels, the law asks what a customer confuses), and a ban on LGPL or MPL packages (they are fine when their conditions are met, so the owner records the decision).
+- **Consequences:** ✅ A complaint meets dated papers. ❌ One more file, and a line for each picture folder and each special licence.
+- **Related:** SF-41, SF-62, SF-78.
+
+### SF-79 The factory makes an agent stronger: few pages, red lines, and an open field
+
+- **Date:** 2026-12-30
+- **Status:** Accepted; narrows what a route may make mandatory (SF-58)
+- **Context:** An owner asked for proof that the factory lifts an agent and does not fence it in. Studies had shown that more instructions are not better: repository instruction files raised cost by over 20 % without raising success on average ([Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988)), while curated guides raised pass rates by 16.6 points overall, and comprehensive prose alone hardly at all ([SkillsBench](https://arxiv.org/abs/2602.12670); both checked 2026-12-30). The kit's own test showed where it was weak: a one-line repair made an agent read about 12,000 tokens, a creative page got process documents and no word about design, and no document said what an agent is free to do.
+- **Decision:** (1) Every rule is one of three kinds, and every agent is told so: **red lines** are never crossed, **defaults** give way to a better idea with one line of reason, and the **open field** (idea, solution, look, words) belongs to the agent. What the person asked for wins over every habit of the kit. (2) One page, [`build-card.md`](07-judgment/build-card.md), leads the building of software; the document for a team's working day is read on a working day. (3) Pages that people look at start from [`creative-direction.md`](07-judgment/creative-direction.md), which makes an agent name its autopilot and leave it, and puts the limits last. (4) Choices, and subjects without a guide, go through [`research-and-decide.md`](07-judgment/research-and-decide.md): search first, competitors, numbers, one recommendation. (5) An agent gets eyes: `sfaio look` ([`scripts/look.mjs`](scripts/look.mjs)) photographs a whole page with the browser that is already installed. (6) `check-token-budget.mjs` limits what each route makes mandatory, so a new document has to push another one out.
+- **Proof:** the measured effect, with its method and its limits, is in [`coverage/09-measured-effect.md`](coverage/09-measured-effect.md).
+- **Rejected:** more bans on "generic design" (a first draft that began with limits made the pages tamer than no guide at all; a second that pushed for effect was judged more original and less useful; the third starts from what the visitor finds hard), a house style (every product would look like the factory), and one long always-loaded rulebook.
+- **Consequences:** ✅ Less to read and more room. ❌ An agent on a small task no longer meets the lessons of the working-day document unless it closes a working day.
+- **Related:** SF-27, SF-42, SF-58, SF-64, SF-65, SF-76.
 
 ### SF-78 The product has one to-do list, and only it says "finished"
 

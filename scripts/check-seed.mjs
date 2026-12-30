@@ -14,10 +14,12 @@
  *   H. templates/implementation/scripts/check-api-clients.mjs: missing inventory, clean cookie-session
  *      pack parity, stale pack drift failure, runnable-on-import Origin/XSRF failure, and an XSRF header-alias self-check
  *   I. templates/implementation github-actions deploy workflows and docker/entrypoint.sh: their shell, run with stand-ins
+ *   K. templates/implementation/scripts/check-ownership.mjs: works, licences, foreign notices, rival names, clearing before launch
  * Each seeded repo also passes the template CI's required-docs list and a product-coordinate
  * content-integrity check (tables + links as the product will see them).
  * The scenarios do not depend on each other, so they run side by side; `node scripts/check-seed.mjs <part>` runs one
- * (products, scope, copies, in-place, prove-test, deploy, review-failover, api-clients). Exit 0 = every scenario passes.
+ *   L. templates/scripts/check-current.mjs: names that are gone, superseded decisions, decisions that did not reach their documents
+ * (products, scope, copies, in-place, prove-test, deploy, review-failover, ownership, current, api-clients). Exit 0 = every scenario passes.
  */
 import fs from "node:fs";
 import os from "node:os";
@@ -57,8 +59,17 @@ function copyTree(from, to) {
   }
 }
 
-function seededGates(repo, label, report = check) {
-  for (const s of ["scripts/check-todo.mjs", "scripts/check-delivery.mjs", "scripts/check-agents.mjs", "scripts/check-scope.mjs", "scripts/check-planning-entry.mjs"]) {
+const fixtureGit = (repo, ...args) => spawnSync("git", ["-c", "user.name=test", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false", ...args], { cwd: repo, encoding: "utf8" });
+function initialCommit(repo, label) {
+  if (!fs.existsSync(path.join(repo, ".git"))) check(`${label}: git init`, fixtureGit(repo, "init", "-q"));
+  check(`${label}: git add`, fixtureGit(repo, "add", "-A"));
+  check(`${label}: git commit`, fixtureGit(repo, "commit", "-qm", "Seed fixture"));
+}
+
+function seededGates(repo, label, report = check, includeCurrent = true) {
+  const scripts = ["check-todo", "check-delivery", "check-agents", "check-scope", "check-planning-entry"];
+  if (includeCurrent) scripts.push("check-current");
+  for (const s of scripts.map((name) => `scripts/${name}.mjs`)) {
     report(`${label}: ${s}`, node(repo, s));
   }
   report(`${label}: scripts/verify-codex-cli.mjs --ci`, node(repo, "scripts/verify-codex-cli.mjs", "--ci"));
@@ -630,8 +641,9 @@ function shellScenarios(dir) {
   }
   const trap = scan([{ files: { "--to-command=touch owned.jar": "x", "app/my lib.jar": "x" }, bare: true }, settings()]);
   check("I: scan-image.sh takes no file name of the image for an option of tar", fact(trap.status === 0 && !fs.existsSync(path.join(dir, "owned.jar")), trap.said));
-  const clientSteps = fs.readFileSync(path.join(templates, "github-actions", "backend-ci.yml"), "utf8").match(/if: hashFiles\([^)]*api-clients[^)]*\)/g) ?? [];
-  check("I: backend-ci.yml still checks the API clients when all but the check itself is lost", fact(clientSteps.length === 2 && clientSteps.every((when) => when.includes("'scripts/*-api-clients.mjs'")), clientSteps.join("\n")));
+  const clientGate = fs.readFileSync(path.join(templates, "github-actions", "backend-ci.yml"), "utf8")
+    .match(/- name: API clients always-current\r?\n +if: (hashFiles\([^\n]+\) != '')\r?\n +run: node scripts\/check-api-clients\.mjs/)?.[1];
+  check("I: backend-ci.yml still checks the API clients when all but the check itself is lost", fact(clientGate?.includes("'scripts/*-api-clients.mjs'"), clientGate ?? "no conditional API client check"));
   // The image job names every image file it does not build.
   const images = path.join(dir, "images");
   const ofImages = fs.readFileSync(path.join(templates, "github-actions", "backend-ci.yml"), "utf8").replace(/\r\n/g, "\n").match(/Every image file[^\n]*\n +run: \|\n((?: {10}.*\n)+)/)[1];
@@ -666,6 +678,504 @@ function shellScenarios(dir) {
       check(`I: ${file} ${accepted ? "accepts" : "refuses"} an update file with ${why}`, fact((r.status === 0) === accepted, r.stdout + r.stderr));
     }
   }
+}
+
+// K: templates/implementation/scripts/check-ownership.mjs against a small product with one thing wrong at a time.
+function ownershipScenarios(repo) {
+  const write = (f, s) => {
+    fs.mkdirSync(path.dirname(path.join(repo, f)), { recursive: true });
+    fs.writeFileSync(path.join(repo, f), s);
+  };
+  const run = (...a) => {
+    spawnSync("git", ["add", "-A"], { cwd: repo });
+    return node(repo, "scripts/check-ownership.mjs", ...a);
+  };
+  const T = path.join(KIT, "templates", "implementation");
+  const blank = fs.readFileSync(path.join(T, "OWNERSHIP.md"), "utf8").replace(/\r\n/g, "\n");
+  const row = (heading, line) => (text) => text.replace(new RegExp(`(## ${heading}\n[^]*?\\n\\|-[^\\n]*\\n)`), (all) => `${all}${line}\n`);
+  const register = (...changes) => write("docs/OWNERSHIP.md", changes.reduce((text, change) => change(text), blank));
+  const lock = (packages) => write("package-lock.json", JSON.stringify({ lockfileVersion: 3, packages: { "": { name: "demo" }, ...Object.fromEntries(Object.entries(packages).map(([name, license]) => [`node_modules/${name}`, { version: "1.0.0", ...(license && { license }) }])) } }));
+  const FILES = "Files from outside or made for us", PACKAGES = "Packages that need a decision", RIVALS = "Rivals we studied";
+  fs.mkdirSync(repo, { recursive: true });
+  spawnSync("git", ["init", "-q"], { cwd: repo });
+  write("scripts/check-ownership.mjs", fs.readFileSync(path.join(T, "scripts", "check-ownership.mjs"), "utf8"));
+  write("src/app.js", "export const total = 1;\n");
+  const expect = (label, r, status, says) => check(`K: ${label}`, fact(r.status === status && says.test(r.stdout + r.stderr), `exit ${r.status}: ${r.stdout}${r.stderr}`));
+  const step = fs.readFileSync(path.join(KIT, "01-STEPS.md"), "utf8").split(/^### 23\. /m)[1]?.split(/^### /m)[0] ?? "";
+  check("K: step 23 copies the workflow and its two gate scripts and register together", fact(step.split(/\.\s+/).some((sentence) =>
+    ["github-actions/", "scripts/check-ownership.mjs", "scripts/check-current.mjs", "docs/OWNERSHIP.md"].every((file) => sentence.includes(file))), step));
+  expect("a repository without the register is not called clean", run(), 2, /OWNERSHIP\.md is missing/);
+  register();
+  lock({ a: "MIT", b: "(MIT OR GPL-3.0-only)", c: "(BSD-2-Clause AND Apache-2.0)" });
+  expect("own code and free packages pass, and what waits for the launch is named", run(), 0, /3 packages; before launch: Name, Look, Contributors, Notices/);
+  expect("--launch refuses while nobody has cleared the name", run("--launch"), 1, /not cleared before launch: Name/);
+  lock({ font: "OFL-1.1", picture: "CC-BY-4.0", code: "Apache-2.0", choice: "((MIT+ OR GPL-3.0-only) AND ISC)" });
+  expect("unchanged packages and a complete nested expression with a plus pass", run(), 0, /4 packages/);
+  lock({ broken: "MIT OR (GPL-3.0-only", dangling: "MIT OR", junk: "MIT OR []", exception: "MIT OR (GPL-2.0-only WITH Classpath-exception-2.0)" });
+  expect("malformed expressions and an exception need decisions", run(), 1, /4 open[^]*broken[^]*dangling[^]*junk[^]*exception/);
+  for (const [label, data] of [
+    ["legacy", { lockfileVersion: 1, dependencies: { a: { version: "1.0.0" } } }],
+    ["unknown", { lockfileVersion: 99, packages: {} }],
+  ]) {
+    write("package-lock.json", JSON.stringify(data));
+    expect(`the ${label} npm lock asks to regenerate the lock`, run(), 1, /package-lock\.json: unsupported[^]*npm install --package-lock-only/);
+  }
+  write("package-lock.json", "{");
+  expect("invalid lock JSON is a named problem", run(), 1, /package-lock\.json: malformed[^]*npm install --package-lock-only/);
+  write("composer.lock", JSON.stringify({ packages: [null] }));
+  lock({ a: "MIT" });
+  expect("invalid Composer entries are a named problem", run(), 1, /composer\.lock: malformed package entry/);
+  fs.rmSync(path.join(repo, "composer.lock"));
+  const denyRead = "import fs from 'node:fs'; const read = fs.readFileSync; fs.readFileSync = (f, ...args) => { if (f === 'src/app.js') throw Object.assign(new Error(), { code: 'EACCES' }); return read(f, ...args); };";
+  expect("an unreadable tracked file is named", node(repo, "--import", `data:text/javascript,${encodeURIComponent(denyRead)}`, "scripts/check-ownership.mjs"), 1, /src\/app\.js: cannot read.*EACCES/);
+  fs.mkdirSync(path.join(repo, "external.js"));
+  check("K: add a submodule entry", spawnSync("git", ["update-index", "--add", "--cacheinfo", `160000,${"1".repeat(40)},external.js`], { cwd: repo }));
+  expect("a checked-out submodule is skipped", node(repo, "scripts/check-ownership.mjs"), 0, /ok/);
+  try {
+    fs.symlinkSync(path.join(repo, "external.js"), path.join(repo, "linked.js"), "dir");
+    expect("a symlink is skipped", run(), 0, /ok/);
+  } catch (error) {
+    if (!["EPERM", "EACCES", "ENOSYS"].includes(error.code)) throw error;
+    console.log("SKIP  K: this account cannot create a symlink");
+  }
+  lock({ net: "AGPL-3.0-only", both: "MIT AND GPL-3.0-only", none: undefined, "@img/lib-x64": "LGPL-3.0-or-later" });
+  expect("a package that asks for more, for both, or states nothing", run(), 1, /net .*AGPL[^]*both .*GPL[^]*none .*no licence stated[^]*lib-x64/);
+  register(row(PACKAGES, "| net | AGPL-3.0-only | own service, source is offered | owner, 2026-01-02 |"), row(PACKAGES, "| both | MIT AND GPL-3.0-only | only used in tests | owner, 2026-01-02 |"), row(PACKAGES, "| none | - | - | - |"), row(PACKAGES, "| `@img/lib-*` | LGPL-3.0-or-later | loaded as its own library | owner, 2026-01-02 |"));
+  expect("a recorded decision counts, an empty line does not", run(), 1, /: 1 open\n +- none /);
+  lock({ one: undefined, two: undefined });
+  register(row(PACKAGES, "| one | none stated | reviewed | owner, 2026-01-02 |"), row(PACKAGES, "| two | unknown | reviewed | owner, 2026-01-02 |"));
+  expect("both forms of missing licence decision clear the packages", run(), 0, /2 packages/);
+  lock({ one: "MIT", two: "GPL-3.0-only" });
+  expect("a newly stated licence needs review, even if usually allowed", run(), 1, /2 open[^]*one .*licence MIT[^]*two .*licence GPL/);
+  register(row(PACKAGES, "| net | AGPL-3.0-only | own service, source is offered | owner, 2026-01-02 |"), row(PACKAGES, "| both | MIT AND GPL-3.0-only | only used in tests | owner, 2026-01-02 |"));
+  lock({ net: "agpl-3.0-only", both: "MIT  AND  GPL-3.0-only" });
+  const lockFile = path.join(repo, "package-lock.json");
+  fs.writeFileSync(lockFile, fs.readFileSync(lockFile, "utf8").replaceAll("1.0.0", "2.0.0"));
+  expect("a licence decision ignores case, spaces and version bumps", run(), 0, /2 packages/);
+  lock({ net: "GPL-3.0-only" });
+  expect("a changed licence needs a new decision", run(), 1, /net .*licence GPL-3.0-only/);
+  lock({ a: "MIT" });
+  write("yarn.lock", "# yarn\n");
+  register();
+  expect("a lock file that cannot be read is not called clean", run(), 1, /yarn\.lock: this check cannot read its licences/);
+  register(row(PACKAGES, "| yarn.lock | mixed | Checked the licence report | owner, 2026-01-02 |"));
+  expect("the report row for an unsupported lock still clears it", run(), 0, /ok/);
+  fs.rmSync(path.join(repo, "yarn.lock"));
+  register();
+  for (const name of ["mix.lock", "bun.lockb", "gradle.lockfile", "pnpm-lock.yaml", "pnpm-lock.feature-1.yaml", "Package.resolved", "go.sum"]) {
+    write(name, "x\n");
+    expect(`an unknown lock file named ${name} needs a line`, run(), 1, new RegExp(`${name.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&")}: this check cannot read its licences`));
+    register(row(PACKAGES, `| ${name} | mixed | Checked the licence report | owner, 2026-01-02 |`));
+    expect(`a report row clears the lock file ${name}`, run(), 0, /ok/);
+    fs.rmSync(path.join(repo, name));
+    register();
+  }
+  write("public/hero.jpg", "x");
+  expect("a picture without a line", run(), 1, /public\/hero\.jpg: no line says who made it/);
+  register(row(FILES, "| `public/` | hero | the web | unknown | ? |"));
+  expect("a picture whose licence nobody knows", run(), 1, /public\/: its line needs a source, a licence and a proof/);
+  register(row(FILES, "| `public/` | hero drawing | own work | own work | commit 1 |"));
+  expect("a picture with its paper", run(), 0, /1 works/);
+  const notice = (rest) => `Copy${"right"} ${rest}\n`; // written in two pieces: the kit itself carries no foreign notice
+  for (const [file, content] of [
+    ["src/filter.js", "export const numbers = [1].filter(\n  (c) => c > 0,\n);\n"],
+    ["docs/prose.md", "Respect the copyright of others.\nCopyright law protects expression.\n(c) Every user may leave.\n"],
+    ["src/report.js", 'export const label = "Report a copyright violation";\n'],
+    ["src/year.js", "let copyright;\ncopyright = new Date().getFullYear();\n"],
+    ["src/year.ts", "let copyright: number;\ncopyright = new Date().getFullYear();\n"],
+    ["src/theme.css", ":root {\n  --copyright: 2026;\n}\n"],
+  ]) {
+    write(file, content);
+    expect(`${file} contains ordinary code`, run(), 0, /ok/);
+    fs.rmSync(path.join(repo, file));
+  }
+  write("src/slider.js", `/*! ${notice("(c) 2020 Someone Else */")}`);
+  expect("somebody else's notice in our code", run(), 1, /src\/slider\.js:1: a copyright or licence notice/);
+  for (const [maker, licence] of [["own work", "MIT"], ["Other Studio", "own work"], ["Other Studio", "MIT"]]) {
+    register(row(FILES, "| `public/` | hero drawing | own work | own work | commit 1 |"), row(FILES, `| src/ | code | ${maker} | ${licence} | commit 2 |`));
+    expect(`a folder with maker ${maker} and licence ${licence}`, run(), licence === "MIT" && maker === "Other Studio" ? 0 : 1, /ok|src\/slider\.js:1: a copyright or licence notice/);
+  }
+  const ownerLine = (t) => `${t}\n<!-- owner: Demo Studio -->\n`;
+  const hero = row(FILES, "| `./public/` | hero drawing | own work | own work | commit 1 |");
+  write("src/slider.js", `// ${notice("2026 Demo Studio")}`);
+  register(hero, ownerLine);
+  expect("the owner's own notice is fine", run(), 0, /ok/);
+  write("src/prose.md", "Example code is licensed " + "under the MIT licence. All rights " + "reserved is a phrase.\n");
+  expect("ordinary prose is not a licence header", run(), 0, /ok/);
+  write("src/slider.js", `// ${notice("2026 Demo Studio Works")}`);
+  expect("a holder that contains the owner name is still foreign", run(), 1, /src\/slider\.js:1: a copyright or licence notice/);
+  const licenceId = "SPDX-" + "License-Identifier: MIT", licenceTag = "@lic" + "ense MIT";
+  const licensed = "Licensed " + "under the MIT licence", reserved = "All rights " + "reserved";
+  register(hero);
+  for (const header of ["© 2026 Other Studio", "(c) 2026 Other Studio", licenceId, licenceTag, licensed, reserved]) {
+    write("src/slider.js", `/* ${header} */\n`);
+    expect(`a header starting with ${header.split(" ")[0]} is caught`, run(), 1, /src\/slider\.js:1: a copyright or licence notice/);
+  }
+  for (const [file, content] of [
+    ["src/slider.js", `// SPDX-FileCopyrightText: 2020 Other Studio\n`],
+    ["src/slider.js", "// Licensed to the Example Foundation under its contributor agreement.\n"],
+    ["src/slider.js", `const slider = 1; // vendor banner, ${notice("2020 Other Studio")}`],
+    ["src/slider.js", "/*! bundled; © 2020 Other Studio */\n"],
+    ["src/slider.js", "/* info\n  helpers; (c) 2020 Other Studio\n*/\n"],
+    ["src/slider.js", `const banner = "/* ${notice('2020 Other Studio */";')}`],
+    ["src/slider.js", `-- ${notice("2020 Other Studio")}`],
+    ["src/slider.js", `/** ${licenceId}\n * ${notice("2020 Other Studio")} */\n`],
+    ["src/slider.js", `// ${licenceTag}; © 2020 Demo Studio; © 2020 Other Studio\n`],
+    ["src/slider.js", `// ${notice("2020 'Other Studio'")}`],
+    ["src/slider.jsx", "export const Footer = () => <footer>© 2026 Other Studio</footer>;\n"],
+    ...["2020-present", "2020–26", "2019, 2021-now"].map((years) => ["src/slider.js", `// ${notice(`(c) ${years} Other Studio`)}`]),
+    ["src/lib.php", `<?php\n# ${licensed}\n`],
+    ["src/home.blade.php", `{{-- ${licensed} --}}\n`],
+    ["src/gpl.js", "// SPDX-" + "License-Identifier: GPL-3.0-only\n"],
+    ["src/tag.js", "/** @lic" + "ense Lodash <https://example.org/> */\n"],
+    ["third_party/foo/LICENSE.txt", `MIT License\n\n${notice("(c) 2020 Example Corp")}`],
+    ["third_party/foo/LICENSE", `MIT License\n\n${notice("(c) 2020 Example Corp")}`],
+    ["src/far.js", `// ${notice("2026 Demo Studio")}${"let a;\n".repeat(20)}// ${licensed}\n`],
+    ["src/dash.js", `// ${notice("2020 - Other Studio")}`],
+    ["src/card.tsx", `<p>Don't</p> {/* ${notice("2020 Other Studio */}")}`],
+    ["public/vendor/lib/app.js", `/* ${notice("2020 Other Studio */")}`],
+  ]) {
+    register(hero, ownerLine);
+    write(file, content);
+    expect(`foreign holder or licence in ${content.trim().replaceAll("\n", " ")}`, run(), 1, /a copyright or licence notice/);
+    fs.rmSync(path.join(repo, file));
+  }
+  for (const [file, content] of [
+    ["src/slider.js", `// ${licenceId}\n/* ${licenceTag} */\n`],
+    ["src/slider.js", `const label = "// ${licensed}";\n`],
+    ["src/slider.jsx", `<div>\n${reserved}\n</div>\n`],
+    ["src/slider.jsx", "export const Footer = () => <footer>© 2026 Demo Studio</footer>;\n"],
+    ["src/slider.jsx", `<footer>© 2026 Demo Studio — ${reserved}.</footer>\n`],
+    ["src/slider.js", `// ${notice("2020-present Demo Studio (MIT)")}`],
+    ["src/slider.js", `// ${notice("2026 Demo Studio")}// ${licensed}\n// ${reserved}\n`],
+    ["src/site.ts", 'export const site = {\n  copyright: "2026 Demo Studio",\n};\n'],
+    ["src/en.json", `{\n  "copyright": "${notice("2026 Demo Studio").trim()}",\n  "short": "© {year} Demo Studio"\n}\n`],
+    ["src/de.json", '{\n  "copyright": "Urheberrecht",\n  "copyright_note": "Copyright notice"\n}\n'],
+    ["src/en.yaml", 'copyright: "2026 Demo Studio"\n'],
+    ["README.md", `# ${licensed}\n* ${reserved}\n`],
+    ["packages/ui/LICENSE", `MIT License\n\n${notice("(c) 2026 Demo Studio")}\nCOPY${"RIGHT"} HOLDERS BE LIABLE FOR ANY CLAIM\n`],
+    ["public/third-party-notices.txt", notice("(c) 2020 Example Corp")],
+    ["src/see.tsx", `<p>See https://example.com — ${reserved.toLowerCase()}.</p>\n<p>public/* and docs/*</p>\n<p>${reserved}.</p>\n`],
+    ["src/theme.css", `.f { background: url(https://cdn.example.com/bg.png); content: "${reserved}"; }\n`],
+    ["src/slider.jsx", "export const Footer = () => <footer>\n© {new Date().getFullYear()} Demo Studio\n</footer>;\n"],
+    ...["md", "mdx", "txt", "html"].map((ext) => [`src/prose.${ext}`, `${licensed}.\n${reserved}.\n`]),
+  ]) {
+    write(file, content);
+    expect(`own header or prose in ${file}: ${content.split("\n")[0]}`, run(), 0, /ok/);
+    fs.rmSync(path.join(repo, file));
+  }
+  write("src/slider.js", `// ${notice("2026 Demo Studio")}`);
+  write("src/text.js", 'export const hint = "Works like Shop-Rival";\n');
+  write("src/other.js", 'export const word = "shoprivalry";\n');
+  const rival = (allowed) => register(row(FILES, "| `public/` | hero drawing | own work | own work | commit 1 |"), row(RIVALS, `| Shop Rival | baskets are kept | ${allowed} |`), (t) => `${t}\n<!-- owner: Demo Studio -->\n`);
+  rival("");
+  expect("the name of a rival, in whatever spelling, and not a word that contains it", run(), 1, /: 1 open\n +- src\/text\.js: names the rival "Shop Rival"/);
+  for (const ext of ["mdx", "astro", "erb", "ejs", "twig", "toml"]) {
+    const file = `src/sample.${ext}`;
+    write(file, "Export for Shop Rival\n");
+    expect(`rival names in .${ext} are checked`, run(), 1, new RegExp(`sample\\.${ext}: names the rival "Shop Rival"`));
+    fs.rmSync(path.join(repo, file));
+  }
+  for (const spelling of ["Shop Rival", "Shop-Rival", "Shop_Rival", "ShopRival"]) write(`src/${spelling}.txt`, `Export for ${spelling}\n`);
+  for (const spelling of ["Shop Rival", "Shop-Rival", "Shop_Rival"]) {
+    register(hero, row(RIVALS, `| ${spelling} | baskets | src/text.js |`), ownerLine);
+    expect(`the register spelling ${spelling} catches four variants`, run(), 1, /: 4 open/);
+  }
+  for (const spelling of ["Shop Rival", "Shop-Rival", "Shop_Rival", "ShopRival"]) fs.rmSync(path.join(repo, `src/${spelling}.txt`));
+  rival("`src/text.js`");
+  const cleared = fs.readFileSync(path.join(repo, "docs/OWNERSHIP.md"), "utf8").replaceAll("| open | | |", "| clear | docs/proof.md | 2026-01-02 |");
+  const name = cleared.split("\n").find((line) => line.startsWith("| Name:"));
+  write("docs/OWNERSHIP.md", cleared);
+  expect("missing proof is not clearance", run("--launch"), 1, /not cleared before launch: Name/);
+  write("docs/proof.md", "# Proof\n");
+  for (const [field, from, to] of [
+    ["Result", "| clear |", "| denied |"],
+    ["Proof", "docs/proof.md", "https://example.com/proof extra words"],
+    ["Proof", "docs/proof.md", "see docs/proof.md"],
+    ["Date", "2026-01-02", "31 Dec 2026"],
+  ]) {
+    write("docs/OWNERSHIP.md", cleared.replace(name, name.replace(from, to)));
+    expect(`launch names invalid ${field} (${to})`, run("--launch"), 1, new RegExp(`not cleared before launch: Name.*${field}`));
+  }
+  check("K: the register explains the accepted Result, Proof and Date", fact(/`clear`[^.!?\n]*repo(?:sitory)?-relative[^.!?\n]*HTTPS?[^.!?\n]*`YYYY-MM-DD`[^.!?\n]*local/i.test(blank), blank));
+  for (const [label, invalid] of [
+    ["duplicate topic", cleared.replace(name, `${name}\n${name}`)],
+    ["missing topic", cleared.replace(name, "")],
+    ["denied result", cleared.replace(name, name.replace("| clear |", "| denied |"))],
+    ["impossible date", cleared.replace(name, name.replace("2026-01-02", "2026-02-30"))],
+    ["future date", cleared.replace(name, name.replace("2026-01-02", "2999-01-02"))],
+    ["proof outside the repository", cleared.replace(name, name.replace("docs/proof.md", path.join(KIT, "README.md")))],
+  ]) {
+    write("docs/OWNERSHIP.md", invalid);
+    expect(`a ${label} is not clearance`, run("--launch"), 1, /not cleared before launch: Name/);
+  }
+  write("docs/OWNERSHIP.md", cleared.replace(name, name.replace("docs/proof.md", "https://example.com/proof")));
+  expect("everything cleared with a file or web proof is ready for the launch", run("--launch"), 0, /check-ownership: ok \(1 works, 1 packages\)/);
+  write("docs/OWNERSHIP.md", cleared.replaceAll("2026-01-02", "2026-12-31"));
+  const cairoClock = `process.env.TZ = 'Africa/Cairo'; globalThis.Date = class extends Date {
+    constructor(...args) { super(...(args.length ? args : ['2026-12-30T23:00:00Z'])); }
+  };`;
+  expect("launch accepts December 31 at 1 a.m. in Cairo", node(repo, "--import", `data:text/javascript,${encodeURIComponent(cairoClock)}`, "scripts/check-ownership.mjs", "--launch"), 0, /ok/);
+  const launchRegister = (proof) => register(
+    row(FILES, `| \`public/\` | hero drawing | own work | own work | ${proof} |`),
+    row(RIVALS, "| Shop Rival | baskets | src/text.js |"),
+    ownerLine,
+    (t) => t.replaceAll("| open | | |", "| clear | docs/proof.md | 2026-01-02 |"),
+  );
+  launchRegister("public/missing.png");
+  expect("without --launch a works proof written as a path is not checked", run(), 0, /ok/);
+  expect("with --launch a works proof written as a path must exist", run("--launch"), 1, /public\/: its proof public\/missing\.png is not an existing file/);
+  launchRegister("docs/proof.md");
+  expect("with --launch an existing works proof file passes", run("--launch"), 0, /ok/);
+  register((t) => t.replace("## Rivals we studied", "## Rivals"));
+  expect("a register that lost a part is not called clean", run(), 2, /has lost its part "Rivals we studied"/);
+}
+
+// L: templates/scripts/check-current.mjs against a small product whose documents fall behind in one way at a time (SF-81).
+function currentScenarios(repo) {
+  const write = (f, s) => {
+    fs.mkdirSync(path.dirname(path.join(repo, f)), { recursive: true });
+    fs.writeFileSync(path.join(repo, f), s);
+  };
+  const git = (...a) => spawnSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false", ...a], { cwd: repo, encoding: "utf8" });
+  const commit = () => {
+    git("add", "-A");
+    git("commit", "-qm", "step");
+    return git("rev-parse", "HEAD").stdout.trim();
+  };
+  const run = (base = "") => {
+    process.env.CHANGE_BASE = base;
+    return node(repo, "scripts/check-current.mjs");
+  };
+  const expect = (label, r, status, says) => check(`L: ${label}`, fact(r.status === status && says.test(r.stdout + r.stderr), `exit ${r.status}: ${r.stdout}${r.stderr}`));
+  const guide = (...text) => write("docs/GUIDE.md", `# Guide\n\n${text.join("\n")}\n`);
+  const log = (rows, entries) => write("docs/DECISIONS.md", `# Decisions\n\n| ID | Decision | Status |\n|----|----|----|\n${rows.join("\n")}\n\n${entries.join("\n\n")}\n`);
+  fs.mkdirSync(repo, { recursive: true });
+  git("init", "-q", "-b", "main");
+  write("scripts/check-current.mjs", fs.readFileSync(path.join(KIT, "templates", "scripts", "check-current.mjs"), "utf8"));
+  expect("nothing is claimed before the first commit", run(), 0, /nothing to compare/);
+  write("src/price.js", "export const priceOf = (plan) => plan.monthlyCents;\n");
+  write("src/old/tax.js", "export const tax = 1;\n// a file with enough of its own to be recognised when it moves\n");
+  write("docs/PRICING.md", "# Pricing\n\nTen.\n");
+  const one = ["### PD-01 Two providers", "- **Decision:** Two."].join("\n\n");
+  guide("Prices come from `priceOf` in `src/price.js`, tax from `src/old/tax.js:1`, providers from PD-01. A plan `src/later.js` does not exist yet.");
+  commit();
+  log(["| PD-01 | Two providers | Accepted |"], [one]);
+  expect("the first decision log still needs Changes", run(), 1, /PD-01 does not say which documents it changes/);
+  const first = `${one}\n- **Changes:** none, because the guide already says it`;
+  log(["| PD-01 | Two providers | Accepted |"], [first]);
+  const start = commit();
+  expect("documents that agree pass, and a file that never was is a plan", run(), 0, /ok \(2 documents\)/);
+
+  const retiring = "### PD-02 Replace a provider\n- **Retires:** OldPay, daily digest\n- **Changes:** docs/GUIDE.md";
+  log([], [first, retiring + "\n- **Status:** Proposed"]);
+  guide("Pay with OldPay.");
+  expect("a decision marked Proposed in its entry has not retired any words", run(), 0, /ok/);
+  const proposed = "| PD-02 | Replace a provider | Proposed |";
+  log([proposed], [first, retiring]);
+  expect("a decision marked Proposed in the index has not retired any words", run(), 0, /ok/);
+  commit();
+  log([proposed.replace("Proposed", "Accepted")], [first, retiring]);
+  write("docs/NOTES-2026-01-02.md", "Paid with OldPay.\n");
+  guide("Pay with OldPay.", "OldPayments is another word.", "OldPay was removed.", "Before PD-02, we used OldPay.",
+    "The switch replaced OldPay.", "Pay with OldPay. <!-- history -->", "| 2026-01-02 | Paid with OldPay |",
+    "PD-02 requires OldPay.", "Your payment history is available. Pay with OldPay.");
+  expect("a retired word needs its own history explanation", run(), 1,
+    /: 3 place[^]*GUIDE\.md:3 still says "OldPay"[^]*GUIDE\.md:10 still says "OldPay"[^]*GUIDE\.md:11 still says "OldPay"/);
+  log([], [first, retiring, "### PD-03 Restore a provider\n- **Brings back:** OldPay\n- **Changes:** docs/GUIDE.md"]);
+  expect("a later decision can bring a word back", run(), 0, /ok/);
+  log(["| PD-01 | Two providers | Accepted |"], [first]);
+  fs.rmSync(path.join(repo, "docs/NOTES-2026-01-02.md"));
+
+  write("docs/setup.md", "# Setup\n");
+  write("setup.md", "# A different document\n");
+  guide("[Setup](setup.md)");
+  commit();
+  fs.rmSync(path.join(repo, "docs/setup.md"));
+  expect("a relative link to a pending deletion", run(), 1, /links to `docs\/setup\.md`/);
+  commit();
+  expect("a relative link to a committed deletion", run(), 1, /links to `docs\/setup\.md`/);
+  fs.rmSync(path.join(repo, "setup.md"));
+  guide("See `setup.md`.");
+  expect("a bare filename beside the document", run(), 1, /names `docs\/setup\.md`/);
+  guide("Prices come from `priceOf` in `src/price.js`, tax from `src/old/tax.js:1`, providers from PD-01.");
+
+  git("mv", "src/old/tax.js", "src/tax.js");
+  commit();
+  expect("a file that moved, with its new place", run(), 1, /GUIDE\.md:3 names `src\/old\/tax\.js`[^\n]*became `src\/tax\.js`/);
+  guide("Prices come from `priceOf` in `src/price.js`.", "The file `src/old/tax.js` was removed.", "The tax is in `src/tax.js`, not in `src/old/` any more. <!-- history -->");
+  expect("a line that tells history is left alone", run(), 0, /ok/);
+  write("src/price.js", "export const amountOf = (plan) => plan.monthlyCents;\n");
+  expect("a function that the change renamed, before the commit", run(), 1, /names `priceOf`, which this change took out of the code/);
+  commit();
+  expect("a committed removal without origin or an explicit base", run(), 1, /names `priceOf`/);
+  expect("and after it, seen from where the change started", run(start), 1, /names `priceOf`/);
+  write("src/other.js", "export const priceOf = 1;\n");
+  expect("a name that still lives elsewhere in the code", run(start), 0, /ok/);
+  fs.rmSync(path.join(repo, "src/other.js"));
+  guide("Prices come from `amountOf`, providers from PD-01.");
+  commit();
+
+  const two = (changes) => `### PD-02 One provider\n\n- **Decision:** One.${changes}`;
+  const both = ["| PD-01 | Two providers | Superseded by PD-02 |", "| PD-02 | One provider | Accepted |"];
+  log(both, [one, two("")]);
+  expect("a decision that names no documents, and a document that leans on the old one", run(), 1, /GUIDE\.md:3 leans on PD-01, which PD-02 superseded[^]*PD-02 does not say which documents it changes/);
+  log(both, [one, two("\n- **Changes:** `docs/GUIDE.md`, docs/PRICING.md, docs/NOWHERE.md")]);
+  guide("Prices come from `amountOf`, the provider from PD-02 (before: PD-01).");
+  expect("a document that the decision changes and nobody touched, and one that is not there", run(), 1, /: 2 place[^]*docs\/PRICING\.md is not changed yet[^]*NOWHERE\.md`, and there is no such file/);
+  log(both, [one, two("\n- **Changes:** docs/GUIDE.md, docs/PRICING.md, `docs/setup guide.md`")]);
+  write("docs/setup guide.md", "# Setup guide\n");
+  write("docs/PRICING.md", "# Pricing\n\n<!-- true of: src/price.js; checked 2026-01-02 -->\nTwelve.\n\n<!-- check again by 2026-01-01: the fee -->\n");
+  expect("a decision that reached its documents; old outside facts only warn", run(), 0, /ok[^]*warning: docs\/PRICING\.md: the fee should have been checked/);
+  log(["| PD-01 | Two providers | Accepted; its fee superseded by PD-02 |", both[1]], [one, two("\n- **Changes:** none, because nobody described it")]);
+  guide("Prices come from `amountOf`, the provider from PD-01.");
+  expect("a decision that still holds in part, and a reason for changing nothing", run(), 0, /ok/);
+  commit();
+
+  write("src/price.js", "export const amountOf = (plan) => plan.yearlyCents;\n");
+  commit();
+  expect("a document that is older than what it describes", run(), 1, /docs\/PRICING\.md describes src\/price\.js, which changed after it/);
+  fs.appendFileSync(path.join(repo, "docs/PRICING.md"), "\n");
+  expect("a blank line does not renew the mark", run(), 1, /changed after it was checked/);
+  commit();
+  expect("committing a blank line does not renew the mark", run(), 1, /changed after it was checked/);
+  for (const [label, mark] of [["missing", ""], ["impossible", "; checked 2026-02-30"]]) {
+    write("docs/PRICING.md", `<!-- true of: src/price.js${mark} -->\n`);
+    expect(`a ${label} checked day fails`, run(), 1, /without the day/);
+  }
+  write("docs/PRICING.md", "# Pricing\n\n<!-- true of: src/price.js; checked 2026-01-03 -->\nTwelve.\n");
+  expect("read again and dated", run(), 0, /ok/);
+  expect("a start that is not in this copy is not called clean", run("1".repeat(40)), 2, /is not in this checkout/);
+  commit();
+  const head = git("rev-parse", "HEAD").stdout.trim();
+  fs.mkdirSync(path.join(repo, "external.md"));
+  check("L: add a submodule entry", git("update-index", "--add", "--cacheinfo", `160000,${head},external.md`));
+  guide("[Sources](../src/) and [external](../external.md).");
+  expect("links to a folder and a checked-out submodule do not crash", run(), 0, /ok/);
+  try {
+    fs.symlinkSync(path.join(repo, "src"), path.join(repo, "docs/linked.md"), "dir");
+    expect("a directory symlink is skipped", run(), 0, /ok/);
+  } catch (error) {
+    if (!["EPERM", "EACCES", "ENOSYS"].includes(error.code)) throw error;
+    console.log("SKIP  L: this account cannot create a symlink");
+  }
+  const speed = `${repo}-speed`;
+  fs.mkdirSync(path.join(speed, "scripts"), { recursive: true });
+  fs.copyFileSync(path.join(repo, "scripts/check-current.mjs"), path.join(speed, "scripts/check-current.mjs"));
+  fs.writeFileSync(path.join(speed, "README.md"), "Write `" + "@".repeat(200_000) + "`.\n");
+  initialCommit(speed, "L long token");
+  const fast = spawnSync(process.execPath, ["scripts/check-current.mjs"], { cwd: speed, encoding: "utf8", timeout: 2_000 });
+  expect("200,000 @ characters finish within two seconds", fast, 0, /ok/);
+
+  const outside = `${repo}-outside`;
+  fs.mkdirSync(path.join(outside, "scripts"), { recursive: true });
+  fs.copyFileSync(path.join(repo, "scripts/check-current.mjs"), path.join(outside, "scripts/check-current.mjs"));
+  expect("outside a git repository", node(outside, "scripts/check-current.mjs"), 2, /not a git repository/);
+  const shallow = `${repo}-shallow`;
+  spawnSync("git", ["clone", "-q", "--depth", "1", pathToFileURL(repo).href, shallow]);
+  expect("a copy with a part of the history is not called clean", node(shallow, "scripts/check-current.mjs"), 2, /only a part of the history/);
+  commit();
+  write("README.md", "# Root guide\n");
+  write("requirements.md", "# Requirements\n");
+  write("docs/café.md", "# Notes\n");
+  write("src/café.js", "export const caféTotal = 1;\n");
+  log([], [first]);
+  const base = commit();
+  const decision = (fields) => log([], [first, two(fields)]);
+  for (const [label, input, says] of [
+    ["parent-relative link is checked for changes", "[requirements](../requirements.md)", /requirements\.md is not changed yet/],
+    ["bare parent path is checked for changes", "../README.md", /README\.md is not changed yet/],
+    ["missing parent path is reported", "../nonexistent.md", /nonexistent\.md.*no such file/],
+    ["escaping parent path is reported", "../../README.md", /README\.md.*no such file/],
+    ["angle link with a space resolves", "[Setup](<docs/setup guide.md>)", /setup guide\.md is not changed yet/],
+    ["link fragment does not hide an untouched file", "[Pricing](docs/PRICING.md#pricing)", /PRICING\.md is not changed yet/],
+    ["unquoted Unicode path stays whole", "docs/café.md", /café\.md is not changed yet/],
+  ]) {
+    decision(`\n- **Changes:** ${input}`);
+    expect(label, run(base), 1, says);
+  }
+
+  guide("PD-01 still applies.");
+  const row = "| PD-01 | Two providers | Superseded by PD-02";
+  const latest = two("\n- **Changes:** docs/GUIDE.md");
+  write("docs/DECISIONS.md", `| ID | Decision | Status | Date |\n|---|---|---|---|\n${row} | 2026-01-01 |\n\n${one}\n\n${latest}\n`);
+  expect("Status column before Date", run(base), 1, /PD-01, which PD-02 superseded/);
+  log([row], [one, latest]);
+  expect("index row without closing pipe", run(base), 1, /PD-01, which PD-02 superseded/);
+  write("docs/DECISIONS.md", `${row} |\n\n${one}\n\n${latest}\n`);
+  expect("index without a header", run(base), 1, /PD-01, which PD-02 superseded/);
+  write("docs/DECISIONS.md", `${first}\n\n${latest}\n`);
+  expect("log without index rows uses the entry", run(base), 0, /ok/);
+
+  decision("\n#### Details\n- **Changes:** docs/GUIDE.md");
+  expect("Changes below an entry subheading", run(base), 0, /ok/);
+  decision("\n#### Details\n- **Status:** Proposed\n- **Retires:** OldPay");
+  guide("Pay with OldPay.");
+  expect("Proposed below an entry subheading", run(base), 0, /ok/);
+
+  const starter = `# Decisions\n\n${one}\n`;
+  write("software-factory-all-in-one/templates/docs/DECISIONS.md", starter);
+  write("docs/DECISIONS.md", starter.replaceAll("\n", "\r\n"));
+  expect("starter decisions with mixed line endings on first push", run("0".repeat(40)), 0, /ok/);
+  log([], [first]);
+  commit();
+  write("src/later.js", "export const later = 1;\n");
+  commit();
+  expect("an old decision that a first push brings along", run("0".repeat(40)), 0, /ok/);
+  write("docs/OLD.md", "# Old\n");
+  const beforeRemoval = commit();
+  fs.rmSync(path.join(repo, "docs/OLD.md"));
+  decision("\n- **Changes:** docs/GUIDE.md, docs/OLD.md");
+  guide("The old guide is gone.");
+  expect("a decision that removes a document", run(beforeRemoval), 0, /ok/);
+  commit();
+  expect("a decision that removes a document in a first push", run("0".repeat(40)), 0, /ok/);
+  decision("\n- **Changes:** docs/GUIDE.md, docs/NEVER.md");
+  expect("a document that never existed", run(beforeRemoval), 1, /NEVER\.md`, and there is no such file/);
+  log([], [first]);
+  guide("See `src/café.js` and `caféTotal`.");
+  fs.rmSync(path.join(repo, "src/café.js"));
+  expect("deleted Unicode path and identifier stay whole", run(base), 1, /names `src\/café\.js`[^]*names `caféTotal`/);
+
+  const symbols = Array.from({ length: 60 }, (_, i) => `priceFor${i}`);
+  write("src/unused.js", symbols.map((s) => `const ${s} = 1;`).join("\n"));
+  guide(symbols.map((s) => "`" + s + "`").join(" "));
+  write("src/copy.js", symbols.slice(1).map((s) => `const ${s} = 2;`).join("\n"));
+  const beforeBatch = commit();
+  fs.rmSync(path.join(repo, "src/unused.js"));
+  process.env.CHANGE_BASE = beforeBatch;
+  const preload = "import cp from 'node:child_process'; import {syncBuiltinESMExports} from 'node:module'; let count = 0; const spawn = cp.spawnSync; cp.spawnSync = (...a) => { if(a[1]?.includes('grep')) count++; return spawn(...a); }; syncBuiltinESMExports(); process.on('exit', () => console.log('grep calls: ' + count));";
+  const batch = node(repo, "--import", "data:text/javascript," + encodeURIComponent(preload), "scripts/check-current.mjs");
+  expect("sixty removed names share a Git search", batch, 1, /grep calls: [12]\b[^]*: 1 place[^]*names `priceFor0`/);
+
+  guide("```example```", "[Setup](setup.md)");
+  expect("inline triple backticks leave the next link visible", run(), 1, /links to `docs\/setup\.md`/);
+  guide("First note.");
+  const mark = (file, day = "2026-01-03") => `<!-- True of: src/${file}.js; checked ${day} -->`;
+  write("src/sum.js", "const total = 1;\n");
+  write("src/fee.js", "const fee = 1;\n");
+  write("CAPITAL.md", mark("sum") + "\n");
+  write("RENAME.md", mark("sum").replace("True", "true") + "\n");
+  write("MULTI.md", mark("sum").toLowerCase() + "\n" + mark("fee").toLowerCase() + "\n");
+  commit();
+  write("src/sum.js", "const total = 2;\n");
+  write("src/fee.js", "const fee = 2;\n");
+  commit();
+  expect("capitalized review mark still goes stale", run(), 1, /CAPITAL\.md describes src\/sum\.js/);
+  git("mv", "RENAME.md", "MOVED.md");
+  commit();
+  expect("renaming a document preserves its review date", run(), 1, /MOVED\.md describes src\/sum\.js/);
+  write("MULTI.md", mark("sum", "2026-01-04").toLowerCase() + "\n" + mark("fee").toLowerCase() + "\n");
+  expect("renewing one mark leaves the other stale", run(), 1, /MULTI\.md describes src\/fee\.js/);
+  commit();
+  expect("committing one renewal leaves the other stale", run(), 1, /MULTI\.md describes src\/fee\.js/);
+  fs.appendFileSync(path.join(repo, "MULTI.md"), "```md\n" + mark("fee", "2026-01-04").toLowerCase() + "\n```\n");
+  expect("a fenced example cannot renew a mark", run(), 1, /MULTI\.md describes src\/fee\.js/);
+  commit();
+  expect("a committed fenced example cannot renew a mark", run(), 1, /MULTI\.md describes src\/fee\.js/);
+  fs.rmSync(path.join(repo, "src/sum.js"));
+  write("CAPITAL.md", mark("sum", "2026-01-04") + "\n");
+  expect("renewal cannot hide an unstaged watched deletion", run(), 1, /CAPITAL\.md says that it is true of `src\/sum\.js`, and nothing is there/);
 }
 
 // H: templates/implementation/scripts/check-api-clients.mjs against minimal generated OpenAPI + Postman packs.
@@ -1339,6 +1849,69 @@ function scopeScenarios() {
   for (const f of [ownCi, lockfile, prototypePackage]) fs.rmSync(f);
 }
 
+function adoptionScenario(fresh) {
+  const legacy = path.join(tmp, "before-document-and-ownership-gates");
+  copyTree(fresh, legacy);
+  const workflow = ".github/workflows/ci.yml";
+  const current = "scripts/check-current.mjs";
+  const required = "scripts/required-files.txt";
+  const edit = (file, change) => fs.writeFileSync(path.join(legacy, file), change(fs.readFileSync(path.join(legacy, file), "utf8")));
+  const newStep = /name: (?:Setup Node|Documents still say the truth|Ownership and licences)\r?\n/;
+  const oldSteps = (text) => text.split(/\n(?= {6}- )/).filter((step) => !newStep.test(step)).join("\n");
+  fs.rmSync(path.join(legacy, current));
+  edit(workflow, oldSteps);
+  edit(required, (text) => text.replace(/^scripts\/check-current\.mjs\r?\n/m, ""));
+
+  initialCommit(legacy, "D migration");
+  const update = node(KIT, "scripts/seed.mjs", "--update", legacy);
+  check("D migration: update the vendored kit", update);
+  const delta = fixtureGit(legacy, "status", "--porcelain", "--", ".", `:(exclude)${KIT_DIR}/`);
+  check("D migration: update leaves the committed product files and workflow alone", fact(delta.status === 0 && !delta.stdout.trim() &&
+    !fs.existsSync(path.join(legacy, current)) && !newStep.test(fs.readFileSync(path.join(legacy, workflow), "utf8")), delta.stdout + delta.stderr));
+  seededGates(legacy, "D migration old planning gates", check, false);
+
+  const templates = path.join(legacy, KIT_DIR, "templates");
+  fs.copyFileSync(path.join(templates, current), path.join(legacy, current));
+  edit(required, (text) => `${text.trimEnd()}\n${current}\n`);
+  const from = path.join(templates, workflow);
+  const steps = fs.readFileSync(from, "utf8").split(/\n(?= {6}- )/);
+  const nodeSetup = steps.find((step) => newStep.test(step) && step.includes("actions/setup-node@"));
+  const freshness = steps.find((step) => newStep.test(step) && step.includes("Documents still say the truth"));
+  edit(workflow, (text) => text.replace("      - name: Actor-loop delivery method intact", `${nodeSetup}\n      - name: Actor-loop delivery method intact`)
+    .replace("      - name: Engineering Execution Hub", `${freshness}\n      - name: Engineering Execution Hub`));
+  check("D migration: planning freshness works after copying its script and workflow step", node(legacy, current));
+  check("D migration: planning required files work after adding the script", node(legacy, "scripts/check-agents.mjs"));
+
+  const backend = path.join(tmp, "backend-without-api-clients");
+  fs.mkdirSync(path.join(backend, ".github", "workflows"), { recursive: true });
+  fs.mkdirSync(path.join(backend, "scripts"));
+  fs.mkdirSync(path.join(backend, "docs"));
+  fs.writeFileSync(path.join(backend, "composer.lock"), JSON.stringify({ packages: [{ name: "demo/local", license: ["MIT"] }], "packages-dev": [] }));
+  const codeTemplates = path.join(templates, "implementation");
+  const backendCi = fs.readFileSync(path.join(codeTemplates, "github-actions/backend-ci.yml"), "utf8");
+  fs.writeFileSync(path.join(backend, workflow), oldSteps(backendCi));
+  initialCommit(backend, "D PHP migration");
+  for (const [src, dest] of [
+    [path.join(legacy, current), current],
+    [path.join(codeTemplates, "scripts/check-ownership.mjs"), "scripts/check-ownership.mjs"],
+    [path.join(codeTemplates, "OWNERSHIP.md"), "docs/OWNERSHIP.md"],
+  ]) fs.copyFileSync(src, path.join(backend, dest));
+  const updated = backendCi.split(/\n(?= {6}- )/).filter((step) => newStep.test(step));
+  const oldCi = fs.readFileSync(path.join(backend, workflow), "utf8");
+  fs.writeFileSync(path.join(backend, workflow), oldCi.replace("      - name: Weekly Composer update file is in place", `${updated.join("\n")}\n      - name: Weekly Composer update file is in place`));
+  check("D PHP migration: git tracks the adopted gate files", fixtureGit(backend, "add", "-A"));
+  for (const script of [current, "scripts/check-ownership.mjs"]) check(`D PHP migration: ${script} works after hand adoption without API clients`, node(backend, script));
+
+  const frontend = fs.readFileSync(path.join(codeTemplates, "github-actions/frontend-ci.yml"), "utf8");
+  for (const [label, ci] of [["planning", fs.readFileSync(path.join(legacy, workflow), "utf8")], ["backend", fs.readFileSync(path.join(backend, workflow), "utf8")], ["frontend", frontend]]) {
+    const steps = ci.split(/\n(?= {6}- )/);
+    const setup = steps.findIndex((step) => /uses: actions\/setup-node@[0-9a-f]{40}\b/.test(step));
+    const gate = steps.findIndex((step) => /\brun: (?:\|\r?\n +)?(?:node|npm)\b/.test(step));
+    check(`D migration: ${label} pins Node unconditionally before its first Node check`,
+      fact(setup >= 0 && setup < gate && !/^\s+if:/m.test(steps[setup]), ci));
+  }
+}
+
 function productScenarios() {
   const nested = node(KIT, "scripts/seed.mjs", "..hidden", "--dry-run");
   check("A: reject a nested target starting with two dots", fact(nested.status === 1 && /outside this kit/.test(nested.stderr), nested.stdout + nested.stderr));
@@ -1346,7 +1919,9 @@ function productScenarios() {
   const fresh = path.join(tmp, "acme-planning");
   check("A: seed into a new directory", node(KIT, "scripts/seed.mjs", fresh));
 
+  initialCommit(fresh, "A fresh");
   seededGates(fresh, "A fresh");
+  adoptionScenario(fresh);
 
   fs.copyFileSync(path.join(fresh, KIT_DIR, "examples", "my-project-requirements.example.md"), path.join(fresh, "my-project-requirements.md"));
   // A product in use names its actors there, so its gates must allow it.
@@ -1364,7 +1939,7 @@ function productScenarios() {
   const needed = new Set(fs.readFileSync(path.join(fresh, "scripts", "required-files.txt"), "utf8").split(/\r?\n/));
   const spare = fs.readdirSync(fresh, { recursive: true, withFileTypes: true })
     .filter((e) => e.isFile()).map((e) => path.relative(fresh, path.join(e.parentPath, e.name)).split(path.sep).join("/"))
-    .filter((f) => !f.startsWith(`${KIT_DIR}/`) && f !== "my-project-requirements.md" && !needed.has(f));
+    .filter((f) => !f.startsWith(".git/") && !f.startsWith(`${KIT_DIR}/`) && f !== "my-project-requirements.md" && !needed.has(f));
   const aside = path.join(tmp, "spare");
   const move = (from, to) => spare.forEach((f) => {
     fs.mkdirSync(path.dirname(path.join(to, f)), { recursive: true });
@@ -1726,7 +2301,8 @@ function copyScenarios() {
 // C: a repository made from the GitHub template.
 function inPlaceScenarios() {
   const tpl = path.join(tmp, "template-repo", KIT_DIR);
-  fs.mkdirSync(path.join(tpl, ".git"), { recursive: true });
+  fs.mkdirSync(tpl, { recursive: true });
+  check("C: initialize the template repository", fixtureGit(tpl, "init", "-q"));
   copyTree(KIT, tpl);
   const dirty = path.join(tmp, "dirty-repo", KIT_DIR);
   fs.mkdirSync(path.join(dirty, ".git"), { recursive: true });
@@ -1766,6 +2342,7 @@ function inPlaceScenarios() {
   const cliInPlace = node(tpl, path.join(KIT, "bin/cli.mjs"), "init", "--in-place");
   const converted = fs.existsSync(path.join(tpl, KIT_DIR, "ARCHITECTURE.md")) && fs.existsSync(path.join(tpl, "AGENTS.md")) && !fs.existsSync(path.join(tpl, "ARCHITECTURE.md"));
   check("C: CLI init --in-place converts the clone it is started in", fact(cliInPlace.status === 0 && converted && /next:\n +1\. Write .*my-project-requirements\.md[^]*fills in the \{\{PLACEHOLDERS\}\}/.test(cliInPlace.stdout) && !/git init/.test(cliInPlace.stdout), `${cliInPlace.stdout}${cliInPlace.stderr}`));
+  initialCommit(tpl, "C in-place");
   seededGates(tpl, "C in-place");
 }
 
@@ -1795,6 +2372,8 @@ const PARTS = {
   deploy: () => shellScenarios(path.join(tmp, "shell")),
   "review-failover": reviewFailoverScenarios,
   pwa: () => check("J: pwa.test.mjs", node(KIT, "--test", path.join(KIT, "templates", "implementation", "pwa", "pwa.test.mjs"))),
+  ownership: () => ownershipScenarios(path.join(tmp, "ownership-repo")),
+  current: () => currentScenarios(path.join(tmp, "current-repo")),
   "api-clients": () => apiClientScenarios(path.join(tmp, "api-clients-repo")),
 };
 const asked = process.argv.slice(2);

@@ -66,6 +66,7 @@ Last full audit: **2026-12-05**. Domain files hold the line-by-line detail.
 | [`06-technologies.md`](06-technologies.md) | Per-stack packs under `technologies/` | 89 | **88%** | ✅ |
 | [`07-software-surfaces.md`](07-software-surfaces.md) | Industry surfaces (web/mobile/desktop/games/…) + language map | 21 | **~51%** breadth | ⚠️ |
 | [`08-ai-agents.md`](08-ai-agents.md) | AI agent / IDE harnesses (Cursor, Codex, Claude, Gemini, CN tools, …) | ~20 | **~60%** breadth | ⚠️ |
+| [`09-measured-effect.md`](09-measured-effect.md) | What the factory changes in the work of an agent, measured with and without it, and where it does not help | – | measured | ✅ |
 
 ### Overall factory professionalism
 
@@ -175,6 +176,7 @@ software-factory-all-in-one/coverage/
   06-technologies.md        ← technologies/ packs
   07-software-surfaces.md   ← industry surfaces + language↔surface map
   08-ai-agents.md           ← AI agent / IDE harnesses + %
+  09-measured-effect.md     ← with and without the factory, judged blind
 ```
 
 ---

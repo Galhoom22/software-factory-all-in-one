@@ -63,7 +63,12 @@ Launch in a market only after its row is reviewed.
 
 ## 7. Intellectual Property and Licensing
 
-- Every font, icon, image, and library is licensed for commercial use.
+- **IP-01** The product may do what others do; its code, texts, pictures, screens, name and look are its own. No agent builds with a rival's product, source or texts open beside it.
+- **IP-02** Every font, icon, image, sound and library is licensed for commercial use, with its source, licence and proof in `docs/OWNERSHIP.md` of the repository that ships it. `check-ownership.mjs` holds this in CI.
+- **IP-03** The name and the logo are cleared in every launch country before anybody prints them, with date, places and result.
+- **IP-04** Everybody who works on the product has signed over the rights in writing.
+- **IP-05** Before launch, somebody who built neither compares our screens with the nearest rival's, and `check-ownership.mjs --launch` is green.
+- How, and what the law says: `software-factory-all-in-one/07-judgment/ownership.md`.
 
 ## 8. Accessibility
 

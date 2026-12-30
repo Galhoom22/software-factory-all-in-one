@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }} # a run on main may be deploying
 
 jobs:
@@ -59,6 +59,19 @@ jobs:
       - name: Dependency audit
         run: composer audit
 
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+
+      - name: Ownership and licences
+        run: node scripts/check-ownership.mjs # template: scripts/check-ownership.mjs, with docs/OWNERSHIP.md
+
+      - name: Documents still say the truth
+        env:
+          CHANGE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/check-current.mjs # copy it from scripts/check-current.mjs of the planning repository
+
       # Alerts can learn of an advisory weeks late; the weekly update file brings the fix anyway.
       # An allow list updates only what it names, so it must name all direct packages.
       # A rule that ignores every package ("*") may hold back majors only. It needs test(): after ==, yq reads "*" as any name.
@@ -71,12 +84,6 @@ jobs:
 
       # Always-current API packs (OpenAPI → Postman/Insomnia/Apidog). Skips until the first of these files exists, the check
       # itself included; from then on a lost inventory or generator is an error of the check, not a reason to skip it.
-      - name: Setup Node
-        if: hashFiles('scripts/*-api-clients.mjs', 'docs/api-clients/**/*.json', 'docs/api-clients/**/*.yaml') != ''
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "26"
-
       - name: API clients always-current
         if: hashFiles('scripts/*-api-clients.mjs', 'docs/api-clients/**/*.json', 'docs/api-clients/**/*.yaml') != ''
         run: node scripts/check-api-clients.mjs

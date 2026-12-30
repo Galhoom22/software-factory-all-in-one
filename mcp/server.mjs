@@ -142,6 +142,9 @@ const ALSO_IF = {
   prototype_bug: "it repairs such a screen (these two sections, in place of the whole implementation day)",
   sensitive: "it changes who gets in or who sees what, what somebody pays or gets, or anything kept about a person",
   implement: "it changes or repairs the code of an application, whatever words describe the fault",
+  day: "it is a work day in a team repository, with a day list or tickets, a pull request and a closeout",
+  design: "people will look at the result, and it should be theirs and not like everybody else's",
+  decide: "somebody has to choose whether, what, for whom, at what price or with which technology, or the factory has no guide for the subject",
   cicd: "it builds, tests or publishes automatically, or puts a version in front of users",
   plan: "it starts a new product",
   status: "it asks what is done or left, says to go on, or you are about to say that the product is finished",
@@ -154,10 +157,12 @@ const ALSO_IF = {
 const WORK = {
   code: ["an application is added to, changed or repaired, whatever words describe the fault", ["implement"]],
   text: ["only words that people read are corrected or reworded", []],
+  design: ["people look at the result: a web page, a screen, a visual identity; say code as well when a program stands behind it", ["design"]],
+  decision: ["somebody has to choose: worth it or not, for whom, which price, technology or way; also any research", ["decide"]],
   prototype: ["a screen that exists only as a clickable design or a sketch", ["prototype"]],
   new_product: ["a whole new product starts", ["plan"]],
   release: ["something is built, tested, deployed or published, or a server is set up", ["cicd"]],
-  document: ["a paper, a plan, a decision, an estimate or a review", []],
+  document: ["a paper, a plan, an estimate or a review", []],
   status: ["the person asks how far the product is, what is left or whether it is finished, or says to go on", ["status"]],
 };
 const TOUCHES = {
@@ -180,7 +185,10 @@ const CLOSED = {
   plan: /^(?:04-|08-|coverage\/)/,
   prototype: /^(?:08-|09-)/,
   prototype_bug: /^(?:08-|09-|technologies\/)/,
-  implement: /^(?:01-|03-|coverage\/)/,
+  implement: /^(?:01-|03-|08-|coverage\/)/,
+  day: /^(?:01-|03-|coverage\/)/,
+  design: /^(?:0[0-4]-|08-|coverage\/)/,
+  decide: /^(?:04-|08-|coverage\/)/,
   cicd: /^0[1-3]-/,
 };
 
@@ -237,6 +245,7 @@ const BINDING_TEXT = /\b(?:pric(?:es?|ing)|amounts?|fees?|totals?|rates?|tariffs
 const aboutPrototype = (words, task = words.replace(QUOTES, " ")) => /\bproject-ui\b/.test(task) || /\b(?:mock-?ups?|wireframes?|clickable (?:design|demo|screens?|version))\b/.test(task) || (/\bprototypes?\b/.test(task) && !/\b(?:pattern|clon(?:e|es|ing)|objects?|javascript prototype|prototype chain)\b/.test(task));
 /** Work on the product itself, named beside its prototype. */
 const REAL_PART = String.raw`(?:back-?end|front-?end|apis?|endpoints?|servers?|databases?|migrations?|webhooks?|real (?!photos?|images?|names?|data|content|texts?|examples?|looking)\w+|production|implementation)`;
+const WORK_DAY = /\b(?:(?:start|begin|finish|close|end|continue|run) (?:\w+ ){0,2}?(?:day|sprint)|(?:implementation|work) days?|today'?s (?:tasks?|stor(?:y|ies)|tickets?|work|list)|next (?:ticket|stor(?:y|ies)|issue|task)|close-?out|must-finish)\b/;
 const onRealProduct = (words) => !/\b(?:project-ui|prototypes?|mock-?ups?|wireframes?|clickable)\b/.test(words) && (/\bimplement/.test(words) || new RegExp(String.raw`\b(?:build|develop|code|create|write|add|fix|repair|set up|connect|integrate|refactor|rewrite|start|update|upgrade|change|replace|remove|migrate|improve|optimi[sz]e)\b.*\b${REAL_PART}\b|^\s*(?:the |our )?${REAL_PART}(?: (?:app|code|product))?\s*$`).test(words));
 
 /** "Are we done?", "what is left?", "continue": the product's list answers, not the memory of a chat. The whole wish, since "is the export done twice" is a fault. */
@@ -346,6 +355,11 @@ function routeWish(original, { stack, market, manifest, inPrototype }) {
   const product = /\b(?:(?:i|we) (?:need|want|would like)|(?:i|we)'d like|(?:want|wants|would like|'d like|need|plan|planning|going|trying|help me|let'?s|how (?:do|can|would) i) (?:to )?(?:build|create|make|develop|launch|start)(?:ing)?|^(?:please )?(?:build|create|make|develop|launch|start)) (?:me |us )?(?:an?|my|our)(?: (?!page|screen|feature|button|form|component|api|test)[\w'#+-]+(?:\.[\w-]+)*){0,4}? (?:apps?|applications?|platforms?|marketplaces?|saas|websites?|web ?shops?|(?<!(?:redux|zustand|vuex|pinia|data|key|value|state|vector|session|feature|object) )stores?|shops?|startups?|games?|portals?|crm|erp)(?= (?:for|that|where|which|with|to|like|called|and|in|from|using)\b|[.,!?:]|$)/.test(task)
     && !/\b(?:in|to|for|of|inside|on) (?:our|the|this|my existing|our existing) (?:\w+ )?(?:app|application|site|website|product|platform|project|codebase|repo|dashboard)\b/.test(task);
   if (!prototypeBug && (planning.test(task) || product)) routes.push("plan");
+  // The calendar day of a team has its own document; one piece of work does not need it.
+  if (routes.includes("implement") && WORK_DAY.test(task)) routes.push("day");
+  // Something new that people look at needs an idea; a broken page needs a repair.
+  if (!broken && !prototypeUi && (/\b(?:(?:landing|home) ?pages?|(?:visual|brand) identity|redesign\w*|(?:design|create|draw|make) (?:me |us )?(?:an?|the|our|my|new) (?:new )?(?:logo|brand|poster|flyer|banner|website|web ?site|web ?page))\b/.test(task) || /\blooks? (?:nicer|better|modern|professional|beautiful|original|unique|ugly|boring|generic|old|outdated)\b/.test(task))) routes.push("design");
+  if (/\b(?:worth (?:it|building|doing)|(?:should|shall) (?:i|we) (?:build|make|buy|use|choose|switch|launch|start|offer|charge)|market research|research the market|pros and cons|decision paper|business case|feasib\w*|(?:compare|weigh) (?:the |our |my )?(?:options|alternatives))\b/.test(task)) routes.push("decide");
   if (cicd.test(task)) routes.push("cicd");
   if (STATUS.test(polite) || STATUS.test(task.trim())) routes.push("status"); // with its condition: "when the user clicks Retry, resume" builds something
   // Money and access are sensitive whatever words the task uses: "add Stripe checkout" as much as "take payments".
@@ -367,7 +381,7 @@ function routeWish(original, { stack, market, manifest, inPrototype }) {
   // "Add a wishlist", "let customers cancel their order": what these verbs add is code, unless it is a paper, a plan or a person.
   const adds = /^(?:add|let(?! (?:me|us)\b)|allow(?! \d)|enable|show(?! (?:me|us|the team|how)\b)|hide|support|introduce)\b/.test(wish)
     && !/\b(?:decisions?|adrs?|risks?|milestones?|lessons?|agents?|skills?|tasks?|tickets?|issues?|boards?|jira|notion|trello|team|meetings?|agendas?|diagrams?|figures?|screenshots?|(?:git|feature|release) branch(?:es)?|commits?|pull requests?|prs?|licen[cs]es?|changelog|roadmap|personas?|stor(?:y|ies)|backlog|sprints?|budgets?|competitors?|markets?|guides?|packs?|slides?|decks?|presentations?|videos?|posts?|articles?|slogans?|brand|colou?rs?|clients?|freelancers?|employees?|colleagues?|developers?|designers?|testers?|engineers?|dependenc(?:y|ies)|packages?|librar(?:y|ies)|tests?|rules?|languages?|countr(?:y|ies))\b/.test(task);
-  if (builds && !looks && !translates && !ofPrototype && !routes.some((id) => id !== "sensitive") && (routes.includes("sensitive") || part.test(task) || adds) && !noCode.test(task)) routes.unshift("implement");
+  if (builds && !looks && !translates && !ofPrototype && !routes.some((id) => !["sensitive", "design", "decide"].includes(id)) && (routes.includes("sensitive") || part.test(task) || adds) && !noCode.test(task)) routes.unshift("implement");
   return { text: original, routes: slip ? [] : routes, guides: slip ? [] : scored, slip, light: slip || looks || translates };
 }
 
@@ -394,9 +408,13 @@ function routeTask(args) {
   }
   // The whole implementation day comes before a section of it, which it covers.
   // A text or a paper that shares words with code is no work on the application.
-  const noCode = work.length > 0 && work.every((w) => ["text", "document"].includes(w));
-  const meant = [...work.flatMap((w) => (w === "prototype" && wishes.some((x) => x.routes.includes("prototype_bug")) ? [] : WORK[w][1])), ...(touched.length ? ["sensitive"] : [])];
-  const routes = [...new Set([...meant, ...wishes.flatMap((w) => w.routes).filter((id) => !(noCode && id === "implement") && !(work.length && id === "status"))])].sort((a, b) => (b === "implement" && a === "prototype_bug") - (a === "implement" && b === "prototype_bug"));
+  const noCode = work.length > 0 && work.every((w) => ["text", "document", "decision", "design"].includes(w));
+  const meant = [...work.flatMap((w) => (w === "prototype" && wishes.some((x) => x.routes.includes("prototype_bug")) ? [] : WORK[w][1])), ...(work.includes("code") && WORK_DAY.test(task.toLowerCase()) ? ["day"] : []), ...(touched.length ? ["sensitive"] : [])];
+  // "I want to make an app, is it worth it?" is a question first: the whole planning method can wait for the answer.
+  // The prototype has its own design guide, unless the same wish also covers a screen of the real product.
+  const onlyPrototype = work.includes("prototype") && !work.includes("code") && !task.toLowerCase().split(/[,;]|[.!?]\s|\band\b/).some(onRealProduct);
+  const onlyTalks = noCode && !work.includes("document");
+  const routes = [...new Set([...meant, ...wishes.flatMap((w) => w.routes).filter((id) => !(noCode && ["implement", "day"].includes(id)) && !(onlyTalks && id === "plan") && !(id === "design" && work.length && work.every((w) => w === "text")) && !(work.length && id === "status"))].filter((id) => !(id === "design" && onlyPrototype)))].sort((a, b) => (b === "implement" && a === "prototype_bug") - (a === "implement" && b === "prototype_bug"));
 
   const roles = ROLES.filter(([, asks]) => asks.test(task)).slice(0, 2).map(([slug]) => slug);
   const routine = wishes.every((w) => w.slip) && !roles.length && !meant.length;
@@ -415,17 +433,17 @@ function routeTask(args) {
   const estimates = new Map((manifest.entries || []).map((e) => [e.path, e.token_estimate]));
   // The two general documents cost more than most guides, so only a task without a clear route is sent to them.
   const roleDocs = roles.length ? [...manifest.routes.role, ...roles.flatMap((slug) => [{ path: `company/${slug}/README.md` }, { path: `company/${slug}/playbook.md` }])] : [];
-  const always = [...(matched || routine ? [] : [{ path: "07-judgment/README.md", section: "Router" }, { path: "ARCHITECTURE.md", section: "When the kit has no guide for it" }]), ...roleDocs, ...routes.flatMap((id) => manifest.routes[id])];
+  const always = [...(matched || routine ? [] : [{ path: "07-judgment/README.md", section: "Router" }, { path: "ARCHITECTURE.md", section: "When the kit has no guide for it" }]), ...roleDocs, ...(noCode ? [] : byMeaning.map((e) => ({ path: e.path, subject: true }))), ...routes.flatMap((id) => manifest.routes[id])];
   const picked = [];
   const seen = new Set();
-  for (const { path: p, section, in: where } of always) {
+  for (const { path: p, section, in: where, subject } of always) {
     // Two sections of one document are two things to read; the whole document covers both.
     if (picked.some((x) => x.path === p && (!x.section || x.section === section))) continue;
     seen.add(p);
     // The estimate is for the whole document, so a route to one section leaves it out.
     // An agent that works in another repository of the product cannot guess where the planning documents lie.
     const at = where && path.join(KIT, "..", p);
-    picked.push({ path: p, ...(where && { in: where }), ...(at && fs.existsSync(at) && { at }), ...(section ? { section } : where ? {} : { token_estimate: estimates.get(p) }), always: matched, why: "ARCHITECTURE.md § 1" });
+    picked.push({ path: p, ...(where && { in: where }), ...(at && fs.existsSync(at) && { at }), ...(section ? { section } : where ? {} : { token_estimate: estimates.get(p) }), always: matched && !(noCode && !(touched.length && (section || work.includes("document"))) && p.startsWith("07-judgment/") && manifest.routes.sensitive.some((r) => r.path === p)), why: subject ? "touches" : "ARCHITECTURE.md § 1" });
   }
   // The route's own documents never crowd out the subject: "plan and implement Stripe payments" still gets the payment guides.
   const limit = matched ? Math.max(8, picked.length + Math.max(3, leaders.size)) : picked.length + 3; // behind a weak match stand only chance words
@@ -461,7 +479,7 @@ function routeTask(args) {
           : routes.length === 1 && routes[0] === "status"
           ? "Do not answer from the memory of this chat. In the planning repository run node scripts/check-todo.mjs --done and answer from what it prints, in the person's words: what is done, what is on now, what follows, and what you need from them. Say that the product is finished only when it prints FINISHED and somebody who did not do the work has read the proofs. To go on with the work, do the step it calls now and read what that step names. If it says that the list is missing or still the pattern, write the list first, as the head of docs/TODO.md says."
           : matched
-          ? `Open every path marked always, all ${picked.filter((p) => p.always).length} of them, before you search the code or write a plan: a plan made without them is a guess. Only the section, where one is named; a path marked in product is a file of the product's own repository, not of this kit. Then at most 2–3 of the others, the ones that fit the task by meaning; read one section of a long file with factory_get_guide's section argument. Summarize into the product doc before the next step. The match is by words, and you know the meaning: follow every row of also_if that is true of the task.`
+          ? `Open every path marked always, all ${picked.filter((p) => p.always).length} of them, before you search the code or write a plan: a plan made without them is a guess. Only the section, where one is named; a path marked in product is a file of the product's own repository, not of this kit. Then at most 2–3 of the others, the ones that fit the task by meaning; read one section of a long file with factory_get_guide's section argument. Close a guide that does not fit. They hold red lines and proven defaults; the idea and the solution are yours, and a better way than a default is welcome with one line that says why. Summarize into the product doc before the next step. The match is by words, and you know the meaning: follow every row of also_if that is true of the task.`
           : "No guide clearly matches these words, but you know the meaning: first follow every row of also_if that is true of the task. Then read the section \"Router\" of 07-judgment/README.md and choose by meaning (\"Load only what the task needs\" in ARCHITECTURE.md has the routes for whole stages). If no trigger is true, a routine task needs no guide; for a subject the kit does not know, research it on official sources and work it through the same method (\"When the kit has no guide for it\" in ARCHITECTURE.md).",
         paths: picked,
         also_if: alsoIf,

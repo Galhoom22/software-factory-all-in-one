@@ -18,6 +18,7 @@ Judgment for SAD/ADR craft: factory [`07-judgment/sad-adr.md`](../software-facto
 
 - Add an entry when a decision is hard to reverse, affects both developers, or closes an open decision in [SRS §9](SRS.md#9-open-decisions).
 - Never edit the decision of an **Accepted** entry. To change it, add a new entry and set the old one to **Superseded by D-xx**.
+- A decision is taken when the documents say it. Search for everything it changes, update each place in the same commit and list the files behind **Changes:**; CI (`scripts/check-current.mjs`) fails when one was left as it was, or when a document still leans on a superseded decision or uses a word that a decision retired (`**Retires:** OldProvider`).
 - Statuses: **Proposed**, **Accepted**, **Superseded** (optional: **Deprecated** when retired without replacement).
 - Number sequentially (`D-01`, `D-02`, …) and give each entry its row in the index (§ 2); CI fails when one is missing. Link **Related** decisions that constrain or follow this one.
 - Default shape: **Context**, **Options considered** (when there was a real choice), **Decision**, **Consequences** (at least one ✅ and one ❌), **Details**.
@@ -63,6 +64,8 @@ Judgment for SAD/ADR craft: factory [`07-judgment/sad-adr.md`](../software-facto
 - **Options considered:** {{OPTION_A_PROS_CONS}} · {{OPTION_B_PROS_CONS}}
 - **Decision:** {{WHAT_WE_CHOSE}}
 - **Consequences:** ✅ {{BENEFIT}} ❌ {{TRADEOFF}}
+- **Changes:** {{EVERY_DOCUMENT_THIS_MAKES_UNTRUE_UPDATED_IN_THIS_COMMIT}} (or: none, because {{REASON}})
+- **Retires:** {{NAMES_THAT_NO_DOCUMENT_MAY_USE_ANY_MORE}} (leave the line out when there are none)
 - **Details:** {{LINKS}}
 - **Related:** {{RELATED_DECISION_IDS}}
 - **Architecture impact (optional):** {{C4_OR_BOUNDARY_CHANGE_OR_NONE}}
