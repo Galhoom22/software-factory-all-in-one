@@ -22,7 +22,7 @@ The order below is the order that worked, corrected with hindsight. In the refer
 
 ### 0.1 Decide the name and the brand basics
 
-- **Output:** the product name in every interface language, checked for an available domain and no obvious trademark clash.
+- **Output:** the product name in every interface language, cleared as [`07-judgment/ownership.md`](07-judgment/ownership.md) § 2 asks: registers, app stores, domains and a search in every launch country, with date and result.
 - **Why first:** the name appears in every document, screen, metadata tag, and mock email. Renaming later touched the whole repository.
 - **Done:** the name is final and written in `requirements.md`.
 
@@ -194,7 +194,7 @@ Run these after every large batch of work (prompts in [`05-PROMPTS.md`](05-PROMP
 
 ### 23. Run implementation days as a fixed pipeline
 
-- Once FE/BE repos are building against a daily must-finish checklist, follow [`08-IMPLEMENTATION-DAY.md`](08-IMPLEMENTATION-DAY.md) and [`09-CI-CD.md`](09-CI-CD.md): owner starts the day → agent finishes every checkbox without mid-day continue cues → automatic closeout (PR → **CI green** → AI PR reviewer if used → merge → verify → **CD when configured** → tracker → day page) → final reply = Pareto 20% then new-chat handoff. Copy FE/BE workflow skeletons from [`templates/implementation/github-actions/`](templates/implementation/github-actions/) before the first implementation PR.
+- Once FE/BE repos are building against a daily must-finish checklist, follow [`08-IMPLEMENTATION-DAY.md`](08-IMPLEMENTATION-DAY.md) and [`09-CI-CD.md`](09-CI-CD.md): owner starts the day → agent finishes every checkbox without mid-day continue cues → automatic closeout (PR → **CI green** → AI PR reviewer if used → merge → verify → **CD when configured** → tracker → day page) → final reply = Pareto 20% then new-chat handoff. Copy FE/BE workflow skeletons from [`templates/implementation/github-actions/`](templates/implementation/github-actions/), together with [`scripts/check-ownership.mjs`](templates/implementation/scripts/check-ownership.mjs), [`docs/OWNERSHIP.md`](templates/implementation/OWNERSHIP.md) and [`scripts/check-current.mjs`](templates/scripts/check-current.mjs), before the first implementation PR.
 - Seed the product’s `docs/OWNER_STANDING.md` from [`templates/docs/OWNER_STANDING.md`](templates/docs/OWNER_STANDING.md). When lasting day-loop preferences change, update standing in the same session and propose the generic version upstream to the factory as a pull request (the vendored copy stays read-only).
 
 ### 24. Close the actor, then the next one, then production

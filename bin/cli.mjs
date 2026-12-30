@@ -58,8 +58,11 @@ Commands:
   update --in-place     The same, for the repository you are in (without a folder name)
   doctor [target-dir]   Health-check a planning repo or this kit (default: .)
   route '<task>'        Which kit documents to open for a task, in plain words (for agents).
-                        Say what it means as well: --work=code|text|prototype|new_product|release|document|status
+                        Say what it means as well: --work=code|design|decision|text|prototype|new_product|release|document|status
                         and --touches=access|money|people|none, several with a comma, no space
+  look <page> <picture.png> [width] [height] [--do="<JavaScript>"]
+    Captures up to 12,000 px tall.
+                        A picture of a whole page (a file or an address), for an agent that has to see what it made
   mcp                   Start the kit's MCP server on stdin/stdout (for agents)
   version               Show the version of this kit
   help                  Show this help
@@ -428,8 +431,9 @@ if (cmd === "init") cmdInit(rest);
 else if (cmd === "update") cmdUpdate(rest);
 else if (cmd === "doctor") await cmdDoctor(rest);
 else if (cmd === "route") cmdRoute(rest);
+else if (cmd === "look") await (await import("../scripts/look.mjs")).look(rest);
 else if (cmd === "mcp") {
   refuseArguments(rest, "mcp");
   await import("../mcp/server.mjs");
 }
-else die(`unknown command "${cmd}". The commands are init, update, doctor, route, mcp, version and help; an option stands behind its command: sfaio update --in-place`);
+else die(`unknown command "${cmd}". The commands are init, update, doctor, route, look, mcp, version and help; an option stands behind its command: sfaio update --in-place`);

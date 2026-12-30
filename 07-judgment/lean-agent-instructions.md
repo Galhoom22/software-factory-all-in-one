@@ -42,6 +42,17 @@ Long “helpful” `AGENTS.md` files that restate the repo map, framework tours,
 | Style rules a formatter/linter/CI already enforces | Delete the prose once the check lands |
 | History narration and aspirational state | Git + tickets own those |
 
+## Neither code nor documents alone
+
+"Let the code be the only truth" is half right. Code shows what happens. It cannot show that a behaviour is a mistake, what was rejected, what the law asks, or what comes next. Documents hold that, and mislead as soon as they are old. So keep both, and keep them together ([SF-81](../DECISIONS.md#sf-81-a-document-changes-with-what-it-describes-and-a-gate-proves-it)):
+
+- **A fact has one home.** What a test, a type or a command shows is not written down again.
+- **A decision is not taken before its documents say it.** Each new entry of the decision log lists what it changes.
+- **A gate looks for what people forget:** [`check-current.mjs`](../templates/scripts/check-current.mjs) in every repository, for names that are gone, superseded decisions, and documents older than what they describe.
+- **History is marked as history,** so that nobody takes it for the present.
+
+How common the fault is: a study of 356 repositories with instruction files for AI tools found stale references in 23 % of them, and the authors call that a first signal, since a third of the sample they checked by hand was no clear fault ([Context Rot](https://arxiv.org/abs/2606.09090)). Of the most popular projects on GitHub, 28.9 % had an outdated reference in their documentation ([Tan, Wagner and Treude](https://arxiv.org/abs/2212.01479); both checked 2026-12-30). The gate uses their idea, a name that was there and is gone, and asks more: it also follows decisions.
+
 ## Forbid
 
 | Do not | Why |

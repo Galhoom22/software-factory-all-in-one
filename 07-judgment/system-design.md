@@ -28,6 +28,18 @@ Siblings: cloud pattern names → [`architecture-patterns.md`](architecture-patt
 | Confuse with `architecture-patterns/` | Process/fundamentals vs named cloud patterns |
 | Non-English instruction text | SF-21 |
 
+## Before you draw: why, what, how
+
+Three groups of questions, answered in this order. A design that starts at the third one is usually a good answer to the wrong question. (Method: a system-design checklist by a senior engineer, supplied by the owner of this kit; original wording.)
+
+| Group | Ask | It decides |
+|-------|-----|------------|
+| **Why** (the reason) | Why is this being done, and why now? How did today's situation come about, what was tried, and what must survive from it? | Whether to build at all, and which old decision you may touch |
+| **What** (the project) | Which business goal, in a number? How complete must the first release be, and for which users first? What has to be easy to extend later? Who builds and runs it, how many are they, by which date, with what budget? | The scope and the right size. Two people cannot run what ten people can |
+| **How** (the operation) | Which features, and what must each one do under load, failure and attack? How does it grow, where are the users, and where may their data be kept? Which infrastructure can this team run? | Components, data, region, hosting |
+
+An answer that nobody has is written down as an assumption, with what would change if it is wrong. When two answers fight (a date against a feature, a budget against a region), the person decides, with your recommendation in front of them.
+
 ## The right size: strong today, open for tomorrow
 
 A product fails in two ways: it breaks when people start to depend on it, or it drowns in machinery that nobody uses. Both come from guessing. So sort every structural choice into one of three piles, from the requirements and with numbers:

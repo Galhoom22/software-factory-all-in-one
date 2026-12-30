@@ -8,7 +8,7 @@ This list is the agent's memory. A new chat, another tool or a weaker model star
 
 1. Start every session with `node scripts/check-todo.mjs`. It names the step to do **now** and what to read for it.
 2. Read what the step names, do that one step completely, and check the result.
-3. Then change its ⬜ to ✅ and write the proof behind it, in the same commit as the work. Run the script again for the next step.
+3. Then change its ⬜ to ✅ and write the proof behind it, in the same commit as the work and as every document that the work made untrue (`node scripts/check-current.mjs`). Run the script again for the next step.
 4. The first open step is the one in work. When the owner wants another one first, mark the earlier ones ⏳ `waits for: the owner, later`, so that this list stays true.
 
 **Write it**
@@ -42,6 +42,7 @@ Inside a part the steps are done in their order; a step that has to wait is mark
 
 1. ⬜ Each launch market checked for fit, law and ethics: {{MARKETS}} — read: `software-factory-all-in-one/07-judgment/markets.md`
 2. ⬜ The legal red lines and the screens that the law asks for — read: `software-factory-all-in-one/07-judgment/compliance-ethics-risk.md`, `docs/COMPLIANCE.md`
+3. ⬜ The product is ours: the name cleared in every launch country, central methods asked about patents, a register for everything that comes from outside — read: `software-factory-all-in-one/07-judgment/ownership.md`
 
 ## 3. Security and privacy
 
@@ -73,8 +74,9 @@ Inside a part the steps are done in their order; a step that has to wait is mark
 1. ⬜ The production foundations: secrets, backups that were restored once, monitoring, rollback — read: `software-factory-all-in-one/09-CI-CD.md`
 2. ⬜ The product holds its expected peak, and a slow or failing service around it breaks nothing — read: `software-factory-all-in-one/07-judgment/system-design.md`, `docs/SRS.md`
 3. ⬜ Public pages can be found, and the legal pages are online — read: `docs/SEO.md`, `docs/COMPLIANCE.md`
-4. ⬜ The pre-launch checklists of security and compliance are complete — read: `docs/SECURITY.md`, `docs/COMPLIANCE.md`
-5. ⬜ Production release, approved by the owner — read: `software-factory-all-in-one/02-DELIVERY.md`
+4. ⬜ Nothing in the product belongs to somebody else: `check-ownership.mjs --launch` is green in every code repository, and the look was compared with the nearest rival — read: `software-factory-all-in-one/07-judgment/ownership.md`
+5. ⬜ The pre-launch checklists of security and compliance are complete — read: `docs/SECURITY.md`, `docs/COMPLIANCE.md`
+6. ⬜ Production release, approved by the owner — read: `software-factory-all-in-one/02-DELIVERY.md`
 
 ## 7. After launch
 

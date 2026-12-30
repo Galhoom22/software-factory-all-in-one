@@ -22,7 +22,7 @@ Before you read, search, plan or edit anything else, run this with the task in t
 node software-factory-all-in-one/bin/cli.mjs route '<the task>' --work=<what it is> --touches=<what it touches>
 ```
 
-`--work` is `code`, `text`, `prototype`, `new_product`, `release`, `document` or `status` (the person asks what is left or whether it is finished, or says to go on). `--touches` is judged by what the task means and by what goes wrong when it is done badly: `access` (who can see, open, change or approve something, or gets in), `money` (an amount that somebody pays, gets or is quoted), `people` (anything about a person, or a message to one), or `none`. Several values stand with a comma and no space between them. Then read every path marked `always`, and at most 2–3 of the others.
+`--work` is `code`, `design` (people look at the result), `decision` (whether, what, for whom, which price, technology or way; any research), `text`, `prototype`, `new_product`, `release`, `document` or `status` (the person asks what is left or whether it is finished, or says to go on). `--touches` is judged by what the task means and by what goes wrong when it is done badly: `access` (who can see, open, change or approve something, or gets in), `money` (an amount that somebody pays, gets or is quoted), `people` (anything about a person, or a message to one), or `none`. Several values stand with a comma and no space between them. Then read every path marked `always`, and at most 2–3 of the others.
 
 ## First check — requirements activation
 
@@ -46,7 +46,7 @@ node software-factory-all-in-one/bin/cli.mjs route '<the task>' --work=<what it 
 5. Never commit secrets, `.env` files, or **real** personal data.
 6. Never force-push, rewrite pushed history, or change remotes / repo settings.
 7. Do only what the user asked. Prefer the smallest correct change. (Exception: when `my-project-requirements.md` is present, “what the user asked” includes running the factory from that file.)
-8. Keep every affected document current in the **same** change.
+8. A document and what it describes change in the **same** commit: `AGENTS.md` § Keeping Documents Current. `node scripts/check-current.mjs` finds the places you forgot.
 9. Do **not** weaken Governing Product Rules, `docs/DELIVERY.md`, or accepted decisions without **explicit** user approval.
 10. Keep `software-factory-all-in-one/` generic — no product names, people, or tracker IDs in method docs.
 11. Do **not** create implementation repositories unless the user explicitly authorizes that.
@@ -80,6 +80,7 @@ Without a shell, follow every row of `software-factory-all-in-one/ARCHITECTURE.m
 
 ```bash
 node scripts/check-todo.mjs
+node scripts/check-current.mjs
 node scripts/check-delivery.mjs
 node scripts/check-agents.mjs
 node scripts/check-scope.mjs
