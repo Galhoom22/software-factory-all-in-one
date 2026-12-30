@@ -53,6 +53,7 @@ docs/OWNER_STANDING.md
 scripts/check-scope.mjs
 scripts/check-delivery.mjs
 scripts/check-todo.mjs
+scripts/check-current.mjs
 scripts/product-state.mjs
 scripts/check-agents.mjs
 scripts/check-planning-entry.mjs

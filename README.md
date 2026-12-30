@@ -14,7 +14,7 @@
   <a href="coverage/README.md"><img alt="Craft coverage" src="https://img.shields.io/badge/craft_coverage-~89%25-38bdf8?style=flat-square" /></a>
   <a href="technologies/README.md"><img alt="Technology packs" src="https://img.shields.io/badge/technology_packs-49-f59e0b?style=flat-square" /></a>
   <a href="agents/README.md"><img alt="Agent harnesses" src="https://img.shields.io/badge/agent_harnesses-13-a78bfa?style=flat-square" /></a>
-  <a href="07-judgment/"><img alt="Judgment guides" src="https://img.shields.io/badge/judgment_guides-59-94a3b8?style=flat-square" /></a>
+  <a href="07-judgment/"><img alt="Judgment guides" src="https://img.shields.io/badge/judgment_guides-63-94a3b8?style=flat-square" /></a>
   <a href="https://github.com/Galhoom22/software-factory-all-in-one/generate"><img alt="Use this template" src="https://img.shields.io/badge/GitHub-Template-38bdf8?style=flat-square" /></a>
 </p>
 
@@ -49,6 +49,7 @@ Your idea is in this repository, so keep its online copy private: after the firs
 | `update --in-place` | Refreshes the kit in the repository you are in; `update ../erp-planning` does it from outside |
 | `doctor` | Says whether the repository is healthy: what is missing, changed, unsafe or still a placeholder, with its place |
 | `route "add a login page"` | Names the few documents an agent should open for a task |
+| `look index.html phone.png 390 844` | Photographs a page up to 12,000 px tall with the Chrome, Edge, Chromium or Brave you already have, and reports script errors and missing files |
 | `mcp` | Starts the kit's MCP server for an agent ([`mcp/README.md`](mcp/README.md)) |
 
 `init` and `update` take `--dry-run`. An option the CLI does not know is refused and changes nothing.
@@ -68,9 +69,13 @@ This factory gives the agent a **complete operating system for planning and deli
 | **One activation signal** | Drop `my-project-requirements.md` → the agent runs the factory. No template shopping. |
 | **Full planning spine** | Requirements → BRD/PRD/SRS-shaped docs → prototype → FEATURE_SDLC → day pipeline → CI/CD phases |
 | **A to-do list that cannot lie** | A numbered list sized to your requirements, written first. Every step names what to read and is ticked ✅ only with a proof. Ask "are we finished?" at any time ([`EXCELLENCE.md`](EXCELLENCE.md#only-the-list-says-finished)) |
+| **Documents kept up to date** | A decision lists every document it changes and every word it retires. CI finds the usual ways in which a document goes stale: it names a file or a command that is gone, or leans on a decision that was replaced. So your agent does not decide on last month's truth ([`check-current.mjs`](templates/scripts/check-current.mjs)) |
+| **Freedom with a few red lines** | One page before building, and every rule says what kind it is: a line never to cross, a default to better, or an open field where the idea, the solution and the look belong to the agent ([`build-card.md`](07-judgment/build-card.md)) |
+| **Yours, on paper** | A product may do what another one does and copy nothing. Every picture, font and package has its source, licence and proof, and a check before launch keeps it so ([`ownership.md`](07-judgment/ownership.md)) |
+| **Measured, not promised** | The same agent and the same request, with and without the factory, judged blind. Also where it does not help ([`coverage/09-measured-effect.md`](coverage/09-measured-effect.md)) |
 | **Actor-loop delivery** | Finish one actor to production quality — **no MVP mode** that leaves screens stubbed |
 | **An engine, not a library** | Ask for something the factory has no guide for: the agent researches it on official sources, builds it by the same method and gates, and records what it learned |
-| **Judgment, not vibes** | 59 guides (code quality, codebase health, business domains, markets and laws by country, freelance client projects, payments, payment gateways by country, booking, mobile release engineering, hybrid desktop release, databases, verification, AI engineering, automated PR review failover, threat modeling, CI hardening, incidents, session-secret rotation, …) |
+| **Judgment, not vibes** | 63 guides (code quality, codebase health, business domains, markets and laws by country, freelance client projects, payments, payment gateways by country, booking, mobile release engineering, hybrid desktop release, databases, verification, AI engineering, automated PR review failover, threat modeling, CI hardening, incidents, session-secret rotation, …) |
 | **Stack craft on demand** | 49 technology packs (Laravel, Next.js, React, Swift, Android, Flutter, React Native, Electron, WordPress, Shopify themes, …) with use/stop/mistakes |
 | **Harness drive-craft** | 13 agent/IDE packs (Cursor, Codex, Claude, Gemini, …) under one `AGENTS.md` rulebook |
 | **Honest coverage atlas** | ~**89%** craft-home coverage tracked in [`coverage/`](coverage/README.md) — deepen, don’t duplicate |
@@ -136,7 +141,7 @@ A fictional multi-tenant B2B sample (**Northwind Desk**) shows the full path: on
 | Metric | Value | Where |
 |--------|------:|-------|
 | Method docs (delivery order) | **9** (`00`–`09`; `07` is the judgment folder) | repo root |
-| Judgment guides | **59** | [`07-judgment/`](07-judgment/) |
+| Judgment guides | **63** | [`07-judgment/`](07-judgment/) |
 | Technology packs | **49** | [`technologies/`](technologies/README.md) |
 | AI agent harness packs | **13** | [`agents/`](agents/README.md) |
 | Craft-home coverage (domains 01–06) | **~89%** | [`coverage/`](coverage/README.md) |
@@ -168,12 +173,12 @@ Industry-surface breadth (mobile/desktop/games/…) is tracked separately (~51%)
 04-FEATURE_SDLC.md        Feature depth for implementation repos
 05-PROMPTS.md             Ready agent prompts + audits
 06-LESSONS.md             Transferable planning lessons
-07-judgment/              59 judgment guides (code quality, codebase health, data protection, business domains, markets, payments, gateways, AI, databases, review, failover, mobile release, security, …)
+07-judgment/              63 judgment guides (code quality, codebase health, data protection, business domains, markets, payments, gateways, AI, databases, review, failover, mobile release, security, …)
 08-IMPLEMENTATION-DAY.md  Owner↔agent day pipeline + closeout
 09-CI-CD.md               CI/CD phases for honest Done
 EXCELLENCE.md             North star + upgrade ratchet
 ARCHITECTURE.md           Task routes (load only what you need), which instruction wins, owners
-DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-78)
+DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-81)
 CHANGELOG.md              What changed, and how to update a vendored copy
 AGENTS.md · CLAUDE.md     Rules for agents working on the kit itself
 llms.txt                  Optional map for AI systems that read it (not a Google Search requirement)

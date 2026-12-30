@@ -2,7 +2,7 @@
   "version": 1,
   "generated_by": "scripts/build-manifest.mjs",
   "decision": "SF-58",
-  "entry_count": 277,
+  "entry_count": 281,
   "routes": {
     "plan": [
       {
@@ -38,10 +38,25 @@
     ],
     "implement": [
       {
-        "path": "08-IMPLEMENTATION-DAY.md"
+        "path": "07-judgment/build-card.md"
       },
       {
         "path": "07-judgment/code-quality.md"
+      }
+    ],
+    "day": [
+      {
+        "path": "08-IMPLEMENTATION-DAY.md"
+      }
+    ],
+    "design": [
+      {
+        "path": "07-judgment/creative-direction.md"
+      }
+    ],
+    "decide": [
+      {
+        "path": "07-judgment/research-and-decide.md"
       }
     ],
     "sensitive": [
@@ -141,7 +156,7 @@
         "plan",
         "01"
       ],
-      "token_estimate": 6751,
+      "token_estimate": 6835,
       "dependencies": [
         "00-USAGE.md",
         "05-PROMPTS.md",
@@ -149,6 +164,7 @@
         "examples/my-project-requirements.example.md",
         "templates/docs/TODO.md",
         "EXCELLENCE.md",
+        "07-judgment/ownership.md",
         "templates/docs/REFERENCES.md",
         "07-judgment/competitor-recon.md",
         "templates/docs/competitor-recon.md",
@@ -181,8 +197,7 @@
         "templates/docs/frontend/ARCHITECTURE.md",
         "templates/docs/decision-logs",
         "templates/docs/JUDGMENT.md",
-        "07-judgment/sad-adr.md",
-        "templates/docs/AI.md"
+        "07-judgment/sad-adr.md"
       ],
       "asked_as": [
         "prd",
@@ -366,7 +381,7 @@
         "again",
         "06"
       ],
-      "token_estimate": 22121,
+      "token_estimate": 22605,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "02-DELIVERY.md",
@@ -762,6 +777,37 @@
       ]
     },
     {
+      "path": "07-judgment/build-card.md",
+      "category": "judgment",
+      "slug": "build-card",
+      "title": "Judgment — the build card (one page before you build)",
+      "triggers": [
+        "build-card",
+        "build",
+        "card",
+        "one",
+        "page",
+        "before",
+        "you",
+        "software",
+        "line",
+        "binds",
+        "where",
+        "free",
+        "nobody",
+        "but",
+        "everybody",
+        "expects"
+      ],
+      "token_estimate": 1581,
+      "dependencies": [
+        "07-judgment/ownership.md",
+        "07-judgment/system-design.md",
+        "07-judgment/code-quality.md",
+        "08-IMPLEMENTATION-DAY.md"
+      ]
+    },
+    {
       "path": "07-judgment/business-domains.md",
       "category": "judgment",
       "slug": "business-domains",
@@ -1051,9 +1097,10 @@
         "competitors",
         "claiming"
       ],
-      "token_estimate": 1242,
+      "token_estimate": 1269,
       "dependencies": [
         "templates/docs/competitor-recon.md",
+        "07-judgment/ownership.md",
         "01-STEPS.md",
         "03-PROTOTYPE.md",
         "07-judgment/compliance-ethics-risk.md",
@@ -1192,6 +1239,62 @@
         "07-judgment/agent-skills.md",
         "07-judgment/stack-selection.md",
         "08-IMPLEMENTATION-DAY.md"
+      ]
+    },
+    {
+      "path": "07-judgment/creative-direction.md",
+      "category": "judgment",
+      "slug": "creative-direction",
+      "title": "Judgment — creative direction (a result that could belong to nobody else)",
+      "triggers": [
+        "creative-direction",
+        "creative",
+        "direction",
+        "result",
+        "that",
+        "could",
+        "belong",
+        "nobody",
+        "else",
+        "making",
+        "something",
+        "people",
+        "look",
+        "page",
+        "identity",
+        "original",
+        "generic"
+      ],
+      "token_estimate": 1300,
+      "dependencies": [
+        "07-judgment/ownership.md",
+        "templates/project-ui/ANTI-SLOP.md",
+        "07-judgment/design-hill-climb.md",
+        "07-judgment/seo-geo.md"
+      ],
+      "asked_as": [
+        "look nicer",
+        "look better",
+        "look modern",
+        "look professional",
+        "looks ugly",
+        "looks boring",
+        "looks generic",
+        "looks bad",
+        "looks old",
+        "looks outdated",
+        "redesign",
+        "every other website",
+        "visual identity",
+        "landing page",
+        "home page",
+        "homepage",
+        "beautiful",
+        "original design",
+        "design a logo",
+        "create a logo",
+        "new logo",
+        "brand identity"
       ]
     },
     {
@@ -1994,8 +2097,10 @@
         "harvesting",
         "caveats"
       ],
-      "token_estimate": 1041,
+      "token_estimate": 1413,
       "dependencies": [
+        "DECISIONS.md",
+        "templates/scripts/check-current.mjs",
         "07-judgment/context-window.md",
         "07-judgment/agent-skills.md",
         "08-IMPLEMENTATION-DAY.md",
@@ -2132,6 +2237,71 @@
         "app store",
         "play store",
         "testflight"
+      ]
+    },
+    {
+      "path": "07-judgment/ownership.md",
+      "category": "judgment",
+      "slug": "ownership",
+      "title": "Judgment — it is ours (copyright, names, designs, patents, licences)",
+      "triggers": [
+        "ownership",
+        "ours",
+        "copyright",
+        "names",
+        "designs",
+        "patents",
+        "licences",
+        "resembles",
+        "another",
+        "one",
+        "logo",
+        "look",
+        "file",
+        "font",
+        "picture",
+        "package",
+        "outside",
+        "every",
+        "launch"
+      ],
+      "token_estimate": 1485,
+      "dependencies": [
+        "07-judgment/competitor-recon.md",
+        "07-judgment/creative-direction.md",
+        "templates/implementation/OWNERSHIP.md",
+        "templates/implementation/scripts/check-ownership.mjs"
+      ],
+      "asked_as": [
+        "intellectual property",
+        "copyright",
+        "trademark",
+        "trade mark",
+        "patent",
+        "clone of",
+        "a clone",
+        "like uber",
+        "similar to",
+        "looks like another",
+        "copy the design",
+        "copy another",
+        "copy their",
+        "copied from",
+        "licence of",
+        "license of",
+        "open source licen",
+        "gpl",
+        "agpl",
+        "who owns the",
+        "own the rights",
+        "product name",
+        "app name",
+        "sue us",
+        "lawsuit",
+        "legal trouble",
+        "cease and desist",
+        "takedown",
+        "stolen"
       ]
     },
     {
@@ -2344,13 +2514,17 @@
         "router",
         "trigger"
       ],
-      "token_estimate": 3986,
+      "token_estimate": 4201,
       "dependencies": [
         "07-judgment/verification-engineering.md",
         "07-judgment/context-window.md",
         "07-judgment/compliance-ethics-risk.md",
         "07-judgment/code-quality.md",
         "code-quality/README.md",
+        "07-judgment/build-card.md",
+        "07-judgment/creative-direction.md",
+        "07-judgment/research-and-decide.md",
+        "07-judgment/ownership.md",
         "07-judgment/codebase-health.md",
         "07-judgment/diff-guards.md",
         "07-judgment/human-code-review.md",
@@ -2381,11 +2555,7 @@
         "07-judgment/integration-engineering.md",
         "07-judgment/ai-engineering.md",
         "07-judgment/payments.md",
-        "07-judgment/payment-gateways.md",
-        "07-judgment/booking.md",
-        "07-judgment/enterprise-system-design.md",
-        "07-judgment/threat-modeling.md",
-        "07-judgment/ci-hardening.md"
+        "07-judgment/payment-gateways.md"
       ]
     },
     {
@@ -2430,6 +2600,53 @@
         "online status",
         "video call",
         "voice call"
+      ]
+    },
+    {
+      "path": "07-judgment/research-and-decide.md",
+      "category": "judgment",
+      "slug": "research-and-decide",
+      "title": "Judgment — research, then decide",
+      "triggers": [
+        "research-and-decide",
+        "research",
+        "then",
+        "decide",
+        "whether",
+        "whom",
+        "price",
+        "way",
+        "factory",
+        "has",
+        "guide",
+        "subject",
+        "competitors",
+        "options",
+        "recommendation"
+      ],
+      "token_estimate": 1000,
+      "dependencies": [
+        "ARCHITECTURE.md",
+        "07-judgment/competitor-recon.md",
+        "07-judgment/markets.md",
+        "07-judgment/stack-selection.md"
+      ],
+      "asked_as": [
+        "worth building",
+        "worth it",
+        "should we build",
+        "should i build",
+        "market research",
+        "research the market",
+        "decision paper",
+        "pros and cons",
+        "compare the options",
+        "alternatives to",
+        "feasib",
+        "business case",
+        "will it work",
+        "who would buy",
+        "who would pay"
       ]
     },
     {
@@ -2706,7 +2923,7 @@
         "leave",
         "later"
       ],
-      "token_estimate": 2527,
+      "token_estimate": 2869,
       "dependencies": [
         "system-design/README.md",
         "01-STEPS.md",
@@ -3927,7 +4144,7 @@
         "load-on-demand",
         "budget"
       ],
-      "token_estimate": 6998,
+      "token_estimate": 7000,
       "dependencies": [
         "scripts/seed.mjs",
         "07-judgment/README.md",
@@ -3948,18 +4165,19 @@
         "company/ux-ui-designer/README.md",
         "04-FEATURE_SDLC.md",
         "08-IMPLEMENTATION-DAY.md",
+        "07-judgment/build-card.md",
         "07-judgment/code-quality.md",
         "code-quality/README.md",
         "07-judgment/design-patterns.md",
-        "design-patterns/README.md",
         "07-judgment/architecture-patterns.md",
-        "architecture-patterns/README.md",
         "07-judgment/system-design.md",
-        "system-design/README.md",
         "07-judgment/languages.md",
-        "languages/README.md",
         "09-CI-CD.md",
         "06-LESSONS.md",
+        "07-judgment/creative-direction.md",
+        "07-judgment/seo-geo.md",
+        "07-judgment/research-and-decide.md",
+        "07-judgment/competitor-recon.md",
         "07-judgment/compliance-ethics-risk.md",
         "07-judgment/payments.md",
         "07-judgment/payment-gateways.md",
@@ -3967,8 +4185,7 @@
         "07-judgment/integration-engineering.md",
         "07-judgment/ai-engineering.md",
         "07-judgment/enterprise-system-design.md",
-        "EXCELLENCE.md",
-        "templates/implementation/github-actions/README.md"
+        "EXCELLENCE.md"
       ]
     },
     {

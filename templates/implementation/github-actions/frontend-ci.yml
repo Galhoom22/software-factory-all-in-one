@@ -46,6 +46,14 @@ jobs:
       - name: Dependency audit
         run: npm audit --audit-level=high --include=dev
 
+      - name: Ownership and licences
+        run: node scripts/check-ownership.mjs # template: scripts/check-ownership.mjs, with docs/OWNERSHIP.md
+
+      - name: Documents still say the truth
+        env:
+          CHANGE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/check-current.mjs # copy it from scripts/check-current.mjs of the planning repository
+
       # Alerts can learn of an advisory weeks late; the weekly update file brings the fix anyway.
       # An allow list updates only what it names, so it must name all direct packages.
       # A rule that ignores every package ("*") may hold back majors only. It needs test(): after ==, yq reads "*" as any name.

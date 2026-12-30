@@ -4,6 +4,31 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [4.11.0] - 2026-12-30
+
+This update adds checks for specific forms of document drift and for ownership, plus guidance for design and decisions. `seed.mjs --update` refreshes the vendored kit. Your own files stay as they are; take these over by hand, each number as one change:
+
+1. **Document freshness.** In planning, copy `templates/scripts/check-current.mjs` to `scripts/check-current.mjs` and add that path to `scripts/required-files.txt`. Add the “Documents still say the truth” step from `templates/.github/workflows/ci.yml`. In each code repository, copy the same script and add that step from its frontend or backend CI template. Each workflow needs checkout with `fetch-depth: 0` and the pinned Node setup before its first Node check. Copy “Keeping Documents Current” from `templates/AGENTS.template.md` and the `Changes` and `Retires` lines from `templates/docs/DECISIONS.md` into the planning documents. Only after that, take the new versions of `templates/scripts/check-agents.mjs` and `templates/codex/scripts/stop-check.mjs` (to `.codex/scripts/`), which expect the script, and the changed lines of `templates/docs/AGENT_START.md` and `templates/docs/TODO.md`.
+2. **Ownership.** In each code repository, copy `templates/implementation/scripts/check-ownership.mjs` to `scripts/check-ownership.mjs` and `templates/implementation/OWNERSHIP.md` to `docs/OWNERSHIP.md` with the “Ownership and licences” step from its CI template. Use the pinned Node setup before that step and copy rows `IP-01` to `IP-05` from `templates/docs/COMPLIANCE.md` into the compliance document. Run the ownership check with `--launch` before going live.
+3. **Freedom:** copy the section "Red lines, defaults, freedom" and the new values of `--work` (`design`, `decision`) from `templates/AGENTS.template.md`. In each code repository take the whole difference of `templates/implementation/AGENTS.template.md`: besides that section it names both new checks, says what to do with a guide that does not fit, and forbids taking somebody else's expression.
+
+**Measured with and without the factory** ([`coverage/09-measured-effect.md`](coverage/09-measured-effect.md)): on an exam that nobody tuned to, programs met 93.9 % of the expectations that nobody had stated, against 86.1 % without a factory and 86.1 % with 4.10.0. Decision papers held more evidence in two of three questions. Whole products built from a rough idea scored the same as without the factory, and the runs cost more.
+
+### Added
+
+- [`07-judgment/build-card.md`](07-judgment/build-card.md): the one page before building. Think first, three kinds of rules, what nobody says and everybody expects, the right size, break it before you say done. It also says what a rough idea needs, and forbids refusals and paperwork that nobody asked for (SF-79).
+- [`07-judgment/creative-direction.md`](07-judgment/creative-direction.md): name your autopilot and leave it, find the idea where the subject meets the visitor, look twice, and check the limits last.
+- [`07-judgment/research-and-decide.md`](07-judgment/research-and-decide.md): why, what and how; real competitors with prices; a calculation; one recommendation with the cheapest test. It is also the way when the factory has no guide.
+- [`07-judgment/ownership.md`](07-judgment/ownership.md), the register `docs/OWNERSHIP.md` and [`check-ownership.mjs`](templates/implementation/scripts/check-ownership.mjs): what the law protects and what is free, a clean way to learn from a rival, and a gate over pictures, fonts, packages, notices and names (SF-80).
+- [`check-current.mjs`](templates/scripts/check-current.mjs) for every repository: names that are gone, superseded decisions, decisions that did not reach their documents, words that a decision retired, and documents older than what they describe (SF-81).
+- `sfaio look`: a page picture up to 12,000 px tall, including signed-in pages, using the Chrome, Edge, Chromium or Brave that is already installed.
+- [`07-judgment/system-design.md`](07-judgment/system-design.md) § Before you draw: why, what, how.
+
+### Changed
+
+- The route for building software reads the build card instead of the working-day document, about 4,000 tokens instead of 12,000. The working day of a team repository has its own route. `check-token-budget.mjs` limits what every route may make mandatory.
+- The router knows `--work=design` and `--work=decision`.
+
 ## [4.10.0] - 2026-12-29
 
 **The agent knows what is done, what is now and what is next, and a green result hides less.** A new product starts with a numbered to-do list as long as its requirements ask for, and only that list may say "finished". Seeded repositories stay green. What you may take over by hand:
@@ -1723,7 +1748,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.10.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.11.0...HEAD
+[4.11.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.11.0
 [4.10.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.10.0
 [4.9.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.9.0
 [4.8.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.8.0

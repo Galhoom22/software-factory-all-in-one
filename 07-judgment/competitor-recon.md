@@ -60,6 +60,8 @@ For **our** prototype vs `DESIGN.md`, prefer product anti-slop + PRE-DELIVERY ch
 
 Before marketing/legal go live: search the tree for peer names, domains, and brand colours (including inside identifiers). Fix until clean. Trademark/domain checks are **run or marked to-run** — never claimed “available” without evidence.
 
+What the law allows, the name, patents, licences and the gate for all of it: [`ownership.md`](ownership.md).
+
 ## Forbid
 
 | Do not | Why |

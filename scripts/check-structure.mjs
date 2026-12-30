@@ -1288,6 +1288,11 @@ function unreachableDocs(root) {
   }
 }
 
+// --- Documents change with what they describe (SF-81): the rule, the gate, and every place that sends an agent to it ---
+for (const f of ["AGENTS.template.md", "docs/AGENT_START.md", "docs/DECISIONS.md", "docs/TODO.md", "implementation/AGENTS.template.md", "implementation/github-actions/backend-ci.yml", "implementation/github-actions/frontend-ci.yml", "codex/scripts/stop-check.mjs", ".github/workflows/ci.yml", "scripts/required-files.txt"]) {
+  if (!read(path.join(playbookRoot, "templates", ...f.split("/"))).includes("check-current.mjs")) fail(`templates/${f} must send the agent to scripts/check-current.mjs (SF-81)`);
+}
+
 // --- One to-do list per product (SF-78): the rule, the list, and every place that sends an agent to it ---
 {
   if (!read(path.join(playbookRoot, "EXCELLENCE.md")).split(/\r?\n/).includes("### Only the list says finished")) fail('EXCELLENCE.md must keep the "### Only the list says finished" section (SF-78)');

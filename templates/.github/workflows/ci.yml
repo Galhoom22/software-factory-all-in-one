@@ -40,6 +40,11 @@ jobs:
       - name: Governing product rules are intact
         run: grep -qE "^## [0-9]+\. Governing Product Rules" requirements.md
 
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+
       - name: Actor-loop delivery method intact
         run: node scripts/check-delivery.mjs
 
@@ -77,6 +82,11 @@ jobs:
         env:
           TODO_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: node scripts/check-todo.mjs
+
+      - name: Documents still say the truth
+        env:
+          CHANGE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/check-current.mjs
 
       - name: Engineering Execution Hub (shape and append-only history)
         env:

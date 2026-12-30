@@ -7,7 +7,7 @@ import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { listText, readList } from "./kit-files.mjs";
 
 const KIT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -93,7 +93,132 @@ function commands() {
   if (!/not-utf8/.test(spawnSync(process.execPath, [path.join(KIT, "scripts", "check-content-integrity.mjs"), "--root", leaks], { encoding: "utf8" }).stderr)) fail("check-content-integrity.mjs must report a document that is not UTF-8");
   fs.rmSync(leaks, { recursive: true });
   if (run(["init", target, "--help"]).status !== 0) fail("init --help must print the usage");
+  for (const args of [[], ["page.html"], ["missing.html", "a.png"], ["https://example.com", "a.txt"], ["https://example.com", "a.png", "wide"]]) {
+    const r = spawnSync(process.execPath, [path.join(KIT, "bin", "cli.mjs"), "look", ...args], { cwd: tmp, encoding: "utf8" });
+    if (r.status !== 2 || !/usage|is not there/.test(r.stderr)) fail(`look ${args.join(" ")} must be refused (exit ${r.status}): ${r.stderr.slice(0, 200)}`);
+  }
+  const lookScript = path.join(KIT, "scripts", "look.mjs");
+  for (const args of [["help"], ["look", "--help"]]) {
+    const r = run(args);
+    if (r.status !== 0 || !/12,000 px/.test(r.stdout)) fail("look must state the screenshot height limit in CLI help");
+  }
+  const scriptHelp = spawnSync(process.execPath, [lookScript, "--help"], { encoding: "utf8" });
+  if (scriptHelp.status !== 0 || !/12,000 px/.test(scriptHelp.stdout)) fail("look.mjs help must state the screenshot height limit");
+  for (const [options, why] of [
+    [["--wrong"], /unknown option/],
+    [["--do=", "--do=1"], /only once/],
+  ]) {
+    const r = run(["look", "https://example.com", "a.png", ...options]);
+    if (r.status !== 2 || !why.test(r.stderr)) fail(`look ${options.join(" ")} must fail before launching: ${r.stderr}`);
+  }
+  const root = spawnSync(process.execPath, ["--import", "data:text/javascript,process.getuid=()=>0", lookScript, "https://example.com", "a.png"], { encoding: "utf8" });
+  if (root.status !== 2 || !/non-root user/.test(root.stderr)) fail(`look must require a non-root user: ${root.stderr}`);
+
   if (fs.readdirSync(tmp).length) fail(`a refused or help command wrote ${fs.readdirSync(tmp).join(", ")}`);
+
+  {
+    const dir = fs.mkdtempSync(path.join(tmp, "look-"));
+    const preload = path.join(dir, "fake-browser.mjs");
+    async function fakeBrowser() {
+      const { default: child } = await import("node:child_process");
+      const { default: files } = await import("node:fs");
+      const { EventEmitter } = await import("node:events");
+      const { syncBuiltinESMExports } = await import("node:module");
+      const assert = (await import("node:assert/strict")).default;
+      const mode = process.env.LOOK_TEST_MODE;
+      const pid = 12345;
+      if (mode === "profile-error") files.rmSync = () => { throw Error("busy"); };
+      process.getuid = () => 1;
+      const timeout = globalThis.setTimeout;
+      globalThis.setTimeout = (fn, ms) => timeout(fn, mode === "timeout" && ms === 45_000 ? 1 : ms);
+      child.spawn = (_browser, args, options) => {
+        assert.ok(!args.includes("--no-sandbox"));
+        assert.equal(options.detached, process.platform !== "win32");
+        const browser = new EventEmitter();
+        browser.stderr = new EventEmitter();
+        if (mode !== "spawn-error" && mode !== "profile-error") browser.pid = pid;
+        queueMicrotask(() => {
+          if (mode === "spawn-error" || mode === "profile-error") browser.emit("error", Error("EACCES"));
+          else if (mode === "SIGINT" || mode === "SIGTERM") process.emit(mode);
+          else if (mode === "capture" || mode === "already-exited") browser.stderr.emit("data", "DevTools listening on ws://127.0.0.1:3000/socket\n");
+        });
+        return browser;
+      };
+      child.spawnSync = (file, args) => {
+        assert.match(file, /taskkill\.exe$/i);
+        assert.deepEqual(args, ["/pid", String(pid), "/t", "/f"]);
+        console.log("tree stopped");
+        return { status: mode === "already-exited" ? 128 : 0 };
+      };
+      process.kill = (target, signal) => {
+        if (process.platform === "win32") {
+          assert.equal(target, pid);
+          assert.equal(signal, 0);
+          throw Object.assign(new Error("already exited"), { code: "ESRCH" });
+        }
+        assert.equal(target, -pid);
+        assert.equal(signal, "SIGKILL");
+        console.log("tree stopped");
+      };
+      syncBuiltinESMExports();
+      globalThis.fetch = async () => ({ json: async () => [{ type: "page", webSocketDebuggerUrl: "ws://127.0.0.1:3000/socket" }] });
+      const address = "https://person:pass@example.com/return?private-query=1#private-fragment";
+      globalThis.WebSocket = class {
+        constructor() { queueMicrotask(() => this.onopen()); }
+        close() { console.log("CDP closed"); }
+        send(raw) {
+          const { id, method, params } = JSON.parse(raw);
+          const event = (method, params) => this.onmessage({ data: JSON.stringify({ method, params }) });
+          let result = {};
+          if (method === "Page.navigate") {
+            event("Network.requestWillBeSent", { requestId: "finished", request: { url: "https://example.com/finished" } });
+            event("Network.loadingFinished", { requestId: "finished" });
+            event("Network.loadingFailed", { requestId: "finished", errorText: "after finish" });
+            event("Network.requestWillBeSent", { requestId: "failed", request: { url: address } });
+            event("Network.loadingFailed", { requestId: "failed", errorText: "fail" });
+            event("Network.loadingFailed", { requestId: "failed", errorText: "after fail" });
+            event("Runtime.exceptionThrown", { exceptionDetails: { text: "error:\x1b" + "x".repeat(500) } });
+            for (let i = 0; i < 47; i++) event("Runtime.consoleAPICalled", { type: "error", args: [{ value: address }] });
+            event("Runtime.exceptionThrown", { exceptionDetails: { text: "past the entry cap" } });
+          }
+          if (method === "Runtime.evaluate") result = { result: { value: params.expression === "location.href" ? address : 844 } };
+          if (method === "Page.getLayoutMetrics") result = { cssContentSize: { height: 12_500, width: 390 } };
+          if (method === "Page.captureScreenshot") {
+            assert.equal(params.clip.height, 12_000);
+            result = { data: "AA==" };
+          }
+          this.onmessage({ data: JSON.stringify({ id, result }) });
+        }
+      };
+    }
+    fs.writeFileSync(preload, `await (${fakeBrowser.toString()})();\n`);
+    for (const [mode, status, message] of [
+      ["spawn-error", 1, /the browser did not start/],
+      ["timeout", 1, /no picture after 45 seconds/],
+      ["SIGINT", 130, /interrupted/],
+      ["SIGTERM", 143, /terminated/],
+      ["capture", 0, /12000 of 12500/],
+      ...(process.platform === "win32" ? [["already-exited", 0, /12000 of 12500/]] : []),
+      ["profile-error", 1, /could not remove the browser profile/],
+    ]) {
+      const r = spawnSync(process.execPath, ["--import", pathToFileURL(preload).href, CLI, "look", "https://example.com", "look.png"], {
+        cwd: dir, encoding: "utf8", timeout: 10_000,
+        env: { ...process.env, LOOK_TEST_MODE: mode, BROWSER_PATH: process.execPath, TMP: dir, TEMP: dir, TMPDIR: dir },
+      });
+      const output = r.stdout + r.stderr;
+      const profileLeft = fs.readdirSync(dir).some((name) => name.startsWith("look-"));
+      if (r.status !== status || !message.test(output) || (["timeout", "SIGINT", "SIGTERM", "capture", "already-exited"].includes(mode) && !output.includes("tree stopped")) ||
+          profileLeft !== (mode === "profile-error")) fail(`look ${mode} failed (exit ${r.status}): ${output}`);
+      if (mode === "capture" && (
+        /private-query|private-fragment|person:pass|past the entry cap|\x1b|\/finished/.test(output) ||
+        !/error: x{293}(?!x)/.test(output) || !output.includes("CDP closed") ||
+        !output.includes("something (after finish)") || !output.includes("something (after fail)") ||
+        !output.includes("https://example.com/return") || !fs.existsSync(path.join(dir, "look.png"))
+      )) fail(`look leaked or dropped diagnostics: ${output}`);
+    }
+    fs.rmSync(dir, { recursive: true });
+  }
+
 
   // The commands people and agents type, run from a product folder whose name holds a space.
   {
@@ -536,11 +661,11 @@ function router() {
   // Keyword rules: inside or longer words must not fire; real inflections and spellings must.
   for (const task of ["write a specific explanation today", "format dates with dayjs", "plant inventory initials"]) {
     const route = routedPaths(task);
-    for (const p of ["09-CI-CD.md", "00-USAGE.md", "08-IMPLEMENTATION-DAY.md"]) {
+    for (const p of ["09-CI-CD.md", "00-USAGE.md", "07-judgment/build-card.md"]) {
       if (route.includes(p)) fail(`route "${task}" added ${p} through a keyword inside a word`);
     }
   }
-  for (const [task, p] of [["issue refunds from checkout", "07-judgment/payments.md"], ["add an SVG diagram to the landing page", "07-judgment/explanatory-figures.md"], ["debug the failing login handler", "08-IMPLEMENTATION-DAY.md"], ["set up cicd for the backend", "09-CI-CD.md"], ["planning a new product", "00-USAGE.md"], ["project initialization", "00-USAGE.md"]]) {
+  for (const [task, p] of [["issue refunds from checkout", "07-judgment/payments.md"], ["add an SVG diagram to the landing page", "07-judgment/explanatory-figures.md"], ["debug the failing login handler", "07-judgment/build-card.md"], ["set up cicd for the backend", "09-CI-CD.md"], ["planning a new product", "00-USAGE.md"], ["project initialization", "00-USAGE.md"]]) {
     if (!routedPaths(task).includes(p)) fail(`route "${task}" lost ${p}`);
   }
   for (const task of ["fix long-term memory growth in the image worker", "measure long-term memory for the image worker in megabytes", "remember me checkbox on the login page"]) {
@@ -554,6 +679,9 @@ function router() {
   // without a guide must say "weak", so the agent chooses by meaning instead of trusting a chance word.
   const everyday = [
     ["Write a Go service with tests", "technologies/go/README.md"],
+    ["our app does the same as another famous app, can they sue us", "07-judgment/ownership.md"],
+    ["check the trademark of our product name", "07-judgment/ownership.md"],
+    ["which open source licenses may we use", "07-judgment/ownership.md"],
     ["write a test for the cart total", "code-quality/testability-and-tests/README.md"],
     ["server went down last night", "07-judgment/incident-response.md"],
     ["add an audit log", "07-judgment/threat-modeling.md"],
@@ -564,7 +692,7 @@ function router() {
     ["fix the typo in the price", "07-judgment/payments.md"],
     ...["bank account number", "IBAN", "payout address", "invoice due date", "tax ID"].map((value) => [`Fix a typo in the ${value}`, "07-judgment/payments.md"]),
     ["there is a typo in the delivery address", "07-judgment/data-protection.md"],
-    ["customers cannot log in since this morning", "08-IMPLEMENTATION-DAY.md"],
+    ["customers cannot log in since this morning", "07-judgment/build-card.md"],
     ["add a public API for partners", "07-judgment/api-design.md"],
     ["rename a database column without downtime", "07-judgment/database-engineering.md"],
     ["our bundle is too big", "07-judgment/dsa-performance.md"],
@@ -621,7 +749,7 @@ function router() {
     ["set up continuous integration", "09-CI-CD.md"],
     ["change the subscription plan", "07-judgment/payments.md"],
     ["implement refunds", "07-judgment/payments.md"],
-    ["fix a bug", "08-IMPLEMENTATION-DAY.md"],
+    ["fix a bug", "07-judgment/build-card.md"],
     ["fix a bug in the project-ui prototype", "04-FEATURE_SDLC.md"],
     ["use the prototype design pattern to clone cards in project-ui", "design-patterns/prototype/README.md"],
     ["add Stripe checkout and refunds", "07-judgment/payment-gateways.md"],
@@ -662,9 +790,9 @@ function router() {
     ["add a chat bot that answers from our docs", "07-judgment/ai-engineering.md"],
     ["make the homepage rank on google", "07-judgment/seo-geo.md"],
     ["rename the column status to state in orders", "07-judgment/database-engineering.md"],
-    ["our api returns 500 when the cart is empty", "08-IMPLEMENTATION-DAY.md"],
+    ["our api returns 500 when the cart is empty", "07-judgment/build-card.md"],
     ["finish the day", "08-IMPLEMENTATION-DAY.md"],
-    ["can you add a wishlist to the shop", "08-IMPLEMENTATION-DAY.md"],
+    ["can you add a wishlist to the shop", "07-judgment/build-card.md"],
     ["sync our stock with shopify", "07-judgment/integration-engineering.md"],
     ["show an error when the card is declined", "07-judgment/payments.md"],
     ["let parents see the grades of their kids", "07-judgment/data-protection.md"],
@@ -699,15 +827,15 @@ function router() {
   const alwaysRead = [
     ["start a day of implementation", ["08-IMPLEMENTATION-DAY.md", "07-judgment/code-quality.md"], /^01-/],
     ["plan a new booking product", ["00-USAGE.md", "01-STEPS.md", "02-DELIVERY.md", "07-judgment/business-domains.md", "07-judgment/markets.md", "07-judgment/booking.md"], /^08-/],
-    ["implement a payment feature", ["08-IMPLEMENTATION-DAY.md", "07-judgment/code-quality.md", "07-judgment/compliance-ethics-risk.md", "07-judgment/markets.md", "07-judgment/payments.md"], /^0[01]-/],
+    ["implement a payment feature", ["07-judgment/build-card.md", "07-judgment/code-quality.md", "07-judgment/compliance-ethics-risk.md", "07-judgment/markets.md", "07-judgment/payments.md"], /^0[01]-/],
     ["fix a bug in the project-ui prototype", ["04-FEATURE_SDLC.md", "08-IMPLEMENTATION-DAY.md"], /design-patterns|code-quality\.md/],
     ["change the subscription plan", ["07-judgment/payments.md"], /^0[0-2]-/],
-    ["plan and implement an online shop with Stripe payments", ["01-STEPS.md", "08-IMPLEMENTATION-DAY.md", "07-judgment/payments.md", "07-judgment/payment-gateways.md"], /^languages/],
+    ["plan and implement an online shop with Stripe payments", ["01-STEPS.md", "07-judgment/build-card.md", "07-judgment/payments.md", "07-judgment/payment-gateways.md"], /^languages/],
     ["implement a payment feature", ["docs/SECURITY.md", "docs/COMPLIANCE.md"], /^03-/],
     ["add Stripe checkout", ["docs/SECURITY.md", "docs/COMPLIANCE.md", "07-judgment/compliance-ethics-risk.md", "07-judgment/markets.md", "07-judgment/payments.md"], /^0[0-6]-/],
     ["let customers change their billing details", ["docs/SECURITY.md", "07-judgment/compliance-ethics-risk.md"], /^0[0-6]-/],
     ["add a login page", ["docs/SECURITY.md", "07-judgment/threat-modeling.md"], /^0[0-6]-/],
-    ["add a payment feature", ["08-IMPLEMENTATION-DAY.md", "docs/SECURITY.md", "07-judgment/markets.md", "07-judgment/payments.md"], /^0[0-6]-/],
+    ["add a payment feature", ["07-judgment/build-card.md", "docs/SECURITY.md", "07-judgment/markets.md", "07-judgment/payments.md"], /^0[0-6]-/],
     ["let admins grant users access to projects", ["docs/SECURITY.md", "docs/COMPLIANCE.md", "07-judgment/threat-modeling.md"], /^0[0-6]-/],
     ["allow team members to change roles", ["docs/SECURITY.md", "docs/COMPLIANCE.md", "07-judgment/threat-modeling.md"], /^0[0-6]-/],
     ["pay vendors by bank transfer", ["docs/SECURITY.md", "docs/COMPLIANCE.md", "07-judgment/payments.md"], /^0[0-6]-/],
@@ -719,7 +847,7 @@ function router() {
     ...["Update prices in the database", "add a discount code field", "set the default currency to EUR"].map((task) => [task, ["docs/SECURITY.md", "07-judgment/payments.md"], /^0[0-6]-/]),
     ...["sort products by price", "design the user interface", "write a user story", "copy the user guide", "update the user settings page", "add a sign-in sheet for the meeting", "import a component library", "As a designer, I want to export my drawings"].map((task) => [task, [], /SECURITY|studio-company/]),
     ["As a product manager write a PRD", ["07-judgment/studio-company.md", "company/product-manager/README.md", "company/product-manager/playbook.md", "01-STEPS.md"], /SECURITY/],
-    ["As a frontend developer implement the settings page", ["07-judgment/studio-company.md", "company/frontend-engineer/README.md", "08-IMPLEMENTATION-DAY.md"], /SECURITY/],
+    ["As a frontend developer implement the settings page", ["07-judgment/studio-company.md", "company/frontend-engineer/README.md", "07-judgment/build-card.md"], /SECURITY/],
     ["You are our senior QA engineer; test the search", ["company/qa-engineer/README.md", "company/qa-engineer/playbook.md"], /SECURITY/],
     ...["Export all email addresses", "Let customers change their email address", "Store home addresses", "Share my location", "Ask for the date of birth", "Upload a CV"].map((task) => [task, [...sensitive, "07-judgment/data-protection.md"], /^0[0-6]-/]),
     ...["Take a deposit", "add a purchase button", "pay in installments"].map((task) => [task, [...sensitive, "07-judgment/payments.md"], /^0[0-6]-/]),
@@ -743,14 +871,14 @@ function router() {
     ["Fix the checkout button", [...implementation, ...sensitive, "07-judgment/payments.md"], /^0[0-69]-/],
     ...["Fix the typo in the README", "Resolve the merge conflict", "take a crash course in go", "Resolve a customer dispute", "Pin the header to the top"].map((task) => [task, [], /SECURITY|^0[0-689]-/]),
     ...["estimate how long this feature takes", "split this ticket", "plan the next sprint"].map((task) => [task, ["07-judgment/change-sizing.md"], /SECURITY|^0[0-689]-/]),
-    ["Show the release date on each movie page", ["08-IMPLEMENTATION-DAY.md"], /SECURITY|^0[0-69]-/],
+    ["Show the release date on each movie page", ["07-judgment/build-card.md"], /SECURITY|^0[0-69]-/],
     ...["The prototype crashes on my phone", "The back button in our prototype does nothing"].map((task) => [task, ["04-FEATURE_SDLC.md", "08-IMPLEMENTATION-DAY.md", "03-PROTOTYPE.md"], /SECURITY/]),
     ...["Set up automatic builds every night", "Automatically publish my site after each change"].map((task) => [task, ["09-CI-CD.md"], /^0[0-8]-/]),
     ...["I want to build a dog walking app", "I want to build an app for my bakery", "I want to build a marketplace", "Build a booking platform for barbers", "help me create an online store"].map((task) => [task, ["00-USAGE.md", "01-STEPS.md", "02-DELIVERY.md"], /^0[89]-/]),
     ...["I want to build a settings page", "create a store locator page", "make a chat widget for our website", "build a redux store", "make a test app for the SDK in our repo", "create an app icon", "build the app"].map((task) => [task, [], /^0[0-3]-/]),
     ...["Draw up requirements for my new store", "I want to start an online shop in Canada", "Help me map out my new business"].map((task) => [task, ["00-USAGE.md", "01-STEPS.md", "02-DELIVERY.md"], /SECURITY|^0[89]-/]),
     ...["I need an app for booking lessons", "we want a platform for tutors", "I'd like a website for my bakery"].map((task) => [task, ["00-USAGE.md", "01-STEPS.md", "02-DELIVERY.md"], /^0[89]-/]),
-    ...["Add pagination to the orders API", "Add CSV export", "Add a search bar", "add search to the orders page", "add a public profile page"].map((task) => [task, ["08-IMPLEMENTATION-DAY.md", "07-judgment/code-quality.md"], /SECURITY|^0[0-69]-/]),
+    ...["Add pagination to the orders API", "Add CSV export", "Add a search bar", "add search to the orders page", "add a public profile page"].map((task) => [task, ["07-judgment/build-card.md", "07-judgment/code-quality.md"], /SECURITY|^0[0-69]-/]),
     ...["Change the color of the payment button", "make the refund label bold"].map((task) => [task, [], /SECURITY|^freelance|markets|integration-engineering/]),
     ...["Change the color of the checkout button", "make the login button bigger", "align the price labels"].map((task) => [task, [], /SECURITY|^0[0-689]-/]),
     ...["Change the color of the checkout button and add a refund", "change the size of the deposit"].map((task) => [task, sensitive, /^0[0-6]-/]),
@@ -764,7 +892,7 @@ function router() {
     ["Fix the broken Next.js page in the project-ui prototype", ["04-FEATURE_SDLC.md", "08-IMPLEMENTATION-DAY.md"], /^technologies\/|^09-|code-quality\.md/],
     ["the Tailwind layout of our prototype is broken on mobile", ["04-FEATURE_SDLC.md", "08-IMPLEMENTATION-DAY.md"], /^technologies\/|^09-/],
     ...["start a new Next.js app", "create a new Next.js project", "begin a new Node.js app", "scaffold a new Vue.js web app", "start a new ASP.NET Core project", "start a new project in Next.js", "I want to build a Next.js app for dog walkers", "bootstrap a new Laravel application"].map((task) => [task, ["00-USAGE.md", "01-STEPS.md", "02-DELIVERY.md"], /^08-/]),
-    ...["create a new settings page in the Next.js app", "build a new API endpoint for the Node.js app", "add a new form to our Vue.js app"].map((task) => [task, ["08-IMPLEMENTATION-DAY.md"], /^01-STEPS|^02-DELIVERY/]),
+    ...["create a new settings page in the Next.js app", "build a new API endpoint for the Node.js app", "add a new form to our Vue.js app"].map((task) => [task, ["07-judgment/build-card.md"], /^01-STEPS|^02-DELIVERY/]),
     ["Design a checkout screen in project-ui", ["03-PROTOTYPE.md", ...sensitive, "07-judgment/payments.md"], /^0[48]-/],
     ["Change the header of the prototype", ["03-PROTOTYPE.md"], /SECURITY|^0[48]-/],
     ...["fix broken button in planning repo mockup", "fix broken button in the planning repository prototype", "the wireframe does not open"].map((task) => [task, ["04-FEATURE_SDLC.md", "08-IMPLEMENTATION-DAY.md"], /^0[0-29]-|code-quality|business-domains|markets/]),
@@ -776,8 +904,8 @@ function router() {
     ...[["site down!!!", "07-judgment/incident-response.md"], ["seo", "07-judgment/seo-geo.md"], ["make it look nicer", "company/ux-ui-designer/README.md"], ["whats the best database for this", "07-judgment/stack-selection.md"], ["clean up the code", "07-judgment/codebase-health.md"]].map(([task, guide]) => [task, [guide], /SECURITY/]),
     ["our docs are outdated", [], /packages\.md|^0[0-6]-/],
     ...[["schedule posts to instagram", "07-judgment/integration-engineering.md"], ["update the outdated packages", "07-judgment/packages.md"], ["we keep making the same mistake", "07-judgment/codebase-health.md"], ["add a new app icon", "company/ux-ui-designer/README.md"]].map(([task, guide]) => [task, [guide], /SECURITY|^0[0-6]-/]),
-    ...["add a new product page", "add a new project card to the dashboard"].map((task) => [task, ["08-IMPLEMENTATION-DAY.md"], /^0[0-6]-/]),
-    ...["build a prototype and implement the backend", "implement the API, then design the prototype"].map((task) => [task, ["03-PROTOTYPE.md", "08-IMPLEMENTATION-DAY.md", "07-judgment/code-quality.md"], /^0[0-2]-/]),
+    ...["add a new product page", "add a new project card to the dashboard"].map((task) => [task, ["07-judgment/build-card.md"], /^0[0-6]-/]),
+    ...["build a prototype and implement the backend", "implement the API, then design the prototype"].map((task) => [task, ["03-PROTOTYPE.md", "07-judgment/build-card.md", "07-judgment/code-quality.md"], /^0[0-2]-/]),
     ["build a prototype and show it to the client", ["03-PROTOTYPE.md"], /^08-/],
     ...["Fix a typo in the payment recipient", "fix a typo in the refund destination"].map((task) => [task, sensitive, /^0[0-6]-/]),
     // Several wishes in one task: each brings its own route, and none switches off the route of another.
@@ -800,8 +928,8 @@ function router() {
     ...["design and build a prototype of the menu", "design a mockup with a header and a footer"].map((task) => [task, ["03-PROTOTYPE.md"], /SECURITY|^0[489]-/]),
     ["payment integration for an online casino", ["freelance/projects/licensed-gambling-payment-integration/README.md"], /^0[0-6]-/],
     ["which payment gateway works in Egypt", [...sensitive, "07-judgment/payment-gateways.md"], /gambling/],
-    ["email not sending", ["08-IMPLEMENTATION-DAY.md", "07-judgment/integration-engineering.md"], /^0[0-6]-/],
-    ["can u add stripe pls", ["08-IMPLEMENTATION-DAY.md", ...sensitive, "07-judgment/payment-gateways.md"], /^0[0-6]-/],
+    ["email not sending", ["07-judgment/build-card.md", "07-judgment/integration-engineering.md"], /^0[0-6]-/],
+    ["can u add stripe pls", ["07-judgment/build-card.md", ...sensitive, "07-judgment/payment-gateways.md"], /^0[0-6]-/],
     ...["new idea: uber for dog walkers", "i want to sell courses online"].map((task) => [task, ["01-STEPS.md", "07-judgment/markets.md"], /^0[3-689]-/]),
     ["hide the salary field from recruiters", ["07-judgment/threat-modeling.md"], /^0[0-6]-/],
     ["hide the banner from the home page", [], /threat-modeling|SECURITY/],
@@ -851,10 +979,10 @@ function router() {
   callAll("factory_route_task", asked.map((task_description) => ({ task_description }))).forEach((r, i) => {
     const { paths, also_if: alsoIf } = JSON.parse(r.content[0].text);
     const read = [...paths.filter((p) => p.always).map((p) => p.path), ...alsoIf.flatMap((row) => row.read)].join(" ");
-    const lost = ["docs/SECURITY.md", "docs/COMPLIANCE.md", "09-CI-CD.md", "01-STEPS.md", "03-PROTOTYPE.md", "08-IMPLEMENTATION-DAY.md", "07-judgment/code-quality.md"].filter((p) => !read.includes(p));
+    const lost = ["docs/SECURITY.md", "docs/COMPLIANCE.md", "09-CI-CD.md", "01-STEPS.md", "03-PROTOTYPE.md", "07-judgment/build-card.md", "07-judgment/code-quality.md"].filter((p) => !read.includes(p));
     if (lost.length || alsoIf.some((row) => !row.if)) fail(`route "${asked[i]}" neither brings nor names ${lost.join(", ") || "a condition"}`);
   });
-  for (const [task, want] of [["the page is blank after login", "08-IMPLEMENTATION-DAY.md"], ["emails arrive twice", "08-IMPLEMENTATION-DAY.md"], ["let teachers see student grades", "docs/SECURITY.md"], ["run the tests on every push", "09-CI-CD.md"]]) {
+  for (const [task, want] of [["the page is blank after login", "07-judgment/build-card.md"], ["emails arrive twice", "07-judgment/build-card.md"], ["let teachers see student grades", "docs/SECURITY.md"], ["run the tests on every push", "09-CI-CD.md"]]) {
     const { paths } = JSON.parse(callAll("factory_route_task", [{ task_description: task }])[0].content[0].text);
     if (!paths.some((p) => p.always && p.path === want)) fail(`route "${task}" must bring ${want}`);
   }
@@ -871,11 +999,12 @@ function router() {
   if (!listed({ task_description: "hal khallasna?", work: ["status"], touches: ["none"] }).paths.some((p) => p.always && p.path === "docs/TODO.md")) fail("work: status does not lead to the list of the product");
   // What the words do not show, the caller says, and it is enough (SF-76). None of these words is on a list of the router.
   const meant = [
-    ["let the night porter open any room", "code", ["access"], ["docs/SECURITY.md", "docs/COMPLIANCE.md", "07-judgment/compliance-ethics-risk.md", "07-judgment/threat-modeling.md", "08-IMPLEMENTATION-DAY.md"]],
-    ["we end up a penny short every time a table goes thirds", "code", ["money"], ["docs/SECURITY.md", "07-judgment/payments.md", "08-IMPLEMENTATION-DAY.md"]],
+    ["let the night porter open any room", "code", ["access"], ["docs/SECURITY.md", "docs/COMPLIANCE.md", "07-judgment/compliance-ethics-risk.md", "07-judgment/threat-modeling.md", "07-judgment/build-card.md"]],
+    ["we end up a penny short every time a table goes thirds", "code", ["money"], ["docs/SECURITY.md", "07-judgment/payments.md", "07-judgment/build-card.md"]],
     ["the physio wants the appointment reminder text to say what the appointment is for", "text", ["people"], ["docs/COMPLIANCE.md", "07-judgment/data-protection.md"]],
     ["put the new menu live tonight", "release", ["none"], ["09-CI-CD.md"]],
     ["show the chairman how the queue board could look", "prototype", ["none"], ["03-PROTOTYPE.md"]],
+    ["finish today's tickets", "code", ["none"], ["07-judgment/build-card.md", "08-IMPLEMENTATION-DAY.md"]],
     ["something so that neighbours can lend each other tools", "new_product", ["people"], ["01-STEPS.md", "07-judgment/data-protection.md"]],
   ];
   const said = callAll("factory_route_task", meant.map(([task_description, work, touches]) => ({ task_description, work: [work], touches }))).map((r) => JSON.parse(r.content[0].text));
@@ -902,6 +1031,34 @@ function router() {
   if (slip.match !== "routine" || slip.ask_first) fail("a typo must not be asked about");
   if (!asText.paths?.some((p) => p.path === "07-judgment/data-protection.md")) fail("work and touches must be taken as text too");
   if (!wrong.error?.includes("touches takes access, money, people, none; got passwords")) fail(`an unknown value must be refused by name: ${JSON.stringify(wrong).slice(0, 200)}`);
+  // The guides fit the kind of work and stay few (SF-79): a page brings an idea and no process, a choice brings research, a repair reads little.
+  const fits = [
+    [{ task_description: "a web page for my watch repair shop, unlike every other website", work: ["design"], touches: ["none"] }, ["07-judgment/creative-direction.md"], /^0[0-689]-|code-quality/, 1500],
+    [{ task_description: "design a settings screen in project-ui/", work: ["design", "prototype"], touches: ["none"] }, ["03-PROTOTYPE.md"], /creative-direction/, 5000],
+    [{ task_description: "design a landing page for our bakery" }, ["07-judgment/creative-direction.md"], /^08-/, 4000],
+    [{ task_description: "should I build an app for beekeepers, and for whom", work: ["decision"], touches: ["money"] }, ["07-judgment/research-and-decide.md"], /^0[0-689]-/, 1500],
+    [{ task_description: "is it worth building our own chat" }, ["07-judgment/research-and-decide.md"], /^0[0-689]-/, 2500],
+    [{ task_description: "the total on the monthly report is one cent off, repair it", work: ["code"], touches: ["none"] }, ["07-judgment/build-card.md", "07-judgment/code-quality.md"], /^0[0-689]-/, 4500],
+    [{ task_description: "take payments for the shop, with refunds", work: ["code"], touches: ["money"] }, ["07-judgment/payments.md", "07-judgment/build-card.md", "docs/SECURITY.md"], /^08-/, 12000],
+  ];
+  callAll("factory_route_task", fits.map(([args]) => args)).forEach((r, i) => {
+    const { paths, next } = JSON.parse(r.content[0].text);
+    const [{ task_description: task }, want, unwanted, most] = fits[i];
+    const always = paths.filter((x) => x.always);
+    const lost = want.filter((x) => !always.some((y) => y.path === x));
+    const extra = always.filter((x) => unwanted.test(x.path) && !x.section).map((x) => x.path);
+    const load = always.filter((x) => !x.in && !x.section).reduce((sum, x) => sum + (x.token_estimate ?? 0), 0);
+    if (lost.length || extra.length) fail(`route "${task}": mandatory list lost ${lost.join(", ") || "nothing"}, out of place ${extra.join(", ") || "nothing"}`);
+    if (load > most) fail(`route "${task}" makes an agent read ~${load} tokens before it starts (max ${most})`);
+    if (!/the solution are yours/.test(next)) fail("the router no longer says where the agent is free");
+  });
+  // Words in a text are no design, and a choice about money reads the law first.
+  const [label, fee] = callAll("factory_route_task", [
+    { task_description: "Rename the login button on the landing page", work: ["text"], touches: ["none"] },
+    { task_description: "choose a fee for paid renewals", work: ["decision"], touches: ["money"] },
+  ]).map((r) => JSON.parse(r.content[0].text).paths);
+  if (label.some((x) => x.always && x.path === "07-judgment/creative-direction.md")) fail("a renamed button must not make the design guide mandatory");
+  if (fee.filter((x) => x.path === "07-judgment/markets.md" && x.section && x.always).length !== 2) fail("a decision about money must make the legal and the ethics check mandatory");
   // Every role of the kit is reached by the name on its own card.
   const roleFolders = fs.readdirSync(path.join(KIT, "company"), { withFileTypes: true }).filter((d) => d.isDirectory() && !d.name.startsWith("_")).map((d) => d.name);
   const byRole = callAll("factory_route_task", roleFolders.map((slug) => ({ task_description: `Act as our ${slug.replace("ux-ui", "UX/UI").replace("customer-success", "customer success manager").replace("finance-legal", "accountant").replaceAll("-", " ")}: help me` })));
