@@ -63,6 +63,10 @@ Commands:
   look <page> <picture.png> [width] [height] [--do="<JavaScript>"] [--scale=<1-4>] [--screen]
     Captures up to 12,000 px tall; --scale=3 is sharp enough for a store or a film, --screen leaves out what is below the screen.
                         A picture of a whole page (a file or an address), for an agent that has to see what it made
+                        --do="fill('Email','anna@example.com'); press('Sign in')" uses the page first, as a person does
+  trial <http://localhost:3000> [--as="<name>=<how to sign in>"]… [--pages=</a,/b>] [--forms] [--out=<folder>]
+                        Uses a running web product as each kind of person and says what is wrong: dead links, script errors, who can open
+                        whose pages, broken forms, double entries, signing out. --forms only where the data may be spoilt
   watch <video> <picture.png> [--at=<seconds>]
                         The frames of a video in one picture, how loud it is, and where it is empty, frozen, silent or flashing
   mcp                   Start the kit's MCP server on stdin/stdout (for agents)
@@ -434,9 +438,10 @@ else if (cmd === "update") cmdUpdate(rest);
 else if (cmd === "doctor") await cmdDoctor(rest);
 else if (cmd === "route") cmdRoute(rest);
 else if (cmd === "look") await (await import("../scripts/look.mjs")).look(rest);
+else if (cmd === "trial") await (await import("../scripts/trial.mjs")).trial(rest);
 else if (cmd === "watch") await (await import("../scripts/watch.mjs")).watch(rest);
 else if (cmd === "mcp") {
   refuseArguments(rest, "mcp");
   await import("../mcp/server.mjs");
 }
-else die(`unknown command "${cmd}". The commands are init, update, doctor, route, look, watch, mcp, version and help; an option stands behind its command: sfaio update --in-place`);
+else die(`unknown command "${cmd}". The commands are init, update, doctor, route, look, trial, watch, mcp, version and help; an option stands behind its command: sfaio update --in-place`);

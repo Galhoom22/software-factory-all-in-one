@@ -59,6 +59,9 @@ jobs:
       - name: CLI + MCP smoke (SF-56 / SF-57)
         run: node scripts/check-cli.mjs
 
+      - name: Trial finds planted faults and nothing else (SF-84)
+        run: node scripts/check-trial.mjs
+
       - name: Requirements-activation wiring intact
         run: node scripts/check-requirements-activation.mjs
 

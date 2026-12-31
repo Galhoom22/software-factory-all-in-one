@@ -15,7 +15,7 @@ Code is good when it is, in this order:
 5. **Changeable** — the next likely change touches one place (low coupling, high cohesion, clear boundaries).
 6. **Fast enough** — meets the product's stated performance budget, measured, not guessed.
 
-When two of these pull apart, the earlier one wins. These map onto the product-quality characteristics of ISO/IEC 25010 (functional suitability, security, maintainability, performance efficiency, reliability and others); use that vocabulary in NFRs.
+When two of these pull apart, the earlier one wins. These map onto the product-quality characteristics of ISO/IEC 25010; use that vocabulary in NFRs.
 
 **Honest limit:** no reference makes code free of defects. Quality comes from this bar **plus** tests that would fail without the change, independent review, and the CI gates. Never claim "bug-free"; claim what the evidence shows.
 
