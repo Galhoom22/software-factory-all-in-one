@@ -4,7 +4,7 @@
 |--|--|
 | **Market** | Egypt |
 | **Covers** | Egypt (consumer and business products) |
-| **Last checked** | 2026-11-30, data protection 2026-12-24, media licence 2026-12-25 — verify every fact on the official source before use |
+| **Last checked** | 2026-11-30, data protection 2026-12-24, media licence 2026-12-25, job platforms 2026-12-31 — verify every fact on the official source before use |
 
 Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names this pack. How to apply any pack is in [the library README](../README.md#applying-a-pack). Legal content is a starting list for a qualified lawyer, not legal advice.
 
@@ -45,6 +45,7 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 | Press and media | Law No. 180 of 2018 | A site or app that carries press, media or advertising content under a name of its own is founded or run only with a licence from the Council; without one it can be blocked. Personal accounts and blogs with 5,000 followers or more fall under its content rules too. | Supreme Council for Media Regulation |
 | Children on social media | Joint decision of the media and telecom regulators, reported in September 2026 | Reported terms: no personal account under 13; from 13 to under 15 only in a safe mode that is on by default and that the child cannot switch off alone; age checks that collect little data; a review of existing accounts; a way to appeal; about three months to comply, so already due or nearly. Read the decision itself before you build a social feature: its text could not be opened here. | Supreme Council for Media Regulation, National Telecom Regulatory Authority |
 | Consumer protection | Consumer Protection Law No. 181 of 2018 | Clear Arabic information about the seller, the product, the full price and delivery; return and exchange rights for goods; rules for distance selling and advertising. | Consumer Protection Agency |
+| Jobs and recruitment | Labour Law No. 14 of 2025, Articles 40 to 52 | Placing Egyptians in jobs, at home or abroad, through websites, pages or electronic platforms needs a licence of the Ministry of Labour (Article 52; for up to a year, fee between EGP 1,000 and 10,000), unless a licensed agency does it. Placement bodies may take money from the employer; a worker may not be charged for being placed, except that a licensed agency may take up to 1 % of the first year's wage (Article 43). Whether a board that only shows advertisements "places" people is not said: ask a lawyer before the first paid vacancy. | Ministry of Labour |
 | Electronic signature | Electronic Signature Law No. 15 of 2004 | Legal weight of e-signatures depends on licensed certification; plain click-to-accept may not be enough for some contracts. | Information Technology Industry Development Agency |
 | Banking and payments | Central Bank and Banking System Law No. 194 of 2020 | Payment services, e-money and wallets need a central-bank licence or a licensed partner; issuing, trading or promoting crypto-assets without a licence is prohibited. | Central Bank of Egypt |
 | Non-bank finance | Consumer Finance Law No. 18 of 2020 and the non-bank finance rules | Consumer lending, buy-now-pay-later and microfinance need a licence. | Financial Regulatory Authority |
@@ -68,6 +69,7 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 | News, media, advertising-content, political or religious platforms | Licensed / Restricted | A licence from the media council first (see *Press and media* above); then content liability and blocking risk: moderation and a local legal review. |
 | Drone delivery or drone imagery | Licensed / Restricted | Requires approvals. |
 | Alcohol sales online | Restricted | Licensed sellers only; age checks. |
+| Job boards, recruitment and matching people with employers | Licensed | Ministry of Labour (see *Jobs and recruitment* above); a fee from the person looking for work is the riskiest part. |
 | Ordinary e-commerce, SaaS, education, productivity | Allowed | Consumer, data and tax rules apply. |
 
 ## Infrastructure and delivery
@@ -128,6 +130,7 @@ Open only after [`07-judgment/markets.md`](../../07-judgment/markets.md) names t
 |--------|---------|
 | DataReportal, *Digital 2027: Egypt* — https://datareportal.com/reports/digital-2027-egypt | 2026-12-22 |
 | Press and media Law No. 180 of 2018, Articles 1, 6 and 19 (Arabic text) — https://www.wipo.int/wipolex/en/text/578755 | 2026-12-25 |
+| Labour Law No. 14 of 2025 (official gazette, 3 May 2025, Arabic) — https://eta.gov.eg/sites/default/files/2026-03/law.no_.14.of_.2025.pdf | 2026-12-31 |
 | Information Technology Industry Development Agency — https://itida.gov.eg/English/Pages/default.aspx | 2026-11-30 |
 
 Also official, not confirmed automatically (the site refused the check or the page did not mention the law); verify before relying: the September 2026 decision on children's social-media accounts (tra.gov.eg; its terms are known here from a search extract of the regulator's announcement and from the press), the Central Bank of Egypt (cbe.org.eg), the Personal Data Protection Center (pdpc.gov.eg; the end of the grace period is known here from several law firms, not from the Center itself), the National Telecom Regulatory Authority, the Egyptian Tax Authority and the Consumer Protection Agency, plus the official gazette text of each law listed above.

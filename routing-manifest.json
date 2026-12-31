@@ -2,7 +2,7 @@
   "version": 1,
   "generated_by": "scripts/build-manifest.mjs",
   "decision": "SF-58",
-  "entry_count": 281,
+  "entry_count": 282,
   "routes": {
     "plan": [
       {
@@ -381,11 +381,13 @@
         "again",
         "06"
       ],
-      "token_estimate": 22605,
+      "token_estimate": 22993,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "02-DELIVERY.md",
         "07-judgment/payments.md",
+        "07-judgment/pricing.md",
+        "07-judgment/payment-gateways.md",
         "07-judgment/booking.md",
         "07-judgment/freelance.md",
         "freelance/projects/_pack-template/README.md",
@@ -420,9 +422,7 @@
         "templates/docs/SECURITY.md",
         "07-judgment/design-patterns.md",
         "07-judgment/playwright-e2e.md",
-        "07-judgment/languages.md",
-        "03-PROTOTYPE.md",
-        "templates/docs/learning-from-mistakes/README.md"
+        "07-judgment/languages.md"
       ]
     },
     {
@@ -448,7 +448,7 @@
         "stakes",
         "contested"
       ],
-      "token_estimate": 2388,
+      "token_estimate": 2913,
       "dependencies": [
         "07-judgment/human-code-review.md",
         "07-judgment/review-failover.md",
@@ -459,7 +459,10 @@
       ],
       "asked_as": [
         "merge conflict",
-        "review comments"
+        "review comments",
+        "review this plan",
+        "attack the plan",
+        "find holes in the plan"
       ]
     },
     {
@@ -2363,7 +2366,7 @@
         "person",
         "fits"
       ],
-      "token_estimate": 5097,
+      "token_estimate": 5409,
       "dependencies": [
         "07-judgment/payments.md",
         "07-judgment/integration-engineering.md",
@@ -2396,11 +2399,17 @@
         "checkout",
         "refunds",
         "payment",
-        "webhooks"
+        "webhooks",
+        "takes",
+        "has",
+        "checked"
       ],
-      "token_estimate": 1266,
+      "token_estimate": 4904,
       "dependencies": [
         "07-judgment/payment-gateways.md",
+        "07-judgment/pricing.md",
+        "templates/docs/PAYMENTS.md",
+        "07-judgment/markets.md",
         "04-FEATURE_SDLC.md",
         "08-IMPLEMENTATION-DAY.md"
       ],
@@ -2502,6 +2511,56 @@
       ]
     },
     {
+      "path": "07-judgment/pricing.md",
+      "category": "judgment",
+      "slug": "pricing",
+      "title": "Judgment — price: research, set, show, keep",
+      "triggers": [
+        "pricing",
+        "price",
+        "research",
+        "set",
+        "show",
+        "keep",
+        "something",
+        "gets",
+        "list",
+        "plan",
+        "discount",
+        "another",
+        "country",
+        "nobody",
+        "buys"
+      ],
+      "token_estimate": 2084,
+      "dependencies": [
+        "07-judgment/payment-gateways.md",
+        "07-judgment/payments.md",
+        "07-judgment/research-and-decide.md",
+        "07-judgment/competitor-recon.md",
+        "07-judgment/markets.md",
+        "07-judgment/compliance-ethics-risk.md"
+      ],
+      "asked_as": [
+        "pricing",
+        "price list",
+        "price",
+        "how much to charge",
+        "should we charge",
+        "should i charge",
+        "discount",
+        "nobody buys",
+        "no one buys",
+        "price of",
+        "subscription price",
+        "raise our price",
+        "raise the price",
+        "paywall",
+        "free plan",
+        "free tier"
+      ]
+    },
+    {
       "path": "07-judgment/README.md",
       "category": "judgment",
       "slug": "router",
@@ -2514,7 +2573,7 @@
         "router",
         "trigger"
       ],
-      "token_estimate": 4201,
+      "token_estimate": 4298,
       "dependencies": [
         "07-judgment/verification-engineering.md",
         "07-judgment/context-window.md",
@@ -2555,7 +2614,7 @@
         "07-judgment/integration-engineering.md",
         "07-judgment/ai-engineering.md",
         "07-judgment/payments.md",
-        "07-judgment/payment-gateways.md"
+        "templates/docs/PAYMENTS.md"
       ]
     },
     {
@@ -4144,7 +4203,7 @@
         "load-on-demand",
         "budget"
       ],
-      "token_estimate": 7000,
+      "token_estimate": 6994,
       "dependencies": [
         "scripts/seed.mjs",
         "07-judgment/README.md",
@@ -4870,10 +4929,11 @@
         "finance",
         "legal"
       ],
-      "token_estimate": 978,
+      "token_estimate": 993,
       "dependencies": [
         "company/finance-legal/playbook.md",
         "07-judgment/compliance-ethics-risk.md",
+        "07-judgment/pricing.md",
         "07-judgment/payments.md",
         "07-judgment/payment-gateways.md",
         "07-judgment/packages.md",
@@ -4944,13 +5004,13 @@
         "product",
         "marketer"
       ],
-      "token_estimate": 774,
+      "token_estimate": 783,
       "dependencies": [
         "company/growth-marketer/playbook.md",
         "07-judgment/seo-geo.md",
         "07-judgment/competitor-recon.md",
         "07-judgment/compliance-ethics-risk.md",
-        "07-judgment/payments.md",
+        "07-judgment/pricing.md",
         "templates/docs/SEO.md",
         "templates/docs/frontend/SEO.md",
         "templates/docs/competitor-recon.md"
@@ -4984,13 +5044,14 @@
         "product",
         "manager"
       ],
-      "token_estimate": 786,
+      "token_estimate": 798,
       "dependencies": [
         "company/product-manager/playbook.md",
         "01-STEPS.md",
         "02-DELIVERY.md",
         "04-FEATURE_SDLC.md",
         "07-judgment/competitor-recon.md",
+        "07-judgment/pricing.md",
         "07-judgment/compliance-ethics-risk.md",
         "07-judgment/software-factory.md",
         "templates/requirements.md",
@@ -5869,7 +5930,7 @@
       "triggers": [
         "egypt"
       ],
-      "token_estimate": 3551,
+      "token_estimate": 3803,
       "dependencies": [
         "07-judgment/markets.md",
         "markets/README.md",
@@ -5906,7 +5967,7 @@
         "gulf",
         "gcc"
       ],
-      "token_estimate": 4059,
+      "token_estimate": 4090,
       "dependencies": [
         "07-judgment/markets.md",
         "markets/README.md",

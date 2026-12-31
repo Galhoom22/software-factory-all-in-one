@@ -108,7 +108,8 @@ Last full audit: **2026-12-05**. Domain files hold the line-by-line detail.
 | CI / CD / Forge phases | `04-workflows` + `09-CI-CD` + impl GA templates | ✅ ~92% |
 | Feature files / Done vs Released | `01-method` + `04-FEATURE_SDLC` | ✅ ~93% |
 | DSA / Big-O on hot paths | `07-judgment/dsa-performance` + day pipeline | ✅ ~90% |
-| Payments / webhooks | `07-judgment/payments` + SECURITY/COMPLIANCE templates | ✅ ~88% |
+| Payments / webhooks | `07-judgment/payments` + `templates/docs/PAYMENTS` + SECURITY/COMPLIANCE templates (SF-82) | ✅ ~88% |
+| Pricing, market table, buyers' complaints | `07-judgment/pricing` (SF-82) | ✅ ~82% |
 | Playwright E2E | `07-judgment/playwright-e2e` + FE TESTING + CI | ✅ ~88% |
 | Business domain classification / industry vertical rules | `07-judgment/business-domains` + `business-domains/` (SF-34) | ✅ ~80% |
 | Market fit, target audience, laws by country, "will this work there?" | `07-judgment/markets` + `markets/` (SF-35) | ✅ ~84% |

@@ -88,11 +88,22 @@ Run this before inventing or "improving" a practice. The dimensions it must rais
 3. **Candor** — if the change would lower professionalism, refuse and propose a safer alternative ([SF-07](DECISIONS.md#sf-07-candor)).
 4. **Smallest complete, best home** — the least new surface that fully works; no parallel constitutions; one home per fact, chosen with the placement ladder and weak-agent test in [`ARCHITECTURE.md`](ARCHITECTURE.md) § 5.
 5. **Wire it** — method, prompts, lessons, day loop or CI as needed, so agents actually use it.
-6. **Measure** — update the atlas row or % in the same change, and add a line under `## [Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md) (with migration steps when vendored copies must act).
+6. **Measure** — for a new or rewritten guide, the same task with and without it (§ Prove the difference); update the atlas row or % in the same change, and add a line under `## [Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md) (with migration steps when vendored copies must act).
 7. **Always-Current** — finish the freshness closeout in [`07-judgment/playbook-freshness.md`](07-judgment/playbook-freshness.md) and re-verify official docs for every pack you touched.
 8. **Leave a trail** — a lasting change to how the kit works gets a decision in [`DECISIONS.md`](DECISIONS.md).
 
 **Ratchet rule:** never ship a change that makes the next product less professional than before. Prefer skip over a noisy "upgrade."
+
+### Prove the difference
+
+Good advice that changes nothing is reading that costs. If an agent does as well without a guide, the guide has no reason to exist.
+
+1. Give the same agent the same task with the guide and without it, three times or more for each, in fresh sessions.
+2. Use a task whose result can be counted: planted faults, needs that nobody stated, checks written before the first run.
+3. Judge the results without knowing which is which, best by somebody who wrote neither the guide nor the test, and never tune the guide to the test.
+4. No clear difference: sharpen the guide and prove it on a fresh task, or leave it out. Often a step that makes the agent *run and look at* its work changes more than another page of advice.
+5. The result is the only measure. A guide that forbids ideas is the wrong guide; the red lines of law, safety, privacy and other people's money stay.
+6. Write the numbers into [`coverage/09-measured-effect.md`](coverage/09-measured-effect.md), the disappointing ones too.
 
 ## How to contribute
 

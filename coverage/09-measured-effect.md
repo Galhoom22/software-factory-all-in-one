@@ -1,6 +1,6 @@
 # Coverage — the measured effect
 
-**Status: final for 4.11.0, 2026-12-30.** What an agent does better with this factory, where it makes no difference, and what it costs.
+**Status: whole kit measured for 4.11.0 (2026-12-30), two guides for 4.12.0 (2026-12-31).** What an agent does better with this factory, where it makes no difference, and what it costs.
 
 ## How it was measured
 
@@ -29,7 +29,7 @@ The sentences below also use the parts behind these totals.
 
 ## What that means
 
-- **It helps where the person forgot to say something:** repeated requests, wrong input, other people's records, crashes. On the untouched exam the missed checks fell from 25 to 11.
+- **It helps where the person forgot to say something:** repeated requests, wrong input, other people's records, crashes. On the untouched exam the missed checks fell from 25 to 11 of 180.
 - **It brought more evidence into decisions** in two of three questions. Whether the paper as a whole gets better is open: the judge put it clearly first once, behind once, and slightly ahead once. Claims without support did not become fewer.
 - **Pages:** clearly preferred on the second request, about half of the time on the first. The judge changed its mind on some pairs when left and right were swapped.
 - **Whole products: no gain in the total.** Trust and safety rose with the small model (25 to 46 %) and other points fell. One of its four products refused its own forms, another would not start without a password that nobody had asked for. Both are refusals that the build card forbids, so a guide alone does not prevent them: start the program as a stranger would, in a browser.
@@ -40,3 +40,18 @@ The sentences below also use the parts behind these totals.
 ## Limits
 
 Few runs, mostly one small model, tasks of minutes and not of months, and judges that are models. Differences of one or two points are noise. Not measured: work over many sessions, teams, and the gates for documents and ownership (their own tests are in `scripts/check-seed.mjs`). The exams are not published, so that no later version is written towards them.
+
+## The two money guides of 4.12.0
+
+Two tasks with planted faults, the list of faults written after the guides, before the first run, and never shown. The reviewer gets the faulty work and is asked what is wrong with it, with the guide in front of it or without.
+
+| Task | Model | Without | 4.11.0 guide | 4.12.0 guide | Runs an arm |
+|------|-------|---------|--------------|--------------|-------------|
+| Payment code that runs, 29 faults | small, on the own computer (7.5 billion parameters) | 2.5 | 2.0 | **4.75** | 4 |
+| The same | a strong free cloud model | 22.3 | 21.0 | **24.3** | 3 |
+| A price list with its reasons, 21 faults | the small one | 8.25 | – (no guide) | **10.5** | 4 |
+
+- **The old payment guide did not help in this task;** with it both models found slightly less. It named duties. The new one shows the sequence that breaks and the shape that makes it harmless.
+- **A strong model finds most faults in code alone,** and two more with the guide (23, 24 and 26, against 22, 22 and 23). That is a small gain from three runs, and could partly be chance.
+- **Pricing:** "unlimited" without a limit and prices taken from somewhere else than the seller's page were found in every run with the guide and in none without. One fault went the other way: the sample of eleven friends was seen without the guide in every run and with it in none, and we do not know why.
+- **Limits:** the author of the guide wrote the faults and scored the answers; only the small model's payment runs were scored without knowing which was which. A few sentences of the payment guide were added or made sharper after the runs. Attacking a plan before it is built, new in the same version, was used on one real plan and not measured.

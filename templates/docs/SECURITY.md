@@ -124,7 +124,7 @@ Upload parsing for AI ingest also follows §6 (content type by bytes, size caps 
 
 ## 12. Payments and Webhooks (WH)
 
-*Optional — delete this section if the product takes no payments.* Card data never touches product servers (`SR-07`). The default is the provider's hosted checkout page, which keeps raw card numbers and most PCI DSS scope off the product. The provider's embedded fields (for example Elements) are allowed only with an accepted decision in `DECISIONS.md` that names the reason, the PCI DSS requirements the acquirer confirmed for the page that embeds them, and the changed `SR-07` and `RL-03`. Judgment: factory [`07-judgment/payments.md`](../software-factory-all-in-one/07-judgment/payments.md).
+*Optional — delete this section if the product takes no payments.* The whole payment design, with the bad sequences to test, is in [`PAYMENTS.md`](PAYMENTS.md). Card data never touches product servers (`SR-07`). The default is the provider's hosted checkout page, which keeps raw card numbers and most PCI DSS scope off the product. The provider's embedded fields (for example Elements) are allowed only with an accepted decision in `DECISIONS.md` that names the reason, the PCI DSS requirements the acquirer confirmed for the page that embeds them, and the changed `SR-07` and `RL-03`. Judgment: factory [`07-judgment/payments.md`](../software-factory-all-in-one/07-judgment/payments.md).
 
 | ID | Rule | Owner |
 |----|------|-------|

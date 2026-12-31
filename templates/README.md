@@ -32,6 +32,7 @@ Planning repository for **{{PRODUCT}}**: {{ONE_LINE}}.
 - [`docs/DECISIONS.md`](docs/DECISIONS.md) — why each lasting decision was made.
 - [`docs/COMPLIANCE.md`](docs/COMPLIANCE.md) — legal red lines and pre-launch checklist.
 - [`docs/SECURITY.md`](docs/SECURITY.md) — security red lines, OWASP mapping, Every Page Checklist.
+- [`docs/PAYMENTS.md`](docs/PAYMENTS.md) — *Optional:* payment decisions, states and the bad sequences to test; keep only if the product takes money; otherwise delete it with this line and its line in `docs/README.md`.
 - [`docs/CODERABBIT.md`](docs/CODERABBIT.md) — optional AI PR-reviewer setup (CodeRabbit) for implementation repos.
 - [`docs/TESTSPRITE.md`](docs/TESTSPRITE.md) — optional agentic live-app verification (TestSprite) for implementation staging.
 - [`docs/AI.md`](docs/AI.md) — *Optional:* AI sources and the rules a source must pass.

@@ -19,7 +19,7 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 | Several patterns exist for one job and it is unclear which to copy; a clean-up, technical-debt or dead-code audit is asked for; an agent repeats a mistake that existing code taught it | [`codebase-health.md`](codebase-health.md) | code-quality · diff-guards · change-sizing |
 | Agent just produced code, tests, or docs — second pass before present/commit/merge (AI failure modes, test bloat, docs-as-claims) | [`diff-guards.md`](diff-guards.md) | code-quality · human-code-review · verification-engineering |
 | Code was written or changed | [`human-code-review.md`](human-code-review.md) | 08 review |
-| Deciding whether a PR may merge, working it through reviewer/bot rounds, or needing a two-model debate before merge (high stakes / contested findings) | [`adversarial-pr-review.md`](adversarial-pr-review.md) | 08 closeout · human-code-review · review-failover |
+| Deciding whether a PR may merge, working it through reviewer/bot rounds, or needing a two-model debate before merge (high stakes / contested findings); **or** a plan that is expensive to get wrong has to be attacked before anybody builds it | [`adversarial-pr-review.md`](adversarial-pr-review.md) | 08 closeout · human-code-review · review-failover |
 | Automated AI PR review failover is used (CodeRabbit primary → Claude Code fallback) | [`review-failover.md`](review-failover.md) | 09-CI-CD · templates/implementation/ |
 | Non-trivial library or framework API on the pinned stack | [`context7-docs.md`](context7-docs.md) | 08 build · technology packs |
 | Planning a product from `my-project-requirements.md` (classify its business domains before the SRS), **or** a change touches an invariant of the product's recorded domain (a balance, stock, a health record, a tenant boundary) | [`business-domains.md`](business-domains.md) → at most 1–3 [`business-domains/`](../business-domains/README.md) packs | 00-USAGE step 3 · 01-STEPS step 1 · product DECISIONS |
@@ -40,7 +40,8 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 | Frontend ↔ backend ↔ service contracts change (fields, headers, events, auth) | [`cross-surface-compatibility.md`](cross-surface-compatibility.md) | 08 · product SIBLING |
 | Connecting any external partner (payments, email, maps, webhooks, Firebase, Firestore, FCM, …) | [`integration-engineering.md`](integration-engineering.md) | 08 integration gate |
 | Model, prompt, RAG, agent or eval code paths, or an assistant that remembers between sessions | [`ai-engineering.md`](ai-engineering.md) | 08 AI gate · product docs/AI.md |
-| Money moves (checkout, billing, refunds, payment webhooks) | [`payments.md`](payments.md) | Product SECURITY · 08 |
+| Money moves (checkout, billing, refunds, payment webhooks), **or** a product that already takes money has to be checked | [`payments.md`](payments.md) → plan or audit in [`templates/docs/PAYMENTS.md`](../templates/docs/PAYMENTS.md) | Product SECURITY · 08 |
+| Something gets a price: a first list, a plan, a discount, another country, or nobody buys | [`pricing.md`](pricing.md) | requirements · DECISIONS · BRD |
 | Choosing a payment gateway, adding a market or currency, or a person asks which gateway fits a country | [`payment-gateways.md`](payment-gateways.md) | Product DECISIONS · SRS §2 · finance & legal |
 | Scarce capacity is reserved (bookings, appointments, seats) | [`booking.md`](booking.md) | SRS · 08 |
 | Consequential side effects, high-risk boundaries, retries after timeouts | [`enterprise-system-design.md`](enterprise-system-design.md) | 08 high-stakes · 04 risk |

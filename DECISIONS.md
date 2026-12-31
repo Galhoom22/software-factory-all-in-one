@@ -72,6 +72,7 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 | SF-62 | Ideas come in, expression stays original, and a gate proves it | Accepted |
 | SF-63 | Existing code is evidence, not authority, and an audit never fixes | Accepted |
 | SF-64 | Routing is measured in the words people use, and a weak match says so | Accepted |
+| SF-82 | Money is designed by shape, priced by evidence, and attacked on paper first | Accepted |
 | SF-81 | A document changes with what it describes, and a gate proves it | Accepted |
 | SF-80 | A product is allowed to resemble another, never to copy it, and a gate keeps the papers | Accepted |
 | SF-79 | The factory makes an agent stronger: few pages, red lines, and an open field | Accepted |
@@ -498,6 +499,17 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** Ship a zero-dependency stdio MCP server at `mcp/server.mjs` with tools `factory_route_task`, `factory_get_guide` and `factory_check_gate`. Config snippets live in harness packs. The server is optional; `ARCHITECTURE.md` remains the text router when MCP is off.
 - **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
 - **Related:** SF-03, SF-27, SF-56, SF-58.
+
+### SF-82 Money is designed by shape, priced by evidence, and attacked on paper first
+
+- **Date:** 2026-12-31
+- **Status:** Accepted; deepens SF-79 for one subject
+- **Context:** The payment guide said what to forbid (no card data, no plan from a thank-you page) and left the design to the agent: what is one purchase, what happens to a second payment, what a timeout means, how to look at a product that already takes money. For the price itself there was no guide, only a line in several role packs. A full payment plan for a real product, read in several rounds by independent reviewers, showed which questions come back every time.
+- **Decision:** `payments.md` names the properties that must hold and one proven way to each, with an audit for products that already run. `templates/docs/PAYMENTS.md` starts the plan with every decision, question and bad sequence already listed. `pricing.md` is new. `adversarial-pr-review.md` also covers a plan before its code. All of them say what must be true and leave the way open.
+- **Rejected:** a ready payment library (it would fit one provider and one stack), a longer list of prohibitions (it names mistakes and teaches no design), and a fixed number of review rounds.
+- **Consequences:** ✅ An agent starts with the hard questions instead of meeting them in production. ❌ The payment guide is about three times as long; it is opened only when money moves.
+- **Related:** SF-13, SF-79.
+
 
 ### SF-81 A document changes with what it describes, and a gate proves it
 

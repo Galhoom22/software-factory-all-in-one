@@ -4,7 +4,7 @@
 
 **Pairs with:** [`payments.md`](payments.md) · [`integration-engineering.md`](integration-engineering.md) · [`compliance-ethics-risk.md`](compliance-ethics-risk.md) · [`stack-selection.md`](stack-selection.md) · [`company/finance-legal/`](../company/finance-legal/README.md) · [`EXCELLENCE.md` § Advise, adapt, and run each ask to the end](../EXCELLENCE.md#advise-adapt-and-run-each-ask-to-the-end).
 
-**Last checked:** 2026-12-05. Provider names below are market facts that change: coverage, licences and supported methods move every year. Before recommending a provider, open its official country or coverage page (and the regulator's licensed list where one exists) in the same session, and update this guide when a fact here has changed ([`playbook-freshness.md`](playbook-freshness.md)). Never quote fees from this guide or from comparison blogs; fees come from the provider's own pricing page or a written quote.
+**Last checked:** 2026-12-05. Merchants of record: 2026-12-31. Provider names below are market facts that change: coverage, licences and supported methods move every year. Before recommending a provider, open its official country or coverage page (and the regulator's licensed list where one exists) in the same session, and update this guide when a fact here has changed ([`playbook-freshness.md`](playbook-freshness.md)). Never quote fees from this guide or from comparison blogs; fees come from the provider's own pricing page or a written quote.
 
 ---
 
@@ -36,7 +36,7 @@ When a person asks "which payment gateway should I use?" or a product reaches it
 1. **The entity's country comes first.** If no global gateway onboards merchants there, choose between a licensed local gateway, a merchant of record, or (with qualified legal and tax advice) an entity in a supported country. Never route money through someone else's account.
 2. **Support the local method before adding more cards.** A national debit scheme, wallet or instant-payment rail often carries most online volume in its market.
 3. **Prefer one gateway that covers all launch markets** over one per country, until volume or coverage gaps justify a second.
-4. **Selling digital products or SaaS worldwide from a small team:** consider a merchant of record (MoR). The MoR sells to the customer in its own name and handles sales tax and VAT, invoices and many disputes, at a higher fee. A plain gateway leaves the tax registrations to the product.
+4. **Selling digital products or SaaS worldwide from a small team:** consider a merchant of record (MoR) for consumers. Selling to a business abroad, the buyer often accounts for the tax, so a local gateway's card acceptance can be enough; inside one country, the EU included, the seller usually does. Have a tax adviser confirm it for each pair of countries: two kinds of buyer may need two routes. The MoR sells to the customer in its own name and handles sales tax and VAT, invoices and many disputes, at a higher fee. A plain gateway leaves the tax registrations to the product.
 5. **Use the gateway's hosted checkout; embedded components need a recorded decision,** so card data never touches product servers ([`payments.md`](payments.md)).
 6. **Licensed only.** In regulated markets (for example, Saudi Arabia, Egypt, the GCC, India, the EU), confirm the provider is licensed by the central bank or regulator for that activity, from the regulator's own list when it publishes one.
 7. **Keep the gateway behind one narrow port in the billing module** (create checkout, verify webhook, refund, read status). Adding a second gateway is then one adapter, not a rewrite. Do not build multi-gateway routing (orchestration) before volume or coverage requires it.
@@ -55,7 +55,7 @@ Shortlist candidates, not endorsements. Verify each on its official page before 
 | Stripe | The entity is in one of Stripe's supported countries (official list at `stripe.com/global`; on 2026-11-30 it included the UAE, the UK, the US, Canada, the EU, Japan, Singapore, Brazil and Mexico; India and Indonesia were in preview; Nigeria, Ghana, Kenya, South Africa and Côte d'Ivoire were served through Paystack). It was **not** available for entities in Egypt, Saudi Arabia, Kuwait, Qatar, Bahrain, Oman, Jordan, Morocco, Turkey or Pakistan. | Country list, local methods enabled for the account |
 | Adyen, Checkout.com, Worldpay | Larger merchants needing many markets and local methods on one contract | Minimum volume, onboarding requirements |
 | PayPal / Braintree | Buyers who expect PayPal, especially cross-border consumer sales | Seller-country receiving and withdrawal rules |
-| Merchant of record: Paddle, Lemon Squeezy (owned by Stripe since 2024), FastSpring, Polar, Stripe Managed Payments (only for a business in [its own list of countries](https://docs.stripe.com/payments/managed-payments/eligibility), which is shorter than Stripe's: no help where Stripe does not onboard; checked 2026-12-25) | Digital goods and SaaS sold worldwide, a small team, or an entity in a country global gateways do not onboard | Supported seller countries, payout methods, fee, product restrictions |
+| Merchant of record: Paddle, FastSpring, Polar, Creem, Stripe Managed Payments (only for a business in [its own list of countries](https://docs.stripe.com/payments/managed-payments/eligibility), which is shorter than Stripe's: no help where Stripe does not onboard; checked 2026-12-25) | Digital goods and SaaS sold worldwide, a small team, or an entity in a country global gateways do not onboard | **What may be sold, before anything else:** each has a list of forbidden and closely reviewed products, and it judges the whole account. On 2026-12-31 [Paddle](https://www.paddle.com/help/start/intro-to-paddle/what-am-i-not-allowed-to-sell-on-paddle) listed job boards among the forbidden, and [Polar](https://polar.sh/docs/merchant-of-record/acceptable-use) gave AI content, marketing, hiring and exam tools a closer review. Then seller countries, payout route, smallest charge, and the fixed fee against your smallest price. [Lemon Squeezy](https://www.lemonsqueezy.com/) takes no new sellers and closes on 31 March 2027: whoever uses it plans the move now |
 
 ### Egypt
 
@@ -110,7 +110,7 @@ A GCC-wide gateway (for example, Tap or MyFatoorah) can cover several of these w
 
 | Customers expect | Candidates | Notes |
 |------------------|------------|-------|
-| **UPI** first, then cards, net banking and wallets | Razorpay, Cashfree, PayU; Stripe in preview | Reserve Bank of India rules: merchants may not store card numbers (card-on-file tokenisation through the network or gateway), and recurring e-mandates need extra authentication above ₹15,000 per transaction, or above ₹1,00,000 for insurance premiums, mutual funds and credit card bills (E-mandate Framework, 2026, checked 2026-12-24). Use the gateway's mandate products for subscriptions. |
+| **UPI** first, then cards, net banking and wallets | Razorpay, Cashfree, PayU; Stripe in preview | Reserve Bank of India rules: merchants may not store card numbers (card-on-file tokenisation through the network or gateway), and recurring e-mandates need extra authentication above ₹15,000 per transaction, or above ₹1,00,000 for insurance premiums, mutual funds and credit card bills ([E-mandate Framework, 2026](https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13374), checked 2026-12-31). Use the gateway's mandate products for subscriptions. |
 
 ### East and Southeast Asia, Australia
 
@@ -154,6 +154,7 @@ A GCC-wide gateway (for example, Tap or MyFatoorah) can cover several of these w
 | No idempotency key on create and refund calls | Double charges and double refunds on retry | One stable key per logical operation (this charge, this refund), reused only for retries of that operation; dedupe webhooks by event id |
 | Skipping 3-D Secure where the market requires it | Declines in the EU and in markets whose issuers enforce it | Use the gateway's authentication flow; test challenge and frictionless paths |
 | Storing card numbers to "make renewals easy" | PCI scope and, in some markets, a direct breach of the regulator's rules | Saved methods through the gateway's tokens or mandates only |
+| Two providers applied to one after the other | A refusal after weeks starts the wait again | Ask the first and the second choice on the same day, with the riskiest thing you sell named in the letter |
 | Quoting fees from blogs | Margins wrong by several points | Provider pricing page or written quote; include FX spread, refund and dispute fees, and payout timing |
 | No reconciliation | Payouts, fees and refunds drift from the product's ledger unnoticed | A daily job matching payouts and balance transactions to orders |
 | Ignoring tax on cross-border digital sales | VAT or sales-tax liabilities found later | A tax service or a merchant of record; a decision recorded before launch |
@@ -166,8 +167,8 @@ A GCC-wide gateway (for example, Tap or MyFatoorah) can cover several of these w
 
 1. **Hosted checkout** for card entry, or embedded fields with their recorded decision; the product server sees tokens, never card numbers.
 2. **The webhook is the source of truth**: signature verified, deduplicated by event id, safe to receive late, twice or out of order. The business effect is idempotent too: granting a plan or credits is keyed to the payment (or entitlement operation) it belongs to, because a provider can send distinct events for the same payment.
-3. **One `payments` record per attempt** with the provider's id, status, amount in minor units, currency and the idempotency key; state changes only forward, with the late-success recovery above as the one defined exception path.
-4. **Every create, capture and refund call carries an idempotency key** for that logical operation: the attempt id for its charge, and a separate stable id for each refund, so two partial refunds never share a key.
+3. **One `payments` record per attempt that reached the provider** with the provider's id, status, amount in minor units, currency and the idempotency key; state changes only forward, with the late-success recovery above as the one defined exception path.
+4. **Every create, capture and refund call carries an idempotency key** for that logical operation: the attempt id for its charge, and for each refund its own id, the same again when that refund is retried, so that two partial refunds never share a key and one refund is never paid twice.
 5. **Show the full price, currency, period and renewal** before payment, and a cancel path as easy as signing up.
 6. **Test the failure paths in the sandbox:** declined card, authentication challenge, timeout after charge, duplicate webhook, forged signature, expired cash reference, partial refund.
 7. **Reconcile daily** and alert on mismatches.
