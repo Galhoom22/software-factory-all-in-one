@@ -14,8 +14,6 @@ Shared rules for every harness — the single rulebook, session habits and quali
 
 ## Official references
 
-Re-verify on the vendor site when bumping; prefer these over blogs.
-
 | Topic | Official URL | Checked |
 |-------|--------------|---------|
 | Install | https://opencode.ai/docs | 2026-12-22 |
@@ -99,6 +97,5 @@ Note: the `progress.md` allow glob is path-level only — it permits whole-file 
 
 ## Product vs pack
 
-- **Single rulebook:** product `AGENTS.md` (+ `docs/AGENT_START.md`) remains the only full constitution. This pack teaches **how to drive OpenCode** so it obeys that rulebook.
+- This pack teaches **how to drive OpenCode** so it obeys that rulebook.
 - Discovery pointer: automatic `AGENTS.md` loading; no product-side pointer file needed.
-- Do not fork a second rulebook inside this pack.

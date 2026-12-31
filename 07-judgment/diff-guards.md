@@ -42,25 +42,19 @@ Project `AGENTS.md` / TESTING / docs style win on conflict. Linters and test run
 
 ## AI failure modes (production code)
 
-Scan the touched production diff for these **before** calling it done. Classic Clean Code / SOLID still apply via [`code-quality.md`](code-quality.md); this list is the AI-typical layer.
+Scan the touched production diff for these **before** calling it done. This list holds what is typical of generated code. The other half of the scan is the bar for every change, with names, functions, comments, copies and speculative options: [`code-quality.md`](code-quality.md) § The core bar.
 
 | # | Pattern | Rule |
 |---|---------|------|
 | 1 | Broad catch → null/empty “success” | Catch only recoverable types; never hide outages as empty data |
 | 2 | Null/type guards for impossible cases | Trust typed contracts **inside** the boundary; validate at trust boundaries |
 | 3 | Premature Factory/Strategy/DI | No interface/factory until a **second** concrete user exists, except a port or adapter that keeps an outside vendor, or a required contract or access check, at the boundary |
-| 4 | Comment / docstring pollution | No paraphrase comments; no scaffolding “Step 1…”; delete commented-out code |
-| 5 | Copy-paste duplication | Reuse or parametrize; do not fork near-identical blocks |
-| 6 | Hallucinated APIs / packages | Every import and call must exist on the **pinned** line (pack / official docs / Context7) |
-| 7 | Generic names (`data`, `result`, `helper`, `manager`) | Intention-revealing domain names |
-| 8 | Long multi-job functions | One thing, one level; early returns |
-| 9 | Parameter explosion / boolean flags | Split or introduce a small typed options object only when earned |
-| 10 | Style drift from neighbors | Match the file’s casing, imports, error idiom |
-| 11 | Dead code / unused imports / half-impl | Delete or finish; no TODOs that leave broken paths callable |
-| 12 | Mock/fallback “success” in production | No silent degraded success on real-work paths |
-| 13 | Plausible-but-wrong logic | Re-read against the brief/spec; prefer a failing test over vibes |
-| 14 | Speculative config / options | YAGNI — no knobs for hypothetical futures |
-| 15 | New dependency for a few lines | Prefer stdlib / platform / already installed ([`packages.md`](packages.md)) |
+| 4 | Hallucinated APIs / packages | Every import and call must exist on the **pinned** line (pack / official docs / Context7) |
+| 5 | Style drift from neighbors | Match the file’s casing, imports, error idiom |
+| 6 | Half-finished code | Delete or finish; no TODOs that leave broken paths callable |
+| 7 | Mock/fallback “success” in production | No silent degraded success on real-work paths |
+| 8 | Plausible-but-wrong logic | Re-read against the brief/spec; prefer a failing test over vibes |
+| 9 | New dependency for a few lines | Prefer stdlib / platform / already installed ([`packages.md`](packages.md)) |
 
 **Refactor vs correctness:** if the ask is “make it cleaner,” do not change observable behavior unless labelled as a separate finding. If the ask is “find bugs,” behavior fixes are in scope.
 

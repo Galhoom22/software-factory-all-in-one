@@ -13,8 +13,6 @@ Open only after [`07-judgment/architecture-patterns.md`](../../07-judgment/archi
 
 Users worldwide need low latency and regional survival without sticky single-home routing only.
 
-Forces typically include reliability under partial failure, operable complexity, cost of idle capacity, and security boundaries for untrusted clients or partners.
-
 ## Naive approach and why it fails
 
 - One region
@@ -27,21 +25,6 @@ Replicated geodes; traffic managers; data strategies that allow multi-read or co
 ## Analogy
 
 Mirror telescopes: any dish can catch the signal depending on the sky.
-
-## Structure
-
-| Participant | Role |
-|-------------|------|
-| Client / producer | Initiates work or reads |
-| Pattern components | See Mermaid — names vary by pattern |
-| Downstream dependency | Service, store, bus, or legacy system |
-
-```mermaid
-flowchart LR
-  Client -->|request or event| Pattern
-  Pattern -->|controlled effect| Downstream
-  Pattern -.->|signals / metrics| Ops[Ops observability]
-```
 
 ## Use when
 
@@ -65,7 +48,6 @@ flowchart LR
 |----------|-------------------|
 | Laravel / PHP | Multi-region deploy; Cosmos/global DB patterns carefully; read replicas — see `technologies/laravel/`, `technologies/php/` |
 | Node / JavaScript | Multi-region deploy; Cosmos/global DB patterns carefully; read replicas — see `technologies/javascript/`, `technologies/nextjs/` when SSR/BFF |
-| Cloud / edge | Managed queues, gateways, identity, and health probes before bespoke clusters |
 
 ## Relations
 
@@ -77,4 +59,3 @@ flowchart LR
 | Source | Checked |
 |--------|---------|
 | https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes | 2026-12-22 |
-| Microsoft Learn — Cloud design patterns catalog | 2026-11-28 |

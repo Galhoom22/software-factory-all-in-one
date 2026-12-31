@@ -1,6 +1,6 @@
 # SwiftUI — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Syntax lives in [`best-practices.md`](best-practices.md) and [`swiftui-27/`](swiftui-27/README.md). Cross-cutting rules live in factory homes below — **do not duplicate them**; apply them in SwiftUI form.
+Syntax lives in [`best-practices.md`](best-practices.md) and [`swiftui-27/`](swiftui-27/README.md). 
 
 ## 1. Clean Code (always on)
 

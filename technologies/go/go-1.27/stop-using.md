@@ -2,8 +2,6 @@
 
 Sources: [Go 1.27 release notes](https://go.dev/doc/go1.27), [Code Review Comments](https://go.dev/wiki/CodeReviewComments), [Effective Go](https://go.dev/doc/effective_go).
 
-**Rule for agents:** do not introduce the left column in new code.
-
 | Stop using | Use instead |
 |------------|-------------|
 | The `asynctimerchan` GODEBUG setting (removed permanently in 1.27) | Code that expects unbuffered, synchronous timer channels |

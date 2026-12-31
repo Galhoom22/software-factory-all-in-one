@@ -38,14 +38,6 @@ Coat check: drop the bag, get a ticket, pick up later.
 
 1. Sync until p95 forces otherwise
 
-## Platform-native first
-
-| Stack | Prefer first |
-|-------|----------------|
-| Laravel / PHP | Queues, cache, HTTP client, Sanctum/Socialite, health routes — see `technologies/laravel/` |
-| Node / Next | Platform queues, Redis, edge/CDN, Auth.js — see `technologies/javascript/`, `technologies/nextjs/` |
-| Cloud | Managed LB, CDN, DB multi-AZ, object storage before bespoke clusters |
-
 ## Relations
 
 - **Confused with:** communication (protocols) · latency-vs-throughput

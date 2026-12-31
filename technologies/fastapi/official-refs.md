@@ -20,4 +20,4 @@ Re-verify on [fastapi.tiangolo.com](https://fastapi.tiangolo.com/) when bumping.
 | Deployment concepts | https://fastapi.tiangolo.com/deployment/concepts/ | 2026-12-01 |
 
 **Pinned at check:** **0.170.8** (2026-12-30).  
-**Context7 library ID:** not yet verified — resolve on first use and record it here upstream.
+**Context7:** ID open.

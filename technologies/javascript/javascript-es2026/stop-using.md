@@ -2,8 +2,6 @@
 
 Sources: [Deprecated and obsolete features](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Deprecated_and_obsolete_features), [MDN reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference).
 
-**Rule for agents:** do not introduce the left column in new code. When touching old code, prefer migrating in the same change if cheap.
-
 ## Deprecated (do not write)
 
 | Stop using | Use instead |

@@ -1,6 +1,6 @@
 # UIKit — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Defaults live in [`best-practices.md`](best-practices.md) and [`uikit-ios/`](uikit-ios/README.md); Swift craft lives in [`swift/quality.md`](../swift/quality.md). Cross-cutting rules live in factory homes below — **do not duplicate them**.
+Defaults live in [`best-practices.md`](best-practices.md) and [`uikit-ios/`](uikit-ios/README.md); Swift craft lives in [`swift/quality.md`](../swift/quality.md). 
 
 ## 1. Clean Code (always on)
 

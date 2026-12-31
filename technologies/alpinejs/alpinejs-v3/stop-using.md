@@ -2,8 +2,6 @@
 
 Sources: [Installation](https://alpinejs.dev/essentials/installation), [Start Here](https://alpinejs.dev/start-here), [CSP](https://alpinejs.dev/advanced/csp).
 
-**Rule for agents:** do not introduce the left column in new code.
-
 ## Install / runtime
 
 | Stop using | Use instead |

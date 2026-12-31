@@ -13,8 +13,6 @@ Open only after [`07-judgment/architecture-patterns.md`](../../07-judgment/archi
 
 Every service reimplements cross-cutting edge features inconsistently.
 
-Forces typically include reliability under partial failure, operable complexity, cost of idle capacity, and security boundaries for untrusted clients or partners.
-
 ## Naive approach and why it fails
 
 - Copy TLS and auth into each service.
@@ -26,21 +24,6 @@ Gateway terminates TLS, applies shared filters; services focus on domain.
 ## Analogy
 
 Airport security and baggage screening happen once before every gate.
-
-## Structure
-
-| Participant | Role |
-|-------------|------|
-| Client / producer | Initiates work or reads |
-| Pattern components | See Mermaid — names vary by pattern |
-| Downstream dependency | Service, store, bus, or legacy system |
-
-```mermaid
-flowchart LR
-  Client -->|request or event| Pattern
-  Pattern -->|controlled effect| Downstream
-  Pattern -.->|signals / metrics| Ops[Ops observability]
-```
 
 ## Use when
 
@@ -64,7 +47,6 @@ flowchart LR
 |----------|-------------------|
 | Laravel / PHP | API gateways; ingress controllers; Laravel middleware at edge app — see `technologies/laravel/`, `technologies/php/` |
 | Node / JavaScript | API gateways; ingress controllers; Laravel middleware at edge app — see `technologies/javascript/`, `technologies/nextjs/` when SSR/BFF |
-| Cloud / edge | Managed queues, gateways, identity, and health probes before bespoke clusters |
 
 ## Relations
 
@@ -76,4 +58,3 @@ flowchart LR
 | Source | Checked |
 |--------|---------|
 | https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-offloading | 2026-11-28 |
-| Microsoft Learn — Cloud design patterns catalog | 2026-11-28 |

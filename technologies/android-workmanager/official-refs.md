@@ -14,4 +14,4 @@ Re-verify on [developer.android.com](https://developer.android.com/) when bumpin
 | Background processing guide (choose the right API) | https://developer.android.com/guide/background | 2026-12-05 |
 
 **Pinned at check:** WorkManager **2.12.0** (`androidx.work:work-runtime` / `work-testing`).  
-**Context7 library ID:** not yet verified — resolve on first use and record it here upstream.
+**Context7:** ID open.

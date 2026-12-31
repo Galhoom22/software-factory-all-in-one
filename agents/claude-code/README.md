@@ -13,8 +13,6 @@ Shared rules for every harness — the single rulebook, session habits and quali
 
 ## Official references
 
-Re-verify on the vendor site when bumping; prefer these over blogs.
-
 | Topic | Official URL | Checked |
 |-------|--------------|---------|
 | Claude Code docs | https://code.claude.com/docs/en/overview | 2026-12-04 |
@@ -28,7 +26,7 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 ## How to drive it
 
 - **Discovery pointer:** Root `CLAUDE.md` → `@docs/AGENT_START.md` + `@AGENTS.md`.
-- **Depth:** **full**. If thin: deepen from official docs before claiming high coverage %.
+- **Depth:** **full**.
 
 ## Use these
 
@@ -36,8 +34,6 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 - Prefer long-running harness habits: one feature / clean commit / progress outside chat.
 - Use Skills only when they map to factory judgment — do not vendor a second constitution.
 - **Review never stalls ([SF-44](../../DECISIONS.md#sf-44-review-never-stalls-failover-keeps-quality)):** when CodeRabbit is rate-limited or unavailable, run `/code-review:code-review` (or the next independent path) immediately — never idle-wait for the hourly window; fix blocking findings before merge.
-- **Finished branch cleanup ([SF-45](../../DECISIONS.md#sf-45-finished-branches-are-deleted-when-their-purpose-is-done)):** when a branch's purpose is fully done (PR merged/superseded + default-branch CI green), delete it immediately remote and local — only the default branch remains.
-- **Finished PR cleanup ([SF-46](../../DECISIONS.md#sf-46-finished-prs-close-and-the-repo-stays-clean)):** when a PR's purpose is fully done (merged or superseded), close finished work and delete its head branch — repo stays clean; always move forward.
 - **Automated PR review failover ([`07-judgment/review-failover.md`](../../07-judgment/review-failover.md)):** invoke the official plugin via its namespaced command `/code-review:code-review` (not bare `/code-review`, which triggers the built-in skill), enforce read-only `--permission-mode dontAsk` + `--disallowedTools` blocking edits/commits/pushes/merges, authenticate subscription CI runs with `CLAUDE_CODE_OAUTH_TOKEN` (`claude setup-token`) while keeping `ANTHROPIC_API_KEY` unset, and **never** pass `--bare` with OAuth (`--bare` ignores `CLAUDE_CODE_OAUTH_TOKEN` and local `/login` sessions).
 - **Machine defaults layer (optional, local):** keep a user-level craft home (rules + skills + MCP inventory) outside the repo, then sync into Claude’s user dirs (`~/.claude/rules/`, `~/.claude/skills/`, user-scope MCP). Project `AGENTS.md` stays the product constitution; machine defaults only supply cross-product craft (least-code bar, English replies, current-docs MCP). Never commit user MCP tokens or product-private paths into this kit.
 
@@ -56,25 +52,7 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 | Expecting Claude to see Cursor-only skills | Junction or pointer into `~/.claude/skills/` / project `.claude/skills/` |
 | Copying MCP bearer tokens into the kit | Keep tokens in user-scope config or env vars only |
 
-## Factory MCP (optional — SF-57)
-
-Point the harness at the kit MCP server so tools can route without dumping folders:
-
-```json
-{
-  "mcpServers": {
-    "software-factory": {
-      "command": "node",
-      "args": ["software-factory-all-in-one/mcp/server.mjs"]
-    }
-  }
-}
-```
-
-Use the path to the kit you have open (repository root or vendored folder). Tools: `factory_route_task`, `factory_get_guide`, `factory_check_gate`. Details: [`mcp/README.md`](../../mcp/README.md).
-
 ## Product vs pack
 
-- **Single rulebook:** product `AGENTS.md` (+ `docs/AGENT_START.md`) remains the only full constitution. This pack teaches **how to drive Claude Code** so it obeys that rulebook.
+- This pack teaches **how to drive Claude Code** so it obeys that rulebook.
 - Discovery pointer: Root `CLAUDE.md` → `@docs/AGENT_START.md` + `@AGENTS.md`.
-- Do not fork a second rulebook inside this pack.

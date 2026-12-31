@@ -1,13 +1,12 @@
 # Laravel for Rust — best practices (modern baseline)
 
-Defaults for agents writing a **Laravel for Rust** application. Every rule cites the official page it came from (checked 2026-12-11). Rust language craft stays in [`rust/`](../rust/README.md); version notes live in [`laravel-rust-0.x/`](laravel-rust-0.x/README.md).
+Defaults for agents writing a **Laravel for Rust** application. Rules cite their official page, read on 2026-12-11. What both compiled editions share stands once, in [`laravel-go/`](../laravel-go/best-practices.md), and is linked from here. Rust language craft stays in [`rust/`](../rust/README.md); version notes live in [`laravel-rust-0.x/`](laravel-rust-0.x/README.md).
 
 ## 1. Install and project ([Installation](https://laravel.com/rust/docs/installation))
 
 - Requirements: **Rust 1.99 or later** through rustup, the Node.js **LTS** release for the frontend, and Git. PostgreSQL is the default database; SQLite and MySQL are chosen by swapping the database feature on `laravel-rust` in `Cargo.toml`.
 - Install the Laravel CLI with the official script, then `laravel new example-app` (pass `--rust` to skip the language prompt). If `laravel --version` does not start with `Laravel CLI`, an older `laravel` (Herd or the Composer installer) is earlier on `PATH`.
-- The starter stack is Inertia, React, TypeScript, Tailwind and Vite Plus. The library is always named `app`, so imports start with `app::`.
-- Day to day: `laravel migrate`, then `laravel dev` (app, queue worker and Vite together); `laravel route:list` shows routes.
+- Starter stack and daily commands: the same as in the [Go edition § 1](../laravel-go/best-practices.md#1-install-and-project). The library is always named `app`, so imports start with `app::`.
 
 ## 2. Configuration ([Configuration](https://laravel.com/rust/docs/configuration))
 
@@ -40,7 +39,7 @@ Defaults for agents writing a **Laravel for Rust** application. Every rule cites
 
 ## 6. Middleware and HTTP security ([Middleware](https://laravel.com/rust/docs/middleware))
 
-- Order: global, then the `web` or `api` group, then route groups (outer to inner), then route middleware. Global middleware runs before routing and cannot see the session or user ([Request lifecycle](https://laravel.com/rust/docs/lifecycle)).
+- The order of middleware is that of the [Go edition § 6](../laravel-go/best-practices.md#6-middleware-and-http-security-middleware). Global middleware runs before routing and cannot see the session or user ([Request lifecycle](https://laravel.com/rust/docs/lifecycle)).
 - `without_middleware` never removes global middleware; use `middleware.replace(…)` or `.remove::<T>()`.
 - In production only `APP_URL`'s host and its subdomains are answered; `middleware.trust_hosts([...])` replaces that list.
 - Behind a load balancer, `middleware.trust_proxies([...])` with its network.
@@ -50,12 +49,12 @@ Defaults for agents writing a **Laravel for Rust** application. Every rule cites
 ## 7. Database, models and encryption
 
 - `db::query!("… WHERE id = {id}")` binds variables, blocking SQL injection, but **does not check the SQL against the schema** — misspelled columns fail at runtime ([Database](https://laravel.com/rust/docs/database)).
-- Since v0.5.0 a query outside a transaction, writes included, is run once more after a lost connection, so one write can land twice. Give every order, payment or similar row a unique reference with a unique index; when the second try hits that index, read the row with the reference, because the first try was saved. An index does not protect a change to an existing row, such as adding 10 to a balance: put it in a transaction, which the framework does not repeat, together with an insert of the operation's own unique reference and its result. Only when that insert fails on that unique index was the change already made: return the stored result, and pass on every other error. A cursor is not repeated: handle its error yourself. ([upgrade notes](https://github.com/laravel/rust-framework/blob/v0.5.0/docs/upgrade.md), checked 2026-12-25).
+- A query outside a transaction is run again after a lost connection, so one write can land twice. The Go edition [§ 7](../laravel-go/best-practices.md#7-database-models-and-encryption) has the remedy, and it holds here. A cursor is not repeated: handle its error yourself. ([upgrade notes](https://github.com/laravel/rust-framework/blob/v0.5.0/docs/upgrade.md), checked 2026-12-25).
 - An empty `{...list}` spread is an error: check for empty input first (same page).
 - Changing `DB_TIME_PRECISION` after migrations needs a new migration with `.precision(n).change()` (same page).
 - A column named like a generated model method (`query`, `find`, `create`, `update`, `delete`) needs `#[column("…")]` on a renamed field ([Models](https://laravel.com/rust/docs/models)).
 - `Encrypted<T>` fields need `#[serde(skip)]` and a `text` column. Databases cannot filter by an encrypted value, so store a one-way hash in a separate indexed column and query that ([Encryption](https://laravel.com/rust/docs/encryption)) — for a guessable value (a phone number, an ID number), choose the hash scheme in the threat model — [`data-protection.md`](../../07-judgment/data-protection.md).
-- Set `APP_CIPHER` before generating `APP_KEY`: changing it later makes existing ciphertext unreadable even with old keys. A key listed in `APP_PREVIOUS_KEYS` is still accepted, and changing `APP_KEY` without listing the old one logs everyone out (same page). A listed old key therefore keeps old cookies valid: use it for planned rotations only, never for a compromised key, and roll it out across instances in two phases — [`session-secret-rotation.md`](../../07-judgment/session-secret-rotation.md) rule 11.
+- Set `APP_CIPHER` before generating `APP_KEY`: changing it later makes existing ciphertext unreadable even with old keys. A key listed in `APP_PREVIOUS_KEYS` is still accepted, and changing `APP_KEY` without listing the old one logs everyone out (same page). Rotate it as the Go edition [§ 7](../laravel-go/best-practices.md#7-database-models-and-encryption) says, in two phases.
 
 ## 8. Testing ([Testing](https://laravel.com/rust/docs/testing))
 
@@ -67,12 +66,12 @@ Defaults for agents writing a **Laravel for Rust** application. Every rule cites
 ## 9. Deployment ([Deployment](https://laravel.com/rust/docs/deployment))
 
 - Always deploy release builds: `cargo build --release`, then `npm run build` (with server-side rendering: `npm run build:ssr`, `INERTIA_SSR=true`, and `node bootstrap/ssr/app.js` running alongside the app — [Installation](https://laravel.com/rust/docs/installation)). Ship `public/` (with `public/build/`), `resources/views/`, `storage/` and, with SSR, `bootstrap/ssr/` next to the binary; start from that directory or set `APP_BASE_PATH` in the process environment.
-- Minimum production environment: `APP_ENV=production`, `APP_DEBUG=false`, a **production-only** `APP_KEY`, `APP_URL`, `DATABASE_URL`.
+- The minimum production environment is in the Go edition [§ 9](../laravel-go/best-practices.md#9-deployment-deployment).
 - Run `migrate --force` on each deploy from one server only, before the new version starts serving requests ([Deployment](https://laravel.com/rust/docs/deployment)); restart queue workers on every deploy.
 - Keep `SERVER_SHUTDOWN_TIMEOUT` below the kill grace period and `SERVER_IDLE_TIMEOUT` above the proxy's upstream timeout. The health route `/up` answers `200`.
 
 ## 10. Upgrading ([Upgrading](https://laravel.com/rust/docs/upgrading))
 
-- Every published release ships version-matched documentation inside the crate, including `docs/upgrade.md`; new apps carry an `upgrading-laravel-rust` skill under `.agents/skills/`. Read the notes of the version you are moving to.
+- Every published release ships version-matched documentation inside the crate, including `docs/upgrade.md`; new apps carry an `upgrading-laravel-rust` skill under `.agents/skills/`.
 - Procedure: note the resolved `laravel-rust` version, check crates.io, set the new exact `=` version in `Cargo.toml` (keeping its Cargo features — [Specifying dependencies](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html)), run `cargo update -p laravel-rust`, then apply **every version section of `docs/upgrade.md` newer than the starting version, oldest first**.
 - Finish with `cargo fmt`, `cargo clippy --all-targets`, `cargo test` and `cargo run -- route:list` before the upgrade is merged.

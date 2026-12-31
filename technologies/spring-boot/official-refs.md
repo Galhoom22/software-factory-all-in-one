@@ -14,4 +14,4 @@ Re-verify on [docs.spring.io](https://docs.spring.io/spring-boot/) when bumping.
 | Testing Spring Boot applications | https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html | 2026-12-01 |
 
 **Pinned at check:** **4.2.1** (current GA, 2026-12-22).  
-**Context7 library ID:** not yet verified — resolve on first use and record it here upstream.
+**Context7:** ID open.

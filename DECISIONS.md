@@ -72,6 +72,7 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 | SF-62 | Ideas come in, expression stays original, and a gate proves it | Accepted |
 | SF-63 | Existing code is evidence, not authority, and an audit never fixes | Accepted |
 | SF-64 | Routing is measured in the words people use, and a weak match says so | Accepted |
+| SF-83 | Nothing stands twice, nothing leaves unseen, and two gates hold it | Accepted |
 | SF-82 | Money is designed by shape, priced by evidence, and attacked on paper first | Accepted |
 | SF-81 | A document changes with what it describes, and a gate proves it | Accepted |
 | SF-80 | A product is allowed to resemble another, never to copy it, and a gate keeps the papers | Accepted |
@@ -499,6 +500,16 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** Ship a zero-dependency stdio MCP server at `mcp/server.mjs` with tools `factory_route_task`, `factory_get_guide` and `factory_check_gate`. Config snippets live in harness packs. The server is optional; `ARCHITECTURE.md` remains the text router when MCP is off.
 - **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
 - **Related:** SF-03, SF-27, SF-56, SF-58.
+
+### SF-83 Nothing stands twice, nothing leaves unseen, and two gates hold it
+
+- **Date:** 2026-12-31
+- **Status:** Accepted; gives SF-42 and the rule "one home per fact" their gates
+- **Context:** Both rules rested on the care of whoever wrote. A first measurement found 292 sentences that stood in two documents or more, with 1,031 copies. 39 of the 44 architecture packs held the same "Structure" section, which said nothing about the pattern. Four technologies kept the folder of the previous version as a near copy of the new one, so a correction reached only one of the two. Nobody had seen it, because each document reads well alone.
+- **Decision:** `check-duplicates.mjs` fails when a sentence or table row of nine words or more stands in two documents, also with a word changed. With `--new` it compares a draft or a whole source folder with the kit before anything is written. `check-ratchet.mjs` compares the kit with the branch it came from and fails when a file, a heading, a checklist line or a source is gone and the changelog does not say why. The folder of a previous version holds only what differs.
+- **Rejected:** a list of allowed repetitions (it grows, and nobody reads it) and a gate on similar meaning (a word count cannot judge it: `--new` shows the closest passages and the author decides).
+- **Consequences:** ✅ Every addition meets the whole kit first, whoever adds it. ❌ A shared rule is one link away instead of on the page; a pack has to say so where it matters.
+- **Related:** SF-11, SF-42, SF-62.
 
 ### SF-82 Money is designed by shape, priced by evidence, and attacked on paper first
 

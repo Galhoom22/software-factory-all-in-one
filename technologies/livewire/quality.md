@@ -1,7 +1,5 @@
 # Livewire — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar.
-
 ## 1. Clean Code in Livewire shape
 
 | Rule | In Livewire terms |

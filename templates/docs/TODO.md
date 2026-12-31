@@ -36,7 +36,8 @@ Inside a part the steps are done in their order; a step that has to wait is mark
 1. ⬜ Structured requirements for {{PRODUCT}}, with every blocking question answered — read: `software-factory-all-in-one/01-STEPS.md`
 2. ⬜ The business domain, its rules and its usual mistakes, written into the requirements — read: `software-factory-all-in-one/07-judgment/business-domains.md`
 3. ⬜ BRD and PRD: every feature with its acceptance criteria — read: `software-factory-all-in-one/01-STEPS.md`
-4. ⬜ This list completed with every feature and actor — read: `docs/PRD.md`, `docs/DELIVERY.md`
+4. ⬜ The rivals and what their users complain about, the one reason to choose this product, and a price that carries itself — read: `software-factory-all-in-one/07-judgment/competitor-recon.md`, `software-factory-all-in-one/07-judgment/pricing.md`
+5. ⬜ This list completed with every feature and actor — read: `docs/PRD.md`, `docs/DELIVERY.md`
 
 ## 2. Law and markets
 
@@ -74,11 +75,16 @@ Inside a part the steps are done in their order; a step that has to wait is mark
 1. ⬜ The production foundations: secrets, backups that were restored once, monitoring, rollback — read: `software-factory-all-in-one/09-CI-CD.md`
 2. ⬜ The product holds its expected peak, and a slow or failing service around it breaks nothing — read: `software-factory-all-in-one/07-judgment/system-design.md`, `docs/SRS.md`
 3. ⬜ Public pages can be found, and the legal pages are online — read: `docs/SEO.md`, `docs/COMPLIANCE.md`
-4. ⬜ Nothing in the product belongs to somebody else: `check-ownership.mjs --launch` is green in every code repository, and the look was compared with the nearest rival — read: `software-factory-all-in-one/07-judgment/ownership.md`
-5. ⬜ The pre-launch checklists of security and compliance are complete — read: `docs/SECURITY.md`, `docs/COMPLIANCE.md`
-6. ⬜ Production release, approved by the owner — read: `software-factory-all-in-one/02-DELIVERY.md`
+4. ⬜ The pictures: share cards, icon, store screenshots, each looked at in its place — read: `software-factory-all-in-one/07-judgment/product-images.md`
+5. ⬜ The film that shows the product at work, watched frame by frame — read: `software-factory-all-in-one/07-judgment/product-video.md`
+6. ⬜ The launch plan: the first users by name, the places with date and owner, what is measured — read: `software-factory-all-in-one/company/growth-marketer/playbook.md`
+7. ⬜ A person answers users from the first day, and the hardest questions have written answers — read: `software-factory-all-in-one/company/customer-success/README.md`
+8. ⬜ Nothing in the product belongs to somebody else: `check-ownership.mjs --launch` is green in every code repository, and the look was compared with the nearest rival — read: `software-factory-all-in-one/07-judgment/ownership.md`
+9. ⬜ The pre-launch checklists of security and compliance are complete — read: `docs/SECURITY.md`, `docs/COMPLIANCE.md`
+10. ⬜ Production release, approved by the owner — read: `software-factory-all-in-one/02-DELIVERY.md`
 
 ## 7. After launch
 
 1. ⬜ The live product checked as a user, with a dated record — read: `software-factory-all-in-one/02-DELIVERY.md`
-2. ⬜ The first measurement of the success metrics, compared with the goal — read: `docs/BRD.md`
+2. ⬜ The launch carried out place by place, every comment answered, the best place repeated — read: `software-factory-all-in-one/company/growth-marketer/playbook.md`
+3. ⬜ The first measurement of the success metrics, compared with the goal — read: `docs/BRD.md`

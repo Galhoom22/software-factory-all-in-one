@@ -71,7 +71,7 @@ Before claiming an implementation slice Done:
 A skill is paid for on every run (tokens and attention). Hold what the model cannot work out itself — little else. Absorbs craft from [BMad Method — Write a Good Skill](https://docs.bmad-method.org/) (checked 2026-12-05); do not vendor their Toolsmith installer.
 
 1. **Write the outcome, not a rigid script.** State stance, outcome, consumer (who acts without having been in the chat), bar, and non-inferables (conventions, wiring, rules with consequences). Let the model find the path.
-2. **Cut what a capable model already knows.** A line stays only if you can name the wrong action it prevents.
+2. **Every line earns its place,** by the test for all standing instructions: [`lean-agent-instructions.md`](lean-agent-instructions.md) § Adopt.
 3. **Keep the reason.** A rule with its why generalizes; bare MUST/NEVER gets applied literally. Prefer positive form over stacked prohibitions.
 4. **Description is the trigger.** Short third-person summary + `Use when the user says …` with real phrases; no procedure in the description. `Not for …` only when a sibling skill is stolen.
 5. **Load only what a run needs.** Keep `SKILL.md` lean; put branch-only rules in one-level-deep references loaded at the branch. Measure load per run, not folder size.

@@ -2,7 +2,7 @@
   "version": 1,
   "generated_by": "scripts/build-manifest.mjs",
   "decision": "SF-58",
-  "entry_count": 282,
+  "entry_count": 285,
   "routes": {
     "plan": [
       {
@@ -116,9 +116,10 @@
         "factory",
         "00"
       ],
-      "token_estimate": 2861,
+      "token_estimate": 2804,
       "dependencies": [
         "EXCELLENCE.md",
+        "README.md",
         "02-DELIVERY.md",
         "ARCHITECTURE.md",
         "mcp/README.md",
@@ -308,7 +309,7 @@
         "implementation",
         "04"
       ],
-      "token_estimate": 6894,
+      "token_estimate": 6793,
       "dependencies": [
         "02-DELIVERY.md",
         "08-IMPLEMENTATION-DAY.md",
@@ -329,11 +330,7 @@
         "07-judgment/ai-system-design.md",
         "07-judgment/payments.md",
         "07-judgment/payment-gateways.md",
-        "07-judgment/booking.md",
-        "07-judgment/system-design.md",
-        "system-design/README.md",
-        "07-judgment/languages.md",
-        "languages/README.md"
+        "07-judgment/booking.md"
       ],
       "asked_as": [
         "definition of done",
@@ -482,7 +479,7 @@
         "reviewing",
         "skill"
       ],
-      "token_estimate": 3005,
+      "token_estimate": 3014,
       "dependencies": [
         "07-judgment/ci-hardening.md",
         "07-judgment/threat-modeling.md",
@@ -617,15 +614,15 @@
         "packs",
         "http"
       ],
-      "token_estimate": 3271,
+      "token_estimate": 3269,
       "dependencies": [
+        "07-judgment/api-design.md",
         "templates/docs/api-clients/apidog/README.md",
         "templates/docs/api-clients/insomnia/README.md",
         "templates/docs/api-clients/README.md",
         "templates/implementation/scripts/generate-api-clients.mjs",
         "templates/implementation/scripts/check-api-clients.mjs",
         "templates/implementation/github-actions/backend-ci.yml",
-        "07-judgment/api-design.md",
         "07-judgment/api-readiness.md",
         "07-judgment/verification-engineering.md",
         "07-judgment/cross-surface-compatibility.md",
@@ -726,7 +723,7 @@
         "cloud",
         "pattern"
       ],
-      "token_estimate": 3220,
+      "token_estimate": 2997,
       "dependencies": [
         "architecture-patterns/README.md",
         "01-STEPS.md",
@@ -735,6 +732,7 @@
         "07-judgment/enterprise-system-design.md",
         "07-judgment/integration-engineering.md",
         "07-judgment/incident-response.md",
+        "07-judgment/sad-adr.md",
         "06-LESSONS.md"
       ],
       "asked_as": [
@@ -1576,11 +1574,12 @@
         "abstraction",
         "pattern"
       ],
-      "token_estimate": 3482,
+      "token_estimate": 3183,
       "dependencies": [
         "design-patterns/README.md",
         "07-judgment/architecture-patterns.md",
         "01-STEPS.md",
+        "07-judgment/sad-adr.md",
         "08-IMPLEMENTATION-DAY.md",
         "06-LESSONS.md"
       ]
@@ -1663,7 +1662,7 @@
         "bloat",
         "claims"
       ],
-      "token_estimate": 2432,
+      "token_estimate": 2311,
       "dependencies": [
         "07-judgment/code-quality.md",
         "07-judgment/human-code-review.md",
@@ -2100,7 +2099,7 @@
         "harvesting",
         "caveats"
       ],
-      "token_estimate": 1413,
+      "token_estimate": 1440,
       "dependencies": [
         "DECISIONS.md",
         "templates/scripts/check-current.mjs",
@@ -2171,7 +2170,7 @@
         "decisions",
         "user"
       ],
-      "token_estimate": 3018,
+      "token_estimate": 3019,
       "dependencies": [
         "markets/README.md",
         "01-STEPS.md",
@@ -2561,6 +2560,124 @@
       ]
     },
     {
+      "path": "07-judgment/product-images.md",
+      "category": "judgment",
+      "slug": "product-images",
+      "title": "Judgment — pictures for a product",
+      "triggers": [
+        "product-images",
+        "pictures",
+        "product",
+        "show",
+        "sell",
+        "page",
+        "hero",
+        "share",
+        "card",
+        "store",
+        "screenshots",
+        "photos",
+        "made"
+      ],
+      "token_estimate": 1696,
+      "dependencies": [
+        "07-judgment/creative-direction.md",
+        "07-judgment/explanatory-figures.md",
+        "07-judgment/product-video.md",
+        "technologies/pwa/README.md",
+        "07-judgment/ownership.md"
+      ],
+      "asked_as": [
+        "screenshot",
+        "og image",
+        "og:image",
+        "share card",
+        "share image",
+        "link preview",
+        "preview card",
+        "hero image",
+        "app icon",
+        "favicon",
+        "product photo",
+        "product image",
+        "product picture",
+        "stock photo",
+        "alt text",
+        "feature graphic",
+        "a picture of",
+        "a picture for",
+        "an image for",
+        "image for our",
+        "images for",
+        "pictures for",
+        "generate an image",
+        "generate a picture",
+        "ai image",
+        "social image"
+      ]
+    },
+    {
+      "path": "07-judgment/product-video.md",
+      "category": "judgment",
+      "slug": "product-video",
+      "title": "Judgment — a video for a product",
+      "triggers": [
+        "product-video",
+        "video",
+        "product",
+        "film",
+        "launch",
+        "demo",
+        "tutorial",
+        "store",
+        "preview",
+        "social",
+        "clip",
+        "renders",
+        "videos"
+      ],
+      "token_estimate": 2973,
+      "dependencies": [
+        "07-judgment/product-images.md",
+        "07-judgment/explanatory-figures.md",
+        "07-judgment/creative-direction.md",
+        "technologies/remotion/README.md",
+        "07-judgment/packages.md",
+        "07-judgment/languages.md",
+        "languages/arabic/README.md",
+        "07-judgment/ownership.md"
+      ],
+      "asked_as": [
+        "a video",
+        "the video",
+        "our video",
+        "promo video",
+        "demo video",
+        "launch video",
+        "explainer video",
+        "product video",
+        "marketing video",
+        "video for",
+        "video of",
+        "trailer",
+        "teaser",
+        "app preview",
+        "screen recording",
+        "record a demo",
+        "short film",
+        "reel",
+        "tiktok",
+        "youtube",
+        "voiceover",
+        "voice-over",
+        "subtitles",
+        "captions",
+        "render videos",
+        "edit the video",
+        "animated clip"
+      ]
+    },
+    {
       "path": "07-judgment/README.md",
       "category": "judgment",
       "slug": "router",
@@ -2573,7 +2690,7 @@
         "router",
         "trigger"
       ],
-      "token_estimate": 4298,
+      "token_estimate": 4405,
       "dependencies": [
         "07-judgment/verification-engineering.md",
         "07-judgment/context-window.md",
@@ -2755,12 +2872,13 @@
         "lasting",
         "decision"
       ],
-      "token_estimate": 1422,
+      "token_estimate": 1784,
       "dependencies": [
         "07-judgment/enterprise-system-design.md",
-        "08-IMPLEMENTATION-DAY.md",
+        "07-judgment/design-patterns.md",
         "07-judgment/architecture-patterns.md",
-        "07-judgment/system-design.md"
+        "07-judgment/system-design.md",
+        "08-IMPLEMENTATION-DAY.md"
       ],
       "asked_as": [
         "adr",
@@ -2982,7 +3100,7 @@
         "leave",
         "later"
       ],
-      "token_estimate": 2869,
+      "token_estimate": 2714,
       "dependencies": [
         "system-design/README.md",
         "01-STEPS.md",
@@ -2991,6 +3109,7 @@
         "07-judgment/design-patterns.md",
         "07-judgment/enterprise-system-design.md",
         "07-judgment/sad-adr.md",
+        "07-judgment/research-and-decide.md",
         "06-LESSONS.md"
       ],
       "asked_as": [
@@ -3316,7 +3435,7 @@
       "triggers": [
         "chatgpt"
       ],
-      "token_estimate": 508,
+      "token_estimate": 436,
       "dependencies": [
         "agents/README.md"
       ]
@@ -3329,12 +3448,11 @@
       "triggers": [
         "claude"
       ],
-      "token_estimate": 1289,
+      "token_estimate": 963,
       "dependencies": [
         "agents/README.md",
         "DECISIONS.md",
-        "07-judgment/review-failover.md",
-        "mcp/README.md"
+        "07-judgment/review-failover.md"
       ],
       "asked_as": [
         "claude code"
@@ -3348,7 +3466,7 @@
       "triggers": [
         "codebuddy"
       ],
-      "token_estimate": 426,
+      "token_estimate": 354,
       "dependencies": [
         "agents/README.md"
       ],
@@ -3365,11 +3483,9 @@
         "cursor",
         "grok"
       ],
-      "token_estimate": 1229,
+      "token_estimate": 830,
       "dependencies": [
-        "agents/README.md",
-        "DECISIONS.md",
-        "mcp/README.md"
+        "agents/README.md"
       ],
       "asked_as": [
         "grok build",
@@ -3389,7 +3505,7 @@
       "triggers": [
         "deepseek"
       ],
-      "token_estimate": 609,
+      "token_estimate": 537,
       "dependencies": [
         "agents/README.md"
       ]
@@ -3402,7 +3518,7 @@
       "triggers": [
         "gemini"
       ],
-      "token_estimate": 635,
+      "token_estimate": 563,
       "dependencies": [
         "agents/README.md",
         "agents/google-antigravity/README.md"
@@ -3420,7 +3536,7 @@
         "github",
         "copilot"
       ],
-      "token_estimate": 515,
+      "token_estimate": 443,
       "dependencies": [
         "agents/README.md"
       ],
@@ -3437,7 +3553,7 @@
         "google",
         "antigravity"
       ],
-      "token_estimate": 1395,
+      "token_estimate": 1339,
       "dependencies": [
         "agents/README.md"
       ],
@@ -3454,11 +3570,9 @@
         "openai",
         "codex"
       ],
-      "token_estimate": 1071,
+      "token_estimate": 659,
       "dependencies": [
-        "agents/README.md",
-        "DECISIONS.md",
-        "mcp/README.md"
+        "agents/README.md"
       ],
       "asked_as": [
         "codex"
@@ -3472,7 +3586,7 @@
       "triggers": [
         "opencode"
       ],
-      "token_estimate": 1574,
+      "token_estimate": 1518,
       "dependencies": [
         "agents/README.md"
       ],
@@ -3490,7 +3604,7 @@
         "lingma",
         "qoder"
       ],
-      "token_estimate": 1137,
+      "token_estimate": 1082,
       "dependencies": [
         "agents/README.md"
       ],
@@ -3506,7 +3620,7 @@
       "triggers": [
         "trae"
       ],
-      "token_estimate": 987,
+      "token_estimate": 931,
       "dependencies": [
         "agents/README.md"
       ],
@@ -3523,7 +3637,7 @@
         "windsurf",
         "devin"
       ],
-      "token_estimate": 571,
+      "token_estimate": 498,
       "dependencies": [
         "agents/README.md"
       ],
@@ -3540,7 +3654,7 @@
       "triggers": [
         "ambassador"
       ],
-      "token_estimate": 724,
+      "token_estimate": 541,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3556,7 +3670,7 @@
         "corruption",
         "layer"
       ],
-      "token_estimate": 709,
+      "token_estimate": 527,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3572,7 +3686,7 @@
         "request",
         "reply"
       ],
-      "token_estimate": 708,
+      "token_estimate": 525,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3587,7 +3701,7 @@
         "backends",
         "frontends"
       ],
-      "token_estimate": 715,
+      "token_estimate": 533,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3601,7 +3715,7 @@
       "triggers": [
         "bulkhead"
       ],
-      "token_estimate": 699,
+      "token_estimate": 516,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3616,7 +3730,7 @@
         "cache",
         "aside"
       ],
-      "token_estimate": 687,
+      "token_estimate": 504,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3630,7 +3744,7 @@
       "triggers": [
         "choreography"
       ],
-      "token_estimate": 714,
+      "token_estimate": 531,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3645,7 +3759,7 @@
         "circuit",
         "breaker"
       ],
-      "token_estimate": 876,
+      "token_estimate": 836,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3660,7 +3774,7 @@
         "claim",
         "check"
       ],
-      "token_estimate": 676,
+      "token_estimate": 493,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3675,7 +3789,7 @@
         "compensating",
         "transaction"
       ],
-      "token_estimate": 692,
+      "token_estimate": 509,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3690,7 +3804,7 @@
         "competing",
         "consumers"
       ],
-      "token_estimate": 679,
+      "token_estimate": 496,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3706,7 +3820,7 @@
         "resource",
         "consolidation"
       ],
-      "token_estimate": 691,
+      "token_estimate": 508,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3720,7 +3834,7 @@
       "triggers": [
         "cqrs"
       ],
-      "token_estimate": 799,
+      "token_estimate": 759,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3735,7 +3849,7 @@
         "deployment",
         "stamps"
       ],
-      "token_estimate": 686,
+      "token_estimate": 503,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3750,7 +3864,7 @@
         "event",
         "sourcing"
       ],
-      "token_estimate": 680,
+      "token_estimate": 497,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3766,7 +3880,7 @@
         "configuration",
         "store"
       ],
-      "token_estimate": 668,
+      "token_estimate": 485,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3781,7 +3895,7 @@
         "federated",
         "identity"
       ],
-      "token_estimate": 660,
+      "token_estimate": 478,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3795,7 +3909,7 @@
       "triggers": [
         "gatekeeper"
       ],
-      "token_estimate": 651,
+      "token_estimate": 468,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3810,7 +3924,7 @@
         "gateway",
         "aggregation"
       ],
-      "token_estimate": 647,
+      "token_estimate": 464,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3825,7 +3939,7 @@
         "gateway",
         "offloading"
       ],
-      "token_estimate": 653,
+      "token_estimate": 470,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3840,7 +3954,7 @@
         "gateway",
         "routing"
       ],
-      "token_estimate": 642,
+      "token_estimate": 459,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3854,7 +3968,7 @@
       "triggers": [
         "geode"
       ],
-      "token_estimate": 661,
+      "token_estimate": 478,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3870,7 +3984,7 @@
         "endpoint",
         "monitoring"
       ],
-      "token_estimate": 677,
+      "token_estimate": 494,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3885,7 +3999,7 @@
         "idempotent",
         "consumer"
       ],
-      "token_estimate": 634,
+      "token_estimate": 451,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3900,7 +4014,7 @@
         "index",
         "table"
       ],
-      "token_estimate": 646,
+      "token_estimate": 463,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3915,7 +4029,7 @@
         "leader",
         "election"
       ],
-      "token_estimate": 630,
+      "token_estimate": 447,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3930,7 +4044,7 @@
         "materialized",
         "view"
       ],
-      "token_estimate": 644,
+      "token_estimate": 461,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3945,7 +4059,7 @@
         "messaging",
         "bridge"
       ],
-      "token_estimate": 639,
+      "token_estimate": 456,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3960,7 +4074,7 @@
         "pipes",
         "filters"
       ],
-      "token_estimate": 636,
+      "token_estimate": 453,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3975,7 +4089,7 @@
         "priority",
         "queue"
       ],
-      "token_estimate": 614,
+      "token_estimate": 431,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -3990,7 +4104,7 @@
         "publisher",
         "subscriber"
       ],
-      "token_estimate": 658,
+      "token_estimate": 476,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -4004,7 +4118,7 @@
       "triggers": [
         "quarantine"
       ],
-      "token_estimate": 635,
+      "token_estimate": 453,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -4021,7 +4135,7 @@
         "load",
         "leveling"
       ],
-      "token_estimate": 738,
+      "token_estimate": 697,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -4036,7 +4150,7 @@
         "rate",
         "limiting"
       ],
-      "token_estimate": 632,
+      "token_estimate": 449,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -4050,7 +4164,7 @@
       "triggers": [
         "retry"
       ],
-      "token_estimate": 635,
+      "token_estimate": 452,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -4064,7 +4178,7 @@
       "triggers": [
         "saga"
       ],
-      "token_estimate": 882,
+      "token_estimate": 842,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -4079,7 +4193,7 @@
         "scheduler",
         "supervisor"
       ],
-      "token_estimate": 646,
+      "token_estimate": 463,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -4094,7 +4208,7 @@
         "sequential",
         "convoy"
       ],
-      "token_estimate": 628,
+      "token_estimate": 446,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -4108,7 +4222,7 @@
       "triggers": [
         "sharding"
       ],
-      "token_estimate": 624,
+      "token_estimate": 441,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -4122,7 +4236,7 @@
       "triggers": [
         "sidecar"
       ],
-      "token_estimate": 627,
+      "token_estimate": 444,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -4138,7 +4252,7 @@
         "content",
         "hosting"
       ],
-      "token_estimate": 601,
+      "token_estimate": 419,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -4153,7 +4267,7 @@
         "strangler",
         "fig"
       ],
-      "token_estimate": 763,
+      "token_estimate": 723,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -4167,7 +4281,7 @@
       "triggers": [
         "throttling"
       ],
-      "token_estimate": 634,
+      "token_estimate": 451,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -4182,7 +4296,7 @@
         "valet",
         "key"
       ],
-      "token_estimate": 641,
+      "token_estimate": 458,
       "dependencies": [
         "07-judgment/architecture-patterns.md",
         "architecture-patterns/README.md"
@@ -4203,7 +4317,7 @@
         "load-on-demand",
         "budget"
       ],
-      "token_estimate": 6994,
+      "token_estimate": 6976,
       "dependencies": [
         "scripts/seed.mjs",
         "07-judgment/README.md",
@@ -4234,6 +4348,8 @@
         "09-CI-CD.md",
         "06-LESSONS.md",
         "07-judgment/creative-direction.md",
+        "07-judgment/product-images.md",
+        "07-judgment/product-video.md",
         "07-judgment/seo-geo.md",
         "07-judgment/research-and-decide.md",
         "07-judgment/competitor-recon.md",
@@ -4242,9 +4358,7 @@
         "07-judgment/payment-gateways.md",
         "07-judgment/booking.md",
         "07-judgment/integration-engineering.md",
-        "07-judgment/ai-engineering.md",
-        "07-judgment/enterprise-system-design.md",
-        "EXCELLENCE.md"
+        "07-judgment/ai-engineering.md"
       ]
     },
     {
@@ -5004,19 +5118,35 @@
         "product",
         "marketer"
       ],
-      "token_estimate": 783,
+      "token_estimate": 813,
       "dependencies": [
         "company/growth-marketer/playbook.md",
         "07-judgment/seo-geo.md",
         "07-judgment/competitor-recon.md",
         "07-judgment/compliance-ethics-risk.md",
         "07-judgment/pricing.md",
+        "07-judgment/product-images.md",
+        "07-judgment/product-video.md",
         "templates/docs/SEO.md",
         "templates/docs/frontend/SEO.md",
         "templates/docs/competitor-recon.md"
       ],
       "asked_as": [
         "marketing",
+        "first users",
+        "first customers",
+        "get users",
+        "find users",
+        "find customers",
+        "get customers",
+        "launch plan",
+        "launch the product",
+        "launch on",
+        "product hunt",
+        "show hn",
+        "promote",
+        "nobody knows",
+        "go to market",
         "analytics",
         "a/b test",
         "newsletter",
@@ -5154,7 +5284,7 @@
       "triggers": [
         "designer"
       ],
-      "token_estimate": 859,
+      "token_estimate": 899,
       "dependencies": [
         "company/ux-ui-designer/playbook.md",
         "03-PROTOTYPE.md",
@@ -5163,6 +5293,8 @@
         "07-judgment/competitor-recon.md",
         "07-judgment/seo-geo.md",
         "07-judgment/explanatory-figures.md",
+        "07-judgment/product-images.md",
+        "07-judgment/product-video.md",
         "templates/project-ui"
       ],
       "asked_as": [
@@ -5663,11 +5795,12 @@
         "wordpress",
         "shopify"
       ],
-      "token_estimate": 3555,
+      "token_estimate": 3554,
       "dependencies": [
         "07-judgment/freelance.md",
         "technologies/wordpress/README.md",
         "technologies/shopify-themes/README.md",
+        "technologies/shopify-themes/quality.md",
         "technologies/README.md",
         "07-judgment/languages.md",
         "languages/README.md",
@@ -5812,11 +5945,10 @@
         "modern",
         "standard"
       ],
-      "token_estimate": 3191,
+      "token_estimate": 3272,
       "dependencies": [
         "07-judgment/languages.md",
         "07-judgment/agent-skills.md",
-        "technologies/README.md",
         "07-judgment/packages.md",
         "07-judgment/ai-engineering.md"
       ],
@@ -5838,10 +5970,9 @@
       "triggers": [
         "english"
       ],
-      "token_estimate": 1010,
+      "token_estimate": 851,
       "dependencies": [
-        "07-judgment/languages.md",
-        "technologies/README.md"
+        "07-judgment/languages.md"
       ],
       "asked_as": [
         "support english",
@@ -5861,10 +5992,9 @@
       "triggers": [
         "french"
       ],
-      "token_estimate": 999,
+      "token_estimate": 841,
       "dependencies": [
-        "07-judgment/languages.md",
-        "technologies/README.md"
+        "07-judgment/languages.md"
       ],
       "asked_as": [
         "support french",
@@ -5884,10 +6014,9 @@
       "triggers": [
         "german"
       ],
-      "token_estimate": 968,
+      "token_estimate": 810,
       "dependencies": [
-        "07-judgment/languages.md",
-        "technologies/README.md"
+        "07-judgment/languages.md"
       ],
       "asked_as": [
         "support german",
@@ -5907,10 +6036,9 @@
       "triggers": [
         "spanish"
       ],
-      "token_estimate": 875,
+      "token_estimate": 716,
       "dependencies": [
-        "07-judgment/languages.md",
-        "technologies/README.md"
+        "07-judgment/languages.md"
       ],
       "asked_as": [
         "support spanish",
@@ -6024,7 +6152,7 @@
         "insights",
         "aggregator"
       ],
-      "token_estimate": 492,
+      "token_estimate": 395,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
@@ -6039,7 +6167,7 @@
         "activity",
         "feed"
       ],
-      "token_estimate": 479,
+      "token_estimate": 382,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
@@ -6054,7 +6182,7 @@
         "application",
         "layer"
       ],
-      "token_estimate": 488,
+      "token_estimate": 391,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
@@ -6068,7 +6196,7 @@
       "triggers": [
         "asynchronism"
       ],
-      "token_estimate": 697,
+      "token_estimate": 600,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
@@ -6092,7 +6220,7 @@
         "availability",
         "patterns"
       ],
-      "token_estimate": 704,
+      "token_estimate": 607,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md",
@@ -6108,7 +6236,7 @@
       "triggers": [
         "caching"
       ],
-      "token_estimate": 730,
+      "token_estimate": 633,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
@@ -6128,7 +6256,7 @@
         "trade",
         "offs"
       ],
-      "token_estimate": 677,
+      "token_estimate": 580,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
@@ -6144,7 +6272,7 @@
         "delivery",
         "network"
       ],
-      "token_estimate": 625,
+      "token_estimate": 528,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
@@ -6159,7 +6287,7 @@
         "service",
         "communication"
       ],
-      "token_estimate": 487,
+      "token_estimate": 390,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
@@ -6174,7 +6302,7 @@
         "consistency",
         "models"
       ],
-      "token_estimate": 608,
+      "token_estimate": 511,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
@@ -6189,7 +6317,7 @@
         "system",
         "method"
       ],
-      "token_estimate": 573,
+      "token_estimate": 476,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
@@ -6205,7 +6333,7 @@
         "cache",
         "query"
       ],
-      "token_estimate": 455,
+      "token_estimate": 358,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
@@ -6219,7 +6347,7 @@
       "triggers": [
         "dns"
       ],
-      "token_estimate": 457,
+      "token_estimate": 360,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
@@ -6234,7 +6362,7 @@
         "latency",
         "throughput"
       ],
-      "token_estimate": 706,
+      "token_estimate": 609,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
@@ -6251,7 +6379,7 @@
         "sales",
         "rank"
       ],
-      "token_estimate": 454,
+      "token_estimate": 357,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
@@ -6266,7 +6394,7 @@
         "load",
         "balancer"
       ],
-      "token_estimate": 605,
+      "token_estimate": 508,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
@@ -6282,7 +6410,7 @@
         "millions",
         "users"
       ],
-      "token_estimate": 523,
+      "token_estimate": 426,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
@@ -6297,7 +6425,7 @@
         "performance",
         "scalability"
       ],
-      "token_estimate": 706,
+      "token_estimate": 609,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
@@ -6314,7 +6442,7 @@
         "data",
         "stores"
       ],
-      "token_estimate": 628,
+      "token_estimate": 531,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md",
@@ -6330,7 +6458,7 @@
         "reverse",
         "proxy"
       ],
-      "token_estimate": 464,
+      "token_estimate": 367,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
@@ -6346,7 +6474,7 @@
         "basics",
         "system"
       ],
-      "token_estimate": 492,
+      "token_estimate": 395,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
@@ -6361,7 +6489,7 @@
         "social",
         "graph"
       ],
-      "token_estimate": 453,
+      "token_estimate": 356,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
@@ -6376,7 +6504,7 @@
         "url",
         "shortener"
       ],
-      "token_estimate": 461,
+      "token_estimate": 364,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
@@ -6391,7 +6519,7 @@
         "web",
         "crawler"
       ],
-      "token_estimate": 462,
+      "token_estimate": 365,
       "dependencies": [
         "07-judgment/system-design.md",
         "system-design/README.md"
@@ -6945,11 +7073,11 @@
         "laravel-rust",
         "laravel for rust"
       ],
-      "token_estimate": 1153,
+      "token_estimate": 1045,
       "dependencies": [
         "technologies/rust/README.md",
-        "technologies/laravel-rust/best-practices.md",
         "technologies/laravel-rust/official-refs.md",
+        "technologies/laravel-rust/best-practices.md",
         "technologies/laravel-rust/quality.md",
         "technologies/laravel-rust/laravel-rust-0.x/README.md",
         "technologies/laravel/README.md",
@@ -7180,6 +7308,25 @@
         "technologies/javascript/README.md",
         "technologies/nextjs/README.md",
         "technologies/inertiajs/README.md"
+      ]
+    },
+    {
+      "path": "technologies/remotion/README.md",
+      "category": "technologies",
+      "slug": "remotion",
+      "title": "Remotion — technology pack",
+      "triggers": [
+        "remotion"
+      ],
+      "token_estimate": 438,
+      "dependencies": [
+        "technologies/remotion/remotion-4/README.md",
+        "07-judgment/product-video.md",
+        "technologies/remotion/best-practices.md",
+        "technologies/remotion/quality.md",
+        "technologies/remotion/official-refs.md",
+        "technologies/react/README.md",
+        "technologies/typescript/README.md"
       ]
     },
     {

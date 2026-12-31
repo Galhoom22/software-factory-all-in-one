@@ -1,10 +1,8 @@
 # Rust — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Stack-specific syntax lives in [`best-practices.md`](best-practices.md) and [`rust-1.101/`](rust-1.101/README.md). Cross-cutting rules live in factory homes below — **do not duplicate them**; apply them in Rust form.
+Stack-specific syntax lives in [`best-practices.md`](best-practices.md) and [`rust-1.101/`](rust-1.101/README.md). 
 
 ## 1. Clean Code (always on)
-
-Source: project / user `clean-code.mdc` + factory Clean Code rules.
 
 | Rule | Rust shape |
 |------|------------|
@@ -34,7 +32,6 @@ Source: [`07-judgment/design-patterns.md`](../../07-judgment/design-patterns.md)
 
 | Do | Don’t |
 |----|-------|
-| Problem → naive path → why this shape when the abstraction is consequential | Pattern encyclopedia in every PR |
 | Prefer composition, enums, and small modules | Global `static mut` and singleton bags |
 | Use idioms the codebase already has (newtype, builder when earned) | Drop Builder/Factory on a local helper |
 

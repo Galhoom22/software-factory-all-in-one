@@ -54,10 +54,11 @@ The kit takes **ideas, never expression**. Read the source, decide what it teach
 
 Intake steps for any folder or clone handed over for absorption:
 
-1. Write the additions in original words in their best home ([`ARCHITECTURE.md`](ARCHITECTURE.md) § 5).
-2. Run `node scripts/check-originality.mjs --against <source folder>...`. It fails on any kit sentence of 70+ characters found verbatim in the source. Rewrite every hit; never allowlist one.
-3. Run the normal gates (`check-originality.mjs` without `--against` runs in CI) and say in the pull request which sources were absorbed and under which licence.
-4. Delete the source folder once you have checked that it is only a copy ([`07-judgment/README.md`](07-judgment/README.md) Rule § 5, SF-49, SF-66).
+1. Compare first: `node scripts/check-duplicates.mjs --new <source folder>` names, for each part of the source, the closest passages of the kit and the words the kit never uses. Read those passages and sort every idea into one of three: the kit has it (leave it out), the kit has it weaker (deepen that passage), the kit lacks it (add it).
+2. Write the additions in original words in their best home ([`ARCHITECTURE.md`](ARCHITECTURE.md) § 5).
+3. Run `node scripts/check-originality.mjs --against <source folder>...`. It fails on any kit sentence of 70+ characters found verbatim in the source. Rewrite every hit; never allowlist one.
+4. Run the normal gates (`check-originality.mjs` without `--against` runs in CI) and say in the pull request which sources were absorbed and under which licence.
+5. Delete the source folder once you have checked that it is only a copy ([`07-judgment/README.md`](07-judgment/README.md) Rule § 5, SF-49, SF-66).
 
 When an audit finds something the kit may not publish, replace it with an original of at least the same strength in the same change (SF-42); deleting alone is not enough.
 
@@ -84,7 +85,7 @@ Product-specific details belong in that product's own planning repository (`docs
 Run this before inventing or "improving" a practice. The dimensions it must raise are defined in [`EXCELLENCE.md`](EXCELLENCE.md).
 
 1. **North star** — does the change move at least one excellence dimension up without moving another down?
-2. **Atlas first** — consult [`coverage/`](coverage/README.md) (✅ / ⚠️ / ❌ + %); deepen the existing home when it is strong.
+2. **Atlas first** — consult [`coverage/`](coverage/README.md) (✅ / ⚠️ / ❌ + %); deepen the existing home when it is strong. Then compare the draft itself: `node scripts/check-duplicates.mjs --new <draft>`.
 3. **Candor** — if the change would lower professionalism, refuse and propose a safer alternative ([SF-07](DECISIONS.md#sf-07-candor)).
 4. **Smallest complete, best home** — the least new surface that fully works; no parallel constitutions; one home per fact, chosen with the placement ladder and weak-agent test in [`ARCHITECTURE.md`](ARCHITECTURE.md) § 5.
 5. **Wire it** — method, prompts, lessons, day loop or CI as needed, so agents actually use it.
@@ -92,7 +93,7 @@ Run this before inventing or "improving" a practice. The dimensions it must rais
 7. **Always-Current** — finish the freshness closeout in [`07-judgment/playbook-freshness.md`](07-judgment/playbook-freshness.md) and re-verify official docs for every pack you touched.
 8. **Leave a trail** — a lasting change to how the kit works gets a decision in [`DECISIONS.md`](DECISIONS.md).
 
-**Ratchet rule:** never ship a change that makes the next product less professional than before. Prefer skip over a noisy "upgrade."
+**The bar for all eight steps** is the ratchet in [`EXCELLENCE.md`](EXCELLENCE.md#ratchet-protocol): stronger, or not made.
 
 ### Prove the difference
 
@@ -104,6 +105,16 @@ Good advice that changes nothing is reading that costs. If an agent does as well
 4. No clear difference: sharpen the guide and prove it on a fresh task, or leave it out. Often a step that makes the agent *run and look at* its work changes more than another page of advice.
 5. The result is the only measure. A guide that forbids ideas is the wrong guide; the red lines of law, safety, privacy and other people's money stay.
 6. Write the numbers into [`coverage/09-measured-effect.md`](coverage/09-measured-effect.md), the disappointing ones too.
+
+### Cold-reader check
+
+The author already knows the context, so only a reader without it finds the gaps.
+
+1. Write 3–5 questions that an agent on that route would bring to the document.
+2. Give a fresh agent session only the document and one question at a time. Then ask what was ambiguous, what the document assumes the reader already knows, and what contradicts itself.
+3. Fix every wrong answer and every gap it names, and repeat until a fresh reader answers correctly and finds nothing new.
+
+The method is the reader-testing stage of `doc-coauthoring` in [anthropics/skills](https://github.com/anthropics/skills) (checked 2026-12-10).
 
 ## How to contribute
 
@@ -117,6 +128,8 @@ Good advice that changes nothing is reading that costs. If an agent does as well
    git add routing-manifest.json scripts/kit-files.txt scripts/published-files.txt
    node scripts/check-forever-generic.mjs
    node scripts/check-originality.mjs
+   node scripts/check-duplicates.mjs
+   node scripts/check-ratchet.mjs
    node scripts/check-content-integrity.mjs
    node scripts/check-routing-manifest.mjs
    node scripts/check-token-budget.mjs

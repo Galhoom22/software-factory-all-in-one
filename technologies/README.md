@@ -68,6 +68,7 @@ software-factory-all-in-one/technologies/
   tauri/                     ← Tauri 2 pack
   webextensions/             ← Browser extensions (Manifest V3) pack
   pwa/                       ← Progressive web apps pack (install, offline, updates, push)
+  remotion/                  ← Remotion 4 pack (videos and pictures from React)
   python/                    ← Python 3.15 language pack
   go/                        ← Go 1.27 language pack
   nodejs/                    ← Node.js 26 LTS runtime pack
@@ -91,12 +92,13 @@ software-factory-all-in-one/technologies/
 | Folder naming | Rule |
 |---------------|------|
 | Top-level slug | Lowercase, hyphenated (`php`, `spring-boot`, `android-room`); every pack folder is named in this README, as a row of the tree above (`check-structure.mjs` fails a pack folder this README does not name) |
+| Previous version slice | Holds only what differs from the current slice and says so in its first line; the reader opens both |
 | Version slice | `<name>-<exact line>`, named for the slug or the product's short name (`php-8.6`, `tailwindcss-v4`, `laravel-go-0.x`, `maui-10`, `kmp-2.5`); each pack's `README.md` names its current slice |
 | Required files | See [`_pack-template/README.md`](_pack-template/README.md) — always include `quality.md` |
 
 ## How agents must use a pack (hard rules)
 
-**Current docs gate:** Context7 MCP and/or official vendor pages this session — [`07-judgment/context7-docs.md`](../07-judgment/context7-docs.md). Packs distill craft; they do not replace a freshness check on non-trivial APIs.
+**Current docs gate** (a pack that says "Context7: ID open" has none yet: resolve it on first use and send it upstream)**:** Context7 MCP and/or official vendor pages this session — [`07-judgment/context7-docs.md`](../07-judgment/context7-docs.md). Packs distill craft; they do not replace a freshness check on non-trivial APIs.
 
 **Before** treating a stack as the product default: run [`07-judgment/stack-selection.md`](../07-judgment/stack-selection.md) (requirements → options → recommendation → ADR/SRS pin). Do not invent a product stack from pack availability.
 
@@ -104,7 +106,7 @@ When the task writes or reviews code in a stack the product **already pinned** (
 
 1. **Open the pack first** — `best-practices.md`, `quality.md`, and the version slice that matches the product's pin (`use-these` / `stop-using` / `common-mistakes`). A product still pinned to a beta line opens the retained beta slice, never the stable one.
 2. **Automatic latest check (no owner ask):** re-verify the pinned line on the **official** vendor site and/or Context7 in that session before non-trivial code. Memory and old chat are not evidence of “latest.” Same duty applies when the owner **names** a stack to work with — see **Owner names a stack** below. For a pack marked **beta**, this check also looks for the stable release and, when it has shipped, runs **Beta packs and graduation** below in the same session.
-3. **Apply the full bar:** modern syntax **and** Clean Code **and** architecture fit **and** patterns only when earned (see pack `quality.md`).
+3. **Apply the full bar:** modern syntax **and** Clean Code **and** architecture fit **and** patterns only when earned (see pack `quality.md`). In every `stop-using.md` the left column stays out of new code; when you touch old code, migrate it in the same change if that is cheap. A change fails the bar when its syntax is old, when it is modern but unreadable or layered wrong, or when it is so clever that the intent is hidden.
 4. **Product SRS wins** for which version the product runs. If the pack is ahead of SRS, do not upgrade silently — propose an ADR.
 5. **If the pack is missing** for a stack the owner named **or the owner pastes an official docs URL**: create/deepen it from `_pack-template/` the same session, fill from that URL + related official pages today, update [`coverage/`](../coverage/README.md), and land it through a pull request to the factory repository.
 6. Prefer **deepening** an existing pack over a second folder with the same slug.
@@ -183,6 +185,7 @@ A pack whose pinned line the **vendor itself labels beta or preview** is marked 
 | [`tauri/`](tauri/README.md) | [`tauri-2/`](tauri/tauri-2/README.md) | [`quality.md`](tauri/quality.md) | ✅ |
 | [`webextensions/`](webextensions/README.md) | [`webextensions-mv3/`](webextensions/webextensions-mv3/README.md) | [`quality.md`](webextensions/quality.md) | ✅ |
 | [`pwa/`](pwa/README.md) | [`pwa-2026/`](pwa/pwa-2026/README.md) | [`quality.md`](pwa/quality.md) | ✅ |
+| [`remotion/`](remotion/README.md) | [`remotion-4/`](remotion/remotion-4/README.md) | [`quality.md`](remotion/quality.md) | ✅ |
 | [`python/`](python/README.md) | [`python-3.15/`](python/python-3.15/README.md) | [`quality.md`](python/quality.md) | ✅ |
 | [`go/`](go/README.md) | [`go-1.27/`](go/go-1.27/README.md) | [`quality.md`](go/quality.md) | ✅ |
 | [`nodejs/`](nodejs/README.md) | [`nodejs-26/`](nodejs/nodejs-26/README.md) | [`quality.md`](nodejs/quality.md) | ✅ |

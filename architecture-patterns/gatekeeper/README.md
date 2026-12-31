@@ -13,8 +13,6 @@ Open only after [`07-judgment/architecture-patterns.md`](../../07-judgment/archi
 
 Public internet traffic hits private services directly; attack surface is huge.
 
-Forces typically include reliability under partial failure, operable complexity, cost of idle capacity, and security boundaries for untrusted clients or partners.
-
 ## Naive approach and why it fails
 
 - Expose every microservice; validate deep inside each.
@@ -26,21 +24,6 @@ Dedicated gatekeeper validates authz, schema, size; only then forwards to privat
 ## Analogy
 
 Museum bag check at the entrance — galleries stay beyond the checkpoint.
-
-## Structure
-
-| Participant | Role |
-|-------------|------|
-| Client / producer | Initiates work or reads |
-| Pattern components | See Mermaid — names vary by pattern |
-| Downstream dependency | Service, store, bus, or legacy system |
-
-```mermaid
-flowchart LR
-  Client -->|request or event| Pattern
-  Pattern -->|controlled effect| Downstream
-  Pattern -.->|signals / metrics| Ops[Ops observability]
-```
 
 ## Use when
 
@@ -64,7 +47,6 @@ flowchart LR
 |----------|-------------------|
 | Laravel / PHP | API gateway; Laravel middleware stack; reverse proxy — see `technologies/laravel/`, `technologies/php/` |
 | Node / JavaScript | API gateway; Laravel middleware stack; reverse proxy — see `technologies/javascript/`, `technologies/nextjs/` when SSR/BFF |
-| Cloud / edge | Managed queues, gateways, identity, and health probes before bespoke clusters |
 
 ## Relations
 
@@ -76,4 +58,3 @@ flowchart LR
 | Source | Checked |
 |--------|---------|
 | https://learn.microsoft.com/en-us/azure/architecture/patterns/gatekeeper | 2026-11-28 |
-| Microsoft Learn — Cloud design patterns catalog | 2026-11-28 |

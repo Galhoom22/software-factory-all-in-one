@@ -15,8 +15,6 @@ Shared rules for every harness — the single rulebook, session habits and quali
 
 ## Official references
 
-Re-verify on the vendor site when bumping; prefer these over blogs.
-
 | Topic | Official URL | Checked |
 |-------|--------------|---------|
 | Rule settings (EN) | https://help.aliyun.com/en/lingma/rules | 2026-12-05 |
@@ -68,6 +66,5 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 
 ## Product vs pack
 
-- **Single rulebook:** product `AGENTS.md` (+ `docs/AGENT_START.md`) remains the only full constitution. This pack teaches **how to drive Tongyi Lingma / Qoder CN** so it obeys that rulebook.
+- This pack teaches **how to drive Tongyi Lingma / Qoder CN** so it obeys that rulebook.
 - Discovery: Always rule → read `AGENTS.md`; optional Specific Files craft under `.lingma/rules/`.
-- Do not fork a second rulebook inside this pack.

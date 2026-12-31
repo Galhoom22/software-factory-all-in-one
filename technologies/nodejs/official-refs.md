@@ -17,4 +17,4 @@ Re-verify on [nodejs.org](https://nodejs.org/) when bumping. Prefer these over b
 | Deprecated APIs | https://nodejs.org/api/deprecations.html | 2026-12-01 |
 
 **Pinned at check:** **v26.15.1** (LTS, 2026-12-17).  
-**Context7 library ID:** not yet verified — resolve on first use and record it here upstream.
+**Context7:** ID open.

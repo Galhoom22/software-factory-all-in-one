@@ -1,6 +1,6 @@
 # Coverage — the measured effect
 
-**Status: whole kit measured for 4.11.0 (2026-12-30), two guides for 4.12.0 (2026-12-31).** What an agent does better with this factory, where it makes no difference, and what it costs.
+**Status: whole kit measured for 4.11.0 (2026-12-30), two guides for 4.12.0 and the film guides of 4.13.0 (2026-12-31).** What an agent does better with this factory, where it makes no difference, and what it costs.
 
 ## How it was measured
 
@@ -55,3 +55,18 @@ Two tasks with planted faults, the list of faults written after the guides, befo
 - **A strong model finds most faults in code alone,** and two more with the guide (23, 24 and 26, against 22, 22 and 23). That is a small gain from three runs, and could partly be chance.
 - **Pricing:** "unlimited" without a limit and prices taken from somewhere else than the seller's page were found in every run with the guide and in none without. One fault went the other way: the sample of eleven friends was seen without the guide in every run and with it in none, and we do not know why.
 - **Limits:** the author of the guide wrote the faults and scored the answers; only the small model's payment runs were scored without knowing which was which. A few sentences of the payment guide were added or made sharper after the runs. Attacking a plan before it is built, new in the same version, was used on one real plan and not measured.
+
+## The film guides of 4.13.0
+
+Two tasks around a launch film in English and Arabic: find what is wrong with a finished delivery (28 planted faults, written after the guides and before the first run), and plan the film from a short order. One small model on the own computer (7.5 billion parameters), four runs an arm, with the text of the product-film guide, of the Remotion pack and of the Arabic letters in front of it, or without. Another tool judged all sixteen answers blind: it did not know which way an answer came from.
+
+| Task | Without | With the guides |
+|------|---------|-----------------|
+| A plan, scored by a producer who has to work from it, of 100 | 40, 41, 50, 56 (47) | **84, 84, 85, 87 (85)** |
+| Harms that the plan would cause | 16 in four plans | 5 in four plans |
+| Faults found in the finished delivery, of 28 | 7, 7, 9, 11 (8.5) | **11, 12, 14, 14 (12.8)** |
+| Wrong or empty lines in those reviews | 23 | 18 |
+
+- **The plan gains most.** Without the guide three of four took over a claim that the order itself shows to be false, and none planned captions or a licence for the music. With it, the worst plan is far better than the best one without.
+- **The review gains half as much again,** and still misses more than half of the faults: the dangerous flashes are found in every run with the guide, the missing captions in none.
+- **Limits:** the author of the guides wrote the faults, one judge read each answer once, and a stronger model would know more by itself. The picture guide and the first hundred users were not measured.

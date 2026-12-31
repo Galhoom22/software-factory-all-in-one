@@ -9,7 +9,7 @@
 
 ## Summary
 
-Agent guidance for building **product** experiences in **English**. This pack is written in **English only** (SF-21) — it teaches how to handle the locale; it does not switch the kit's documentation language.
+Agent guidance for building **product** experiences in **English**.
 
 Open only after [`07-judgment/languages.md`](../../07-judgment/languages.md) names this locale. Never paste packs into products (SF-23).
 
@@ -50,10 +50,6 @@ Kit docs stay English (SF-21); product UI English is separate.
 - String concat for whole sentences
 - toLocaleString() without locale argument in shared code
 
-### Stack pointer
-
-Apply with the product's pinned UI stack packs under [`technologies/`](../../technologies/README.md). Locale rules in this folder win over generic English assumptions.
-
 ## Backend / API
 
 Agent replies to humans in English per standing — that is communication, not this pack.
@@ -67,11 +63,6 @@ Agent replies to humans in English per standing — that is communication, not t
 
 - Assuming all names are ASCII
 - Logging PII in English prose dumps
-
-### Contract notes
-
-- Locale fields belong on account/session where the product stores preference.
-- Do not invent endpoints outside the product API contract.
 
 ## Data and search
 
@@ -87,8 +78,6 @@ Full-text English stemming is engine-specific — pin in product DECISIONS.
 - Local server timezone as source of truth
 
 ### Exports
-
-PDF/DOCX/CSV must preserve Unicode and, when relevant, direction.
 
 ## Pitfalls
 
@@ -115,7 +104,6 @@ PDF/DOCX/CSV must preserve Unicode and, when relevant, direction.
 1. `lang` / `dir` correct on document?
 2. Catalogs cover this locale for user-facing strings?
 3. Collation/search policy documented?
-4. No kit docs written *in* this language (instructions stay English — SF-21)?
 5. Formality and regional variant chosen?
 
 ## Sources

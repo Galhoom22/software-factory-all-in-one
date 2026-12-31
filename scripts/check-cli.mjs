@@ -9,6 +9,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { listText, readList } from "./kit-files.mjs";
+import { startsAtOnce } from "./watch.mjs";
 
 const KIT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CLI = path.join(KIT, "bin", "cli.mjs");
@@ -107,9 +108,36 @@ function commands() {
   for (const [options, why] of [
     [["--wrong"], /unknown option/],
     [["--do=", "--do=1"], /only once/],
+    [["--scale=9"], /unknown option/],
   ]) {
     const r = run(["look", "https://example.com", "a.png", ...options]);
     if (r.status !== 2 || !why.test(r.stderr)) fail(`look ${options.join(" ")} must fail before launching: ${r.stderr}`);
+  }
+  for (const [args, why] of [
+    [[], /usage/],
+    [["film.mp4"], /usage/],
+    [["film.mp4", "sheet.jpg"], /usage/],
+    [["film.mp4", "sheet.png"], /is not there/],
+    [["film.mp4", "sheet.png", "--at=end"], /unknown option/],
+  ]) {
+    const r = run(["watch", ...args]);
+    if (r.status !== 2 || !why.test(r.stderr)) fail(`watch ${args.join(" ")} must be refused (exit ${r.status}): ${r.stderr.slice(0, 200)}`);
+  }
+  {
+    // An MP4 starts at once when its index stands before its pictures. A box is its length, its name, its content.
+    const box = (name, content = 0) => Buffer.concat([Buffer.from([0, 0, 0, 8 + content]), Buffer.from(name), Buffer.alloc(content)]);
+    const film = path.join(tmp, "film.mp4");
+    for (const [boxes, want] of [
+      [[box("ftyp", 8), box("moov", 4), box("mdat", 4)], true],
+      [[box("ftyp", 8), box("free"), box("mdat", 4), box("moov", 4)], false],
+      [[box("free"), box("ftyp", 8), box("mdat", 4), box("moov", 4)], false],
+      [[box("ftyp", 8)], null],
+      [[Buffer.from("not a film at all")], null],
+    ]) {
+      fs.writeFileSync(film, Buffer.concat(boxes));
+      if (startsAtOnce(film) !== want) fail(`watch must say ${want} for the order of ${boxes.length} boxes`);
+    }
+    fs.rmSync(film);
   }
   const root = spawnSync(process.execPath, ["--import", "data:text/javascript,process.getuid=()=>0", lookScript, "https://example.com", "a.png"], { encoding: "utf8" });
   if (root.status !== 2 || !/non-root user/.test(root.stderr)) fail(`look must require a non-root user: ${root.stderr}`);
@@ -140,7 +168,7 @@ function commands() {
         queueMicrotask(() => {
           if (mode === "spawn-error" || mode === "profile-error") browser.emit("error", Error("EACCES"));
           else if (mode === "SIGINT" || mode === "SIGTERM") process.emit(mode);
-          else if (["capture", "already-exited", "slow"].includes(mode)) browser.stderr.emit("data", "DevTools listening on ws://127.0.0.1:3000/socket\n");
+          else if (["capture", "already-exited", "slow", "rtl", "sharp"].includes(mode)) browser.stderr.emit("data", "DevTools listening on ws://127.0.0.1:3000/socket\n");
         });
         return browser;
       };
@@ -189,10 +217,11 @@ function commands() {
             for (let i = 0; i < 47; i++) event("Runtime.consoleAPICalled", { type: "error", args: [{ value: address }] });
             event("Runtime.exceptionThrown", { exceptionDetails: { text: "past the entry cap" } });
           }
-          if (method === "Runtime.evaluate") result = { result: { value: params.expression === "location.href" ? address : mode === "slow" ? 12_500 : 844 } };
-          if (method === "Page.getLayoutMetrics") result = { cssContentSize: { height: 12_500, width: 390 } };
+          if (method === "Runtime.evaluate") result = { result: { value: params.expression === "location.href" ? address : /direction$/.test(params.expression) ? (mode === "rtl" ? "rtl" : "ltr") : mode === "slow" ? 12_500 : 844 } };
+          if (method === "Page.getLayoutMetrics") result = { cssContentSize: { height: 12_500, width: mode === "rtl" ? 900 : 390 } };
           if (method === "Page.captureScreenshot") {
-            assert.equal(params.clip.height, 12_000);
+            assert.equal(params.clip.height, mode === "sharp" ? 844 : 12_000);
+            assert.equal(params.clip.x, mode === "rtl" ? 510 : 0, "a right-to-left page starts at its right end");
             assert.ok(arrived, "the picture must wait for a style sheet on its way");
             assert.ok(scrolls <= 102, "a low window must not outlast the time limit");
             result = { data: "AA==" };
@@ -208,6 +237,8 @@ function commands() {
       ["SIGINT", 130, /interrupted/],
       ["SIGTERM", 143, /terminated/],
       ["capture", 0, /12000 of 12500/],
+      ["rtl", 0, /WIDER/],
+      ["sharp", 0, /390 × 844, 1170 × 2532 pixels/, "390", "844", "--scale=3", "--screen"],
       ["slow", 0, /12000 of 12500/, "390", "10", "--do=document.links[0].click()"],
       ...(process.platform === "win32" ? [["already-exited", 0, /12000 of 12500/]] : []),
       ["profile-error", 1, /could not remove the browser profile/],
@@ -768,6 +799,15 @@ function router() {
     ["users say the app logs them out every few minutes", "07-judgment/threat-modeling.md"],
     ["send a reminder on WhatsApp before each appointment", "07-judgment/integration-engineering.md"],
     ["make the site show up in Google", "07-judgment/seo-geo.md"],
+    ["make a promo video for our app", "07-judgment/product-video.md"],
+    ["I want a video that shows how the product works", "07-judgment/product-video.md"],
+    ["add subtitles to the video on the landing page", "07-judgment/product-video.md"],
+    ["prepare the app store screenshots", "07-judgment/product-images.md"],
+    ["we need an image for our product", "07-judgment/product-images.md"],
+    ["the link preview has no picture, add an og image", "07-judgment/product-images.md"],
+    ["render videos with remotion", "technologies/remotion/README.md"],
+    ["how do we get our first users", "company/growth-marketer/README.md"],
+    ["launch on product hunt", "company/growth-marketer/README.md"],
     ["which framework should I use", "07-judgment/stack-selection.md"],
     ["support Arabic", "languages/arabic/README.md"],
     ["the build is red", "09-CI-CD.md"],

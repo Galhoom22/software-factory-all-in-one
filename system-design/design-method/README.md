@@ -42,14 +42,6 @@ Architect a stadium: seats and exits first, then gates and concessions — not s
 1. Modular monolith + one primary DB
 2. Managed platform defaults
 
-## Platform-native first
-
-| Stack | Prefer first |
-|-------|----------------|
-| Laravel / PHP | Queues, cache, HTTP client, Sanctum/Socialite, health routes — see `technologies/laravel/` |
-| Node / Next | Platform queues, Redis, edge/CDN, Auth.js — see `technologies/javascript/`, `technologies/nextjs/` |
-| Cloud | Managed LB, CDN, DB multi-AZ, object storage before bespoke clusters |
-
 ## Relations
 
 - **Confused with:** Architecture pattern shopping (architecture-patterns/) · GoF design patterns

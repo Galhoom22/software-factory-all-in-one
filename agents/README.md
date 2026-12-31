@@ -29,6 +29,7 @@ A pack grows into more files only when its single README passes about 150 lines.
 1. **Load the single rulebook first:** `docs/AGENT_START.md` (hard rails), then `AGENTS.md` (full rulebook), then the harness pack for tips. Never invent a parallel constitution in chat memory.
 2. **One clear goal per session** — a planning stage, or one implementation day's must-finish list.
 3. **Keep large outputs as paths and summaries** ([`context-window.md`](../07-judgment/context-window.md)).
+   - A harness that speaks MCP can ask the kit for one guide at a time: [`mcp/README.md`](../mcp/README.md) (optional, SF-57).
 4. **End with evidence:** checks run, coverage/% touched, and an upstream pull request when you improved the factory.
 5. **Review never stalls ([SF-44](../DECISIONS.md#sf-44-review-never-stalls-failover-keeps-quality)):** if CodeRabbit or any primary AI reviewer is rate-limited or unavailable, fail over immediately to another independent review path of equal rigor (CLI, Claude `/code-review:code-review`, separate agent session, human bar with evidence) — never idle-wait for a quota window. Applies to Claude Code CLI, OpenCode CLI, Cursor, Codex, and every other harness.
 6. **Finished branch cleanup ([SF-45](../DECISIONS.md#sf-45-finished-branches-are-deleted-when-their-purpose-is-done)):** when a branch's purpose is fully done (PR merged/superseded + default-branch CI green), delete it immediately remote and local — only the default branch remains. Applies to Claude Code CLI, OpenCode CLI, Cursor, Codex, and every other harness.
@@ -39,9 +40,9 @@ A pack grows into more files only when its single README passes about 150 lines.
 | Rule | Shape for every harness |
 |------|-------------------------|
 | Single SoT | `AGENTS.md` wins; a pack is craft only |
-| Honest coverage | Atlas % matches discovery + pack depth |
+| Honest coverage | Atlas % matches discovery + pack depth; a thin pack is deepened from the official pages before anyone claims more |
 | No fork | Do not copy product rules into a second long file |
-| Freshness | Official refs Checked dates stay current when touched |
+| Freshness | Official refs Checked dates stay current when touched; the vendor's page wins over any blog |
 | Candor | Refuse harness tips that weaken SECURITY / COMPLIANCE / delivery |
 
 ## Packs present

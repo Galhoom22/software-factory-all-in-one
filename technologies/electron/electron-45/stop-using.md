@@ -2,8 +2,6 @@
 
 Sources: [Breaking API Changes (45.0)](https://www.electronjs.org/docs/latest/breaking-changes), [Security checklist](https://www.electronjs.org/docs/latest/tutorial/security).
 
-**Rule for agents:** do not introduce the left column in new code.
-
 ## Changed or deprecated in 45
 
 | Stop using | Use instead |

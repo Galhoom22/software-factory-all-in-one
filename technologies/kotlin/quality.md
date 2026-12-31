@@ -1,10 +1,8 @@
 # Kotlin — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Stack-specific syntax lives in [`best-practices.md`](best-practices.md) and [`kotlin-2.5/`](kotlin-2.5/README.md). Cross-cutting rules live in factory homes below — **do not duplicate them**; apply them in Kotlin form.
+Stack-specific syntax lives in [`best-practices.md`](best-practices.md) and [`kotlin-2.5/`](kotlin-2.5/README.md). 
 
 ## 1. Clean Code (always on)
-
-Source: project / user `clean-code.mdc` + factory Clean Code rules.
 
 | Rule | Kotlin shape |
 |------|--------------|
@@ -13,7 +11,6 @@ Source: project / user `clean-code.mdc` + factory Clean Code rules.
 | Small focused units | Small files and classes; one top-level concept per file where practical |
 | Comments explain **why** | KDoc on public API; no narrating comments; no `// TODO` without a ticket |
 | Errors are part of the design | Nullability decided at boundaries; sealed results or clear exceptions; no empty `catch` |
-| Campsite rule | Leave the file clearer than you found it — only touch what the task needs |
 
 Ponytail still wins on size: smallest **complete** change that meets this bar — no interface + impl + factory + DI module for a three-line fix.
 
@@ -35,7 +32,6 @@ Source: [`07-judgment/design-patterns.md`](../../07-judgment/design-patterns.md)
 
 | Do | Don’t |
 |----|-------|
-| Problem → naive path → why this shape when the abstraction is consequential | Pattern encyclopedia in every PR |
 | Use language features first: `object` for true singletons, default args instead of Builder, sealed types instead of Visitor | Java-style Builder/Factory boilerplate Kotlin already removes |
 | Use idioms the codebase already has (extensions, delegation `by`) | Extension-function sprawl in a global `Utils.kt` |
 

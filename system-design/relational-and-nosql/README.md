@@ -39,14 +39,6 @@ Spreadsheets with formulas (relations) vs labeled boxes (documents) — pick by 
 
 1. One primary SQL + cache
 
-## Platform-native first
-
-| Stack | Prefer first |
-|-------|----------------|
-| Laravel / PHP | Queues, cache, HTTP client, Sanctum/Socialite, health routes — see `technologies/laravel/` |
-| Node / Next | Platform queues, Redis, edge/CDN, Auth.js — see `technologies/javascript/`, `technologies/nextjs/` |
-| Cloud | Managed LB, CDN, DB multi-AZ, object storage before bespoke clusters |
-
 ## Relations
 
 - **Confused with:** caching · consistency-models

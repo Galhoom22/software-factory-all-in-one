@@ -6,7 +6,7 @@ On-demand reference for **software architecture** patterns used in distributed a
 
 1. Open [`07-judgment/architecture-patterns.md`](../07-judgment/architecture-patterns.md) first (selector).
 2. Pick **at most 1–3** candidate folders from the index.
-3. Prefer simpler / platform-native options; record an Architecture Decision Record when consequential.
+3. Prefer simpler / platform-native options; write the record of that procedure when consequential.
 4. Never paste packs into product repos (SF-20).
 
 Related: GoF object patterns live in [`design-patterns/`](../design-patterns/README.md) (different concern — in-process shape vs distributed topology).
@@ -64,14 +64,18 @@ Related: GoF object patterns live in [`design-patterns/`](../design-patterns/REA
 
 ## Applying a pack
 
-Each pack is **one file**: problem and forces, the naive approach and why it fails, the solution (structure diagram when it helps), use / avoid signals, the simpler alternative to try first, platform-native options, relations and sources. What every pattern shares lives here once.
+Each pack is **one file**: problem and forces, the naive approach and why it fails, the solution (with a structure diagram where the pattern has a shape of its own), use / avoid signals, the simpler alternative to try first, platform-native options, relations and sources. What every pattern shares lives here once.
 
 1. **Write the pain in one sentence** and reject the pack's *simpler alternative first* explicitly; "Chosen: none (baseline)" is a valid outcome.
 2. **Name the participants** (callers, broker or store, workers, supervisors) and who owns each seam.
 3. **List the failure modes** the pattern must handle: timeout, duplicate, poison message, partial success, stale data.
 4. **Observe the boundary**: metrics, logs with a request id, and traces where the pattern adds a hop ([`07-judgment/incident-response.md`](../07-judgment/incident-response.md) § Before the incident).
 5. **Prove it at the risk boundary**: simulate the failure the pattern claims to fix (timeout, duplicate, spike, legacy mismatch), assert the degraded behavior is intentional (fail fast, buffered lag, compensation) rather than silent data loss, and load-test lightly when isolation or limits matter.
-6. **Record the Architecture Decision Record** from the selector, including the exit path: collapse back to the baseline when traffic or topology no longer justifies the pattern.
+6. **Write the record** of the selection procedure, including the exit path: collapse back to the baseline when traffic or topology no longer justifies the pattern.
+
+**On a cloud platform,** take the managed queue, gateway, identity service and health probes before you run your own cluster.
+
+**Forces to weigh for every pattern:** reliability when a part fails, how hard it is to operate, what idle capacity costs, and the security boundary towards clients and partners that you do not trust.
 
 **Costs every pattern adds:** more moving parts and operational surface, indirection that makes traces harder, failure injection to test it, and a new degraded mode that needs an alert. **Common misuse:** choosing by fashion instead of problem match, skipping platform features, combining patterns with no owner for the seam.
 

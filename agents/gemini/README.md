@@ -20,8 +20,6 @@ Shared rules for every harness — the single rulebook, session habits and quali
 
 ## Official references
 
-Re-verify on the vendor site when bumping; prefer these over blogs.
-
 | Topic | Official URL | Checked |
 |-------|--------------|---------|
 | Gemini CLI repository and status note | https://github.com/google-gemini/gemini-cli | 2026-12-22 |
@@ -31,7 +29,7 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 ## How to drive it
 
 - **Discovery pointer:** `GEMINI.md` + `.gemini/settings.json` → AGENT_START + AGENTS.md.
-- **Depth:** **full**. If thin: deepen from official docs before claiming high coverage %.
+- **Depth:** **full**.
 
 ## Use these
 
@@ -52,6 +50,5 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 
 ## Product vs pack
 
-- **Single rulebook:** product `AGENTS.md` (+ `docs/AGENT_START.md`) remains the only full constitution. This pack teaches **how to drive Gemini** so it obeys that rulebook.
+- This pack teaches **how to drive Gemini** so it obeys that rulebook.
 - Discovery pointer: `GEMINI.md` + `.gemini/settings.json` → AGENT_START + AGENTS.md.
-- Do not fork a second rulebook inside this pack.

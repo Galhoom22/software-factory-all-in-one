@@ -13,8 +13,6 @@ Shared rules for every harness — the single rulebook, session habits and quali
 
 ## Official references
 
-Re-verify on the vendor site when bumping; prefer these over blogs.
-
 | Topic | Official URL | Checked |
 |-------|--------------|---------|
 | GitHub Copilot documentation | https://docs.github.com/en/copilot | 2026-12-22 |
@@ -24,7 +22,7 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 ## How to drive it
 
 - **Discovery pointer:** `.github/copilot-instructions.md` (+ optional `.github/instructions/`). Copilot also reads `AGENTS.md`, and the nearest one in the tree wins.
-- **Depth:** **full**. If thin: deepen from official docs before claiming high coverage %.
+- **Depth:** **full**.
 
 ## Use these
 
@@ -44,6 +42,5 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 
 ## Product vs pack
 
-- **Single rulebook:** product `AGENTS.md` (+ `docs/AGENT_START.md`) remains the only full constitution. This pack teaches **how to drive GitHub Copilot** so it obeys that rulebook.
+- This pack teaches **how to drive GitHub Copilot** so it obeys that rulebook.
 - Discovery pointer: `.github/copilot-instructions.md` (+ optional `.github/instructions/`).
-- Do not fork a second rulebook inside this pack.

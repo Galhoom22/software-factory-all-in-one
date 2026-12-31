@@ -22,4 +22,4 @@ Re-verify on [reactnative.dev](https://reactnative.dev/) and [docs.expo.dev](htt
 | Expo documentation | https://docs.expo.dev/ | 2026-12-01 |
 
 **Pinned at check:** Expo SDK **58** (`expo` 58.1.4; React Native 0.88, React 19.3.0, Node.js ≥ 22.13); React Native **0.89.1** without a framework.  
-**Context7 library IDs:** not yet verified — resolve on first use and record them here upstream.
+**Context7:** ID open.

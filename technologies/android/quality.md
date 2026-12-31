@@ -1,6 +1,6 @@
 # Android (Jetpack Compose) — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Syntax and defaults live in [`best-practices.md`](best-practices.md) and [`android-compose-1.13/`](android-compose-1.13/README.md). Cross-cutting rules live in factory homes below — **do not duplicate them**; apply them in Android form.
+Syntax and defaults live in [`best-practices.md`](best-practices.md) and [`android-compose-1.13/`](android-compose-1.13/README.md). 
 
 ## 1. Clean Code (always on)
 

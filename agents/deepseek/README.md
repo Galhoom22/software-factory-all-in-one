@@ -13,8 +13,6 @@ Shared rules for every harness — the single rulebook, session habits and quali
 
 ## Official references
 
-Re-verify on the vendor site when bumping; prefer these over blogs.
-
 | Topic | Official URL | Checked |
 |-------|--------------|---------|
 | DeepSeek API docs (models, base URLs) | https://api-docs.deepseek.com/ | 2026-12-22 |
@@ -25,7 +23,7 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 ## How to drive it
 
 - **Discovery pointer:** Not an IDE — configure the host harness (Cursor/CLI) to use DeepSeek; still load AGENTS.md in that host.
-- **Depth:** **skeleton**. If thin: deepen from official docs before claiming high coverage %.
+- **Depth:** **skeleton**.
 
 ## Use these
 
@@ -47,6 +45,5 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 
 ## Product vs pack
 
-- **Single rulebook:** product `AGENTS.md` (+ `docs/AGENT_START.md`) remains the only full constitution. This pack teaches **how to drive DeepSeek** so it obeys that rulebook.
+- This pack teaches **how to drive DeepSeek** so it obeys that rulebook.
 - Discovery pointer: Not an IDE — configure the host harness (Cursor/CLI) to use DeepSeek; still load AGENTS.md in that host.
-- Do not fork a second rulebook inside this pack.

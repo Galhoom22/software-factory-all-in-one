@@ -1,6 +1,6 @@
 # Laravel for Rust 0.x — use these
 
-Prefer on the 0.x beta. Each row cites the official page (checked 2026-12-11).
+Prefer on the 0.x beta. Sources stand in the rows, read on 2026-12-11.
 
 | Prefer | Why / source |
 |--------|--------------|

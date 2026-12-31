@@ -1,6 +1,6 @@
 # Kotlin Multiplatform — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Defaults live in [`best-practices.md`](best-practices.md) and [`kmp-2.5/`](kmp-2.5/README.md); Kotlin craft lives in [`kotlin/quality.md`](../kotlin/quality.md). Cross-cutting rules live in factory homes below — **do not duplicate them**.
+Defaults live in [`best-practices.md`](best-practices.md) and [`kmp-2.5/`](kmp-2.5/README.md); Kotlin craft lives in [`kotlin/quality.md`](../kotlin/quality.md). 
 
 ## 1. Clean Code (always on)
 

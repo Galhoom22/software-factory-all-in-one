@@ -15,8 +15,6 @@ Siblings: cloud pattern names → [`architecture-patterns.md`](architecture-patt
 | Use cases → constraints → high-level → core → scale | FEATURE design · ARCHITECTURE |
 | Back-of-the-envelope before new tiers | ADR · capacity notes |
 | Modular monolith baseline | Ponytail |
-| Open at most **1–3** library folders | Day design |
-| **Chosen: none (baseline)** is valid | Architecture Decision Record |
 
 ## Forbid
 
@@ -24,13 +22,12 @@ Siblings: cloud pattern names → [`architecture-patterns.md`](architecture-patt
 |--------|-----|
 | Microservices + multi-region on day one without load | Complexity without benefit |
 | Paste primer/vendor solutions into products | Forever-generic; brands are teaching scaffolds |
-| Open the whole `system-design/` tree | Selector first |
 | Confuse with `architecture-patterns/` | Process/fundamentals vs named cloud patterns |
 | Non-English instruction text | SF-21 |
 
 ## Before you draw: why, what, how
 
-Three groups of questions, answered in this order. A design that starts at the third one is usually a good answer to the wrong question. (Method: a system-design checklist by a senior engineer, supplied by the owner of this kit; original wording.)
+The order is that of every decision ([`research-and-decide.md`](research-and-decide.md) § 1). For a system it asks this. (Method: a system-design checklist by a senior engineer, supplied by the owner of this kit; original wording.)
 
 | Group | Ask | It decides |
 |-------|-----|------------|
@@ -61,13 +58,11 @@ Record the choice in the decision log of the product with the sign that would ch
 
 A question of size alone is answered by the table above; it needs no pack.
 
-1. **Problem** — one sentence.
-2. **Forces** — latency, consistency, tenancy, cost, compliance, skill.
-3. **Baseline** — modular monolith / one DB / managed LB — enough?
-4. **Family** — method, fundamentals, edge, data, messaging, exercise.
-5. **Candidates** — 1–3 rows.
-6. **Open packs** — only those folders.
-7. **Choose** — ADR before merging topology.
+Take the seven steps of [`sad-adr.md`](sad-adr.md) § Choose a pattern or a structure, and write its record. For a large system:
+
+- **Forces:** as in [`architecture-patterns.md`](architecture-patterns.md), and the numbers.
+- **Baseline:** a modular monolith, one database, a managed load balancer. **Numbers** are part of the record here.
+- **Families:** method, fundamentals, edge, data, messaging, exercise.
 
 ## Problem → pack table
 
@@ -109,20 +104,6 @@ A question of size alone is answered by the table above; it needs no pack.
 | Caching vs CDN | App/query data, or static edge assets? |
 | System design vs architecture-patterns | Design method/building blocks, or a named cloud pattern? |
 | Activity feed vs social graph | Timeline fan-out, or edge storage/queries? |
-
-## Architecture Decision Record
-
-```text
-Architecture decision (system design)
-Problem:        <one sentence>
-Forces:         <latency, consistency, tenancy, cost, …>
-Numbers:        <QPS / storage / bandwidth or N/A>
-Baseline:       <modular monolith / platform> — sufficient? yes/no
-Candidates:     <A> — rejected … ; <B> — rejected …
-Chosen:         <pack or none (baseline)>
-Costs accepted: <ops, lag, dual-running, …>
-Evidence:       <test / probe / load signal>
-```
 
 ## Worked scenarios
 

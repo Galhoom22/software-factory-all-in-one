@@ -37,7 +37,7 @@ Find who the product is for, say clearly why it is better for them, and build re
 
 ## Kit homes
 
-- Judgment: [`seo-geo.md`](../../07-judgment/seo-geo.md) · [`competitor-recon.md`](../../07-judgment/competitor-recon.md) · [`compliance-ethics-risk.md`](../../07-judgment/compliance-ethics-risk.md) · [`pricing.md`](../../07-judgment/pricing.md) (market table, how a price is shown, what annoys buyers)
+- Judgment: [`seo-geo.md`](../../07-judgment/seo-geo.md) · [`competitor-recon.md`](../../07-judgment/competitor-recon.md) · [`compliance-ethics-risk.md`](../../07-judgment/compliance-ethics-risk.md) · [`pricing.md`](../../07-judgment/pricing.md) (market table, how a price is shown, what annoys buyers) · [`product-images.md`](../../07-judgment/product-images.md) · [`product-video.md`](../../07-judgment/product-video.md)
 - Templates: [`docs/SEO.md`](../../templates/docs/SEO.md) · [`docs/frontend/SEO.md`](../../templates/docs/frontend/SEO.md) · [`docs/competitor-recon.md`](../../templates/docs/competitor-recon.md)
 
 ## Sources

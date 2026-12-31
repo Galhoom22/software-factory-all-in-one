@@ -18,6 +18,31 @@ Upstream reading (human only, optional): SAD+ADR template packs that use C4 + Me
 | Evidence-driven ADRs: name verification class (local / contractual / concurrent / consequential) and recovery | [`enterprise-system-design.md`](enterprise-system-design.md) · FEATURE Verification |
 | Workload trade-offs across reliability / security / cost / ops / performance when the whole deployable changes | ADR + ARCHITECTURE (cloud-agnostic Well-Architected lens) |
 
+## Choose a pattern or a structure
+
+The same seven steps lead to a code pattern ([`design-patterns.md`](design-patterns.md)), a cloud pattern ([`architecture-patterns.md`](architecture-patterns.md)) and a large-scale structure ([`system-design.md`](system-design.md)). Each of those guides names its own forces, baselines and families.
+
+1. **Problem:** one sentence. What hurts or costs too much today?
+2. **Forces:** what must stay true.
+3. **Baseline:** no pattern at all, or what the framework or platform already has. Enough? Then stop: "none (baseline)" is a valid result and often the right one.
+4. **Family:** which kind of pain is it?
+5. **Candidates:** one to three rows of the guide's table.
+6. **Packs:** open only those folders, never the whole library, and never paste one into a product.
+7. **Choose,** and write it down (the Pattern or Architecture Decision Record) before the change is merged:
+
+```text
+Decision
+Problem:         <one sentence>
+Forces:          <what must stay true>
+Numbers:         <peak requests, storage, bandwidth; or N/A and why>
+Baseline:        <none, or the framework's or platform's own> — sufficient? yes/no, why
+Candidates:      <A> — rejected because … ; <B> — rejected because …
+Chosen:          <X> — solves <problem> by <mechanism>, or none (baseline)
+Costs accepted:  <indirection, operation, lag, learning, …>
+Exit path:       <how to remove it if it proves wrong>
+Evidence:        <the test or measurement at the risky place>
+```
+
 ## Resolve design questions
 
 **Within a session.** Read the relevant requirements, decisions and code first. Check an ambiguous term against two concrete cases. If “active” can mean either signed in or entitled to use a service, ask what happens to a signed-in user whose entitlement expired. Group only independent unanswered questions, give a recommendation and defer dependent questions until their premise is settled. Continue unrelated work.
@@ -55,6 +80,6 @@ When writing or reviewing architecture / decisions:
 
 When a day’s must-finish changes stack boundaries, ownership of a deployable, or a lasting trade-off: add or supersede a `DECISIONS.md` entry **in the same session** before closeout — see [`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md).
 
-When the ADR is about **queues, gateways, multi-region, sagas, or strangler slices**, complete the Architecture Decision Record in [`architecture-patterns.md`](architecture-patterns.md) (SF-20) and cite the chosen pack (or none).
+When the ADR is about **queues, gateways, multi-region, sagas, or strangler slices**, choose with [`architecture-patterns.md`](architecture-patterns.md) (SF-20) and cite the chosen pack (or none).
 
 Large-scale capacity/topology ADRs: also run [`system-design.md`](system-design.md) (SF-22).

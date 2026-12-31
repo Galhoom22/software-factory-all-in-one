@@ -13,8 +13,6 @@ Open only after [`07-judgment/architecture-patterns.md`](../../07-judgment/archi
 
 Producers hard-code lists of consumers; adding a listener requires editing the producer.
 
-Forces typically include reliability under partial failure, operable complexity, cost of idle capacity, and security boundaries for untrusted clients or partners.
-
 ## Naive approach and why it fails
 
 - Direct calls to each consumer
@@ -27,21 +25,6 @@ Topic/bus; subscribers attach independently; delivery semantics documented.
 ## Analogy
 
 A newsletter: writers publish once; readers subscribe or unsubscribe freely.
-
-## Structure
-
-| Participant | Role |
-|-------------|------|
-| Client / producer | Initiates work or reads |
-| Pattern components | See Mermaid — names vary by pattern |
-| Downstream dependency | Service, store, bus, or legacy system |
-
-```mermaid
-flowchart LR
-  Client -->|request or event| Pattern
-  Pattern -->|controlled effect| Downstream
-  Pattern -.->|signals / metrics| Ops[Ops observability]
-```
 
 ## Use when
 
@@ -65,7 +48,6 @@ flowchart LR
 |----------|-------------------|
 | Laravel / PHP | Laravel events/queues; SNS/SQS; Redis pub/sub carefully — see `technologies/laravel/`, `technologies/php/` |
 | Node / JavaScript | Laravel events/queues; SNS/SQS; Redis pub/sub carefully — see `technologies/javascript/`, `technologies/nextjs/` when SSR/BFF |
-| Cloud / edge | Managed queues, gateways, identity, and health probes before bespoke clusters |
 
 ## Relations
 
@@ -77,4 +59,3 @@ flowchart LR
 | Source | Checked |
 |--------|---------|
 | https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber | 2026-11-28 |
-| Microsoft Learn — Cloud design patterns catalog | 2026-11-28 |

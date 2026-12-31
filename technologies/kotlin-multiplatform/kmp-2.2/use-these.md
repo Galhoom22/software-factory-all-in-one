@@ -1,12 +1,7 @@
 # Kotlin Multiplatform 2.2 — use these
 
-Prefer on KMP plugin **2.2.x** unless the product ADR pins otherwise.
+For the KMP plugin **2.2.x**, unless the product ADR pins otherwise. Everything in [`../kmp-2.5/use-these.md`](../kmp-2.5/use-these.md) holds here too, except the Android target, the separate app module, Apple silicon hosts and the SwiftPM import. The Android target is the opposite here:
 
 | Prefer | Why / source |
 |--------|--------------|
-| Shared **business logic** in `commonMain` / `sharedLogic` | Official structure ([recommended structure](https://kotlinlang.org/docs/multiplatform/multiplatform-project-recommended-structure.html)) |
-| Native UI per platform by default | Share logic tutorial path; UI sharing is optional |
-| `expect` / `actual` in the **same package**, actuals for every required target | Compiler rules ([expect/actual](https://kotlinlang.org/docs/multiplatform/multiplatform-expect-actual.html)) |
-| Common interfaces + expect factory functions | Simpler than expect classes for ordinary bridges ([same](https://kotlinlang.org/docs/multiplatform/multiplatform-expect-actual.html)) |
 | `androidTarget { … }` | Replaces removed `android` DSL in 2.2.0 ([compatibility](https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html)) |
-| Compose Multiplatform **only with an ADR** | Explicit product choice ([Compose Multiplatform](https://kotlinlang.org/docs/multiplatform/compose-multiplatform-new-project.html)) |

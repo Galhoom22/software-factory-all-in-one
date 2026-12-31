@@ -1,10 +1,8 @@
 # JavaScript — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Stack-specific syntax lives in [`best-practices.md`](best-practices.md) and [`javascript-es2026/`](javascript-es2026/README.md). Cross-cutting rules live in factory homes below — **do not duplicate them**; apply them in JavaScript form.
+Stack-specific syntax lives in [`best-practices.md`](best-practices.md) and [`javascript-es2026/`](javascript-es2026/README.md). 
 
 ## 1. Clean Code (always on)
-
-Source: project / user `clean-code.mdc` + factory Clean Code rules.
 
 | Rule | JavaScript shape |
 |------|------------------|
@@ -13,7 +11,6 @@ Source: project / user `clean-code.mdc` + factory Clean Code rules.
 | Small focused units | Prefer short modules; extract when a block needs its own name |
 | Comments explain **why** | Do not narrate `for`; comment invariants / security / shortcuts |
 | Errors are part of the design | Throw/`reject` with real Errors; no silent empty `catch` |
-| Campsite rule | Leave the file clearer than you found it — only touch what the task needs |
 
 Ponytail still wins on size: smallest **complete** change that meets this bar — no Observer/DI scaffolding on a three-line fix.
 
@@ -40,26 +37,19 @@ Source: [`07-judgment/design-patterns.md`](../../07-judgment/design-patterns.md)
 
 ## 4. Modern syntax + cleanliness together
 
-A change fails this pack’s quality bar if it is:
-
-- syntactically old (`stop-using.md` hits) **or**
-- syntactically new but unreadable / untyped-by-accident / layered wrong **or**
-- “clever” iterator/`Proxy` usage that obscures intent.
-
-Prefer boring clarity with current ES idioms (`use-these.md`).
+An iterator or `Proxy` that hides the intent fails the bar as surely as old syntax. Prefer boring clarity with current ES idioms (`use-these.md`).
 
 ## 5. Automatic latest check (mandatory)
 
 Before non-trivial JavaScript work in a session:
 
-1. Open this pack (`best-practices` + version slice + this file).
+1. Open the pack.
 2. **Re-verify** the pinned line on [MDN JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) and/or [ECMA-262](https://262.ecma-international.org/) — do not trust chat memory for “latest.”
 3. If the vendor moved (new edition, new deprecations), update the pack in the same session when professionalism rises, through a pull request to the factory repository.
 4. Never silently bump the **product** browser/Node pin — propose ADR if the product should move.
 
 ## Related
 
-- Day pipeline: `08-IMPLEMENTATION-DAY.md` (stack pack + DSA + API readiness)
 - Engineering standards / Ponytail: always-on agent rules
 - Coverage: `coverage/06-technologies.md`
 

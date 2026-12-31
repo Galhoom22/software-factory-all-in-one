@@ -2,8 +2,6 @@
 
 Sources: [Breaking changes](https://docs.flutter.dev/release/breaking-changes) (3.44–3.50 entries), [material_ui migration](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui), [Architecture recommendations](https://docs.flutter.dev/app-architecture/recommendations), [Performance best practices](https://docs.flutter.dev/perf/best-practices).
 
-**Rule for agents:** do not introduce the left column in new code. When touching old code, migrate in the same change if cheap.
-
 | Stop using | Use instead |
 |------------|-------------|
 | `package:flutter/material.dart` and `package:flutter/cupertino.dart` (deprecated in 3.50) | `package:material_ui` and `package:cupertino_ui`; keep the SDK import only where a dependency still exposes, accepts or returns SDK types such as `ColorScheme` or `TextTheme` in its public API — the compatibility bridge cannot resolve that type mismatch — and record the exception until the dependency migrates; a value passed to a standalone `material_ui` or `cupertino_ui` API must use that package's own type, because the SDK and standalone types are distinct ([migration guide](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui)) |

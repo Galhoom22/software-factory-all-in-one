@@ -2,8 +2,6 @@
 
 Sources: [Compose November '26 release](https://developer.android.com/blog/posts/jetpack-compose-november-2026-release), [Architecture recommendations](https://developer.android.com/topic/architecture/recommendations), [Behavior changes: Android 16](https://developer.android.com/about/versions/16/behavior-changes-16).
 
-**Rule for agents:** do not introduce the left column in new code. When touching old code, migrate in the same change if cheap.
-
 | Stop using | Use instead |
 |------------|-------------|
 | Compose Material 2 (`androidx.compose.material`) | Material 3 |

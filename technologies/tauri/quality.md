@@ -1,6 +1,6 @@
 # Tauri — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Defaults live in [`best-practices.md`](best-practices.md) and [`tauri-2/`](tauri-2/README.md); Rust craft lives in [`rust/quality.md`](../rust/quality.md). Cross-cutting rules live in factory homes below — **do not duplicate them**.
+Defaults live in [`best-practices.md`](best-practices.md) and [`tauri-2/`](tauri-2/README.md); Rust craft lives in [`rust/quality.md`](../rust/quality.md). 
 
 ## 1. Clean Code (always on)
 

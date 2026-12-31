@@ -1,6 +1,6 @@
 # HTML — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Markup habits live in [`best-practices.md`](best-practices.md) and [`html-living/`](html-living/README.md).
+Markup habits live in [`best-practices.md`](best-practices.md) and [`html-living/`](html-living/README.md).
 
 ## 1. Clean Code in HTML shape
 
@@ -30,7 +30,7 @@ Before non-trivial HTML work:
 
 1. Open this pack (`best-practices` + `html-living/` slice).
 2. Re-check [MDN HTML](https://developer.mozilla.org/en-US/docs/Web/HTML) and/or [WHATWG HTML](https://html.spec.whatwg.org/multipage/) (especially [obsolete](https://html.spec.whatwg.org/multipage/obsolete.html)).
-3. Update the pack same session if professionalism rises, through a pull request to the factory repository.
+3.
 
 ## Related
 

@@ -14,8 +14,6 @@ Shared rules for every harness — the single rulebook, session habits and quali
 
 ## Official references
 
-Re-verify on the vendor site when bumping; prefer these over blogs.
-
 | Topic | Official URL | Checked |
 |-------|--------------|---------|
 | ChatGPT | https://chatgpt.com | 2026-12-22 |
@@ -25,7 +23,7 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 ## How to drive it
 
 - **Discovery pointer:** No native project file — paste AGENT_START summary + attach AGENTS excerpts / Pareto file-anchored blocks.
-- **Depth:** **full**. If thin: deepen from official docs before claiming high coverage %.
+- **Depth:** **full**.
 
 ## Use these
 
@@ -47,6 +45,5 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 
 ## Product vs pack
 
-- **Single rulebook:** product `AGENTS.md` (+ `docs/AGENT_START.md`) remains the only full constitution. This pack teaches **how to drive ChatGPT** so it obeys that rulebook.
+- This pack teaches **how to drive ChatGPT** so it obeys that rulebook.
 - Discovery pointer: No native project file — paste AGENT_START summary + attach AGENTS excerpts / Pareto file-anchored blocks.
-- Do not fork a second rulebook inside this pack.

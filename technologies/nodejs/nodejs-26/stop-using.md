@@ -2,8 +2,6 @@
 
 Sources: [26.0.0 release notes](https://nodejs.org/en/blog/release/v26.0.0), [Deprecations](https://nodejs.org/api/deprecations.html), [Security best practices](https://nodejs.org/en/learn/getting-started/security-best-practices).
 
-**Rule for agents:** do not introduce the left column in new code.
-
 ## Removed in 26
 
 | Stop using | Use instead |

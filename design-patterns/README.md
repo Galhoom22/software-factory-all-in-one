@@ -9,7 +9,7 @@ Ponytail stays the default: every pack's avoid-when is as strong as its use-when
 1. Name the design pain in one sentence.
 2. Run the selection procedure in the judgment guide (baseline first).
 3. Open only the candidate folders the table names.
-4. Write a Pattern Decision Record before landing a consequential abstraction.
+4. Write the record of that procedure before landing a consequential abstraction.
 
 ## Index
 

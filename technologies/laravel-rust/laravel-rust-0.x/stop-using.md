@@ -1,8 +1,6 @@
 # Laravel for Rust 0.x — stop using these
 
-Sources: the official pages cited per row (checked 2026-12-11).
-
-**Rule for agents:** do not introduce the left column in new code.
+Sources: the official pages cited per row.
 
 | Stop using | Use instead |
 |------------|-------------|

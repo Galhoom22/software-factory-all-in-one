@@ -1,6 +1,6 @@
 # Android Room — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Syntax and defaults live in [`best-practices.md`](best-practices.md) and [`room-3.0/`](room-3.0/README.md). Cross-cutting rules live in factory homes below — **do not duplicate them**; apply them in Room form.
+Syntax and defaults live in [`best-practices.md`](best-practices.md) and [`room-3.0/`](room-3.0/README.md). 
 
 ## 1. Clean Code (always on)
 

@@ -14,8 +14,6 @@ Shared rules for every harness — the single rulebook, session habits and quali
 
 ## Official references
 
-Re-verify on the vendor site when bumping; prefer these over blogs.
-
 | Topic | Official URL | Checked |
 |-------|--------------|---------|
 | Grok Build docs hub | https://docs.grok.com/build | 2026-12-22 |
@@ -35,16 +33,13 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
   | Desktop app (editor, Agents Window) | `.mdc` files in `.cursor/rules`, plus `AGENTS.md` | A plain `.md` file in that folder is ignored |
   | Terminal | `AGENTS.md`, `CLAUDE.md`, `.grok/rules/`, and also `.cursor/rules/` and `.claude/rules/` | Plain `.md` rules and `.mdc` rules with `alwaysApply: true` load in full in every session, so a long or repeated pointer file costs tokens each time. An `.mdc` rule with `globs` or a `description` loads only as a pointer; a manual one does not load |
 
-- **Depth:** **full**. If thin: deepen from official docs before claiming high coverage %.
+- **Depth:** **full**.
 
 ## Use these
 
 - Trust the project; keep `.cursor/rules` thin pointers to AGENTS.md / AGENT_START.
 - Use MCP only when the task needs it; auth failed servers before relying on them.
 - Day loop: one must-finish list → closeout → Pareto + handoff (implementation repos).
-- **Review never stalls ([SF-44](../../DECISIONS.md#sf-44-review-never-stalls-failover-keeps-quality)):** if CodeRabbit is rate-limited or unavailable, fail over immediately (CLI/IDE, Claude `/code-review:code-review`, separate agent session, or human bar with evidence) — never idle-wait.
-- **Finished branch cleanup ([SF-45](../../DECISIONS.md#sf-45-finished-branches-are-deleted-when-their-purpose-is-done)):** when a branch's purpose is fully done (PR merged/superseded + default-branch CI green), delete it immediately remote and local — only the default branch remains.
-- **Finished PR cleanup ([SF-46](../../DECISIONS.md#sf-46-finished-prs-close-and-the-repo-stays-clean)):** when a PR's purpose is fully done (merged or superseded), close finished work and delete its head branch — repo stays clean; always move forward.
 - Prefer @-mentions of real paths over pasting huge files.
 
 ## Stop using
@@ -62,25 +57,7 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 | Reading the new name as a new tool and seeding a new rule folder | Same product: keep `.cursor/`, and update names only in prose |
 | MCP red error ignored | Auth / fix server; prove with a live tool call |
 
-## Factory MCP (optional — SF-57)
-
-Point the harness at the kit MCP server so tools can route without dumping folders:
-
-```json
-{
-  "mcpServers": {
-    "software-factory": {
-      "command": "node",
-      "args": ["software-factory-all-in-one/mcp/server.mjs"]
-    }
-  }
-}
-```
-
-Use the path to the kit you have open (repository root or vendored folder). Tools: `factory_route_task`, `factory_get_guide`, `factory_check_gate`. Details: [`mcp/README.md`](../../mcp/README.md).
-
 ## Product vs pack
 
-- **Single rulebook:** product `AGENTS.md` (+ `docs/AGENT_START.md`) remains the only full constitution. This pack teaches **how to drive Cursor** so it obeys that rulebook.
+- This pack teaches **how to drive Cursor** so it obeys that rulebook.
 - Discovery pointer: Project `.cursor/rules/*.mdc` (thin always-on rules) + `AGENTS.md`.
-- Do not fork a second rulebook inside this pack.
