@@ -73,6 +73,7 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 | SF-63 | Existing code is evidence, not authority, and an audit never fixes | Accepted |
 | SF-64 | Routing is measured in the words people use, and a weak match says so | Accepted |
 | SF-84 | A finished web product is tried by a command, as every kind of person | Accepted |
+| SF-85 | The questions that lift a result come last, from a command | Accepted |
 | SF-83 | Nothing stands twice, nothing leaves unseen, and two gates hold it | Accepted |
 | SF-82 | Money is designed by shape, priced by evidence, and attacked on paper first | Accepted |
 | SF-81 | A document changes with what it describes, and a gate proves it | Accepted |
@@ -501,6 +502,16 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** Ship a zero-dependency stdio MCP server at `mcp/server.mjs` with tools `factory_route_task`, `factory_get_guide` and `factory_check_gate`. Config snippets live in harness packs. The server is optional; `ARCHITECTURE.md` remains the text router when MCP is off.
 - **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
 - **Related:** SF-03, SF-27, SF-56, SF-58.
+
+### SF-85 The questions that lift a result come last, from a command
+
+- **Date:** 2026-12-31
+- **Status:** Accepted; extends SF-84 from web products to seven areas of work
+- **Context:** The factory's aim is a result that is far better with it, in every area. A blind test of seven areas found that guides read before the draft moved nothing. `trial` had already shown that the same words work in the last lines before the report.
+- **Decision:** `finish <area>` prints short questions for frontend, UI, UX, backend, database, business and product, to be asked of the finished work. They live once, in `07-judgment/closing-questions.md`. The router's answer to every matched task and § 5 of the build card send you there at the end.
+- **Rejected:** more guide text (no effect), and the claim "better in every area": business did not gain over a plain second look, and small models hardly gained at all.
+- **Consequences:** ✅ Strong models met 71 % of the hidden checks in place of 56 %. ❌ A second pass costs time, and running programs were not part of the test.
+- **Related:** SF-79, SF-84.
 
 ### SF-84 A finished web product is tried by a command, as every kind of person
 

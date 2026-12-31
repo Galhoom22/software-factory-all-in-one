@@ -4,6 +4,18 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [4.15.0] - 2026-12-31
+
+### Added
+
+- `sfaio finish <area>`: the questions to ask of finished work just before you hand it over, for frontend, UI, UX, backend, database, business and product (`07-judgment/closing-questions.md`, SF-85). In a blind test two strong models met 71 % of the hidden checks with them, 64 % after a plain second look and 56 % without.
+- `coverage/09-measured-effect.md`: the test of seven areas, also what did not help. Guides read before the draft changed nothing that can be told from chance.
+
+### Changed
+
+- The router's answer and § 5 of the build card end with the closing questions.
+- `technologies/fastapi/`: FastAPI 0.170.9, one memory fix.
+
 ## [4.14.3] - 2026-12-31
 
 ### Changed
@@ -1846,7 +1858,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.14.3...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.15.0...HEAD
+[4.15.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.15.0
 [4.14.3]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.14.3
 [4.14.2]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.14.2
 [4.14.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.14.1

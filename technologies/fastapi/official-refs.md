@@ -19,5 +19,5 @@ Re-verify on [fastapi.tiangolo.com](https://fastapi.tiangolo.com/) when bumping.
 | Response model (output filtering) | https://fastapi.tiangolo.com/tutorial/response-model/ | 2026-12-01 |
 | Deployment concepts | https://fastapi.tiangolo.com/deployment/concepts/ | 2026-12-01 |
 
-**Pinned at check:** **0.170.8** (2026-12-30).  
+**Pinned at check:** **0.170.9** (2026-12-31).  
 **Context7:** ID open.

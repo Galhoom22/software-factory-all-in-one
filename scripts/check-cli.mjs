@@ -124,6 +124,17 @@ function commands() {
     if (r.status !== 2 || !why.test(r.stderr)) fail(`watch ${args.join(" ")} must be refused (exit ${r.status}): ${r.stderr.slice(0, 200)}`);
   }
   {
+    // The closing questions: the named areas and no other, and a wrong name says which there are.
+    const all = run(["finish", "frontend", "ui", "ux", "backend", "database", "business", "product"]);
+    if (all.status !== 0 || all.stdout.split("\n").filter((l) => l.startsWith("- ")).length < 70) fail(`finish must print the questions of all seven areas (exit ${all.status}): ${all.stderr}`);
+    const two = run(["finish", "UI, database", "ui"]);
+    if (two.status !== 0 || (two.stdout.match(/^\w+$/gm) ?? []).join() !== "UI,Database") fail(`finish must print each named area once and no other: ${two.stdout.slice(0, 300)}`);
+    for (const [args, why] of [[[], /needs the area/], [["ui", "legal"], /unknown area legal; the areas are frontend/]]) {
+      const r = run(["finish", ...args]);
+      if (r.status === 0 || !why.test(r.stderr)) fail(`finish ${args.join(" ")} must be refused (exit ${r.status}): ${r.stderr}`);
+    }
+  }
+  {
     // An MP4 starts at once when its index stands before its pictures. A box is its length, its name, its content.
     const box = (name, content = 0) => Buffer.concat([Buffer.from([0, 0, 0, 8 + content]), Buffer.from(name), Buffer.alloc(content)]);
     const film = path.join(tmp, "film.mp4");
