@@ -4,6 +4,18 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [4.14.3] - 2026-12-31
+
+### Changed
+
+- The pricing guide sends you to the people who are missing from a study of complaints before you write the gap down, and names one public place that shows reviews by country.
+- `technologies/sveltekit/`: SvelteKit 3.7.1 and Svelte 5.64.0, neither with a breaking change.
+
+### Fixed
+
+- The two payment guides disagreed about providers without idempotency keys: one demanded a key on every call. Both now say what protects you when there is none.
+- The sample text for a refused card said "Nothing was charged", which is not known while another try can still go through, and the one for an unclear answer now says "Don't pay again".
+
 ## [4.14.2] - 2026-12-31
 
 ### Changed
@@ -1834,7 +1846,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.14.2...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.14.3...HEAD
+[4.14.3]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.14.3
 [4.14.2]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.14.2
 [4.14.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.14.1
 [4.14.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.14.0

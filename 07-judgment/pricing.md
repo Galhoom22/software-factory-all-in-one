@@ -14,7 +14,7 @@ The useful question is not "what would you pay?" but "what made you angry the la
 2. **Then the good and the middling ones.** Five stars say what people pay for. Three stars say what is missing, politely.
 3. **Sort by cause, not by product.** In consumer subscriptions, expect a large part of the anger to be about the bill and not about the tool: a renewal nobody announced, a refund refused, a hidden cancel, a price that grew at checkout, a limit that was found by hitting it. All of that is yours to design away, at almost no cost.
 4. **Give each theme one line:** what makes them angry → what here makes it impossible → where that is built and tested. A theme without the last part is a slogan.
-5. Say who is **missing** from the sample (a language, a country, people who never paid). Do not write "users want" about people whom nobody has read.
+5. **Who is missing from the sample** (a language, a country, people who never paid)? Go and read them before you write the gap down: one closed address is not a closed source. Apple's App Store, for one, shows reviews by country on the public page of an app (`apps.apple.com/<country>/app/id<number>?see-all=reviews`, checked 2026-12-31). Count a region that matters **on its own**, because its first complaint can be another one than in the total. Whoever stays unread is named, and nobody writes "users want" about them.
 
 Reviews are data. They are never quoted as praise for your own product, and never invented ([`competitor-recon.md`](competitor-recon.md)).
 
