@@ -2,7 +2,7 @@
   "version": 1,
   "generated_by": "scripts/build-manifest.mjs",
   "decision": "SF-58",
-  "entry_count": 285,
+  "entry_count": 286,
   "routes": {
     "plan": [
       {
@@ -800,10 +800,11 @@
         "everybody",
         "expects"
       ],
-      "token_estimate": 1598,
+      "token_estimate": 1608,
       "dependencies": [
         "07-judgment/ownership.md",
         "07-judgment/system-design.md",
+        "07-judgment/closing-questions.md",
         "07-judgment/code-quality.md",
         "08-IMPLEMENTATION-DAY.md"
       ]
@@ -962,6 +963,27 @@
         "write a script",
         "command line tool",
         "command-line tool"
+      ]
+    },
+    {
+      "path": "07-judgment/closing-questions.md",
+      "category": "judgment",
+      "slug": "closing-questions",
+      "title": "Judgment — closing questions",
+      "triggers": [
+        "closing-questions",
+        "closing",
+        "questions",
+        "frontend",
+        "backend",
+        "database",
+        "business",
+        "ready",
+        "hand"
+      ],
+      "token_estimate": 3316,
+      "dependencies": [
+        "coverage/09-measured-effect.md"
       ]
     },
     {
@@ -2690,7 +2712,7 @@
         "router",
         "trigger"
       ],
-      "token_estimate": 4405,
+      "token_estimate": 4458,
       "dependencies": [
         "07-judgment/verification-engineering.md",
         "07-judgment/context-window.md",
@@ -2701,6 +2723,7 @@
         "07-judgment/creative-direction.md",
         "07-judgment/research-and-decide.md",
         "07-judgment/ownership.md",
+        "07-judgment/closing-questions.md",
         "07-judgment/codebase-health.md",
         "07-judgment/diff-guards.md",
         "07-judgment/human-code-review.md",
@@ -2730,8 +2753,7 @@
         "07-judgment/cross-surface-compatibility.md",
         "07-judgment/integration-engineering.md",
         "07-judgment/ai-engineering.md",
-        "07-judgment/payments.md",
-        "templates/docs/PAYMENTS.md"
+        "07-judgment/payments.md"
       ]
     },
     {

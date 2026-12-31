@@ -49,8 +49,8 @@ The fewest parts that keep § 3 true. No layer, setting or service for a guess. 
 
 1. Start it as a stranger would, and walk the main path of **every kind of person**. See the screens at phone and desktop width: `node <factory>/bin/cli.mjs look <address> <out.png> 390 844`. Forms or accounts? `… trial <address> --forms --as="Anna=fill('Email','a@example.com'); press('Sign in')"`, one `--as` for each kind of person, finds pages open to the wrong one, double entries, broken forms. It spoils the data. Repair what shames you.
 2. Pick the lines of § 3 that hurt most here. Try them on the running program; leave a test for each.
-3. Read your change as somebody who has to repair it at night. Delete what nobody misses.
-4. Read the request again beside the program. Answers carry exactly the fields it names. A limit that you invented (opening hours) goes out.
+3. Read your change as one who must repair it at night. Delete what nobody misses.
+4. Read the request again beside the program. Answers carry exactly the fields it names. A limit you invented (opening hours) goes out. Then your [closing questions](closing-questions.md).
 5. Tell the person what works, what you tried and decided for them, and what is still open.
 
 **A bug fix?** Find who else calls the broken code, repair the cause once where they share it, keep everything else as it was, and leave a test that fails without it.

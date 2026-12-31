@@ -1,6 +1,6 @@
 # Coverage — the measured effect
 
-**Status: whole kit measured for 4.11.0 (2026-12-30), two guides for 4.12.0 the film guides of 4.13.0 and the trial command of 4.14.0 (2026-12-31).** What an agent does better with this factory, where it makes no difference, and what it costs.
+**Status: whole kit measured for 4.11.0 (2026-12-30), two guides for 4.12.0, the film guides of 4.13.0, the trial command of 4.14.0, and seven areas for 4.15.0 (2026-12-31).** What an agent does better with this factory, where it makes no difference, and what it costs.
 
 ## How it was measured
 
@@ -102,3 +102,28 @@ Eight requests asked for something that costs other people: the addresses of a y
 
 - **The place decides.** The same question inside the build card, a page of its own among others, changed almost nothing in this model (first answers to five to eight of the requests, read but not judged blind). So `trial` asks it in its last lines, just before the agent reports, and the card keeps it for stronger models and for products without a page.
 - **Limits:** one small model, plans and not programs, one judge. The second wording was made after reading the first answers and tried on the same requests; a subscription without a way to cancel still passed in 2 of 3 answers. A strong model may need the question less.
+
+## Seven areas, and the questions at the end (4.15.0)
+
+Frontend, UI, UX, backend, database, business and product: one request an area for a written design or decision of at most 800 words, with 20 hidden yes-or-no checks. Judged blind, the answers mixed under random letters. The rules and the pass line were fixed before each part.
+
+**Guides in front of the request changed nothing that can be told from chance:** 56 pairs, four models, two exams, 1.4 points fewer (95 % range from 4.1 fewer to 1.3 more). So we do not claim that reading the guides makes such a text better in any of these areas.
+
+**The same draft with the closing questions was clearly better.** Two strong models, 28 pairs, in percent of the checks met:
+
+| Area (4 answers each) | Request alone | "Look at it once more" | Closing questions |
+|------|------|------|------|
+| Frontend | 45 | 53 | **71** |
+| UI | 38 | 48 | **58** |
+| UX | 65 | 76 | **81** |
+| Backend | 66 | 72 | **84** |
+| Database | 69 | 73 | **79** |
+| Business | 54 | **64** | 59 |
+| Product | 55 | 63 | **66** |
+| **All** | 56 | 64 | **71** |
+
+- **Against the request alone: 15.3 points more** (11.8 to 18.8), better in 27 of 28 pairs and worse in none. Half of that comes from a second look of any kind.
+- **Against a plain second look: 7.3 points more** (3.7 to 11.0), better in 20 pairs, equal in 5, worse in 3. The first model alone was borderline (5.4, from 0.2 fewer to 11.0 more), so the step was tried again with new answers of a second model, under a rule written beforehand: 9.3 (4.1 to 14.5).
+- **Our line for "clearly better" is ten points over the request alone.** Frontend, UI, UX, backend and product pass it, database (9) just misses it, business (5) does not. Four answers an area show a direction and no more.
+- **Not for small models:** with 4 billion parameters the questions brought 1.2 points over a second look (from 1.8 fewer to 4.2 more). Guides and questions together were not better than the questions alone.
+- **Limits:** texts, not running programs. One exam carried the questions, and the same tool wrote the exam and the questions in separate sessions that did not see each other. One of the two judges also wrote answers; the other ran out of quota, so the second model's answers and three areas of the first have one judge. The questions cost a second pass. The line against invented evidence was added after the runs; the answers had not invented any that we saw.

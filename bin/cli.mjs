@@ -69,6 +69,8 @@ Commands:
                         whose pages, broken forms, double entries, signing out. --forms only where the data may be spoilt
   watch <video> <picture.png> [--at=<seconds>]
                         The frames of a video in one picture, how loud it is, and where it is empty, frozen, silent or flashing
+  finish <area> [<area>…]
+                        The questions to ask of finished work just before you hand it over: frontend, ui, ux, backend, database, business, product
   mcp                   Start the kit's MCP server on stdin/stdout (for agents)
   version               Show the version of this kit
   help                  Show this help
@@ -371,6 +373,16 @@ function refuseArguments(argv, command) {
   if (argv.length) die(`${command} takes no arguments; got ${argv.join(" ")}. Try: sfaio help`);
 }
 
+/** The closing questions of the named areas, printed at the moment they work: after the draft, before the report. */
+function cmdFinish(argv) {
+  const text = fs.readFileSync(path.join(KIT, "07-judgment", "closing-questions.md"), "utf8").replace(/\r\n/g, "\n");
+  const areas = new Map(text.split(/^## /m).slice(1).map((part) => [part.slice(0, part.indexOf("\n")).trim().toLowerCase(), part.trim()]));
+  const wanted = [...new Set(argv.flatMap((a) => a.toLowerCase().split(",")).map((a) => a.trim()).filter(Boolean))];
+  const unknown = wanted.filter((a) => !areas.has(a));
+  if (!wanted.length || unknown.length) die(`${unknown.length ? `unknown area ${unknown.join(", ")}` : "finish needs the area of your work"}; the areas are ${[...areas.keys()].join(", ")}, for example: sfaio finish backend database`);
+  console.log(`Before you hand it over, ask each of these questions of your work. Does the answer stand there, concretely? What belongs to this work and is missing goes in, with a value or a rule; what does not fit it stays out. What only a test, a user or a source can answer is named as open, never invented. Never list or mention the questions.\n\n${wanted.map((a) => areas.get(a)).join("\n\n")}`);
+}
+
 /** The MCP server's own answer for one task, printed for an agent that has a shell but no MCP client. */
 function cmdRoute(argv) {
   // After "--" everything is the task, also a word that starts with a dash.
@@ -440,8 +452,9 @@ else if (cmd === "route") cmdRoute(rest);
 else if (cmd === "look") await (await import("../scripts/look.mjs")).look(rest);
 else if (cmd === "trial") await (await import("../scripts/trial.mjs")).trial(rest);
 else if (cmd === "watch") await (await import("../scripts/watch.mjs")).watch(rest);
+else if (cmd === "finish") cmdFinish(rest);
 else if (cmd === "mcp") {
   refuseArguments(rest, "mcp");
   await import("../mcp/server.mjs");
 }
-else die(`unknown command "${cmd}". The commands are init, update, doctor, route, look, trial, watch, mcp, version and help; an option stands behind its command: sfaio update --in-place`);
+else die(`unknown command "${cmd}". The commands are init, update, doctor, route, look, trial, watch, finish, mcp, version and help; an option stands behind its command: sfaio update --in-place`);
