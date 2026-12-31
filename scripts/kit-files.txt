@@ -87,7 +87,7 @@ e8d84515274a28a8 07-judgment/verification-engineering.md
 4fa8efb6c4113465 09-CI-CD.md
 f821741faf6f507f AGENTS.md
 e25ecc175c769583 ARCHITECTURE.md
-e164442d53b0507b CHANGELOG.md
+ac78cb7db3dabee0 CHANGELOG.md
 8676f7ee926d854c CLAUDE.md
 9c5e5c8a5bf230ce CODE_OF_CONDUCT.md
 0ee5b1372b9d90be CONTRIBUTING.md
@@ -288,9 +288,9 @@ bfd788147ea0ada6 markets/india/README.md
 86d7056d7655501e markets/united-states/README.md
 8c1faeac9473000c mcp/README.md
 e5d3d802d931d288 mcp/server.mjs
-a488e69b31718ba2 package.json
+21f9e5d2e1eb1d2f package.json
 4731e61866515eb2 routing-manifest.json
-6b6b88b9955e2829 scripts/browser.mjs
+55b93d7b41d9afb5 scripts/browser.mjs
 bbebf5c90051e3d5 scripts/build-manifest.mjs
 dcd8e519714bfc14 scripts/check-cli.mjs
 e63c5b0834bb227a scripts/check-content-integrity.mjs
@@ -315,11 +315,11 @@ da814a7531da79b0 scripts/originality-allowlist.json
 04034e9cbc928a4b scripts/prove-image.mjs
 8faa49defe11f1bf scripts/prove-json-schema.mjs
 f0ff9044dd66f884 scripts/prove-pwa.mjs
-570ca940a507543d scripts/published-files.txt
+22b716d2f9ce4e91 scripts/published-files.txt
 e7f955020b222bdd scripts/release-notes.mjs
 fc0f05a666679b66 scripts/release-npm.mjs
 a744daa8c38ce205 scripts/seed.mjs
-ac7df39bb35c0326 scripts/trial.mjs
+7c7592bf02d7f770 scripts/trial.mjs
 804530b0b6e53ba4 scripts/untrusted-source-hosts.json
 cdcc1b88b381221c scripts/verify.mjs
 4037fdfd85f9ae31 scripts/watch.mjs

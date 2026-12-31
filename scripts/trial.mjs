@@ -349,7 +349,7 @@ async function sendForms(visits, inside, address) {
           if (how === "plain") for (const { url: to, method, headers, body } of [...tab.sent]) {
             const data = inside(to, to) && (await body);
             const kind = Object.entries(headers).find(([header]) => /^content-type$/i.test(header))?.[1] ?? "application/x-www-form-urlencoded";
-            if (data) again.push(`fetch(${JSON.stringify(to)}, { method: ${JSON.stringify(method)}, credentials: "include", headers: { "Content-Type": ${JSON.stringify(kind)} }, body: ${JSON.stringify(data)} }).then((r) => r.text()).then(() => 1, () => 0)`);
+            if (data) again.push([to, { method, credentials: "include", headers: { "Content-Type": kind }, body: data }]);
           }
           for (const answer of tab.answers) if (answer.status >= 500) found.add(`  the form on ${where}, ${what}: answers ${answer.status}`);
           const ours = ({ id, kind }) => kind === "Document" || tab.sent.some((request) => request.id === id); // not a picture or a counter that the page loads meanwhile
@@ -371,7 +371,7 @@ async function sendForms(visits, inside, address) {
       return times;
     };
     const once = await places();
-    for (const request of again) await tab.run(request);
+    for (const [to, request] of again) await tab.call("(to, request) => fetch(to, request).then((r) => r.text()).then(() => 1, () => 0)", to, request);
     const twice = again.length ? await places() : once;
     const more = [...twice].filter(([where, times]) => times > (once.get(where) ?? 0));
     if (more.length) found.add(`  the same request sent twice was taken twice: ${more.slice(0, 4).map(([where, times]) => `${where} shows the entry ${times} times, not ${once.get(where) ?? 0}`).join("; ")}. An impatient second press or a phone that tries again does that`);

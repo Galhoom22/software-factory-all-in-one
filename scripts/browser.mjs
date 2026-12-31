@@ -215,6 +215,11 @@ export async function openBrowser(name, seconds, late, quiet = 500) {
         const { result, exceptionDetails } = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
         return exceptionDetails ? { failed: exceptionDetails.exception?.description?.split("\n")[0] ?? exceptionDetails.text } : { value: result?.value };
       };
+      /** Calls a function in the page. What it is given stays a value and never becomes code. */
+      const call = async (code, ...values) => {
+        const { result } = await send("Runtime.evaluate", { expression: "globalThis" });
+        await send("Runtime.callFunctionOn", { objectId: result.objectId, functionDeclaration: code, arguments: values.map((value) => ({ value })), awaitPromise: true });
+      };
       /** Runs what the user of the command wrote. It may use fill("Email", "anna@example.com") and press("Sign in"). */
       const act = async (script) => {
         // A click that opens another page ends the script on this one: what follows is about the new page.
@@ -227,7 +232,7 @@ export async function openBrowser(name, seconds, late, quiet = 500) {
       };
       if (browserItself) return { send };
       for (const part of ["Page", "Runtime", "Network"]) await send(`${part}.enable`);
-      return { send, run, act, pause, settled, diagnostics, answers, sent };
+      return { send, run, call, act, pause, settled, diagnostics, answers, sent };
     };
     let whole;
     const page = async (alone = false) => {
