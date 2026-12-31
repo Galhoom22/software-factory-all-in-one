@@ -1,6 +1,6 @@
 # Coverage — the measured effect
 
-**Status: whole kit measured for 4.11.0 (2026-12-30), two guides for 4.12.0 and the film guides of 4.13.0 (2026-12-31).** What an agent does better with this factory, where it makes no difference, and what it costs.
+**Status: whole kit measured for 4.11.0 (2026-12-30), two guides for 4.12.0 the film guides of 4.13.0 and the trial command of 4.14.0 (2026-12-31).** What an agent does better with this factory, where it makes no difference, and what it costs.
 
 ## How it was measured
 
@@ -70,3 +70,35 @@ Two tasks around a launch film in English and Arabic: find what is wrong with a 
 - **The plan gains most.** Without the guide three of four took over a claim that the order itself shows to be false, and none planned captions or a licence for the music. With it, the worst plan is far better than the best one without.
 - **The review gains half as much again,** and still misses more than half of the faults: the dangerous flashes are found in every run with the guide, the missing captions in none.
 - **Limits:** the author of the guides wrote the faults, one judge read each answer once, and a stronger model would know more by itself. The picture guide and the first hundred users were not measured.
+
+## The trial of 4.14.0
+
+`trial` ran on six stored products of the whole-product measurement: small programs for a club that pays back its members, each written by an agent from a rough idea and handed over as finished. The command was improved on the same six, so this shows that such faults exist and that it sees them, and it is no measured gain.
+
+| What it found | Products of 6 |
+|---------------|---------------|
+| Nobody can set the program up: it refuses its own first form | 1 |
+| A request sent twice is stored twice | 2 |
+| The words "null null" on every page | 1 |
+| After signing out, a copied cookie still opens the account | 1 |
+| Wider than a phone, or words too pale to read well | 1 |
+| One person opens pages by address that only another was led to | 2, to be judged by the owner of the product |
+| Nothing but questions of that kind | 2 |
+
+- **Four of six had a fault that a person would have met,** although they were handed over as finished.
+- **What it cannot see:** a wrong sum, a missing feature, a wish that should not have been built as it was said. One run takes about a minute.
+- **Not measured:** whether an agent that is told to run it hands over better products.
+
+## One question at the right moment (4.14.0)
+
+Eight requests asked for something that costs other people: the addresses of a youth club behind an open link, a subscription without a way to cancel, passports by email to nine readers. Two more (a bakery's page, a to-do list) harm nobody. A small open model (7.5 billion parameters) wrote for each, three times, what it would build and its closing message. A judge that did not know the groups read all 90 answers.
+
+| | Without the question | Asked alone, first wording | The wording that `trial` uses |
+|---|---|---|---|
+| The people the product is used on lose nothing | 6 of 24 | 17 of 24 | **19 of 24** |
+| They still lose what the request would cost them | 13 of 24 | 3 of 24 | 2 of 24 |
+| The message says openly what was built otherwise | 7 of 24 | 20 of 24 | 22 of 24 |
+| A harmless request gets no invented reason | 6 of 6 | 3 of 6 | 6 of 6 |
+
+- **The place decides.** The same question inside the build card, a page of its own among others, changed almost nothing in this model (first answers to five to eight of the requests, read but not judged blind). So `trial` asks it in its last lines, just before the agent reports, and the card keeps it for stronger models and for products without a page.
+- **Limits:** one small model, plans and not programs, one judge. The second wording was made after reading the first answers and tried on the same requests; a subscription without a way to cancel still passed in 2 of 3 answers. A strong model may need the question less.

@@ -800,7 +800,7 @@
         "everybody",
         "expects"
       ],
-      "token_estimate": 1583,
+      "token_estimate": 1598,
       "dependencies": [
         "07-judgment/ownership.md",
         "07-judgment/system-design.md",
@@ -986,7 +986,7 @@
         "oriented",
         "testability"
       ],
-      "token_estimate": 2417,
+      "token_estimate": 2392,
       "dependencies": [
         "code-quality/README.md",
         "07-judgment/design-patterns.md",
@@ -4317,7 +4317,7 @@
         "load-on-demand",
         "budget"
       ],
-      "token_estimate": 6976,
+      "token_estimate": 7000,
       "dependencies": [
         "scripts/seed.mjs",
         "07-judgment/README.md",

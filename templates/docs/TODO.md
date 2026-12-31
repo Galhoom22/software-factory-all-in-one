@@ -67,8 +67,9 @@ Inside a part the steps are done in their order; a step that has to wait is mark
 3. ⬜ Quality pass on the screens: accessibility, phone width, wording — read: `project-ui/PRE-DELIVERY-UX.md`
 4. ⬜ The owner has approved the screens — read: `docs/DELIVERY.md`
 5. ⬜ F-01 {{FEATURE}}: built, tested and reviewed (one step like this for each feature) — read: `software-factory-all-in-one/08-IMPLEMENTATION-DAY.md`, `software-factory-all-in-one/04-FEATURE_SDLC.md`
-6. ⬜ The security and privacy rules hold in the finished code, with a test for each that matters — read: `docs/SECURITY.md`, `software-factory-all-in-one/07-judgment/verification-engineering.md`
-7. ⬜ Integration test of the whole flow with fictional data, when the owner calls it — read: `software-factory-all-in-one/02-DELIVERY.md`
+6. ⬜ Tried as a stranger and as every kind of person, on data that may be spoilt, and what it found is repaired — read: `software-factory-all-in-one/07-judgment/build-card.md`
+7. ⬜ The security and privacy rules hold in the finished code, with a test for each that matters — read: `docs/SECURITY.md`, `software-factory-all-in-one/07-judgment/verification-engineering.md`
+8. ⬜ Integration test of the whole flow with fictional data, when the owner calls it — read: `software-factory-all-in-one/02-DELIVERY.md`
 
 ## 6. Launch
 

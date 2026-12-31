@@ -50,6 +50,7 @@ Your idea is in this repository, so keep its online copy private: after the firs
 | `doctor` | Says whether the repository is healthy: what is missing, changed, unsafe or still a placeholder, with its place |
 | `route "add a login page"` | Names the few documents an agent should open for a task |
 | `look index.html phone.png 390 844` | Photographs a page up to 12,000 px tall with the Chrome, Edge, Chromium or Brave you already have, and reports script errors and missing files; `--scale=3 --screen` for the exact pixels of an app store. Needs Node.js 22 or newer |
+| `trial http://localhost:3000 --as="Anna=fill('Email','anna@example.com'); press('Sign in')" --forms` | Uses a running web product as a stranger and as each person you name, and says what is wrong: dead links, script errors, whose pages open for whom, broken forms, double entries, a session that outlives signing out. Only on data that may be spoilt. Same browser and Node.js as `look` |
 | `watch film.mp4 sheet.png` | Puts 16 frames of a video into one picture and says how loud it is and where it is empty, frozen, silent or flashing. Needs the same browser as `look`, no FFmpeg |
 | `mcp` | Starts the kit's MCP server for an agent ([`mcp/README.md`](mcp/README.md)) |
 
@@ -180,7 +181,7 @@ Industry-surface breadth (mobile/desktop/games/…) is tracked separately (~51%)
 09-CI-CD.md               CI/CD phases for honest Done
 EXCELLENCE.md             North star + upgrade ratchet
 ARCHITECTURE.md           Task routes (load only what you need), which instruction wins, owners
-DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-83)
+DECISIONS.md              Why the kit is shaped this way (SF-01 … SF-84)
 CHANGELOG.md              What changed, and how to update a vendored copy
 AGENTS.md · CLAUDE.md     Rules for agents working on the kit itself
 llms.txt                  Optional map for AI systems that read it (not a Google Search requirement)

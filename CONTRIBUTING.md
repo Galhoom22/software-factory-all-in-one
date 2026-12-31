@@ -104,7 +104,8 @@ Good advice that changes nothing is reading that costs. If an agent does as well
 3. Judge the results without knowing which is which, best by somebody who wrote neither the guide nor the test, and never tune the guide to the test.
 4. No clear difference: sharpen the guide and prove it on a fresh task, or leave it out. Often a step that makes the agent *run and look at* its work changes more than another page of advice.
 5. The result is the only measure. A guide that forbids ideas is the wrong guide; the red lines of law, safety, privacy and other people's money stay.
-6. Write the numbers into [`coverage/09-measured-effect.md`](coverage/09-measured-effect.md), the disappointing ones too.
+6. **What must not be missed is asked at its moment, not only written on a page.** A question inside a guide was read past; the same question as the last lines of a command was answered. Give it to a command or a gate that the agent uses at that step.
+7. Write the numbers into [`coverage/09-measured-effect.md`](coverage/09-measured-effect.md), the disappointing ones too.
 
 ### Cold-reader check
 
@@ -134,6 +135,7 @@ The method is the reader-testing stage of `doc-coauthoring` in [anthropics/skill
    node scripts/check-routing-manifest.mjs
    node scripts/check-token-budget.mjs
    node scripts/check-cli.mjs
+   node scripts/check-trial.mjs
    node scripts/check-structure.mjs
    node scripts/check-requirements-activation.mjs
    node scripts/check-seed.mjs

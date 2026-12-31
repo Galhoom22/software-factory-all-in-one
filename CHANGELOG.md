@@ -4,6 +4,23 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [4.14.0] - 2026-12-31
+
+**Your product is tried like a stranger would try it, before a stranger does.** `seed.mjs --update` refreshes the vendored kit; your own files stay as they are. Worth taking over by hand: the new step of `templates/docs/TODO.md` for the trial.
+
+### Added
+
+- `trial http://localhost:3000 --as="Anna=…" --forms`: uses a running web product as a stranger and as each kind of person and says what is wrong: dead links, script errors, unfinished text, who can open whose pages, forms that break or are taken twice, and what stays open after signing out (SF-84). `check-trial.mjs` proves it on planted faults.
+- The trial ends with a question: who loses if this stays exactly as it was asked? In a blind test a small model then built what harms nobody in 19 of 24 unwise requests instead of 6, and left harmless ones alone ([`coverage/09-measured-effect.md`](coverage/09-measured-effect.md)). The build card asks it too.
+
+### Changed
+
+- The to-do list of a product has a step for this trial.
+
+### Fixed
+
+- `look` and `watch` wait up to a minute to remove the browser's folder: on a busy Windows a browser that was ended keeps its files for many seconds.
+
 ## [4.13.0] - 2026-12-31
 
 **Films, pictures and the first users, and nothing said twice.** `seed.mjs --update` refreshes the vendored kit; your own files stay as they are. Worth taking over by hand: the new steps of `templates/docs/TODO.md` for pictures, the film, support and the launch.
@@ -1801,7 +1818,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.13.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.14.0...HEAD
+[4.14.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.14.0
 [4.13.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.13.0
 [4.12.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.12.0
 [4.11.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.11.0

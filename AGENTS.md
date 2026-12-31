@@ -38,6 +38,7 @@ node scripts/check-content-integrity.mjs
 node scripts/check-routing-manifest.mjs
 node scripts/check-token-budget.mjs
 node scripts/check-cli.mjs
+node scripts/check-trial.mjs         # needs Chrome, Edge, Chromium or Brave
 node scripts/check-structure.mjs
 node scripts/check-requirements-activation.mjs
 node scripts/check-seed.mjs

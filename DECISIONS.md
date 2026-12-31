@@ -72,6 +72,7 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 | SF-62 | Ideas come in, expression stays original, and a gate proves it | Accepted |
 | SF-63 | Existing code is evidence, not authority, and an audit never fixes | Accepted |
 | SF-64 | Routing is measured in the words people use, and a weak match says so | Accepted |
+| SF-84 | A finished web product is tried by a command, as every kind of person | Accepted |
 | SF-83 | Nothing stands twice, nothing leaves unseen, and two gates hold it | Accepted |
 | SF-82 | Money is designed by shape, priced by evidence, and attacked on paper first | Accepted |
 | SF-81 | A document changes with what it describes, and a gate proves it | Accepted |
@@ -500,6 +501,16 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** Ship a zero-dependency stdio MCP server at `mcp/server.mjs` with tools `factory_route_task`, `factory_get_guide` and `factory_check_gate`. Config snippets live in harness packs. The server is optional; `ARCHITECTURE.md` remains the text router when MCP is off.
 - **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
 - **Related:** SF-03, SF-27, SF-56, SF-58.
+
+### SF-84 A finished web product is tried by a command, as every kind of person
+
+- **Date:** 2026-12-31
+- **Status:** Accepted; gives § 5 of the build card a tool
+- **Context:** The measurement of whole products showed no gain from the guides. A new look at the stored products explains part of it: agents called them finished although one refused its own set-up form, two stored a repeated request twice, and one kept a session alive after signing out. The build card already says all of that. Words did not make anybody start the program and try it.
+- **Decision:** `trial` opens the running product in the installed browser as a stranger and as each person named, walks the pages, compares who can open what, sends the forms with wrong and repeated input, and looks again after signing out. It reports what a program can see and says that the main task still has to be done by hand. Its last lines ask who would lose if the product stayed as it was asked for, because a small model answered that question there and read past it in the guide. `check-trial.mjs` runs it against a product with planted faults and against the same product without them, where it must stay silent.
+- **Rejected:** a test library as a dependency (the kit has none), and a verdict of its own on who may see what: it lists the pages and asks, because only the product's owner knows.
+- **Consequences:** ✅ Faults show before a person meets them. ❌ It writes test entries, so it belongs on data that may be spoilt, and it sees only web products.
+- **Related:** SF-79, SF-83.
 
 ### SF-83 Nothing stands twice, nothing leaves unseen, and two gates hold it
 
