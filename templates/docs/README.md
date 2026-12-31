@@ -10,6 +10,7 @@ Product repos keep **flat** filenames under `docs/` (compatible with CI and AGEN
 | 03 | [`SRS.md`](SRS.md) | How (stack, FR/NFR, owners) |
 | 04 | [`API_CONTRACT.md`](API_CONTRACT.md) | Shared FE/BE interface |
 | 05 | [`COMPLIANCE.md`](COMPLIANCE.md) · [`SECURITY.md`](SECURITY.md) | Red lines |
+| 05, if the product takes money | [`PAYMENTS.md`](PAYMENTS.md) | Payment decisions, states, bad sequences |
 | 06 | [`DELIVERY.md`](DELIVERY.md) | Actor-loop delivery |
 | 06b | [`TODO.md`](TODO.md) | Every step until the product is finished: done, now, next |
 | 07 | [`DECISIONS.md`](DECISIONS.md) · [`decision-logs/`](decision-logs/) | Lasting ADRs + light forks (no parallel SAD.md) |

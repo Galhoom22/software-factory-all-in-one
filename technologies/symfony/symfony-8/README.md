@@ -1,6 +1,6 @@
 # Symfony 8 — version slice
 
-**Current stable (check day):** **8.2.x**, latest **8.2.2** on 2026-12-22 ([releases/8.2](https://symfony.com/releases/8.2)) — PHP **≥ 8.4.0**  
+**Current stable (check day):** **8.2.x**, latest **8.2.3** on 2026-12-31 ([releases/8.2](https://symfony.com/releases/8.2)) — PHP **≥ 8.4.0**  
 **Docs:** [symfony.com/doc/current](https://symfony.com/doc/current/index.html) (tracks current stable)  
 **LTS (if product chooses):** **7.4.x** — PHP **≥ 8.2.0** ([releases/7.4](https://symfony.com/releases/7.4))  
 **Support:** a non-LTS minor lasts about eight months: 8.1 ends in January 2027 and 8.2 in July 2027, so plan the next minor, or pin the LTS. 8.3 is in development — do not pin production to it.  

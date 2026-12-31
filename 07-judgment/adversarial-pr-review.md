@@ -97,6 +97,18 @@ Two changes that are each green can still break together. When the base has move
 
 Source: Archon's [merge](https://github.com/coleam00/Archon/blob/50d670c6ca1c8fe431aeef0dab83681f20728f03/.archon/workflows/sdlc/.shared/policy/merge.md) and [build](https://github.com/coleam00/Archon/blob/50d670c6ca1c8fe431aeef0dab83681f20728f03/.archon/workflows/sdlc/.shared/policy/build.md) policies (MIT, checked 2026-12-22; method only, original wording).
 
+## Attack a plan before it is built
+
+The cheapest place to find a wrong design is the paper. Use this for a plan whose mistakes cost money, data or trust (payments, permissions, a migration, a public contract), not for ordinary work.
+
+1. **Two or three readers who see each other's work never,** each with another job: one *attacks* (walk each path with a crash, a timeout, a repeat and a changed order at each step), one *builds on paper* (tomorrow, alone, unable to ask: where would I have to guess? open the real code), one *uses* it (the customer, or whoever operates it). One prompt for all three gives you the same ten findings three times.
+2. **The brief asks for faults, not for a verdict.** It gives the paths to read, the form of a finding (the sequence that fails, the exact new wording, how likely), what counts as critical, and permission to say "no fault found". It names the points that are settled and the ones that only an outsider can answer, so that nobody spends the round on them.
+3. **Judge every finding at the source.** Right: fix it. Wrong, or a cure worse than the illness: write down why. Reviewers are sure of themselves in both cases. Keep the list of what was not taken, or the next round brings it back.
+4. **Many findings, few causes.** Forty remarks that need forty new sentences are a sign of a shape that is wrong. Sort them by what makes them possible, and change that: a constraint that replaces six rules, a fact that is stored once and calculated from. A plan that grows with every round is getting worse.
+5. **Let a machine look where people cannot.** Rules with dates, money or states go into a small model that plays random histories against a few sentences that must always hold. It finds in seconds what three careful readers missed.
+6. **Again, until a round changes nothing that counts.** Tell the readers what changed and ask first whether it closes the old sequences, then what it opened. A score is only a thermometer: say "ready" when no open finding would harm somebody, name what waits for an outsider, and what happens until that answer comes.
+
+
 ## Forbid
 
 | Do not | Why |

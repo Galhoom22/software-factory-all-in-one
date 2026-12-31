@@ -4,6 +4,26 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [4.12.0] - 2026-12-31
+
+**Money, from the first idea to the refund.** `seed.mjs --update` refreshes the vendored kit; your own files stay as they are. Worth taking over by hand: when your product takes money, copy `templates/docs/PAYMENTS.md` to `docs/`. For a product that already runs, begin with its column "Today" and with § Audit what already runs in `payments.md`.
+
+### Added
+
+- [`07-judgment/pricing.md`](07-judgment/pricing.md): what makes people angry about paying, a market table that is true, the sum that sets the floor, a list that is read in one look, and what the numbers after launch mean (SF-82).
+- [`templates/docs/PAYMENTS.md`](templates/docs/PAYMENTS.md): a payment plan with the decisions, the questions for others, the states and twenty bad sequences already in it. The same table audits a product that already takes money.
+- [`07-judgment/adversarial-pr-review.md`](07-judgment/adversarial-pr-review.md) § Attack a plan before it is built.
+- Egypt: the licence for job platforms and who may be charged for a placement, read in the official gazette.
+
+### Changed
+
+- [`07-judgment/payments.md`](07-judgment/payments.md) now teaches the design: four records, a table shape that makes a double payment harmless, "unclear" as a state, what the buyer sees, the card network's rules for renewals, plan changes proved by a small model, disputes, restore, the questions for a provider, and an audit in twelve rows.
+- [`07-judgment/payment-gateways.md`](07-judgment/payment-gateways.md): what a merchant of record forbids comes before its fee; Lemon Squeezy closes on 31 March 2027.
+- The UX/UI playbook has the five-second test for screens where people are tense.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) § Prove the difference: a new guide is merged only after the same task with it and without it shows a clear difference.
+- [`coverage/09-measured-effect.md`](coverage/09-measured-effect.md): what the two money guides changed. A small model found almost twice as many payment faults, a strong one only two more of 29.
+- Gulf: the Saudi rule for contracts that renew by themselves. Electron, FastAPI and Symfony packs are on the latest releases.
+
 ## [4.11.0] - 2026-12-30
 
 This update adds checks for specific forms of document drift and for ownership, plus guidance for design and decisions. `seed.mjs --update` refreshes the vendored kit. Your own files stay as they are; take these over by hand, each number as one change:
@@ -1748,7 +1768,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.11.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.12.0...HEAD
+[4.12.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.12.0
 [4.11.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.11.0
 [4.10.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.10.0
 [4.9.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.9.0

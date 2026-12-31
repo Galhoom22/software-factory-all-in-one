@@ -38,7 +38,7 @@ Point the team at the problems most worth solving for the users and the business
 ## Kit homes
 
 - Method: [`01-STEPS.md`](../../01-STEPS.md) · [`02-DELIVERY.md`](../../02-DELIVERY.md) (actor loop; experiments are not cut-down products) · [`04-FEATURE_SDLC.md`](../../04-FEATURE_SDLC.md) (Done ≠ Released ≠ Outcome)
-- Judgment: [`competitor-recon.md`](../../07-judgment/competitor-recon.md) · [`compliance-ethics-risk.md`](../../07-judgment/compliance-ethics-risk.md) · [`software-factory.md`](../../07-judgment/software-factory.md) (outcome metrics)
+- Judgment: [`competitor-recon.md`](../../07-judgment/competitor-recon.md) · [`pricing.md`](../../07-judgment/pricing.md) · [`compliance-ethics-risk.md`](../../07-judgment/compliance-ethics-risk.md) · [`software-factory.md`](../../07-judgment/software-factory.md) (outcome metrics)
 - Templates: [`requirements.md`](../../templates/requirements.md) · [`docs/PRD.md`](../../templates/docs/PRD.md) · [`docs/BRD.md`](../../templates/docs/BRD.md)
 
 ## Sources

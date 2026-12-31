@@ -1,6 +1,6 @@
 # Symfony — technology pack
 
-**Pinned slice for new work in this pack:** **Symfony 8.2.x** (current stable, **8.2.2**, checked 2026-12-22; supported until July 2027; `symfony.com/doc/current` tracks this line).  
+**Pinned slice for new work in this pack:** **Symfony 8.2.x** (current stable, **8.2.3**, checked 2026-12-31; supported until July 2027; `symfony.com/doc/current` tracks this line).  
 **Official home:** [Documentation hub](https://symfony.com/doc) · [Setup](https://symfony.com/doc/current/setup.html) · [Best practices](https://symfony.com/doc/current/best_practices.html) · [Releases](https://symfony.com/releases)
 
 **Requires (8.2 stable):** PHP **8.4.0+** (extensions: Ctype, iconv, PCRE, Session, SimpleXML, Tokenizer).  
