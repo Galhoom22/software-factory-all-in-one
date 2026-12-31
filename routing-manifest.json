@@ -378,7 +378,7 @@
         "again",
         "06"
       ],
-      "token_estimate": 23049,
+      "token_estimate": 23120,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "02-DELIVERY.md",
@@ -2365,7 +2365,7 @@
         "person",
         "fits"
       ],
-      "token_estimate": 5409,
+      "token_estimate": 5529,
       "dependencies": [
         "07-judgment/payments.md",
         "07-judgment/integration-engineering.md",
@@ -2403,7 +2403,7 @@
         "has",
         "checked"
       ],
-      "token_estimate": 4904,
+      "token_estimate": 4936,
       "dependencies": [
         "07-judgment/payment-gateways.md",
         "07-judgment/pricing.md",
@@ -2531,7 +2531,7 @@
         "nobody",
         "buys"
       ],
-      "token_estimate": 2084,
+      "token_estimate": 2177,
       "dependencies": [
         "07-judgment/payment-gateways.md",
         "07-judgment/payments.md",
