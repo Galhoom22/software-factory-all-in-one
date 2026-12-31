@@ -15,7 +15,7 @@ aadb36b22cf10116 01-STEPS.md
 3a130a9efa01a6d7 03-PROTOTYPE.md
 012693e65dc2df7f 04-FEATURE_SDLC.md
 38746ca005cf8c79 05-PROMPTS.md
-d6291e7d8a4aebb7 06-LESSONS.md
+ccdfd642dfb468b1 06-LESSONS.md
 0682f7351d3493ce 07-judgment/README.md
 e0ff636c5cff774a 07-judgment/adversarial-pr-review.md
 bca851422b26b1af 07-judgment/agent-skills.md
@@ -63,11 +63,11 @@ ee3548c6ebc24c2b 07-judgment/lean-agent-instructions.md
 bf1f9ec246b8b311 07-judgment/mobile-release.md
 f5f33c26ae017ca3 07-judgment/ownership.md
 8a8bcb279ffce22b 07-judgment/packages.md
-8cd2a7bd66db0ca1 07-judgment/payment-gateways.md
-24131b80152e4989 07-judgment/payments.md
+5f635cc589232896 07-judgment/payment-gateways.md
+a3766b1ab1c5fa0b 07-judgment/payments.md
 22020687ee39f185 07-judgment/playbook-freshness.md
 09903af94bb53ccd 07-judgment/playwright-e2e.md
-537eb96715fe33e2 07-judgment/pricing.md
+369c6d7e31333a97 07-judgment/pricing.md
 fadddf9b37be9c9c 07-judgment/product-images.md
 adef7c5ec5fc7904 07-judgment/product-video.md
 b2508aeca1d612d1 07-judgment/realtime.md
@@ -87,7 +87,7 @@ e8d84515274a28a8 07-judgment/verification-engineering.md
 4fa8efb6c4113465 09-CI-CD.md
 f821741faf6f507f AGENTS.md
 e25ecc175c769583 ARCHITECTURE.md
-23b25b33a1077e27 CHANGELOG.md
+cd56718362a83653 CHANGELOG.md
 8676f7ee926d854c CLAUDE.md
 9c5e5c8a5bf230ce CODE_OF_CONDUCT.md
 ff8e46699f75c56c CONTRIBUTING.md
@@ -288,8 +288,8 @@ bfd788147ea0ada6 markets/india/README.md
 86d7056d7655501e markets/united-states/README.md
 8c1faeac9473000c mcp/README.md
 e5d3d802d931d288 mcp/server.mjs
-cbb5d4940eeaef6f package.json
-545c7af72985110f routing-manifest.json
+8d2ab2fb747524e4 package.json
+e36b44c48a0dd89b routing-manifest.json
 55b93d7b41d9afb5 scripts/browser.mjs
 bbebf5c90051e3d5 scripts/build-manifest.mjs
 dcd8e519714bfc14 scripts/check-cli.mjs
@@ -315,7 +315,7 @@ da814a7531da79b0 scripts/originality-allowlist.json
 04034e9cbc928a4b scripts/prove-image.mjs
 8faa49defe11f1bf scripts/prove-json-schema.mjs
 f0ff9044dd66f884 scripts/prove-pwa.mjs
-d23ffca5934f97b3 scripts/published-files.txt
+9ffb41841a576694 scripts/published-files.txt
 e7f955020b222bdd scripts/release-notes.mjs
 fc0f05a666679b66 scripts/release-npm.mjs
 a744daa8c38ce205 scripts/seed.mjs
@@ -679,11 +679,11 @@ fed5d4f32c85fbee technologies/spring-boot/spring-boot-4.2/README.md
 b856fe83d2d79923 technologies/spring-boot/spring-boot-4.2/common-mistakes.md
 341868a0404de1fb technologies/spring-boot/spring-boot-4.2/stop-using.md
 2c89c0ffde957772 technologies/spring-boot/spring-boot-4.2/use-these.md
-68ced39c2175aeef technologies/sveltekit/README.md
+57cdf219f68522fb technologies/sveltekit/README.md
 3142f8ab9ff76212 technologies/sveltekit/best-practices.md
-e1b88170fc1b9260 technologies/sveltekit/official-refs.md
+ec4a574261dee3a2 technologies/sveltekit/official-refs.md
 b7e8671428426301 technologies/sveltekit/quality.md
-5b1a20093749fada technologies/sveltekit/sveltekit-3/README.md
+7e73d9e4bc4cc2c7 technologies/sveltekit/sveltekit-3/README.md
 da8e5aea14ad9a39 technologies/sveltekit/sveltekit-3/common-mistakes.md
 f9ead4338b30ac08 technologies/sveltekit/sveltekit-3/stop-using.md
 2643860f4f55dc57 technologies/sveltekit/sveltekit-3/use-these.md
