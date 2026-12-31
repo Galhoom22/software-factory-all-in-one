@@ -16,6 +16,7 @@ This table is the only list of judgment guides. Hub documents link the slot, not
 | Making something that people look at (a page, a look, an identity) that must be original and not generic | [`creative-direction.md`](creative-direction.md) | 03 prototype · DESIGN.md · ANTI-SLOP |
 | Choosing whether, what or for whom to build, a price or a way; **or** the factory has no guide for the subject (research, competitors, options, recommendation) | [`research-and-decide.md`](research-and-decide.md) | 01-STEPS Phase 0 · DECISIONS |
 | The product resembles another one; its name, logo or look; a file, font, picture or package from outside; before every launch | [`ownership.md`](ownership.md) | COMPLIANCE § 7 · competitor-recon · packages |
+| Work in the frontend, UI, UX, backend, database, business or product is ready and you are about to hand it over | [`closing-questions.md`](closing-questions.md), only the sections of your areas | build-card § 5 |
 | Several patterns exist for one job and it is unclear which to copy; a clean-up, technical-debt or dead-code audit is asked for; an agent repeats a mistake that existing code taught it | [`codebase-health.md`](codebase-health.md) | code-quality · diff-guards · change-sizing |
 | Agent just produced code, tests, or docs — second pass before present/commit/merge (AI failure modes, test bloat, docs-as-claims) | [`diff-guards.md`](diff-guards.md) | code-quality · human-code-review · verification-engineering |
 | Code was written or changed | [`human-code-review.md`](human-code-review.md) | 08 review |
