@@ -26,6 +26,9 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: read
     outputs:
       notes: ${{ steps.notes.outputs.text }}
     steps:
@@ -52,6 +55,16 @@ jobs:
           fi
           if ! git merge-base --is-ancestor HEAD origin/main; then
             echo "::error::The tagged commit is not on main"
+            exit 1
+          fi
+
+      - name: No open code-scanning alert on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          OPEN="$(gh api "repos/$GITHUB_REPOSITORY/code-scanning/alerts?state=open&ref=refs/heads/main" --jq '.[] | .rule.id + " " + .html_url')"
+          if [ -n "$OPEN" ]; then
+            echo "::error::Settle these alerts first: $(echo "$OPEN" | tr '\n' ' ')"
             exit 1
           fi
 

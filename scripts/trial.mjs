@@ -334,7 +334,7 @@ async function sendForms(visits, inside, address) {
               if (e.tagName !== "INPUT" && e.tagName !== "TEXTAREA" || /submit|button|image|reset/.test(e.type)) continue;
               const number = e.type === "number" || /decimal|numeric/.test(e.inputMode) || /amount|price|qty|quantity|count|total/i.test(e.name);
               const plain = number ? (e.min && Number(e.min) > 3 ? e.min : "3") : e.type === "email" ? "${mark}@example.com" : e.type === "date" ? new Date().toISOString().slice(0, 10) : e.type === "url" ? "https://example.com/${mark}" : e.type === "tel" ? "0000000000" : "${mark}${"<i id=" + mark + ">x</i>"}".slice(0, e.maxLength > 0 ? e.maxLength : undefined);
-              const value = ${JSON.stringify(how)} === "empty" ? "" : ${JSON.stringify(how)} === "odd" ? (number ? "-1" : "é".repeat(20000)) : plain;
+              const value = ${how === "empty"} ? "" : ${how === "odd"} ? (number ? "-1" : "é".repeat(20000)) : plain;
               Object.getOwnPropertyDescriptor(Object.getPrototypeOf(e), "value").set.call(e, value);
               for (const kind of ["input", "change"]) e.dispatchEvent(new Event(kind, { bubbles: true }));
             }

@@ -4,6 +4,16 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [4.14.2] - 2026-12-31
+
+### Changed
+
+- A release stops while the code scan of `main` has an open alert (`publish-npm.yml`).
+
+### Fixed
+
+- The two alerts of the code scanner on `trial` are settled. They were about three fixed words, so nobody was at risk. 4.14.1 had changed another place and said that it settled them.
+
 ## [4.14.1] - 2026-12-31
 
 ### Fixed
@@ -1824,7 +1834,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.14.1...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.14.2...HEAD
+[4.14.2]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.14.2
 [4.14.1]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.14.1
 [4.14.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.14.0
 [4.13.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.13.0

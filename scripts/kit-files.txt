@@ -7,7 +7,7 @@ a5017fd5cb51d0c1 .github/ISSUE_TEMPLATE/enhancement.md
 df6add37b583b0ba .github/dependabot.yml
 577ff15f5efef528 .github/pull_request_template.md
 4683cf507c9770a0 .github/workflows/ci.yml
-85c77817a7d6bc66 .github/workflows/publish-npm.yml
+53a4e0fc94e19ffd .github/workflows/publish-npm.yml
 9a339d2edb91bec8 .gitignore
 8a99739e35c1a7e5 00-USAGE.md
 aadb36b22cf10116 01-STEPS.md
@@ -15,7 +15,7 @@ aadb36b22cf10116 01-STEPS.md
 3a130a9efa01a6d7 03-PROTOTYPE.md
 012693e65dc2df7f 04-FEATURE_SDLC.md
 38746ca005cf8c79 05-PROMPTS.md
-c27068567c52003d 06-LESSONS.md
+d6291e7d8a4aebb7 06-LESSONS.md
 0682f7351d3493ce 07-judgment/README.md
 e0ff636c5cff774a 07-judgment/adversarial-pr-review.md
 bca851422b26b1af 07-judgment/agent-skills.md
@@ -87,10 +87,10 @@ e8d84515274a28a8 07-judgment/verification-engineering.md
 4fa8efb6c4113465 09-CI-CD.md
 f821741faf6f507f AGENTS.md
 e25ecc175c769583 ARCHITECTURE.md
-ac78cb7db3dabee0 CHANGELOG.md
+23b25b33a1077e27 CHANGELOG.md
 8676f7ee926d854c CLAUDE.md
 9c5e5c8a5bf230ce CODE_OF_CONDUCT.md
-0ee5b1372b9d90be CONTRIBUTING.md
+ff8e46699f75c56c CONTRIBUTING.md
 089dd533e09de31b DECISIONS.md
 8bd59d074b2e5ece EXCELLENCE.md
 39cae980211dab9a LICENSE
@@ -288,8 +288,8 @@ bfd788147ea0ada6 markets/india/README.md
 86d7056d7655501e markets/united-states/README.md
 8c1faeac9473000c mcp/README.md
 e5d3d802d931d288 mcp/server.mjs
-21f9e5d2e1eb1d2f package.json
-4731e61866515eb2 routing-manifest.json
+cbb5d4940eeaef6f package.json
+545c7af72985110f routing-manifest.json
 55b93d7b41d9afb5 scripts/browser.mjs
 bbebf5c90051e3d5 scripts/build-manifest.mjs
 dcd8e519714bfc14 scripts/check-cli.mjs
@@ -315,11 +315,11 @@ da814a7531da79b0 scripts/originality-allowlist.json
 04034e9cbc928a4b scripts/prove-image.mjs
 8faa49defe11f1bf scripts/prove-json-schema.mjs
 f0ff9044dd66f884 scripts/prove-pwa.mjs
-22b716d2f9ce4e91 scripts/published-files.txt
+d23ffca5934f97b3 scripts/published-files.txt
 e7f955020b222bdd scripts/release-notes.mjs
 fc0f05a666679b66 scripts/release-npm.mjs
 a744daa8c38ce205 scripts/seed.mjs
-7c7592bf02d7f770 scripts/trial.mjs
+8726a36aadadbe81 scripts/trial.mjs
 804530b0b6e53ba4 scripts/untrusted-source-hosts.json
 cdcc1b88b381221c scripts/verify.mjs
 4037fdfd85f9ae31 scripts/watch.mjs
