@@ -34,6 +34,19 @@ jobs:
       - name: Originality (no third-party notices or copied credits; assets have provenance, SF-62)
         run: node scripts/check-originality.mjs
 
+      - name: No repetition (one text, one home, SF-83)
+        run: node scripts/check-duplicates.mjs
+
+      - name: Ratchet (nothing leaves the kit without a reason, SF-42 / SF-83)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if git fetch --quiet --no-tags --depth=1 origin "$BASE"; then
+            node scripts/check-ratchet.mjs --base "$BASE"
+          else
+            echo "SKIP  no earlier commit to compare with"
+          fi
+
       - name: Content integrity (no tool artifacts, renderable tables, valid links)
         run: node scripts/check-content-integrity.mjs
 

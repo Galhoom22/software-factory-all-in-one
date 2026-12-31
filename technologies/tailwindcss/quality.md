@@ -1,7 +1,5 @@
 # Tailwind CSS — quality bar (Clean Code · UI structure · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar.
-
 ## 1. Clean Code in Tailwind shape
 
 | Rule | In Tailwind terms |

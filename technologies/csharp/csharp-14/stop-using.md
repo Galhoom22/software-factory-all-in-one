@@ -2,8 +2,6 @@
 
 Sources: [coding conventions](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions), [language versioning](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-versioning), modern C# guidance on Learn.
 
-**Rule for agents:** do not introduce the left column in new code. When touching old code, prefer migrating in the same change if cheap.
-
 ## Ban in new code
 
 | Stop using | Use instead |

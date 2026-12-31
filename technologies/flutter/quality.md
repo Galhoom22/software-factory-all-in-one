@@ -1,6 +1,6 @@
 # Flutter — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Syntax lives in [`best-practices.md`](best-practices.md) and [`flutter-3.50/`](flutter-3.50/README.md). Cross-cutting rules live in factory homes below — **do not duplicate them**; apply them in Flutter form.
+Syntax lives in [`best-practices.md`](best-practices.md) and [`flutter-3.50/`](flutter-3.50/README.md). 
 
 ## 1. Clean Code (always on)
 
@@ -30,4 +30,4 @@ Source: [`07-judgment/design-patterns.md`](../../07-judgment/design-patterns.md)
 ## 4. Human review + current docs
 
 - Human bar: [`human-code-review.md`](../../07-judgment/human-code-review.md) — architecture recommendations followed, no logic in widgets, accessibility checked.
-- Freshness: [`context7-docs.md`](../../07-judgment/context7-docs.md) — re-read the [breaking changes](https://docs.flutter.dev/release/breaking-changes) for the pinned release this session.
+- Freshness: Flutter's [breaking changes](https://docs.flutter.dev/release/breaking-changes) for the pinned release, read this session.

@@ -27,4 +27,4 @@ Re-verify on [developer.android.com](https://developer.android.com/) when bumpin
 | Task scheduling (WorkManager) | https://developer.android.com/topic/libraries/architecture/workmanager | 2026-12-05 |
 
 **Pinned at check:** Compose **1.13** (BOM **2026.12.00**, Material 3 **1.5.0**), AGP **9.4.1** with Kotlin **2.5.0** (AGP 9.5 is newer but outside Kotlin 2.5.0's supported range), Play target API **36**. Room / WorkManager detail packs: [`android-room/`](../android-room/README.md), [`android-workmanager/`](../android-workmanager/README.md).  
-**Context7 library ID:** not yet verified — resolve on first use and record it here upstream.
+**Context7:** ID open.

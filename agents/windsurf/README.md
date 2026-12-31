@@ -14,8 +14,6 @@ Shared rules for every harness — the single rulebook, session habits and quali
 
 ## Official references
 
-Re-verify on the vendor site when bumping; prefer these over blogs.
-
 | Topic | Official URL | Checked |
 |-------|--------------|---------|
 | Getting started | https://docs.devin.ai/desktop/getting-started | 2026-12-22 |
@@ -26,7 +24,7 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 
 - **Discovery pointer:** `AGENTS.md` at the root, which the agent reads on its own; `.windsurf/rules/` thin pointer for older installs.
 - **Both rule folders load:** `.devin/rules/*.md` is the current folder and `.windsurf/rules/*.md` is still imported. Keep one pointer in one folder, or the same text loads twice.
-- **Depth:** **full**. If thin: deepen from official docs before claiming high coverage %.
+- **Depth:** **full**.
 
 ## Use these
 
@@ -46,6 +44,5 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 
 ## Product vs pack
 
-- **Single rulebook:** product `AGENTS.md` (+ `docs/AGENT_START.md`) remains the only full constitution. This pack teaches **how to drive Devin Desktop** so it obeys that rulebook.
+- This pack teaches **how to drive Devin Desktop** so it obeys that rulebook.
 - Discovery pointer: `AGENTS.md`, plus the `.windsurf/rules/` thin pointer for older installs.
-- Do not fork a second rulebook inside this pack.

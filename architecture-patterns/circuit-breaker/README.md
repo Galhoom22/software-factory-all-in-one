@@ -70,7 +70,6 @@ stateDiagram-v2
 |----------|-------------------|
 | Laravel / PHP | HTTP client policies; resilience libraries; mesh outlier detection — see `technologies/laravel/`, `technologies/php/` |
 | Node / JavaScript | HTTP client policies; resilience libraries; mesh outlier detection — see `technologies/javascript/`, `technologies/nextjs/` when SSR/BFF |
-| Cloud / edge | Managed queues, gateways, identity, and health probes before bespoke clusters |
 
 ## Relations
 
@@ -82,4 +81,3 @@ stateDiagram-v2
 | Source | Checked |
 |--------|---------|
 | https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker | 2026-11-28 |
-| Microsoft Learn — Cloud design patterns catalog | 2026-11-28 |

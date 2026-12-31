@@ -36,6 +36,9 @@ Legend: ✅ / ⚠️ / ❌ · % per [`README.md`](README.md) rubric. Paths are u
 | ✅ | Database engineering | `07-judgment/database-engineering.md` | **88** | Constraints as invariants; expand/contract migrations with lock checks and batched backfills; isolation defaults and lost-update fixes; index and plan evidence; pool arithmetic | Grows with the first production migration lessons |
 | ✅ | API readiness across environments | `07-judgment/api-readiness.md` | **88** | Contract + local + CI + staging/prod smoke by phase | Wired into `08`/`09`/BE TESTING |
 | ✅ | SEO + GEO (public pages) | `07-judgment/seo-geo.md` + `08` + SEO templates | **88** | Dual tech + citeable craft; day gate when indexable URLs change | — |
+| ✅ | Pictures for a product | `07-judgment/product-images.md` | **85** | Job, set, files, alt text, AI pictures; store and share sizes with their pages | Sizes change: read the page on the day |
+| ✅ | A video for a product | `07-judgment/product-video.md` + `scripts/watch.mjs` | **85** | Brief, script, tool, frames, sound, places, law; the agent watches the result | The browser must be able to play the file |
+| ✅ | The first hundred users | `company/growth-marketer/playbook.md` | **85** | By name, by hand, one place a day; house rules and the law on reviews | — |
 | ✅ | Compliance / ethics / risk | `07-judgment/compliance-ethics-risk.md` | **88** | IEEE ethics + risk treat cycle; candor safer scenario | — |
 | ✅ | Requirements-driven stack selection | `07-judgment/stack-selection.md` | **90** | Advise from requirements; no universal stack; pin via ADR/SRS | Wired into `00-USAGE` + `technologies/` |
 | ✅ | Packages over reinvention | `07-judgment/packages.md` | **90** | Non-trivial → verified package; trivial → house/stdlib | Wired into standing + engineering-standards |

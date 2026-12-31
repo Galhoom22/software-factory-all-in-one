@@ -2,8 +2,6 @@
 
 Sources: [Inheritance](https://developer.apple.com/documentation/swiftdata/adopting-inheritance-in-swiftdata), [Preserving model data](https://developer.apple.com/documentation/swiftdata/preserving-your-apps-model-data-across-launches), [Transient](https://developer.apple.com/documentation/swiftdata/transient()), [VersionedSchema](https://developer.apple.com/documentation/swiftdata/versionedschema).
 
-**Rule for agents:** do not introduce the left column in new code.
-
 | Stop using | Use instead |
 |------------|-------------|
 | Inheritance only to share `name` / dates / similar props | Protocol conformance or flatter models |

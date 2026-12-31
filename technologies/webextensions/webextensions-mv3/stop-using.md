@@ -2,8 +2,6 @@
 
 Sources: [What is MV3](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3), [MV2 deprecation timeline](https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline), [Stay secure](https://developer.chrome.com/docs/extensions/develop/security-privacy/stay-secure), [CSP](https://developer.chrome.com/docs/extensions/reference/manifest/content-security-policy), [What's new](https://developer.chrome.com/docs/extensions/whats-new).
 
-**Rule for agents:** do not introduce the left column in new code.
-
 | Stop using | Use instead |
 |------------|-------------|
 | Manifest V2 | Manifest V3; MV2 can no longer be published or updated on the Chrome Web Store |

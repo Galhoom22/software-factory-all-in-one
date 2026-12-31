@@ -1,6 +1,6 @@
 # Swift — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Stack-specific syntax lives in [`best-practices.md`](best-practices.md) and [`swift-6.4/`](swift-6.4/README.md). Cross-cutting rules live in factory homes below — **do not duplicate them**; apply them in Swift form.
+Stack-specific syntax lives in [`best-practices.md`](best-practices.md) and [`swift-6.4/`](swift-6.4/README.md). 
 
 ## 1. Clean Code (always on)
 
@@ -13,7 +13,6 @@ Source: [`07-judgment/code-quality.md`](../../07-judgment/code-quality.md) and t
 | Small focused units | Small types; extensions grouped by conformance (`extension Order: Codable`) |
 | Comments explain **why** | Doc comments with a one-sentence summary on public API; no narrating comments |
 | Errors are part of the design | Thrown errors (typed where the set is closed); no empty `catch`, no `try!` on input |
-| Campsite rule | Leave the file clearer than you found it — only touch what the task needs |
 
 ## 2. Clean / modular architecture (Swift modules)
 

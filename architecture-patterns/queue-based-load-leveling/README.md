@@ -68,7 +68,6 @@ flowchart LR
 |----------|-------------------|
 | Laravel / PHP | Any durable queue; Laravel queues; SQS — see `technologies/laravel/`, `technologies/php/` |
 | Node / JavaScript | Any durable queue; Laravel queues; SQS — see `technologies/javascript/`, `technologies/nextjs/` when SSR/BFF |
-| Cloud / edge | Managed queues, gateways, identity, and health probes before bespoke clusters |
 
 ## Relations
 
@@ -80,4 +79,3 @@ flowchart LR
 | Source | Checked |
 |--------|---------|
 | https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling | 2026-11-28 |
-| Microsoft Learn — Cloud design patterns catalog | 2026-11-28 |

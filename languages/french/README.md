@@ -9,7 +9,7 @@
 
 ## Summary
 
-Agent guidance for building **product** experiences in **French**. This pack is written in **English only** (SF-21) — it teaches how to handle the locale; it does not switch the kit's documentation language.
+Agent guidance for building **product** experiences in **French**.
 
 Open only after [`07-judgment/languages.md`](../../07-judgment/languages.md) names this locale. Never paste packs into products (SF-23).
 
@@ -50,10 +50,6 @@ Uppercase French may drop accents in some house styles — define the rule in DE
 - Hardcoded English plurals (+ 's') on French nouns
 - Breaking ligatures/accents in CSS uppercase without testing
 
-### Stack pointer
-
-Apply with the product's pinned UI stack packs under [`technologies/`](../../technologies/README.md). Locale rules in this folder win over generic English assumptions.
-
 ## Backend / API
 
 Canada (fr-CA) legal requirements differ — product COMPLIANCE.
@@ -67,11 +63,6 @@ Canada (fr-CA) legal requirements differ — product COMPLIANCE.
 ### Avoid
 
 - Normalizing away accents before storage unless search layer needs a separate normalized column
-
-### Contract notes
-
-- Locale fields belong on account/session where the product stores preference.
-- Do not invent endpoints outside the product API contract.
 
 ## Data and search
 
@@ -88,8 +79,6 @@ Full-text French stemming is engine-specific.
 - Stripping accents on write
 
 ### Exports
-
-PDF/DOCX/CSV must preserve Unicode and, when relevant, direction.
 
 ## Pitfalls
 
@@ -116,7 +105,6 @@ PDF/DOCX/CSV must preserve Unicode and, when relevant, direction.
 1. `lang` / `dir` correct on document?
 2. Catalogs cover this locale for user-facing strings?
 3. Collation/search policy documented?
-4. No kit docs written *in* this language (instructions stay English — SF-21)?
 5. Formality and regional variant chosen?
 
 ## Sources

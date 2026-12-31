@@ -85,7 +85,7 @@ Turning a bought HTML template into a theme is steps 3–4 with the template as 
 - [ ] No bought or parent theme was edited in place: WordPress changes live in a child theme, fork or plugin; Shopify code edits were made on a draft copy, with the customised code saved before any update.
 - [ ] Linting passes: WPCS (`WordPress-Extra`) or Theme Check, with no errors; no PHP warnings or notices with debugging on.
 - [ ] Lighthouse performance ≥ 60 and accessibility ≥ 90 on home and the main content or product pages, desktop and mobile.
-- [ ] Keyboard access, visible focus, 4.5:1 body-text contrast and descriptive alt text on informative images (empty `alt=""` on decorative ones).
+- [ ] The accessibility rows of [`technologies/shopify-themes/quality.md`](../../../technologies/shopify-themes/quality.md) pass, on any CMS.
 - [ ] Every agreed language works, every string is translatable, and right-to-left layout is checked when in scope.
 - [ ] Every agreed integration works end to end with test data.
 - [ ] The client holds admin and hosting access, a backup exists, and the update plan and licence list are handed over.

@@ -1,10 +1,8 @@
 # TypeScript — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Stack-specific syntax lives in [`best-practices.md`](best-practices.md) and [`typescript-7.1/`](typescript-7.1/README.md). Cross-cutting rules live in factory homes below — **do not duplicate them**; apply them in TypeScript form.
+Stack-specific syntax lives in [`best-practices.md`](best-practices.md) and [`typescript-7.1/`](typescript-7.1/README.md). 
 
 ## 1. Clean Code (always on)
-
-Source: project / user `clean-code.mdc` + factory Clean Code rules.
 
 | Rule | TypeScript shape |
 |------|------------------|
@@ -21,7 +19,6 @@ Source: project / user `clean-code.mdc` + factory Clean Code rules.
 |--------|-------|
 | Clear module boundaries; feature folders the product already uses | God `types.ts` dumping the whole domain |
 | Framework conventions first (Next/React/Vue when those packs apply) | DIY global `declare` soup |
-| Depend on stable abstractions the app already uses | New interface packages “for later” with one call site |
 | `unknown` + validation at trust boundaries | `any` leaking through API DTOs |
 
 Also open [`../javascript/`](../javascript/README.md) for emitted/runtime JS quality.
@@ -38,24 +35,17 @@ Source: [`07-judgment/design-patterns.md`](../../07-judgment/design-patterns.md)
 
 ## 4. Modern syntax + cleanliness together
 
-A change fails this pack’s quality bar if it is:
-
-- syntactically banned (`stop-using.md` hits) **or**
-- modern but unreadable / `any`-poisoned / layered wrong **or**
-- “clever” conditional types that obscure intent for no gain.
-
-Prefer boring clarity with current TS idioms (`use-these.md`).
+`any` that spreads, and conditional types that hide the intent, fail the bar as surely as old syntax. Prefer boring clarity with current TS idioms (`use-these.md`).
 
 ## 5. Automatic latest check (mandatory)
 
 Before non-trivial TypeScript work in a session:
 
-1. Open this pack (`best-practices` + version slice + this file).
+1. Open the pack.
 2. **Re-verify** the pinned line on [typescriptlang.org/docs](https://www.typescriptlang.org/docs/) and/or Context7 — do not trust chat memory for “latest.”
 3. If the vendor moved (new minor/major, new deprecations), update the pack in the same session when professionalism rises, through a pull request to the factory repository.
 4. Never silently bump the **product** `typescript` pin — propose ADR if the product should move.
 
 ## Related
 
-- Day pipeline: `08-IMPLEMENTATION-DAY.md` (stack pack + DSA + API readiness)
 - Coverage: `coverage/06-technologies.md`

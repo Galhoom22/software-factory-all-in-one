@@ -71,6 +71,8 @@ Paths under `software-factory-all-in-one/technologies/`.
 | ✅ | Manifest V3 slice | `technologies/webextensions/webextensions-mv3/` | **88** | use / stop / mistakes; MV2 removal, Chrome 148–153 changes |
 | ✅ | Progressive web apps pack hub | `technologies/pwa/` | **88** | Manifest, install, service worker, updates, sign-out, storage, push, stores; starter in `templates/implementation/pwa/` proved in Chrome |
 | ✅ | PWA 2026 slice | `technologies/pwa/pwa-2026/` | **88** | use / stop / mistakes; no worker needed to install, Lighthouse category gone |
+| ✅ | Remotion pack hub | `technologies/remotion/` | **85** | Licence first, frames as a function of their number, waiting for files, stills before films, rendering on a server |
+| ✅ | Remotion 4 slice | `technologies/remotion/remotion-4/` | **85** | use / stop / mistakes, and what version 5 will refuse; rendered on Windows 2026-12-31 |
 | ✅ | Python pack hub | `technologies/python/` | **88** | pyproject, PEP 8, typing, asyncio debug, standard-library security notes |
 | ✅ | Python 3.15 slice | `technologies/python/python-3.15/` | **88** | use / stop / mistakes; lazy imports, UTF-8 default, 3.14 t-strings |
 | ✅ | Go pack hub | `technologies/go/` | **88** | Effective Go, Code Review Comments, errors, context, govulncheck |

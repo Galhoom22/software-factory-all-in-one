@@ -1,6 +1,6 @@
 # Node.js — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Defaults live in [`best-practices.md`](best-practices.md) and [`nodejs-26/`](nodejs-26/README.md); language rules live in [`javascript/`](../javascript/quality.md) and [`typescript/`](../typescript/quality.md). Cross-cutting rules live in factory homes below — **do not duplicate them**.
+Defaults live in [`best-practices.md`](best-practices.md) and [`nodejs-26/`](nodejs-26/README.md); language rules live in [`javascript/`](../javascript/quality.md) and [`typescript/`](../typescript/quality.md). 
 
 ## 1. Clean Code (always on)
 

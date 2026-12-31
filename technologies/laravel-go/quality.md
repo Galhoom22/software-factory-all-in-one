@@ -1,6 +1,6 @@
 # Laravel for Go — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Framework defaults live in [`best-practices.md`](best-practices.md); Go language craft lives in [`go/quality.md`](../go/quality.md). Cross-cutting rules live in factory homes below — **do not duplicate them**.
+Framework defaults live in [`best-practices.md`](best-practices.md); Go language craft lives in [`go/quality.md`](../go/quality.md). 
 
 ## 1. Clean Code (always on)
 

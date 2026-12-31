@@ -16,6 +16,4 @@
 | [`stop-using.md`](stop-using.md) | Removed / anti-patterns — ban in new code |
 | [`common-mistakes.md`](common-mistakes.md) | Failure modes agents hit |
 
-## Agent rule
-
-Before writing KMP code: open this slice **and** re-check JetBrains KMP docs + the compatibility table. The product SRS/ADR owns the Kotlin/KMP and Compose Multiplatform pins.
+These files name only what differs from [`kmp-2.5/`](../kmp-2.5/README.md). Open both.

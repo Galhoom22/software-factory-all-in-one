@@ -76,7 +76,6 @@ sequenceDiagram
 |----------|-------------------|
 | Laravel / PHP | Temporal/Cadence-style; custom orchestrator; Laravel workflow packages carefully — see `technologies/laravel/`, `technologies/php/` |
 | Node / JavaScript | Temporal/Cadence-style; custom orchestrator; Laravel workflow packages carefully — see `technologies/javascript/`, `technologies/nextjs/` when SSR/BFF |
-| Cloud / edge | Managed queues, gateways, identity, and health probes before bespoke clusters |
 
 ## Relations
 
@@ -88,4 +87,3 @@ sequenceDiagram
 | Source | Checked |
 |--------|---------|
 | https://learn.microsoft.com/en-us/azure/architecture/patterns/saga | 2026-11-28 |
-| Microsoft Learn — Cloud design patterns catalog | 2026-11-28 |

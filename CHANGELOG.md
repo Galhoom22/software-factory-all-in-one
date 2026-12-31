@@ -4,6 +4,39 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [4.13.0] - 2026-12-31
+
+**Films, pictures and the first users, and nothing said twice.** `seed.mjs --update` refreshes the vendored kit; your own files stay as they are. Worth taking over by hand: the new steps of `templates/docs/TODO.md` for pictures, the film, support and the launch.
+
+### Added
+
+- [`07-judgment/product-video.md`](07-judgment/product-video.md) and [`07-judgment/product-images.md`](07-judgment/product-images.md): films and pictures that show what a product does, from the first line of the brief to the store, the share card and the law on AI-made pictures.
+- `watch film.mp4 sheet.png`: an agent sees its film in one picture and hears how loud it is, where it is empty, frozen or silent, whether it flashes dangerously, and whether it starts late on the web.
+- [`technologies/remotion/`](technologies/remotion/README.md): the pack for films made from React, with its licence first.
+- The growth playbook leads from nobody to the first hundred users: by name, by hand, one place a day, with the house rules and the law on reviews. The to-do list of a product now has steps for rivals and price, pictures, film, launch and support.
+- [`languages/arabic/`](languages/arabic/README.md#letters-in-motion): how to move Arabic text without breaking its letters.
+- [`coverage/09-measured-effect.md`](coverage/09-measured-effect.md): plans for a film rose from 47 to 85 of 100 with the guides, judged blind; reviews found half as many faults again.
+- `check-duplicates.mjs`: no text stands in two documents, and `--new <draft or folder>` shows what the kit already says before you add to it (SF-83).
+- `check-ratchet.mjs`: nothing leaves the kit without a reason (SF-42, SF-83).
+
+### Changed
+
+- `look` takes `--scale=3` for a sharp picture and `--screen` for the screen alone (app stores and films want exact pixels), and opens `page.html?lang=ar`.
+- `look` shows the beginning of a right-to-left page that is too wide. It showed the overhanging end, often an empty picture.
+- More than 200 texts stood in two documents or more, some in 44. Each has one home now, and packs are shorter and say only what is their own. A second reading for the same meaning in other words joined seven more.
+
+### Removed
+
+- `agents/`: the section on the MCP server, three times the same; it is in `mcp/README.md`.
+- `languages/`: "Stack pointer" and "Contract notes", five times the same; `languages/README.md` holds what every locale pack shares.
+- `architecture-patterns/`: five rows that stood word for word in about forty patterns and said nothing about any of them ("Client / producer: initiates work or reads"); the source with its date is in `architecture-patterns/README.md`.
+- `technologies/csharp/quality.md`, `technologies/javascript/quality.md`, `technologies/kotlin/quality.md`, `technologies/rust/quality.md`, `technologies/swift/quality.md`: the rows on the campsite rule and on naming the problem before a pattern; `code-quality/` and `07-judgment/design-patterns.md` hold them for every language.
+- `technologies/kotlin/kotlin-2.4/`, `technologies/kotlin-multiplatform/kmp-2.2/`, `technologies/rust/rust-1.100/`: rows that stand in the current slice of the same pack, to which the old slice links.
+- `07-judgment/architecture-patterns.md`, `07-judgment/design-patterns.md`, `07-judgment/system-design.md`: the seven steps, the decision record and the rules for opening packs, three times the same; they are in `07-judgment/sad-adr.md` § Choose a pattern or a structure.
+- `07-judgment/diff-guards.md`: six rows that said in other words what `07-judgment/code-quality.md` asks of every change.
+- `07-judgment/agent-skills.md`, `07-judgment/api-clients.md`: one sentence each, now a link to `lean-agent-instructions.md` and `api-design.md`.
+- `technologies/kotlin/kotlin-2.4/stop-using.md`: its two lists stand in the 2.5 slice under "Removed or an error since 2.4" and "Deprecated since 2.4".
+
 ## [4.12.0] - 2026-12-31
 
 **Money, from the first idea to the refund.** `seed.mjs --update` refreshes the vendored kit; your own files stay as they are. Worth taking over by hand: when your product takes money, copy `templates/docs/PAYMENTS.md` to `docs/`. For a product that already runs, begin with its column "Today" and with § Audit what already runs in `payments.md`.
@@ -1768,7 +1801,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.12.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.13.0...HEAD
+[4.13.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.13.0
 [4.12.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.12.0
 [4.11.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.11.0
 [4.10.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.10.0

@@ -13,8 +13,6 @@ Open only after [`07-judgment/architecture-patterns.md`](../../07-judgment/archi
 
 Every service duplicates retries, TLS, logging, and auth headers when calling peers.
 
-Forces typically include reliability under partial failure, operable complexity, cost of idle capacity, and security boundaries for untrusted clients or partners.
-
 ## Naive approach and why it fails
 
 - Copy HTTP client boilerplate into each service; drift and missed security headers.
@@ -26,21 +24,6 @@ An ambassador process or library owns outbound calls; the consumer talks locally
 ## Analogy
 
 A press secretary takes questions for a speaker so the speaker never dials reporters one by one.
-
-## Structure
-
-| Participant | Role |
-|-------------|------|
-| Client / producer | Initiates work or reads |
-| Pattern components | See Mermaid — names vary by pattern |
-| Downstream dependency | Service, store, bus, or legacy system |
-
-```mermaid
-flowchart LR
-  Client -->|request or event| Pattern
-  Pattern -->|controlled effect| Downstream
-  Pattern -.->|signals / metrics| Ops[Ops observability]
-```
 
 ## Use when
 
@@ -65,7 +48,6 @@ flowchart LR
 |----------|-------------------|
 | Laravel / PHP | Laravel HTTP client middleware; Node fetch wrappers; mesh sidecars — see `technologies/laravel/`, `technologies/php/` |
 | Node / JavaScript | Laravel HTTP client middleware; Node fetch wrappers; mesh sidecars — see `technologies/javascript/`, `technologies/nextjs/` when SSR/BFF |
-| Cloud / edge | Managed queues, gateways, identity, and health probes before bespoke clusters |
 
 ## Relations
 
@@ -77,4 +59,3 @@ flowchart LR
 | Source | Checked |
 |--------|---------|
 | https://learn.microsoft.com/en-us/azure/architecture/patterns/ambassador | 2026-11-28 |
-| Microsoft Learn — Cloud design patterns catalog | 2026-11-28 |

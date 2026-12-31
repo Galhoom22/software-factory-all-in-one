@@ -1,6 +1,6 @@
 # Android WorkManager — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Syntax and defaults live in [`best-practices.md`](best-practices.md) and [`workmanager-2.12/`](workmanager-2.12/README.md). Cross-cutting rules live in factory homes below — **do not duplicate them**; apply them in WorkManager form.
+Syntax and defaults live in [`best-practices.md`](best-practices.md) and [`workmanager-2.12/`](workmanager-2.12/README.md). 
 
 ## 1. Clean Code (always on)
 

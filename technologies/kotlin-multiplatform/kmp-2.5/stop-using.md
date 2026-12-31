@@ -2,8 +2,6 @@
 
 Sources: [compatibility guide](https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html), [expect/actual](https://kotlinlang.org/docs/multiplatform/multiplatform-expect-actual.html), [recommended structure](https://kotlinlang.org/docs/multiplatform/multiplatform-project-recommended-structure.html).
 
-**Rule for agents:** do not introduce the left column in new code.
-
 | Stop using | Use instead |
 |------------|-------------|
 | `androidTarget { … }` (deprecated for every AGP version since 2.5.0) | `android { … }` from `com.android.kotlin.multiplatform.library` |

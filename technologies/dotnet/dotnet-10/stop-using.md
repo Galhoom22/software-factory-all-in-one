@@ -2,8 +2,6 @@
 
 Sources: [releases & support](https://learn.microsoft.com/en-us/dotnet/core/releases-and-support), [porting](https://learn.microsoft.com/en-us/dotnet/core/porting/), [introduction](https://learn.microsoft.com/en-us/dotnet/core/introduction).
 
-**Rule for agents:** do not introduce the left column in new code.
-
 ## Ban in new code
 
 | Stop using | Use instead |

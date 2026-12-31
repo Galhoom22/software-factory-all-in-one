@@ -13,8 +13,6 @@ Open only after [`07-judgment/architecture-patterns.md`](../../07-judgment/archi
 
 Huge messages clog the bus, blow size limits, or leak sensitive payloads into logs.
 
-Forces typically include reliability under partial failure, operable complexity, cost of idle capacity, and security boundaries for untrusted clients or partners.
-
 ## Naive approach and why it fails
 
 - Put entire PDFs/blobs in every queue message.
@@ -26,21 +24,6 @@ Upload payload to durable store; publish claim id + metadata; consumers fetch by
 ## Analogy
 
 Coat-check ticket: the ticket is small; the coat stays in the closet until claimed.
-
-## Structure
-
-| Participant | Role |
-|-------------|------|
-| Client / producer | Initiates work or reads |
-| Pattern components | See Mermaid — names vary by pattern |
-| Downstream dependency | Service, store, bus, or legacy system |
-
-```mermaid
-flowchart LR
-  Client -->|request or event| Pattern
-  Pattern -->|controlled effect| Downstream
-  Pattern -.->|signals / metrics| Ops[Ops observability]
-```
 
 ## Use when
 
@@ -64,7 +47,6 @@ flowchart LR
 |----------|-------------------|
 | Laravel / PHP | S3/R2/local disk + queue; Laravel Storage + jobs — see `technologies/laravel/`, `technologies/php/` |
 | Node / JavaScript | S3/R2/local disk + queue; Laravel Storage + jobs — see `technologies/javascript/`, `technologies/nextjs/` when SSR/BFF |
-| Cloud / edge | Managed queues, gateways, identity, and health probes before bespoke clusters |
 
 ## Relations
 
@@ -76,4 +58,3 @@ flowchart LR
 | Source | Checked |
 |--------|---------|
 | https://learn.microsoft.com/en-us/azure/architecture/patterns/claim-check | 2026-11-28 |
-| Microsoft Learn — Cloud design patterns catalog | 2026-11-28 |

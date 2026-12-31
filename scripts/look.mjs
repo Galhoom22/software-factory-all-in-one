@@ -2,9 +2,11 @@
 /**
  * Eyes for an agent: a page picture at the requested screen size, up to 12,000 px tall, and what a picture does not show.
  *
- * Usage: node scripts/look.mjs <file.html | http://localhost:3000/path> <picture.png> [width=390] [height=844] [--do="<JavaScript>"]
+ * Usage: node scripts/look.mjs <file.html | http://localhost:3000/path> <picture.png> [width=390] [height=844] [--do="<JavaScript>"] [--scale=<1-4>] [--screen]
  *   sfaio look <the same>
  *   --do runs in the page first, for example to sign in or to open a menu; when it leads to another page, that page is the one you see.
+ *
+ *   --scale=3 makes a sharp picture with three times as many pixels; --screen takes the screen alone and not the whole page.
  *
  * It needs Chrome, Edge, Chromium or Brave on this machine ($BROWSER_PATH names another place) and nothing else. The browser starts with an
  * empty profile. Exit 0 = picture written and cleanup complete, 1 = browser or cleanup error, 2 = wrong use or no browser.
@@ -19,7 +21,7 @@ const stop = (code, message) => {
   console.error(`look: ${message}`);
   process.exit(code);
 };
-const usage = 'usage: look.mjs <file.html | http://…> <picture.png> [width] [height] [--do="<JavaScript>"] (captures up to 12,000 px tall)';
+const usage = 'usage: look.mjs <file.html | http://…> <picture.png> [width] [height] [--do="<JavaScript>"] [--scale=<1-4>] [--screen] (captures up to 12,000 px tall)';
 const maxHeight = 12_000;
 const maxEntries = 50;
 const maxText = 300;
@@ -41,17 +43,23 @@ function clean(value) {
     .slice(0, maxText);
 }
 
-export async function look(args) {
+export async function look(args, seconds = 45) {
   if (args.length === 1 && args[0] === "--help") {
     console.log(usage);
     return;
   }
   const positional = [];
   let doing;
+  let scale = 1;
+  let screen = false;
   for (const arg of args) {
     if (arg.startsWith("--do=")) {
       if (doing !== undefined) stop(2, "--do may be supplied only once");
       doing = arg.slice(5);
+    } else if (/^--scale=([1-3](\.\d)?|4)$/.test(arg)) {
+      scale = Number(arg.slice(8));
+    } else if (arg === "--screen") {
+      screen = true;
     } else if (arg.startsWith("-")) {
       stop(2, `unknown option ${clean(arg)}`);
     } else {
@@ -60,7 +68,8 @@ export async function look(args) {
   }
   const [page, picture, width = "390", height = "844", ...more] = positional;
   if (!page || !picture || more.length || ![width, height].every((n) => /^[1-9]\d{1,3}$/.test(n)) || !/\.png$/i.test(picture)) stop(2, usage);
-  const address = /^https?:\/\//i.test(page) ? page : existsSync(page) ? pathToFileURL(resolve(page)).href : stop(2, `${clean(page)} is not there`);
+  const [file, ask] = existsSync(page) ? [page, ""] : [page.replace(/[?#].*$/, ""), /[?#].*$/.exec(page)?.[0] ?? ""];
+  const address = /^https?:\/\//i.test(page) ? page : file && existsSync(file) ? pathToFileURL(resolve(file)).href + ask : stop(2, `${clean(page)} is not there`);
   if (process.getuid?.() === 0) stop(2, "run look as a non-root user with a browser that supports sandboxing");
   if (typeof WebSocket === "undefined") stop(2, "needs Node.js 22 or newer");
 
@@ -122,7 +131,7 @@ export async function look(args) {
   };
   process.once("SIGINT", () => end(130, "interrupted"));
   process.once("SIGTERM", () => end(143, "terminated"));
-  limit = setTimeout(() => end(1, "no picture after 45 seconds"), 45_000);
+  limit = setTimeout(() => end(1, `no picture after ${seconds} seconds`), seconds * 1000);
 
   try {
     profile = mkdtempSync(join(tmpdir(), "look-"));
@@ -193,7 +202,7 @@ export async function look(args) {
     };
     for (const part of ["Page", "Runtime", "Network"]) await send(`${part}.enable`);
     const [w, h] = [Number(width), Number(height)];
-    await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: w < 700 });
+    await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: scale, mobile: w < 700 });
     const { errorText } = await send("Page.navigate", { url: address });
     if (errorText) end(1, `${displayAddress(address)} did not open: ${clean(errorText)}`);
     await settled();
@@ -214,8 +223,10 @@ export async function look(args) {
     await run("scrollTo(0, 0)");
     await pause(600);
     const { cssContentSize: size } = await send("Page.getLayoutMetrics");
-    const shown = Math.min(Math.ceil(size.height), maxHeight);
-    const { data } = await send("Page.captureScreenshot", { captureBeyondViewport: true, clip: { x: 0, y: 0, width: w, height: shown, scale: 1 } });
+    const shown = screen ? h : Math.min(Math.ceil(size.height), Math.floor(maxHeight / scale));
+    // A right-to-left page starts at its right end: what is too wide hangs out on the left.
+    const rtl = (await run("getComputedStyle(document.body ?? document.documentElement).direction")).value === "rtl";
+    const { data } = await send("Page.captureScreenshot", { captureBeyondViewport: true, clip: { x: rtl ? Math.max(0, size.width - w) : 0, y: 0, width: w, height: shown, scale: 1 } });
     if (!data) end(1, "the browser gave no picture");
     writeFileSync(picture, Buffer.from(data, "base64"));
     const list = (kind) => {
@@ -223,7 +234,7 @@ export async function look(args) {
       return found.size ? [`  ${kind}: ${[...found].slice(0, 5).join(" · ")}`] : [];
     };
     end(0, [
-      `look: written ${clean(picture)} (${w} × ${shown}${shown < size.height ? ` of ${Math.ceil(size.height)}` : ""}), ${displayAddress((await run("location.href")).value)}`,
+      `look: written ${clean(picture)} (${w} × ${shown}${scale > 1 ? `, ${Math.round(w * scale)} × ${Math.round(shown * scale)} pixels` : ""}${!screen && shown < size.height ? ` of ${Math.ceil(size.height)}` : ""}), ${displayAddress((await run("location.href")).value)}`,
       ...(size.width > w + 1 ? [`  WIDER than the screen: the page is ${Math.ceil(size.width)} wide and scrolls sideways`] : []),
       ...list("script errors"),
       ...list("did not load"),

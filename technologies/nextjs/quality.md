@@ -1,7 +1,5 @@
 # Next.js — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar.
-
 ## 1. Clean Code in Next shape
 
 | Rule | Next terms |

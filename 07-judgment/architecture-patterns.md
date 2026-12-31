@@ -16,8 +16,6 @@ Sibling: in-process GoF shapes → [`design-patterns.md`](design-patterns.md). B
 | Distributed fallacies are real — patterns compensate, they do not delete physics | ARCHITECTURE · reliability notes |
 | Platform primitives often *are* the pattern (queues, gateways, health probes, IdP) | Ponytail / technologies packs |
 | Compose patterns deliberately (Retry+Breaker, Queue+Consumers, Gateway trio) | § Relations in each pack |
-| **Chosen: none (baseline)** is valid — especially modular monoliths | Architecture Decision Record |
-| Open at most **1–3** library folders after this selector | Day design |
 
 ## Forbid
 
@@ -29,19 +27,15 @@ Sibling: in-process GoF shapes → [`design-patterns.md`](design-patterns.md). B
 | Mandating a migration | People move to a better path, not to a decree; make the new path easier (strangler slice) and keep the old one working until it is empty |
 | Copy Azure portal samples as product architecture | Forever-generic; product pins its cloud |
 | Skip simpler queue/gateway/IdP features | Ponytail |
-| Open the whole `architecture-patterns/` tree | Selector first |
-| Paste packs into product repos | SF-20 |
 | Confuse with GoF `design-patterns/` | Different concern |
 
 ## Selection procedure (mandatory)
 
-1. **Problem** — one sentence (what breaks or costs too much today)?
-2. **Forces** — latency, consistency, tenancy, cost, compliance, team skill.
-3. **Baseline** — modular monolith call, single DB transaction, framework queue, managed gateway — enough?
-4. **Family** — resilience, data, messaging, gateway, deployment, identity/edge, integration.
-5. **Candidates** — 1–3 rows from the table.
-6. **Open packs** — only those folders.
-7. **Choose** — Architecture Decision Record before merging topology.
+The seven steps and the record: [`sad-adr.md`](sad-adr.md) § Choose a pattern or a structure. What is special here:
+
+- **Forces:** latency, consistency, tenancy, cost, compliance, what the team can run.
+- **Baseline:** a call inside the modular monolith, one database transaction, the framework's queue, a managed gateway.
+- **Families:** resilience, data, messaging, gateway, deployment, identity and edge, integration.
 
 ## Problem → pattern table
 
@@ -109,21 +103,6 @@ All 44 catalog packs appear above.
 | Deployment Stamps vs Geode vs Sharding | Full stack copies, any-node geo serve, or **data partitions**? |
 | Ambassador vs Sidecar | Outbound helper focus, or general colocated companion? |
 
-## Architecture Decision Record
-
-```text
-Architecture decision
-Problem:        <one sentence>
-Forces:         <latency, consistency, tenancy, cost, …>
-Baseline:       <no new topology / platform feature> — sufficient? yes/no
-Candidates:     <A> — rejected because … ; <B> — rejected because …
-Chosen:         <pattern or none (baseline)>
-Platform-native: <queue, gateway, IdP, probe, …>
-Costs accepted: <ops, lag, dual-running, …>
-Exit path:      <how to remove>
-Evidence:       <test / probe / load signal at risk boundary>
-```
-
 ## Worked scenarios
 
 ### 1) None — modular monolith export
@@ -166,6 +145,6 @@ Evidence:       Feature flag routes; legacy DTO never imported in domain
 
 ## Day workflow hook
 
-When the day introduces **consequential distributed topology** (new queue topology, gateway, multi-region, saga, strangler slice): complete the Architecture Decision Record. Surprising misuse → `docs/learning-from-mistakes/` + generic lesson in [`06-LESSONS.md`](../06-LESSONS.md) when professionalism rises.
+When the day introduces **consequential distributed topology** (new queue topology, gateway, multi-region, saga, strangler slice): write the record of the selection procedure. Surprising misuse → `docs/learning-from-mistakes/` + generic lesson in [`06-LESSONS.md`](../06-LESSONS.md) when professionalism rises.
 
 Monolith-first and the cost of services are distilled (ideas only) from Martin Fowler, [*Microservices*](https://martinfowler.com/articles/microservices.html) (2014, checked 2026-12-24), and Matt Ranney, *What I Wish I Had Known Before Scaling Uber to 1000 Services* (2016).

@@ -13,8 +13,6 @@ Open only after [`07-judgment/architecture-patterns.md`](../../07-judgment/archi
 
 A central orchestrator becomes a bottleneck and knows every step of every flow.
 
-Forces typically include reliability under partial failure, operable complexity, cost of idle capacity, and security boundaries for untrusted clients or partners.
-
 ## Naive approach and why it fails
 
 - One workflow engine hard-codes every transition and owns all callbacks.
@@ -26,21 +24,6 @@ Services publish domain events; peers subscribe and act; overall progress emerge
 ## Analogy
 
 Street musicians each cue the next song from what they hear — no conductor on a podium.
-
-## Structure
-
-| Participant | Role |
-|-------------|------|
-| Client / producer | Initiates work or reads |
-| Pattern components | See Mermaid — names vary by pattern |
-| Downstream dependency | Service, store, bus, or legacy system |
-
-```mermaid
-flowchart LR
-  Client -->|request or event| Pattern
-  Pattern -->|controlled effect| Downstream
-  Pattern -.->|signals / metrics| Ops[Ops observability]
-```
 
 ## Use when
 
@@ -65,7 +48,6 @@ flowchart LR
 |----------|-------------------|
 | Laravel / PHP | Laravel events; message bus; domain events outbox — see `technologies/laravel/`, `technologies/php/` |
 | Node / JavaScript | Laravel events; message bus; domain events outbox — see `technologies/javascript/`, `technologies/nextjs/` when SSR/BFF |
-| Cloud / edge | Managed queues, gateways, identity, and health probes before bespoke clusters |
 
 ## Relations
 
@@ -77,4 +59,3 @@ flowchart LR
 | Source | Checked |
 |--------|---------|
 | https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography | 2026-11-28 |
-| Microsoft Learn — Cloud design patterns catalog | 2026-11-28 |

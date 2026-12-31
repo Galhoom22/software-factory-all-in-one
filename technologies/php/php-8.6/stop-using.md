@@ -2,8 +2,6 @@
 
 Sources: [deprecated features](https://www.php.net/manual/en/migration86.deprecated.php), [release deprecations](https://www.php.net/releases/8.6/en.php), plus older patterns that modern PHP already replaced.
 
-**Rule for agents:** do not introduce the left column in new code. When touching old code, prefer migrating in the same change if cheap.
-
 ## Deprecated in PHP 8.6 (do not write)
 
 | Stop using | Use instead |

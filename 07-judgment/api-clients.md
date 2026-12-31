@@ -14,7 +14,7 @@ Human-verify the HTTP API **from the first route that lands**, not after the act
 
 ## Adopt (always-current — day one)
 
-1. **Contract stays human SoT.** Product `docs/API_CONTRACT.md` (or equivalent) is the agreement. Machine artifacts are **derived**.
+1. **The contract leads,** and every file below is generated from it ([`api-design.md`](api-design.md) § OpenAPI / Swagger).
 2. **OpenAPI is the machine hub.** Maintain an **OpenAPI 3.1** Description (`openapi` + `info` + `paths` / `components` — see [learn.openapis.org structure](https://learn.openapis.org/specification/structure)). Commit the **JSON** (the CI gate reads it); a YAML copy beside it is optional, as long as the generator writes it. Swagger Editor / Swagger UI, Postman, Insomnia, and Apidog all import OpenAPI. OpenAPI 3.2 is out, and [Swagger UI](https://github.com/swagger-api/swagger-ui#compatibility) and [Postman](https://learning.postman.com/docs/integrations/available-integrations/working-with-openAPI) read it; Insomnia and Apidog do not say so in the documentation we found (checked 2026-12-24). Stay on 3.1, which all of them open, until every client your team uses reads 3.2.
 3. **One inventory → many clients.** From that OpenAPI (or a single endpoint inventory that generates it), produce:
    - OpenAPI 3.1 (hub)

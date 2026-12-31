@@ -2,8 +2,6 @@
 
 Sources: [the Book](https://doc.rust-lang.org/stable/book/), [Edition Guide](https://doc.rust-lang.org/stable/edition-guide/), [Nomicon](https://doc.rust-lang.org/stable/nomicon/), Clippy/Style Guide.
 
-**Rule for agents:** do not introduce the left column in new code. When touching old code, prefer migrating in the same change if cheap.
-
 ## Ban in new code
 
 | Stop using | Use instead |

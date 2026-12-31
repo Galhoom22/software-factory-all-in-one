@@ -2,7 +2,7 @@
 
 Sources: [upgrade guide](https://tailwindcss.com/docs/upgrade-guide), [compatibility](https://tailwindcss.com/docs/compatibility).
 
-**Rule for agents:** do not introduce the left column in new code. When touching old templates, migrate in the same change if cheap (or run `@tailwindcss/upgrade`).
+When touching old templates, migrate in the same change if cheap (or run `@tailwindcss/upgrade`).
 
 ## Removed / replaced install
 

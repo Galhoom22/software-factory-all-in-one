@@ -13,8 +13,6 @@ Open only after [`07-judgment/architecture-patterns.md`](../../07-judgment/archi
 
 FIFO-all-queue destroys throughput; unordered processing breaks entity invariants.
 
-Forces typically include reliability under partial failure, operable complexity, cost of idle capacity, and security boundaries for untrusted clients or partners.
-
 ## Naive approach and why it fails
 
 - Global FIFO
@@ -27,21 +25,6 @@ Partition by correlation key; preserve order within key; parallelize across keys
 ## Analogy
 
 Toll booths: cars in one lane keep order; other lanes move independently.
-
-## Structure
-
-| Participant | Role |
-|-------------|------|
-| Client / producer | Initiates work or reads |
-| Pattern components | See Mermaid — names vary by pattern |
-| Downstream dependency | Service, store, bus, or legacy system |
-
-```mermaid
-flowchart LR
-  Client -->|request or event| Pattern
-  Pattern -->|controlled effect| Downstream
-  Pattern -.->|signals / metrics| Ops[Ops observability]
-```
 
 ## Use when
 
@@ -65,7 +48,6 @@ flowchart LR
 |----------|-------------------|
 | Laravel / PHP | Kafka keys; SQS FIFO message groups; Redis streams — see `technologies/laravel/`, `technologies/php/` |
 | Node / JavaScript | Kafka keys; SQS FIFO message groups; Redis streams — see `technologies/javascript/`, `technologies/nextjs/` when SSR/BFF |
-| Cloud / edge | Managed queues, gateways, identity, and health probes before bespoke clusters |
 
 ## Relations
 
@@ -77,4 +59,3 @@ flowchart LR
 | Source | Checked |
 |--------|---------|
 | https://learn.microsoft.com/en-us/azure/architecture/patterns/sequential-convoy | 2026-11-28 |
-| Microsoft Learn — Cloud design patterns catalog | 2026-11-28 |

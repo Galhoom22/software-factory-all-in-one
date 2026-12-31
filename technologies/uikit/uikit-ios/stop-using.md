@@ -2,8 +2,6 @@
 
 Sources: [UIHostingController](https://developer.apple.com/documentation/swiftui/uihostingcontroller), [translatesAutoresizingMaskIntoConstraints](https://developer.apple.com/documentation/uikit/uiview/translatesautoresizingmaskintoconstraints), [Custom containers](https://developer.apple.com/documentation/uikit/creating-a-custom-container-view-controller).
 
-**Rule for agents:** do not introduce the left column in new code.
-
 | Stop using | Use instead |
 |------------|-------------|
 | New storyboards / XIBs for greenfield UIKit screens | Programmatic views + Auto Layout |

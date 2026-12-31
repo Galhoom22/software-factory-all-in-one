@@ -17,4 +17,4 @@ Re-verify on [go.dev](https://go.dev/doc/) when bumping. Prefer these over blogs
 | Package `context` | https://pkg.go.dev/context | 2026-12-01 |
 
 **Pinned at check:** **go1.27.5** (released 2026-12-08).  
-**Context7 library ID:** not yet verified — resolve on first use and record it here upstream.
+**Context7:** ID open.

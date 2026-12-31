@@ -2,8 +2,6 @@
 
 Sources: [Migrate from Tauri 1](https://v2.tauri.app/start/migrate/from-tauri-1/), [Capabilities](https://v2.tauri.app/security/capabilities/), [CSP](https://v2.tauri.app/security/csp/), [Calling Rust](https://v2.tauri.app/develop/calling-rust/).
 
-**Rule for agents:** do not introduce the left column in new code.
-
 | Stop using | Use instead |
 |------------|-------------|
 | Tauri 1's `tauri > allowlist` (removed in v2) | Capabilities and permissions |

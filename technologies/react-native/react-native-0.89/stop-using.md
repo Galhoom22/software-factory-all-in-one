@@ -4,7 +4,7 @@ Sources: [React Native 0.87](https://reactnative.dev/blog/2026/08/11/react-nativ
 
 **0.89 source:** [React Native 0.89](https://reactnative.dev/blog/2026/12/09/react-native-0.89).
 
-**Rule for agents:** do not introduce the left column in new code. Removed items no longer work on 0.87+.
+Removed items no longer work on 0.87+.
 
 ## Removed in 0.89
 

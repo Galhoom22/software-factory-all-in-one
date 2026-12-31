@@ -39,14 +39,6 @@ Open-plan office with clear teams vs cubicle maze with no doors.
 
 1. Modular monolith
 
-## Platform-native first
-
-| Stack | Prefer first |
-|-------|----------------|
-| Laravel / PHP | Queues, cache, HTTP client, Sanctum/Socialite, health routes — see `technologies/laravel/` |
-| Node / Next | Platform queues, Redis, edge/CDN, Auth.js — see `technologies/javascript/`, `technologies/nextjs/` |
-| Cloud | Managed LB, CDN, DB multi-AZ, object storage before bespoke clusters |
-
 ## Relations
 
 - **Confused with:** architecture-patterns gateway/BFF · communication

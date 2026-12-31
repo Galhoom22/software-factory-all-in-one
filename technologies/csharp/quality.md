@@ -1,10 +1,8 @@
 # C# — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Stack-specific syntax lives in [`best-practices.md`](best-practices.md) and [`csharp-14/`](csharp-14/README.md). Cross-cutting rules live in factory homes below — **do not duplicate them**; apply them in C# form.
+Stack-specific syntax lives in [`best-practices.md`](best-practices.md) and [`csharp-14/`](csharp-14/README.md). 
 
 ## 1. Clean Code (always on)
-
-Source: project / user `clean-code.mdc` + factory Clean Code rules.
 
 | Rule | C# shape |
 |------|----------|
@@ -13,7 +11,6 @@ Source: project / user `clean-code.mdc` + factory Clean Code rules.
 | Small focused units | Prefer small classes/records; extract when a block needs its own name |
 | Comments explain **why** | XML docs on public APIs when useful; no narrating `foreach` |
 | Errors are part of the design | Specific exceptions; no empty `catch`; async faults observed on `Task` |
-| Campsite rule | Leave the file clearer than you found it — only touch what the task needs |
 
 Ponytail still wins on size: smallest **complete** change that meets this bar — no Factory/Observer scaffolding on a three-line fix.
 
@@ -34,7 +31,6 @@ Source: [`07-judgment/design-patterns.md`](../../07-judgment/design-patterns.md)
 
 | Do | Don’t |
 |----|-------|
-| Problem → naive path → why this shape when the abstraction is consequential | Pattern encyclopedia in every PR |
 | Prefer composition, `record`, and small services | Singleton globals and static mutable bags |
 | Use GoF / .NET idioms the codebase already has | Drop DI/Factory on a local helper |
 

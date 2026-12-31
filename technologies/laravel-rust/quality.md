@@ -1,6 +1,6 @@
 # Laravel for Rust — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Framework defaults live in [`best-practices.md`](best-practices.md); Rust language craft lives in [`rust/quality.md`](../rust/quality.md). Cross-cutting rules live in factory homes below — **do not duplicate them**.
+Framework defaults live in [`best-practices.md`](best-practices.md); Rust language craft lives in [`rust/quality.md`](../rust/quality.md). 
 
 ## 1. Clean Code (always on)
 
@@ -29,4 +29,4 @@ Source: [`07-judgment/design-patterns.md`](../../07-judgment/design-patterns.md)
 ## 4. Human review + current docs
 
 - Human bar: [`human-code-review.md`](../../07-judgment/human-code-review.md) — every new module file under `src/` (not crate roots or binary entry files in `src/bin/`) has its `mod` line in its parent module, every input type declares who may submit it, no plain `tokio::spawn`, release build with `APP_DEBUG=false`.
-- Freshness: [`context7-docs.md`](../../07-judgment/context7-docs.md) — the framework is pre-1.0, so re-read the docs pages the change touches this session.
+- Freshness: every page the change touches is read again this session; before 1.0 last month's API may have moved.

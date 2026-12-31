@@ -17,4 +17,4 @@ Re-verify on [docs.python.org](https://docs.python.org/3/) when bumping. Prefer 
 | Security considerations (standard library) | https://docs.python.org/3/library/security_warnings.html | 2026-12-01 |
 
 **Pinned at check:** **3.15.3** (2026-12-08); 3.15 in bugfix status (3.14 also in bugfix; 3.13 in security).  
-**Context7 library ID:** not yet verified — resolve on first use and record it here upstream.
+**Context7:** ID open.

@@ -70,7 +70,6 @@ flowchart LR
 |----------|-------------------|
 | Laravel / PHP | Laravel read models; projection workers; Eloquent for writes + query builders for reads — see `technologies/laravel/`, `technologies/php/` |
 | Node / JavaScript | Laravel read models; projection workers; Eloquent for writes + query builders for reads — see `technologies/javascript/`, `technologies/nextjs/` when SSR/BFF |
-| Cloud / edge | Managed queues, gateways, identity, and health probes before bespoke clusters |
 
 ## Relations
 
@@ -82,4 +81,3 @@ flowchart LR
 | Source | Checked |
 |--------|---------|
 | https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs | 2026-11-28 |
-| Microsoft Learn — Cloud design patterns catalog | 2026-11-28 |

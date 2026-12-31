@@ -9,7 +9,7 @@
 
 ## Summary
 
-Agent guidance for building **product** experiences in **Arabic (Modern Standard)**. This pack is written in **English only** (SF-21) — it teaches how to handle the locale; it does not switch the kit's documentation language.
+Agent guidance for building **product** experiences in **Arabic (Modern Standard)**.
 
 Open only after [`07-judgment/languages.md`](../../07-judgment/languages.md) names this locale. Never paste packs into products (SF-23).
 
@@ -79,9 +79,14 @@ Pair with technologies packs for the UI framework; locale rules here win for Ara
 - Dediacritizing (stripping tashkeel) in the UI when the user entered vocalized text
 - Client-side "Arabic cleanup" that deletes Latin-1 letters the product still needs (emails, codes)
 
-### Stack pointer
+### Letters in motion
 
-Apply with the product's pinned UI stack packs under [`technologies/`](../../technologies/README.md). Locale rules in this folder win over generic English assumptions.
+A film, a headline that writes itself, a "wave" effect: libraries split the text into letters and move each one. Arabic letters are joined, so this breaks the word.
+
+- Split by **word or line**. That looks calm and is right in every font.
+- When single letters must move, know what breaks them: `display: inline-block` around a letter shows it in its isolated form. Tried in Chrome with eight fonts (2026-12-31): letters in plain inline spans stay joined, for colour or opacity; letters in `inline-block` spans need U+200D (zero width joiner) on each side that joins. Try it with your own font.
+- A letter keeps its marks, and lam with alef stays one piece: split with `Intl.Segmenter` and join the pair again.
+- `dir="rtl"` and `lang="ar"` stand on the element around the pieces, and the first word is the right one: the delay counts from the right. Screen readers get the whole sentence (`aria-label` on the holder, the pieces hidden).
 
 ## Backend / API
 
@@ -106,11 +111,6 @@ Product COMPLIANCE may require Arabic consumer-facing docs — keep that in prod
 ### NLP packages (judgment)
 
 When the product needs morphology, dialect ID, NER, or robust Arabic cleaning beyond a few documented folds, evaluate a maintained Arabic NLP suite under [`07-judgment/packages.md`](../../07-judgment/packages.md) (cost, license, OS support, model size). Do not invent a private morphology engine for a small match feature.
-
-### Contract notes
-
-- Locale fields belong on account/session where the product stores preference.
-- Do not invent endpoints outside the product API contract.
 
 ## Data and search
 
@@ -142,8 +142,6 @@ Backups and dumps must preserve UTF-8. Separate **display text** (as the user wr
 - Reference practice for Arabic text utilities (normalize, dediacritize, clean presentation forms): CAMeL Lab / CAMeL Tools concepts — re-verify the current library before depending on it in a product.
 
 ### Exports
-
-PDF/DOCX/CSV must preserve Unicode and, when relevant, direction.
 
 ## Pitfalls
 
@@ -180,7 +178,6 @@ PDF/DOCX/CSV must preserve Unicode and, when relevant, direction.
 1. `lang` / `dir` correct on document?
 2. Catalogs cover this locale for user-facing strings?
 3. Collation **and** search-normalization policy documented (display vs index)?
-4. No kit docs written *in* this language (instructions stay English — SF-21)?
 5. Formality and regional variant (MSA vs named dialect) chosen?
 6. Digits policy (Western vs Eastern) fixed in DESIGN?
 7. No transliteration encoding in product APIs/DB?

@@ -12,7 +12,7 @@ Long “helpful” `AGENTS.md` files that restate the repo map, framework tours,
 
 ## Adopt
 
-1. **Earn every always-loaded line.** A line belongs in `AGENTS.md` (or an always-on rule) only when removing it would change what the agent does on ordinary tasks — or when rediscovering the fact late is expensive (a silent wrong path, a compliance miss, a known pitfall).
+1. **Earn every always-loaded line.** A line belongs in `AGENTS.md` (or an always-on rule) only when removing it would change what the agent does on ordinary tasks — or when rediscovering the fact late is expensive (a silent wrong path, a compliance miss, a known pitfall). Cut what a capable model already knows; when you cannot name the wrong action that a line prevents, it goes.
 2. **Prefer live source over prose maps.** Agents read code more accurately than paraphrases of modules, stacks, or folder tours. Do not paste architecture tours into always-on instructions.
 3. **Pointers need observable triggers.** If a rule points to another file, name a concrete trigger (path, file type, named task) — not “when complex” or “before first edit.”
 4. **Two contexts, two homes.** Implementation caveats (commands, frozen paths, observed pitfalls) live in the code repo’s always-on block and stay short. Planning rationale (rejected options, long domain goals) lives in planning docs / decisions / tickets — not loaded on every tiny coding session.

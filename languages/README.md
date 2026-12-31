@@ -23,6 +23,13 @@ On-demand **human-language / locale** guidance for AI agents building multilingu
 
 **Count:** 5 packs (starter set). Add more locales with `_pack-template/` when a product earns them.
 
+## What every locale pack shares
+
+- A pack is written in English and teaches how to handle a locale. No instruction of the kit is ever written in that language (SF-21).
+- Open it together with the packs of the product's pinned stack ([`technologies/`](../technologies/README.md)). Where they differ on a question of language, the locale pack wins over a habit from English.
+- The chosen locale belongs to the account or the session, wherever the product stores preferences. No pack adds an endpoint that the product's API contract does not have.
+- Exports (PDF, DOCX, CSV) keep Unicode, and the direction of the text where it matters.
+
 ## Criticism
 
 - Locale packs do not replace product bilingual requirements — they operationalize them.

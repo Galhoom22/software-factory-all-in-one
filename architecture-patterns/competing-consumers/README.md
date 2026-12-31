@@ -13,8 +13,6 @@ Open only after [`07-judgment/architecture-patterns.md`](../../07-judgment/archi
 
 One worker cannot keep up with message arrival rate.
 
-Forces typically include reliability under partial failure, operable complexity, cost of idle capacity, and security boundaries for untrusted clients or partners.
-
 ## Naive approach and why it fails
 
 - Single threaded consumer; backlog grows.
@@ -26,21 +24,6 @@ N consumers race to lock/ack messages; scale horizontally; design for unordered 
 ## Analogy
 
 Several cashiers take the next ticket from one shared dispenser.
-
-## Structure
-
-| Participant | Role |
-|-------------|------|
-| Client / producer | Initiates work or reads |
-| Pattern components | See Mermaid — names vary by pattern |
-| Downstream dependency | Service, store, bus, or legacy system |
-
-```mermaid
-flowchart LR
-  Client -->|request or event| Pattern
-  Pattern -->|controlled effect| Downstream
-  Pattern -.->|signals / metrics| Ops[Ops observability]
-```
 
 ## Use when
 
@@ -65,7 +48,6 @@ flowchart LR
 |----------|-------------------|
 | Laravel / PHP | Laravel queue workers; SQS + autoscaling; Redis queues — see `technologies/laravel/`, `technologies/php/` |
 | Node / JavaScript | Laravel queue workers; SQS + autoscaling; Redis queues — see `technologies/javascript/`, `technologies/nextjs/` when SSR/BFF |
-| Cloud / edge | Managed queues, gateways, identity, and health probes before bespoke clusters |
 
 ## Relations
 
@@ -77,4 +59,3 @@ flowchart LR
 | Source | Checked |
 |--------|---------|
 | https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers | 2026-11-28 |
-| Microsoft Learn — Cloud design patterns catalog | 2026-11-28 |

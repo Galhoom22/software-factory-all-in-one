@@ -17,6 +17,4 @@
 | [`stop-using.md`](stop-using.md) | Legacy / ban in new code |
 | [`common-mistakes.md`](common-mistakes.md) | Failure modes agents hit |
 
-## Agent rule
-
-Before writing Kotlin: open this slice **and** re-check kotlinlang.org for the product’s pinned version. Product SRS/ADR owns the Kotlin, Gradle, JDK, and (for Android) AGP pins.
+These files name only what differs from [`kotlin-2.5/`](../kotlin-2.5/README.md). Open both.

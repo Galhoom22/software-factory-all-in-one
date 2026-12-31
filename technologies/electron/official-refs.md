@@ -18,4 +18,4 @@ Re-verify on [electronjs.org](https://www.electronjs.org/docs/latest/) when bump
 | Electron fuses | https://www.electronjs.org/docs/latest/tutorial/fuses | 2026-12-01 |
 
 **Pinned stable at check:** **45.8.3** (2026-12-30).  
-**Context7 library ID:** not yet verified — resolve on first use and record it here upstream.
+**Context7:** ID open.

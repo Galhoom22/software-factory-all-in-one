@@ -16,4 +16,4 @@ Re-verify on [developer.android.com](https://developer.android.com/) when bumpin
 | KSP quickstart | https://kotlinlang.org/docs/ksp-quickstart.html | 2026-12-05 |
 
 **Pinned at check:** Room **3.0.3** (`androidx.room3:room3-runtime` / `room3-compiler`). Room 2.x stable remains on [releases/room](https://developer.android.com/jetpack/androidx/releases/room) for legacy pins only.  
-**Context7 library ID:** not yet verified — resolve on first use and record it here upstream.
+**Context7:** ID open.

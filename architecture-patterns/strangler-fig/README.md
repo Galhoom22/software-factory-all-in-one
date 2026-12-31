@@ -67,7 +67,6 @@ flowchart LR
 |----------|-------------------|
 | Laravel / PHP | Gateway Routing rules; feature flags; Laravel route proxies — see `technologies/laravel/`, `technologies/php/` |
 | Node / JavaScript | Gateway Routing rules; feature flags; Laravel route proxies — see `technologies/javascript/`, `technologies/nextjs/` when SSR/BFF |
-| Cloud / edge | Managed queues, gateways, identity, and health probes before bespoke clusters |
 
 ## Relations
 
@@ -79,4 +78,3 @@ flowchart LR
 | Source | Checked |
 |--------|---------|
 | https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig | 2026-11-28 |
-| Microsoft Learn — Cloud design patterns catalog | 2026-11-28 |

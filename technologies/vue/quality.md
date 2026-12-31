@@ -1,7 +1,5 @@
 # Vue.js — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar.
-
 ## 1. Clean Code in Vue shape
 
 | Rule | Vue terms |

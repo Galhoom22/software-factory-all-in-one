@@ -1,6 +1,6 @@
 # Spring Boot — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Defaults live in [`best-practices.md`](best-practices.md) and [`spring-boot-4.2/`](spring-boot-4.2/README.md); Java craft lives in [`java/quality.md`](../java/quality.md). Cross-cutting rules live in factory homes below — **do not duplicate them**.
+Defaults live in [`best-practices.md`](best-practices.md) and [`spring-boot-4.2/`](spring-boot-4.2/README.md); Java craft lives in [`java/quality.md`](../java/quality.md). 
 
 ## 1. Clean Code (always on)
 

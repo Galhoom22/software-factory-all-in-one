@@ -35,4 +35,4 @@ Re-verify on the official pages when bumping. Prefer these over blogs and tutori
 | Apple — notarizing macOS software | https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution | 2026-12-05 |
 
 **Pinned at check:** Manifest V3; Chrome extension platform changes read through Chrome 153.  
-**Context7 library IDs:** not yet verified — resolve on first use and record them here upstream.
+**Context7:** ID open.

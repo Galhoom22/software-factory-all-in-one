@@ -2,8 +2,6 @@
 
 Sources: [Concurrency](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency), [Common compiler errors](https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/commonproblems), [Migrating a test from XCTest](https://developer.apple.com/documentation/testing/migratingfromxctest), [Swift 6.4 Released](https://www.swift.org/blog/swift-6.4-released/).
 
-**Rule for agents:** do not introduce the left column in new code. When touching old code, migrate in the same change if cheap.
-
 | Stop using | Use instead |
 |------------|-------------|
 | Nested completion handlers for new async APIs | `async` functions; wrap a legacy callback API once with a checked continuation |

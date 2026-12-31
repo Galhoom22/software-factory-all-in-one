@@ -2,8 +2,6 @@
 
 Sources: [What's new in 3.15](https://docs.python.org/3/whatsnew/3.15.html) (Removed, Deprecated), [What's new in 3.14](https://docs.python.org/3/whatsnew/3.14.html), [Security considerations](https://docs.python.org/3/library/security_warnings.html), [PEP 8](https://peps.python.org/pep-0008/).
 
-**Rule for agents:** do not introduce the left column in new code.
-
 ## Removed or deprecated
 
 | Stop using | Use instead |

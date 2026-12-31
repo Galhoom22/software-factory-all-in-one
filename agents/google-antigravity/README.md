@@ -15,8 +15,6 @@ Shared rules for every harness — the single rulebook, session habits and quali
 
 ## Official references
 
-Re-verify on the vendor site when bumping; prefer these over blogs.
-
 | Topic | Official URL | Checked |
 |-------|--------------|---------|
 | Get started (App / CLI / IDEs / SDK) | https://antigravity.google/docs/getting-started/ | 2026-12-05 |
@@ -73,6 +71,5 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 
 ## Product vs pack
 
-- **Single rulebook:** product `AGENTS.md` (+ `docs/AGENT_START.md`) remains the only full constitution. This pack teaches **how to drive Google Antigravity** so it obeys that rulebook.
+- This pack teaches **how to drive Google Antigravity** so it obeys that rulebook.
 - Discovery: open the repo as a Project / `agy` cwd so `AGENTS.md` is visible; optional “Bring over my setup” imports MCP/skills from other harnesses without forking product law.
-- Do not fork a second rulebook inside this pack.

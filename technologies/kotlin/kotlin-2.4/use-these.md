@@ -1,22 +1,13 @@
 # Kotlin 2.4 — use these
 
-Prefer on **Kotlin 2.4.x** unless the product ADR pins older.
+Everything in [`../kotlin-2.5/use-these.md`](../kotlin-2.5/use-these.md) holds here too, except its toolchain numbers, its sections "Newly Stable in 2.5", "Not Stable" and "Platform notes", and the row on AGP 9 with the Kotlin plugin at 2.5.0. The compiler still runs on JDK 8 and 11 here.
 
-## Prefer for greenfield
+## Toolchain
 
 | Prefer | Why / source |
-|--------|----------------|
+|--------|--------------|
 | Kotlin Gradle plugin **2.4.x** pinned in a version catalog | [Releases](https://kotlinlang.org/docs/releases.html) |
 | Gradle and AGP inside the KGP table for your patch: 2.4.20–2.4.21 → Gradle 7.6.3–9.7.0, AGP 8.5.2–9.3.1; 2.4.0–2.4.10 → Gradle 7.6.3–9.5.0, AGP 8.5.2–9.1.0. Also meet AGP's own Gradle minimum. | [Gradle configure](https://kotlinlang.org/docs/gradle-configure-project.html) |
-| `jvmToolchain(N)` for a reproducible JDK | [Gradle configure](https://kotlinlang.org/docs/gradle-configure-project.html) |
-| Non-null types by default; `?.` / `?:` / smart casts | [Null safety](https://kotlinlang.org/docs/null-safety.html) |
-| `val`, read-only `List`/`Set`/`Map` | [Coding conventions](https://kotlinlang.org/docs/coding-conventions.html) |
-| `data class`, `sealed` + exhaustive `when`, `@JvmInline value class` for IDs | [Data](https://kotlinlang.org/docs/data-classes.html) · [Sealed](https://kotlinlang.org/docs/sealed-classes.html) · [Value classes](https://kotlinlang.org/docs/inline-classes.html) |
-| Default + named arguments instead of overloads/builders | [Idioms](https://kotlinlang.org/docs/idioms.html) |
-| Coroutines with structured concurrency; `Flow` for streams | [Coroutines](https://kotlinlang.org/docs/coroutines-overview.html) |
-| `kotlinx.serialization` for JSON on Kotlin-first code | [Serialization](https://kotlinlang.org/docs/serialization.html) |
-| `explicitApi()` + KDoc for published libraries | [Library guidelines](https://kotlinlang.org/docs/api-guidelines-introduction.html) · [KDoc](https://kotlinlang.org/docs/kotlin-doc.html) |
-| `readln()` / `readlnOrNull()` for console input | `readLine()` deprecated in 2.4 ([compatibility guide](https://kotlinlang.org/docs/compatibility-guide-24.html)) |
 
 ## Newly Stable in 2.4 — fine to use
 
@@ -40,8 +31,8 @@ Prefer on **Kotlin 2.4.x** unless the product ADR pins older.
 
 ## Platform notes (2.4)
 
-| Target | Note |
-|--------|------|
+| Platform | Note |
+|----------|------|
 | JVM | Java 26 bytecode supported; annotations in metadata on by default |
 | Native | Concurrent mark GC on by default; default Apple deployment targets raised to iOS/tvOS 15, macOS 12, watchOS 8 — override with `-Xoverride-konan-properties=minVersion.<os>=…` when the product must support older OS versions |
 | Wasm | Incremental compilation on by default |

@@ -2,8 +2,6 @@
 
 Sources: [Task scheduling](https://developer.android.com/topic/libraries/architecture/workmanager), [Define work requests](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work), [Managing work](https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/manage-work), [releases](https://developer.android.com/jetpack/androidx/releases/work).
 
-**Rule for agents:** do not introduce the left column in new code.
-
 | Stop using | Use instead |
 |------------|-------------|
 | WorkManager for exact-time alarms / calendar-style UX | **AlarmManager** (exact alarms wake from Doze; WorkManager is for deferrable reliable work) ([overview](https://developer.android.com/topic/libraries/architecture/workmanager)) |

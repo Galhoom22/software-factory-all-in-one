@@ -14,9 +14,8 @@ Upstream reading (human only, optional): classic GoF catalogs and reputable patt
 | Prefer **composition (has-a)** over inheritance (is-a) unless the type hierarchy is the real domain model | clean-code / engineering-standards · FE/BE ARCHITECTURE |
 | Creational / structural / behavioral is enough taxonomy for agents — pick the family that matches the pain | FEATURE conditional module |
 | Framework-native mechanisms often **are** the pattern (middleware ≈ Chain of Responsibility; queue jobs ≈ Command; Eloquent relations ≠ invent Composite) | Prefer platform features (Ponytail order) |
-| Not mandatory; **not only one valid pattern** per problem — document the choice and the rejected alternative when the abstraction is consequential | DECISIONS.md (options + ❌) · Pattern Decision Record below |
+| Not mandatory; **not only one valid pattern** per problem — document the choice and the rejected alternative when the abstraction is consequential | DECISIONS.md (options + ❌) · the record of the selection procedure |
 | UML / simple structure sketches clarify IS-A, HAS-A, dependency before coding a new layer | FEATURE design · SAD/ADR judgment |
-| On-demand library packs deepen a **chosen** candidate | [`design-patterns/<slug>/`](../design-patterns/README.md) after this selector names it |
 
 ## Forbid
 
@@ -27,18 +26,15 @@ Upstream reading (human only, optional): classic GoF catalogs and reputable patt
 | Treat Singleton as default for “global access” | Hidden coupling; prefer explicit injection / container the framework already has |
 | Rewrite working modular-monolith boundaries to showcase patterns | Architecture stays the product’s chosen shape |
 | Require a pattern name in every PR | Only when a consequential abstraction is added or changed |
-| Open the whole `design-patterns/` tree “just in case” | Selector first; at most 1–3 candidate folders |
-| Paste library packs into a product repository | Library is kit reference only (SF-18) |
 
 ## Selection procedure (mandatory)
 
-1. **Problem** — one sentence: what hurts in today’s code?
-2. **Forces** — what must stay true (extensibility, testability, latency, security boundary, …)?
-3. **Baseline** — state the no-pattern option (plain function, data table, framework feature). Is it enough? If yes, stop: **Chosen: none (baseline)**.
-4. **Family** — creation vs structure vs behavior of collaboration.
-5. **Candidates** — use the table below; pick **1–3** rows.
-6. **Open packs** — only those folders under [`design-patterns/`](../design-patterns/README.md).
-7. **Choose** — write the Pattern Decision Record before merging the abstraction.
+[`sad-adr.md`](sad-adr.md) § Choose a pattern or a structure has the steps and the record. For code:
+
+- **Forces:** easy to extend, to test and to read; speed; a security boundary.
+- **Baseline:** a plain function, a data table, a feature of the framework.
+- **Families:** creating objects, putting them together, sharing work between them.
+- **When it needs the record:** when the abstraction has consequences, not for every small one. The packs are in [`design-patterns/`](../design-patterns/README.md).
 
 ## Problem → pattern table
 
@@ -83,24 +79,6 @@ All 22 classic packs appear at least once above.
 | Chain of Responsibility vs Decorator | Can a handler **stop** the chain, or does every wrapper **always** participate? |
 | Mediator vs Observer | Do colleagues talk through a **router**, or subscribe to a **subject’s** events? |
 | Prototype vs Builder | Copy a **configured instance**, or **build** from steps/parameters? |
-
-## Pattern Decision Record (mandatory for consequential abstractions)
-
-```text
-Pattern decision
-Problem:        <one sentence: what hurts today>
-Forces:         <what must stay true: extensibility, testability, performance, …>
-Baseline:       <no-pattern option> — sufficient? yes/no, why
-Candidates:     <A> — rejected because … ; <B> — rejected because …
-Chosen:         <X> — solves <problem> by <mechanism>
-                OR none (baseline)
-Framework-native alternative: <feature or "none">
-Costs accepted: <indirection, files, learning curve>
-Exit path:      <how to remove it if it proves wrong>
-Evidence:       <test at the risk boundary>
-```
-
-“Chosen: none (baseline)” is a valid, often correct, outcome.
 
 ## Worked scenarios (generic)
 
@@ -194,4 +172,4 @@ Before adding or renaming a design-pattern-shaped abstraction:
 
 ## Day workflow hook
 
-Same as [`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md): when the day’s work introduces a **consequential new abstraction**, complete the Pattern Decision Record (problem → baseline → candidates → chosen). If a surprising pattern misuse burned time, capture `docs/learning-from-mistakes/` and promote a generic bullet to [`06-LESSONS.md`](../06-LESSONS.md) automatically when professionalism rises.
+Same as [`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md): when the day’s work introduces a **consequential new abstraction**, write the record of the selection procedure. If a surprising pattern misuse burned time, capture `docs/learning-from-mistakes/` and promote a generic bullet to [`06-LESSONS.md`](../06-LESSONS.md) automatically when professionalism rises.

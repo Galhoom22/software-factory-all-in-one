@@ -1,6 +1,6 @@
 # Go — quality bar (Clean Code · architecture · patterns)
 
-Works with Ponytail: smallest complete change that still meets this bar. Syntax lives in [`best-practices.md`](best-practices.md) and [`go-1.27/`](go-1.27/README.md). Cross-cutting rules live in factory homes below — **do not duplicate them**.
+Syntax lives in [`best-practices.md`](best-practices.md) and [`go-1.27/`](go-1.27/README.md). 
 
 ## 1. Clean Code (always on)
 

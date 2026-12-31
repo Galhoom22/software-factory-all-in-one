@@ -15,8 +15,6 @@ Shared rules for every harness — the single rulebook, session habits and quali
 
 ## Official references
 
-Re-verify on the vendor site when bumping; prefer these over blogs.
-
 | Topic | Official URL | Checked |
 |-------|--------------|---------|
 | Rules (EN) | https://docs.trae.ai/ide/rules | 2026-12-05 |
@@ -60,6 +58,5 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 
 ## Product vs pack
 
-- **Single rulebook:** product `AGENTS.md` (+ `docs/AGENT_START.md`) remains the only full constitution. This pack teaches **how to drive Trae** so it obeys that rulebook.
+- This pack teaches **how to drive Trae** so it obeys that rulebook.
 - Discovery: root `AGENTS.md` + Trae Import Settings; optional `.trae/rules/` for activation modes only.
-- Do not fork a second rulebook inside this pack.

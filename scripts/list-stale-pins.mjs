@@ -62,6 +62,7 @@ const SOURCES = {
   python: [3, async () => newest((await get("https://www.python.org/api/v2/downloads/release/?is_published=true&pre_release=false")).map((r) => r.name.replace("Python ", "")))],
   react: [3, npm("react")],
   "react-native": [3, npm("react-native")],
+  remotion: [1, npm("remotion")],
   rust: [3, async () => /\[pkg\.rust\]\s*version = "([\d.]+)/.exec(await get("https://static.rust-lang.org/dist/channel-rust-stable.toml", "text"))[1]],
   "spring-boot": [3, async () => (await get("https://api.spring.io/projects/spring-boot/releases"))._embedded.releases.find((r) => r.current).version],
   sveltekit: [3, npm("@sveltejs/kit")],

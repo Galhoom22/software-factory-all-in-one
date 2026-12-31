@@ -2,8 +2,6 @@
 
 Sources: [Compatibility guide for 2.5](https://kotlinlang.org/docs/compatibility-guide-25.html), [What's new in 2.5](https://kotlinlang.org/docs/whatsnew25.html), [Coding conventions](https://kotlinlang.org/docs/coding-conventions.html), [Idioms](https://kotlinlang.org/docs/idioms.html), [K2 migration guide](https://kotlinlang.org/docs/k2-compiler-migration-guide.html).
 
-**Rule for agents:** do not introduce the left column in new code. When touching old code, prefer migrating in the same change if cheap.
-
 ## Removed or now an error in 2.5
 
 | Stop using | Use instead |

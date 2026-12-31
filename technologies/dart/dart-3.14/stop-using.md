@@ -2,8 +2,6 @@
 
 Sources: [Effective Dart: Usage](https://dart.dev/effective-dart/usage), [Effective Dart: Style](https://dart.dev/effective-dart/style), [SDK changelog](https://github.com/dart-lang/sdk/blob/main/CHANGELOG.md), [What's new](https://dart.dev/resources/whats-new).
 
-**Rule for agents:** do not introduce the left column in new code. When touching old code, migrate in the same change if cheap.
-
 | Stop using | Use instead |
 |------------|-------------|
 | `new` at constructor invocations and redundant `const` | Omit them (a `new(...)` constructor declaration stays — [Constructors](https://dart.dev/language/constructors)) |

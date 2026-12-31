@@ -19,7 +19,7 @@ After planning is ready enough, you create separate **implementation** repositor
 ## What you need before starting
 
 - [Node.js](https://nodejs.org/) 20.12 or newer (it brings `npx`) and [Git](https://git-scm.com/). Not sure? Ask your agent to check and install them.
-- **Windows PowerShell says that "running scripts is disabled on this system"?** That is how Windows is set by default ([Microsoft](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies), checked 2026-12-25). Type `npx.cmd` instead of `npx`; no setting has to change.
+- PowerShell refuses to run `npx`? The answer is in [`README.md`](README.md), under the steps.
 - A GitHub account (private repos recommended). Without one, two local folders work too ([`02-DELIVERY.md`](02-DELIVERY.md) § Repositories).
 - An AI coding agent that can read this repo (Cursor, Codex, Claude, …).
 - Your product idea in any language (incomplete is fine).

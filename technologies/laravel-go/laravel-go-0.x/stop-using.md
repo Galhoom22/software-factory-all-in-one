@@ -2,8 +2,6 @@
 
 Sources: the official pages cited per row (checked 2026-12-11).
 
-**Rule for agents:** do not introduce the left column in new code.
-
 | Stop using | Use instead |
 |------------|-------------|
 | `r.FormValue` or decoding `r.Body` by hand | `r.Validate[T]()` ([Handlers](https://laravel.com/go/docs/handlers)); for a top-level JSON array or single value, `r.JSON[T]()`, then each value checked through a struct with a `Rules` method and `validation.Validate` ([Requests](https://laravel.com/go/docs/requests), [Validation](https://laravel.com/go/docs/validation)) |

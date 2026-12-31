@@ -12,4 +12,4 @@ Re-verify on [openjdk.org](https://openjdk.org/) and Oracle's pages when bumping
 | Secure Coding Guidelines for Java SE (version 11.1, November 2026) | https://www.oracle.com/java/technologies/javase/seccodeguide.html | 2026-12-01 |
 
 **Pinned at check:** Java **25** LTS; JDK **27** newest feature release (non-LTS); next LTS **29**.  
-**Context7 library ID:** not yet verified — resolve on first use and record it here upstream.
+**Context7:** ID open.

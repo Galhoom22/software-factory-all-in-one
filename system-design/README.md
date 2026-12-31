@@ -62,7 +62,15 @@ Each pack is **one file**: problem and forces, the naive approach and why it fai
 2. **Run back-of-the-envelope numbers** when load matters: requests per second at peak, storage per year, bandwidth; write "N/A" with a reason otherwise.
 3. **Sketch components and trust boundaries**, then name failure modes and the consistency each read and write expects.
 4. **Observe the new seams** (metrics, request-id logs, traces) and **prove the pain is addressed**: load, lag, partition or abuse tests; degraded modes intentional, not silent loss. Exercises walk [`design-method/`](design-method/README.md) with numbers.
-5. **Record the Architecture Decision Record**, with the exit path when load or topology no longer justifies the complexity.
+5. **Write the record** of the selection procedure, with the exit path when load or topology no longer justifies the complexity.
+
+**What your platform already has comes first:**
+
+| Stack | Prefer first |
+|-------|--------------|
+| Laravel / PHP | Queues, cache, HTTP client, Sanctum/Socialite, health routes — see `technologies/laravel/` |
+| Node / Next | Platform queues, Redis, edge/CDN, Auth.js — see `technologies/javascript/`, `technologies/nextjs/` |
+| Cloud | Managed LB, CDN, DB multi-AZ, object storage before bespoke clusters |
 
 **Costs:** extra tiers to operate, consistency lag traded for availability, harder traces. **Common misuse:** over-designing from interview habit, copying primer brand examples into products, skipping the modular monolith baseline, opening the whole tree.
 

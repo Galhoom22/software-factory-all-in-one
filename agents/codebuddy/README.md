@@ -13,8 +13,6 @@ Shared rules for every harness — the single rulebook, session habits and quali
 
 ## Official references
 
-Re-verify on the vendor site when bumping; prefer these over blogs.
-
 | Topic | Official URL | Checked |
 |-------|--------------|---------|
 | CodeBuddy international | https://www.codebuddy.ai/ | 2026-12-22 |
@@ -23,7 +21,7 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 ## How to drive it
 
 - **Discovery pointer:** Add thin pointer when adopted; until then paste AGENT_START in the agent chat.
-- **Depth:** **skeleton**. If thin: deepen from official docs before claiming high coverage %.
+- **Depth:** **skeleton**.
 
 ## Use these
 
@@ -42,6 +40,5 @@ Re-verify on the vendor site when bumping; prefer these over blogs.
 
 ## Product vs pack
 
-- **Single rulebook:** product `AGENTS.md` (+ `docs/AGENT_START.md`) remains the only full constitution. This pack teaches **how to drive CodeBuddy** so it obeys that rulebook.
+- This pack teaches **how to drive CodeBuddy** so it obeys that rulebook.
 - Discovery pointer: Add thin pointer when adopted; until then paste AGENT_START in the agent chat.
-- Do not fork a second rulebook inside this pack.
