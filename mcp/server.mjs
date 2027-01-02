@@ -454,6 +454,18 @@ function routeTask(args) {
     picked.push({ path: e.path, why: e.why.join(", "), token_estimate: e.token_estimate });
   }
 
+  // The numbered lists of the features that the task names. Words choose them; a list too many costs one look, a list too few costs the product.
+  const applied = touched.map((t) => ({ money: "payments", access: "access", people: "personal-data" })[t]);
+  const makes = !routine && (noCode ? work.some((w) => ["design", "document"].includes(w)) : routes.some((id) => ["implement", "day", "plan", "prototype", "design", "sensitive"].includes(id)) || work.includes("code"));
+  const features = makes
+    ? (manifest.checklists || [])
+        .map(({ words, ...list }, i) => ({ ...list, i, hits: (applied.includes(list.name) ? 2 : 0) + wishes.filter((w) => !w.light).reduce((n, w) => n + words.filter((word) => mentions(w.text.toLowerCase(), word, true)).length, 0) }))
+        .filter((l) => l.hits)
+        .sort((a, b) => Number(a.name === "ui-ux") - Number(b.name === "ui-ux") || b.hits - a.hits || a.i - b.i)
+        .slice(0, 4)
+        .map(({ name, path: p, section }) => ({ name, path: p, section }))
+    : [];
+
   const where = ({ path: p, section, in: repo }) => `${p}${section ? ` § ${section}` : ""}${repo ? " (in the product's repository)" : ""}`;
   const alsoIf = Object.entries(ALSO_IF)
     .filter(([id]) => !routes.includes(id) && !(prototypeUi && ["prototype", "prototype_bug"].includes(id)))
@@ -481,6 +493,10 @@ function routeTask(args) {
           : matched
           ? `Open every path marked always, all ${picked.filter((p) => p.always).length} of them, before you search the code or write a plan: a plan made without them is a guess. Only the section, where one is named; a path marked in product is a file of the product's own repository, not of this kit. Then at most 2–3 of the others, the ones that fit the task by meaning; read one section of a long file with factory_get_guide's section argument. Close a guide that does not fit. They hold red lines and proven defaults; the idea and the solution are yours, and a better way than a default is welcome with one line that says why. Summarize into the product doc before the next step. The match is by words, and you know the meaning: follow every row of also_if that is true of the task. When the work is ready and before you report, open the section of 07-judgment/closing-questions.md that names your area (frontend, ui, ux, backend, database, business, product) and ask it of what you made.`
           : "No guide clearly matches these words, but you know the meaning: first follow every row of also_if that is true of the task. Then read the section \"Router\" of 07-judgment/README.md and choose by meaning (\"Load only what the task needs\" in ARCHITECTURE.md has the routes for whole stages). If no trigger is true, a routine task needs no guide; for a subject the kit does not know, research it on official sources and work it through the same method (\"When the kit has no guide for it\" in ARCHITECTURE.md).",
+        ...(features.length && {
+          checklists: features,
+          checklists_how: `Numbered checklists for this feature: each number says what must hold, the usual mistake and the proof. Print them with "node <factory>/bin/cli.mjs checklist ${features.map((l) => l.name).join(" ")}", or read each section with factory_get_guide. Nobody has to ask for it: take what applies into the plan, and add --into=docs/checklists/<name>.md to get the product's own copy, where you turn ⬜ into ✅ with its proof as soon as a point is proved, ➖ with the reason or ⏳ with what it waits for. Nothing is done while a ⬜ stands. "checklist" alone lists the others; leave out a list that does not fit.`,
+        }),
         paths: picked,
         also_if: alsoIf,
       },

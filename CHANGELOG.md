@@ -4,6 +4,35 @@ Notable changes to Software Factory All-in-One. Format: [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [4.16.0] - 2027-01-02
+
+### Added
+
+- **Numbered checklists for kinds of features (SF-86):** payments, sign-in, access, notifications, uploads, search, shop, user content, import and export, background jobs, dashboards, languages, UI and UX, personal data, chat, booking, AI and integrations. Each point says what must hold, the usual mistake and the proof. The router names the fitting ones by itself, `sfaio checklist payments` prints one, and `--into=docs/checklists/payments.md` writes it as the product's own list (`07-judgment/feature-checklists.md`).
+- `check-todo.mjs --done payments` is the only "done" for a feature: it fails and names the open points until each one is proved or has its reason.
+- `check-todo.mjs` reads `docs/checklists/`: which point is next, which are open, and no ticked step over an open list. For a feature without its list it names the command.
+- `check-payments.mjs`, a merge gate for code that takes money: keys in code, `*` origins, floating money, a signature over a re-written body, card fields, a `catch` that hides an error, and thirteen attacks that need a test. In the CI templates of both sides.
+
+- The payments checklist was measured, and the result stands in `coverage/09-measured-effect.md`: no gain that can be told from chance when a model walks it once over one file. Its worth is the gate and the proofs, not the reading.
+
+### Changed
+
+- The payments checklist has 33 points in place of 11: idempotency keys with the hash of the request, rounding and splitting, the audit record, what happens to jobs that failed for good, test and live keys that never meet, errors that are never swallowed, a key that is born with the click, and which errors may be tried again.
+- `templates/docs/SECURITY.md` WH-08 to WH-16, `API_CONTRACT.md` (how long an idempotency key lives and what another body gets), `PAYMENTS.md` (six more sequences), `backend/TESTING.md`.
+- The closing questions are numbered.
+
+### Removed
+
+The short lists with boxes at the end of four guides. Each point stands in the numbered list that took their place, with its usual mistake and its proof:
+
+- `07-judgment/ai-engineering.md`, `07-judgment/booking.md` and `07-judgment/integration-engineering.md`: "Professional bar", now "Checklist: ai", "Checklist: booking" and "Checklist: integrations" with 18, 17 and 17 points. That the day summary names the evidence still stands in their day workflow.
+- `07-judgment/realtime.md`: "Checklist" with 8 points, now "Checklist: chat" with 17.
+- `07-judgment/payments.md`: the row "Changing one thing" of its first table now leads to the 33 numbered points.
+
+### Fixed
+
+- Three places disagreed: static analysis was "later" in one and "every pull request" in another; a payment confirmed by the server's own question was allowed in one and not in another; 409 was final in one and "try again" in another.
+
 ## [4.15.0] - 2026-12-31
 
 ### Added
@@ -1858,7 +1887,8 @@ Kept verbatim from the coverage atlas, newest first.
 | 2026-11-21 | API readiness gate absorbed (SF-10); workflows ~91%. |
 | 2026-11-21 | Created coverage atlas; first full inventory + scoring; wired into playbook README / prompts / lessons / OWNER_STANDING template. |
 
-[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.15.0...HEAD
+[Unreleased]: https://github.com/Galhoom22/software-factory-all-in-one/compare/v4.16.0...HEAD
+[4.16.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.16.0
 [4.15.0]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.15.0
 [4.14.3]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.14.3
 [4.14.2]: https://github.com/Galhoom22/software-factory-all-in-one/releases/tag/v4.14.2

@@ -39,7 +39,7 @@
 | Object-level auth | Foreign IDs cannot read/write another user’s resources |
 | Privacy / AI | Outbound payloads have no direct identifiers (if the product uses AI) |
 | Money / limits | Plan, credits, webhooks, idempotency as applicable |
-| Payments / webhooks | Bad signature → reject; duplicate event id → no double entitlement; two event ids for one payment → one entitlement; success URL without webhook → no upgrade; sandbox/fake only (never live keys) |
+| Payments / webhooks | Changed price, tax, discount or currency → refused and recorded; two simultaneous requests with one key → one charge (on the production database engine); same key, other body → 409 or 422; signature missing, forged, too old or over a re-written body → reject, nothing changes; duplicate event id → no double entitlement; two event ids for one payment → one entitlement; success URL with neither a verified webhook nor the server's own confirm → no upgrade; a late "failed" → paid stays paid; wrong kind of key → no start; sandbox/fake only (never live keys). Each test carries its `payment-proof:` mark, which `scripts/check-payments.mjs` asks for |
 | Queue + DB | Job that loads a row created in the same request: prove dispatch-after-commit (sync queue must not race uncommitted rows) |
 | AI output | Fabrication guards (length / identity / numerics) + consent gate; suggestions do not mutate source records |
 | Authz | Second-user foreign ID → `404 not_found` JSON (not 403) |

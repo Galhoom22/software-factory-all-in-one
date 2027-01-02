@@ -2,7 +2,7 @@
   "version": 1,
   "generated_by": "scripts/build-manifest.mjs",
   "decision": "SF-58",
-  "entry_count": 286,
+  "entry_count": 287,
   "routes": {
     "plan": [
       {
@@ -102,6 +102,294 @@
       }
     ]
   },
+  "checklists": [
+    {
+      "name": "payments",
+      "path": "07-judgment/feature-checklists.md",
+      "section": "Checklist: payments",
+      "words": [
+        "payment",
+        "pay",
+        "checkout",
+        "billing",
+        "subscription",
+        "refund",
+        "invoice",
+        "coupon",
+        "stripe",
+        "paypal",
+        "paymob",
+        "apple pay",
+        "credit card",
+        "wallet",
+        "charge"
+      ]
+    },
+    {
+      "name": "sign-in",
+      "path": "07-judgment/feature-checklists.md",
+      "section": "Checklist: sign-in",
+      "words": [
+        "sign in",
+        "sign up",
+        "sign-in",
+        "sign-up",
+        "signup",
+        "login",
+        "log in",
+        "register",
+        "registration",
+        "password",
+        "two-factor",
+        "otp",
+        "magic link",
+        "session"
+      ]
+    },
+    {
+      "name": "access",
+      "path": "07-judgment/feature-checklists.md",
+      "section": "Checklist: access",
+      "words": [
+        "role",
+        "permission",
+        "admin",
+        "tenant",
+        "invite",
+        "invitation",
+        "team member",
+        "access control",
+        "who can see"
+      ]
+    },
+    {
+      "name": "notifications",
+      "path": "07-judgment/feature-checklists.md",
+      "section": "Checklist: notifications",
+      "words": [
+        "notification",
+        "notify",
+        "email",
+        "sms",
+        "push message",
+        "reminder",
+        "newsletter",
+        "remind"
+      ]
+    },
+    {
+      "name": "uploads",
+      "path": "07-judgment/feature-checklists.md",
+      "section": "Checklist: uploads",
+      "words": [
+        "upload",
+        "attachment",
+        "photo",
+        "picture",
+        "avatar",
+        "profile picture",
+        "file storage"
+      ]
+    },
+    {
+      "name": "search",
+      "path": "07-judgment/feature-checklists.md",
+      "section": "Checklist: search",
+      "words": [
+        "search",
+        "filter",
+        "sort",
+        "pagination",
+        "autocomplete",
+        "infinite scroll"
+      ]
+    },
+    {
+      "name": "shop",
+      "path": "07-judgment/feature-checklists.md",
+      "section": "Checklist: shop",
+      "words": [
+        "shop",
+        "store front",
+        "cart",
+        "basket",
+        "catalogue",
+        "catalog",
+        "stock",
+        "inventory",
+        "order",
+        "online store",
+        "e-commerce"
+      ]
+    },
+    {
+      "name": "user-content",
+      "path": "07-judgment/feature-checklists.md",
+      "section": "Checklist: user-content",
+      "words": [
+        "comment",
+        "review",
+        "rating",
+        "post",
+        "moderation",
+        "forum",
+        "feed",
+        "report abuse",
+        "profile page"
+      ]
+    },
+    {
+      "name": "import-export",
+      "path": "07-judgment/feature-checklists.md",
+      "section": "Checklist: import-export",
+      "words": [
+        "import",
+        "export",
+        "csv",
+        "excel",
+        "spreadsheet",
+        "pdf report",
+        "download a report"
+      ]
+    },
+    {
+      "name": "jobs",
+      "path": "07-judgment/feature-checklists.md",
+      "section": "Checklist: jobs",
+      "words": [
+        "background job",
+        "cron",
+        "queue",
+        "scheduled",
+        "nightly",
+        "every night",
+        "every day",
+        "worker"
+      ]
+    },
+    {
+      "name": "dashboard",
+      "path": "07-judgment/feature-checklists.md",
+      "section": "Checklist: dashboard",
+      "words": [
+        "dashboard",
+        "chart",
+        "statistic",
+        "analytics",
+        "metric",
+        "kpi",
+        "report page"
+      ]
+    },
+    {
+      "name": "languages",
+      "path": "07-judgment/feature-checklists.md",
+      "section": "Checklist: languages",
+      "words": [
+        "translate",
+        "translation",
+        "multilingual",
+        "arabic",
+        "rtl",
+        "right-to-left",
+        "locale",
+        "two languages",
+        "localization"
+      ]
+    },
+    {
+      "name": "ui-ux",
+      "path": "07-judgment/feature-checklists.md",
+      "section": "Checklist: ui-ux",
+      "words": [
+        "screen",
+        "page",
+        "form",
+        "button",
+        "design",
+        "layout",
+        "ui",
+        "ux",
+        "interface",
+        "onboarding",
+        "landing page"
+      ]
+    },
+    {
+      "name": "personal-data",
+      "path": "07-judgment/data-protection.md",
+      "section": "Checklist: personal-data",
+      "words": [
+        "personal data",
+        "gdpr",
+        "privacy",
+        "delete account",
+        "delete my account",
+        "consent",
+        "customer data",
+        "health record"
+      ]
+    },
+    {
+      "name": "chat",
+      "path": "07-judgment/realtime.md",
+      "section": "Checklist: chat",
+      "words": [
+        "chat",
+        "messaging",
+        "message each other",
+        "conversation",
+        "direct message",
+        "live update",
+        "typing indicator"
+      ]
+    },
+    {
+      "name": "booking",
+      "path": "07-judgment/booking.md",
+      "section": "Checklist: booking",
+      "words": [
+        "booking",
+        "book",
+        "reservation",
+        "reserve",
+        "appointment",
+        "time slot",
+        "seat"
+      ]
+    },
+    {
+      "name": "ai",
+      "path": "07-judgment/ai-engineering.md",
+      "section": "Checklist: ai",
+      "words": [
+        "ai",
+        "llm",
+        "chatbot",
+        "language model",
+        "ai assistant",
+        "rag",
+        "embedding",
+        "generate text",
+        "summarize"
+      ]
+    },
+    {
+      "name": "integrations",
+      "path": "07-judgment/integration-engineering.md",
+      "section": "Checklist: integrations",
+      "words": [
+        "integration",
+        "integrate",
+        "webhook",
+        "third-party",
+        "third party",
+        "external api",
+        "partner api",
+        "sync with"
+      ]
+    }
+  ],
   "entries": [
     {
       "path": "00-USAGE.md",
@@ -157,7 +445,7 @@
         "plan",
         "01"
       ],
-      "token_estimate": 6835,
+      "token_estimate": 6857,
       "dependencies": [
         "00-USAGE.md",
         "05-PROMPTS.md",
@@ -309,7 +597,7 @@
         "implementation",
         "04"
       ],
-      "token_estimate": 6793,
+      "token_estimate": 6881,
       "dependencies": [
         "02-DELIVERY.md",
         "08-IMPLEMENTATION-DAY.md",
@@ -326,6 +614,7 @@
         "07-judgment/integration-engineering.md",
         "07-judgment/ai-engineering.md",
         "07-judgment/cross-surface-compatibility.md",
+        "07-judgment/feature-checklists.md",
         "07-judgment/threat-modeling.md",
         "07-judgment/ai-system-design.md",
         "07-judgment/payments.md",
@@ -521,7 +810,7 @@
         "remembers",
         "sessions"
       ],
-      "token_estimate": 6527,
+      "token_estimate": 7624,
       "dependencies": [
         "07-judgment/ai-system-design.md",
         "07-judgment/enterprise-system-design.md",
@@ -755,9 +1044,10 @@
         "appointments",
         "seats"
       ],
-      "token_estimate": 1819,
+      "token_estimate": 2997,
       "dependencies": [
         "07-judgment/payments.md",
+        "07-judgment/feature-checklists.md",
         "07-judgment/compliance-ethics-risk.md",
         "07-judgment/api-readiness.md",
         "08-IMPLEMENTATION-DAY.md",
@@ -800,10 +1090,11 @@
         "everybody",
         "expects"
       ],
-      "token_estimate": 1608,
+      "token_estimate": 1606,
       "dependencies": [
         "07-judgment/ownership.md",
         "07-judgment/system-design.md",
+        "07-judgment/feature-checklists.md",
         "07-judgment/closing-questions.md",
         "07-judgment/code-quality.md",
         "08-IMPLEMENTATION-DAY.md"
@@ -981,7 +1272,7 @@
         "ready",
         "hand"
       ],
-      "token_estimate": 3316,
+      "token_estimate": 3349,
       "dependencies": [
         "coverage/09-measured-effect.md"
       ]
@@ -1415,7 +1706,7 @@
         "leak",
         "suspected"
       ],
-      "token_estimate": 3518,
+      "token_estimate": 4642,
       "dependencies": [
         "07-judgment/threat-modeling.md",
         "07-judgment/compliance-ethics-risk.md",
@@ -1845,6 +2136,45 @@
       ]
     },
     {
+      "path": "07-judgment/feature-checklists.md",
+      "category": "judgment",
+      "slug": "feature-checklists",
+      "title": "Judgment — numbered checklists for each kind of feature",
+      "triggers": [
+        "feature-checklists",
+        "numbered",
+        "checklists",
+        "kind",
+        "feature",
+        "comes",
+        "back",
+        "many",
+        "products",
+        "payments",
+        "sign",
+        "roles",
+        "chat",
+        "uploads",
+        "notifications",
+        "search",
+        "shop"
+      ],
+      "token_estimate": 17720,
+      "dependencies": [
+        "DECISIONS.md",
+        "07-judgment/closing-questions.md",
+        "07-judgment/data-protection.md",
+        "07-judgment/realtime.md",
+        "07-judgment/booking.md",
+        "07-judgment/ai-engineering.md",
+        "07-judgment/integration-engineering.md",
+        "CONTRIBUTING.md",
+        "templates/implementation/scripts/check-payments.mjs",
+        "07-judgment/payments.md",
+        "templates/implementation/scripts/prove-test.mjs"
+      ]
+    },
+    {
       "path": "07-judgment/freelance.md",
       "category": "judgment",
       "slug": "freelance",
@@ -2006,7 +2336,7 @@
         "maps",
         "webhooks"
       ],
-      "token_estimate": 2215,
+      "token_estimate": 3464,
       "dependencies": [
         "07-judgment/payments.md",
         "07-judgment/booking.md",
@@ -2425,11 +2755,12 @@
         "has",
         "checked"
       ],
-      "token_estimate": 4936,
+      "token_estimate": 4962,
       "dependencies": [
         "07-judgment/payment-gateways.md",
         "07-judgment/pricing.md",
         "templates/docs/PAYMENTS.md",
+        "07-judgment/feature-checklists.md",
         "07-judgment/markets.md",
         "04-FEATURE_SDLC.md",
         "08-IMPLEMENTATION-DAY.md"
@@ -2712,7 +3043,7 @@
         "router",
         "trigger"
       ],
-      "token_estimate": 4458,
+      "token_estimate": 4549,
       "dependencies": [
         "07-judgment/verification-engineering.md",
         "07-judgment/context-window.md",
@@ -2723,6 +3054,7 @@
         "07-judgment/creative-direction.md",
         "07-judgment/research-and-decide.md",
         "07-judgment/ownership.md",
+        "07-judgment/feature-checklists.md",
         "07-judgment/closing-questions.md",
         "07-judgment/codebase-health.md",
         "07-judgment/diff-guards.md",
@@ -2752,8 +3084,7 @@
         "07-judgment/api-clients.md",
         "07-judgment/cross-surface-compatibility.md",
         "07-judgment/integration-engineering.md",
-        "07-judgment/ai-engineering.md",
-        "07-judgment/payments.md"
+        "07-judgment/ai-engineering.md"
       ]
     },
     {
@@ -2769,7 +3100,7 @@
         "push",
         "channels"
       ],
-      "token_estimate": 1212,
+      "token_estimate": 2312,
       "dependencies": [
         "07-judgment/api-design.md",
         "07-judgment/api-readiness.md",
@@ -3352,7 +3683,7 @@
         "owner",
         "08"
       ],
-      "token_estimate": 9569,
+      "token_estimate": 9627,
       "dependencies": [
         "09-CI-CD.md",
         "07-judgment/cross-surface-compatibility.md",
@@ -3409,7 +3740,7 @@
         "implementation",
         "09"
       ],
-      "token_estimate": 5209,
+      "token_estimate": 5308,
       "dependencies": [
         "08-IMPLEMENTATION-DAY.md",
         "07-judgment/test-environments.md",

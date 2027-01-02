@@ -15,11 +15,12 @@
  *      pack parity, stale pack drift failure, runnable-on-import Origin/XSRF failure, and an XSRF header-alias self-check
  *   I. templates/implementation github-actions deploy workflows and docker/entrypoint.sh: their shell, run with stand-ins
  *   K. templates/implementation/scripts/check-ownership.mjs: works, licences, foreign notices, rival names, clearing before launch
+ *   M. templates/implementation/scripts/check-payments.mjs: payment evidence, static rules, exceptions, proof coverage and app layouts
  * Each seeded repo also passes the template CI's required-docs list and a product-coordinate
  * content-integrity check (tables + links as the product will see them).
  * The scenarios do not depend on each other, so they run side by side; `node scripts/check-seed.mjs <part>` runs one
  *   L. templates/scripts/check-current.mjs: names that are gone, superseded decisions, decisions that did not reach their documents
- * (products, scope, copies, in-place, prove-test, deploy, review-failover, ownership, current, api-clients). Exit 0 = every scenario passes.
+ * (products, scope, copies, in-place, prove-test, deploy, review-failover, ownership, payments, current, api-clients). Exit 0 = every scenario passes.
  */
 import fs from "node:fs";
 import os from "node:os";
@@ -137,6 +138,82 @@ function todoScenarios(repo) {
     check(`T: the to-do list refuses ${what}`, fact(r.status === 1 && expected.test(r.stderr) && !/^FINISHED/m.test(r.stdout), said(r)));
   }
 
+  // Numbered checklists of a feature (SF-86): the step that names one is not done before its points are.
+  const checklists = file("docs/checklists");
+  const earlierDone = Object.fromEntries(parts.slice(0, 4).map((p) => [p, ["✅ Settled — proof: #12", "✅ Checked — proof: #12"]]));
+  const paymentsStep = (step = "⬜ F-01 Payments: built, tested and reviewed — read: official sources, `docs/checklists/payments.md`") =>
+    listOf({ ...earlierDone, "Actor: Buyer": [step] });
+  const checklistPoints = ["⬜ Card payments work", "⬜ Refunds reach the card", "⬜ Failed payments show the reason"];
+  const writeChecklist = ({ points = checklistPoints, numbers = points.map((_, i) => i + 1), step } = {}) => {
+    fs.mkdirSync(checklists, { recursive: true });
+    fs.writeFileSync(path.join(checklists, "payments.md"), `# Checklist: payments\n\n<!-- 3 points from Software Factory v0 -->\n\n## payments\n\n${points.map((p, i) => `${numbers[i]}. ${p}`).join("\n")}\n`);
+    write(paymentsStep(step));
+  };
+
+  writeChecklist();
+  const named = run();
+  check("T: the step that is now names its checklist and the next point", fact(named.status === 0 && named.stdout.includes("docs/checklists/payments.md: 0/3 points") && named.stdout.includes("now: point 1 of docs/checklists/payments.md"), said(named)));
+  writeChecklist({ points: ["✅ Card payments work — proof: `docs/TODO.md`", ...checklistPoints.slice(1)] });
+  const firstPoint = run();
+  check("T: a proved point of a checklist is counted and the next one is named", fact(firstPoint.status === 0 && firstPoint.stdout.includes("docs/checklists/payments.md: 1/3 points") && firstPoint.stdout.includes("now: point 2 of docs/checklists/payments.md"), said(firstPoint)));
+  for (const [what, setup, expected] of [
+    ["a ticked point without a proof", { points: ["✅ Card payments work", ...checklistPoints.slice(1)] }, /point 1 needs "— proof/],
+    ["a proof that is only a promise", { points: ["✅ Card payments work — proof: looks good", ...checklistPoints.slice(1)] }, /point 1 is ticked without a proof that somebody can look at/],
+    ["a proof that names a missing file", { points: ["✅ Card payments work — proof: `tests/gone.mjs`", ...checklistPoints.slice(1)] }, /point 1 is proved by tests\/gone\.mjs, which is not there/],
+    ["a missing file written the Windows way", { points: ["✅ Card payments work — proof: `tests\\gone.mjs`", ...checklistPoints.slice(1)] }, /point 1 is proved by tests\/gone\.mjs, which is not there/],
+    ["a waiting point that names nobody", { points: ["⏳ Card payments work", ...checklistPoints.slice(1)] }, /point 1 needs "— waits for/],
+    ["a skipped point without a reason", { points: ["➖ Card payments work", ...checklistPoints.slice(1)] }, /point 1 needs "— not needed/],
+    ["a point that was deleted", { points: checklistPoints.slice(0, 2) }, /it has 2 points and was written with 3/],
+    ["a hole in the point numbers", { numbers: [1, 2, 4] }, /point 4 stands where 3 is due/],
+    ["a list that no step names", { step: "⬜ F-01 Payments: built, tested and reviewed — read: official sources" }, /no step of docs\/TODO\.md names it/],
+    ["a ticked step over an open point", { step: "✅ F-01 Payments: built, tested and reviewed — read: official sources, `docs/checklists/payments.md` — proof: #12" }, /step 5\.1 is ticked, and the points 1, 2, 3 are open/],
+    ["a ticked step over a waiting point", { points: ["✅ Card payments work — proof: #12", "⏳ Refunds reach the card — waits for: the bank", "➖ Failed payments show the reason — not needed: no failure screen yet"], step: "✅ F-01 Payments: built, tested and reviewed — read: official sources, `docs/checklists/payments.md` — proof: #12" }, /step 5\.1 is ticked, and the points 2 are open/],
+  ]) {
+    writeChecklist(setup);
+    const r = run();
+    check(`T: a checklist refuses ${what}`, fact(r.status === 1 && expected.test(r.stderr) && !/^FINISHED/m.test(r.stdout), said(r)));
+  }
+  writeChecklist({
+    points: ["✅ Card payments work — proof: `docs/TODO.md`", "✅ Refunds reach the card — proof: #12", "➖ Failed payments show the reason — not needed: no failure screen yet"],
+    step: "✅ F-01 Payments: built, tested and reviewed — read: official sources, `docs/checklists/payments.md` — proof: #12",
+  });
+  const allPoints = run();
+  check("T: a ticked step passes once every point is proved or not needed", fact(allPoints.status === 0, said(allPoints)));
+
+  fs.rmSync(checklists, { recursive: true, force: true });
+  write(listOf({ ...earlierDone, "Actor: Buyer": ["⬜ F-01 Checkout and payment: built, tested and reviewed — read: official sources"] }));
+  const suggest = run();
+  check("T: a feature step without a list is offered the factory's checklists", fact(suggest.status === 0 && /cli\.mjs checklist payments\b/.test(suggest.stdout), said(suggest)));
+
+  // The question for one feature (--done <name>): closed only when every point is proved or not needed.
+  writeChecklist();
+  const openFeature = run("--done", "payments");
+  check("T: a feature with an open point is not finished and names every open number", fact(openFeature.status === 1 && ["1", "2", "3"].every((n) => openFeature.stdout.includes(`open: ${n}.`)) && /NOT FINISHED/.test(openFeature.stdout) && !/FEATURE FINISHED/.test(openFeature.stdout), said(openFeature)));
+  writeChecklist({ points: ["✅ Card payments work — proof: #12", "⏳ Refunds reach the card — waits for: the bank", "➖ Failed payments show the reason — not needed: no failure screen yet"] });
+  const waitingFeature = run("--done", "payments");
+  check("T: a feature with a waiting point is not finished and names who it waits for", fact(waitingFeature.status === 1 && /waiting: 2\./.test(waitingFeature.stdout) && /\(for the bank\)/.test(waitingFeature.stdout) && /NOT FINISHED/.test(waitingFeature.stdout) && !/FEATURE FINISHED/.test(waitingFeature.stdout), said(waitingFeature)));
+  writeChecklist({ points: ["✅ Card payments work — proof: looks good", ...checklistPoints.slice(1)] });
+  const weakProof = run("--done", "payments");
+  check("T: a feature with a proof nobody can look at is not finished", fact(weakProof.status === 1 && /point 1 is ticked without a proof that somebody can look at/.test(weakProof.stderr) && !/FEATURE FINISHED/.test(weakProof.stdout), said(weakProof)));
+  fs.rmSync(checklists, { recursive: true, force: true });
+  write(paymentsStep());
+  const missingList = run("--done", "payments");
+  check("T: a missing checklist names the command that writes it", fact(missingList.status === 1 && missingList.stderr.includes("docs/checklists/payments.md is not there") && missingList.stderr.includes("checklist payments --into=docs/checklists/payments.md"), said(missingList)));
+  writeChecklist({
+    points: ["✅ Card payments work — proof: `docs/TODO.md`", "✅ Refunds reach the card — proof: #12", "➖ Failed payments show the reason — not needed: no failure screen yet"],
+    step: "✅ F-01 Payments: built, tested and reviewed — read: official sources, `docs/checklists/payments.md` — proof: #12",
+  });
+  const finishedFeature = run("--done", "payments");
+  check("T: a feature whose points are all proved or not needed is finished, and names those not needed", fact(finishedFeature.status === 0 && /FEATURE FINISHED/.test(finishedFeature.stdout) && /not needed: 3\./.test(finishedFeature.stdout) && /no failure screen yet/.test(finishedFeature.stdout), said(finishedFeature)));
+  // A lower number in the head of the list hides nothing while the factory of the same version lies beside it.
+  const kitVersion = JSON.parse(fs.readFileSync(path.join(KIT, "package.json"), "utf8")).version;
+  const listFile = path.join(checklists, "payments.md");
+  fs.writeFileSync(listFile, fs.readFileSync(listFile, "utf8").replace("Software Factory v0", `Software Factory v${kitVersion}`));
+  const lowered = run("--done", "payments");
+  check("T: a list with fewer points than the factory's own is not finished", fact(lowered.status === 1 && /it has 3 points and was written with \d\d/.test(lowered.stderr) && !/FEATURE FINISHED/.test(lowered.stdout), said(lowered)));
+  const badName = run("--done", "../x");
+  check("T: --done refuses a name that is a path", fact(badName.status === 2 && /usage: check-todo\.mjs/.test(badName.stderr), said(badName)));
+  fs.rmSync(checklists, { recursive: true, force: true });
   write(listOf());
   fs.writeFileSync(file("docs/PRD.md"), "# PRD\n\n### **F-01** Booking\n\n  ### _F-02_ Refunds\n\n### F-03 {{FEATURE}}\n");
   const features = run();
@@ -702,8 +779,8 @@ function ownershipScenarios(repo) {
   write("src/app.js", "export const total = 1;\n");
   const expect = (label, r, status, says) => check(`K: ${label}`, fact(r.status === status && says.test(r.stdout + r.stderr), `exit ${r.status}: ${r.stdout}${r.stderr}`));
   const step = fs.readFileSync(path.join(KIT, "01-STEPS.md"), "utf8").split(/^### 23\. /m)[1]?.split(/^### /m)[0] ?? "";
-  check("K: step 23 copies the workflow and its two gate scripts and register together", fact(step.split(/\.\s+/).some((sentence) =>
-    ["github-actions/", "scripts/check-ownership.mjs", "scripts/check-current.mjs", "docs/OWNERSHIP.md"].every((file) => sentence.includes(file))), step));
+  check("K: step 23 copies the workflow and its three gate scripts and register together", fact(step.split(/\.\s+/).some((sentence) =>
+    ["github-actions/", "scripts/check-ownership.mjs", "scripts/check-payments.mjs", "scripts/check-current.mjs", "docs/OWNERSHIP.md"].every((file) => sentence.includes(file))), step));
   expect("a repository without the register is not called clean", run(), 2, /OWNERSHIP\.md is missing/);
   register();
   lock({ a: "MIT", b: "(MIT OR GPL-3.0-only)", c: "(BSD-2-Clause AND Apache-2.0)" });
@@ -930,6 +1007,115 @@ function ownershipScenarios(repo) {
   register((t) => t.replace("## Rivals we studied", "## Rivals"));
   expect("a register that lost a part is not called clean", run(), 2, /has lost its part "Rivals we studied"/);
 }
+
+// M: the payment gate against tracked files in small product-shaped repositories.
+function paymentScenarios(repo) {
+  const template = path.join(KIT, "templates", "implementation", "scripts", "check-payments.mjs");
+  const write = (f, s) => {
+    fs.mkdirSync(path.dirname(path.join(repo, f)), { recursive: true });
+    fs.writeFileSync(path.join(repo, f), s);
+  };
+  const gate = (...args) => node(repo, "scripts/check-payments.mjs", ...args);
+  fs.mkdirSync(path.join(repo, "scripts"), { recursive: true });
+  fs.writeFileSync(path.join(repo, "scripts/check-payments.mjs"), fs.readFileSync(template));
+  check("M: payment gate self-test", gate("--self-test"));
+  fixtureGit(repo, "init", "-q");
+  write("README.md", "A product may mention payment without taking money.\n");
+  fixtureGit(repo, "add", "-A");
+  let result = gate();
+  check("M: no payment evidence is clean", fact(result.status === 0 && /no payment code here/.test(result.stdout), result.stdout + result.stderr));
+
+  write("package.json", JSON.stringify({ name: "demo", dependencies: { "@stripe/stripe-js": "^1.0.0" } }));
+  write("src/checkout.js", "export const endpoint = 'https://api.stripe.com/v1/charges';\n");
+  fixtureGit(repo, "add", "-A");
+  result = gate();
+  check("M: real-looking Node frontend is recognized and exempt from server proofs", fact(result.status === 0 && /frontend-only evidence/.test(result.stdout) && /ok \(1 files, 0 proofs, 0 not needed\)/.test(result.stdout), result.stdout + result.stderr));
+  for (const [rule, bad, good] of [
+    ["provider-secret", `const key = '${"sk_" + "live_"}a9K3m7Q2v8N4x6B1';`, "const key = 'pk_test_xxx';"],
+    ["wildcard-cors", "origin: '*';", "origin: 'https://shop.example';"],
+    ["reserialized-webhook", "verify(JSON.stringify(req.body), signature);", "verify(rawBody, signature);"],
+    ["non-constant-time-signature", "signature === expected;", "timingSafeEqual(signature, header);"],
+    ["floating-money", "const price = parseFloat(req.body.price);", "const price = req.body.price;"],
+    ["raw-card-data", "request.card_number;", "request.card_last4;"],
+    ["disabled-signature-tolerance", "verify(event, { tolerance: 0 });", "verify(event, { tolerance: 300 });"],
+  ]) {
+    write("src/payment.js", bad);
+    fixtureGit(repo, "add", "-A");
+    result = gate();
+    check(`M: ${rule} catches bad sample`, fact(result.status === 1 && result.stderr.includes(`: ${rule}:`), result.stdout + result.stderr));
+    write("src/payment.js", good);
+    fixtureGit(repo, "add", "-A");
+    result = gate();
+    check(`M: ${rule} accepts good sample`, fact(result.status === 0, result.stdout + result.stderr));
+  }
+  write("src/payment.js", "origin: '*'; // payment-check: allow wildcard-cors because local signed callback requires it\n");
+  fixtureGit(repo, "add", "-A");
+  result = gate();
+  check("M: exception with a reason passes", fact(result.status === 0, result.stdout + result.stderr));
+  write("src/payment.js", "origin: '*'; // payment-check: allow wildcard-cors because temporary\n");
+  fixtureGit(repo, "add", "-A");
+  result = gate();
+  check("M: exception without three words does not pass", fact(result.status === 1 && /wildcard-cors/.test(result.stderr), result.stdout + result.stderr));
+
+  write("src/payment.js", "export {};\n");
+  write("composer.json", JSON.stringify({ require: { "stripe/stripe-php": "^1" } }));
+  write("app/Http/Controllers/CheckoutController.php", "<?php\n$client = new StripeClient(env('STRIPE_SECRET'));\n$client->request('https://api.stripe.com/v1/charges');\n");
+  write("routes/web.php", "Route::post('/hooks/stripe', [WebhookController::class, 'receive']);\n");
+  fixtureGit(repo, "add", "-A");
+  result = gate();
+  check("M: Laravel server requires every proof", fact(result.status === 1 && PROOFS_FOR_SEED.every((id) => result.stderr.includes(`missing proof ${id}`)), result.stdout + result.stderr));
+  const testSource = (id, body = "it('holds', () => expect(true)->toBeTrue());") => `// payment-proof: ${id}\n${body}\n`;
+  write("tests/Feature/PaymentProofTest.php", PROOFS_FOR_SEED.map((id) => testSource(id)).join("\n"));
+  fixtureGit(repo, "add", "-A");
+  result = gate();
+  check("M: all active proofs are counted", fact(result.status === 0 && /13 proofs, 0 not needed/.test(result.stdout), result.stdout + result.stderr));
+  write("tests/Feature/PaymentProofTest.php", testSource("event-twice", "it.skip('holds', () => {});"));
+  fixtureGit(repo, "add", "-A");
+  result = gate();
+  check("M: skipped proof test is rejected", fact(result.status === 1 && /not attached to an active test/.test(result.stderr), result.stdout + result.stderr));
+  write("tests/Feature/PaymentProofTest.php", testSource("made-up", "it('holds', () => {});"));
+  fixtureGit(repo, "add", "-A");
+  result = gate();
+  check("M: unknown proof id is rejected with known ids", fact(result.status === 1 && /unknown payment-proof id made-up/.test(result.stderr) && /wrong-mode-key/.test(result.stderr), result.stdout + result.stderr));
+  write("tests/Feature/PaymentProofTest.php", "");
+  write("docs/PAYMENTS.md", PROOFS_FOR_SEED.map((id) => `payment-proof-not-needed: ${id} because provider covers this case`).join("\n"));
+  fixtureGit(repo, "add", "-A");
+  result = gate();
+  check("M: documented not-needed proofs pass", fact(result.status === 0 && /0 proofs, 13 not needed/.test(result.stdout), result.stdout + result.stderr));
+  write("docs/PAYMENTS.md", "payment-proof-not-needed: bogus because this is not applicable\n");
+  fixtureGit(repo, "add", "-A");
+  result = gate();
+  check("M: unknown not-needed id is rejected", fact(result.status === 1 && /unknown payment-proof-not-needed id bogus/.test(result.stderr), result.stdout + result.stderr));
+
+  write("docs/PAYMENTS.md", PROOFS_FOR_SEED.map((id) => `payment-proof-not-needed: ${id} because provider covers this case`).join("\n"));
+  fixtureGit(repo, "add", "-A");
+  const swallowedHandler = "export function handle(req, res) {\n  try {\n    charge(req);\n  } catch (error) {\n    console.error(error);\n    res.status(200).json({ received: true });\n  }\n}\n";
+  write("src/webhook.js", swallowedHandler);
+  fixtureGit(repo, "add", "-A");
+  result = gate();
+  check("M: a swallowed error in a webhook is refused with the line of its catch", fact(result.status === 1 && result.stderr.includes("src/webhook.js:4: swallowed-error:"), result.stdout + result.stderr));
+  fs.rmSync(path.join(repo, "src/webhook.js"));
+  fixtureGit(repo, "add", "-A");
+
+  write("tests/webhook.test.js", swallowedHandler);
+  fixtureGit(repo, "add", "-A");
+  result = gate();
+  check("M: a swallowed error in a test file is left alone", fact(result.status === 0, result.stdout + result.stderr));
+  fs.rmSync(path.join(repo, "tests/webhook.test.js"));
+  fixtureGit(repo, "add", "-A");
+
+  write("src/webhook.js", swallowedHandler.replace("    console.error(error);", "    // payment-check: allow swallowed-error because duplicate events are harmless\n    console.error(error);"));
+  fixtureGit(repo, "add", "-A");
+  result = gate();
+  check("M: a swallowed error with an exception comment passes", fact(result.status === 0, result.stdout + result.stderr));
+  write("src/webhook.js", "export function handle(req, res) {\n  try {\n    charge(req);\n  } catch (error) {\n    throw error;\n  }\n}\n");
+  fixtureGit(repo, "add", "-A");
+  result = gate();
+  check("M: a catch that rethrows passes", fact(result.status === 0, result.stdout + result.stderr));
+  fs.rmSync(path.join(repo, "src/webhook.js"));
+  fixtureGit(repo, "add", "-A");
+}
+const PROOFS_FOR_SEED = ["price-tampered", "currency-tampered", "same-key-at-once", "same-key-other-body", "signature-missing-or-forged", "signature-too-old", "signature-over-parsed-body", "event-twice", "return-without-payment", "state-backwards", "wrong-mode-key", "handler-fails", "double-click-storm"];
 
 // L: templates/scripts/check-current.mjs against a small product whose documents fall behind in one way at a time (SF-81).
 function currentScenarios(repo) {
@@ -1856,7 +2042,7 @@ function adoptionScenario(fresh) {
   const current = "scripts/check-current.mjs";
   const required = "scripts/required-files.txt";
   const edit = (file, change) => fs.writeFileSync(path.join(legacy, file), change(fs.readFileSync(path.join(legacy, file), "utf8")));
-  const newStep = /name: (?:Setup Node|Documents still say the truth|Ownership and licences)\r?\n/;
+  const newStep = /name: (?:Setup Node|Documents still say the truth|Ownership and licences|Payment safety and proofs)\r?\n/;
   const oldSteps = (text) => text.split(/\n(?= {6}- )/).filter((step) => !newStep.test(step)).join("\n");
   fs.rmSync(path.join(legacy, current));
   edit(workflow, oldSteps);
@@ -1894,13 +2080,14 @@ function adoptionScenario(fresh) {
   for (const [src, dest] of [
     [path.join(legacy, current), current],
     [path.join(codeTemplates, "scripts/check-ownership.mjs"), "scripts/check-ownership.mjs"],
+    [path.join(codeTemplates, "scripts/check-payments.mjs"), "scripts/check-payments.mjs"],
     [path.join(codeTemplates, "OWNERSHIP.md"), "docs/OWNERSHIP.md"],
   ]) fs.copyFileSync(src, path.join(backend, dest));
   const updated = backendCi.split(/\n(?= {6}- )/).filter((step) => newStep.test(step));
   const oldCi = fs.readFileSync(path.join(backend, workflow), "utf8");
   fs.writeFileSync(path.join(backend, workflow), oldCi.replace("      - name: Weekly Composer update file is in place", `${updated.join("\n")}\n      - name: Weekly Composer update file is in place`));
   check("D PHP migration: git tracks the adopted gate files", fixtureGit(backend, "add", "-A"));
-  for (const script of [current, "scripts/check-ownership.mjs"]) check(`D PHP migration: ${script} works after hand adoption without API clients`, node(backend, script));
+  for (const script of [current, "scripts/check-ownership.mjs", "scripts/check-payments.mjs"]) check(`D PHP migration: ${script} works after hand adoption without API clients`, node(backend, script));
 
   const frontend = fs.readFileSync(path.join(codeTemplates, "github-actions/frontend-ci.yml"), "utf8");
   for (const [label, ci] of [["planning", fs.readFileSync(path.join(legacy, workflow), "utf8")], ["backend", fs.readFileSync(path.join(backend, workflow), "utf8")], ["frontend", frontend]]) {
@@ -2373,6 +2560,7 @@ const PARTS = {
   "review-failover": reviewFailoverScenarios,
   pwa: () => check("J: pwa.test.mjs", node(KIT, "--test", path.join(KIT, "templates", "implementation", "pwa", "pwa.test.mjs"))),
   ownership: () => ownershipScenarios(path.join(tmp, "ownership-repo")),
+  payments: () => paymentScenarios(path.join(tmp, "payments-repo")),
   current: () => currentScenarios(path.join(tmp, "current-repo")),
   "api-clients": () => apiClientScenarios(path.join(tmp, "api-clients-repo")),
 };

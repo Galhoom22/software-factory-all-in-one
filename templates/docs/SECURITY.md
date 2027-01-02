@@ -129,12 +129,21 @@ Upload parsing for AI ingest also follows §6 (content type by bytes, size caps 
 | ID | Rule | Owner |
 |----|------|-------|
 | WH-01 | Never store, log, or transmit raw card numbers, CVCs, or full PANs; only provider tokens / last-four metadata the API returns as safe. | Both |
-| WH-02 | Verify every webhook (or event destination) signature; reject missing or invalid signatures fail-closed. | BE |
+| WH-02 | Verify every webhook (or event destination) signature with the provider's method over the **untouched raw body**, in constant time, before parsing and before any lookup; a message older than {{WEBHOOK_TOLERANCE}} (default five minutes, never zero) is refused. Missing, wrong or old: 400, 401 or 403, nothing changes, the refusal is counted. | BE |
 | WH-03 | Process each provider event at most once (persist event id), and grant each payment at most once (key the grant to the payment or entitlement operation: two events can describe one payment); tolerate duplicates, delays, and out-of-order delivery. | BE |
-| WH-04 | Grant, change, or revoke paid entitlement only from verified provider events (or an equivalent server-side confirm) — never from a browser success redirect or client "paid" flag alone. | BE |
+| WH-04 | Grant, change, or revoke paid entitlement only from verified provider events or from the server's own question to the provider with the same checks — never from a browser success redirect or client "paid" flag. Opening the success address completes nothing. | BE |
 | WH-05 | Secret API keys and webhook signing secrets stay server-side; publishable keys only in the browser; rotate before first live charge. | BE |
 | WH-06 | New integrations use current Checkout Session / Payment Intent / Setup Intent patterns (or the provider's current equivalent); do not introduce deprecated Sources / Charges-first / Tokens flows for new work. | Both |
-| WH-07 | Local and CI use separate sandboxes (or full fakes in CI); never live keys in tests or agents. | BE |
+| WH-07 | Local and CI use separate sandboxes (or full fakes in CI); never live keys in tests or agents. The application refuses to start, and to call the provider, when the kind of key does not fit the environment: a test key in production, a live key anywhere else. | BE |
+| WH-08 | The server works out every amount in whole smallest units with its currency. A price, discount, tax, total or currency from the browser that differs is refused and recorded as a security event; repeated ones raise an alert. Before anything is granted, amount, currency, mode, account and order number equal the stored order. | BE |
+| WH-09 | Every request that can start a charge or a refund carries an `Idempotency-Key`, unique in the database for account, route and key, stored with a hash of the request, its progress, the first answer and an end date. Two at once give one charge; the same key with another body gets 409 or 422. | Both |
+| WH-10 | One function changes the state of an order by a table of allowed steps. A late or repeated message moves nothing backwards, and a refused step is recorded. | BE |
+| WH-11 | A message is saved before it is answered with 2xx; what follows runs in a queue with growing waits. A job that failed for good alerts a person and can be run again with one effect. | BE |
+| WH-12 | Every call to the provider, every answer and every message leaves one structured record (time, correlation id, order, provider's number, event id, hash of the idempotency key, status code, result) without card data, tokens, signatures, keys or personal data. | BE |
+| WH-13 | Payment routes name the exact origins that may call them, never `*`, and limit tries for each account and address. Many refusals in an hour raise an alert (card testing). | Both |
+| WH-14 | `check-payments.mjs` runs on every pull request and stops the merge; each proof that it asks for is a test that was seen failing without its protection. | Both |
+| WH-15 | No error is swallowed in a payment route or a provider's message: an unexpected fault answers 5xx, grants nothing and is recorded, so that the provider sends the message again. The answer holds a fixed text and the request's number, never a trace, SQL, path or provider text. | BE |
+| WH-16 | The page makes one `Idempotency-Key` when the buyer presses the button, and repeats with it until the outcome is known. Only no answer, "still running", 429 and 5xx are tried again, with growing waits and an end. | Both |
 
 ## 13. Logging, Errors, and Monitoring (LG)
 
@@ -181,7 +190,7 @@ Method and sources: factory [`07-judgment/data-protection.md`](../software-facto
 - [ ] Every rule above reviewed against the implementation.
 - [ ] Verified against OWASP ASVS Level 1 at least.
 - [ ] Independent penetration test; critical and high findings fixed.
-- [ ] If payments are in scope: live webhook endpoints registered; signature + idempotency proven; secret keys rotated; no card data on product servers (WH-01–WH-07).
+- [ ] If payments are in scope: live webhook endpoints registered; signature + idempotency proven; secret keys rotated; no card data on product servers; the merge gate is green with every proof (WH-01–WH-16), and `sfaio checklist payments` is walked number by number.
 - [ ] Data protection and breach readiness (DP-01–DP-09) met, and the breach playbook exercised.
 
 ## 17. Sources

@@ -47,14 +47,14 @@ The fewest parts that keep § 3 true. No layer, setting or service for a guess. 
 
 ## 5. Break it, then say it is done
 
-1. Start it as a stranger would, and walk the main path of **every kind of person**. See the screens at phone and desktop width: `node <factory>/bin/cli.mjs look <address> <out.png> 390 844`. Forms or accounts? `… trial <address> --forms --as="Anna=fill('Email','a@example.com'); press('Sign in')"`, one `--as` for each kind of person, finds pages open to the wrong one, double entries, broken forms. It spoils the data. Repair what shames you.
-2. Pick the lines of § 3 that hurt most here. Try them on the running program; leave a test for each.
+1. Start it as a stranger would, and walk the main path of **every kind of person**. Look at phone and desktop width: `node <factory>/bin/cli.mjs look <address> <out.png> 390 844`. Forms or accounts? `… trial <address> --forms --as="Anna=fill('Email','a@example.com'); press('Sign in')"`, one `--as` for each kind of person, finds pages open to the wrong one, double entries, broken forms. It spoils the data. Repair what shames you.
+2. Pick the lines of § 3 that hurt most. Try them on the running program; leave a test for each.
 3. Read your change as one who must repair it at night. Delete what nobody misses.
-4. Read the request again beside the program. Answers carry exactly the fields it names. A limit you invented (opening hours) goes out. Then your [closing questions](closing-questions.md).
-5. Tell the person what works, what you tried and decided for them, and what is still open.
+4. Read the request again beside the program. Answers carry exactly the fields it names. A limit you invented (opening hours) goes out. Then your [feature checklist](feature-checklists.md) and [closing questions](closing-questions.md).
+5. Tell the person what works, what you tried and decided for them, and what is open.
 
 **A bug fix?** Find who else calls the broken code, repair the cause once where they share it, keep everything else as it was, and leave a test that fails without it.
 
-**Enough reading** is this page, [`code-quality.md`](code-quality.md) and the one or two guides that name your subject. A work day in a team repository also follows [`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md).
+**Enough reading** is this page, [`code-quality.md`](code-quality.md) and the one or two guides that name your subject. A work day in a team also follows [`08`](../08-IMPLEMENTATION-DAY.md).
 
 Sources, checked 2026-12-30: instruction files raised cost by over 20 % without more success on average ([Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988)); curated guides raised pass rates by 16.6 points overall, long ones hardly ([SkillsBench](https://arxiv.org/abs/2602.12670)); access to another person's object and missing limits are common faults ([OWASP API Security Top 10](https://owasp.org/API-Security/editions/2023/en/0x11-t10/)).

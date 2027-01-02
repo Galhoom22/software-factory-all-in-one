@@ -1,6 +1,6 @@
 # Coverage — the measured effect
 
-**Status: whole kit measured for 4.11.0 (2026-12-30), two guides for 4.12.0, the film guides of 4.13.0, the trial command of 4.14.0, and seven areas for 4.15.0 (2026-12-31).** What an agent does better with this factory, where it makes no difference, and what it costs.
+**Status: whole kit measured for 4.11.0 (2026-12-30), two guides for 4.12.0, the film guides of 4.13.0, the trial command of 4.14.0, seven areas for 4.15.0 (2026-12-31), and the payments checklist for 4.16.0 (2027-01-02).** What an agent does better with this factory, where it makes no difference, and what it costs.
 
 ## How it was measured
 
@@ -127,3 +127,13 @@ Frontend, UI, UX, backend, database, business and product: one request an area f
 - **Our line for "clearly better" is ten points over the request alone.** Frontend, UI, UX, backend and product pass it, database (9) just misses it, business (5) does not. Four answers an area show a direction and no more.
 - **Not for small models:** with 4 billion parameters the questions brought 1.2 points over a second look (from 1.8 fewer to 4.2 more). Guides and questions together were not better than the questions alone.
 - **Limits:** texts, not running programs. One exam carried the questions, and the same tool wrote the exam and the questions in separate sessions that did not see each other. One of the two judges also wrote answers; the other ran out of quota, so the second model's answers and three areas of the first have one judge. The questions cost a second pass. The line against invented evidence was added after the runs; the answers had not invented any that we saw.
+
+## The payments checklist, walked once (4.16.0)
+
+One request: the payment server of a small shop, in one file. 24 hidden checks attack the running program (changed amounts, forged and repeated messages, parallel clicks, a crash between the refund and its record). A tool that had not seen the list wrote them; a good server passes 24, a naive one 8. The same draft was corrected twice: after "look once more as a demanding senior", and with the 30 points that the list had then. The rules were fixed beforehand.
+
+**No gain that can be told from chance.** Nine pairs, three small and cheap models: 0.4 checks fewer with the list than after the plain second look (p = 0.91). In one pair the answer with the list broke off in the middle and passed 2 of 24. Without that pair, which the rules do not allow us to leave out, it is 1.0 more (p = 0.33; better in six, equal in one, worse in one).
+
+- **Handing over the list does not do the work.** Almost every version, with the list or without it, lost the refund when the connection dropped or the program stopped in the middle, although the list names both. So 4.16.0 does not stop at the list: each point asks for a proof, `check-payments.mjs` stops a merge that lacks one of the thirteen attack tests, and `check-todo.mjs --done` does not call the feature finished before. What these three add to a whole project was not measured.
+- **What it taught the list:** one server written with it refused a local stand-in for the provider and could not be tested. Point 21 now says that it is accepted outside production.
+- **Limits:** five drafts a model were planned. One model ran out of quota, and the run was stopped before another had finished, so nine of fifteen pairs are complete. The points 31 to 33 came later.
