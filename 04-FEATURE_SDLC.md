@@ -245,6 +245,8 @@ These are independent unless an explicit product policy ties them together.
 
 ### 11. Conditional modules (activate only when triggered)
 
+A feature of a known kind starts from its numbered checklist ([`feature-checklists.md`](07-judgment/feature-checklists.md)): `… cli.mjs checklist <feature> --into=docs/checklists/<name>.md`. Its points are acceptance criteria, each with its proof.
+
 | Module | Activate when |
 |--------|----------------|
 | Detailed API design | New or changed external contracts |
@@ -261,7 +263,7 @@ These are independent unless an explicit product policy ties them together.
 | Feature-flag management | Temporary or long-lived flag |
 | Data migration verification | Migration, backfill, or destructive data change |
 | AI path evaluation | New or changed model, prompt, retrieval, or AI job — require fictional golden-set pass; pin model IDs; if RAG: relevance + groundedness + answer relevance; privacy strip before provider; injection/agency threat row |
-| Payments / billing | Checkout, subscriptions, credits, refunds, or provider webhooks — activate WH threat rows; signature + idempotency tests; entitlement never from success URL alone; sandbox/fake isolation; go-live key rotation checklist |
+| Payments / billing | Checkout, subscriptions, credits, refunds, or provider webhooks — the [payments checklist](07-judgment/feature-checklists.md#checklist-payments) and `check-payments.mjs`; activate WH threat rows; signature + idempotency tests; entitlement never from success URL alone; sandbox/fake isolation; go-live key rotation checklist |
 
 For each activated module, record: Module · Reason · Artifact / evidence link · Status. Link out to the project's existing templates; do not paste large module bodies into every feature file. Judgment for AI patterns: [`07-judgment/ai-system-design.md`](07-judgment/ai-system-design.md). Day craft for AI paths: [`07-judgment/ai-engineering.md`](07-judgment/ai-engineering.md). Judgment for payments: [`07-judgment/payments.md`](07-judgment/payments.md); for choosing the gateway per market: [`07-judgment/payment-gateways.md`](07-judgment/payment-gateways.md). Judgment for booking/reservations: [`07-judgment/booking.md`](07-judgment/booking.md). Judgment for design patterns: [`07-judgment/design-patterns.md`](07-judgment/design-patterns.md).
 

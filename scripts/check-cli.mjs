@@ -126,13 +126,46 @@ function commands() {
   {
     // The closing questions: the named areas and no other, and a wrong name says which there are.
     const all = run(["finish", "frontend", "ui", "ux", "backend", "database", "business", "product"]);
-    if (all.status !== 0 || all.stdout.split("\n").filter((l) => l.startsWith("- ")).length < 70) fail(`finish must print the questions of all seven areas (exit ${all.status}): ${all.stderr}`);
+    if (all.status !== 0 || all.stdout.split("\n").filter((l) => /^\d+\. /.test(l)).length < 70) fail(`finish must print the questions of all seven areas (exit ${all.status}): ${all.stderr}`);
     const two = run(["finish", "UI, database", "ui"]);
     if (two.status !== 0 || (two.stdout.match(/^\w+$/gm) ?? []).join() !== "UI,Database") fail(`finish must print each named area once and no other: ${two.stdout.slice(0, 300)}`);
     for (const [args, why] of [[[], /needs the area/], [["ui", "legal"], /unknown area legal; the areas are frontend/]]) {
       const r = run(["finish", ...args]);
       if (r.status === 0 || !why.test(r.stderr)) fail(`finish ${args.join(" ")} must be refused (exit ${r.status}): ${r.stderr}`);
     }
+  }
+  {
+    // The numbered checklists of the features: listed, printed, written into a product, and refused when wrong (SF-86).
+    const { checklists } = JSON.parse(fs.readFileSync(path.join(KIT, "routing-manifest.json"), "utf8"));
+    const names = checklists.map((l) => l.name);
+    const alone = run(["checklist"]);
+    if (alone.status !== 0 || names.length < 18 || names.some((n) => !alone.stdout.includes(n))) fail(`checklist alone must list at least 18 names (exit ${alone.status}): ${alone.stdout}${alone.stderr}`);
+    const payments = run(["checklist", "payments"]);
+    if (payments.status !== 0 || payments.stdout.split("\n").filter((l) => /^\d+\. /.test(l)).length < 25) fail(`checklist payments must print at least 25 numbered lines (exit ${payments.status}): ${payments.stderr}`);
+    const both = run(["checklist", "payments, chat"]);
+    const bothHeadings = both.stdout.split("\n").filter((l) => /^## Checklist: /.test(l));
+    if (both.status !== 0 || !both.stdout.includes("# 07-judgment/feature-checklists.md") || !both.stdout.includes("# 07-judgment/realtime.md") || !both.stdout.includes("## Checklist: payments") || !both.stdout.includes("## Checklist: chat") || bothHeadings.length !== 2 || (both.stdout.match(/^# /gm) ?? []).length !== 2) fail(`checklist "payments, chat" must print both and nothing else: ${both.stdout.slice(0, 400)}`);
+    const unknownName = run(["checklist", "nonsense"]);
+    if (unknownName.status !== 1 || !/no checklist nonsense/.test(unknownName.stderr) || names.some((n) => !unknownName.stderr.includes(n))) fail(`checklist must refuse an unknown name and name the known ones: ${unknownName.stderr}`);
+    const unknownOption = run(["checklist", "payments", "--nope"]);
+    if (unknownOption.status !== 1 || !/unknown option --nope/.test(unknownOption.stderr)) fail(`checklist must refuse an unknown option (exit ${unknownOption.status}): ${unknownOption.stderr}`);
+    const dir = fs.mkdtempSync(path.join(tmp, "checklist-"));
+    const into = path.join(dir, "docs", "checklists", "payments.md");
+    const written = run(["checklist", "payments", "chat", "--into=" + into]);
+    const text = fs.existsSync(into) ? fs.readFileSync(into, "utf8").replace(/\r\n/g, "\n") : "";
+    const numbered = text.split("\n").filter((l) => /^\d+\. /.test(l));
+    const numbers = numbered.map((l) => Number(l.match(/^(\d+)\. /)[1]));
+    if (written.status !== 0 || !text.includes("\n## payments\n") || !text.includes("\n## chat\n") || numbered.length < 40 || numbers.some((n, i) => n !== i + 1) || numbered.some((l) => !/^\d+\. ⬜ /.test(l)) || /\]\((?!https?:)/.test(text)) fail(`checklist --into must write both lists, numbered 1..n with ⬜ and no link into the kit:\n${written.stderr}${text.slice(0, 600)}`);
+    const again = run(["checklist", "payments", "--into=" + into]);
+    if (again.status !== 1 || !/is there already/.test(again.stderr) || fs.readFileSync(into, "utf8").replace(/\r\n/g, "\n") !== text) fail(`checklist --into must refuse to overwrite a list that exists: ${again.stderr}`);
+    for (const bad of [path.join(dir, "docs", "checklists", "payments", "checkout.md"), path.join(dir, "docs", "checklists", "bad name.md")]) {
+      const refused = run(["checklist", "payments", "--into=" + bad]);
+      if (refused.status !== 1 || !/docs\/checklists\/|docs\\checklists\\/.test(refused.stderr) || fs.existsSync(bad)) fail(`checklist --into must refuse a path the --done check cannot reach before writing (${bad}): ${refused.stderr}`);
+    }
+    const elsewhere = path.join(dir, "notes", "payments.md");
+    const otherFolder = run(["checklist", "payments", "--into=" + elsewhere]);
+    if (otherFolder.status !== 0 || !fs.existsSync(elsewhere) || /--done/.test(otherFolder.stdout)) fail(`checklist --into outside docs/checklists/ must still write and leave out the --done hint: ${otherFolder.stdout}${otherFolder.stderr}`);
+    fs.rmSync(dir, { recursive: true, force: true });
   }
   {
     // An MP4 starts at once when its index stands before its pictures. A box is its length, its name, its content.
@@ -1059,6 +1092,24 @@ function router() {
   }
   if (listed({ task_description: "continue", work: ["code"], touches: ["none"] }).paths.some((p) => p.path === "docs/TODO.md")) fail("a caller who says work: code is sent to the list of the product");
   if (!listed({ task_description: "hal khallasna?", work: ["status"], touches: ["none"] }).paths.some((p) => p.always && p.path === "docs/TODO.md")) fail("work: status does not lead to the list of the product");
+  // A feature of a known kind names its numbered checklist, first or second; a typo or a decision names none (SF-86).
+  for (const [task, want] of [
+    ["add a checkout with cards", "payments"],
+    ["let customers chat with the seller", "chat"],
+    ["sign in with a password", "sign-in"],
+    ["upload a profile picture", "uploads"],
+    ["export the orders to CSV", "import-export"],
+    ["book an appointment", "booking"],
+    ["send a reminder email", "notifications"],
+  ]) {
+    const { checklists = [] } = listed({ task_description: task, work: ["code"] });
+    const at = checklists.findIndex((l) => l.name === want);
+    if (at < 0 || at > 1) fail(`route "${task}" with work code must name ${want} first or second, got ${checklists.map((l) => l.name).join(", ") || "none"}`);
+  }
+  for (const [task, work] of [["fix a typo on the home page", "code"], ["should I build this app?", "decision"]]) {
+    const { checklists = [] } = listed({ task_description: task, work: [work] });
+    if (checklists.length) fail(`route "${task}" with work ${work} must name no checklist, got ${checklists.map((l) => l.name).join(", ")}`);
+  }
   // What the words do not show, the caller says, and it is enough (SF-76). None of these words is on a list of the router.
   const meant = [
     ["let the night porter open any room", "code", ["access"], ["docs/SECURITY.md", "docs/COMPLIANCE.md", "07-judgment/compliance-ethics-risk.md", "07-judgment/threat-modeling.md", "07-judgment/build-card.md"]],

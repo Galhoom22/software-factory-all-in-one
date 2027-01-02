@@ -1,6 +1,6 @@
 # Judgment — payments, billing, and provider agents
 
-**Last checked:** 2026-12-31.
+**Last checked:** 2027-01-02.
 
 How money code behaves once a gateway is chosen. Which gateway, and what each market pays with: [`payment-gateways.md`](payment-gateways.md). What to ask for it: [`pricing.md`](pricing.md). This page maps provider guidance (hosted checkout, webhooks, agent tooling) onto this factory; it does not repeat a provider's manual.
 
@@ -10,7 +10,7 @@ How money code behaves once a gateway is chosen. Which gateway, and what each ma
 |---------|------|
 | Planning payments for a product that has none | All of it, then fill [`templates/docs/PAYMENTS.md`](../templates/docs/PAYMENTS.md): every open decision and every bad sequence is already listed there |
 | Joining a product that already takes money | § [Audit what already runs](#audit-what-already-runs) first. Fix what it finds in that order; do not rebuild what holds |
-| Changing one thing | The section it touches, and the checklist at the end |
+| Building or changing anything | The section it touches, and [the checklist](feature-checklists.md#checklist-payments): always, without being asked |
 
 What follows are **properties that must hold**, and one proven way to get each. Another way that keeps the property is as good, and a simpler one is better. What a small product does not have (renewals, plan changes, disputes in volume) it does not build.
 
@@ -146,22 +146,17 @@ Old paid customers come first in every repair: move old records aside and read t
 | Treat “agentic commerce / Directory / sell-through-agents” as required product scope | Optional market later; not a planning default |
 | Weaken webhook verification “for the prototype” in implementation | Prototype stays mock-only; real BE must verify |
 
-## Professional bar (checklist)
-
-Before claiming a payments / billing slice Done:
-
-1. Card data never on product servers (hosted page, or embedded fields with their recorded decision)?
-2. Plan / credits / entitlement change only after your server has verified the provider's message or asked the provider itself, and never from anything the browser brings back?
-3. Tests exist for a bad signature, the same event twice, and two event ids for one payment (one grant)?
-4. Sandbox/test keys isolated from live; CI uses its own sandbox or full fakes?
-5. Public UI shows full price, period, renewal, and a cancel path as easy as start (`COMPLIANCE` CP / RL-05)?
-6. Agent used official provider docs (MCP/skills or `.md` URLs) — not memorized API shapes?
-7. The database itself refuses a second benefit for one purchase, a second use of one payment, and refunds above the payment?
-8. Every provider call has a stored intent before it, and "unclear" is a state that is asked about, never retried blindly?
-9. Shown price = checked price = charged price = receipt, in one test?
-10. Each row of the audit table above has a test, or a line that says why it cannot happen here?
-11. Reconciliation, the stop command and the restore have each been tried once?
-
 ## Day workflow hook
 
 Same as [`08-IMPLEMENTATION-DAY.md`](../08-IMPLEMENTATION-DAY.md): money paths get an explicit adversarial pass before Done (replayed webhook, forged signature, success-URL without payment, double-click checkout). CI stays on fakes or an isolated sandbox — never live keys.
+
+## Sources
+
+| Claim | Source | Checked |
+|-------|--------|---------|
+| A key returns the first answer; other parameters with the same key are an error; keys go after 24 hours or later; no personal data in a key | [Stripe, idempotent requests](https://docs.stripe.com/api/idempotent_requests) | 2027-01-02 |
+| Signature over the raw body, constant-time comparison, five minutes of tolerance by default and never zero, a quick 2xx, work in a queue | [Stripe, webhooks](https://docs.stripe.com/webhooks) | 2027-01-02 |
+| A message that was not answered with 2xx is sent again, for up to three days in live mode | [Stripe, webhooks](https://docs.stripe.com/webhooks#automatic-retries) | 2027-01-02 |
+| A 500 leaves the outcome open: the same key again, never a new one before the first outcome is known; 409 (the first one still runs) and 429 are tried again after a wait, with the same key; any other 4xx is corrected, not repeated | [Stripe, low-level errors](https://docs.stripe.com/error-low-level) | 2027-01-02 |
+| One central handler for what nobody caught, a 5xx with a fixed text, details only in protected logs | [OWASP, Error Handling](https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html) | 2027-01-02 |
+| Currencies without decimals, and amounts in the smallest unit | [Stripe, currencies](https://docs.stripe.com/currencies) | 2027-01-02 |

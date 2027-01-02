@@ -4,6 +4,10 @@
  *
  *   node scripts/check-todo.mjs          what is done, the step to do now and what to read for it; fails when the list cannot be trusted
  *   node scripts/check-todo.mjs --done   the same with every finished step, and fails as long as anything is open: the only answer to "are we finished?"
+ *   node scripts/check-todo.mjs --done payments   the same question for one feature: fails until every point of docs/checklists/payments.md is closed
+ *
+ * A feature of a known kind has its own numbered list in docs/checklists/, which "sfaio checklist <feature> --into=…" writes. Its points carry the same marks;
+ * the step that names the file is not done before they are closed.
  *
  * It checks the form: a proof stands behind every finished step, no step disappeared, and no actor or feature is missing.
  * Whether a proof proves its step is for the person who reviews the change.
@@ -11,19 +15,23 @@
  * else where this branch left the default branch of origin, else the list before its last change. Set $TODO_BASE yourself on a branch that left another one.
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ENTRY, STRUCK, entryState, isPatternList, isProof, progressOf, visible } from "./product-state.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const TODO = "docs/TODO.md";
+const LISTS = "docs/checklists";
 const args = process.argv.slice(2);
-if (args.length > 1 || (args[0] && args[0] !== "--done")) {
-  console.error("usage: check-todo.mjs [--done]");
+if (args.length > 2 || (args[0] && args[0] !== "--done") || (args[1] && !/^[\w-]+$/.test(args[1]))) {
+  console.error("usage: check-todo.mjs [--done [<feature>]]   <feature> is the name of its file in docs/checklists/, without .md");
   process.exit(2);
 }
 const read = (rel) => (existsSync(join(root, rel)) ? readFileSync(join(root, rel), "utf8") : "");
+
+let earlierCache;
+const earlierListsOnce = () => (earlierCache ??= earlierLists());
 
 const STATE = { "⬜": "open", "✅": "done", "⏳": "waiting", "➖": "unneeded" };
 const PLAN = ["Requirements", "Law and markets", "Security and privacy", "Architecture and plan"];
@@ -33,22 +41,105 @@ const NEEDS = { done: "proof", waiting: "waits for", unneeded: "not needed" };
 const BUILT = "built, tested and reviewed";
 const isActor = (title) => /^Actor: /i.test(title);
 
+/** The numbered lines with a mark; `lost` are the lines that look like one and are none. */
+function stepsIn(lines, prefix = "") {
+  const steps = lines.flatMap((line) => {
+    const [, step, mark, rest] = line.match(/^ {0,3}(\d+)\. (⬜|✅|⏳|➖)\uFE0F? +(\S.*)$/u) ?? [];
+    if (!step) return [];
+    const [what, ...labels] = rest.trim().split(/\s+[—–-]+\s+(?=(?:read|proof|waits for|not needed):)/i);
+    const said = Object.fromEntries(labels.map((l) => [l.slice(0, l.indexOf(":")).toLowerCase(), l.slice(l.indexOf(":") + 1).trim()]));
+    return [{ id: `${prefix}${step}`, step: Number(step), state: STATE[mark], what, said, line }];
+  });
+  return { steps, lost: lines.filter((l) => !steps.some((s) => s.line === l) && /^\s*(?:[-*+]|\d+[.)])\s|[⬜✅⏳➖☐☑✔]/u.test(l)) };
+}
+
+/** The points of one checklist file, and the lines that look like a point and are not. */
+function checklistPoints(text) {
+  const lines = visible(text).split(/^(?=## )/m).slice(1).flatMap((section) => section.split("\n").slice(1)).filter((l) => l.trim());
+  return stepsIn(lines);
+}
+
 /** The parts of the list with their steps; `lost` are the lines of a part that look like a step and are none. */
 function partsOf(text) {
   return visible(text).split(/^(?=## )/m).flatMap((section) => {
     const [, number, title] = section.match(/^## (\d+)\. (.+?)\s*$/m) ?? [];
     if (!number) return [];
     const lines = section.split("\n").slice(1).filter((l) => l.trim());
-    const steps = lines.flatMap((line) => {
-      const [, step, mark, rest] = line.match(/^ {0,3}(\d+)\. (⬜|✅|⏳|➖)\uFE0F? +(\S.*)$/u) ?? [];
-      if (!step) return [];
-      const [what, ...labels] = rest.trim().split(/\s+[—–-]+\s+(?=(?:read|proof|waits for|not needed):)/i);
-      const said = Object.fromEntries(labels.map((l) => [l.slice(0, l.indexOf(":")).toLowerCase(), l.slice(l.indexOf(":") + 1).trim()]));
-      return [{ id: `${number}.${step}`, step: Number(step), state: STATE[mark], what, said, line }];
-    });
-    const lost = lines.filter((l) => !steps.some((s) => s.line === l) && /^\s*(?:[-*+]|\d+[.)])\s|[⬜✅⏳➖☐☑✔]/u.test(l));
-    return [{ number: Number(number), title, steps, lost }];
+    return [{ number: Number(number), title, ...stepsIn(lines, `${number}.`) }];
   });
+}
+
+const KIT = "software-factory-all-in-one";
+/** How many points the factory in this repository has for a list that was taken from this very version; 0 when it cannot say. */
+function duePoints(name, text) {
+  const version = text.match(/<!-- \d+ points from Software Factory v([^\s+]+)\S* -->/)?.[1];
+  if (!version || version !== JSON.parse(read(`${KIT}/package.json`) || "{}").version) return 0;
+  const list = JSON.parse(read(`${KIT}/routing-manifest.json`) || "{}").checklists?.find((l) => l.name === name);
+  const section = list && read(`${KIT}/${list.path}`).split(/^(?=## )/m).find((s) => s.startsWith(`## ${list.section}`));
+  return section ? (section.match(/^\d+\. \*\*/gm) ?? []).length : 0;
+}
+
+/** The numbered lists of the features, each with the steps of the big list that name its file. */
+function featureLists(parts) {
+  if (!existsSync(join(root, LISTS))) return [];
+  return readdirSync(join(root, LISTS)).filter((f) => f.endsWith(".md")).sort().map((f) => {
+    const rel = `${LISTS}/${f}`;
+    const text = read(rel);
+    const { steps: points, lost } = checklistPoints(text);
+    const due = Math.max(Number(text.match(/<!-- (\d+) points from /)?.[1] ?? 1), duePoints(f.slice(0, -3), text));
+    return { rel, points, lost, due, steps: parts.flatMap((p) => p.steps).filter((s) => s.line.includes(rel)) };
+  });
+}
+
+/** A checklist named by any step must be there, also when that step is already done. */
+function missingChecklists(parts) {
+  const problems = new Set();
+  for (const s of parts.flatMap((p) => p.steps)) {
+    for (const [rel] of s.line.matchAll(/docs\/checklists\/[^\s`'"<>|)]+\.md/g)) {
+      if (rel.includes("..") || !statSync(join(root, rel), { throwIfNoEntry: false })?.isFile()) problems.add(`${s.id} names ${rel}, which is not there. Write the list with node software-factory-all-in-one/bin/cli.mjs checklist <feature> --into=${rel}, or correct the step`);
+    }
+  }
+  return [...problems];
+}
+const isOpen = (s) => s.state === "open" || s.state === "waiting";
+
+/** Words may be made clearer; a point that keeps less than half of its words is another point. */
+function isOther(now, then) {
+  const words = (p) => new Set(p.what.toLowerCase().match(/[\p{L}\d]{3,}/gu) ?? []);
+  const kept = words(now), old = [...words(then)];
+  return old.filter((w) => kept.has(w)).length * 2 < old.length;
+}
+
+/** A ticked step over an open list is the way a feature gets called finished too early. */
+function listProblems(lists) {
+  return lists.flatMap(({ rel, points, lost, due, steps }) => {
+    const problems = lost.map((l) => `"${l.trim().slice(0, 80)}" is no point. Write "1. ⬜ <what must hold>" below a heading, without indentation`);
+    const history = earlierListsOnce().pointHistory?.get(rel) ?? [];
+    const written = Math.max(due, ...history.map((pointsAtBase) => pointsAtBase.length));
+    if (points.length < written) problems.push(`it has ${points.length} points and was written with ${written}. Put them back; one that does not apply is marked ➖ with the reason`);
+    points.forEach((p, i) => {
+      if (history.some((then) => then[i] && isOther(p, then[i]))) problems.push(`point ${p.id} says something else than where this change started. Put the old point back; one that does not apply is marked ➖ with the reason, and a new one goes to the end`);
+      if (p.step !== i + 1) problems.push(`point ${p.step} stands where ${i + 1} is due: points are never deleted or renumbered`);
+      const label = NEEDS[p.state];
+      if (label && !p.said[label]) problems.push(`point ${p.id} needs "— ${label}: …" behind it`);
+      else if (p.state === "done" && !/`[^`]+`|\]\([^)]+\)|#\d+|\d{4}-\d\d-\d\d/.test(p.said.proof)) problems.push(`point ${p.id} is ticked without a proof that somebody can look at: the name of a test, a command or a file in backticks, a link, a number such as #12, or the date of the trial`);
+      else if (p.state === "done") for (const [, file] of p.said.proof.replaceAll("\\", "/").matchAll(/`((?:[\w@.-]+\/)+[\w@.-]+\.[a-z]\w{0,4}|[\w@.-]+\.(?:[cm]?[jt]sx?|php|py|rb|go|rs|java|kt|cs|swift|dart|sql|ya?ml|json|md|txt|html|pdf|png|jpe?g|sh))`/gi)) {
+        if (!statSync(join(root, file), { throwIfNoEntry: false })?.isFile()) problems.push(`point ${p.id} is proved by ${file}, which is not there. A file of another repository is given as a link`);
+      }
+    });
+    if (!steps.length) problems.push(`no step of ${TODO} names it. Write \`${rel}\` behind "read:" in the step that delivers this feature`);
+    const open = points.filter(isOpen).map((p) => p.id);
+    for (const s of steps) if (s.state === "done" && open.length) problems.push(`step ${s.id} is ticked, and the points ${open.join(", ")} are open. Close them first, or open the step again`);
+    return problems.map((text) => `${rel}: ${text}`);
+  });
+}
+
+/** The lists that the factory has for a feature like this one, when the step names none yet. */
+function listsFor(step) {
+  const { checklists = [] } = JSON.parse(read("software-factory-all-in-one/routing-manifest.json") || "{}");
+  if (!step.what.includes(BUILT) || step.line.includes(`${LISTS}/`)) return [];
+  const has = (word) => new RegExp(String.raw`(?<![\p{L}\d])${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}s?(?![\p{L}\d])`, "iu").test(step.what.replace(BUILT, ""));
+  return checklists.filter((l) => l.words.some(has)).map((l) => l.name);
 }
 
 /** What makes the list say less than the truth. */
@@ -83,6 +174,7 @@ function problemsOf(parts, milestones) {
   for (const [, id, title] of visible(read("docs/PRD.md")).matchAll(/^ {0,3}#{2,6}[ \t]+[[*_`]*(F-\d+)(?![\p{L}\d])[*_`]*(.*)$/gmu)) {
     if (!/^\W*\{\{FEATURE\}\}\W*$/.test(title) && !built.some((what) => new RegExp(String.raw`(?<![\p{L}\d])${id}(?![\p{L}\d])`, "u").test(what))) say(`docs/PRD.md has the feature ${id}${title}, and no step of an actor delivers it. Write "⬜ ${id} <name>: ${BUILT}" into the part of its actor. A feature that the owner dropped leaves the PRD (docs/SCOPE_REJECTIONS.md keeps the reason)`);
   }
+  problems.push(...missingChecklists(parts));
   return problems;
 }
 
@@ -97,20 +189,38 @@ function earlierLists() {
   const last = git("log", "-1", "--format=%H", "--", TODO).stdout.trim();
   // A shallow copy ends somewhere, and what was lost before that place cannot be seen in it.
   const cut = first || (start ? commitOf(start) && !git("merge-base", start, "HEAD").stdout.trim() : last && !commitOf(`${last}~1`));
-  if (cut && git("rev-parse", "--is-shallow-repository").stdout.trim() === "true") return { problem: "this checkout has only a part of the history, so nobody can tell whether a step was lost. Fetch the rest (git fetch --unshallow)", lists: [] };
+  if (cut && git("rev-parse", "--is-shallow-repository").stdout.trim() === "true") return { problem: "this checkout has only a part of the history, so nobody can tell whether a step was lost. Fetch the rest (git fetch --unshallow)", lists: [], pointHistory: new Map() };
   let commits;
   if (start) {
-    if (!first && !commitOf(start)) return { problem: `the commit ${start}, where this change started, is not in this checkout, so nobody can tell whether a step was lost. Fetch the whole history (fetch-depth: 0)`, lists: [] };
+    if (!first && !commitOf(start)) return { problem: `the commit ${start}, where this change started, is not in this checkout, so nobody can tell whether a step was lost. Fetch the whole history (fetch-depth: 0)`, lists: [], pointHistory: new Map() };
     const since = git("log", "--reverse", "--format=%H", first ? "HEAD" : `${start}..HEAD`, "--", TODO).stdout.split("\n").filter(Boolean);
     commits = [...(first ? [] : [start]), ...since];
   } else commits = [`${last}~1`];
   const [saved] = git("diff", "--quiet", "HEAD", "--", TODO).status === 1 ? listsAt(["HEAD"]) : [];
-  return { lists: listsAt(commits), saved, alone: !start };
+  const revisions = [];
+  if (start) {
+    if (!first) revisions.push(start);
+    revisions.push(...git("log", "--reverse", "--format=%H", first ? "HEAD" : `${start}..HEAD`, "--", LISTS).stdout.split("\n").filter(Boolean));
+  } else {
+    const lastList = git("log", "-1", "--format=%H", "--", LISTS).stdout.trim();
+    if (lastList) revisions.push(`${lastList}~1`);
+  }
+  if (git("diff", "--quiet", "HEAD", "--", LISTS).status === 1) revisions.push("HEAD");
+  const pointHistory = new Map();
+  const lists = existsSync(join(root, LISTS)) ? readdirSync(join(root, LISTS)).filter((f) => f.endsWith(".md")).sort().map((f) => `${LISTS}/${f}`) : [];
+  for (const rel of lists) {
+    const history = revisions.map((commit) => {
+      const shown = git("show", `${commit}:./${rel}`);
+      return shown.status === 0 ? checklistPoints(shown.stdout).steps : null;
+    }).filter(Boolean);
+    if (history.length) pointHistory.set(rel, history);
+  }
+  return { lists: listsAt(commits), saved, alone: !start, pointHistory };
 }
 
 /** Taking a step out, or giving its number to an easier one, is the quick way to the end of the list. */
 function lostSteps(parts) {
-  const { problem, lists, saved, alone } = earlierLists();
+  const { problem, lists, saved, alone } = earlierListsOnce();
   if (problem) return [problem];
   const earlier = [...lists, ...(saved ? [saved] : [])];
   const problems = new Set();
@@ -143,6 +253,27 @@ function inOrder(parts, milestones) {
   return parts.toSorted((a, b) => turn(a) - turn(b) || a.number - b.number);
 }
 
+/** One feature: closed means done with a proof, or not needed with a reason. A point that waits for somebody is open. */
+function answerForFeature(name) {
+  const rel = `${LISTS}/${name}.md`;
+  const list = featureLists(partsOf(read(TODO))).find((l) => l.rel === rel);
+  if (!list) {
+    console.error(`check-todo: NOT FINISHED. ${rel} is not there, so nobody can say what holds. Write it: node software-factory-all-in-one/bin/cli.mjs checklist ${name} --into=${rel}`);
+    return 1;
+  }
+  const problems = [...missingChecklists(partsOf(read(TODO))), ...listProblems([list])];
+  const of = (state) => list.points.filter((p) => p.state === state);
+  const left = list.points.filter(isOpen);
+  console.log(`check-todo: ${rel}: ${of("done").length} of ${list.points.length} points proved, ${of("unneeded").length} not needed, ${of("waiting").length} waiting, ${of("open").length} open`);
+  for (const p of of("unneeded")) console.log(`  not needed: ${p.id}. ${p.what.slice(0, 140)} (${p.said["not needed"] ?? "no reason"})`);
+  for (const p of left) console.log(`  ${p.state}: ${p.id}. ${p.what.slice(0, 140)}${p.state === "waiting" ? ` (for ${p.said["waits for"] ?? "?"})` : ""}`);
+  for (const problem of problems) console.error(`check-todo: ${problem}`);
+  const closed = !left.length && !problems.length;
+  console.log(closed ? "FEATURE FINISHED: every point is closed. Run its proofs once more on the program as it is now; when they pass, say that it is done, and name the points that were not needed." : `NOT FINISHED. Do not tell anybody that this feature is done: say which points are open, and go on with them.`);
+  return closed ? 0 : 1;
+}
+if (args[1]) process.exit(answerForFeature(args[1]));
+
 const text = read(TODO);
 if (!text) {
   console.error(`check-todo: ${TODO} is missing. Copy it from software-factory-all-in-one/templates/docs/TODO.md and write this product's list`);
@@ -151,7 +282,8 @@ if (!text) {
 const { problem: tableProblem, milestones } = progressOf(read("docs/DELIVERY.md"));
 const parts = partsOf(text);
 const pattern = isPatternList(text);
-const problems = [...(tableProblem ? [`docs/DELIVERY.md ${tableProblem}`] : []), ...problemsOf(parts, milestones), ...lostSteps(parts)];
+const lists = featureLists(parts);
+const problems = [...(tableProblem ? [`docs/DELIVERY.md ${tableProblem}`] : []), ...problemsOf(parts, milestones), ...lostSteps(parts), ...listProblems(lists)];
 // The list comes first: planning without it is how a later session ends up not knowing what is left.
 const requirements = read("requirements.md");
 if (pattern && requirements && !/\{\{[A-Z][A-Z0-9_]*\}\}/.test(visible(requirements))) problems.push("requirements.md is written, and this list is still the pattern. Write this product's own steps now, as the head of docs/TODO.md says");
@@ -166,6 +298,7 @@ for (const p of parts) {
   const needed = p.steps.filter((s) => s.state !== "unneeded");
   console.log(`  ${p.number}. ${p.title}: ${needed.length ? `${needed.filter((s) => s.state === "done").length}/${needed.length}` : "not needed"}`);
 }
+for (const { rel, points } of lists) console.log(`  ${rel}: ${points.filter((p) => p.state === "done").length}/${points.filter((p) => p.state !== "unneeded").length} points${points.some((p) => p.state === "waiting") ? `, ${points.filter((p) => p.state === "waiting").length} waiting` : ""}`);
 const shown = args[0] === "--done" ? done : done.slice(-3);
 if (shown.length < done.length) console.log(`  done before: ${done.length - shown.length} steps (--done names them all)`);
 for (const s of shown) console.log(`  done: ${s.id} ${s.what} (${s.said.proof ?? "no proof"})`);
@@ -179,6 +312,13 @@ else {
   open.slice(0, 4).forEach((s, i) => {
     console.log(`  ${i || first.length ? "then" : "now"}: ${s.id} ${s.what}`);
     if (!i && s.said.read) console.log(`       read first: ${s.said.read}`);
+    if (i) return;
+    const names = listsFor(s);
+    if (names.length) console.log(`       the factory has a numbered checklist for this. Take the ones that fit: node software-factory-all-in-one/bin/cli.mjs checklist ${names.join(" ")} --into=${LISTS}/${names[0]}.md`);
+    for (const { rel, points } of lists.filter((l) => s.line.includes(l.rel))) {
+      const next = points.filter((p) => p.state === "open").slice(0, 3);
+      next.forEach((p, n) => console.log(`       ${n ? "then" : "now"}: point ${p.id} of ${rel}: ${p.what.slice(0, 140)}`));
+    }
   });
   for (const s of waiting) console.log(`  waiting: ${s.id} ${s.what} (for ${s.said["waits for"] ?? "?"})`);
   if (!open.length && !waiting.length && !first.length) {

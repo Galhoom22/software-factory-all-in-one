@@ -73,6 +73,7 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 | SF-63 | Existing code is evidence, not authority, and an audit never fixes | Accepted |
 | SF-64 | Routing is measured in the words people use, and a weak match says so | Accepted |
 | SF-84 | A finished web product is tried by a command, as every kind of person | Accepted |
+| SF-86 | Every kind of feature has a numbered checklist that the agent walks by itself | Accepted |
 | SF-85 | The questions that lift a result come last, from a command | Accepted |
 | SF-83 | Nothing stands twice, nothing leaves unseen, and two gates hold it | Accepted |
 | SF-82 | Money is designed by shape, priced by evidence, and attacked on paper first | Accepted |
@@ -502,6 +503,16 @@ Product repositories keep their own log (`docs/DECISIONS.md`, IDs `D-NN`); kit d
 - **Decision:** Ship a zero-dependency stdio MCP server at `mcp/server.mjs` with tools `factory_route_task`, `factory_get_guide` and `factory_check_gate`. Config snippets live in harness packs. The server is optional; `ARCHITECTURE.md` remains the text router when MCP is off.
 - **Consequences:** ✅ Machine progressive disclosure. ❌ Harnesses must point `command`/`args` at the vendored or kit `mcp/server.mjs`.
 - **Related:** SF-03, SF-27, SF-56, SF-58.
+
+### SF-86 Every kind of feature has a numbered checklist that the agent walks by itself
+
+- **Date:** 2027-01-02
+- **Status:** Accepted; carries SF-78 from the product down to each feature, and SF-85 from areas to features
+- **Context:** Payments, sign-in, chat or uploads come back in nearly every product, and each time the person had to say again what such a feature needs. The factory had good guides, and a payment guide that named most dangers, but no numbered list for most features, nothing that handed a list over without being asked, and nothing that noticed when a point stayed open.
+- **Decision:** A kind of feature has one numbered list: what must hold, the usual mistake, the proof. It lives in the guide of its subject, or in [`07-judgment/feature-checklists.md`](07-judgment/feature-checklists.md), whose table names them all with the words that call for them. The router names the fitting lists for every task that builds something. `checklist <feature>` prints one, and `--into=docs/checklists/<name>.md` writes it as the product's own list with the marks of `docs/TODO.md`. `check-todo.mjs` names the next open point and refuses a ticked step over an open list; `--done <feature>` answers whether the feature is finished, and no agent says so before it does. For payments, where a mistake costs somebody's money, `check-payments.mjs` also stops the merge.
+- **Rejected:** one file with all lists (an agent would read eighteen to use one), a list without proofs (ticked from memory), and lists that replace thinking: a point that does not fit is marked ➖ with its reason, and a feature without a list gets one by the questions in the same file.
+- **Consequences:** ✅ The person names a feature and nothing else. ✅ Anybody who opens the project sees what is done, now and later, for the product and for each feature. ❌ Every list has to be kept current, and a list is a floor, not a guarantee. What it changed when it was measured stands in [`coverage/09-measured-effect.md`](coverage/09-measured-effect.md).
+- **Related:** SF-61, SF-78, SF-84, SF-85.
 
 ### SF-85 The questions that lift a result come last, from a command
 

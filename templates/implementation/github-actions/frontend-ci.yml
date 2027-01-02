@@ -49,6 +49,10 @@ jobs:
       - name: Ownership and licences
         run: node scripts/check-ownership.mjs # template: scripts/check-ownership.mjs, with docs/OWNERSHIP.md
 
+      # Payment checks are active for every repository; the script reports when no payment code exists.
+      - name: Payment safety and proofs
+        run: node scripts/check-payments.mjs
+
       - name: Documents still say the truth
         env:
           CHANGE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}

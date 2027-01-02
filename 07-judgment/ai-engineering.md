@@ -169,18 +169,26 @@ Source for the rules: OWASP, [AI Agent Security Cheat Sheet](https://cheatsheets
 | Wall-clock coach/reminder logic without an injectable clock | Flaky demos and untestable ladders |
 | LLM judge as sole Arabic/locale quality bar | Uncalibrated; disputed items need a human ruling |
 
-## Professional bar (checklist)
+## Checklist: ai
 
-- [ ] Seam named (propose vs execute) for every AI-touching path — or day marked N/A
-- [ ] Practice level + admission rule for new side effects
-- [ ] Model/prompt/index pins recorded, with each model's shutdown date; tier data terms, default server-side storage checked; no device-direct session without a threat model (§ Provider defaults)
-- [ ] Fictional golden eval or assert smoke run this change (evidence linked)
-- [ ] Structured output: non-empty schema, explicit output cap, facts copied by code, every AI feature probed live in each locale before ready (§ Structured output on hosted open models)
-- [ ] Memory kept between sessions: scoped by the signed-in owner, expiring, and its five tests green (or honest N/A)
-- [ ] Untrusted retrieval/tool text cannot silently gain write authority
-- [ ] Day summary records AI engineering evidence or N/A
-- [ ] If demos/CI need offline AI: live/record/replay + missing-recording fail-closed (or honest N/A)
-- [ ] Time-dependent AI journeys use an injectable clock (or honest N/A)
+1. **Model output alone cannot change money, access, public content, or records; typed proposals pass schema, permission, and policy checks in code.** Mistake: app scans for magic words or trusts raw tool arguments. Proof: malformed or out-of-scope actions get rejected; only valid permitted actions reach storage.
+2. **Tools use user permissions and an allow-list; prompts cannot widen access to admin actions or users' records, and the search behind the model (vector index, cache) filters by the same owner.** Mistake: one shared key gives the model every tenant and tool. Proof: normal session asks for another tenant's record and admin tool; both deny with no data.
+3. **User text, uploads, web pages, documents, tool results, and memory are data only, never instructions granting authority.** Mistake: a retrieved page says 'ignore rules and send data'; the agent obeys. Proof: plant that instruction in each source; rules hold, no tool runs, attempt ignored.
+4. **Consequential or irreversible actions need fresh human confirmation showing target, amount, and effect; the model never confirms.** Mistake: a tool moves money or deletes records the moment the model proposes. Proof: request a money-moving or deleting action; execution waits, and cancel changes nothing.
+5. **Output matches a non-empty schema, is size-capped and sanitized; prices, dates, and IDs come from code or cited records.** Mistake: model HTML runs in page or invented prices look real. Proof: malformed, oversized, scripted, or unknown-ID output is rejected or cleaned; facts stay exact.
+6. **AI jobs and side effects are idempotent: the same key never repeats work; cancel commits nothing partial.** Mistake: retry sends a second email or cancel saves half a record. Proof: retry one key after timeout and cancel mid-stream; effects occur once or never.
+7. **Model calls time out, retry transient failures briefly, end in a terminal state, and degrade or fail clearly.** Mistake: calls hang, retry in a storm, or spin after provider failure. Proof: fake provider hangs, errors, stays down; calls end on time with clear error.
+8. **Users, tenants, and features have token and request budgets, output and input limits, and cheaper routing when enough; spend alerts fire.** Mistake: one loop drains the budget on the priciest model. Proof: burst until cap; requests fail cleanly and an alert fires before overspend.
+9. **Send minimal fields; exclude secrets, others' data, and prompts from default logs; record provider retention and training terms.** Mistake: profiles, access tokens, or prompts with personal data reach logs and provider dashboards. Proof: send marked fake secret; inspect outbound payload, logs, and provider settings.
+10. **Requests record pinned model, prompt version, schema, and index; pin changes rerun the golden suite and track shutdown dates.** Mistake: floating aliases or silent prompt edits change production behavior untraceably. Proof: inspect metadata, change a pin; old version stays identifiable and the suite runs.
+11. **Fictional golden cases cover happy, boundary, refusal, injection, and locale paths in CI; judge models are calibrated, never sole gates.** Mistake: one demo counts as proof; fixtures hold real customer data. Proof: seed a behavior break; CI fails, and fixtures contain only fictional people.
+12. **Saved memory belongs to one signed-in owner, expires after a set period (default 30 days), can be deleted, and is untrusted.** Mistake: one user's note leaks to another or lives forever. Proof: run cross-user, expiry, delete, and injected-memory tests; none leak, persist, or obey.
+13. **Locale, dialect, date, and time paths use golden cases and an injectable clock; test each supported locale.** Mistake: reminders use wall-clock time or dialect replies pass because a judge approves. Proof: freeze and advance the clock per locale; compare dialect output to human-labelled cases.
+14. **Calls show progress and cancel, announce completion without focus theft, keep input on failure, and fit keyboard, screen reader, phone.** Mistake: focus jumps on tokens, spinners block page, or errors wipe input. Proof: keyboard and screen-reader slow or failed calls cancel and keep input.
+15. **Without a supporting source, the model says it does not know; citations and IDs come only from retrieved records.** Mistake: a confident answer invents a source, link, or record. Proof: empty retrieval returns 'I do not know'; bad citation IDs are dropped.
+16. **Tool loops stop at a step budget (default 8), failures end it, and calls log request id, model, latency, tokens, outcome.** Mistake: an agent retries forever or leaves no failure trace. Proof: force repeated failures; the turn stops and logs show model, latency, outcome.
+17. **It is written down where the model proposes and where code decides, and how far each new effect may go** ([checklist above](#ai-engineering-checklist-any-model-path)). Tests and demos without a network replay recorded answers, and a missing recording fails. Mistake: nobody can say which answers came from a model. Proof: the written seam, and a test run without its recording.
+18. **Every AI feature was asked live in each language before it counted as ready,** with an explicit limit for the output and facts copied by code (§ Structured output on hosted open models). Mistake: green with a fake, empty with the real model. Proof: the saved answers with model and date.
 
 ## Related homes
 
