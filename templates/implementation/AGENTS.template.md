@@ -42,6 +42,8 @@ The code says what happens, the documents say what was decided and why. Where th
 
 ## Checks before you say done
 
+A feature of a known kind (payments, sign-in, chat, uploads, roles, a shop, booking and others) has a numbered checklist, which you take without being asked: `node {{PLANNING_PATH}}/software-factory-all-in-one/bin/cli.mjs checklist <feature>`. The product's own copy stands in `docs/checklists/` of the planning repository; each ⬜ there becomes ✅ with its proof, ➖ with the reason or ⏳ with what it waits for, and an open one is told and never hidden. **Never say that a feature is done before, in the planning repository, `node scripts/check-todo.mjs --done <name>` prints FEATURE FINISHED.** Until then the answer is "not yet", with the open numbers; a point that waits for somebody counts as open.
+
 ```bash
 {{TEST_COMMAND}}
 {{LINT_COMMAND}}

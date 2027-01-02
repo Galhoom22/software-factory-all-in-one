@@ -289,6 +289,23 @@ function routesFromArchitecture() {
   );
 }
 
+/** The numbered checklists: the table in feature-checklists.md names each, where it stands and the words that call for it. */
+function checklists() {
+  const index = "07-judgment/feature-checklists.md";
+  const rows = [...fs.readFileSync(path.join(KIT, index), "utf8").matchAll(/^\| ([a-z-]+) \| (here|\[`([a-z-]+\.md)`\]\([^)]*\)) \| (.+?) \|\r?$/gm)];
+  const lists = rows.map(([, name, , file, words]) => ({ name, path: file ? `07-judgment/${file}` : index, section: `Checklist: ${name}`, words: words.split(", ") }));
+  for (const { path: p, section } of lists) {
+    const part = fs.readFileSync(path.join(KIT, p), "utf8").replace(/\r\n/g, "\n").split(`\n## ${section}\n`)[1]?.split(/\n## /)[0] ?? "";
+    const numbers = [...part.matchAll(/^(\d+)\. /gm)].map(([, n]) => Number(n));
+    if (numbers.length < 10 || numbers.some((n, i) => n !== i + 1)) throw new Error(`${p} needs the section "${section}" with at least 10 points, numbered from 1 without a gap`);
+  }
+  const named = new Set(lists.map((l) => `${l.path} ${l.section}`));
+  for (const f of fs.readdirSync(path.join(KIT, "07-judgment")).filter((name) => name.endsWith(".md")))
+    for (const [, section] of fs.readFileSync(path.join(KIT, "07-judgment", f), "utf8").matchAll(/^## (Checklist: .+?)\r?$/gm))
+      if (!named.has(`07-judgment/${f} ${section}`)) throw new Error(`07-judgment/${f} has "${section}", which the table in ${index} does not name`);
+  return lists;
+}
+
 function build() {
   const router = routerTriggers();
   const entries = [
@@ -336,6 +353,7 @@ function build() {
     decision: "SF-58",
     entry_count: entries.length,
     routes,
+    checklists: checklists(),
     entries,
   };
 }

@@ -65,19 +65,25 @@ Terminal / recovery: `EXPIRED`, `PAYMENT_FAILED`, `CANCELLED`, `REFUNDED`, plus 
 | AI assistant booking with production keys in demos / committing API keys | SECURITY |
 | Silent overbooking without an explicit product decision + walk handling | Reputational + ethics |
 
-## Professional bar (checklist)
+## Checklist: booking
 
-Before calling a booking feature Done:
-
-- [ ] Capacity model documented (what unit; overbooking yes/no)
-- [ ] Hold TTL chosen and expiry job proven
-- [ ] State transitions guarded; crash/reconciliation path named (pay≠book)
-- [ ] Recheck-before-book proven with a price-change / sold-out test
-- [ ] Idempotency + external reference proven (retry does not double-book)
-- [ ] Cancel + policy snapshot + refund path proven
-- [ ] Timezone cases covered (DST / property local)
-- [ ] Payments sibling checklist still green when money moves ([`payments.md`](payments.md))
-- [ ] No real PII in fixtures; sandbox only in CI
+1. **Only the owner or authorized staff can view or change a reservation; an ID or reference code alone grants nothing.** Mistake: a public lookup exposes guest details or cancels by guessed reference. Proof: another account or bare reference cannot open or cancel; lookups throttle.
+2. **Holding or confirming a slot claims inventory atomically, so two concurrent requests for the last unit cannot both win.** Mistake: check-then-insert races let two people confirm the same slot. Proof: two simultaneous confirmations for the last unit: one succeeds, the other reports sold out.
+3. **No silent overbooking: capacity matches inventory, zero oversell by default; deliberate oversell needs a written walk or refund plan.** Mistake: overselling is discovered only when two guests arrive for one room. Proof: book to full capacity; extra requests refuse unless the walk plan runs.
+4. **A hold is an exclusive, server-expired claim with a TTL; after expiry the slot returns and confirmation needs a fresh hold.** Mistake: an unpaid hold blocks inventory forever or expires only client-side. Proof: hold the last slot, advance past TTL unpaid; it is released.
+5. **Before confirming, the server rechecks availability and price; a price rise needs explicit consent, and sold-out charges nothing.** Mistake: price or slot changes after payment starts, yet the card is charged. Proof: raise price after hold: no confirm without consent; sell out: no charge.
+6. **Create, cancel, and refund take an idempotency key; retries return the first result and produce one booking, which carries our own reference and the supplier's.** Mistake: a timeout then retry books the same trip twice or refunds twice. Proof: same key sent concurrently and after forced timeout creates one booking or refund.
+7. **Payment after hold expiry gets a fresh accepted hold on the same terms, or a refund that starts at once and reads "on its way" until the provider confirms it; never keep unbooked money.** Mistake: a late payment charges the guest for a sold slot. Proof: expire a hold, pay, confirm a new accepted hold or a started refund; let the refund fail and see that a person hears of it.
+8. **State changes use guarded transitions from an expected state; late, duplicate, or out-of-order events leave one valid state.** Mistake: two workers see 'pending' and last-write-wins overwrites a cancel. Proof: replay confirm and cancel out of order; no impossible step appears and one state stands.
+9. **Cancellation and no-show terms are copied onto the booking at purchase; cancel uses that snapshot, never today's policy.** Mistake: policy changes later and the guest gets a penalty they never accepted. Proof: book, change policy, cancel, and check the original terms and penalty apply.
+10. **Venue-local timezone sets nights and slots; times show zone, and ambiguous clock-change times are resolved or refused.** Mistake: server time shifts a late-night slot or accepts a nonexistent time. Proof: test timezone change and both clock transitions; stored dates and times match venue rules.
+11. **Cancelling quotes the snapshot penalty, shows the final amount, cancels idempotently, releases inventory once, and tracks refunds separately.** Mistake: a cancel hides the penalty, double-releases stock, or loses a refund. Proof: cancel twice; expect one cancellation, one release, and a refund reaching final status.
+12. **Active holds and attempts are capped per account, email, and address (default 3 holds, 20 attempts hourly), so nobody freezes inventory.** Mistake: one script locks every slot with unpaid holds. Proof: exceed both caps from one address; extra requests reject while old holds expire.
+13. **A reconciliation job finds paid-but-unconfirmed, confirmed-but-unpaid, and stale holds, repairs or alerts; ambiguous bookings show processing, never confirmed.** Mistake: money and reservations disagree silently until a guest arrives without a room. Proof: seed each mismatch, run reconciliation, check repair, alert, and visible processing status.
+14. **Tests use sandbox or fakes; callbacks are verified and deduplicated; ambiguous timeouts poll, never show confirmed.** Mistake: a replayed webhook double-books or a timeout shows confirmed without supplier truth. Proof: no live calls; replay signed callback and force timeout; one booking, polling sets status.
+15. **Rescheduling rechecks availability and price, versions the booking, and swaps slots atomically; failed claims keep the original.** Mistake: reschedule changes the date without claiming the new slot or new price. Proof: reschedule onto sold-out slot; original stays, then a pricier slot shows the difference.
+16. **While awaiting supplier truth, show processing, price, and timezone; sold-out, price-change, and failure explain and keep input.** Mistake: a slow confirmation says 'confirmed' or a generic error wipes date and price. Proof: slow, sold-out, price-change, and failed paths keep status honest and choices intact.
+17. **What one unit of capacity is stands in writing** (a room type, a seat, a doctor's quarter of an hour), and test data holds no real guest. When money moves, the [payments list](feature-checklists.md#checklist-payments) goes with this one. Mistake: two parts of the program count different units. Proof: the written unit, and a test that sells the last one.
 
 ## Day workflow hook
 

@@ -30,7 +30,7 @@ This document is the single agreement between the frontend and backend. Any chan
 | Resource paths | Plural nouns for collections (`/jobs`, `/jobs/{id}`); nest only for real ownership; no RPC verbs in paths (`/createJob` ❌). |
 | HTTP semantics | GET/HEAD safe (no side effects); PUT/DELETE idempotent; POST for non-idempotent creates; PATCH for partial updates. |
 | Lists | Every list is paginated, and the server enforces a maximum page size. Default: an opaque `next` cursor. Page numbers only for small lists that change slowly. |
-| Repeated requests | Payments, job starts and other requests that must not run twice take an `Idempotency-Key` header; the same key returns the first result. |
+| Repeated requests | Payments, job starts and other requests that must not run twice take an `Idempotency-Key` header (a new random one for each thing the person wants done, the same one for every retry of it until the outcome is known, without personal data). The server keeps it for {{IDEMPOTENCY_TTL}} (default 48 hours) with a hash of the request: the same request gets the first result again, another body gets 422 `idempotency_key_reused`, and while the first still runs 409 `request_in_progress` with `Retry-After`. |
 | Lost updates | A record that people edit returns an `ETag`; its update sends `If-Match`. |
 | Input limits | Every string, array and number in a request states its maximum. |
 | Caching | A response with personal data sends `Cache-Control: no-store`. |
@@ -63,13 +63,15 @@ Every error has one shape, `application/problem+json` ([RFC 9457](https://www.rf
 | 401 | `unauthenticated` | Not signed in or session expired. |
 | 403 | `forbidden` | Not allowed. |
 | 404 | `not_found` | Does not exist or is not visible to the user. |
-| 409 | `conflict` | The record's state does not allow it, for example an order that is paid already. |
+| 409 | `conflict` | The record's state does not allow it, for example an order that is paid already. Final, except with the code `request_in_progress`: then send the same request with the same key again. |
 | 412 | `precondition_failed` | Someone else changed the record first; load it again. |
 | 422 | `validation_failed` | Field validation errors. |
 | 429 | `rate_limited` | Too many requests; respect `Retry-After`. |
-| 500 | `server_error` | Unexpected error; show a retry option. |
+| 500 | `server_error` | Unexpected error; show a retry option. The answer carries the request's number for support. |
 
-Error messages never contain personal data or internal details.
+Error messages never contain personal data or internal details: a fixed text for each code, never the text of the exception, a query, a path or what another service answered.
+
+**What the client does by itself.** No answer, `request_in_progress`, `429` and `5xx` (apart from a code that this contract calls final, such as a refund the provider refused): the same request again, with the same `Idempotency-Key` where the route takes one, after growing waits with some chance in them (or the time in `Retry-After`), {{RETRY_LIMIT}} times at most (default three). Every other `4xx` is final: show it, and let the person correct it. A request that changes something and has no key is never repeated by itself.
 
 ## 2. Authentication
 

@@ -69,6 +69,9 @@ Commands:
                         whose pages, broken forms, double entries, signing out. --forms only where the data may be spoilt
   watch <video> <picture.png> [--at=<seconds>]
                         The frames of a video in one picture, how loud it is, and where it is empty, frozen, silent or flashing
+  checklist [<feature>…] [--into=docs/checklists/<name>.md]
+                        The numbered list for a kind of feature: what must hold, the usual mistake, the proof. Without a name it lists them:
+                        payments, sign-in, uploads, chat, booking, shop, ui-ux and others. --into writes it as the product's own list, to be ticked ✅
   finish <area> [<area>…]
                         The questions to ask of finished work just before you hand it over: frontend, ui, ux, backend, database, business, product
   mcp                   Start the kit's MCP server on stdin/stdout (for agents)
@@ -383,6 +386,40 @@ function cmdFinish(argv) {
   console.log(`Before you hand it over, ask each of these questions of your work. Does the answer stand there, concretely? What belongs to this work and is missing goes in, with a value or a rule; what does not fit it stays out. What only a test, a user or a source can answer is named as open, never invented. Never list or mention the questions.\n\n${wanted.map((a) => areas.get(a)).join("\n\n")}`);
 }
 
+/** The numbered checklists of the named features, or the names of all of them; --into writes one as the product's own list, to be ticked. */
+function cmdChecklist(args) {
+  const options = args.filter((a) => a.startsWith("-"));
+  const into = options.length === 1 && options[0].match(/^--into=(.+\.md)$/)?.[1];
+  if (options.length && !into) die(`unknown option ${options.join(" ")}; the one there is: sfaio checklist payments --into=docs/checklists/payments.md`);
+  const argv = args.filter((a) => !a.startsWith("-"));
+  const { checklists } = JSON.parse(fs.readFileSync(path.join(KIT, "routing-manifest.json"), "utf8"));
+  const names = checklists.map((l) => l.name);
+  const wanted = [...new Set(argv.flatMap((a) => a.toLowerCase().split(",")).map((a) => a.trim()).filter(Boolean))];
+  const unknown = wanted.filter((name) => !names.includes(name));
+  if (unknown.length) die(`no checklist ${unknown.join(", ")}; there are ${names.join(", ")}. For a feature without one, 07-judgment/feature-checklists.md says how to write it`);
+  if (!wanted.length) return console.log(`The checklists are ${names.join(", ")}, for example: sfaio checklist payments sign-in\nFor a feature without one, 07-judgment/feature-checklists.md says how to write it.`);
+  const textOf = (name) => {
+    const { path: file, section } = checklists.find((l) => l.name === name);
+    return fs.readFileSync(path.join(KIT, file), "utf8").replace(/\r\n/g, "\n").split(`\n## ${section}\n`)[1].split(/\n## /)[0].trim();
+  };
+  if (into) {
+    const normalized = path.posix.normalize(into.replace(/\\/g, "/"));
+    const checklist = /(?:^|\/)docs\/checklists\/(.+)$/.exec(normalized);
+    if (checklist && (checklist[1].includes("/") || !/^[\w-]+\.md$/.test(checklist[1]))) {
+      die(`${into} cannot be checked with check-todo.mjs --done: a file inside docs/checklists/ must be a direct child named <feature>.md, where <feature> uses only letters, digits, _ or -; nothing was written`);
+    }
+    if (fs.existsSync(into)) die(`${into} is there already, and its marks are somebody's work. Go on in it, or name another file`);
+    // One numbering for the whole file, so that "12" means one point for good. Links of the kit lead nowhere from here.
+    const points = wanted.flatMap((name) => textOf(name).split("\n").filter((l) => /^\d+\. /.test(l)).map((l, i) => `${i ? "" : `\n## ${name}\n\n`}${l.replace(/^\d+\. /, "").replace(/\[([^\]]+)\]\((?!https?:)[^)]*\)/g, "$1")}`));
+    fs.mkdirSync(path.dirname(path.resolve(into)), { recursive: true });
+    fs.writeFileSync(into, `# Checklist: ${wanted.join(", ")}\n\n<!-- ${points.length} points from Software Factory ${kitVersion(KIT)} -->\n\nThe agent works through this list by itself and ticks each point as soon as it is proved on the running program. ⬜ open · ✅ done, \`— proof: <test, command, picture or pull request>\` · ⏳ \`— waits for: <who and what>\` · ➖ \`— not needed: <reason>\`. A point is never deleted or renumbered; what this product needs beyond them goes to the end.\n${points.map((l, i) => l.replace(/(^|\n)(?=[^\n#][^\n]*$)/, `$1${i + 1}. ⬜ `)).join("\n")}\n`);
+    const feature = checklist ? checklist[1].slice(0, -3) : null;
+    return console.log(`Wrote ${into} with ${points.length} open points. Name it behind "read:" in the step of docs/TODO.md that delivers this feature; "node scripts/check-todo.mjs" then says which point is next, and the step cannot be ticked before the points are closed.${feature ? ` Say that the feature is done only when "node scripts/check-todo.mjs --done ${feature}" prints FEATURE FINISHED.` : ""}`);
+  }
+  const parts = wanted.map((name) => `# ${checklists.find((l) => l.name === name).path}\n\n## Checklist: ${name}\n\n${textOf(name)}`);
+  console.log(`Before you plan: take over every number that applies, as a rule, a limit or a state. Before you say "done": prove each on the running program, and write one line for each number into the product's own list (--into=docs/checklists/<name>.md writes it, with ⬜ before each) or the pull request: ✅ and the proof, ➖ and why it does not apply, ⏳ and what it waits for. Tell the person what is open.\n\n${parts.join("\n\n")}`);
+}
+
 /** The MCP server's own answer for one task, printed for an agent that has a shell but no MCP client. */
 function cmdRoute(argv) {
   // After "--" everything is the task, also a word that starts with a dash.
@@ -405,7 +442,7 @@ function cmdRoute(argv) {
   if (r.status !== 0) die(`the router did not answer: ${r.stderr || r.error?.message}`);
   const { isError, content } = JSON.parse(r.stdout).result;
   if (isError) die(content[0].text);
-  const { match, ask_first: askFirst, next, paths, also_if: alsoIf } = JSON.parse(content[0].text);
+  const { match, ask_first: askFirst, next, checklists, checklists_how: how, paths, also_if: alsoIf } = JSON.parse(content[0].text);
   if (askFirst) {
     const { question, ...open } = askFirst;
     console.log(`${question} Add to the same command, several values with a comma and no space between them:\n${Object.entries(open).map(([name, choices]) => `  --${name}=\n${Object.entries(choices).map(([value, when]) => `    ${value}: ${when}`).join("\n")}`).join("\n")}\nWhat the words alone bring:`);
@@ -422,7 +459,7 @@ function cmdRoute(argv) {
   const inProduct = (p) => products.map((dir) => path.join(dir, p.path)).find(isFile) ?? "in your product's repository";
   const lines = paths.map((p) => `\n  ${p.path}${p.section ? `  (only the section "${p.section}")` : p.in ? `  (${inProduct(p)})` : p.token_estimate ? `  (~${p.token_estimate} tokens)` : ""}${p.always ? "  always" : ""}`).join("");
   // What to do comes before the list: an agent that cuts long output, or stops reading, still has it.
-  console.log(`match: ${match}\n${next.replace("factory_get_guide's section argument", "a search for its heading")}\nPaths start at ${start}${differs}${lines}\nalso_if:\n${alsoIf.map((row) => `  if ${row.if}: ${row.read.join(", ")}`).join("\n")}`);
+  console.log(`match: ${match}\n${next.replace("factory_get_guide's section argument", "a search for its heading")}${checklists ? `\nchecklists: ${checklists.map((l) => l.name).join(", ")}\n${how.replace("<factory>", KIT).replace(", or read each section with factory_get_guide", "")}` : ""}\nPaths start at ${start}${differs}${lines}\nalso_if:\n${alsoIf.map((row) => `  if ${row.if}: ${row.read.join(", ")}`).join("\n")}`);
 }
 
 const argv = process.argv.slice(2);
@@ -453,8 +490,9 @@ else if (cmd === "look") await (await import("../scripts/look.mjs")).look(rest);
 else if (cmd === "trial") await (await import("../scripts/trial.mjs")).trial(rest);
 else if (cmd === "watch") await (await import("../scripts/watch.mjs")).watch(rest);
 else if (cmd === "finish") cmdFinish(rest);
+else if (cmd === "checklist") cmdChecklist(rest);
 else if (cmd === "mcp") {
   refuseArguments(rest, "mcp");
   await import("../mcp/server.mjs");
 }
-else die(`unknown command "${cmd}". The commands are init, update, doctor, route, look, trial, watch, finish, mcp, version and help; an option stands behind its command: sfaio update --in-place`);
+else die(`unknown command "${cmd}". The commands are init, update, doctor, route, look, trial, watch, checklist, finish, mcp, version and help; an option stands behind its command: sfaio update --in-place`);

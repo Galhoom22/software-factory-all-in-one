@@ -73,14 +73,25 @@ Run before coding and again before Done:
 | Vendor NEDION maturity worksheets into every product | Judgment only |
 | Edit the sibling repo to “make integration pass” without seat rights | Ownership ([`cross-surface-compatibility.md`](cross-surface-compatibility.md)) |
 
-## Professional bar (checklist)
+## Checklist: integrations
 
-- [ ] Partner + SoR + environments named
-- [ ] Adapter boundary exists (or justified thin call site)
-- [ ] Errors/retries/idempotency documented in code or contract
-- [ ] Secrets stay server-side; official docs checked this session
-- [ ] Evidence for success + failure/unknown path (or N/A)
-- [ ] Day summary records the integration or N/A
+1. **Partner secrets stay server-side, encrypted, and out of client bundles, URLs, and logs; rotation revokes the old credential.** Mistake: a secret lands in the browser bundle or logs. Proof: scan client bundle and logs for a secret marker; after rotation the old value fails.
+2. **Incoming messages are verified before anything is written: signature, and the time where the partner signs one; rotation accepts both secrets only for an agreed time.** Mistake: any POST is trusted, or a captured one works for ever. Proof: unsigned, wrong key, changed body and an old one change nothing; without a signed time, the event id or a fingerprint stops the repeat.
+3. **Webhooks are saved, unique by event ID, before they are acknowledged; queued idempotent work means duplicate delivery never repeats an effect.** Mistake: inline work lets a partner retry create a second order or refund. Proof: deliver one event three times at once; one effect exists. Let saving fail; the answer is an error, so that it comes again.
+4. **State-changing calls use a stable idempotency key; timeouts stay unknown, retries reuse the key, and polling resolves status.** Mistake: timeout counted as failure makes retry create a second payment. Proof: fake partner applies call then times out; retry keeps one record and polling resolves.
+5. **Fetched URLs pass scheme and host allow-lists, a DNS check that blocks private and link-local IPs and connects to the very address it checked, no redirects, and size and time caps.** Mistake: a fetched callback URL can point at localhost or internal metadata. Proof: test localhost, private-IP, metadata, redirect, huge responses; all refused.
+6. **Each connection belongs to one tenant, only an authorized admin connects or removes it, and callbacks validate tenant mapping.** Mistake: email matching links the wrong tenant, or any member connects. Proof: non-admin connect and a callback from another tenant's external ID are denied.
+7. **One source of truth per entity; versioned events stop older updates overwriting newer state; reconciliation repairs misses, alerts.** Mistake: a delayed webhook overwrites newer status; a dropped event stays unnoticed. Proof: old events arrive late, a newer event drops; reconciliation restores truth and alerts.
+8. **Retry only retryable failures with bounded backoff and jitter, honoring retry-after; permanent errors stop and show failed.** Mistake: a 400 error or tight loop retries for hours, loading a struggling partner. Proof: fake returns 400, 500s, then 429; attempts, delays, and failed state match.
+9. **Partner downtime degrades via queue, cache, or pending message; unsent work stays recoverable, data never silently drops.** Mistake: a failed call loses the action or writes half a record. Proof: block the fake partner for create and read; queued writes recover, reads show pending.
+10. **Track partner quota, split it per tenant or user, reserve some for background work, and queue or throttle bursts clearly.** Mistake: one noisy customer consumes every call and blocks everyone. Proof: exhaust one tenant's share; it throttles while another tenant keeps working.
+11. **Token refreshes share one flight, revoked credentials show a clear reconnect state, and disconnect stops sync and revokes tokens.** Mistake: parallel refreshes invalidate each other or revoked accounts keep syncing. Proof: concurrent expiry triggers one refresh; after disconnect, no sync or token remains.
+12. **Partner calls use one adapter mapping fields, states, and errors to our API; pin versions and stage breaking changes.** Mistake: partner shapes and statuses leak across screens, so one change breaks everything. Proof: contract tests keep partner payloads inside adapter and exercise version switch.
+13. **Logs link request and partner IDs with status, latency, attempts, safe metadata; alert on error spikes, auth failures, dead letters.** Mistake: silent failures go unnoticed, or logs spill tokens and payloads. Proof: errors and a dead letter page on-call; logs show IDs without secrets.
+14. **CI uses a fake partner covering success, slow, timeout, malformed, duplicate, and outage paths, never live calls or production keys.** Mistake: tests hit the real partner with shared keys and become flaky, unsafe. Proof: CI runs offline and passes; a seeded timeout bug fails.
+15. **Only needed fields cross; partner-linked data keeps purpose, retention, and deletion paths, and disconnect removes it.** Mistake: the sync copies full profiles and keeps partner data after disconnect. Proof: inspect outbound payloads, disconnect seeded tenant; only needed fields cross and no linked record remains.
+16. **Webhook payloads are schema-checked with size caps; bad ones change nothing, and unknown statuses stay pending or failed.** Mistake: oversized body parses eagerly, or unseen 'processing' status shows as paid. Proof: oversized, malformed, unknown-status payloads return an error or pending, never a false confirm.
+17. **Partner, source of truth for each record, and test and live environments are named, from the partner's current documents read for this work** and not from memory ([context7-docs.md](context7-docs.md)). Mistake: last year's API from memory, or a test that writes into the live account. Proof: the page and the date, and the environment in the first log line.
 
 ## Related homes
 

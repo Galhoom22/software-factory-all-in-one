@@ -69,6 +69,12 @@ Each one ends in a test. "How it cannot happen" names a constraint, a lock or a 
 | 18 | The scheduler stands still for three days | No charge without its notice, no access lost | | | |
 | 19 | The database goes back by an hour | Payments of that hour come back, no charge is sent twice, nobody who cancelled is charged | | | |
 | 20 | A key leaks | The page that says what to do, and it was rehearsed | | | |
+| 21 | The browser sends another price, discount, tax or currency | Refused, recorded as a security event, nothing charged; many from one account raise an alert | | | |
+| 22 | The same idempotency key twice at once; and again with another body | One charge and one answer; 409 or 422 | | | |
+| 23 | A message with a forged signature, an old one sent again, one whose body was re-written | Refused before anything is looked up | | | |
+| 24 | The success address is opened without paying | Nothing is given | | | |
+| 25 | The job after a payment fails for good | A person is alerted and runs it again: one effect | | | |
+| 26 | A test key in production, a live key elsewhere | The program does not start | | | |
 
 ## 5. What the buyer meets
 
@@ -81,6 +87,7 @@ Each one ends in a test. "How it cannot happen" names a constraint, a lock or a 
 
 ## 6. Before the first real charge
 
+- [ ] `node scripts/check-todo.mjs --done payments` prints FEATURE FINISHED (each number of the payments checklist has ✅ with its proof or ➖ with its reason, none is ⬜ or ⏳), and `check-payments.mjs` is green. A proof that cannot apply here stands below as `payment-proof-not-needed: <id> because <reason>`
 - [ ] The sandbox has shown: success, refusal, two messages for one payment, a late message, refund in full and in part, and each payment method
 - [ ] One command compares settings, keys, mode, prices, texts and addresses with this plan, and refuses to open when one is wrong
 - [ ] One real payment by the owner, seen on the statement, refunded, and seen again

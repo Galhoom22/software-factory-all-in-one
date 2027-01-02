@@ -53,6 +53,11 @@ jobs:
       - name: Format (Pint)
         run: vendor/bin/pint --test
 
+      # Once: composer require --dev larastan/larastan, and a phpstan.neon with its extension, your paths and a level.
+      # An existing code base starts with --generate-baseline, and the baseline only shrinks.
+      - name: Static analysis (Larastan)
+        run: vendor/bin/phpstan analyse --no-progress
+
       - name: Tests
         run: php artisan test
 
@@ -66,6 +71,10 @@ jobs:
 
       - name: Ownership and licences
         run: node scripts/check-ownership.mjs # template: scripts/check-ownership.mjs, with docs/OWNERSHIP.md
+
+      # Payment checks are active for every repository; the script reports when no payment code exists.
+      - name: Payment safety and proofs
+        run: node scripts/check-payments.mjs
 
       - name: Documents still say the truth
         env:
